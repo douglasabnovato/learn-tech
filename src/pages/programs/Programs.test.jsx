@@ -25,6 +25,7 @@ function arvore(html) {
       continue;
     }
     const no = { tag, atributos: new Map(), filhos: [], texto, pai: abertos.at(-1) };
+    /* Só aspas duplas: o HTML vem do React, que sempre as usa (R19 do #201, item 3). */
     for (const [, n, v] of atributos.matchAll(/([\w-]+)(?:="([^"]*)")?/g)) no.atributos.set(n, v ?? "");
     abertos.at(-1).filhos.push(no);
     if (!VAZIOS.includes(tag) && !atributos.trim().endsWith("/")) abertos.push(no);
