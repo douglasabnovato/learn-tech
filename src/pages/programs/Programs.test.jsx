@@ -55,41 +55,63 @@ function pagina(busca) {
   return { elementos, vivas: elementos.filter(ehViva) };
 }
 
-const total = (q) => filtrarProgramas(CATALOGO_LOCAL, q, "all").length;
+/** Os programas que a URL mostra: a busca (q) e a categoria (categoria), como o Programs lê. */
+const filtrados = (busca) => {
+  const p = new URLSearchParams(busca);
+  return filtrarProgramas(CATALOGO_LOCAL, p.get("q") ?? "", p.get("categoria") || "all");
+};
+const total = (busca) => filtrados(busca).length;
+/* A página abre com 4 cards (visibleCount). */
+const titulos = (busca) =>
+  filtrados(busca)
+    .slice(0, 4)
+    .map((p) => p.title);
+/* A categoria na URL (R19 do Esp QA no #201, item b): sozinha e junto da busca. */
+const CATEGORIA = "?categoria=frontend";
+const CATEGORIA_E_BUSCA = "?categoria=frontend&q=api";
 
 describe("/programs: o leitor de tela ouve só a contagem (#175, #177)", () => {
   it("as buscas do teste cobrem muitos, poucos e nenhum programa", () => {
     /* Guarda de N: o teste não pode passar com a lista vazia. */
     expect(total("")).toBeGreaterThan(10);
-    expect(total("react")).toBeGreaterThan(0);
-    expect(total("react")).toBeLessThan(total(""));
-    expect(total("zzzz-nada")).toBe(0);
+    expect(total("?q=react")).toBeGreaterThan(0);
+    expect(total("?q=react")).toBeLessThan(total(""));
+    expect(total("?q=zzzz-nada")).toBe(0);
+    /* A categoria filtra de verdade, e a busca dentro dela filtra mais. */
+    expect(total(CATEGORIA)).toBeGreaterThan(1);
+    expect(total(CATEGORIA)).toBeLessThan(total(""));
+    expect(total(CATEGORIA_E_BUSCA)).toBeGreaterThan(0);
+    expect(total(CATEGORIA_E_BUSCA)).toBeLessThan(total(CATEGORIA));
+    /* Sem a categoria, a busca acharia mais: um status que ignore a categoria fica vermelho. */
+    expect(total(CATEGORIA_E_BUSCA)).toBeLessThan(total("?q=api"));
   });
 
-  it.each(["", "?q=react", "?q=zzzz-nada"])("%s: uma região viva só, polite e atômica, fora da grade e sem card dentro", (busca) => {
-    const { elementos, vivas } = pagina(busca);
-    expect(vivas).toHaveLength(1);
-    const [status] = vivas;
-    expect([status.tag, status.atributos.get("role"), status.atributos.get("aria-live"), status.atributos.get("aria-atomic")]).toEqual([
-      "span",
-      "status",
-      "polite",
-      "true",
-    ]);
-    /* Nada de link, imagem, título ou lista dentro da região viva: só a contagem. */
-    const dentroDoStatus = elementos.filter((e) => dentro(e, status));
-    expect(dentroDoStatus.filter((e) => e.tag !== "span")).toEqual([]);
-    /* Os cards existem, e nenhum está dentro da região viva. */
-    const links = elementos.filter((e) => e.tag === "a" && /^\/programs?\//.test(e.atributos.get("href") ?? ""));
-    const q = new URLSearchParams(busca).get("q") ?? "";
-    expect(links.length > 0).toBe(total(q) > 0);
-    expect(links.filter((l) => dentro(l, status))).toEqual([]);
-  });
+  it.each(["", "?q=react", "?q=zzzz-nada", CATEGORIA, CATEGORIA_E_BUSCA])(
+    "%s: uma região viva só, polite e atômica, fora da grade e sem card dentro",
+    (busca) => {
+      const { elementos, vivas } = pagina(busca);
+      expect(vivas).toHaveLength(1);
+      const [status] = vivas;
+      expect([status.tag, status.atributos.get("role"), status.atributos.get("aria-live"), status.atributos.get("aria-atomic")]).toEqual([
+        "span",
+        "status",
+        "polite",
+        "true",
+      ]);
+      /* Nada de link, imagem, título ou lista dentro da região viva: só a contagem. */
+      const dentroDoStatus = elementos.filter((e) => dentro(e, status));
+      expect(dentroDoStatus.filter((e) => e.tag !== "span")).toEqual([]);
+      /* Os cards são os 4 primeiros da lista filtrada (o título no <h3>; o "Em breve" não tem link), e nenhum está dentro
+         da região viva. */
+      const cards = elementos.filter((e) => e.tag === "h3" && titulos(busca).includes(textoDe(e).trim()));
+      expect(cards.map((c) => textoDe(c).trim())).toEqual(titulos(busca));
+      expect(cards.filter((c) => dentro(c, status))).toEqual([]);
+    },
+  );
 
-  it.each(["", "?q=react"])("%s: o status diz a contagem certa", (busca) => {
+  it.each(["", "?q=react", CATEGORIA, CATEGORIA_E_BUSCA])("%s: o status diz a contagem certa", (busca) => {
     const [status] = pagina(busca).vivas;
-    const q = new URLSearchParams(busca).get("q") ?? "";
-    expect(textoDe(status).trim()).toBe(textoStatusProgramas(total(q)));
+    expect(textoDe(status).trim()).toBe(textoStatusProgramas(total(busca)));
   });
 
   it("com 0, o leitor ouve a saída e a pílula curta fica escondida dele", () => {
