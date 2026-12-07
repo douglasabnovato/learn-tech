@@ -60,6 +60,15 @@ const preloadPorRota = () => ({
   },
 });
 
+/* A raiz do projeto, para o relatório do analyze gravar os módulos com caminho relativo (R19 do #186): sem o caminho da
+   máquina, nem o nome de usuário. O padrão do visualizer é o process.cwd(), que no Windows vem com "\", enquanto os ids
+   dos módulos vêm com "/", e então nada era cortado. A expressão aceita as 2 barras e ignora a caixa da letra do disco. */
+const raizDoProjeto = () => {
+  const partes = (globalThis.process?.cwd?.() ?? "").split(/[\\/]/).filter(Boolean);
+  const raiz = partes.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\\\/]");
+  return new RegExp(`(^|[\\\\/])?${raiz}[\\\\/]`, "gi");
+};
+
 export default defineConfig(({ command }) => ({
   plugins: [
     react(),
@@ -67,13 +76,22 @@ export default defineConfig(({ command }) => ({
     svgr(),
     preloadPorRota(),
     /* O relatório da composição dos pedaços só sob pedido (L2-08): `npm run analyze` (ANALYZE=1, só esse valor) gera o
-       dist/stats.html. O build padrão não o gera, então ele não vai para o deploy nem abre o navegador. */
+       relatorios/bundle/stats.html, para ler, e o stats.json (raw-data), para o painel do bundle ler por máquina (#185).
+       Os dois ficam fora do dist/, então nem uma publicação manual do dist/ os leva. O build padrão não gera nenhum. */
     ...(globalThis.process?.env?.ANALYZE === "1"
       ? [
           visualizer({
-            filename: "dist/stats.html",
+            filename: "relatorios/bundle/stats.html",
             // Abre o relatório só na máquina local; em CI (CI=true) não há navegador.
             open: !globalThis.process?.env?.CI,
+            projectRoot: raizDoProjeto(),
+            gzipSize: true,
+            brotliSize: true,
+          }),
+          visualizer({
+            filename: "relatorios/bundle/stats.json",
+            template: "raw-data",
+            projectRoot: raizDoProjeto(),
             gzipSize: true,
             brotliSize: true,
           }),

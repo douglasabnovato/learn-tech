@@ -33,5 +33,17 @@ Programas de estudo em ordem, com comentário, prática e quiz, além de artigos
 - Trilhas por objetivo ([#132](https://github.com/douglasabnovato/learn-tech/issues/132)) e JSON-LD de artigos e programas ([#131](https://github.com/douglasabnovato/learn-tech/issues/131)): entregues na `developer-mvp-2026` em 12/11/2026 (bd1bd02 e 4366c94). Valem depois do deploy. O 404 real e o Search Console da #131 dependem do autor.
 - Progresso do estudo persistente ([#129](https://github.com/douglasabnovato/learn-tech/issues/129)): depois do MVP.
 
+## Próximos passos (04/12/2026)
+Plano do método de evolução sem o autor (04/12/2026): o LearnTech está em 66,7% do MVP (40 de 60 critérios na `main`), e este site em 8 de 12.
+
+| # | Critério | Situação | Issue | Próximo passo | De quem |
+|---|---|---|---|---|---|
+| 7 | Desempenho aceitável | Parcial | [#199](https://github.com/douglasabnovato/learn-tech/issues/199) | Depois da janela que leva a `developer-mvp-2026` para a `main`: Lighthouse móvel na produção e LCP de campo 1 semana antes e depois. Se passar de 2,5 s, levar o HTML da home para o build, como na bootcamps#73. | Claude, depois do deploy |
+| 2 | Hipótese a validar | Não atende | [learntech-content#23](https://github.com/douglasabnovato/learntech-content/issues/23) | Decidir a hipótese a partir da proposta escrita. | Autor |
+| 5 | Medição de uso | Não atende | [learntech-content#24](https://github.com/douglasabnovato/learntech-content/issues/24) | Escolher a ferramenta e criar a conta. | Autor |
+| 9 | Segurança e conformidade | Parcial | [learntech-content#27](https://github.com/douglasabnovato/learntech-content/issues/27) | Ligar os alertas do Dependabot. | Autor |
+
+Os critérios 2, 5 e 9 têm uma issue só, no learntech-content, para os 5 repositórios.
+
 ## Histórico
 - 10/11/2026: primeira tabela, depois do ciclo de acessibilidade e busca nos quatro sites.
