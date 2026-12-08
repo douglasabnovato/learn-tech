@@ -23,10 +23,12 @@ const ROTAS = [
 
 /* Composição da entrada (learn-tech#152): grava relatorios/orcamento/entrada.json com o tamanho de cada módulo do
    pedaço de entrada (renderedLength, depois do tree-shaking e antes do terser). O npm run orcamento lê esse arquivo
-   para dizer qual módulo cresceu. Fica fora do dist/, então não vai para a publicação. */
-const composicaoDaEntrada = () => ({
+   para dizer qual módulo cresceu. Fica fora do dist/, então não vai para a publicação.
+   Só no build do cliente: o build SSR da casca (scripts/casca-home.mjs, #207) usa esta mesma config e gravava por cima
+   a composição do casca.mjs, e o orçamento perdia o "o que cresceu". */
+export const composicaoDaEntrada = () => ({
   name: "composicao-da-entrada",
-  apply: "build",
+  apply: (_, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
   writeBundle(_, bundle) {
     const entrada = Object.values(bundle).find((c) => c.type === "chunk" && c.isEntry);
     if (!entrada) return;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cresceram, descrever } from "./orcamento-modulos.mjs";
+import { composicaoDaEntrada } from "../vite.config.js";
 
 describe("cresceram (learn-tech#152)", () => {
   const base = { "src/App.jsx": 7000, "src/components/nav/Navbar.jsx": 6000, "src/services/api.js": 3000 };
@@ -26,5 +27,22 @@ describe("cresceram (learn-tech#152)", () => {
       "  + src/x.js: entrou na entrada (200 B)",
     ]);
     expect(descrever([])[0]).toMatch(/igual à base/);
+  });
+});
+
+describe("composicao-da-entrada (o plugin que grava relatorios/orcamento/entrada.json)", () => {
+  const { apply } = composicaoDaEntrada();
+
+  it("vale no build do cliente", () => {
+    expect(apply({}, { command: "build", mode: "production", isSsrBuild: false })).toBe(true);
+    expect(apply({}, { command: "build", mode: "production" })).toBe(true);
+  });
+
+  it("não vale no build SSR da casca (#207), que gravava por cima a composição do casca.mjs", () => {
+    expect(apply({}, { command: "build", mode: "production", isSsrBuild: true })).toBe(false);
+  });
+
+  it("não vale no servidor de desenvolvimento", () => {
+    expect(apply({}, { command: "serve", mode: "development" })).toBe(false);
   });
 });
