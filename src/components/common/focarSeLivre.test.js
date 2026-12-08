@@ -1,5 +1,5 @@
 /* focarSeLivre.test.js: o foco da tela de erro (R19 de UX/UI do #207). Roda sem DOM, com um h1 e um document falsos. */
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { focarSeLivre } from "./focarSeLivre";
 
 const titulo = () => {
@@ -31,6 +31,25 @@ describe("focarSeLivre", () => {
   it("sem h1 ou sem document, não faz nada", () => {
     expect(focarSeLivre(null, { activeElement: body, body })).toBe(false);
     expect(focarSeLivre(titulo(), null)).toBe(false);
+  });
+});
+
+/* Sem o 2º argumento, vale o document da página (sev 2 da R19 do Esp QA do #208: o mutante com o padrão errado passava). */
+describe("focarSeLivre, com o document da página", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("sem o 2º argumento, lê o foco do globalThis.document", () => {
+    vi.stubGlobal("document", { activeElement: body, body });
+    const t = titulo();
+    expect(focarSeLivre(t)).toBe(true);
+    expect(t.chamadas).toHaveLength(1);
+  });
+
+  it("sem o 2º argumento e com o foco da pessoa num link, não mexe", () => {
+    vi.stubGlobal("document", { activeElement: { nome: "link" }, body });
+    const t = titulo();
+    expect(focarSeLivre(t)).toBe(false);
+    expect(t.chamadas).toHaveLength(0);
   });
 });
 
