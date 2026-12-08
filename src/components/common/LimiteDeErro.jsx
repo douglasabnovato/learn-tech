@@ -1,6 +1,7 @@
-import { Component } from "react";
+import { Component, useEffect, useRef } from "react";
 import { ehErroDeCarga } from "./erroDeCarga";
 import { tirarCasca } from "./casca";
+import { focarSeLivre } from "./focarSeLivre";
 
 /* LimiteDeErro: um ErrorBoundary para os pedaços carregados sob demanda (revisão R19 de #153 e #154).
    Sem ele, se o import() de uma página ou do rodapé falhar (rede instável, ou uma aba aberta antes de um deploy
@@ -38,21 +39,30 @@ export class LimiteDeErro extends Component {
   }
 }
 
-/* A tela de erro ocupa a altura toda, como o "Carregando...", para o rodapé não pular para o meio. */
-export const FalhaDeCarga = ({ deCarga = true }) => (
-  <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center" role="alert">
-    <h1 className="text-3xl font-bold text-neutral-800">Algo não carregou</h1>
-    <p className="text-base text-neutral-700">
-      {deCarga
-        ? "Uma parte do site não chegou. Pode ser a conexão, ou o site acabou de ganhar uma versão nova."
-        : "Esta página teve um erro ao abrir. Recarregar costuma resolver; se continuar, volte pelo menu."}
-    </p>
-    <button
-      type="button"
-      onClick={() => window.location.reload()}
-      className="h-11 px-5 bg-sky-800 text-white text-sm font-medium rounded-lg hover:bg-sky-700 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
-    >
-      Recarregar
-    </button>
-  </div>
-);
+/* A tela de erro ocupa a altura toda, como o "Carregando...", para o rodapé não pular para o meio.
+   Ao aparecer, o foco vai para o h1 se estiver livre (focarSeLivre). O título não é interativo, então não ganha anel. */
+export const FalhaDeCarga = ({ deCarga = true }) => {
+  const titulo = useRef(null);
+  useEffect(() => {
+    focarSeLivre(titulo.current);
+  }, []);
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center" role="alert">
+      <h1 ref={titulo} tabIndex={-1} className="text-3xl font-bold text-neutral-800 focus:outline-none">
+        Algo não carregou
+      </h1>
+      <p className="text-base text-neutral-700">
+        {deCarga
+          ? "Uma parte do site não chegou. Pode ser a conexão, ou o site acabou de ganhar uma versão nova."
+          : "Esta página teve um erro ao abrir. Recarregar costuma resolver; se continuar, volte pelo menu."}
+      </p>
+      <button
+        type="button"
+        onClick={() => window.location.reload()}
+        className="h-11 px-5 bg-sky-800 text-white text-sm font-medium rounded-lg hover:bg-sky-700 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
+      >
+        Recarregar
+      </button>
+    </div>
+  );
+};

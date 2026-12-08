@@ -1,5 +1,6 @@
 /* LimiteDeErro.test.jsx: o ErrorBoundary dos pedaços sob demanda (revisão R19 de #153 e #154).
    O vitest roda sem DOM, então o teste chama o ciclo do componente direto: o estado de erro, o que ele mostra e o reset. */
+import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { LimiteDeErro } from "./LimiteDeErro";
@@ -22,6 +23,8 @@ describe("LimiteDeErro", () => {
     expect(html).toContain("Recarregar");
     expect(html).toContain('role="alert"');
     expect(html.match(/<h1/g)).toHaveLength(1);
+    /* O h1 aceita o foco do script (a tela recebe o foco ao aparecer), mas não entra no Tab (R19 de UX/UI do #207). */
+    expect(html).toMatch(/<h1 tabindex="-1"[^>]*>Algo não carregou<\/h1>/);
   });
 
   it("silencioso (o rodapé): no erro, não mostra nada", () => {
@@ -53,5 +56,12 @@ describe("LimiteDeErro", () => {
     expect(ehErroDeCarga(Object.assign(new Error("Loading chunk 3 failed"), { name: "ChunkLoadError" }))).toBe(true);
     expect(ehErroDeCarga(new TypeError("Cannot read properties of undefined"))).toBe(false);
     expect(ehErroDeCarga(undefined)).toBe(false);
+  });
+
+  /* Sem DOM, o useEffect não roda no teste. Guarda-se a ligação: a FalhaDeCarga chama focarSeLivre com o h1 ao montar. */
+  it("a tela de erro põe o foco no próprio h1 ao aparecer (R19 de UX/UI do #207)", () => {
+    const fonte = fs.readFileSync(new URL("./LimiteDeErro.jsx", import.meta.url), "utf8");
+    expect(fonte).toMatch(/useEffect\(\(\) => \{\s*focarSeLivre\(titulo\.current\);\s*\}, \[\]\);/);
+    expect(fonte).toMatch(/<h1 ref=\{titulo\} tabIndex=\{-1\}/);
   });
 });
