@@ -72,11 +72,18 @@ const preloadPorRota = () => ({
          as rotas, para o ícone não chegar depois do texto "Learn TECH" (R19 do #170, nota 1). */
       const logo = asset("logo192.svg");
       if (!logo) throw new Error("preload-por-rota: logo192.svg não encontrado no bundle");
+      /* O FocoNaTroca saiu da entrada (#152), mas tem de estar montado antes da 1ª navegação: sem isso, num clique
+         antes de o pedaço chegar (150 ms no 4G, 430 ms no 3G lento), o foco ficava no body e o Voltar ia ao h1, e não
+         ao card (R19 do #203). O modulepreload o pede junto com a entrada, em todas as rotas. */
+      const foco = chunks.find((c) => /common[\\/]FocoNaTroca\.jsx$/i.test(c.facadeModuleId ?? ""));
+      if (!foco) throw new Error("preload-por-rota: pedaço do FocoNaTroca não encontrado");
+      const focoModulos = [foco.fileName, ...foco.imports].filter((f) => !jaCarregados.has(f));
       return {
         html,
         tags: [
           { tag: "script", children: script, injectTo: "head-prepend" },
           { tag: "link", attrs: { rel: "preload", as: "image", href: "/" + logo, type: "image/svg+xml" }, injectTo: "head" },
+          ...focoModulos.map((f) => ({ tag: "link", attrs: { rel: "modulepreload", href: "/" + f }, injectTo: "head" })),
         ],
       };
     },

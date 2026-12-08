@@ -15,7 +15,7 @@ export function cresceram(atual, base, minimo = MINIMO_BYTES) {
 
 /* Uma linha por módulo, para o log da CI. */
 export function descrever(lista) {
-  if (lista.length === 0) return ["  nenhum módulo cresceu 100 B ou mais em relação à base (a diferença está espalhada)"];
+  if (lista.length === 0) return ["  igual à base: nenhum módulo cresceu 100 B ou mais"];
   return lista.map((m) =>
     m.novo ? `  + ${m.modulo}: entrou na entrada (${m.depois} B)` : `  ↑ ${m.modulo}: ${m.antes} → ${m.depois} B (+${m.depois - m.antes})`,
   );

@@ -25,6 +25,6 @@ describe("cresceram (learn-tech#152)", () => {
       "  ↑ src/App.jsx: 7000 → 7300 B (+300)",
       "  + src/x.js: entrou na entrada (200 B)",
     ]);
-    expect(descrever([])[0]).toMatch(/nenhum módulo cresceu/);
+    expect(descrever([])[0]).toMatch(/igual à base/);
   });
 });
