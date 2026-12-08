@@ -6,6 +6,10 @@ import { CATALOGO_LOCAL } from "./conteudo";
 import { artigoJsonLd, dataHoraIso, dataPorExtenso, duracaoIso, programaJsonLd } from "./dadosEstruturados";
 import { JsonLd } from "../components/common/JsonLd";
 
+/* Relógio fixo em UTC neste arquivo: no fuso de Brasília, o dataPorExtenso sem timeZone daria o mesmo dia e o teste
+   não pegaria o erro (reconferência da R19 do #205). O vitest isola cada arquivo, então os outros não mudam. */
+process.env.TZ = "UTC";
+
 describe("Article", () => {
   it("todo artigo tem os campos que o Google pede, com endereço absoluto", () => {
     for (const post of blog) {
@@ -76,6 +80,11 @@ describe("dataPorExtenso", () => {
     expect(dataPorExtenso("")).toBeNull();
     expect(dataPorExtenso("ontem")).toBeNull();
     expect(dataPorExtenso("2026-13-45")).toBeNull();
+    /* Dia que não existe no mês não vira o começo do mês seguinte. */
+    expect(dataPorExtenso("2026-02-30")).toBeNull();
+    expect(dataHoraIso("2026-02-30")).toBeUndefined();
+    expect(dataHoraIso("2026-04-31T10:00:00Z")).toBeUndefined();
+    expect(dataHoraIso("2028-02-29")).toBe("2028-02-29T00:00:00-03:00");
   });
 });
 
