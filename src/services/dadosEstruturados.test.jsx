@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import blog from "../constants/blogData";
 import { CATALOGO_LOCAL } from "./conteudo";
-import { artigoJsonLd, dataHoraIso, duracaoIso, programaJsonLd } from "./dadosEstruturados";
+import { artigoJsonLd, dataHoraIso, dataPorExtenso, duracaoIso, programaJsonLd } from "./dadosEstruturados";
 import { JsonLd } from "../components/common/JsonLd";
 
 describe("Article", () => {
@@ -43,10 +43,39 @@ describe("dataHoraIso", () => {
     expect(dataHoraIso(undefined)).toBeUndefined();
   });
 
+  it("hora sem fuso ganha o de Brasília; texto depois do T fica de fora (R19 do #205)", () => {
+    expect(dataHoraIso("2026-10-28T09:30:00")).toBe("2026-10-28T09:30:00-03:00");
+    expect(dataHoraIso("2026-10-28T09:30")).toBe("2026-10-28T09:30-03:00");
+    expect(dataHoraIso("2026-10-28T09:30:00.123+01:00")).toBe("2026-10-28T09:30:00.123+01:00");
+    expect(dataHoraIso("2026-10-28Tlixo")).toBeUndefined();
+  });
+
   it("artigo sem data não leva datePublished nem dateModified", () => {
     const d = artigoJsonLd({ id: "a", title: "t" });
     expect(d).not.toHaveProperty("datePublished");
     expect(d).not.toHaveProperty("dateModified");
+  });
+
+  it("updatedAt diferente vira o dateModified; sem ele, vale o publishedAt", () => {
+    const d = artigoJsonLd({ id: "a", title: "t", publishedAt: "2026-10-28", updatedAt: "2026-11-05" });
+    expect(d.datePublished).toBe("2026-10-28T00:00:00-03:00");
+    expect(d.dateModified).toBe("2026-11-05T00:00:00-03:00");
+    expect(artigoJsonLd({ id: "a", title: "t", publishedAt: "2026-10-28" }).dateModified).toBe("2026-10-28T00:00:00-03:00");
+  });
+});
+
+describe("dataPorExtenso", () => {
+  it("mostra o dia certo em Brasília, mesmo com o relógio em UTC (antes saía 27 de outubro)", () => {
+    expect(dataPorExtenso("2026-10-28")).toBe("28 de outubro de 2026");
+    expect(dataPorExtenso("2026-01-01")).toBe("01 de janeiro de 2026");
+    expect(dataPorExtenso("2026-10-28T01:00:00Z")).toBe("27 de outubro de 2026");
+  });
+
+  it("sem data ou com data inválida, não mostra nada", () => {
+    expect(dataPorExtenso(undefined)).toBeNull();
+    expect(dataPorExtenso("")).toBeNull();
+    expect(dataPorExtenso("ontem")).toBeNull();
+    expect(dataPorExtenso("2026-13-45")).toBeNull();
   });
 });
 

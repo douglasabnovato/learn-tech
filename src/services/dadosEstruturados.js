@@ -28,12 +28,28 @@ function semVazios(objeto) {
 }
 
 /* Data só com o dia ("2026-10-28") vira data e hora com o fuso de Brasília, como o Rich Results Test pede (#131).
-   Data que já traz hora fica como veio; o que não for data fica de fora. */
+   Data e hora com fuso fica como veio; com hora e sem fuso, ganha o de Brasília; o resto fica de fora (R19 do #205). */
 export function dataHoraIso(data) {
   if (typeof data !== "string") return undefined;
   if (/^\d{4}-\d{2}-\d{2}$/.test(data)) return `${data}T00:00:00-03:00`;
-  if (/^\d{4}-\d{2}-\d{2}T/.test(data)) return data;
-  return undefined;
+  const comHora = data.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:\d{2})?$/);
+  if (!comHora) return undefined;
+  return comHora[2] ? data : `${comHora[1]}-03:00`;
+}
+
+/* "2026-10-28" -> "28 de outubro de 2026", no fuso de Brasília. Sem fuso, o new Date lia meia-noite UTC e a tela
+   mostrava 27 de outubro (R19 do #205). Data inválida fica de fora (null). */
+export function dataPorExtenso(data) {
+  const iso = dataHoraIso(data);
+  if (!iso) return null;
+  const instante = new Date(iso);
+  if (Number.isNaN(instante.getTime())) return null;
+  return instante.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "America/Sao_Paulo",
+  });
 }
 
 /* Artigo do blog: título até 110 caracteres, como pede o Google. Autor "Equipe ..." é organização. */
