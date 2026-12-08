@@ -27,6 +27,15 @@ function semVazios(objeto) {
   return Object.fromEntries(Object.entries(objeto).filter(([, v]) => v !== undefined && v !== null && v !== ""));
 }
 
+/* Data só com o dia ("2026-10-28") vira data e hora com o fuso de Brasília, como o Rich Results Test pede (#131).
+   Data que já traz hora fica como veio; o que não for data fica de fora. */
+export function dataHoraIso(data) {
+  if (typeof data !== "string") return undefined;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(data)) return `${data}T00:00:00-03:00`;
+  if (/^\d{4}-\d{2}-\d{2}T/.test(data)) return data;
+  return undefined;
+}
+
 /* Artigo do blog: título até 110 caracteres, como pede o Google. Autor "Equipe ..." é organização. */
 export function artigoJsonLd(post) {
   const url = `${SITE_URL}/blog/${post.id}`;
@@ -37,9 +46,13 @@ export function artigoJsonLd(post) {
     headline: String(post.title ?? "").slice(0, 110),
     description: post.lead || post.excerpt,
     image: imagemAbsoluta(post.img),
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt || post.publishedAt,
-    author: { "@type": /^equipe\b/i.test(autor) || autor === "learnTECH" ? "Organization" : "Person", name: autor },
+    datePublished: dataHoraIso(post.publishedAt),
+    dateModified: dataHoraIso(post.updatedAt || post.publishedAt),
+    /* Autor organização ("Equipe ...") aponta para o site; pessoa fica sem url, porque a API não traz perfil. */
+    author:
+      /^equipe\b/i.test(autor) || autor === "learnTECH"
+        ? { "@type": "Organization", name: autor, url: SITE_URL }
+        : { "@type": "Person", name: autor },
     publisher: ORGANIZACAO,
     inLanguage: "pt-BR",
     mainEntityOfPage: url,

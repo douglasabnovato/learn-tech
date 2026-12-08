@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import blog from "../constants/blogData";
 import { CATALOGO_LOCAL } from "./conteudo";
-import { artigoJsonLd, duracaoIso, programaJsonLd } from "./dadosEstruturados";
+import { artigoJsonLd, dataHoraIso, duracaoIso, programaJsonLd } from "./dadosEstruturados";
 import { JsonLd } from "../components/common/JsonLd";
 
 describe("Article", () => {
@@ -13,7 +13,9 @@ describe("Article", () => {
       expect(d["@type"]).toBe("Article");
       expect(d.headline.length, post.id).toBeGreaterThan(0);
       expect(d.headline.length).toBeLessThanOrEqual(110);
-      expect(d.datePublished, post.id).toMatch(/^\d{4}-\d{2}-\d{2}/);
+      /* Data e hora com fuso: data só com o dia dá "valor não válido" no Rich Results Test (08/12/2026). */
+      expect(d.datePublished, post.id).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/);
+      expect(d.dateModified, post.id).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/);
       expect(d.author.name).toBeTruthy();
       expect(d.url).toBe(`https://learn-tech-pied.vercel.app/blog/${post.id}`);
       if (d.image) expect(d.image).toMatch(/^https:\/\//);
@@ -23,6 +25,28 @@ describe("Article", () => {
   it("equipe é organização; nome de pessoa é Person", () => {
     expect(artigoJsonLd({ id: "a", title: "t", author: "Equipe learnTECH" }).author["@type"]).toBe("Organization");
     expect(artigoJsonLd({ id: "a", title: "t", author: "Ana Exemplo" }).author["@type"]).toBe("Person");
+  });
+
+  it("autor organização leva a url do site; pessoa vai sem url", () => {
+    expect(artigoJsonLd({ id: "a", title: "t", author: "Equipe learnTECH" }).author.url).toBe("https://learn-tech-pied.vercel.app");
+    expect(artigoJsonLd({ id: "a", title: "t" }).author.url).toBe("https://learn-tech-pied.vercel.app");
+    expect(artigoJsonLd({ id: "a", title: "t", author: "Ana Exemplo" }).author).not.toHaveProperty("url");
+  });
+});
+
+describe("dataHoraIso", () => {
+  it("dia vira meia-noite de Brasília; data com hora fica como veio; o resto fica de fora", () => {
+    expect(dataHoraIso("2026-10-28")).toBe("2026-10-28T00:00:00-03:00");
+    expect(dataHoraIso("2026-10-28T09:30:00Z")).toBe("2026-10-28T09:30:00Z");
+    expect(dataHoraIso("28/10/2026")).toBeUndefined();
+    expect(dataHoraIso("")).toBeUndefined();
+    expect(dataHoraIso(undefined)).toBeUndefined();
+  });
+
+  it("artigo sem data não leva datePublished nem dateModified", () => {
+    const d = artigoJsonLd({ id: "a", title: "t" });
+    expect(d).not.toHaveProperty("datePublished");
+    expect(d).not.toHaveProperty("dateModified");
   });
 });
 
