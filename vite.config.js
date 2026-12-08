@@ -60,10 +60,17 @@ const preloadPorRota = () => ({
         const modulos = [pagina.fileName, ...pagina.imports].filter((f) => !jaCarregados.has(f)).map((f) => "/" + f);
         let corpo = `m(${JSON.stringify(modulos)});`;
         if (r.hero) {
+          /* Só em "/" a casca da home (#casca-home, scripts/casca-home.mjs) aparece: o index.html serve todas as rotas. */
           const pq = asset("dev-4-480.webp");
           const gr = asset("dev-4-800.webp");
           if (!pq || !gr) throw new Error("preload-por-rota: imagens do hero não encontradas no bundle");
-          corpo += `var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSrcset="/${pq} 480w, /${gr} 800w";l.imageSizes="(min-width: 768px) 45vw, 92vw";document.head.appendChild(l);`;
+          /* Na home, os módulos da página só são pedidos quando a imagem do hero chega (ou em 3 s): com a banda do
+             celular, os ~15 modulepreload de prioridade alta atrasavam a imagem, que é o LCP da casca. Lighthouse móvel
+             com throttling aplicado, no preview: LCP de 3,30 s com os módulos junto, 1,76 s com eles depois (#199). */
+          corpo =
+            `document.documentElement.classList.add("rota-home");` +
+            `var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSrcset="/${pq} 480w, /${gr} 800w";l.imageSizes="(min-width: 768px) 45vw, 92vw";` +
+            `var feito=0,ir=function(){if(!feito){feito=1;m(${JSON.stringify(modulos)})}};l.onload=ir;l.onerror=ir;setTimeout(ir,3000);document.head.appendChild(l);`;
         }
         return `if(${r.teste}){${corpo}}`;
       });
