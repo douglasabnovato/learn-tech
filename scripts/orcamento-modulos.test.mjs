@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { cresceram, descrever } from "./orcamento-modulos.mjs";
+
+describe("cresceram (learn-tech#152)", () => {
+  const base = { "src/App.jsx": 7000, "src/components/nav/Navbar.jsx": 6000, "src/services/api.js": 3000 };
+
+  it("aponta o módulo que cresceu e o que entrou, do maior aumento para o menor", () => {
+    const atual = { "src/App.jsx": 7050, "src/components/nav/Navbar.jsx": 6900, "src/services/api.js": 3000, "src/novo.js": 400 };
+    expect(cresceram(atual, base)).toEqual([
+      { modulo: "src/components/nav/Navbar.jsx", antes: 6000, depois: 6900, novo: false },
+      { modulo: "src/novo.js", antes: 0, depois: 400, novo: true },
+    ]);
+  });
+
+  it("ignora o crescimento abaixo de 100 B e o módulo que diminuiu", () => {
+    expect(cresceram({ "src/App.jsx": 7099, "src/services/api.js": 1000 }, base)).toEqual([]);
+  });
+
+  it("sem base, todo módulo conta como novo", () => {
+    expect(cresceram({ "src/App.jsx": 500 }, null)).toEqual([{ modulo: "src/App.jsx", antes: 0, depois: 500, novo: true }]);
+  });
+
+  it("descreve cada módulo numa linha e avisa quando nenhum se destaca", () => {
+    expect(descrever(cresceram({ "src/App.jsx": 7300, "src/x.js": 200 }, base))).toEqual([
+      "  ↑ src/App.jsx: 7000 → 7300 B (+300)",
+      "  + src/x.js: entrou na entrada (200 B)",
+    ]);
+    expect(descrever([])[0]).toMatch(/nenhum módulo cresceu/);
+  });
+});

@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import svgr from "vite-plugin-svgr";
 import { visualizer } from "rollup-plugin-visualizer";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /* react-router 7: o "exports" do pacote aponta todas as condições para dist/development, e o build levava a versão de
@@ -19,6 +20,28 @@ const ROTAS = [
   { teste: String.raw`/^\/program\/[^/]+\/[^/]+$/.test(p)`, pagina: /pages[\\/]detail[\\/]Detail\.jsx$/i },
   { teste: String.raw`/^\/blog\/[^/]+$/.test(p)`, pagina: /pages[\\/]home[\\/]blog[\\/]BlogOne\.jsx$/i },
 ];
+
+/* Composição da entrada (learn-tech#152): grava relatorios/orcamento/entrada.json com o tamanho de cada módulo do
+   pedaço de entrada (renderedLength, depois do tree-shaking e antes do terser). O npm run orcamento lê esse arquivo
+   para dizer qual módulo cresceu. Fica fora do dist/, então não vai para a publicação. */
+const composicaoDaEntrada = () => ({
+  name: "composicao-da-entrada",
+  apply: "build",
+  writeBundle(_, bundle) {
+    const entrada = Object.values(bundle).find((c) => c.type === "chunk" && c.isEntry);
+    if (!entrada) return;
+    /* O CommonJS vira vários ids (o arquivo e os ?commonjs-...): somados pelo caminho, sem a query. */
+    const soma = new Map();
+    for (const [id, m] of Object.entries(entrada.modules)) {
+      const caminho = id.replace(/^\0/, "").replace(raizDoProjeto(), "").replace(/\\/g, "/").replace(/\?.*$/, "");
+      soma.set(caminho, (soma.get(caminho) ?? 0) + m.renderedLength);
+    }
+    const modulos = Object.fromEntries([...soma].filter(([, tamanho]) => tamanho > 0).sort((a, b) => b[1] - a[1]));
+    const pasta = new URL("./relatorios/orcamento/", import.meta.url);
+    fs.mkdirSync(pasta, { recursive: true });
+    fs.writeFileSync(new URL("entrada.json", pasta), `${JSON.stringify({ arquivo: entrada.fileName, modulos }, null, 1)}\n`);
+  },
+});
 
 const preloadPorRota = () => ({
   name: "preload-por-rota",
@@ -75,6 +98,7 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     svgr(),
     preloadPorRota(),
+    composicaoDaEntrada(),
     /* O relatório da composição dos pedaços só sob pedido (L2-08): `npm run analyze` (ANALYZE=1, só esse valor) gera o
        relatorios/bundle/stats.html, para ler, e o stats.json (raw-data), para o painel do bundle ler por máquina (#185).
        Os dois ficam fora do dist/, então nem uma publicação manual do dist/ os leva. O build padrão não gera nenhum. */
