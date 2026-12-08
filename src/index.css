@@ -36,7 +36,8 @@ html {
 
 /* Casca da home (learn-tech#199): o HTML do hero gravado no build, para a imagem e o título aparecerem antes do JS.
    Fica por cima do topo, sem empurrar o #root, e só em "/" (o script de rota do index.html põe a classe rota-home).
-   O Hero a remove ao montar, na mesma pintura em que entra no lugar dela. A navbar (fixa, z-50) fica por cima. */
+   O Hero a remove ao montar, na mesma pintura em que entra no lugar dela. A navbar só aparece com o
+   React: ela está no #root, escondido enquanto a casca existe (antes da casca, nada aparecia antes do JS). */
 #casca-home {
   display: none;
 }
@@ -50,6 +51,11 @@ html {
 /* Enquanto a casca existe, o #root (navbar e o "Carregando..." do Suspense) monta escondido por baixo dela: a API de
    CLS conta o deslocamento mesmo de quem está coberto (0,54 medido no preview). Quando o Hero remove a casca, o seletor
    deixa de valer, e o #root aparece já com a home no lugar. */
+/* O botão de pausa da casca não responde e, com menos movimento, viraria "play" na troca: fica oculto até o React
+   (R19 da Esp UX/UI do #207). Ele é absoluto, então sumir não mexe no layout. */
+#casca-home button[aria-label] {
+  visibility: hidden;
+}
 .rota-home #casca-home ~ #root {
   visibility: hidden;
 }
