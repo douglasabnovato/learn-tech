@@ -47,3 +47,5 @@ Os critérios 2, 5 e 9 têm uma issue só, no learntech-content, para os 5 repos
 
 ## Histórico
 - 10/11/2026: primeira tabela, depois do ciclo de acessibilidade e busca nos quatro sites.
+- 12/11/2026: reserva local com os campos de card da API ([#144](https://github.com/douglasabnovato/learn-tech/issues/144), fde059c na `developer-mvp-2026`). Comando: `npx vitest run`, 54 de 54; CI verde na run 43227906695. Sem API, a trilha de front-end passou de 59 h para 50 h, igual à API. Registro feito em 08/12/2026.
+- 08/12/2026: orçamento da entrada ([#152](https://github.com/douglasabnovato/learn-tech/issues/152)): o teto da CI caiu de 285 para 272 kB, e acima da meta (270 kB) ou do teto a mensagem diz qual módulo cresceu em relação a `scripts/orcamento-entrada-base.json`. O foco na troca de rota (#194) saiu da entrada: de 272,1 para 270,4 kB. Comandos: `npm run build && npm run orcamento` e `npm test` (132 de 132), em 08/12/2026.
