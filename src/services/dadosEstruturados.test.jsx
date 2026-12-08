@@ -8,7 +8,7 @@ import { JsonLd } from "../components/common/JsonLd";
 
 /* Relógio fixo em UTC neste arquivo: no fuso de Brasília, o dataPorExtenso sem timeZone daria o mesmo dia e o teste
    não pegaria o erro (reconferência da R19 do #205). O vitest isola cada arquivo, então os outros não mudam. */
-process.env.TZ = "UTC";
+globalThis.process.env.TZ = "UTC";
 
 describe("Article", () => {
   it("todo artigo tem os campos que o Google pede, com endereço absoluto", () => {
