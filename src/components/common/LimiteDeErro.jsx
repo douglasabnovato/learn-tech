@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { ehErroDeCarga } from "./erroDeCarga";
+import { tirarCasca } from "./casca";
 
 /* LimiteDeErro: um ErrorBoundary para os pedaços carregados sob demanda (revisão R19 de #153 e #154).
    Sem ele, se o import() de uma página ou do rodapé falhar (rede instável, ou uma aba aberta antes de um deploy
@@ -22,6 +23,8 @@ export class LimiteDeErro extends Component {
 
   componentDidCatch(erro, info) {
     console.error("LimiteDeErro:", erro, info?.componentStack ?? "");
+    /* A tela de erro de página tem de aparecer: a casca da home, se ainda estiver lá, sai (R19 do Esp QA do #207). */
+    if (!this.props.silencioso) tirarCasca();
   }
 
   componentDidUpdate(anteriores) {

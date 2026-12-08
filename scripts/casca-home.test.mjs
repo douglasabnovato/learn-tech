@@ -1,6 +1,6 @@
 /* casca-home.test.mjs: as funções puras da casca da home (learn-tech#199). */
 import { describe, expect, it } from "vitest";
-import { SCRIPT_DA_CASCA, imagensDaCasca, inserirCasca, prepararCasca } from "./casca-home.mjs";
+import { SCRIPT_DA_CASCA, faltasNoDist, imagensDaCasca, inserirCasca, prepararCasca } from "./casca-home.mjs";
 
 const HERO =
   '<link rel="preload" as="image" imageSrcSet="/assets/a-480.webp 480w"/><div class="x"><h1 class="t">Comece a aprender</h1>' +
@@ -75,14 +75,40 @@ describe("inserirCasca", () => {
     expect(html.match(/id="casca-home"/g)).toHaveLength(1);
   });
 
-  it("numa 2ª rodada, troca a casca em vez de duplicar", () => {
-    const duas = inserirCasca(inserirCasca(INDEX, casca), casca);
+  it("numa 2ª rodada, dá exatamente o mesmo arquivo (sem duplicar e sem linha em branco a mais)", () => {
+    const uma = inserirCasca(INDEX, casca);
+    const duas = inserirCasca(uma, casca);
+    expect(duas).toBe(uma);
     expect(duas.match(/id="casca-home"/g)).toHaveLength(1);
-    expect(duas.match(/var c=document/g)).toHaveLength(1);
   });
 
   it("falha sem o #root vazio", () => {
     expect(() => inserirCasca("<body></body>", casca)).toThrow(/root/);
+  });
+});
+
+describe("faltasNoDist", () => {
+  const ok = {
+    html: `<script>if(p==="/"){document.documentElement.classList.add("rota-home");}</script>${prepararCasca(HERO)}`,
+    css: ".rota-home #casca-home{z-index:40;display:block;position:absolute}.rota-home #casca-home~#root{visibility:hidden}",
+  };
+
+  it("com tudo no lugar, não falta nada", () => {
+    expect(faltasNoDist(ok.html, ok.css)).toEqual([]);
+  });
+
+  it("acusa a falta da classe rota-home (mutante K8)", () => {
+    expect(faltasNoDist(ok.html.replace('classList.add("rota-home")', ""), ok.css).join()).toMatch(/rota-home/);
+  });
+
+  it("acusa a falta da regra do #root (mutante K7) e da regra que mostra a casca", () => {
+    expect(faltasNoDist(ok.html, ok.css.replace("~#root{visibility:hidden}", "{}")).join()).toMatch(/~ #root/);
+    expect(faltasNoDist(ok.html, ok.css.replace("display:block;", "")).join()).toMatch(/display: block/);
+  });
+
+  it("acusa casca ausente ou repetida", () => {
+    expect(faltasNoDist(ok.html.replace(/id="casca-home"/, ""), ok.css)).toHaveLength(1);
+    expect(faltasNoDist(ok.html + prepararCasca(HERO), ok.css)).toHaveLength(1);
   });
 });
 

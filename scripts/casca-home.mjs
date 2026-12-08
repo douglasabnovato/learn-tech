@@ -38,9 +38,23 @@ export const SCRIPT_DA_CASCA =
   'var i=c.querySelector("img[data-src]");if(i){i.srcset=i.getAttribute("data-srcset");i.src=i.getAttribute("data-src")}})()</script>';
 
 export function inserirCasca(indexHtml, casca) {
-  const semCasca = indexHtml.replace(/<div id="casca-home"[\s\S]*?<\/script>(?=\s*<div id="root">)/, "");
+  /* Leva junto o espaço até o #root: rodar de novo dá o mesmo arquivo, sem uma linha em branco a mais (R19 do #207). */
+  const semCasca = indexHtml.replace(/<div id="casca-home"[\s\S]*?<\/script>\s*(?=<div id="root">)/, "");
   if (!/<div id="root"><\/div>/.test(semCasca)) throw new Error('casca-home: <div id="root"></div> não encontrado');
   return semCasca.replace(/<div id="root"><\/div>/, `${casca}\n    <div id="root"></div>`);
+}
+
+/* O que a casca precisa no dist/ para não quebrar a home (R19 do Esp QA do #207, mutantes K7 e K8): sem a classe
+   rota-home, ela nunca aparece; sem a regra do #root, o "Carregando..." embaixo dela volta a dar CLS. Devolve a lista
+   do que falta (vazia = ok). */
+export function faltasNoDist(indexHtml, css) {
+  const faltas = [];
+  if (!/classList\.add\("rota-home"\)/.test(indexHtml)) faltas.push('script de rota sem classList.add("rota-home")');
+  if ((indexHtml.match(/id="casca-home"/g) ?? []).length !== 1) faltas.push("index.html sem exatamente 1 #casca-home");
+  if (!/\.rota-home\s+#casca-home\s*\{[^}]*display:\s*block/.test(css)) faltas.push("CSS sem .rota-home #casca-home { display: block }");
+  if (!/\.rota-home\s+#casca-home\s*~\s*#root\s*\{[^}]*visibility:\s*hidden/.test(css))
+    faltas.push("CSS sem .rota-home #casca-home ~ #root { visibility: hidden }");
+  return faltas;
 }
 
 export function imagensDaCasca(casca) {
@@ -71,6 +85,12 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     if (!fs.existsSync(path.join(DIST, url))) throw new Error(`casca-home: ${url} não está no dist/ (URL do SSR diferente do build)`);
   }
   const indice = path.join(DIST, "index.html");
-  fs.writeFileSync(indice, inserirCasca(fs.readFileSync(indice, "utf8"), casca));
+  const final = inserirCasca(fs.readFileSync(indice, "utf8"), casca);
+  fs.writeFileSync(indice, final);
+  const folhas = [...final.matchAll(/<link rel="stylesheet"[^>]*href="\/([^"]+\.css)"/g)].map(([, f]) =>
+    fs.readFileSync(path.join(DIST, f), "utf8"),
+  );
+  const faltas = faltasNoDist(final, folhas.join("\n"));
+  if (faltas.length) throw new Error(`casca-home: o dist/ não fecha com a casca: ${faltas.join("; ")}`);
   console.log(`casca-home: hero no dist/index.html (${(casca.length / 1024).toFixed(1)} kB)`);
 }
