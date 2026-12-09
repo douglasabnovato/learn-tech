@@ -13,7 +13,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { conferirComposicao, cresceram, descrever } from "./orcamento-modulos.mjs";
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/* ORCAMENTO_RAIZ troca a pasta do projeto: só para o teste, que roda o script sobre um dist/ falso (orcamento-bundle.test.mjs). */
+const RAIZ = process.env.ORCAMENTO_RAIZ ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LIMITE_KB = Number(process.env.ORCAMENTO_JS_KB ?? 272);
 const META_KB = Number(process.env.ORCAMENTO_META_KB ?? 270);
 const COMPOSICAO = path.join(RAIZ, "relatorios", "orcamento", "entrada.json");
