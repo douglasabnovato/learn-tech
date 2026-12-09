@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { IMPORT_DE_ICONES, icones } from "../vite.config.js";
+import configDoSite, { IMPORT_DE_ICONES, icones } from "../vite.config.js";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const plugin = icones();
@@ -28,6 +28,19 @@ describe("icones-por-modulo (learn-tech#217)", () => {
     expect(code).toBe(
       'import { FaX } from "virtual:icone-react/fa6/FaX";\nimport { FaY as Seta } from "virtual:icone-react/fa6/FaY";\nimport { useState } from "react";',
     );
+  });
+
+  it("aceita a vírgula final e a quebra de linha dentro das chaves", () => {
+    const { code } = plugin.transform('import {\n  FaX,\n  FaY,\n} from "react-icons/fa";', "/proj/src/A.jsx");
+    expect(code).toBe('import { FaX } from "virtual:icone-react/fa/FaX";\nimport { FaY } from "virtual:icone-react/fa/FaY";');
+  });
+
+  it("o plugin está na config do build e roda antes do react (R19 da QA do #218, M8)", () => {
+    const nomes = configDoSite({ command: "build", mode: "production" })
+      .plugins.flat(Infinity)
+      .map((p) => p?.name);
+    expect(nomes).toContain("icones-por-modulo");
+    expect(icones().enforce).toBe("pre");
   });
 
   it("não mexe em arquivo sem react-icons, fora de src/ nem no react-icons/lib", () => {
