@@ -25,8 +25,10 @@ function projeto({ kb = 1, composicao } = {}) {
   return raiz;
 }
 
+/* O teto e a meta ficam fixos aqui (sev 1 da R19 do #211): um ORCAMENTO_JS_KB no ambiente mudaria o caso "acima do teto". */
 const rodar = (raiz) => {
-  const r = spawnSync(process.execPath, [SCRIPT], { env: { ...process.env, ORCAMENTO_RAIZ: raiz }, encoding: "utf8" });
+  const env = { ...process.env, ORCAMENTO_RAIZ: raiz, ORCAMENTO_JS_KB: "272", ORCAMENTO_META_KB: "270" };
+  const r = spawnSync(process.execPath, [SCRIPT], { env, encoding: "utf8" });
   return { status: r.status, saida: r.stdout + r.stderr };
 };
 
