@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import svgr from "vite-plugin-svgr";
 import { visualizer } from "rollup-plugin-visualizer";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 /* react-router 7: o "exports" do pacote aponta todas as condições para dist/development, e o build levava a versão de
@@ -31,7 +32,12 @@ const ROTAS = [
    no site (51) iam para 1 pedaço, e os fa (39) para outro, e quase toda rota baixava os 2 (22,5 kB gzip), mesmo
    usando 1 ícone. Este plugin troca `import { FaX, FaY as Z } from "react-icons/fa6"` do código do site por 1 import
    por ícone, e cada import vira um módulo virtual com a mesma função do pacote: o mesmo GenIcon e o mesmo SVG, então
-   nada muda na tela. Depois, cada ícone vai para o pedaço das rotas que o usam. Não traz dependência nova.
+   nada muda na tela. Não traz dependência nova.
+   Cada arquivo que importa recebe a sua cópia do ícone (`?de=` com o hash do caminho em src/), e o ícone vai no mesmo
+   pedaço de quem o usa. Com um módulo só por ícone, os ícones comuns a 2 rotas viravam pedaços próprios, e, com o
+   modulePreload desligado (abaixo), a troca de página só os pedia depois do pedaço da página: uma ida a mais à rede,
+   de 0,65 para 1,32 s em Home → Blogs no 3G rápido (R19 da Esp UX/UI no #218). A cópia custa cerca de 0,2 kB por
+   arquivo que repete o ícone.
    Se uma atualização do react-icons mudar o formato do arquivo, o build falha ao achar o ícone, que é o lado seguro. */
 const PREFIXO_ICONE = "\0icone-react/";
 const familiaDoIcone = (familia) => fileURLToPath(new URL(`./node_modules/react-icons/${familia}/index.mjs`, import.meta.url));
@@ -39,6 +45,18 @@ const familiaDoIcone = (familia) => fileURLToPath(new URL(`./node_modules/react-
 export const IMPORT_DE_ICONES = /import\s*\{([^}]*)\}\s*from\s*["']react-icons\/(?!lib["'])([a-z0-9]+)["'];?/g;
 // Só o código do site, em src/: nem node_modules nem este arquivo (o vitest usa esta config e transformaria o plugin).
 const DO_SITE = /[\\/]src[\\/][^?]*\.[jt]sx?(\?|$)/;
+// O dono da cópia: o caminho em src/, sem a pasta da máquina, para o build ser o mesmo em qualquer lugar.
+const donoDoIcone = (id) =>
+  createHash("sha1")
+    .update(
+      id
+        .split("?")[0]
+        .split(/[\\/]src[\\/]/)
+        .pop()
+        .replace(/\\/g, "/"),
+    )
+    .digest("hex")
+    .slice(0, 8);
 export const icones = () => {
   const familias = new Map();
   const fonte = (familia) => {
@@ -50,6 +68,7 @@ export const icones = () => {
     enforce: "pre",
     transform(codigo, id) {
       if (id.includes("node_modules") || !DO_SITE.test(id) || !codigo.includes("react-icons/")) return null;
+      const dono = donoDoIcone(id);
       const novo = codigo.replace(IMPORT_DE_ICONES, (_, nomes, familia) =>
         nomes
           .split(",")
@@ -57,7 +76,7 @@ export const icones = () => {
           .filter(Boolean)
           .map((n) => {
             const [nome] = n.split(/\s+as\s+/);
-            return `import { ${n} } from "virtual:icone-react/${familia}/${nome}";`;
+            return `import { ${n} } from "virtual:icone-react/${familia}/${nome}?de=${dono}";`;
           })
           .join("\n"),
       );
@@ -68,7 +87,7 @@ export const icones = () => {
     },
     load(id) {
       if (!id.startsWith(PREFIXO_ICONE)) return null;
-      const [familia, nome] = id.slice(PREFIXO_ICONE.length).split("/");
+      const [familia, nome] = id.slice(PREFIXO_ICONE.length).split("?")[0].split("/");
       const m = fonte(familia).match(new RegExp(String.raw`^export function ${nome} \(props\) \{\r?\n[\s\S]*?\r?\n\};`, "m"));
       if (!m) throw new Error(`icones-por-modulo: ${nome} não está em react-icons/${familia} (o formato do pacote mudou?)`);
       return `import { GenIcon } from "react-icons/lib";\n${m[0]}\n`;

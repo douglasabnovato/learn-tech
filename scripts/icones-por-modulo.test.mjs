@@ -3,6 +3,7 @@
    Os testes conferem que o plugin reescreve os imports, que o módulo de cada ícone é a mesma função do pacote (a tela
    não muda) e que todo import de react-icons do site tem a forma que o plugin reconhece: outra forma (import * as,
    default ou export ... from) passaria sem aviso e traria a família inteira de volta. */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,17 +23,35 @@ function fontes(pasta) {
 }
 
 describe("icones-por-modulo (learn-tech#217)", () => {
+  // A cópia de cada arquivo: o hash do caminho em src/ (R19 da Esp UX/UI no #218).
+  const dono = (rel) => createHash("sha1").update(rel).digest("hex").slice(0, 8);
+
   it("troca o import de uma família por 1 import por ícone, com o apelido", () => {
     const codigo = 'import { FaX, FaY as Seta } from "react-icons/fa6";\nimport { useState } from "react";';
     const { code } = plugin.transform(codigo, "/proj/src/A.jsx");
+    const d = dono("A.jsx");
     expect(code).toBe(
-      'import { FaX } from "virtual:icone-react/fa6/FaX";\nimport { FaY as Seta } from "virtual:icone-react/fa6/FaY";\nimport { useState } from "react";',
+      `import { FaX } from "virtual:icone-react/fa6/FaX?de=${d}";\nimport { FaY as Seta } from "virtual:icone-react/fa6/FaY?de=${d}";\nimport { useState } from "react";`,
     );
   });
 
   it("aceita a vírgula final e a quebra de linha dentro das chaves", () => {
     const { code } = plugin.transform('import {\n  FaX,\n  FaY,\n} from "react-icons/fa";', "/proj/src/A.jsx");
-    expect(code).toBe('import { FaX } from "virtual:icone-react/fa/FaX";\nimport { FaY } from "virtual:icone-react/fa/FaY";');
+    const d = dono("A.jsx");
+    expect(code).toBe(
+      `import { FaX } from "virtual:icone-react/fa/FaX?de=${d}";\nimport { FaY } from "virtual:icone-react/fa/FaY?de=${d}";`,
+    );
+  });
+
+  it("cada arquivo tem a sua cópia do ícone, que vai no pedaço dele, e o dono não depende da pasta da máquina", () => {
+    const de = (id) => plugin.transform('import { FaX } from "react-icons/fa6";', id).code.match(/\?de=(\w+)/)[1];
+    expect(de("/proj/src/pages/A.jsx")).not.toBe(de("/proj/src/pages/B.jsx"));
+    expect(de("/home/x/proj/src/pages/A.jsx")).toBe(de("C:\\Users\\y\\proj\\src\\pages\\A.jsx"));
+    expect(de("/proj/src/pages/A.jsx?v=1")).toBe(dono("pages/A.jsx"));
+    const a = plugin.resolveId(`virtual:icone-react/fa/FaCarCrash?de=${dono("a")}`);
+    const b = plugin.resolveId(`virtual:icone-react/fa/FaCarCrash?de=${dono("b")}`);
+    expect(a).not.toBe(b);
+    expect(plugin.load(a)).toBe(plugin.load(b));
   });
 
   it("o plugin está na config do build e roda antes do react (R19 da QA do #218, M8)", () => {
