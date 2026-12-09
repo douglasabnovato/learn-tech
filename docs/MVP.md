@@ -49,13 +49,16 @@ Os critérios 2, 5 e 9 têm uma issue só, no learntech-content, para os 5 repos
 - 10/11/2026: primeira tabela, depois do ciclo de acessibilidade e busca nos quatro sites.
 - 12/11/2026: reserva local com os campos de card da API ([#144](https://github.com/douglasabnovato/learn-tech/issues/144), fde059c na `developer-mvp-2026`). Comando: `npx vitest run`, 54 de 54; CI verde na run 43227906695. Sem API, a trilha de front-end passou de 59 h para 50 h, igual à API. Registro feito em 08/12/2026.
 - 08/12/2026: orçamento da entrada ([#152](https://github.com/douglasabnovato/learn-tech/issues/152)): o teto da CI caiu de 285 para 272 kB, e acima da meta (270 kB) ou do teto a mensagem diz qual módulo cresceu em relação a `scripts/orcamento-entrada-base.json`. O foco na troca de rota (#194) saiu da entrada: de 272,1 para 270,4 kB. Comandos: `npm run build && npm run orcamento` e `npm test` (132 de 132), em 08/12/2026.
-- 08/12/2026: o hero da home vai no HTML do build ([#207](https://github.com/douglasabnovato/learn-tech/pull/207), [#199](https://github.com/douglasabnovato/learn-tech/issues/199); a ponta 98834d8 na `developer-mvp-2026`):
+- 08/12/2026: o hero da home vai no HTML do build ([#207](https://github.com/douglasabnovato/learn-tech/pull/207), [#199](https://github.com/douglasabnovato/learn-tech/issues/199); o merge 98834d8 na `developer-mvp-2026`):
   - **Como funciona:** o `scripts/casca-home.mjs` grava uma casca estática do hero no `dist/index.html`. Ela sai quando o React monta o Hero ou quando uma página dá erro.
   - **Medido no `npm run preview` (celular), antes → depois:**
-    - LCP de 3,31 → 1,75 s, e performance de 69 → 88, com o throttling aplicado (`devtools`);
+    - LCP de 3,31 → 1,75 s, e performance de 67–71 → 85–88, com o throttling aplicado (`devtools`);
     - LCP de 2,07 → 0,77 s em 4G lento com CPU 4×;
+    - LCP simulado (Lantern, mediana de 5): 2,91 → 2,71 s, ainda acima da meta de 2,5 s. O Lantern conta no LCP todo
+      JS que começa antes da 1ª pintura, por isso melhora pouco. É esse o LCP que o Lighthouse e o PageSpeed dão na
+      produção;
     - CLS 0.
-  - **Falta:** confirmar na produção, depois da `main`.
+  - **Falta:** confirmar na produção, depois da `main`, olhando o LCP simulado e o de campo.
   - **No mesmo dia, também na `developer-mvp-2026`:**
     - o foco no h1 da tela "Algo não carregou" ([#208](https://github.com/douglasabnovato/learn-tech/pull/208));
     - o build SSR da casca deixou de gravar por cima a composição da entrada ([#209](https://github.com/douglasabnovato/learn-tech/pull/209));
