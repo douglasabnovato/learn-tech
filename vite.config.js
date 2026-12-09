@@ -26,6 +26,56 @@ const ROTAS = [
    para dizer qual módulo cresceu. Fica fora do dist/, então não vai para a publicação.
    Só no build do cliente: o build SSR da casca (scripts/casca-home.mjs, #207) usa esta mesma config e gravava por cima
    a composição do casca.mjs, e o orçamento perdia o "o que cresceu". */
+/* Um módulo por ícone do react-icons (learn-tech#217). O pacote entrega cada família num arquivo só
+   (react-icons/fa6/index.mjs), e o Rollup não divide um módulo entre pedaços. Por isso, todos os ícones fa6 usados
+   no site (51) iam para 1 pedaço, e os fa (39) para outro, e quase toda rota baixava os 2 (22,5 kB gzip), mesmo
+   usando 1 ícone. Este plugin troca `import { FaX, FaY as Z } from "react-icons/fa6"` do código do site por 1 import
+   por ícone, e cada import vira um módulo virtual com a mesma função do pacote: o mesmo GenIcon e o mesmo SVG, então
+   nada muda na tela. Depois, cada ícone vai para o pedaço das rotas que o usam. Não traz dependência nova.
+   Se uma atualização do react-icons mudar o formato do arquivo, o build falha ao achar o ícone, que é o lado seguro. */
+const PREFIXO_ICONE = "\0icone-react/";
+const familiaDoIcone = (familia) => fileURLToPath(new URL(`./node_modules/react-icons/${familia}/index.mjs`, import.meta.url));
+// Só as famílias de ícones: o react-icons/lib (GenIcon, IconContext) fica como está.
+export const IMPORT_DE_ICONES = /import\s*\{([^}]*)\}\s*from\s*["']react-icons\/(?!lib["'])([a-z0-9]+)["'];?/g;
+// Só o código do site, em src/: nem node_modules nem este arquivo (o vitest usa esta config e transformaria o plugin).
+const DO_SITE = /[\\/]src[\\/][^?]*\.[jt]sx?(\?|$)/;
+export const icones = () => {
+  const familias = new Map();
+  const fonte = (familia) => {
+    if (!familias.has(familia)) familias.set(familia, fs.readFileSync(familiaDoIcone(familia), "utf8"));
+    return familias.get(familia);
+  };
+  return {
+    name: "icones-por-modulo",
+    enforce: "pre",
+    transform(codigo, id) {
+      if (id.includes("node_modules") || !DO_SITE.test(id) || !codigo.includes("react-icons/")) return null;
+      const novo = codigo.replace(IMPORT_DE_ICONES, (_, nomes, familia) =>
+        nomes
+          .split(",")
+          .map((n) => n.trim())
+          .filter(Boolean)
+          .map((n) => {
+            const [nome] = n.split(/\s+as\s+/);
+            return `import { ${n} } from "virtual:icone-react/${familia}/${nome}";`;
+          })
+          .join("\n"),
+      );
+      return novo === codigo ? null : { code: novo, map: null };
+    },
+    resolveId(fonteId) {
+      return fonteId.startsWith("virtual:icone-react/") ? PREFIXO_ICONE + fonteId.slice("virtual:icone-react/".length) : null;
+    },
+    load(id) {
+      if (!id.startsWith(PREFIXO_ICONE)) return null;
+      const [familia, nome] = id.slice(PREFIXO_ICONE.length).split("/");
+      const m = fonte(familia).match(new RegExp(String.raw`^export function ${nome} \(props\) \{\r?\n[\s\S]*?\r?\n\};`, "m"));
+      if (!m) throw new Error(`icones-por-modulo: ${nome} não está em react-icons/${familia} (o formato do pacote mudou?)`);
+      return `import { GenIcon } from "react-icons/lib";\n${m[0]}\n`;
+    },
+  };
+};
+
 export const composicaoDaEntrada = () => ({
   name: "composicao-da-entrada",
   apply: (_, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
@@ -113,6 +163,7 @@ export default defineConfig(({ command }) => ({
     react(),
     tailwindcss(),
     svgr(),
+    icones(),
     preloadPorRota(),
     composicaoDaEntrada(),
     /* O relatório da composição dos pedaços só sob pedido (L2-08): `npm run analyze` (ANALYZE=1, só esse valor) gera o
