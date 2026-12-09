@@ -4,13 +4,14 @@
    - Meta: 270 kB. Acima dela, só um aviso. React, react-dom e o roteador já somam cerca de 266 kB, e o código próprio é ~5%.
    - Acima da meta ou do teto, a mensagem diz qual módulo cresceu em relação à base (scripts/orcamento-entrada-base.json),
      pela composição que o build grava em relatorios/orcamento/entrada.json (plugin composicao-da-entrada do vite.config.js).
+   - Sem a composição do mesmo build do dist/, falha sempre (sev 1 da R19 do Esp QA do #209).
    - A meta que o usuário sente é o LCP ≤ 2,5 s no celular, medido na produção (npm run ux:lcp no learntech-content).
    Uso: npm run build && npm run orcamento (ORCAMENTO_JS_KB e ORCAMENTO_META_KB mudam os valores).
    Depois de um corte ou de um aumento aceito: npm run orcamento -- --gravar-base, e o commit da base. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { cresceram, descrever } from "./orcamento-modulos.mjs";
+import { conferirComposicao, cresceram, descrever } from "./orcamento-modulos.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LIMITE_KB = Number(process.env.ORCAMENTO_JS_KB ?? 272);
@@ -26,25 +27,22 @@ if (!entrada) {
 }
 
 const lerJson = (arquivo) => (fs.existsSync(arquivo) ? JSON.parse(fs.readFileSync(arquivo, "utf8")) : null);
-const composicao = lerJson(COMPOSICAO);
-/* A composição só vale se for do mesmo build do dist/ (o mesmo arquivo de entrada). */
-const modulos = composicao && `/${composicao.arquivo}` === entrada ? composicao.modulos : null;
+/* A composição tem de ser do mesmo build do dist/. Se não for, falha sempre, e não só acima da meta: sem ela, o
+   "o que cresceu" sumiria calado (sev 1 da R19 do Esp QA do #209). */
+const { modulos, erro } = conferirComposicao(lerJson(COMPOSICAO), entrada);
+if (erro) {
+  console.error(`✖ orcamento: ${erro}`);
+  process.exit(1);
+}
 
 if (process.argv.includes("--gravar-base")) {
-  if (!modulos) {
-    console.error("✖ orcamento: sem relatorios/orcamento/entrada.json deste build (rode npm run build antes)");
-    process.exit(1);
-  }
   fs.writeFileSync(BASE, `${JSON.stringify(modulos, null, 2)}\n`);
   console.log(`✔ base gravada em scripts/orcamento-entrada-base.json (${Object.keys(modulos).length} módulos)`);
   process.exit(0);
 }
 
-/* Quem cresceu, para a mensagem: sem a composição deste build, diz como obter. */
-const detalhe = () =>
-  modulos
-    ? ["  o que cresceu em relação à base (tamanho antes do terser):", ...descrever(cresceram(modulos, lerJson(BASE)))]
-    : ["  (sem relatorios/orcamento/entrada.json deste build: rode npm run build antes, para ver qual módulo cresceu)"];
+/* Quem cresceu, para a mensagem. */
+const detalhe = () => ["  o que cresceu em relação à base (tamanho antes do terser):", ...descrever(cresceram(modulos, lerJson(BASE)))];
 
 const kb = fs.statSync(path.join(RAIZ, "dist", entrada.replace(/^\//, ""))).size / 1000;
 const resumo = `chunk inicial ${entrada}: ${kb.toFixed(1)} kB (meta ${META_KB} kB, teto ${LIMITE_KB} kB)`;

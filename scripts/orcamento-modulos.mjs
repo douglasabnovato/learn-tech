@@ -21,4 +21,22 @@ export function descrever(lista) {
   );
 }
 
+/* A composição tem de ser do mesmo build do dist/: o "arquivo" dela é o chunk de entrada do dist/index.html.
+   Sem isso, o "o que cresceu" some calado (sev 1 da R19 do Esp QA do #209): foi o que aconteceu quando o build SSR da
+   casca gravou por cima o entrada.json (#207). Devolve os módulos, ou o erro que faz o orçamento falhar. */
+export function conferirComposicao(composicao, entrada) {
+  if (!composicao) return { erro: "sem relatorios/orcamento/entrada.json (rode npm run build antes)" };
+  if (`/${composicao.arquivo}` !== entrada) {
+    return {
+      erro:
+        `relatorios/orcamento/entrada.json descreve ${composicao.arquivo}, e a entrada do dist/ é ${entrada.replace(/^\//, "")}: ` +
+        "outro build gravou por cima (um build SSR com o vite.config.js? veja o apply do plugin composicao-da-entrada)",
+    };
+  }
+  if (!composicao.modulos || Object.keys(composicao.modulos).length === 0) {
+    return { erro: "relatorios/orcamento/entrada.json sem módulos" };
+  }
+  return { modulos: composicao.modulos };
+}
+
 /* Fim de orcamento-modulos.mjs */
