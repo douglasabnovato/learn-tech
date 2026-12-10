@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import zlib from "node:zlib";
 import { afterEach, describe, expect, it } from "vitest";
 import { TETOS_POR_ROTA_KB, conferirTetos, medirRotas } from "./orcamento-rotas.mjs";
 
@@ -41,6 +42,26 @@ describe("medirRotas", () => {
     // Bytes aleatórios não encolhem no gzip: Blogs ~2 + 3 + 1 kB; o react da entrada (5 kB) fica fora.
     expect(rotas.Blogs.kb).toBeGreaterThan(6);
     expect(rotas.Blogs.kb).toBeLessThan(6.5);
+  });
+
+  it("tira do nome da rota o hash do Vite com hífen (Termos-B42-gT-8.js → Termos)", () => {
+    // O hash do Vite pode ter hífen, como no build real de 09/12 (R19 da QA do #219, mutante R9).
+    const raiz = dist({
+      "index-entrada.js": ['import("./Termos-B42-gT-8.js");import("./Programs-B5h-yypk.js");import("./Blogs-CaXVnEs1.js");'],
+      "Termos-B42-gT-8.js": [""],
+      "Programs-B5h-yypk.js": [""],
+      "Blogs-CaXVnEs1.js": [""],
+    });
+    expect(Object.keys(medirRotas(raiz).rotas).sort()).toEqual(["Blogs", "Programs", "Termos"]);
+  });
+
+  it("mede no gzip nível 9, o mesmo da medida dos tetos", () => {
+    // Um texto que encolhe, ao contrário dos bytes aleatórios: nele, o nível do gzip muda o tamanho (mutante R5).
+    const codigo = Array.from({ length: 4000 }, (_, i) => `const v${i}=${(i * 7919) % 1000};`).join("");
+    const raiz = dist({ "index-entrada.js": ['import("./Termos-cccccccc.js");'], "Termos-cccccccc.js": [codigo] });
+    const nivel = (n) => zlib.gzipSync(Buffer.from(codigo), { level: n }).length / 1000;
+    expect(nivel(1)).not.toBe(nivel(9));
+    expect(medirRotas(raiz).rotas.Termos.kb).toBe(nivel(9));
   });
 
   it("um pedaço importado e ausente no dist/ é erro, e não 0 kB", () => {
