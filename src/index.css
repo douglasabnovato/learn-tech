@@ -62,18 +62,19 @@ html {
 
 /* Link que abre em nova aba: um ↗ visível depois do texto, para quem enxerga (learntech-content#70, como no tools#73,
    no bootcamps#89 e no career#50). O leitor de tela ouve o "(abre em nova aba)" do sr-only, e o ícone não tem texto
-   (content vazio). A cor é a do texto do link (currentColor), então o contraste e o hover são os dele. A regra fica
-   no @layer base, abaixo dos utilitários do Tailwind: assim um ajuste por lugar, como o after:ms-0 dos botões, vale
-   (fora de camada, ela ganharia de qualquer utilitário). */
+   (o content é só um U+2060, sem texto). A cor é a do texto do link (currentColor), então o contraste e o hover são os
+   dele. A regra fica no @layer base, abaixo dos utilitários do Tailwind: assim um ajuste por lugar, como o
+   after:ms-0 dos botões, vale (fora de camada, ela ganharia de qualquer utilitário).
+   O ::after é inline, e o content é o U+2060 (word joiner), que cola o ↗ na última palavra: num texto longo a 360 px,
+   o ↗ não cai sozinho na linha de baixo, como fazia o inline-block (item 58, nota 1 da UX/UI no #221). Inline não
+   tem largura: o tamanho vem do padding (0,8em), e a máscara tem 0,8em fixos. Num flex (os botões), o ::after vira
+   bloco, e as classes after: dos botões dão o tamanho (after:px-0 after:w-[1em] after:h-[1em]). */
 @layer base {
   :where(a[target="_blank"])::after {
-    content: "";
-    display: inline-block;
+    content: "\2060";
     flex: none;
-    width: 0.8em;
-    height: 0.8em;
+    padding-inline: 0.4em;
     margin-inline-start: 0.3em;
-    vertical-align: -0.05em;
     background-color: currentColor;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E")
       center / contain no-repeat;

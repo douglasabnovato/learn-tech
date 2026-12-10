@@ -95,7 +95,8 @@ export const About = () => {
 
       {/* DESTAQUE — CONVITE AOS BOOTCAMPS */}
       <div className="w-full md:px-16 sm:px-10 px-4 md:pb-20 pb-14">
-        <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-[#00C853] p-10 md:p-14 text-center space-y-6">
+        {/* A 360 px, o p-6 deixa o botão em 1 linha, com o ↗ junto do texto (R19 da QA do #221). */}
+        <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-[#00C853] p-6 sm:p-10 md:p-14 text-center space-y-6">
           <p className="text-white/80 text-sm font-medium uppercase tracking-wide">Retrospectiva e o que vem a seguir</p>
           <h2 className="text-2xl md:text-3xl font-bold text-white leading-snug">
             {experiencias ? `${experiencias} experiências catalogadas` : "Experiências catalogadas"}
@@ -107,7 +108,7 @@ export const About = () => {
             href="https://bootcamps-dun.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-[#00C853] font-semibold py-3 px-8 rounded-full hover:bg-green-50 transition-colors duration-300 after:ms-0 after:h-[1em] after:w-[1em]"
+            className="inline-flex items-center gap-2 bg-white text-[#00C853] font-semibold py-3 px-8 rounded-full hover:bg-green-50 transition-colors duration-300 after:ms-0 after:px-0 after:h-[1em] after:w-[1em]"
           >
             Explorar os Bootcamps
             <span className="sr-only">(abre em nova aba)</span>
