@@ -50,6 +50,10 @@ describe("links que abrem em nova aba", () => {
     expect(regra).toMatch(/-webkit-mask:\s*url\("data:image\/svg\+xml/);
     // Sem isto, no alto contraste o fundo vira a cor da página e o ↗ some (sev 1 da R19 da QA do #221).
     expect(regra).toMatch(/forced-color-adjust:\s*none/);
+    // E, no alto contraste, a cor de link do sistema, a mesma do texto (nota 1 da R19 da UX/UI no #222).
+    expect(css).toMatch(
+      /@media \(forced-colors: active\)\s*\{\s*:where\(a\[target="_blank"\]\)::after\s*\{\s*background-color:\s*LinkText;/,
+    );
     // No @layer base, abaixo dos utilitários: o after:ms-0 dos botões só vale assim (R19 da UX/UI do #221).
     expect(css).toMatch(/@layer base\s*\{\s*:where\(a\[target="_blank"\]\)::after/);
   });

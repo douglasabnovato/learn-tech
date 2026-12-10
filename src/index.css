@@ -83,6 +83,14 @@ html {
     /* No alto contraste, o fundo seria trocado pela cor da página e o ícone sumiria. */
     forced-color-adjust: none;
   }
+  /* Com o forced-color-adjust: none, o currentColor fica com a cor do site, e não com a do sistema: no alto contraste
+     escuro, o ↗ some (neutral-700 sobre preto, ~2:1). Aqui ele usa a cor de link do sistema, a mesma do texto
+     (nota 1 da R19 da UX/UI no #222). */
+  @media (forced-colors: active) {
+    :where(a[target="_blank"])::after {
+      background-color: LinkText;
+    }
+  }
 }
 
 /* O título que recebe o foco na troca de rota (FocoNaTroca, learn-tech#194) não é um controle: fica sem anel. */
