@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import svgr from "vite-plugin-svgr";
 import { visualizer } from "rollup-plugin-visualizer";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 /* react-router 7: o "exports" do pacote aponta todas as condições para dist/development, e o build levava a versão de
@@ -19,6 +21,98 @@ const ROTAS = [
   { teste: String.raw`/^\/program\/[^/]+\/[^/]+$/.test(p)`, pagina: /pages[\\/]detail[\\/]Detail\.jsx$/i },
   { teste: String.raw`/^\/blog\/[^/]+$/.test(p)`, pagina: /pages[\\/]home[\\/]blog[\\/]BlogOne\.jsx$/i },
 ];
+
+/* Composição da entrada (learn-tech#152): grava relatorios/orcamento/entrada.json com o tamanho de cada módulo do
+   pedaço de entrada (renderedLength, depois do tree-shaking e antes do terser). O npm run orcamento lê esse arquivo
+   para dizer qual módulo cresceu. Fica fora do dist/, então não vai para a publicação.
+   Só no build do cliente: o build SSR da casca (scripts/casca-home.mjs, #207) usa esta mesma config e gravava por cima
+   a composição do casca.mjs, e o orçamento perdia o "o que cresceu". */
+/* Um módulo por ícone do react-icons (learn-tech#217). O pacote entrega cada família num arquivo só
+   (react-icons/fa6/index.mjs), e o Rollup não divide um módulo entre pedaços. Por isso, todos os ícones fa6 usados
+   no site (51) iam para 1 pedaço, e os fa (39) para outro, e quase toda rota baixava os 2 (22,5 kB gzip), mesmo
+   usando 1 ícone. Este plugin troca `import { FaX, FaY as Z } from "react-icons/fa6"` do código do site por 1 import
+   por ícone, e cada import vira um módulo virtual com a mesma função do pacote: o mesmo GenIcon e o mesmo SVG, então
+   nada muda na tela. Não traz dependência nova.
+   Cada arquivo que importa recebe a sua cópia do ícone (`?de=` com o hash do caminho em src/), e o ícone vai no mesmo
+   pedaço de quem o usa. Com um módulo só por ícone, os ícones comuns a 2 rotas viravam pedaços próprios, e, com o
+   modulePreload desligado (abaixo), a troca de página só os pedia depois do pedaço da página: uma ida a mais à rede,
+   de 0,65 para 1,32 s em Home → Blogs no 3G rápido (R19 da Esp UX/UI no #218). A cópia custa cerca de 0,2 kB por
+   arquivo que repete o ícone.
+   Se uma atualização do react-icons mudar o formato do arquivo, o build falha ao achar o ícone, que é o lado seguro. */
+const PREFIXO_ICONE = "\0icone-react/";
+const familiaDoIcone = (familia) => fileURLToPath(new URL(`./node_modules/react-icons/${familia}/index.mjs`, import.meta.url));
+// Só as famílias de ícones: o react-icons/lib (GenIcon, IconContext) fica como está.
+export const IMPORT_DE_ICONES = /import\s*\{([^}]*)\}\s*from\s*["']react-icons\/(?!lib["'])([a-z0-9]+)["'];?/g;
+// Só o código do site, em src/: nem node_modules nem este arquivo (o vitest usa esta config e transformaria o plugin).
+const DO_SITE = /[\\/]src[\\/][^?]*\.[jt]sx?(\?|$)/;
+// O dono da cópia: o caminho em src/, sem a pasta da máquina, para o build ser o mesmo em qualquer lugar.
+const donoDoIcone = (id) =>
+  createHash("sha1")
+    .update(
+      id
+        .split("?")[0]
+        .split(/[\\/]src[\\/]/)
+        .pop()
+        .replace(/\\/g, "/"),
+    )
+    .digest("hex")
+    .slice(0, 8);
+export const icones = () => {
+  const familias = new Map();
+  const fonte = (familia) => {
+    if (!familias.has(familia)) familias.set(familia, fs.readFileSync(familiaDoIcone(familia), "utf8"));
+    return familias.get(familia);
+  };
+  return {
+    name: "icones-por-modulo",
+    enforce: "pre",
+    transform(codigo, id) {
+      if (id.includes("node_modules") || !DO_SITE.test(id) || !codigo.includes("react-icons/")) return null;
+      const dono = donoDoIcone(id);
+      const novo = codigo.replace(IMPORT_DE_ICONES, (_, nomes, familia) =>
+        nomes
+          .split(",")
+          .map((n) => n.trim())
+          .filter(Boolean)
+          .map((n) => {
+            const [nome] = n.split(/\s+as\s+/);
+            return `import { ${n} } from "virtual:icone-react/${familia}/${nome}?de=${dono}";`;
+          })
+          .join("\n"),
+      );
+      return novo === codigo ? null : { code: novo, map: null };
+    },
+    resolveId(fonteId) {
+      return fonteId.startsWith("virtual:icone-react/") ? PREFIXO_ICONE + fonteId.slice("virtual:icone-react/".length) : null;
+    },
+    load(id) {
+      if (!id.startsWith(PREFIXO_ICONE)) return null;
+      const [familia, nome] = id.slice(PREFIXO_ICONE.length).split("?")[0].split("/");
+      const m = fonte(familia).match(new RegExp(String.raw`^export function ${nome} \(props\) \{\r?\n[\s\S]*?\r?\n\};`, "m"));
+      if (!m) throw new Error(`icones-por-modulo: ${nome} não está em react-icons/${familia} (o formato do pacote mudou?)`);
+      return `import { GenIcon } from "react-icons/lib";\n${m[0]}\n`;
+    },
+  };
+};
+
+export const composicaoDaEntrada = () => ({
+  name: "composicao-da-entrada",
+  apply: (_, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
+  writeBundle(_, bundle) {
+    const entrada = Object.values(bundle).find((c) => c.type === "chunk" && c.isEntry);
+    if (!entrada) return;
+    /* O CommonJS vira vários ids (o arquivo e os ?commonjs-...): somados pelo caminho, sem a query. */
+    const soma = new Map();
+    for (const [id, m] of Object.entries(entrada.modules)) {
+      const caminho = id.replace(/^\0/, "").replace(raizDoProjeto(), "").replace(/\\/g, "/").replace(/\?.*$/, "");
+      soma.set(caminho, (soma.get(caminho) ?? 0) + m.renderedLength);
+    }
+    const modulos = Object.fromEntries([...soma].filter(([, tamanho]) => tamanho > 0).sort((a, b) => b[1] - a[1]));
+    const pasta = new URL("./relatorios/orcamento/", import.meta.url);
+    fs.mkdirSync(pasta, { recursive: true });
+    fs.writeFileSync(new URL("entrada.json", pasta), `${JSON.stringify({ arquivo: entrada.fileName, modulos }, null, 1)}\n`);
+  },
+});
 
 const preloadPorRota = () => ({
   name: "preload-por-rota",
@@ -37,10 +131,17 @@ const preloadPorRota = () => ({
         const modulos = [pagina.fileName, ...pagina.imports].filter((f) => !jaCarregados.has(f)).map((f) => "/" + f);
         let corpo = `m(${JSON.stringify(modulos)});`;
         if (r.hero) {
+          /* Só em "/" a casca da home (#casca-home, scripts/casca-home.mjs) aparece: o index.html serve todas as rotas. */
           const pq = asset("dev-4-480.webp");
           const gr = asset("dev-4-800.webp");
           if (!pq || !gr) throw new Error("preload-por-rota: imagens do hero não encontradas no bundle");
-          corpo += `var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSrcset="/${pq} 480w, /${gr} 800w";l.imageSizes="(min-width: 768px) 45vw, 92vw";document.head.appendChild(l);`;
+          /* Na home, os módulos da página só são pedidos quando a imagem do hero chega (ou em 3 s): com a banda do
+             celular, os ~15 modulepreload de prioridade alta atrasavam a imagem, que é o LCP da casca. Lighthouse móvel
+             com throttling aplicado, no preview: LCP de 3,30 s com os módulos junto, 1,76 s com eles depois (#199). */
+          corpo =
+            `document.documentElement.classList.add("rota-home");` +
+            `var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSrcset="/${pq} 480w, /${gr} 800w";l.imageSizes="(min-width: 768px) 45vw, 92vw";` +
+            `var feito=0,ir=function(){if(!feito){feito=1;m(${JSON.stringify(modulos)})}};l.onload=ir;l.onerror=ir;setTimeout(ir,3000);document.head.appendChild(l);`;
         }
         return `if(${r.teste}){${corpo}}`;
       });
@@ -49,11 +150,18 @@ const preloadPorRota = () => ({
          as rotas, para o ícone não chegar depois do texto "Learn TECH" (R19 do #170, nota 1). */
       const logo = asset("logo192.svg");
       if (!logo) throw new Error("preload-por-rota: logo192.svg não encontrado no bundle");
+      /* O FocoNaTroca saiu da entrada (#152), mas tem de estar montado antes da 1ª navegação: sem isso, num clique
+         antes de o pedaço chegar (150 ms no 4G, 430 ms no 3G lento), o foco ficava no body e o Voltar ia ao h1, e não
+         ao card (R19 do #203). O modulepreload o pede junto com a entrada, em todas as rotas. */
+      const foco = chunks.find((c) => /common[\\/]FocoNaTroca\.jsx$/i.test(c.facadeModuleId ?? ""));
+      if (!foco) throw new Error("preload-por-rota: pedaço do FocoNaTroca não encontrado");
+      const focoModulos = [foco.fileName, ...foco.imports].filter((f) => !jaCarregados.has(f));
       return {
         html,
         tags: [
           { tag: "script", children: script, injectTo: "head-prepend" },
           { tag: "link", attrs: { rel: "preload", as: "image", href: "/" + logo, type: "image/svg+xml" }, injectTo: "head" },
+          ...focoModulos.map((f) => ({ tag: "link", attrs: { rel: "modulepreload", href: "/" + f }, injectTo: "head" })),
         ],
       };
     },
@@ -74,7 +182,9 @@ export default defineConfig(({ command }) => ({
     react(),
     tailwindcss(),
     svgr(),
+    icones(),
     preloadPorRota(),
+    composicaoDaEntrada(),
     /* O relatório da composição dos pedaços só sob pedido (L2-08): `npm run analyze` (ANALYZE=1, só esse valor) gera o
        relatorios/bundle/stats.html, para ler, e o stats.json (raw-data), para o painel do bundle ler por máquina (#185).
        Os dois ficam fora do dist/, então nem uma publicação manual do dist/ os leva. O build padrão não gera nenhum. */

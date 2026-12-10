@@ -187,10 +187,10 @@ export const Recursos = () => {
             href="https://douglasabnovato.github.io/tools/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-[#0ad2ff] font-semibold py-3 px-8 rounded-full hover:bg-cyan-50 transition-colors duration-300"
+            className="inline-flex items-center gap-2 bg-white text-[#0ad2ff] font-semibold py-3 px-8 rounded-full hover:bg-cyan-50 transition-colors duration-300 after:ms-0 after:h-[1em] after:w-[1em]"
           >
             Explorar o Tools
-            <FaArrowRight />
+            <span className="sr-only">(abre em nova aba)</span>
           </a>
         </div>
       </div>

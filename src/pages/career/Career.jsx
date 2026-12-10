@@ -103,10 +103,10 @@ export const Carreiras = () => {
             href="https://douglasabnovato.github.io/career/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-orange-600 font-semibold py-3 px-8 rounded-full hover:bg-orange-50 transition-colors duration-300"
+            className="inline-flex items-center gap-2 bg-white text-orange-600 font-semibold py-3 px-8 rounded-full hover:bg-orange-50 transition-colors duration-300 after:ms-0 after:h-[1em] after:w-[1em]"
           >
             Explorar o Career
-            <FaArrowRight />
+            <span className="sr-only">(abre em nova aba)</span>
           </a>
         </div>
       </div>

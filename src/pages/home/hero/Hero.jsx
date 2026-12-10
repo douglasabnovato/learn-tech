@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import { IoMdPause, IoMdPlay } from "react-icons/io";
+import { tirarCasca } from "../../../components/common/casca";
 
 import Dev1P from "../../../assets/devs/dev-4-480.webp";
 import Dev1G from "../../../assets/devs/dev-4-800.webp";
@@ -44,6 +45,11 @@ export const Hero = () => {
   // null: segue a preferência do sistema; true/false: a pessoa escolheu pelo botão.
   const [pausadoPelaPessoa, setPausadoPelaPessoa] = useState(null);
   const rodando = pausadoPelaPessoa === null ? !prefereMenosMovimento : !pausadoPelaPessoa;
+
+  /* A casca da home (learn-tech#199) sai antes da 1ª pintura do hero de verdade: as duas nunca aparecem juntas. */
+  useLayoutEffect(() => {
+    tirarCasca();
+  }, []);
 
   useEffect(() => {
     if (!rodando) return undefined;

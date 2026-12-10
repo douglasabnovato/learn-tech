@@ -34,6 +34,56 @@ html {
   background-color: #555;
 }
 
+/* Casca da home (learn-tech#199): o HTML do hero gravado no build, para a imagem e o título aparecerem antes do JS.
+   Fica por cima do topo, sem empurrar o #root, e só em "/" (o script de rota do index.html põe a classe rota-home).
+   O Hero a remove ao montar, na mesma pintura em que entra no lugar dela. A navbar só aparece com o
+   React: ela está no #root, escondido enquanto a casca existe (antes da casca, nada aparecia antes do JS). */
+#casca-home {
+  display: none;
+}
+.rota-home #casca-home {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  background-color: var(--color-neutral-50);
+}
+/* O botão de pausa da casca não responde e, com menos movimento, viraria "play" na troca: fica oculto até o React
+   (R19 da Esp UX/UI do #207). Ele é absoluto, então sumir não mexe no layout. */
+#casca-home button[aria-label] {
+  visibility: hidden;
+}
+/* Enquanto a casca existe, o #root (navbar e o "Carregando..." do Suspense) monta escondido por baixo dela: a API de
+   CLS conta o deslocamento mesmo de quem está coberto (0,54 medido no preview). Quando o Hero remove a casca, o seletor
+   deixa de valer, e o #root aparece já com a home no lugar. */
+.rota-home #casca-home ~ #root {
+  visibility: hidden;
+}
+
+/* Link que abre em nova aba: um ↗ visível depois do texto, para quem enxerga (learntech-content#70, como no tools#73,
+   no bootcamps#89 e no career#50). O leitor de tela ouve o "(abre em nova aba)" do sr-only, e o ícone não tem texto
+   (content vazio). A cor é a do texto do link (currentColor), então o contraste e o hover são os dele. A regra fica
+   no @layer base, abaixo dos utilitários do Tailwind: assim um ajuste por lugar, como o after:ms-0 dos botões, vale
+   (fora de camada, ela ganharia de qualquer utilitário). */
+@layer base {
+  :where(a[target="_blank"])::after {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    margin-inline-start: 0.3em;
+    vertical-align: -0.05em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    /* No alto contraste, o fundo seria trocado pela cor da página e o ícone sumiria. */
+    forced-color-adjust: none;
+  }
+}
+
 /* O título que recebe o foco na troca de rota (FocoNaTroca, learn-tech#194) não é um controle: fica sem anel. */
 main h1[tabindex="-1"]:focus {
   outline: none;

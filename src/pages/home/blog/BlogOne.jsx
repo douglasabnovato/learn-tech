@@ -6,7 +6,7 @@ import { usePagina } from "../../../services/api";
 import { NotFound } from "../../error/not-found";
 import { Seo } from "../../../components/common/Seo";
 import { JsonLd } from "../../../components/common/JsonLd";
-import { artigoJsonLd } from "../../../services/dadosEstruturados";
+import { artigoJsonLd, dataPorExtenso } from "../../../services/dadosEstruturados";
 import { GaleriaFotos } from "../../../components/common/GaleriaFotos";
 import { useArtigo } from "../../../services/artigos";
 
@@ -30,13 +30,7 @@ export const BlogOne = () => {
   const outros = blogData.filter((p) => p.id !== post.id);
   const relatedPosts = [...outros.filter((p) => p.tag === post.tag), ...outros.filter((p) => p.tag !== post.tag)].slice(0, 3);
 
-  const formattedDate = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString("pt-BR", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-      })
-    : null;
+  const formattedDate = dataPorExtenso(post.publishedAt);
 
   return (
     <div className="w-full min-h-screen">
@@ -199,6 +193,7 @@ export const BlogOne = () => {
                   <li key={idx} className="text-xs text-neutral-500">
                     <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700 underline">
                       {source.label}
+                      <span className="sr-only">(abre em nova aba)</span>
                     </a>
                   </li>
                 ))}

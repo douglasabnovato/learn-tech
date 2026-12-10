@@ -27,6 +27,40 @@ function semVazios(objeto) {
   return Object.fromEntries(Object.entries(objeto).filter(([, v]) => v !== undefined && v !== null && v !== ""));
 }
 
+/* "2026-02-30" tem formato de data, mas o dia não existe: o new Date o levaria para 2 de março (R19 do #205). */
+function diaExiste(dia) {
+  const partes = dia.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!partes) return false;
+  const [, a, m, d] = partes.map(Number);
+  const data = new Date(Date.UTC(a, m - 1, d));
+  return data.getUTCFullYear() === a && data.getUTCMonth() === m - 1 && data.getUTCDate() === d;
+}
+
+/* Data só com o dia ("2026-10-28") vira data e hora com o fuso de Brasília, como o Rich Results Test pede (#131).
+   Data e hora com fuso fica como veio; com hora e sem fuso, ganha o de Brasília; o resto fica de fora (R19 do #205). */
+export function dataHoraIso(data) {
+  if (typeof data !== "string" || !diaExiste(data.slice(0, 10))) return undefined;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(data)) return `${data}T00:00:00-03:00`;
+  const comHora = data.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:\d{2})?$/);
+  if (!comHora) return undefined;
+  return comHora[2] ? data : `${comHora[1]}-03:00`;
+}
+
+/* "2026-10-28" -> "28 de outubro de 2026", no fuso de Brasília. Sem fuso, o new Date lia meia-noite UTC e a tela
+   mostrava 27 de outubro (R19 do #205). Data inválida fica de fora (null). */
+export function dataPorExtenso(data) {
+  const iso = dataHoraIso(data);
+  if (!iso) return null;
+  const instante = new Date(iso);
+  if (Number.isNaN(instante.getTime())) return null;
+  return instante.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "America/Sao_Paulo",
+  });
+}
+
 /* Artigo do blog: título até 110 caracteres, como pede o Google. Autor "Equipe ..." é organização. */
 export function artigoJsonLd(post) {
   const url = `${SITE_URL}/blog/${post.id}`;
@@ -37,9 +71,13 @@ export function artigoJsonLd(post) {
     headline: String(post.title ?? "").slice(0, 110),
     description: post.lead || post.excerpt,
     image: imagemAbsoluta(post.img),
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt || post.publishedAt,
-    author: { "@type": /^equipe\b/i.test(autor) || autor === "learnTECH" ? "Organization" : "Person", name: autor },
+    datePublished: dataHoraIso(post.publishedAt),
+    dateModified: dataHoraIso(post.updatedAt || post.publishedAt),
+    /* Autor organização ("Equipe ...") aponta para o site; pessoa fica sem url, porque a API não traz perfil. */
+    author:
+      /^equipe\b/i.test(autor) || autor === "learnTECH"
+        ? { "@type": "Organization", name: autor, url: SITE_URL }
+        : { "@type": "Person", name: autor },
     publisher: ORGANIZACAO,
     inLanguage: "pt-BR",
     mainEntityOfPage: url,
