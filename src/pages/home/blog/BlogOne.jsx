@@ -193,6 +193,7 @@ export const BlogOne = () => {
                   <li key={idx} className="text-xs text-neutral-500">
                     <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700 underline">
                       {source.label}
+                      <span className="sr-only">(abre em nova aba)</span>
                     </a>
                   </li>
                 ))}

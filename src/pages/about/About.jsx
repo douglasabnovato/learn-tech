@@ -110,7 +110,7 @@ export const About = () => {
             className="inline-flex items-center gap-2 bg-white text-[#00C853] font-semibold py-3 px-8 rounded-full hover:bg-green-50 transition-colors duration-300"
           >
             Explorar os Bootcamps
-            <FaArrowRight />
+            <span className="sr-only">(abre em nova aba)</span>
           </a>
         </div>
       </div>

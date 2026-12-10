@@ -3,7 +3,7 @@
    Os números vêm ao vivo do índice da API; sem API, o bloco de números não aparece. */
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaArrowUpRightFromSquare, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FaArrowRight, FaGithub, FaLinkedin } from "react-icons/fa6";
 import conhecaLocal from "../../constants/conhecaData";
 import { usePagina, useContagens } from "../../services/api";
 import { Seo } from "../../components/common/Seo";
@@ -20,7 +20,7 @@ const ICONE_SOCIAL = { GitHub: FaGithub, LinkedIn: FaLinkedin };
 
 const numero = (n) => (typeof n === "number" ? n.toLocaleString("pt-BR") : null);
 
-/* Link interno (rota do site) ou externo (outro site do ecossistema, em nova aba). */
+/* Link interno (rota do site) ou externo (outro site do ecossistema, em nova aba, com o aviso ao leitor de tela). */
 const Destino = ({ url, interno, className, children }) =>
   interno ? (
     <Link to={url} className={className}>
@@ -29,6 +29,7 @@ const Destino = ({ url, interno, className, children }) =>
   ) : (
     <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
+      <span className="sr-only">(abre em nova aba)</span>
     </a>
   );
 
@@ -113,8 +114,8 @@ export const Conheca = () => {
                     className={`inline-flex items-center gap-2 font-semibold ${cor.texto} hover:underline w-fit`}
                   >
                     Abrir o {p.nome}
-                    {p.interno ? <FaArrowRight aria-hidden="true" /> : <FaArrowUpRightFromSquare aria-hidden="true" className="text-sm" />}
-                    {!p.interno && <span className="sr-only">(abre em nova aba)</span>}
+                    {/* O ↗ do link externo vem do CSS (a[target="_blank"]::after), igual nos 4 sites (learntech-content#70). */}
+                    {p.interno && <FaArrowRight aria-hidden="true" />}{" "}
                   </Destino>
                 </div>
               </article>

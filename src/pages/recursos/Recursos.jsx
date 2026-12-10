@@ -190,7 +190,7 @@ export const Recursos = () => {
             className="inline-flex items-center gap-2 bg-white text-[#0ad2ff] font-semibold py-3 px-8 rounded-full hover:bg-cyan-50 transition-colors duration-300"
           >
             Explorar o Tools
-            <FaArrowRight />
+            <span className="sr-only">(abre em nova aba)</span>
           </a>
         </div>
       </div>

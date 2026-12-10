@@ -216,6 +216,7 @@ export const CategoriesAll = () => {
                           {i > 0 && " · "}
                           <a href={f.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-sky-800">
                             {f.label}
+                            <span className="sr-only">(abre em nova aba)</span>
                           </a>
                         </span>
                       ))}

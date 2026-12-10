@@ -209,6 +209,7 @@ export const Detail = () => {
                         {source.url && source.url !== "#" ? (
                           <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700 underline">
                             {source.label}
+                            <span className="sr-only">(abre em nova aba)</span>
                           </a>
                         ) : (
                           source.label

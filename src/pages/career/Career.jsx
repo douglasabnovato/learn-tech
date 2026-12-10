@@ -106,7 +106,7 @@ export const Carreiras = () => {
             className="inline-flex items-center gap-2 bg-white text-orange-600 font-semibold py-3 px-8 rounded-full hover:bg-orange-50 transition-colors duration-300"
           >
             Explorar o Career
-            <FaArrowRight />
+            <span className="sr-only">(abre em nova aba)</span>
           </a>
         </div>
       </div>
