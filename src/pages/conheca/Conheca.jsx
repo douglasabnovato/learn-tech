@@ -111,11 +111,12 @@ export const Conheca = () => {
                   <Destino
                     url={p.url}
                     interno={p.interno}
-                    className={`inline-flex items-center gap-2 font-semibold ${cor.texto} hover:underline w-fit`}
+                    className={`inline-flex items-center gap-2 font-semibold ${cor.texto} hover:underline w-fit after:ms-0 after:h-[1em] after:w-[1em]`}
                   >
                     Abrir o {p.nome}
-                    {/* O ↗ do link externo vem do CSS (a[target="_blank"]::after), igual nos 4 sites (learntech-content#70). */}
-                    {p.interno && <FaArrowRight aria-hidden="true" />}{" "}
+                    {/* O ↗ do link externo vem do CSS (a[target="_blank"]::after), igual nos 4 sites (learntech-content#70).
+                        Nos botões, o gap-2 já separa o ícone: o ↗ vem sem margem e com 1em, o tamanho da seta antiga. */}
+                    {p.interno && <FaArrowRight aria-hidden="true" />}
                   </Destino>
                 </div>
               </article>

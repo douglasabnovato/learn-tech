@@ -32,6 +32,10 @@ describe("links que abrem em nova aba", () => {
     expect(regra).toMatch(/(^|\s)mask:\s*url\("data:image\/svg\+xml/);
     expect(regra).toMatch(/-webkit-mask:\s*url\("data:image\/svg\+xml/);
     expect(regra).toMatch(/width:\s*0\.8em/);
+    // Sem isto, no alto contraste o fundo vira a cor da página e o ↗ some (sev 1 da R19 da QA do #221).
+    expect(regra).toMatch(/forced-color-adjust:\s*none/);
+    // No @layer base, abaixo dos utilitários: o after:ms-0 dos botões só vale assim (R19 da UX/UI do #221).
+    expect(css).toMatch(/@layer base\s*\{\s*:where\(a\[target="_blank"\]\)::after/);
   });
 
   it("todo link com target=_blank tem o sr-only (abre em nova aba)", () => {
