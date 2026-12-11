@@ -170,12 +170,12 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
                   selectedAnswerIndex === index
                     ? finalized
                       ? isCorrect
-                        ? "border-green-500 bg-green-500/10 text-green-500"
-                        : "border-red-500 bg-red-500/10 text-red-500"
-                      : "border-sky-600 bg-sky-500/10 text-sky-600"
+                        ? "border-green-500 bg-green-500/10 text-green-800"
+                        : "border-red-500 bg-red-500/10 text-red-700"
+                      : "border-sky-600 bg-sky-500/10 text-sky-800"
                     : "border-neutral-200 text-neutral-600"
                 }
-                ${selectedAnswerIndex !== null && selectedAnswerIndex !== index ? "opacity-50 !cursor-not-allowed" : ""}
+                ${selectedAnswerIndex !== null && selectedAnswerIndex !== index ? "bg-white !text-neutral-500 !cursor-not-allowed" : ""}
                 `}
               >
                 <div className="w-full flex items-center justify-between">
