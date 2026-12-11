@@ -214,7 +214,7 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
             </button>
             {isQuizComplete ? (
               <button
-                className="md:w-fit w-1/2 bg-green-500 text-white py-2 px-4 rounded-lg shadow hover:bg-green-600 font-semibold"
+                className="md:w-fit w-1/2 bg-green-700 text-white py-2 px-4 rounded-lg shadow hover:bg-green-800 font-semibold"
                 onClick={handleRestart}
               >
                 🔄 Reiniciar Quiz
