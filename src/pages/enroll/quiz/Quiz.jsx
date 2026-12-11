@@ -132,16 +132,22 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
     }
   }, [focarResultado, finalized]);
 
+  /* Troca de pergunta com o estado já certo no mesmo render: sem isso, o reset do useEffect chegava 1 quadro depois, e a
+     pergunta nova aparecia com a escolha e o resultado da anterior (R19 da QA no #232). */
+  const irPara = (indice) => {
+    const guardada = answers[indice];
+    setSelectedAnswerIndex(guardada ? guardada.index : null);
+    setIsCorrect(guardada ? guardada.isCorrect : false);
+    setFinalized(Boolean(guardada));
+    setCurrentQuestion(indice);
+  };
+
   const handleNext = () => {
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-    }
+    if (currentQuestion < questions.length - 1) irPara(currentQuestion + 1);
   };
 
   const handlePrevious = () => {
-    if (currentQuestion > 0) {
-      setCurrentQuestion(currentQuestion - 1);
-    }
+    if (currentQuestion > 0) irPara(currentQuestion - 1);
   };
 
   const currentQ = questions[currentQuestion];
@@ -220,7 +226,7 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
           <div
             ref={resultadoRef}
             tabIndex={-1}
-            className="space-y-3 outline-none focus-visible:ring-2 focus-visible:ring-sky-700 rounded-lg"
+            className="space-y-3 outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-4 rounded-lg"
           >
             <p className={`text-sm font-semibold ${isCorrect ? "text-green-800" : "text-red-700"}`}>
               {isCorrect ? "Resposta certa." : "Resposta errada."}
