@@ -60,7 +60,6 @@ export function contraste(cor1, cor2) {
   return (a + 0.05) / (b + 0.05);
 }
 
-/* O className do <a> cujo texto é o nome do botão. */
 /* O className do <a> cujo texto é o nome do botão. Os comentários saem antes da busca, para um nome citado num
    comentário não apontar o lugar errado; e o nome tem de vir logo depois de um ">" (é o texto do link). */
 const semComentarios = (fonte) => fonte.replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
