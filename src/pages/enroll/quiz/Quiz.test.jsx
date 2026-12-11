@@ -6,6 +6,7 @@
  * - as opções ficam num `radiogroup` com nome, ligado à pergunta por `aria-labelledby`.
  * O Tab, o Espaço e a medida do anel (5,51:1 contra o fundo do quiz) foram conferidos no navegador, no PR.
  */
+import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Quiz } from "./Quiz";
@@ -65,5 +66,27 @@ describe("Quiz: as opções pelo teclado e pelo leitor de tela", () => {
     expect(grupo, "sem role=radiogroup").toBeDefined();
     expect(rotulo, "o radiogroup sem aria-labelledby").toBeTruthy();
     expect(titulo ?? "", "o aria-labelledby não aponta para a pergunta").toContain(PERGUNTAS[0].question);
+  });
+});
+
+/* learn-tech#231: escolher não responde; quem responde é o botão "Responder". O clique, as setas e o foco no resultado
+   pedem DOM e foram conferidos no navegador (quiz-responder-231.mjs, no PR); aqui fica o que o HTML e o código mostram. */
+describe("Quiz: o botão Responder", () => {
+  const html = renderToStaticMarkup(<Quiz questions={PERGUNTAS} storageKey="quiz:teste" />);
+
+  it("sem escolha, o Responder aparece, fica no Tab e diz que não age (aria-disabled, não disabled)", () => {
+    const botao = html.match(/<button\b([^>]*)>Responder<\/button>/)?.[1];
+    expect(botao, "sem o botão Responder").toBeDefined();
+    expect(botao).toMatch(/aria-disabled="true"/);
+    expect(botao).not.toMatch(/\bdisabled=""/);
+  });
+
+  it("antes de responder, não há resultado na tela", () => {
+    expect(html).not.toMatch(/Resposta (certa|errada)\./);
+  });
+
+  it("a escolha não dispara uma resposta com atraso (o setTimeout de 1 s saiu)", () => {
+    const fonte = fs.readFileSync(new URL("./Quiz.jsx", import.meta.url), "utf8");
+    expect(fonte).not.toMatch(/setTimeout\s*\(/);
   });
 });
