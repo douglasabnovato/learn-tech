@@ -61,19 +61,31 @@ export function contraste(cor1, cor2) {
 }
 
 /* O className do <a> cujo texto é o nome do botão. */
+/* O className do <a> cujo texto é o nome do botão. Os comentários saem antes da busca, para um nome citado num
+   comentário não apontar o lugar errado; e o nome tem de vir logo depois de um ">" (é o texto do link). */
+const semComentarios = (fonte) => fonte.replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
 function classesDoBotao({ arquivo, nome }) {
-  const fonte = fs.readFileSync(path.join(RAIZ, arquivo), "utf8");
-  const fim = fonte.indexOf(nome);
-  if (fim < 0) return null;
-  const inicio = fonte.lastIndexOf("<a", fim);
-  const classe = fonte.slice(inicio, fim).match(/className="([^"]+)"/);
+  const fonte = semComentarios(fs.readFileSync(path.join(RAIZ, arquivo), "utf8"));
+  const achado = fonte.match(new RegExp(`>\\s*${nome}`));
+  if (!achado) return null;
+  const inicio = fonte.lastIndexOf("<a", achado.index);
+  const classe = fonte.slice(inicio, achado.index).match(/className="([^"]+)"/);
   return classe ? classe[1].split(/\s+/) : null;
 }
+
+/* Só as classes de cor contam: text-balance, text-wrap, text-lg ou text-[15px] não são cor e ficam de fora.
+   Uma cor com opacidade (text-green-700/80) é cor, mas a conta não a trata: ela volta marcada para o teste falhar. */
+const ehCor = (valor) =>
+  valor === "white" || valor === "black" || /^\[#[0-9a-f]{3,6}\]$/i.test(valor) || TEMA.includes(`--color-${valor}:`);
 const cor = (classes, prefixo) => {
-  const achada = classes.find(
-    (c) => c.startsWith(prefixo) && !c.includes("/") && !/^(text|bg)-(xs|sm|base|lg|xl|\dxl|left|center|right)$/.test(c),
-  );
-  return achada?.slice(prefixo.length);
+  for (const c of classes) {
+    if (!c.startsWith(prefixo)) continue;
+    const valor = c.slice(prefixo.length);
+    const [base, alfa] = valor.split("/");
+    if (!ehCor(base)) continue;
+    return alfa === undefined ? base : { comOpacidade: c };
+  }
+  return undefined;
 };
 
 describe("contraste dos botões Explorar", () => {
@@ -91,7 +103,9 @@ describe("contraste dos botões Explorar", () => {
       fundo = cor(classes, "bg-"),
       fundoHover = cor(classes, "hover:bg-") ?? fundo,
       textoHover = cor(classes, "hover:text-") ?? texto;
-    expect(texto && fundo, `${botao.nome}: sem text-* ou bg-* no className`).toBeTruthy();
+    expect(texto && fundo, `${botao.nome}: sem text-* ou bg-* de cor no className`).toBeTruthy();
+    for (const c of [texto, fundo, fundoHover, textoHover])
+      expect(c?.comOpacidade, `${botao.nome}: ${c?.comOpacidade} tem opacidade, e a conta não a trata`).toBeUndefined();
 
     const repouso = contraste(resolverCor(texto), resolverCor(fundo));
     const hover = contraste(resolverCor(textoHover), resolverCor(fundoHover));
