@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { FaCheck, FaLightbulb } from "react-icons/fa";
 import { FaXmark } from "react-icons/fa6";
 import PropTypes from "prop-types";
@@ -37,6 +37,7 @@ const remover = (chave) => {
 };
 
 export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
+  const idPergunta = useId();
   const chaveRespostas = `${storageKey}:respostas`;
   const chaveHistorico = `${storageKey}:historico`;
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -145,20 +146,20 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
               Módulo {currentQ.moduleId}
             </span>
           )}
-          <h3 className="text-lg text-neutral-800 font-semibold">
+          <h3 id={idPergunta} className="text-lg text-neutral-800 font-semibold">
             {currentQuestion + 1} . {currentQ.question}
           </h3>
         </div>
 
-        {/** Opções */}
-        <div className="space-y-2">
+        {/** Opções: rádios de verdade, fora da vista (sr-only) mas no Tab e no leitor de tela (learn-tech#229) */}
+        <div role="radiogroup" aria-labelledby={idPergunta} className="space-y-2">
           {currentQ.options.map((option, index) => (
             <div key={index} className="flex items-center gap-2">
               <input
                 type="radio"
                 name="answer"
                 id={`option-${index}`}
-                className="hidden peer"
+                className="sr-only peer"
                 value={index}
                 checked={selectedAnswerIndex === index}
                 onChange={() => handleAnswerSelect(index, option.isCorrect)}
@@ -166,7 +167,7 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
               />
               <label
                 htmlFor={`option-${index}`}
-                className={`inline-flex items-center w-full border rounded-lg p-3 cursor-pointer ${
+                className={`inline-flex items-center w-full border rounded-lg p-3 cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-sky-700 peer-focus-visible:ring-offset-2 ${
                   selectedAnswerIndex === index
                     ? finalized
                       ? isCorrect
