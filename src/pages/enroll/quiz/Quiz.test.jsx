@@ -26,7 +26,11 @@ function ler(html) {
   const radios = [...html.matchAll(/<input\b([^>]*)>/g)]
     .map(([, a]) => a)
     .filter((a) => /type="radio"/.test(a))
-    .map((a) => ({ id: a.match(/\bid="([^"]*)"/)?.[1], classe: a.match(/class="([^"]*)"/)?.[1] ?? "" }));
+    .map((a) => ({
+      id: a.match(/\bid="([^"]*)"/)?.[1],
+      classe: a.match(/class="([^"]*)"/)?.[1] ?? "",
+      tabindex: a.match(/tabindex="([^"]*)"/i)?.[1],
+    }));
   const labels = [...html.matchAll(/<label\b([^>]*)>/g)].map(([, a]) => ({
     para: a.match(/\bfor="([^"]*)"/)?.[1],
     classe: a.match(/class="([^"]*)"/)?.[1] ?? "",
@@ -51,6 +55,9 @@ describe("Quiz: as opções pelo teclado e pelo leitor de tela", () => {
     const classes = radios[i].classe.split(/\s+/);
     expect(classes, `o rádio ${radios[i].id} tem "${radios[i].classe}"`).not.toContain("hidden");
     expect(classes).toContain("sr-only");
+    // R19 da QA no #230: o rádio tem de entrar no Tab e ser o "peer" que o anel do label segue.
+    expect(radios[i].tabindex, `o rádio ${radios[i].id} saiu do Tab`).not.toBe("-1");
+    expect(classes, "sem peer, o peer-focus-visible do label não acende").toContain("peer");
   });
 
   it("cada label mostra o foco do seu rádio", () => {
