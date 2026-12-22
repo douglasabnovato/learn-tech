@@ -41,6 +41,13 @@ const Inscricao = () => {
   // Módulos concluídos, módulo aberto e passos marcados, lembrados neste navegador (learn-tech#129).
   const [guardado, setGuardado] = useState(() => lerProgresso(programId));
   const andamentoRef = useRef(null);
+  const [recomecos, setRecomecos] = useState(0);
+
+  /* Depois do redesenho, e não no clique: a volta ao 1º módulo muda a altura da página, e no celular o andamento, que
+     fica abaixo das aulas, ia parar fora da tela com o foco nele (R19 da UX no #237). */
+  useEffect(() => {
+    if (recomecos > 0) andamentoRef.current?.focus();
+  }, [recomecos]);
 
   const { programa: program, carregando, indisponivel, tentarDeNovo } = usePrograma(programId);
 
@@ -90,7 +97,7 @@ const Inscricao = () => {
       return;
     limparProgresso(programId);
     setGuardado(PROGRESSO_VAZIO);
-    andamentoRef.current?.focus();
+    setRecomecos((n) => n + 1);
   };
 
   return (
@@ -131,6 +138,7 @@ const Inscricao = () => {
                     />
                   </div>
                 </div>
+                <p className="text-sm text-neutral-600">Salvo só neste navegador.</p>
                 {temProgresso(progresso) && (
                   <button
                     type="button"

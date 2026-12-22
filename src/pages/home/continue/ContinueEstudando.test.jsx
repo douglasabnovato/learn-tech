@@ -27,8 +27,18 @@ describe("Continue estudando", () => {
   it("leva ao último programa e mostra onde a pessoa parou", () => {
     const html = render({ "progresso:ultimo": { id: PROGRAMA.id }, [`progresso:${PROGRAMA.id}`]: { concluido: 0, ativo: 1, passos: {} } });
     expect(html).toContain(`href="/program/${PROGRAMA.categoryFilter}/${PROGRAMA.id}/enroll"`);
-    expect(html).toContain(`2º de ${PROGRAMA.modulesCount} módulos`);
-    expect(html).toContain(`${Math.round(100 / PROGRAMA.modulesCount)}% concluído`);
+    expect(html).toContain(`1 de ${PROGRAMA.modulesCount} módulos concluídos · ${Math.round(100 / PROGRAMA.modulesCount)}%`);
+    expect(html).toContain("Continuar");
+  });
+
+  it("conta os módulos concluídos, e não o módulo aberto; sem progresso, o convite é começar", () => {
+    const comProgresso = (p) => render({ "progresso:ultimo": { id: PROGRAMA.id }, [`progresso:${PROGRAMA.id}`]: p });
+    const aberto = comProgresso({ concluido: -1, ativo: 2, passos: {} });
+    expect(aberto).toContain(`0 de ${PROGRAMA.modulesCount} módulos concluídos · 0%`);
+    expect(aberto).toContain("Continuar");
+    const novo = comProgresso({});
+    expect(novo).toContain("Começar");
+    expect(novo).not.toContain("Continuar");
   });
 
   it("com tudo concluído, convida a rever", () => {

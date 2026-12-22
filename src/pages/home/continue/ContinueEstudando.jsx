@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa6";
 import { useProgramas } from "../../../services/conteudo";
-import { ajustarAosModulos, lerProgresso, lerUltimoPrograma, porcentagem } from "../../../services/progresso";
+import { ajustarAosModulos, lerProgresso, lerUltimoPrograma, porcentagem, temProgresso } from "../../../services/progresso";
 
 /* Atalho para o último programa aberto neste navegador (learn-tech#129). Quem nunca abriu um programa não vê nada.
    O localStorage é lido no 1º render, e não num efeito: o cartão já nasce no lugar e não empurra a página. */
@@ -16,8 +16,9 @@ export const ContinueEstudando = () => {
   if (!programa) return null;
 
   const total = programa.modulesCount ?? 0;
-  const { ativo, concluido } = ajustarAosModulos(progresso, total);
+  const { concluido } = ajustarAosModulos(progresso, total);
   const feito = porcentagem(concluido, total);
+  const acao = feito === 100 ? "Rever programa" : temProgresso(progresso) ? "Continuar" : "Começar";
   return (
     <section aria-labelledby="continue-estudando" className="w-full md:px-16 sm:px-10 px-4 space-y-4">
       <h2 id="continue-estudando" className="text-2xl font-bold text-neutral-800">
@@ -31,13 +32,12 @@ export const ContinueEstudando = () => {
           <span className="block text-xl font-bold text-neutral-800">{programa.title}</span>
           {total > 0 && (
             <span className="block text-base text-neutral-700">
-              {feito === 100 ? "Todos os módulos concluídos" : `${ativo + 1}º de ${total} módulos · ${feito}% concluído`}
+              {feito === 100 ? "Todos os módulos concluídos" : `${concluido + 1} de ${total} módulos concluídos · ${feito}%`}
             </span>
           )}
         </span>
         <span className="inline-flex items-center gap-2 text-sm font-semibold text-sky-800">
-          {feito === 100 ? "Rever programa" : "Continuar"}{" "}
-          <FaArrowRight aria-hidden="true" className="group-hover:translate-x-1 ease-in-out duration-300" />
+          {acao} <FaArrowRight aria-hidden="true" className="group-hover:translate-x-1 ease-in-out duration-300" />
         </span>
       </Link>
     </section>
