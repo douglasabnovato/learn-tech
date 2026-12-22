@@ -8,7 +8,7 @@
  */
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Quiz } from "./Quiz";
 
 const PERGUNTAS = [
@@ -95,5 +95,43 @@ describe("Quiz: o botão Responder", () => {
   it("a escolha não dispara uma resposta com atraso (o setTimeout de 1 s saiu)", () => {
     const fonte = fs.readFileSync(new URL("./Quiz.jsx", import.meta.url), "utf8");
     expect(fonte).not.toMatch(/setTimeout\s*\(/);
+  });
+});
+
+/* learn-tech#128: o que ficou guardado no navegador volta, e um dado estragado não derruba o quiz. */
+describe("Quiz: as respostas guardadas", () => {
+  const comGuardado = (guardado) => {
+    vi.stubGlobal("localStorage", { getItem: (chave) => guardado[chave] ?? null });
+    return renderToStaticMarkup(<Quiz questions={PERGUNTAS} storageKey="quiz:7" />);
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("com tudo respondido, o placar e o histórico voltam", () => {
+    const html = comGuardado({
+      "quiz:7:respostas": '{"0":{"index":0,"isCorrect":true}}',
+      "quiz:7:historico": '[{"id":1,"timestamp":"01/12/2026 às 10:00:00","score":0,"total":1}]',
+    });
+    expect(html).toContain("Quiz Concluído");
+    expect(html).toMatch(/Você acertou 1 de 1 quest/);
+    expect(html).toContain("0/1 pontos");
+  });
+
+  it("as respostas de outro programa não contam", () => {
+    expect(comGuardado({ "quiz:8:respostas": '{"0":{"index":0,"isCorrect":true}}' })).not.toContain("Quiz Concluído");
+  });
+
+  it.each(["{quebrado", '"texto"', '[{"index":0,"isCorrect":true}]', "null", "42"])(
+    "respostas estragadas (%s): o quiz abre do começo",
+    (bruto) => {
+      const html = comGuardado({ "quiz:7:respostas": bruto });
+      expect(html).toContain(PERGUNTAS[0].question);
+      expect(html).not.toContain("Quiz Concluído");
+    },
+  );
+
+  it("um histórico estragado não esconde o placar", () => {
+    const html = comGuardado({ "quiz:7:respostas": '{"0":{"index":0,"isCorrect":true}}', "quiz:7:historico": '{"nao":"lista"}' });
+    expect(html).toContain("Quiz Concluído");
+    expect(html).toContain("Nenhuma tentativa registrada");
   });
 });
