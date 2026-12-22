@@ -1,7 +1,6 @@
 // ModuleRenderer.jsx — renderiza qualquer módulo de qualquer programa a partir
 // de programsData.moduleContents. Substitui os antigos ModuleZero..ModuleFive.
 
-import { useState } from "react";
 import PropTypes from "prop-types";
 import {
   FaBolt,
@@ -53,18 +52,15 @@ const ICONES = {
 // Resolve o nome simbólico do ícone vindo do dado; cai num padrão se não existir.
 const iconeDe = (nome) => ICONES[nome] || FaTools;
 
-export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
-  const [feitos, setFeitos] = useState([]);
-
-  // Marca ou desmarca um passo do checklist.
-  const alternarPasso = (n) => setFeitos((antes) => (antes.includes(n) ? antes.filter((x) => x !== n) : [...antes, n]));
-
+export const ModuleRenderer = ({ modulo, ordem, onComplete, feitos: guardados = [], onAlternarPasso }) => {
   if (!modulo) {
     return <div className="w-full py-12 text-center text-neutral-500">Conteúdo deste módulo ainda não disponível.</div>;
   }
 
   const IconeCabecalho = iconeDe(modulo.icon);
   const passos = (modulo.sections || []).flatMap((s) => s.subsections || []);
+  // Só conta passo que ainda existe: o módulo pode ter mudado desde que o progresso foi guardado.
+  const feitos = guardados.filter((n) => passos.some((p) => p.number === n));
   const tudoFeito = passos.length > 0 && feitos.length === passos.length;
 
   return (
@@ -114,7 +110,7 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
                   }`}
                 >
                   <button
-                    onClick={() => alternarPasso(passo.number)}
+                    onClick={() => onAlternarPasso(passo.number)}
                     aria-label={
                       // O número visível entra no nome acessível (WCAG 2.5.3).
                       `Passo ${passo.number}: ${feito ? "marcar como pendente" : "marcar como concluído"}`
@@ -197,6 +193,8 @@ ModuleRenderer.propTypes = {
   modulo: PropTypes.object,
   ordem: PropTypes.number,
   onComplete: PropTypes.func,
+  feitos: PropTypes.arrayOf(PropTypes.number),
+  onAlternarPasso: PropTypes.func,
 };
 
 // Fim de ModuleRenderer.jsx
