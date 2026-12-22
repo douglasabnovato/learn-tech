@@ -2,7 +2,7 @@
 
 **Nível:** N3 (produto). Proposta do Claude em 10/11/2026; o autor confirma.
 **Resumo:** 8 de 12 aplicáveis atendidos (20/11/2026)
-**Finalizado:** não. Do código não falta nada: o LCP de laboratório ficou em 2,5 s ou menos nas 3 páginas em 21/12/2026. Falta do autor: ler o LCP de campo no Speed Insights, decidir a hipótese (#23, proposta escrita) e a ferramenta de medição (#24, recomendação escrita), e ligar os alertas do Dependabot.
+**Finalizado:** não. O LCP de laboratório está no limite da meta de 2,5 s (21/12/2026: mediana de 2,49 s no programa e de 2,47 s no artigo), e qualquer JS a mais nessas rotas pode passar dela. Falta do autor: ler o LCP de campo no Speed Insights, decidir a hipótese (#23, proposta escrita) e a ferramenta de medição (#24, recomendação escrita), e ligar os alertas do Dependabot.
 
 Régua: `engenharia/arquitetura/padroes.md`. "Atende" só com comando, data e resultado.
 
@@ -19,7 +19,7 @@ Programas de estudo em ordem, com comentário, prática e quiz, além de artigos
 | 4 | Escopo enxuto | Atende | Seção "Fora do MVP" abaixo, com as decisões do autor. |
 | 5 | Medição de uso | Não atende | Sem painel de visitas. A API registra só as identificações (D1). Recomendação pontuada das ferramentas gratuitas em 20/11/2026 ([medicao.md](https://github.com/douglasabnovato/learntech-content/blob/main/docs/estrategia/medicao.md)): Cloudflare Web Analytics. A escolha e a conta são do autor ([learntech-content#24](https://github.com/douglasabnovato/learntech-content/issues/24)). |
 | 6 | Falhas tratadas | Atende | `e2e/estados.spec.mjs` no learntech-content contra a produção em 20/11/2026, 2 rodadas sem falha: lista de programas e programa 1104 com a API lenta e fora do ar (cópia de reserva); reserva honesta com "Tentar de novo" coberta por `src/services/conteudo.test.js`. |
-| 7 | Desempenho aceitável | Parcial | Lighthouse móvel na produção (main 69ed27b) em 21/12/2026, mediana de 3 rodadas: home com LCP de 1,8 s, programa 2,49 s e artigo 2,47 s, contra 4,2 / 3,5 / 3,2 s em 19/11/2026. Performance de 98 a 100, CLS 0 e TBT de até 40 ms em todas as rodadas. O laboratório cumpre a meta de 2,5 s, mas com folga de 0,01 a 0,04 s no programa e no artigo. Segue Parcial porque a [#199](https://github.com/douglasabnovato/learn-tech/issues/199) pede também o LCP p75 de campo no celular (Speed Insights) em 2,5 s ou menos, e esse painel só o autor abre. As rodadas estão no Histórico. |
+| 7 | Desempenho aceitável | Parcial | Lighthouse móvel na produção (main 69ed27b) em 21/12/2026, mediana de 3 rodadas: home com LCP de 1,8 s, programa 2,49 s e artigo 2,47 s, contra 4,2 / 3,5 / 3,2 s em 19/11/2026. Performance de 98 a 100, CLS 0 e TBT de até 40 ms em todas as rodadas. Comando: `lighthouse` 13.6 pela API do Node, com o perfil móvel padrão. As medianas cumprem a meta de 2,5 s, mas com folga de só 0,01 s no programa e 0,03 s no artigo; numa segunda rodada, da QA, 1 das 3 medidas do programa deu 2,62 s. Segue Parcial porque a [#199](https://github.com/douglasabnovato/learn-tech/issues/199) pede também o LCP p75 de campo no celular (Speed Insights) em 2,5 s ou menos, e esse painel só o autor abre. As rodadas estão no Histórico. |
 | 8 | Acessibilidade básica | Atende | Produção, axe em 20/11/2026 (`npm run e2e`, projeto acessibilidade): 0 violações em home, programa e artigo. Lighthouse de acessibilidade de 99 a 100 na produção em 19/11/2026. |
 | 9 | Segurança e conformidade | Parcial | `package-lock.json` versionado desde o 1ac0020 ([learn-tech#127](https://github.com/douglasabnovato/learn-tech/issues/127)): a CI roda `npm ci`, e o `npm audit` deu 0 vulnerabilidades em 19/11/2026. Alertas do Dependabot desligados (`gh api .../dependabot/alerts` responde 403 em 10/11/2026; ligar é do autor). Sem segredo no código. Cabeçalhos de segurança no `vercel.json`. |
 | 10 | Entrega confiável | Atende | `gh api repos/douglasabnovato/learn-tech/rulesets` em 10/11/2026: ruleset "main protegida" ativo (check `verificar` obrigatório, sem force push, sem apagar a `main`). CI em todo push e PR. |
@@ -72,5 +72,6 @@ Os critérios 2, 5 e 9 têm uma issue só, no learntech-content, para os 5 repos
   | Programa (`/program/marketing-crm/1104`) | 2,49 / 2,46 / 2,49 s | 2,49 s | 98 / 98 / 98 | 0 |
   | Artigo (`/blog/bastidores-de-um-hackathon-de-comunidade`) | 2,47 / 2,46 / 2,47 s | 2,47 s | 98 / 98 / 98 | 0 |
 
+  - Segunda rodada, da QA, no mesmo dia (3 por página): medianas de 1,81 s na home, 2,47 s no programa (com 1 medida a 2,62 s) e 2,47 s no artigo.
   - Acessibilidade 99 na home e 100 nas outras; boas práticas e SEO 100 nas três.
   - No programa e no artigo, a fase que pesa é o atraso de renderização (cerca de 450 ms observados). Qualquer JS a mais nessas rotas pode passar da meta.
