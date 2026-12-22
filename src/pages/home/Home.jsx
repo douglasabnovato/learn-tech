@@ -17,10 +17,11 @@ export const Home = () => {
     <div className="space-y-16 w-full min-h-screen flex flex-col pb-16">
       <Seo caminho="/" />
       <Hero />
-      <div className="!-mt-16">
+      <ContinueEstudando />
+      {/* Os números colam no hero; com o "Continue estudando" (a section) no meio, o respiro volta (learn-tech#239). */}
+      <div className="!-mt-16 [section+&]:!mt-0">
         <Stats />
       </div>
-      <ContinueEstudando />
       <Category />
       <TrilhasHome />
       <Programs />

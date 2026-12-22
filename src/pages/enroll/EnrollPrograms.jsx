@@ -137,8 +137,8 @@ const Inscricao = () => {
                       style={{ width: `${progressPercentage}%` }}
                     />
                   </div>
+                  <p className="text-sm text-neutral-600">Salvo só neste navegador.</p>
                 </div>
-                <p className="text-sm text-neutral-600">Salvo só neste navegador.</p>
                 {temProgresso(progresso) && (
                   <button
                     type="button"
