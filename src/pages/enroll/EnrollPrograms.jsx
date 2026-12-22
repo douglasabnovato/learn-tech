@@ -18,6 +18,7 @@ import { usePrograma } from "../../services/conteudo";
 import {
   ajustarAosModulos,
   alternarPasso,
+  aoMudarEmOutraAba,
   concluirModulo,
   gravarProgresso,
   gravarUltimoPrograma,
@@ -40,6 +41,7 @@ const Inscricao = () => {
 
   // Módulos concluídos, módulo aberto e passos marcados, lembrados neste navegador (learn-tech#129).
   const [guardado, setGuardado] = useState(() => lerProgresso(programId));
+  useEffect(() => aoMudarEmOutraAba(programId, setGuardado), [programId]);
   const andamentoRef = useRef(null);
   const [recomecos, setRecomecos] = useState(0);
 
@@ -137,8 +139,8 @@ const Inscricao = () => {
                       style={{ width: `${progressPercentage}%` }}
                     />
                   </div>
+                  <p className="text-sm text-neutral-600">Salvo só neste navegador.</p>
                 </div>
-                <p className="text-sm text-neutral-600">Salvo só neste navegador.</p>
                 {temProgresso(progresso) && (
                   <button
                     type="button"
