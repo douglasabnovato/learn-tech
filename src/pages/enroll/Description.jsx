@@ -1,7 +1,15 @@
 import PropTypes from "prop-types";
 import { TabContent } from "./tabContent/TabContent";
 
-export const Description = ({ program, onCompleteModule, completedModuleIndex, activeModuleIndex, onSelectModule }) => {
+export const Description = ({
+  program,
+  onCompleteModule,
+  completedModuleIndex,
+  activeModuleIndex,
+  onSelectModule,
+  passosFeitos,
+  onAlternarPasso,
+}) => {
   const enrollDetails = program?.enrollDetails;
 
   if (!enrollDetails) {
@@ -78,6 +86,8 @@ export const Description = ({ program, onCompleteModule, completedModuleIndex, a
         completedModuleIndex={completedModuleIndex}
         activeIndex={activeModuleIndex}
         onChange={onSelectModule}
+        passosFeitos={passosFeitos}
+        onAlternarPasso={onAlternarPasso}
       />
     </div>
   );
@@ -91,4 +101,6 @@ Description.propTypes = {
   completedModuleIndex: PropTypes.number,
   activeModuleIndex: PropTypes.number,
   onSelectModule: PropTypes.func,
+  passosFeitos: PropTypes.object,
+  onAlternarPasso: PropTypes.func,
 };

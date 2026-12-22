@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 import { Tabs } from "../../../components/tabs/Tabs";
 import { ModuleRenderer } from "./ModuleRenderer";
 
-export const TabContent = ({ program, onCompleteModule, activeIndex, onChange }) => {
+export const TabContent = ({ program, onCompleteModule, activeIndex, onChange, passosFeitos = {}, onAlternarPasso }) => {
   const modulos = program?.modules || [];
   const conteudos = program?.moduleContents || [];
 
@@ -17,6 +17,8 @@ export const TabContent = ({ program, onCompleteModule, activeIndex, onChange })
         modulo={conteudos.find((c) => c.id === mod.id) || conteudos[index]}
         ordem={mod.id}
         onComplete={() => onCompleteModule(index)}
+        feitos={passosFeitos[mod.id]}
+        onAlternarPasso={(numero) => onAlternarPasso(mod.id, numero)}
       />
     ),
   }));
@@ -37,6 +39,8 @@ TabContent.propTypes = {
   onCompleteModule: PropTypes.func,
   activeIndex: PropTypes.number,
   onChange: PropTypes.func,
+  passosFeitos: PropTypes.object,
+  onAlternarPasso: PropTypes.func,
 };
 
 // Fim de TabContent.jsx

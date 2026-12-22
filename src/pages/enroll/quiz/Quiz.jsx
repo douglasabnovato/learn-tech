@@ -2,39 +2,7 @@ import { useState, useEffect, useId, useRef } from "react";
 import { FaCheck, FaLightbulb } from "react-icons/fa";
 import { FaXmark } from "react-icons/fa6";
 import PropTypes from "prop-types";
-
-// Leitura tolerante do armazenamento local: em navegação anônima ou com a
-// cota cheia o acesso lança, e o quiz precisa continuar funcionando sem ele.
-const ler = (chave, padrao) => {
-  try {
-    const bruto = localStorage.getItem(chave);
-    if (!bruto) return padrao;
-    const valor = JSON.parse(bruto);
-    // Dado de outra versão ou editado à mão: só aceita o mesmo formato do padrão.
-    if (Array.isArray(padrao)) return Array.isArray(valor) ? valor : padrao;
-    return valor && typeof valor === "object" && !Array.isArray(valor) ? valor : padrao;
-  } catch {
-    return padrao;
-  }
-};
-
-// Gravação tolerante: se o armazenamento falhar, a sessão segue sem persistir.
-const gravar = (chave, valor) => {
-  try {
-    localStorage.setItem(chave, JSON.stringify(valor));
-  } catch {
-    return;
-  }
-};
-
-// Remoção tolerante, pelo mesmo motivo.
-const remover = (chave) => {
-  try {
-    localStorage.removeItem(chave);
-  } catch {
-    return;
-  }
-};
+import { gravar, ler, remover } from "../../../services/armazenamento";
 
 export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
   const idPergunta = useId();

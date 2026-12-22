@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Hero } from "./hero/Hero";
 import { Stats } from "./stats/Stats";
+import { ContinueEstudando } from "./continue/ContinueEstudando";
 import { Category } from "./category/Category";
 import { Programs } from "./programs/Programs";
 import { QuickAccess } from "./quickaccess/QuickAccess";
@@ -19,6 +20,7 @@ export const Home = () => {
       <div className="!-mt-16">
         <Stats />
       </div>
+      <ContinueEstudando />
       <Category />
       <TrilhasHome />
       <Programs />

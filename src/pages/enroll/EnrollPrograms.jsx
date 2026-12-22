@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaCheck, FaPlay } from "react-icons/fa";
 import { useParams, Navigate } from "react-router-dom";
 
@@ -15,27 +15,47 @@ import { Seo } from "../../components/common/Seo";
 import { Quiz } from "./quiz/Quiz";
 
 import { usePrograma } from "../../services/conteudo";
+import {
+  ajustarAosModulos,
+  alternarPasso,
+  concluirModulo,
+  gravarProgresso,
+  gravarUltimoPrograma,
+  lerProgresso,
+  limparProgresso,
+  porcentagem,
+  PROGRESSO_VAZIO,
+  temProgresso,
+} from "../../services/progresso";
 
+/* A key por programa: sem ela, trocar de um programa para outro levaria o progresso do anterior junto. */
 export const EnrollPrograms = () => {
+  const { id } = useParams();
+  return <Inscricao key={id} />;
+};
+
+const Inscricao = () => {
   const { category, id } = useParams();
   const programId = Number(id);
 
-  // Estado para rastrear qual módulo foi completo (-1 = nenhum completo yet)
-  const [completedModuleIndex, setCompletedModuleIndex] = useState(-1);
+  // Módulos concluídos, módulo aberto e passos marcados, lembrados neste navegador (learn-tech#129).
+  const [guardado, setGuardado] = useState(() => lerProgresso(programId));
+  const andamentoRef = useRef(null);
+  const [recomecos, setRecomecos] = useState(0);
 
-  // Estado para rastrear qual módulo está sendo exibido na aba (corrige o link morto)
-  const [activeModuleIndex, setActiveModuleIndex] = useState(0);
-
-  // Handler para quando usuário clica botão ao final de um módulo
-  const handleCompleteModule = (moduleIndex) => {
-    if (moduleIndex > completedModuleIndex) {
-      setCompletedModuleIndex(moduleIndex);
-    }
-    // Avança automaticamente para a aba do próximo módulo
-    setActiveModuleIndex(moduleIndex + 1);
-  };
+  /* Depois do redesenho, e não no clique: a volta ao 1º módulo muda a altura da página, e no celular o andamento, que
+     fica abaixo das aulas, ia parar fora da tela com o foco nele (R19 da UX no #237). */
+  useEffect(() => {
+    if (recomecos > 0) andamentoRef.current?.focus();
+  }, [recomecos]);
 
   const { programa: program, carregando, indisponivel, tentarDeNovo } = usePrograma(programId);
+
+  // Só um programa com aulas na tela vira o "Continue estudando" da home.
+  const temAulas = program?.moduleContents?.length > 0;
+  useEffect(() => {
+    if (temAulas) gravarUltimoPrograma(programId);
+  }, [temAulas, programId]);
 
   /* min-h-screen, como o Detail (#190): com 60vh, o rodapé subia a 60% da tela e descia quando as aulas chegavam
      (CLS de 0,400 na inscrição, learn-tech#192). */
@@ -61,7 +81,24 @@ export const EnrollPrograms = () => {
   // Cálculo de progresso agora usa a quantidade real de módulos deste programa,
   // não o número 6 cravado — funciona para qualquer curso, com qualquer contagem.
   const totalModules = program.modules?.length || 1;
-  const progressPercentage = Math.round(((completedModuleIndex + 1) / totalModules) * 100);
+  const progresso = ajustarAosModulos(guardado, totalModules);
+  const { concluido: completedModuleIndex, ativo: activeModuleIndex } = progresso;
+  const progressPercentage = porcentagem(completedModuleIndex, totalModules);
+
+  const salvar = (novo) => {
+    setGuardado(novo);
+    gravarProgresso(programId, novo);
+  };
+  const abrirModulo = (indice) => salvar({ ...progresso, ativo: indice });
+
+  /* O botão some depois de recomeçar, então o foco vai ao andamento, que já diz 0%. O quiz tem o próprio "Reiniciar". */
+  const recomecar = () => {
+    if (!window.confirm("Recomeçar o programa? Os módulos concluídos e os passos marcados serão apagados. As respostas do quiz ficam."))
+      return;
+    limparProgresso(programId);
+    setGuardado(PROGRESSO_VAZIO);
+    setRecomecos((n) => n + 1);
+  };
 
   return (
     <div className="w-full min-h-screen flex-col space-y-16 pb-16">
@@ -73,17 +110,23 @@ export const EnrollPrograms = () => {
             {program.video && <VideoPlayer src={program.video} poster={program.videoPoster} />}
             <Description
               program={program}
-              onCompleteModule={handleCompleteModule}
+              onCompleteModule={(indice) => salvar(concluirModulo(progresso, indice, totalModules))}
               completedModuleIndex={completedModuleIndex}
               activeModuleIndex={activeModuleIndex}
-              onSelectModule={setActiveModuleIndex}
+              onSelectModule={abrirModulo}
+              passosFeitos={progresso.passos}
+              onAlternarPasso={(modulo, numero) => salvar(alternarPasso(progresso, modulo, numero))}
             />
           </div>
           <div className="w-full md:col-span-2 col-span-5 space-y-8 sticky top-28">
             <div className="w-full border border-neutral-300 md:p-4 p-3 rounded-xl space-y-8">
               <div className="space-y-2">
                 <h5 className="text-base text-neutral-600 font-medium">Seu progresso no curso</h5>
-                <div className="w-full bg-indigo-500/5 border border-indigo-200 rounded-xl p-4 space-y-2">
+                <div
+                  ref={andamentoRef}
+                  tabIndex={-1}
+                  className="w-full bg-indigo-500/5 border border-indigo-200 rounded-xl p-4 space-y-2 outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
+                >
                   <div className="w-full flex items-center justify-between">
                     <p className="text-sm text-neutral-600 font-medium">Andamento</p>
                     <p className="text-sm text-neutral-600 font-medium">{progressPercentage}% concluído</p>
@@ -95,6 +138,16 @@ export const EnrollPrograms = () => {
                     />
                   </div>
                 </div>
+                <p className="text-sm text-neutral-600">Salvo só neste navegador.</p>
+                {temProgresso(progresso) && (
+                  <button
+                    type="button"
+                    onClick={recomecar}
+                    className="min-h-11 px-1 text-sm font-semibold text-sky-800 underline underline-offset-4 rounded-lg cursor-pointer hover:text-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+                  >
+                    Recomeçar programa
+                  </button>
+                )}
               </div>
               <div className="space-y-4">
                 <h5 className="text-base text-neutral-600 font-medium">{program.curriculum || "Conteúdo do Treinamento"}</h5>
@@ -113,7 +166,7 @@ export const EnrollPrograms = () => {
                         <button
                           key={mod.id}
                           type="button"
-                          onClick={() => setActiveModuleIndex(index)}
+                          onClick={() => abrirModulo(index)}
                           className={`w-full flex items-center justify-between gap-3 p-3 rounded-lg ease-in-out duration-300 text-left ${
                             isActive
                               ? "bg-indigo-500/10 ring-1 ring-indigo-300"
