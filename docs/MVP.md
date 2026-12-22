@@ -2,7 +2,7 @@
 
 **Nível:** N3 (produto). Proposta do Claude em 10/11/2026; o autor confirma.
 **Resumo:** 8 de 12 aplicáveis atendidos (20/11/2026)
-**Finalizado:** não. Falta do código: LCP no celular abaixo de 2,5 s. Falta do autor: decidir a hipótese (#23, proposta escrita) e a ferramenta de medição (#24, recomendação escrita), e ligar os alertas do Dependabot.
+**Finalizado:** não. Do código não falta nada: o LCP de laboratório ficou em 2,5 s ou menos nas 3 páginas em 21/12/2026. Falta do autor: ler o LCP de campo no Speed Insights, decidir a hipótese (#23, proposta escrita) e a ferramenta de medição (#24, recomendação escrita), e ligar os alertas do Dependabot.
 
 Régua: `engenharia/arquitetura/padroes.md`. "Atende" só com comando, data e resultado.
 
@@ -19,7 +19,7 @@ Programas de estudo em ordem, com comentário, prática e quiz, além de artigos
 | 4 | Escopo enxuto | Atende | Seção "Fora do MVP" abaixo, com as decisões do autor. |
 | 5 | Medição de uso | Não atende | Sem painel de visitas. A API registra só as identificações (D1). Recomendação pontuada das ferramentas gratuitas em 20/11/2026 ([medicao.md](https://github.com/douglasabnovato/learntech-content/blob/main/docs/estrategia/medicao.md)): Cloudflare Web Analytics. A escolha e a conta são do autor ([learntech-content#24](https://github.com/douglasabnovato/learntech-content/issues/24)). |
 | 6 | Falhas tratadas | Atende | `e2e/estados.spec.mjs` no learntech-content contra a produção em 20/11/2026, 2 rodadas sem falha: lista de programas e programa 1104 com a API lenta e fora do ar (cópia de reserva); reserva honesta com "Tentar de novo" coberta por `src/services/conteudo.test.js`. |
-| 7 | Desempenho aceitável | Parcial | `npm run ux:lighthouse` (móvel) contra a produção em 19/11/2026, depois da `main`: home 85, programa 91 e artigo 93 de performance; CLS 0 e TBT de até 40 ms nas três. O LCP ainda passa da meta de 2,5 s (4,2 / 3,5 / 3,2 s), porque a imagem principal espera o JavaScript. CLS no celular com rede lenta (`e2e/estabilidade.spec.mjs`, 20/11/2026): 0 / 0,022 / 0, e a learn-tech#142 pode fechar. Correções na `developer-mvp-2026` em 20/11/2026 (Decisão LIDER D19): pré-carregamento por rota no `index.html`, imagens do hero quadradas em 480 e 800 px e fundo do banner de 11520 px trocado por `<img>` com `srcset` (1 a 7 kB). `npm run ux:lcp` no `npm run preview` (celular, cache frio, mediana de 3), antes → depois: home 3,8 → 3,5 s, programa 3,6 → 2,7 s, artigo 3,6 → 3,2 s. Depois, com o blog dividido (Decisão LIDER D20: `blogData.js` só com cards e lide, de 95,6 para 11,3 kB gzip, e o corpo de cada artigo sob demanda): home 3,0 s e artigo 2,9 s. Falta confirmar na produção. O que ainda pesa: a fonte Inter (decisão de design do autor). |
+| 7 | Desempenho aceitável | Parcial | Lighthouse móvel na produção (main 69ed27b) em 21/12/2026, mediana de 3 rodadas: home com LCP de 1,8 s, programa 2,49 s e artigo 2,47 s, contra 4,2 / 3,5 / 3,2 s em 19/11/2026. Performance de 98 a 100, CLS 0 e TBT de até 40 ms em todas as rodadas. O laboratório cumpre a meta de 2,5 s, mas com folga de 0,01 a 0,04 s no programa e no artigo. Segue Parcial porque a [#199](https://github.com/douglasabnovato/learn-tech/issues/199) pede também o LCP p75 de campo no celular (Speed Insights) em 2,5 s ou menos, e esse painel só o autor abre. As rodadas estão no Histórico. |
 | 8 | Acessibilidade básica | Atende | Produção, axe em 20/11/2026 (`npm run e2e`, projeto acessibilidade): 0 violações em home, programa e artigo. Lighthouse de acessibilidade de 99 a 100 na produção em 19/11/2026. |
 | 9 | Segurança e conformidade | Parcial | `package-lock.json` versionado desde o 1ac0020 ([learn-tech#127](https://github.com/douglasabnovato/learn-tech/issues/127)): a CI roda `npm ci`, e o `npm audit` deu 0 vulnerabilidades em 19/11/2026. Alertas do Dependabot desligados (`gh api .../dependabot/alerts` responde 403 em 10/11/2026; ligar é do autor). Sem segredo no código. Cabeçalhos de segurança no `vercel.json`. |
 | 10 | Entrega confiável | Atende | `gh api repos/douglasabnovato/learn-tech/rulesets` em 10/11/2026: ruleset "main protegida" ativo (check `verificar` obrigatório, sem force push, sem apagar a `main`). CI em todo push e PR. |
@@ -38,7 +38,7 @@ Plano do método de evolução sem o autor (04/12/2026): o LearnTech está em 66
 
 | # | Critério | Situação | Issue | Próximo passo | De quem |
 |---|---|---|---|---|---|
-| 7 | Desempenho aceitável | Parcial | [#199](https://github.com/douglasabnovato/learn-tech/issues/199) | O HTML do hero da home já vai no build (#207, na `developer-mvp-2026` desde 08/12/2026; ver o Histórico). Depois da janela que leva a `developer-mvp-2026` para a `main`: Lighthouse móvel na produção e LCP de campo 1 semana antes e depois. | Claude, depois do deploy |
+| 7 | Desempenho aceitável | Parcial | [#199](https://github.com/douglasabnovato/learn-tech/issues/199) | O laboratório já cumpre a meta (21/12/2026). Falta ler o LCP p75 no celular no Speed Insights da Vercel: com 2,5 s ou menos, o critério vira Atende. | Autor |
 | 2 | Hipótese a validar | Não atende | [learntech-content#23](https://github.com/douglasabnovato/learntech-content/issues/23) | Decidir a hipótese a partir da proposta escrita. | Autor |
 | 5 | Medição de uso | Não atende | [learntech-content#24](https://github.com/douglasabnovato/learntech-content/issues/24) | Escolher a ferramenta e criar a conta. | Autor |
 | 9 | Segurança e conformidade | Parcial | [learntech-content#27](https://github.com/douglasabnovato/learntech-content/issues/27) | Ligar os alertas do Dependabot. | Autor |
@@ -64,3 +64,13 @@ Os critérios 2, 5 e 9 têm uma issue só, no learntech-content, para os 5 repos
     - o build SSR da casca deixou de gravar por cima a composição da entrada ([#209](https://github.com/douglasabnovato/learn-tech/pull/209));
     - o orçamento falha com uma composição de outro build ([#210](https://github.com/douglasabnovato/learn-tech/pull/210) a [#212](https://github.com/douglasabnovato/learn-tech/pull/212)).
   - **Entrada:** 270,9 kB (meta 270, teto 272). Comandos: `npm run build && npm run orcamento` e `npm test` (188 de 188), em 09/12/2026.
+- 21/12/2026: critério 7 medido na produção, com a casca do hero (#207) no ar desde 10/12/2026. Lighthouse 13 móvel, 1ª visita, 3 rodadas em série por página:
+
+  | Página | LCP das 3 rodadas | Mediana | Performance | CLS |
+  |---|---|---|---|---|
+  | Home (`/`) | 1,62 / 2,12 / 1,82 s | 1,82 s | 100 / 99 / 100 | 0 |
+  | Programa (`/program/marketing-crm/1104`) | 2,49 / 2,46 / 2,49 s | 2,49 s | 98 / 98 / 98 | 0 |
+  | Artigo (`/blog/bastidores-de-um-hackathon-de-comunidade`) | 2,47 / 2,46 / 2,47 s | 2,47 s | 98 / 98 / 98 | 0 |
+
+  - Acessibilidade 99 na home e 100 nas outras; boas práticas e SEO 100 nas três.
+  - No programa e no artigo, a fase que pesa é o atraso de renderização (cerca de 450 ms observados). Qualquer JS a mais nessas rotas pode passar da meta.
