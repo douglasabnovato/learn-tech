@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ajustarAosModulos,
   alternarPasso,
+  aoMudarEmOutraAba,
   concluirModulo,
   gravarProgresso,
   gravarUltimoPrograma,
@@ -94,6 +95,26 @@ describe("progresso do programa", () => {
     dados.set("quiz:7:respostas", "{}");
     limparProgresso(7);
     expect([...dados.keys()].sort()).toEqual(["progresso:8", "quiz:7:respostas"]);
+  });
+
+  it("avisa quando outra aba muda este programa ou limpa tudo, e para de ouvir ao sair", () => {
+    const janela = new EventTarget();
+    vi.stubGlobal("window", janela);
+    const avisar = vi.fn();
+    const mudar = (key) => janela.dispatchEvent(Object.assign(new Event("storage"), { key }));
+    const parar = aoMudarEmOutraAba(7, avisar);
+    gravarProgresso(7, { concluido: 1, ativo: 2, passos: {} });
+    mudar("progresso:70");
+    mudar("quiz:7:respostas");
+    expect(avisar).not.toHaveBeenCalled();
+    mudar("progresso:7");
+    expect(avisar).toHaveBeenLastCalledWith({ concluido: 1, ativo: 2, passos: {} });
+    dados.clear();
+    mudar(null);
+    expect(avisar).toHaveBeenLastCalledWith(PROGRESSO_VAZIO);
+    parar();
+    mudar("progresso:7");
+    expect(avisar).toHaveBeenCalledTimes(2);
   });
 
   it("lembra o último programa aberto", () => {

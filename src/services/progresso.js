@@ -24,6 +24,16 @@ export function lerProgresso(id) {
 }
 
 export const gravarProgresso = (id, progresso) => gravar(chaveDo(id), progresso);
+/* Avisa quando outra aba muda o progresso deste programa (o evento storage não dispara na aba que gravou). Sem isso, a
+   última aba a gravar apagava o que a outra marcou (R19 da QA no #237). key null = a outra aba limpou tudo. */
+export function aoMudarEmOutraAba(id, avisar) {
+  const ouvir = ({ key }) => {
+    if (key === null || key === chaveDo(id)) avisar(lerProgresso(id));
+  };
+  window.addEventListener("storage", ouvir);
+  return () => window.removeEventListener("storage", ouvir);
+}
+
 export const limparProgresso = (id) => remover(chaveDo(id));
 
 /* O programa pode ter perdido módulos desde a última visita: os índices ficam dentro da lista de hoje. */
