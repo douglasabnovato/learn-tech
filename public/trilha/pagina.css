@@ -252,6 +252,13 @@ a {
   color: var(--suave);
 }
 
+/* No celular, a última parte repetiria o título logo abaixo. */
+@media (max-width: 30rem) {
+  .migalhas li:nth-child(3):has(> [aria-current="page"]) {
+    display: none;
+  }
+}
+
 .migalhas :is(a, span) {
   display: inline-flex;
   align-items: center;
