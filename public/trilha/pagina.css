@@ -1,0 +1,719 @@
+/* pagina.css: as páginas prontas da trilha (public/fundamentos-da-web/, geradas pelo learntech-content).
+   Vem depois do comum/estilo.css nas demonstrações, e sozinho no texto das aulas. As cores têm os mesmos nomes dos dois
+   lados. O tema escuro segue o do aparelho. */
+@font-face {
+  font-family: "Inter Variable";
+  /* optional: se a fonte não chega logo, a página fica com a do aparelho, e nada muda de lugar. */
+  font-display: optional;
+  font-weight: 100 900;
+  src: url("/trilha/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --fundo: #fff;
+  --texto: #1b1f24;
+  --suave: #57606a;
+  --linha: #8c959f;
+  --fio: #d0d7de;
+  --caixa: #f6f8fa;
+  --destaque: #075985;
+  --sobre: #fff;
+  --faixa: linear-gradient(75deg, #e0e7ff, #e0f2fe 25%, #f3e8ff);
+  --lado: clamp(1rem, 5vw, 4rem);
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0f1318;
+    --texto: #e8ecf1;
+    --suave: #a9b4c0;
+    --linha: #768390;
+    --fio: #38424e;
+    --caixa: #1a2027;
+    --destaque: #7dd3fc;
+    --sobre: #0f1318;
+    --faixa: linear-gradient(75deg, #1e1f3d, #0c2a3d 25%, #2a1c3f);
+  }
+
+  /* O desenho é preto. */
+  .marca img {
+    filter: invert(1);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font:
+    1rem/1.6 "Inter Variable",
+    system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--destaque);
+  text-underline-offset: 0.2em;
+}
+
+:is(a, summary, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.so-leitor,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular-conteudo {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 0.4rem;
+  background: var(--destaque);
+  color: var(--sobre);
+}
+
+.pular-conteudo:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* Cabeçalho e rodapé. */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+  padding: 0.75rem var(--lado);
+  border-bottom: 1px solid var(--fio);
+}
+
+.topo :is(ul, li),
+.rodape :is(ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--destaque);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marca img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.menu-largo {
+  margin-inline-start: 2.5rem;
+}
+
+.menu-largo ul {
+  display: flex;
+  gap: 0.25rem 1.5rem;
+}
+
+.topo nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.topo nav a:hover,
+.topo nav a[aria-current] {
+  color: var(--destaque);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+.topo nav a[aria-current] {
+  font-weight: 600;
+}
+
+/* O menu do celular abre sem JavaScript. */
+.topo .menu-curto {
+  display: none;
+  position: relative;
+  margin: 0 0 0 auto;
+}
+
+.topo .menu-curto summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-curto nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 5;
+  min-width: 13rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  background: var(--fundo);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2);
+}
+
+.menu-curto nav a {
+  width: 100%;
+}
+
+@media (max-width: 55rem) {
+  .menu-largo {
+    display: none;
+  }
+
+  .topo .menu-curto {
+    display: block;
+  }
+}
+
+.rodape {
+  margin-top: 4rem;
+  padding: 2rem var(--lado);
+  background: #082f49;
+  color: #d4d4d4;
+}
+
+.rodape ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.rodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #fff;
+}
+
+.rodape :focus-visible {
+  outline-color: #fff;
+}
+
+.rodape p {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* Onde a pessoa está, e as aulas vizinhas. */
+.migalhas ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.migalhas li:not(:first-child)::before {
+  content: "›" / "";
+  margin-inline: 0.5rem;
+  color: var(--suave);
+}
+
+/* No celular, a última parte repetiria o título logo abaixo. */
+@media (max-width: 30rem) {
+  .migalhas li:nth-child(3):has(> [aria-current="page"]) {
+    display: none;
+  }
+}
+
+.migalhas :is(a, span) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.passar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.passar a {
+  flex: 1 1 14rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.passar a:hover {
+  border-color: var(--destaque);
+  background: var(--caixa);
+}
+
+.passar span {
+  display: block;
+  color: var(--suave);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.passar__depois {
+  text-align: end;
+}
+
+.botao-forte {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 1.75rem;
+  background: var(--destaque);
+  color: var(--sobre);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botao-forte:hover {
+  text-decoration: underline;
+}
+
+/* Abertura da trilha e de cada aula. */
+.faixa {
+  /* A abertura começa na mesma linha das colunas de baixo. */
+  padding: 1.5rem max(var(--lado), calc((100% - 72rem) / 2 + var(--lado))) 2.5rem;
+  background: var(--faixa);
+}
+
+.faixa > * {
+  max-width: 48rem;
+}
+
+.faixa h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  line-height: 1.15;
+}
+
+.faixa__numero {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.faixa__resumo {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.faixa__meta,
+.cartao__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.faixa__meta {
+  font-weight: 600;
+}
+
+.faixa__dica {
+  margin-bottom: 0;
+}
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 2.5rem auto 0;
+  padding: 0 var(--lado);
+  list-style: none;
+}
+
+.cartao {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--fio);
+  border-radius: 0.9rem;
+}
+
+.cartao__numero {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--destaque);
+  color: var(--sobre);
+  font-weight: 700;
+}
+
+.cartao > div {
+  min-width: 0;
+}
+
+.cartao h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.cartao p {
+  margin: 0;
+}
+
+.cartao__meta {
+  color: var(--suave);
+  font-size: 0.925rem;
+}
+
+:is(.cartao h2, .cartao__meta) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.cartao h2 a {
+  text-decoration: none;
+}
+
+.cartao h2 a:hover {
+  text-decoration: underline;
+}
+
+/* Demonstração: o miolo é do comum/estilo.css. */
+.demonstracao {
+  min-height: 70vh;
+}
+
+.demonstracao summary {
+  min-height: 2.75rem;
+  align-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Texto da aula. */
+.guia-colunas {
+  max-width: 72rem;
+  margin: 2rem auto 0;
+  padding: 0 var(--lado);
+}
+
+.guia-sumario {
+  margin-bottom: 2rem;
+  border: 1px solid var(--fio);
+  border-radius: 0.75rem;
+  background: var(--caixa);
+}
+
+.guia-sumario summary,
+.guia-resposta summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guia-sumario summary {
+  justify-content: space-between;
+}
+
+.guia-sumario summary::after,
+.guia-resposta summary::after {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline: 0.75rem 0.25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.guia-sumario details[open] summary::after,
+.guia-resposta[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.guia-sumario ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guia-sumario details > ul {
+  padding: 0 0.5rem 0.75rem;
+}
+
+.guia-sumario a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.4rem;
+  color: var(--texto);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.guia-sumario ul ul a {
+  padding-inline-start: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.guia-sumario .guia-sumario__n4 a {
+  padding-inline-start: 2rem;
+}
+
+.guia-sumario a:hover {
+  color: var(--destaque);
+  text-decoration: underline;
+}
+
+@media (min-width: 64rem) {
+  .guia-colunas {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 47rem);
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .guia-sumario {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    margin: 0;
+    overflow-y: auto;
+  }
+}
+
+/* Com mouse, a lista pode ser mais junta. No toque, cada item continua com 44 px. */
+@media (min-width: 64rem) and (pointer: fine) {
+  .guia-sumario a {
+    min-height: 2rem;
+  }
+}
+
+.guia-corpo {
+  min-width: 0;
+}
+
+.guia-corpo :is(h2, h3, h4, h5) {
+  scroll-margin-top: 1rem;
+  line-height: 1.3;
+}
+
+.guia-parte + .guia-parte {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--linha);
+}
+
+.guia-corpo h2 {
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
+}
+
+.guia-corpo h3 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.guia-corpo h4 {
+  margin: 1.9rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.guia-corpo :is(p, ul, ol, blockquote, .guia-tabela, .guia-copiavel, .guia-resposta) {
+  margin: 0 0 1rem;
+}
+
+.guia-corpo :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+.guia-corpo li {
+  margin-bottom: 0.35rem;
+}
+
+.guia-corpo code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  background: var(--caixa);
+  font: 0.92em var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.guia-corpo blockquote {
+  padding: 0.75rem 1.25rem;
+  border-inline-start: 4px solid var(--destaque);
+  background: var(--caixa);
+}
+
+.guia-corpo blockquote p:last-child {
+  margin: 0;
+}
+
+.guia-copiavel {
+  position: relative;
+}
+
+/* O lugar do botão "Copiar" já fica reservado: quando ele chega, nada desce. */
+.guia-corpo pre {
+  margin: 0;
+  padding: 3.5rem 1rem 1rem;
+  border: 1px solid var(--fio);
+  border-radius: 0.6rem;
+  background: var(--caixa);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.guia-corpo pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.95rem;
+}
+
+/* A sombra só aparece do lado que ainda tem coluna escondida. */
+.guia-tabela {
+  overflow-x: auto;
+  border: 1px solid var(--fio);
+  border-radius: 0.6rem;
+  background:
+    linear-gradient(to right, var(--fundo) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--fundo) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, var(--linha), transparent) left / 0.6rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--linha), transparent) right / 0.6rem 100% no-repeat scroll;
+}
+
+.guia-tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.guia-tabela :is(th, td) {
+  min-width: 7rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--fio);
+  text-align: start;
+  vertical-align: top;
+}
+
+.guia-tabela th {
+  background: var(--caixa);
+}
+
+.guia-tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 30rem) {
+  .guia-tabela :is(th, td) {
+    min-width: 0;
+    padding: 0.5rem 0.55rem;
+  }
+}
+
+.guia-resposta {
+  border: 1px solid var(--fio);
+  border-radius: 0.6rem;
+}
+
+.guia-resposta summary {
+  color: var(--destaque);
+}
+
+.guia-resposta > div {
+  padding: 0.25rem 1rem 0.25rem;
+}
+
+/* O botão chega com o JavaScript, e nada desce. */
+.guia-acoes {
+  min-height: 2.75rem;
+  margin-bottom: 1rem;
+}
+
+.guia-botao {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guia-botao:hover {
+  border-color: var(--destaque);
+  color: var(--destaque);
+}
+
+.guia-copiar {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+}
+
+.atualizado {
+  margin-top: 2.5rem;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+@media print {
+  :is(.topo, .rodape, .guia-sumario, .guia-botao, .passar, .botao-forte) {
+    display: none;
+  }
+}
+
+/* Fim de pagina.css */

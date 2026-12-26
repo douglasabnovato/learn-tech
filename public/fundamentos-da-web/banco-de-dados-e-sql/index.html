@@ -1,0 +1,575 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Banco de dados e SQL | learnTECH</title>
+    <meta name="description" content="Desenhar as tabelas, ligar por chaves e perguntar com SELECT, JOIN e GROUP BY." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/banco-de-dados-e-sql" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Banco de dados e SQL | learnTECH" />
+    <meta property="og:description" content="Desenhar as tabelas, ligar por chaves e perguntar com SELECT, JOIN e GROUP BY." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/banco-de-dados-e-sql" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">Banco de dados e SQL</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 11 de 15</p>
+        <h1>Banco de dados e SQL</h1>
+        <p class="faixa__resumo">Desenhar as tabelas, ligar por chaves e perguntar com SELECT, JOIN e GROUP BY.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/banco-de-dados-e-sql/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Tabelas, chaves, junções, grupos e transações em SQL, passo a passo, com um banco que roda dentro da página.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-um-banco">Por que um banco</a></li>
+                  <li class="guia-sumario__n3"><a href="#desenhar-antes">Desenhar antes</a></li>
+                  <li class="guia-sumario__n3"><a href="#tabelas">Tabelas</a></li>
+                  <li class="guia-sumario__n3"><a href="#dados">Dados</a></li>
+                  <li class="guia-sumario__n3"><a href="#seguranca-e-velocidade">Segurança e velocidade</a></li>
+                  <li class="guia-sumario__n3"><a href="#nem-todo-banco-e-de-tabelas">Nem todo banco é de tabelas</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-bancos-sao-um-pouco-diferentes">Os bancos são um pouco diferentes</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exemplo">Exemplo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exemplo-o-banco-da-demonstracao">O banco da demonstração</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-banco-num-script-sem-instalar-nada">1. Um banco num script, sem instalar nada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-achar-dados-repetidos">2. Achar dados repetidos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-um-relatorio-por-mes">3. Um relatório por mês</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-desenho">Desenho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-qual-e-a-ligacao">1. Qual é a ligação?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-do-desenho-as-tabelas">2. Do desenho às tabelas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-qual-chave">3. Qual chave?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tabelas-e-dados">Tabelas e dados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-criar-com-regras">4. Criar com regras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-registrar-a-devolucao">5. Registrar a devolução</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-apagar-com-cuidado">6. Apagar com cuidado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consultas">Consultas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-filtrar-e-ordenar">7. Filtrar e ordenar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-tres-tabelas">8. Três tabelas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-contar-por-grupo">9. Contar por grupo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-filtrar-o-grupo">10. Filtrar o grupo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-full-join-sem-full-join">11. FULL JOIN sem FULL JOIN</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-programa">Programa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-emprestar-sem-errar">12. Emprestar sem errar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li>Um banco relacional guarda os dados em <strong>tabelas</strong>, ligadas por <strong>chaves</strong>.</li>
+<li>Desenhe primeiro as coisas e as ligações. Só depois crie as tabelas.</li>
+<li><code>SELECT</code> lê, <code>INSERT</code> cria, <code>UPDATE</code> muda, <code>DELETE</code> apaga. Os dois últimos pedem um <code>WHERE</code>.</li>
+<li><code>JOIN</code> junta tabelas. <code>GROUP BY</code> resume várias linhas em uma.</li>
+<li>O que a pessoa digita nunca é colado no comando: vai como <strong>parâmetro</strong>.</li>
+</ul>
+<h3 id="por-que-um-banco">Por que um banco</h3>
+<p>Com os dados em planilhas e arquivos soltos, aparecem cópias que não batem, regras que ninguém confere e duas pessoas gravando por cima uma da outra.</p>
+<p>O <strong>SGBD</strong> é o programa que cuida disso: MySQL, PostgreSQL, SQLite, SQL Server, Oracle. Ele guarda, confere regras, controla quem acessa, atende várias pessoas ao mesmo tempo e ajuda nas cópias de segurança.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Por que um banco: Palavra, Quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">Quer dizer</th></tr></thead>
+<tbody>
+<tr><td>esquema</td><td>o molde: tabelas, colunas e regras</td></tr>
+<tr><td>instância</td><td>os dados que estão lá agora</td></tr>
+</tbody></table></div>
+<p><strong>SQL</strong> é a linguagem. Você diz <strong>o que</strong> quer, e o banco escolhe como buscar.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Por que um banco: Grupo, Comandos, Mexe em" tabindex="0"><table>
+<thead><tr><th scope="col">Grupo</th><th scope="col">Comandos</th><th scope="col">Mexe em</th></tr></thead>
+<tbody>
+<tr><td>DDL, definição</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td>molde</td></tr>
+<tr><td>DML, manipulação</td><td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>dados</td></tr>
+</tbody></table></div>
+<p><code>TRUNCATE</code> esvazia a tabela inteira. Costuma ser posto na DDL.</p>
+<h3 id="desenhar-antes">Desenhar antes</h3>
+<h4 id="entidades-atributos-e-ligacoes">Entidades, atributos e ligações</h4>
+<p>O <strong>modelo entidade-relacionamento</strong> foi proposto por Peter Chen em 1976. No desenho clássico:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Entidades, atributos e ligações: Peça, Desenho, Na biblioteca" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">Desenho</th><th scope="col">Na biblioteca</th></tr></thead>
+<tbody>
+<tr><td>entidade</td><td>retângulo</td><td>leitor, livro</td></tr>
+<tr><td>relacionamento</td><td>losango</td><td>pega emprestado</td></tr>
+<tr><td>atributo</td><td>elipse</td><td>nome, título</td></tr>
+<tr><td>atributo-chave</td><td>elipse, com o nome sublinhado</td><td>id</td></tr>
+</tbody></table></div>
+<p>Uma ligação também pode ter atributos: a data de saída é do empréstimo, não do livro nem do leitor.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Entidades, atributos e ligações: Tipo de atributo, Exemplo, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo de atributo</th><th scope="col">Exemplo</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>composto</td><td>endereço</td><td>separar em rua, número, CEP</td></tr>
+<tr><td>com vários valores</td><td>telefones</td><td>criar outra tabela</td></tr>
+<tr><td>calculado</td><td>idade</td><td>guardar o nascimento e calcular</td></tr>
+</tbody></table></div>
+<p>Uma entidade pode se ligar a ela mesma: uma pessoa é gerente de outra pessoa.</p>
+<h4 id="quantos-de-cada-lado">Quantos de cada lado</h4>
+<p>A <strong>cardinalidade</strong> diz o mínimo e o máximo. <code>(0, N)</code> quer dizer de nenhum a muitos. Mínimo 0 é opcional, e mínimo 1 é obrigatório.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quantos de cada lado: Ligação, Exemplo, Como fica nas tabelas" tabindex="0"><table>
+<thead><tr><th scope="col">Ligação</th><th scope="col">Exemplo</th><th scope="col">Como fica nas tabelas</th></tr></thead>
+<tbody>
+<tr><td>1 para 1</td><td>disciplina e ementa</td><td>chave estrangeira <code>UNIQUE</code> em um dos lados</td></tr>
+<tr><td>1 para muitos</td><td>leitor e empréstimos</td><td>chave estrangeira do lado dos muitos</td></tr>
+<tr><td>muitos para muitos</td><td>livros e autores</td><td>uma <strong>terceira tabela</strong>, com as duas chaves</td></tr>
+</tbody></table></div>
+<h3 id="tabelas">Tabelas</h3>
+<h4 id="as-palavras-do-modelo-relacional">As palavras do modelo relacional</h4>
+<p>Veio de Edgar F. Codd, em 1970.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As palavras do modelo relacional: Na teoria, No dia a dia" tabindex="0"><table>
+<thead><tr><th scope="col">Na teoria</th><th scope="col">No dia a dia</th></tr></thead>
+<tbody>
+<tr><td>relação</td><td>tabela</td></tr>
+<tr><td>tupla</td><td>linha</td></tr>
+<tr><td>atributo</td><td>coluna</td></tr>
+<tr><td>domínio</td><td>os valores aceitos na coluna</td></tr>
+</tbody></table></div>
+<p>As linhas não têm ordem. Se precisar de uma, peça.</p>
+<h4 id="chaves">Chaves</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Chaves: Chave, O que é" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">O que é</th></tr></thead>
+<tbody>
+<tr><td>superchave</td><td>qualquer conjunto de colunas que identifica a linha</td></tr>
+<tr><td>candidata</td><td>uma superchave sem nenhuma coluna sobrando</td></tr>
+<tr><td><strong>primária</strong></td><td>a candidata escolhida</td></tr>
+<tr><td>composta</td><td>a que tem duas ou mais colunas</td></tr>
+<tr><td><strong>estrangeira</strong></td><td>a que aponta para a chave de outra tabela</td></tr>
+</tbody></table></div>
+<p>Nome não é chave: repete. CPF identifica, mas é dado pessoal, e não convém espalhá-lo por outras tabelas. Por isso é comum usar um <code>id</code> numérico.</p>
+<h4 id="criar">Criar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE emprestimos (
+  id INTEGER PRIMARY KEY,
+  livro_id INTEGER NOT NULL,
+  leitor_id INTEGER NOT NULL,
+  saida DATE NOT NULL,
+  volta DATE,
+  FOREIGN KEY (livro_id) REFERENCES livros (id) ON DELETE RESTRICT,
+  FOREIGN KEY (leitor_id) REFERENCES leitores (id) ON DELETE RESTRICT
+);</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Criar: Regra, Garante" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">Garante</th></tr></thead>
+<tbody>
+<tr><td><code>NOT NULL</code></td><td>sempre tem valor</td></tr>
+<tr><td><code>UNIQUE</code></td><td>não repete</td></tr>
+<tr><td><code>DEFAULT 0</code></td><td>valor de quem não disse</td></tr>
+<tr><td><code>CHECK (nota &gt;= 0)</code></td><td>uma condição</td></tr>
+<tr><td><code>PRIMARY KEY</code></td><td>identifica a linha</td></tr>
+<tr><td><code>FOREIGN KEY</code></td><td>aponta para algo que existe</td></tr>
+</tbody></table></div>
+<p>Ao apagar a linha apontada, <code>RESTRICT</code> impede, <code>CASCADE</code> apaga junto e <code>SET NULL</code> esvazia a ligação.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Criar: Guardar, Tipo" tabindex="0"><table>
+<thead><tr><th scope="col">Guardar</th><th scope="col">Tipo</th></tr></thead>
+<tbody>
+<tr><td>número inteiro</td><td><code>INTEGER</code></td></tr>
+<tr><td>dinheiro</td><td><code>DECIMAL(10, 2)</code>, nunca <code>FLOAT</code>. No SQLite, que não tem decimal exato, guarde os centavos num <code>INTEGER</code></td></tr>
+<tr><td>texto curto</td><td><code>VARCHAR(100)</code></td></tr>
+<tr><td>texto longo</td><td><code>TEXT</code></td></tr>
+<tr><td>data; data e hora</td><td><code>DATE</code>; <code>DATETIME</code> ou <code>TIMESTAMP</code></td></tr>
+</tbody></table></div>
+<p>Os tipos e os limites mudam de um banco para outro.</p>
+<h4 id="mudar-e-remover">Mudar e remover</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>ALTER TABLE livros ADD COLUMN editora VARCHAR(100);
+DROP TABLE rascunhos;</code></pre></div>
+<p><code>DROP TABLE</code> leva os dados junto. Se outra tabela aponta para ela, o banco costuma recusar.</p>
+<h3 id="dados">Dados</h3>
+<h4 id="criar-mudar-apagar">Criar, mudar, apagar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>INSERT INTO leitores (nome, cidade) VALUES ('Eli', 'Natal');
+UPDATE leitores SET cidade = 'Olinda' WHERE id = 1;
+DELETE FROM leitores WHERE id = 3;</code></pre></div>
+<p><strong>Sem <code>WHERE</code>, o comando vale para a tabela inteira.</strong> Antes, rode um <code>SELECT</code> com o mesmo <code>WHERE</code> e confira as linhas.</p>
+<h4 id="consultar">Consultar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT titulo, ano
+FROM livros
+WHERE ano BETWEEN 2000 AND 2010
+ORDER BY ano DESC, titulo
+LIMIT 10;</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Consultar: Condição, Passa quando" tabindex="0"><table>
+<thead><tr><th scope="col">Condição</th><th scope="col">Passa quando</th></tr></thead>
+<tbody>
+<tr><td><code>ano &lt;&gt; 2005</code></td><td>é diferente</td></tr>
+<tr><td><code>ano IN (1998, 2005)</code></td><td>é um dos valores</td></tr>
+<tr><td><code>ano BETWEEN 2000 AND 2010</code></td><td>está entre os dois, com as pontas</td></tr>
+<tr><td><code>titulo LIKE 'C%'</code></td><td>começa com C. O <code>_</code> vale por uma letra só</td></tr>
+<tr><td><code>volta IS NULL</code></td><td>não tem valor</td></tr>
+</tbody></table></div>
+<p>Junte com <code>AND</code>, <code>OR</code> e <code>NOT</code>. O <code>AND</code> vale antes do <code>OR</code>: na dúvida, ponha parênteses.</p>
+<p><code>DISTINCT</code> tira as linhas repetidas do resultado.</p>
+<h4 id="null">NULL</h4>
+<p>Quer dizer &quot;não sabemos&quot;. Não é zero nem texto vazio. Comparar com <code>NULL</code> não dá verdadeiro nem falso, e por isso <code>= NULL</code> nunca acha nada. Use <code>IS NULL</code>.</p>
+<p>Cuidado: <code>NOT IN</code> com um <code>NULL</code> na lista não devolve linha nenhuma.</p>
+<h4 id="juntar-tabelas">Juntar tabelas</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, e.saida
+FROM leitores AS p
+JOIN emprestimos AS e ON e.leitor_id = p.id;</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Juntar tabelas: Tipo, Traz" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Traz</th></tr></thead>
+<tbody>
+<tr><td><code>JOIN</code> ou <code>INNER JOIN</code></td><td>só os pares</td></tr>
+<tr><td><code>LEFT JOIN</code></td><td>todos da esquerda</td></tr>
+<tr><td><code>RIGHT JOIN</code></td><td>todos da direita</td></tr>
+<tr><td><code>FULL JOIN</code></td><td>todos dos dois lados</td></tr>
+</tbody></table></div>
+<p>Quem fica sem par vem com <code>NULL</code>. Esquecer a condição liga cada linha com todas as outras.</p>
+<p>A forma antiga, <code>FROM a, b WHERE a.id = b.a_id</code>, dá o mesmo que <code>JOIN</code>. Prefira <code>JOIN</code>: ele separa o que liga do que filtra.</p>
+<p><code>UNION</code> põe um resultado embaixo do outro e tira os repetidos. <code>UNION ALL</code> mantém todos. As colunas precisam combinar.</p>
+<h4 id="resumir">Resumir</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Resumir: Função, Dá" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Dá</th></tr></thead>
+<tbody>
+<tr><td><code>COUNT(*)</code></td><td>quantas linhas</td></tr>
+<tr><td><code>COUNT(coluna)</code></td><td>quantas têm valor nela</td></tr>
+<tr><td><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></td><td>soma, média, menor, maior</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, COUNT(e.id) AS total
+FROM leitores p
+LEFT JOIN emprestimos e ON e.leitor_id = p.id
+GROUP BY p.id, p.nome
+HAVING COUNT(e.id) &lt; 2
+ORDER BY total DESC;</code></pre></div>
+<p>O banco pensa nesta ordem: <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>SELECT</code>, <code>ORDER BY</code>, <code>LIMIT</code>. Por isso <code>WHERE</code> filtra <strong>linhas</strong>, e <code>HAVING</code> filtra <strong>grupos</strong>.</p>
+<h3 id="seguranca-e-velocidade">Segurança e velocidade</h3>
+<h4 id="transacoes">Transações</h4>
+<p>Mudanças que só valem juntas ficam entre <code>BEGIN</code> e <code>COMMIT</code>. Se algo falhar, <code>ROLLBACK</code> desfaz tudo.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Transações: ACID, Promessa" tabindex="0"><table>
+<thead><tr><th scope="col">ACID</th><th scope="col">Promessa</th></tr></thead>
+<tbody>
+<tr><td>atomicidade</td><td>ou tudo, ou nada</td></tr>
+<tr><td>consistência</td><td>as regras continuam valendo</td></tr>
+<tr><td>isolamento</td><td>quem trabalha ao mesmo tempo não se atrapalha</td></tr>
+<tr><td>durabilidade</td><td>o que foi confirmado não se perde</td></tr>
+</tbody></table></div>
+<h4 id="injecao-de-sql">Injeção de SQL</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>banco.exec(`SELECT * FROM contas WHERE nome = '${nome}'`);          // errado
+banco.prepare(&quot;SELECT * FROM contas WHERE nome = ?&quot;).all(nome);     // certo</code></pre></div>
+<p>Na primeira linha, a pessoa pode digitar um pedaço de comando. Na segunda, o que ela digita é só um valor.</p>
+<p>Dê também ao programa um usuário do banco com poucas permissões, nunca o administrador.</p>
+<h4 id="indices">Índices</h4>
+<p>Um índice é como o do fim de um livro: acha sem folhear tudo. A chave primária já tem um. Crie outros nas colunas muito usadas em <code>WHERE</code> e <code>JOIN</code>. Cada índice deixa as gravações um pouco mais lentas.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE INDEX emprestimos_leitor ON emprestimos (leitor_id);</code></pre></div>
+<h3 id="nem-todo-banco-e-de-tabelas">Nem todo banco é de tabelas</h3>
+<p><strong>NoSQL</strong> reúne os outros modelos. Costuma ser lido como &quot;não só SQL&quot;: os dois convivem.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Nem todo banco é de tabelas: Modelo, Como guarda, Exemplo, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Como guarda</th><th scope="col">Exemplo</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td>chave e valor</td><td>uma etiqueta e um valor</td><td>Redis</td><td>sessões, dados temporários</td></tr>
+<tr><td>documento</td><td>um objeto inteiro</td><td>MongoDB</td><td>registros com formatos diferentes</td></tr>
+<tr><td>colunas</td><td>linhas com colunas próprias</td><td>Cassandra</td><td>volume enorme em muitas máquinas</td></tr>
+<tr><td>grafo</td><td>nós e ligações</td><td>Neo4j</td><td>redes e recomendações</td></tr>
+</tbody></table></div>
+<p>Comece pelo relacional, a não ser que tenha um motivo claro. Regras, ligações e transações são o que a maioria dos sistemas precisa.</p>
+<p>Crescer <strong>na vertical</strong> é usar uma máquina maior. <strong>Na horizontal</strong>, mais máquinas.</p>
+<h3 id="os-bancos-sao-um-pouco-diferentes">Os bancos são um pouco diferentes</h3>
+<p>A demonstração e o exemplo seguem o <strong>SQLite</strong>. Muitos cursos usam o <strong>MySQL</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os bancos são um pouco diferentes: Assunto, SQLite, MySQL" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">SQLite</th><th scope="col">MySQL</th></tr></thead>
+<tbody>
+<tr><td>numerar sozinho</td><td><code>INTEGER PRIMARY KEY</code></td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td><code>7 / 2</code></td><td>3</td><td>3,5</td></tr>
+<tr><td><code>'a' = 'A'</code></td><td>falso</td><td>verdadeiro, na configuração comum</td></tr>
+<tr><td><code>FULL JOIN</code></td><td>sim, nas versões novas</td><td>não: junte um <code>LEFT JOIN</code> e um <code>RIGHT JOIN</code> com <code>UNION ALL</code>, e no segundo fique só com as linhas sem par, como no <a href="#exercicios-11-full-join-sem-full-join">exercício 11</a></td></tr>
+<tr><td>onde fica</td><td>num arquivo, dentro do programa</td><td>num servidor</td></tr>
+<tr><td>conferir chave estrangeira</td><td>precisa ligar; o módulo do Node já liga</td><td>sim</td></tr>
+</tbody></table></div>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td><code>LONGTEXT</code> na lista dos tipos para arquivos</td><td>ali é <code>LONGBLOB</code></td></tr>
+<tr><td><code>VARCHAR</code> até 65.353 bytes</td><td>65.535, somando todas as colunas da linha</td></tr>
+<tr><td><code>DECIMAL</code> com 28 ou 29 dígitos</td><td>no MySQL, até 65</td></tr>
+<tr><td><code>COUNT(coluna)</code> conta os registros</td><td>conta só os que têm valor. Para todos, <code>COUNT(*)</code></td></tr>
+<tr><td>&quot;bancos de dados gráficos&quot;</td><td>bancos de dados de <strong>grafos</strong></td></tr>
+<tr><td>no 1 para 1, pôr a chave nos dois lados</td><td>funciona, mas as duas podem discordar. Escolha um lado</td></tr>
+<tr><td><code>HAVING AVG(t.nota)</code>, com a tabela apelidada de <code>av</code></td><td><code>AVG(av.nota)</code>: o apelido <code>t</code> não existe na consulta</td></tr>
+<tr><td>senha do administrador com <code>mysql_native_password</code></td><td>saiu do MySQL 9. O padrão é <code>caching_sha2_password</code></td></tr>
+<tr><td>MongoDB &quot;mestre-escravo&quot;</td><td>o nome usado é primário e secundários</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li>Onde fica a chave estrangeira entre leitor e empréstimos?</li>
+<li>Por que <code>WHERE COUNT(*) &gt; 1</code> dá erro?</li>
+<li><code>WHERE cidade &lt;&gt; 'Recife'</code> traz quem está sem cidade?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Em empréstimos, que é o lado dos muitos.</li>
+<li>O <code>WHERE</code> roda antes de existirem grupos. Use <code>HAVING</code>.</li>
+<li>Não. O banco não sabe a cidade, e a comparação dá <code>NULL</code>.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exemplo">
+            <h2 id="exemplo">Exemplo</h2>
+<p>A biblioteca da demonstração, no SQLite. Baixe os dois arquivos para a mesma pasta:</p>
+<ul>
+<li><a href="/fundamentos-da-web/banco-de-dados-e-sql/exemplo/biblioteca.js" download>biblioteca.js</a>: as tabelas e os dados, os mesmos da demonstração;</li>
+<li><a href="/fundamentos-da-web/banco-de-dados-e-sql/exemplo/principal.mjs" download>principal.mjs</a>: abre o banco, procura e empresta.</li>
+</ul>
+<p>Com o Node 22, no Git Bash, dentro da pasta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>node principal.mjs</code></pre></div>
+<p>O Node avisa que o SQLite dele é experimental. O exemplo não grava nada no disco.</p>
+<h3 id="exemplo-o-banco-da-demonstracao">O banco da demonstração</h3>
+<p>Ele foi escrito para a aula e entende uma parte do SQL. Segue o SQLite, e é mais rigoroso em três pontos:</p>
+<ul>
+<li>recusa coluna fora do <code>GROUP BY</code>;</li>
+<li>recusa comparar número com texto e guardar um tipo no lugar do outro;</li>
+<li>não aceita no <code>WHERE</code> um apelido dado no <code>SELECT</code>.</li>
+</ul>
+<p>A divisão dá a fração, como no MySQL. Ele não faz índices, <code>VIEW</code> nem funções de data.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026. As do MySQL foram consultadas pela busca, porque o site recusa a leitura automática.</p>
+<h3 id="usos-praticos-1-um-banco-num-script-sem-instalar-nada">1. Um banco num script, sem instalar nada</h3>
+<p>O Node 22 já traz o SQLite. O módulo ainda é marcado como experimental nessa versão, e mostra um aviso.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>import { DatabaseSync } from &quot;node:sqlite&quot;;
+
+const banco = new DatabaseSync(&quot;gastos.db&quot;);
+banco.exec(&quot;CREATE TABLE IF NOT EXISTS gastos (dia TEXT NOT NULL, o_que TEXT NOT NULL, centavos INTEGER NOT NULL)&quot;);
+banco.prepare(&quot;INSERT INTO gastos VALUES (?, ?, ?)&quot;).run(&quot;2026-12-26&quot;, &quot;pão&quot;, 850);
+console.log(banco.prepare(&quot;SELECT SUM(centavos) AS total FROM gastos&quot;).get().total / 100);</code></pre></div>
+<p>O dinheiro vai em centavos, num número inteiro. Este cria o arquivo <code>gastos.db</code> na pasta.</p>
+<h3 id="usos-praticos-2-achar-dados-repetidos">2. Achar dados repetidos</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome, COUNT(*) AS vezes
+FROM leitores
+GROUP BY nome
+HAVING COUNT(*) &gt; 1;</code></pre></div>
+<h3 id="usos-praticos-3-um-relatorio-por-mes">3. Um relatório por mês</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUBSTR(saida, 1, 7) AS mes, COUNT(*) AS total
+FROM emprestimos
+GROUP BY SUBSTR(saida, 1, 7)
+ORDER BY mes;</code></pre></div>
+<p>Funciona quando a data está no formato <code>2026-12-26</code>.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>O que é um banco</td><td>Oracle, <a href="https://www.oracle.com/br/database/what-is-database/" target="_blank" rel="noopener noreferrer">O que é um banco de dados?<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>SELECT</code></td><td>SQLite, <a href="https://www.sqlite.org/lang_select.html" target="_blank" rel="noopener noreferrer">SELECT<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>NULL</code></td><td>SQLite, <a href="https://www.sqlite.org/nulls.html" target="_blank" rel="noopener noreferrer">NULL Handling<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Chave estrangeira</td><td>SQLite, <a href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener noreferrer">Foreign Key Support<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Quando usar o SQLite</td><td><a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noopener noreferrer">Appropriate Uses<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>SQLite no Node</td><td><a href="https://nodejs.org/api/sqlite.html" target="_blank" rel="noopener noreferrer">node:sqlite<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Transações</td><td>PostgreSQL, <a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener noreferrer">Transaction Isolation<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Injeção</td><td>OWASP, <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">SQL Injection Prevention<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Tamanhos no MySQL</td><td><a href="https://dev.mysql.com/doc/refman/8.0/en/storage-requirements.html" target="_blank" rel="noopener noreferrer">Storage Requirements<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html" target="_blank" rel="noopener noreferrer">DECIMAL<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Senha no MySQL</td><td><a href="https://dev.mysql.com/doc/refman/8.4/en/native-pluggable-authentication.html" target="_blank" rel="noopener noreferrer">Native Pluggable Authentication<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>FULL JOIN</code> no MySQL</td><td><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html" target="_blank" rel="noopener noreferrer">JOIN Clause<span class="sr-only"> (abre em nova aba)</span></a>: a lista de junções não tem <code>FULL</code></td></tr>
+<tr><td>MongoDB</td><td><a href="https://www.mongodb.com/docs/manual/replication/" target="_blank" rel="noopener noreferrer">Replication<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Grafos</td><td>Neo4j, <a href="https://neo4j.com/docs/getting-started/graph-database/" target="_blank" rel="noopener noreferrer">What is a graph database<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Chave e valor</td><td>Redis, <a href="https://redis.io/docs/latest/develop/data-types/" target="_blank" rel="noopener noreferrer">Data types<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<p>O banco é o de <a href="/fundamentos-da-web/banco-de-dados-e-sql/exemplo/biblioteca.js">biblioteca.js</a>, o mesmo da demonstração.</p>
+<blockquote><p>O SQL das respostas 4 a 11 é lido desta página e executado em testes automáticos, no SQLite e no banco da página. As outras foram conferidas à mão.</p></blockquote>
+<h3 id="exercicios-desenho">Desenho</h3>
+<h4 id="exercicios-1-qual-e-a-ligacao">1. Qual é a ligação?</h4>
+<p><strong>Enunciado.</strong> Diga se é 1 para 1, 1 para muitos ou muitos para muitos: a) país e capital; b) pedido e itens; c) alunos e disciplinas; d) pessoa e a pessoa que a gerencia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> a) 1 para 1; b) 1 para muitos; c) muitos para muitos; d) 1 para muitos, na mesma tabela.</p>
+</div></details>
+<h4 id="exercicios-2-do-desenho-as-tabelas">2. Do desenho às tabelas</h4>
+<p><strong>Enunciado.</strong> Alunos cursam disciplinas, com nota, ano e semestre. Uma pessoa pode repetir a disciplina. Quais são as tabelas e as chaves?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><code>alunos (id, nome)</code></li>
+<li><code>disciplinas (id, nome)</code></li>
+<li><code>matriculas (aluno_id, disciplina_id, ano, semestre, nota)</code></li>
+</ul>
+<p>A chave de <code>matriculas</code> são as quatro primeiras colunas. Só com aluno e disciplina, ninguém poderia repetir. A nota fica ali porque é da ligação.</p>
+</div></details>
+<h4 id="exercicios-3-qual-chave">3. Qual chave?</h4>
+<p><strong>Enunciado.</strong> Em <code>alunos (ra, cpf, nome, nascimento)</code>, quais são as candidatas? <code>(ra, nome)</code> é uma chave?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> <code>ra</code> e <code>cpf</code> são candidatas. <code>(ra, nome)</code> identifica, mas tem uma coluna sobrando: é só uma superchave.</p>
+</div></details>
+<h3 id="exercicios-tabelas-e-dados">Tabelas e dados</h3>
+<h4 id="exercicios-4-criar-com-regras">4. Criar com regras</h4>
+<p><strong>Enunciado.</strong> Crie <code>avaliacoes</code>: cada uma tem número, livro, nota inteira de 1 a 5 e um comentário opcional. Ao apagar o livro, elas saem junto.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE avaliacoes (
+  id INTEGER PRIMARY KEY,
+  livro_id INTEGER NOT NULL,
+  nota INTEGER NOT NULL CHECK (nota BETWEEN 1 AND 5),
+  comentario TEXT,
+  FOREIGN KEY (livro_id) REFERENCES livros (id) ON DELETE CASCADE
+);</code></pre></div>
+</div></details>
+<h4 id="exercicios-5-registrar-a-devolucao">5. Registrar a devolução</h4>
+<p><strong>Enunciado.</strong> O empréstimo 2 voltou em 26/12/2026.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>UPDATE emprestimos SET volta = '2026-12-26' WHERE id = 2;</code></pre></div>
+</div></details>
+<h4 id="exercicios-6-apagar-com-cuidado">6. Apagar com cuidado</h4>
+<p><strong>Enunciado.</strong> Apague os leitores que nunca pegaram um livro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong> Primeiro veja quem são. Depois troque <code>SELECT *</code> por <code>DELETE</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT * FROM leitores WHERE NOT EXISTS (SELECT 1 FROM emprestimos e WHERE e.leitor_id = leitores.id);
+DELETE FROM leitores WHERE NOT EXISTS (SELECT 1 FROM emprestimos e WHERE e.leitor_id = leitores.id);</code></pre></div>
+</div></details>
+<h3 id="exercicios-consultas">Consultas</h3>
+<h4 id="exercicios-7-filtrar-e-ordenar">7. Filtrar e ordenar</h4>
+<p><strong>Enunciado.</strong> Liste título e ano dos livros de 2000 em diante, ou sem ano, do mais novo para o mais antigo. Nos empates, por título.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT titulo, ano FROM livros WHERE ano &gt;= 2000 OR ano IS NULL ORDER BY ano DESC, titulo;</code></pre></div>
+</div></details>
+<h4 id="exercicios-8-tres-tabelas">8. Três tabelas</h4>
+<p><strong>Enunciado.</strong> Mostre cada livro com o nome de quem escreveu. Livros sem autoria também aparecem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT l.titulo, a.nome
+FROM livros l
+LEFT JOIN livro_autor la ON la.livro_id = l.id
+LEFT JOIN autores a ON a.id = la.autor_id
+ORDER BY l.titulo, a.nome;</code></pre></div>
+<p>Com <code>JOIN</code> no lugar do segundo <code>LEFT JOIN</code>, &quot;Sem data&quot; sumiria.</p>
+</div></details>
+<h4 id="exercicios-9-contar-por-grupo">9. Contar por grupo</h4>
+<p><strong>Enunciado.</strong> Quantos empréstimos cada livro teve? Mostre também os que tiveram zero.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT l.titulo, COUNT(e.id) AS total
+FROM livros l
+LEFT JOIN emprestimos e ON e.livro_id = l.id
+GROUP BY l.id, l.titulo
+ORDER BY total DESC, l.titulo;</code></pre></div>
+<p><code>COUNT(*)</code> daria 1 para quem não teve nenhum: a linha existe, só que vazia.</p>
+</div></details>
+<h4 id="exercicios-10-filtrar-o-grupo">10. Filtrar o grupo</h4>
+<p><strong>Enunciado.</strong> Que leitores pegaram mais de um livro, contando só as saídas a partir de outubro de 2026?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, COUNT(*) AS total
+FROM leitores p
+JOIN emprestimos e ON e.leitor_id = p.id
+WHERE e.saida &gt;= '2026-10-01'
+GROUP BY p.id, p.nome
+HAVING COUNT(*) &gt; 1;</code></pre></div>
+</div></details>
+<h4 id="exercicios-11-full-join-sem-full-join">11. FULL JOIN sem FULL JOIN</h4>
+<p><strong>Enunciado.</strong> No MySQL, mostre todos os leitores e todos os livros emprestados, com ou sem par. Ligue por <code>emprestimos</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong> Um <code>LEFT JOIN</code>, mais o que sobrou do outro lado:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, e.livro_id FROM leitores p LEFT JOIN emprestimos e ON e.leitor_id = p.id
+UNION ALL
+SELECT p.nome, e.livro_id FROM leitores p RIGHT JOIN emprestimos e ON e.leitor_id = p.id WHERE p.id IS NULL;</code></pre></div>
+<p>Aqui a segunda parte vem vazia: todo empréstimo tem leitor. Com <code>UNION</code>, linhas iguais de verdade se perderiam.</p>
+</div></details>
+<h3 id="exercicios-programa">Programa</h3>
+<h4 id="exercicios-12-emprestar-sem-errar">12. Emprestar sem errar</h4>
+<p><strong>Enunciado.</strong> Escreva a função que registra um empréstimo só se houver cópia livre.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> Está em <a href="/fundamentos-da-web/banco-de-dados-e-sql/exemplo/principal.mjs">principal.mjs</a>. Três cuidados:</p>
+<ol>
+<li>conferir e gravar ficam na mesma transação;</li>
+<li>os valores vão nos <code>?</code>;</li>
+<li>se algo falhar, <code>ROLLBACK</code>.</li>
+</ol>
+<p>Num servidor com muita gente ao mesmo tempo, veja também como o seu banco trava linhas: no MySQL e no PostgreSQL, <code>SELECT ... FOR UPDATE</code>.</p>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/nodejs-e-apis"><span>Anterior:</span> Node.js e APIs</a>
+          <a class="passar__depois" href="/fundamentos-da-web/react-e-redux"><span>Próxima:</span> React e Redux</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

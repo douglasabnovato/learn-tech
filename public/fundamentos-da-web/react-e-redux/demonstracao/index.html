@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O que muda na tela? | learnTECH</title>
+    <meta name="description" content="Componentes, props, estado, listas e Redux, passo a passo, com um editor de JSX que roda dentro da página." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/react-e-redux/demonstracao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O que muda na tela? | learnTECH" />
+    <meta property="og:description" content="Componentes, props, estado, listas e Redux, passo a passo, com um editor de JSX que roda dentro da página." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/react-e-redux/demonstracao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="expect" href="#cena-pronta" blocking="render" />
+<link rel="stylesheet" href="/fundamentos-da-web/comum/estilo.css">
+<link rel="stylesheet" href="/fundamentos-da-web/comum/editor-react.css">
+<style>
+#acoes { display:flex; flex-wrap:wrap; gap:.75rem; margin:1rem 0; }
+#historico { height:12rem; overflow:auto; }
+#estado { height:21rem; overflow:auto; }
+</style>
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="demonstracao">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><a href="/fundamentos-da-web/react-e-redux">React e Redux</a></li>
+          </ol>
+        </nav>
+  <h1>O que muda na tela?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que o React vai mostrar.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Escreva um componente</h2>
+    <p>A página usa um React pequeno, feito para a aula. O código roda aqui mesmo: um laço sem fim trava a aba. Não cole código de quem você não conhece: ele roda nesta página.</p>
+    <div id="editor"></div>
+  </section>
+
+  <section aria-labelledby="t-loja">
+    <h2 id="t-loja">Volte no tempo com o Redux</h2>
+    <p>Cada botão despacha uma ação. Como o redutor não muda nada por dentro, os estados antigos continuam inteiros.</p>
+    <div id="acoes"></div>
+    <label>Momento <input id="momento" type="range" min="0" max="0" value="0"></label>
+    <p id="dito" role="status"></p>
+    <div class="lado">
+      <div><h3>Ações</h3><pre class="saida" id="historico" tabindex="0" role="region" aria-label="Ações"></pre></div>
+      <div><h3>Estado</h3><pre class="saida" id="estado" tabindex="0" role="region" aria-label="Estado"></pre></div>
+    </div>
+  </section>
+  <p><a href="/fundamentos-da-web/react-e-redux/exemplo/index.html">Abrir o exemplo: uma lista de tarefas com React e Redux</a></p>
+
+        <p><a class="botao-forte" href="/fundamentos-da-web/react-e-redux">Ler a aula: React e Redux</a></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/banco-de-dados-e-sql/demonstracao"><span>Anterior:</span> Banco de dados e SQL</a>
+          <a class="passar__depois" href="/fundamentos-da-web/react-hooks/demonstracao"><span>Próxima:</span> React Hooks</a>
+        </nav>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+<script src="/fundamentos-da-web/comum/cenas.js"></script>
+<script src="/fundamentos-da-web/comum/pagina.js"></script>
+<script src="/fundamentos-da-web/comum/editor.js"></script>
+<script src="/fundamentos-da-web/comum/jsx.js"></script>
+<script src="/fundamentos-da-web/comum/mini-react.js"></script>
+<script src="/fundamentos-da-web/comum/editor-react.js"></script>
+<script src="/fundamentos-da-web/react-e-redux/demonstracao/loja.js"></script>
+<script src="/fundamentos-da-web/react-e-redux/demonstracao/exemplos.js"></script>
+<script src="/fundamentos-da-web/react-e-redux/demonstracao/cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+criarEditorReact($("editor"), EXEMPLOS, (React) => ({ ...Loja, ...Loja.ligar(React) }));
+
+function carrinho(estado = [], acao) {
+  switch (acao.type) {
+    case "carrinho/entrou": {
+      const ja = estado.some((i) => i.nome === acao.payload);
+      return ja ? estado.map((i) => (i.nome === acao.payload ? { ...i, quantos: i.quantos + 1 } : i)) : [...estado, { nome: acao.payload, quantos: 1 }];
+    }
+    case "carrinho/saiu": return estado.filter((i) => i.nome !== acao.payload);
+    default: return estado;
+  }
+}
+const cupom = (estado = false, acao) => (acao.type === "cupom/trocado" ? !estado : estado);
+const ACOES = { "Pôr pão": { type: "carrinho/entrou", payload: "pão" }, "Pôr leite": { type: "carrinho/entrou", payload: "leite" }, "Tirar pão": { type: "carrinho/saiu", payload: "pão" }, "Trocar cupom": { type: "cupom/trocado" }, "Ação desconhecida": { type: "nada/a-ver" } };
+const LIMITE = 30;
+const store = Loja.createStore(Loja.combineReducers({ carrinho, cupom }));
+const linha = [{ acao: "início", estado: store.getState() }];
+function ver() {
+  const n = Number($("momento").value);
+  $("dito").textContent = `Momento ${n} de ${linha.length - 1}.${n && linha[n].estado === linha[n - 1].estado ? " Nada mudou: é o mesmo objeto de antes." : ""}`;
+  const lista = $("historico");
+  lista.textContent = linha.map((x, k) => `${k === n ? "→" : " "} ${k}. ${x.acao}`).join("\n");
+  // A seta fica sempre à vista, mesmo com muitas ações.
+  const altura = parseFloat(getComputedStyle(lista).lineHeight);
+  lista.scrollTop = Math.max(0, (n + 1.5) * altura - lista.clientHeight);
+  $("estado").textContent = JSON.stringify(linha[n].estado, null, 2);
+}
+for (const [nome, acao] of Object.entries(ACOES)) {
+  const b = criar("button", nome);
+  b.type = "button";
+  b.addEventListener("click", () => {
+    if (linha.length > LIMITE) return void ($("dito").textContent = `Chegou ao limite de ${LIMITE} ações. Recarregue a página para recomeçar.`);
+    store.dispatch(acao);
+    linha.push({ acao: `${acao.type}${acao.payload ? ` ${acao.payload}` : ""}`, estado: store.getState() });
+    $("momento").max = linha.length - 1;
+    $("momento").value = linha.length - 1;
+    ver();
+  });
+  $("acoes").append(b);
+}
+$("momento").addEventListener("input", ver);
+ver();
+</script>
+<div id="cena-pronta" hidden></div>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

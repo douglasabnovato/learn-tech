@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 import { FaArrowRight, FaRegClock } from "react-icons/fa6";
 import trilhasLocal from "../../constants/trilhasData";
+import trilhaWeb from "../../constants/trilhaWebData";
 import blogLocal from "../../constants/blogData";
 import { usePagina } from "../../services/api";
 import { useProgramas } from "../../services/conteudo";
@@ -69,6 +70,46 @@ Trilha.propTypes = {
   }).isRequired,
 };
 
+/* A trilha de aulas: páginas prontas em public/, fora do React. Por isso são links comuns, e não <Link>. */
+const TrilhaDeAulas = () => (
+  <section
+    id="fundamentos-da-web"
+    aria-labelledby="fundamentos-da-web-titulo"
+    className="scroll-mt-28 rounded-3xl border border-neutral-200 bg-white p-6 md:p-10 space-y-6"
+  >
+    <div className="space-y-3">
+      <h2 id="fundamentos-da-web-titulo" className="text-2xl md:text-3xl font-bold text-neutral-800">
+        {trilhaWeb.titulo}
+      </h2>
+      <p className="text-lg text-neutral-800">{trilhaWeb.resumo}</p>
+      <p className="inline-flex items-center gap-2 text-sm font-semibold text-sky-800 bg-sky-50 border border-sky-200 rounded-full px-4 py-1">
+        <FaRegClock aria-hidden="true" /> {trilhaWeb.aulas.length} aulas · {trilhaWeb.tempo} de leitura
+      </p>
+    </div>
+    <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
+      {trilhaWeb.aulas.map((aula, i) => (
+        <li key={aula.caminho}>
+          <a
+            href={aula.caminho}
+            className="flex items-center gap-3 min-h-11 font-semibold text-neutral-800 hover:text-sky-800 underline-offset-4 hover:underline"
+          >
+            <span aria-hidden="true" className="w-7 shrink-0 text-right text-sky-800">
+              {i + 1}
+            </span>
+            {aula.nome}
+          </a>
+        </li>
+      ))}
+    </ol>
+    <a
+      href={trilhaWeb.caminho}
+      className="inline-flex items-center gap-2 min-h-11 rounded-full bg-sky-800 px-6 font-semibold text-white hover:bg-sky-900"
+    >
+      Ver a trilha <FaArrowRight aria-hidden="true" />
+    </a>
+  </section>
+);
+
 export const Trilhas = () => {
   const { titulo, introducao, itens } = useTrilhas();
   const { hash } = useLocation();
@@ -91,10 +132,10 @@ export const Trilhas = () => {
           </h1>
           <p className="text-lg font-normal text-neutral-800">{introducao}</p>
           <nav aria-label="Trilhas" className="flex flex-wrap gap-3 pt-2">
-            {itens.map((t) => (
+            {[trilhaWeb, ...itens].map((t) => (
               <a
-                key={t.id}
-                href={`#${t.id}`}
+                key={t.titulo}
+                href={`#${t.id ?? "fundamentos-da-web"}`}
                 className="text-sm font-semibold text-neutral-800 bg-white/80 border border-neutral-200 rounded-full px-4 py-2 hover:border-sky-300 hover:text-sky-800"
               >
                 {t.titulo}
@@ -104,6 +145,7 @@ export const Trilhas = () => {
         </div>
       </div>
       <div className="w-full md:px-16 sm:px-10 px-4 md:py-20 py-12 space-y-10 bg-neutral-50">
+        <TrilhaDeAulas />
         {itens.map((t) => (
           <Trilha key={t.id} trilha={t} />
         ))}

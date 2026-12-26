@@ -1,0 +1,443 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML semântico e flexbox | learnTECH</title>
+    <meta name="description" content="Dar significado às partes da página e repartir o espaço com flexbox e grid." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/html-semantico-e-flexbox" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="HTML semântico e flexbox | learnTECH" />
+    <meta property="og:description" content="Dar significado às partes da página e repartir o espaço com flexbox e grid." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/html-semantico-e-flexbox" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">HTML semântico e flexbox</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 3 de 15</p>
+        <h1>HTML semântico e flexbox</h1>
+        <p class="faixa__resumo">Dar significado às partes da página e repartir o espaço com flexbox e grid.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>13 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/html-semantico-e-flexbox/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Veja como o flexbox e o grid repartem o espaço e escolha o elemento certo para cada parte da página.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#html-semantico">HTML semântico</a></li>
+                  <li class="guia-sumario__n3"><a href="#flexbox">Flexbox</a></li>
+                  <li class="guia-sumario__n3"><a href="#grid">Grid</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-ver-os-eixos-no-navegador">1. Ver os eixos no navegador</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-os-cartoes-sem-media-query">2. Os cartões sem media query</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-pular-para-o-conteudo">3. Pular para o conteúdo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-html-semantico">HTML semântico</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-article-section-aside-ou-div">1. Article, section, aside ou div?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-botao-que-nao-e-botao">2. O botão que não é botão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantas-regioes">3. Quantas regiões?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-progress-ou-meter">4. Progress ou meter?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-flexbox-as-contas">Flexbox: as contas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-repartir-a-sobra">5. Repartir a sobra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-vao-entra-na-conta">6. O vão entra na conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quem-cede">7. Quem cede</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-espaco-em-cada-modo">8. O espaço em cada modo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quantas-linhas">9. Quantas linhas?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-grid">Grid</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-as-fracoes">10. As frações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-menos-de-um">11. Menos de um</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar">Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-rodape-do-cartao">12. O rodapé do cartão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-a-marca-e-o-menu">13. A marca e o menu</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li>Escolha o elemento pelo que o conteúdo <strong>é</strong>. A aparência vem depois, no CSS.</li>
+<li><code>&lt;article&gt;</code> se entende sozinho, <code>&lt;section&gt;</code> é um assunto da página, e <code>&lt;div&gt;</code> é só uma caixa.</li>
+<li>O <strong>flexbox</strong> arruma itens numa direção e reparte a <strong>sobra</strong> ou a <strong>falta</strong> de espaço.</li>
+<li><code>justify-content</code> segue a direção dos itens. <code>align-items</code> cruza.</li>
+<li>O <strong>grid</strong> arruma em duas direções. Os dois funcionam juntos.</li>
+</ul>
+<h3 id="html-semantico">HTML semântico</h3>
+<h4 id="para-que-serve">Para que serve</h4>
+<p><strong>Semântica</strong> é o estudo do significado. Um HTML semântico usa o elemento que diz o que o conteúdo é, em vez de <code>&lt;div&gt;</code> para tudo.</p>
+<ul>
+<li><strong>Quem usa leitor de tela</strong> pula de região em região e de título em título.</li>
+<li><strong>Quem usa teclado</strong> recebe de graça o que já vem pronto: um <code>&lt;button&gt;</code> tem foco e aceita Enter e espaço, e um <code>&lt;div&gt;</code> clicável não.</li>
+<li><strong>Quem mantém o código</strong> acha as partes sem adivinhar pelas classes.</li>
+</ul>
+<p>A busca ganha menos do que se costuma dizer. O guia do Google afirma que a ordem dos títulos não muda a posição. O que pesa é o conteúdo.</p>
+<h4 id="como-escolher">Como escolher</h4>
+<p>Pergunte nesta ordem e pare no primeiro sim:</p>
+<ol>
+<li>São os links principais para navegar? <code>&lt;nav&gt;</code></li>
+<li>É o conteúdo central da página? <code>&lt;main&gt;</code></li>
+<li>Faz sentido sozinho, em outro site ou num leitor de notícias? <code>&lt;article&gt;</code></li>
+<li>Tem relação só de lado com o assunto? <code>&lt;aside&gt;</code></li>
+<li>É um assunto da página, com título próprio? <code>&lt;section&gt;</code></li>
+<li>É só uma caixa para o CSS? <code>&lt;div&gt;</code></li>
+</ol>
+<h4 id="os-cuidados-de-cada-um">Os cuidados de cada um</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os cuidados de cada um: Elemento, Atenção" tabindex="0"><table>
+<thead><tr><th scope="col">Elemento</th><th scope="col">Atenção</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;header&gt;</code> e <code>&lt;footer&gt;</code></td><td>podem aparecer várias vezes. Direto na página, viram regiões. Dentro de um <code>&lt;article&gt;</code>, falam só dele</td></tr>
+<tr><td><code>&lt;nav&gt;</code></td><td>se houver mais de um, dê nome: <code>aria-label=&quot;Principal&quot;</code></td></tr>
+<tr><td><code>&lt;main&gt;</code></td><td>só um visível por página, e fora de <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code> e <code>&lt;nav&gt;</code></td></tr>
+<tr><td><code>&lt;article&gt;</code></td><td>um dentro do outro quer dizer que têm relação, como a notícia e os comentários</td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>vira região só quando tem nome, com <code>aria-labelledby</code> apontando para o título</td></tr>
+<tr><td><code>&lt;aside&gt;</code></td><td>glossário, anúncio, links relacionados</td></tr>
+</tbody></table></div>
+<h4 id="prontos-para-usar">Prontos para usar</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Prontos para usar: Elemento, Faz" tabindex="0"><table>
+<thead><tr><th scope="col">Elemento</th><th scope="col">Faz</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;details&gt;</code> e <code>&lt;summary&gt;</code></td><td>abre e fecha um trecho. O <code>&lt;summary&gt;</code> é o que fica à vista</td></tr>
+<tr><td><code>&lt;datalist&gt;</code></td><td>sugere valores para um campo, mas aceita outros</td></tr>
+<tr><td><code>&lt;progress&gt;</code></td><td>mostra quanto de uma tarefa já foi feito. Dê um nome com <code>&lt;label&gt;</code></td></tr>
+<tr><td><code>&lt;meter&gt;</code></td><td>mostra uma medida numa faixa, como o espaço do disco</td></tr>
+<tr><td><code>&lt;time datetime=&quot;2026-12-26&quot;&gt;</code></td><td>diz a data de um jeito que o computador entende</td></tr>
+<tr><td><code>&lt;mark&gt;</code></td><td>destaca um trecho, como o termo de uma busca</td></tr>
+</tbody></table></div>
+<h3 id="flexbox">Flexbox</h3>
+<h4 id="quem-e-quem">Quem é quem</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.linha { display: flex; }</code></pre></div>
+<p>O elemento com <code>display: flex</code> é o <strong>contêiner</strong>. Os filhos <strong>diretos</strong> viram <strong>itens</strong>, e os netos não. Um item também pode ser um contêiner flex.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem é quem: No contêiner, No item" tabindex="0"><table>
+<thead><tr><th scope="col">No contêiner</th><th scope="col">No item</th></tr></thead>
+<tbody>
+<tr><td><code>flex-direction</code>, <code>flex-wrap</code>, <code>justify-content</code>, <code>align-items</code>, <code>align-content</code>, <code>gap</code></td><td><code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>, <code>flex</code>, <code>align-self</code>, <code>order</code></td></tr>
+</tbody></table></div>
+<h4 id="os-dois-eixos">Os dois eixos</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os dois eixos: flex-direction, Eixo principal, Eixo cruzado" tabindex="0"><table>
+<thead><tr><th scope="col"><code>flex-direction</code></th><th scope="col">Eixo principal</th><th scope="col">Eixo cruzado</th></tr></thead>
+<tbody>
+<tr><td><code>row</code> (padrão)</td><td>horizontal</td><td>vertical</td></tr>
+<tr><td><code>column</code></td><td>vertical</td><td>horizontal</td></tr>
+</tbody></table></div>
+<p><code>row-reverse</code> e <code>column-reverse</code> invertem o começo e o fim. Em idiomas escritos da direita para a esquerda, <code>row</code> começa pela direita.</p>
+<ul>
+<li><strong><code>justify-content</code></strong> reparte a sobra no eixo <strong>principal</strong>.</li>
+<li><strong><code>align-items</code></strong> posiciona no eixo <strong>cruzado</strong>. O padrão, <code>stretch</code>, estica.</li>
+<li><strong><code>align-self</code></strong> faz o mesmo para um item só.</li>
+</ul>
+<p>Trocou a direção, trocaram os papéis. É a causa do &quot;o <code>justify-content</code> parou de funcionar&quot;.</p>
+<h4 id="onde-vai-a-sobra">Onde vai a sobra</h4>
+<p>Caixa de 600, três itens de 100. Sobram 300.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Onde vai a sobra: justify-content, Espaços: antes, entre, entre, depois" tabindex="0"><table>
+<thead><tr><th scope="col"><code>justify-content</code></th><th scope="col">Espaços: antes, entre, entre, depois</th></tr></thead>
+<tbody>
+<tr><td><code>flex-start</code></td><td>0, 0, 0, 300</td></tr>
+<tr><td><code>center</code></td><td>150, 0, 0, 150</td></tr>
+<tr><td><code>flex-end</code></td><td>300, 0, 0, 0</td></tr>
+<tr><td><code>space-between</code></td><td>0, 150, 150, 0</td></tr>
+<tr><td><code>space-around</code></td><td>50, 100, 100, 50</td></tr>
+<tr><td><code>space-evenly</code></td><td>75, 75, 75, 75</td></tr>
+</tbody></table></div>
+<p>Sem sobra, o <code>justify-content</code> não tem o que repartir. Por isso ele some quando algum item cresce e ocupa tudo.</p>
+<h4 id="centralizar">Centralizar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.tela { display: flex; justify-content: center; align-items: center; min-height: 100vh; }</code></pre></div>
+<p>Sem a altura não há sobra na vertical, e o item não sai do lugar.</p>
+<h4 id="crescer-encolher-e-a-base">Crescer, encolher e a base</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.item { flex: 1 1 200px; }   /* cresce, encolhe, base */</code></pre></div>
+<ul>
+<li><strong><code>flex-basis</code></strong>: o tamanho de partida. Com <code>auto</code>, vale o <code>width</code> ou o conteúdo.</li>
+<li><strong><code>flex-grow</code></strong>: quantas partes da <strong>sobra</strong> o item leva. O padrão é 0.</li>
+<li><strong><code>flex-shrink</code></strong>: quanto ele cede da <strong>falta</strong>, na proporção da base. O padrão é 1.</li>
+</ul>
+<p><strong>Exemplo.</strong> Caixa de 600, três itens de base 100, com <code>flex-grow</code> 0, 1 e 2. A sobra é 300, em 3 partes de 100. Os itens ficam com 100, 200 e 300.</p>
+<p>O terceiro cresce o dobro do segundo. Ele não fica com o dobro do tamanho.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Crescer, encolher e a base: Atalho, Vale, Quando usar" tabindex="0"><table>
+<thead><tr><th scope="col">Atalho</th><th scope="col">Vale</th><th scope="col">Quando usar</th></tr></thead>
+<tbody>
+<tr><td><code>flex: 0 1 auto</code></td><td>o padrão</td><td>não cresce, e encolhe se faltar</td></tr>
+<tr><td><code>flex: 1</code></td><td><code>1 1 0%</code></td><td>dividir por igual</td></tr>
+<tr><td><code>flex: auto</code></td><td><code>1 1 auto</code></td><td>crescer a partir do conteúdo</td></tr>
+<tr><td><code>flex: none</code></td><td><code>0 0 auto</code></td><td>tamanho fixo</td></tr>
+</tbody></table></div>
+<h4 id="o-limite-escondido">O limite escondido</h4>
+<p>Um item não encolhe abaixo da sua <strong>maior palavra</strong>: o <code>min-width</code> padrão dele é <code>auto</code>, e não zero. Um endereço comprido empurra a página para o lado. O conserto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.item { min-width: 0; overflow-wrap: anywhere; }</code></pre></div>
+<h4 id="quebrar-a-linha">Quebrar a linha</h4>
+<p><code>flex-wrap: wrap</code> deixa o item que não cabe descer. Cada linha reparte a <strong>sua</strong> sobra. Se o contêiner for mais alto que as linhas, <code>align-content</code> posiciona o conjunto delas.</p>
+<p><code>gap: 1rem</code> põe espaço <strong>entre</strong> os itens, e não nas pontas.</p>
+<h4 id="a-ordem">A ordem</h4>
+<p><code>order</code> e os valores <code>-reverse</code> mudam só o desenho. O Tab e o leitor de tela seguem o HTML. Se a ordem importa, mude o HTML.</p>
+<h3 id="grid">Grid</h3>
+<h4 id="a-ideia">A ideia</h4>
+<p>O flexbox pensa numa linha. O grid pensa em linhas <strong>e</strong> colunas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.pagina {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 40px;
+}</code></pre></div>
+<p>A unidade <strong><code>fr</code></strong> é uma parte do que sobra, depois dos tamanhos fixos e dos vãos. Em 800, com um vão de 40, sobram 760: colunas de 570 e 190.</p>
+<p>Como no flexbox, um conteúdo largo pode forçar a coluna. <code>minmax(0, 3fr)</code> tira esse limite.</p>
+<h4 id="areas-com-nome">Áreas com nome</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.pagina {
+  grid-template-areas:
+    &quot;topo  topo&quot;
+    &quot;texto lado&quot;
+    &quot;pe    pe&quot;;
+}
+.topo { grid-area: topo; }</code></pre></div>
+<p>O desenho no CSS mostra a página. Cada área precisa formar um retângulo.</p>
+<h4 id="colunas-que-se-ajustam">Colunas que se ajustam</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }</code></pre></div>
+<p>Cabem quantas colunas couberem, com pelo menos 16rem. Muitas vezes isto dispensa a media query.</p>
+<h4 id="flexbox-ou-grid">Flexbox ou grid?</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Flexbox ou grid?: Situação, Use" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><td>menu, barra de botões, itens em fila</td><td>flexbox</td></tr>
+<tr><td>o tamanho do conteúdo manda</td><td>flexbox</td></tr>
+<tr><td>linhas e colunas alinhadas entre si</td><td>grid</td></tr>
+<tr><td>o desenho manda, e o conteúdo se encaixa</td><td>grid</td></tr>
+</tbody></table></div>
+<p>A página pode ser um grid, com um menu flex dentro. É o que faz o <a href="/fundamentos-da-web/html-semantico-e-flexbox/exemplo/index.html">Jornal da Vila</a>.</p>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td>a busca usa as tags semânticas para dar posição</td><td>o guia do Google não promete isso. O que pesa é o conteúdo</td></tr>
+<tr><td>a data do <code>&lt;article&gt;</code> vai no atributo <code>pubdate</code></td><td>ele saiu do HTML. Use <code>&lt;time datetime&gt;</code></td></tr>
+<tr><td><code>flex-grow</code> não funciona com <code>justify-content</code></td><td>é o contrário: quando os itens crescem, não sobra espaço para o <code>justify-content</code></td></tr>
+<tr><td><code>flex-grow</code> respeita o tamanho do conteúdo</td><td>ele reparte a sobra a partir da <strong>base</strong>, que nem sempre é o conteúdo</td></tr>
+<tr><td><code>align-items</code> centraliza no eixo vertical</td><td>só em <code>row</code>. Em <code>column</code>, ele age na horizontal</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li>Um comentário num blog é <code>&lt;article&gt;</code> ou <code>&lt;section&gt;</code>?</li>
+<li>Dois itens com <code>flex: 1</code> têm sempre a mesma largura?</li>
+<li>Por que <code>align-items: center</code> pode não mudar nada?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li><code>&lt;article&gt;</code>: ele se entende sozinho. Fica dentro do <code>&lt;article&gt;</code> da postagem.</li>
+<li>Não. Se a maior palavra de um deles for mais larga que a metade, ele fica maior.</li>
+<li>Porque a caixa tem a altura do conteúdo, e não sobra nada para repartir.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-ver-os-eixos-no-navegador">1. Ver os eixos no navegador</h3>
+<p>Abra o <a href="/fundamentos-da-web/html-semantico-e-flexbox/exemplo/index.html">Jornal da Vila</a> e aperte F12. Na aba Elementos, ao lado do elemento com <code>display: flex</code> ou <code>grid</code> há um botão com o nome. Clique nele, e o navegador desenha os vãos e as linhas por cima da página.</p>
+<h3 id="usos-praticos-2-os-cartoes-sem-media-query">2. Os cartões sem media query</h3>
+<p>No Jornal da Vila, os cartões usam <code>repeat(auto-fit, minmax(min(100%, 16rem), 1fr))</code>. Estreite a janela: eles passam de três para dois e para um, sem nenhuma regra por largura. O <code>min(100%, 16rem)</code> evita que a coluna passe da tela em celulares estreitos.</p>
+<h3 id="usos-praticos-3-pular-para-o-conteudo">3. Pular para o conteúdo</h3>
+<p>Abra a mesma página e aperte Tab. Aparece um link que leva direto ao <code>&lt;main&gt;</code>. Quem usa teclado não precisa passar pelo menu inteiro em cada página.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;main&gt;</code>, um por página</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/main" target="_blank" rel="noopener noreferrer">main<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Quando o <code>&lt;header&gt;</code> é região</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header" target="_blank" rel="noopener noreferrer">header<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>&lt;article&gt;</code> e a data</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article" target="_blank" rel="noopener noreferrer">article<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section" target="_blank" rel="noopener noreferrer">section<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>&lt;progress&gt;</code> e <code>&lt;meter&gt;</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress" target="_blank" rel="noopener noreferrer">progress<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter" target="_blank" rel="noopener noreferrer">meter<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Semântica e busca</td><td>Google, <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">SEO Starter Guide<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Conceitos do flexbox</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts" target="_blank" rel="noopener noreferrer">Basic concepts of flexbox<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>flex</code> e a menor palavra</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex" target="_blank" rel="noopener noreferrer">flex<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>flex-grow</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-grow" target="_blank" rel="noopener noreferrer">flex-grow<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>order</code> e o teclado</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/order" target="_blank" rel="noopener noreferrer">order<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Grid</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts" target="_blank" rel="noopener noreferrer">Basic concepts of grid layout<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_template_areas" target="_blank" rel="noopener noreferrer">Grid template areas<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote><p>As contas dos exercícios 5 a 11 são refeitas em testes automáticos. As outras respostas foram feitas à mão.</p></blockquote>
+<h3 id="exercicios-html-semantico">HTML semântico</h3>
+<h4 id="exercicios-1-article-section-aside-ou-div">1. Article, section, aside ou div?</h4>
+<p><strong>Enunciado.</strong> Escolha: a) uma receita num site de receitas; b) a parte &quot;Ingredientes&quot; da receita; c) &quot;outras receitas que você pode gostar&quot;; d) uma caixa que só deixa o fundo cinza.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> a) <code>&lt;article&gt;</code>; b) <code>&lt;section&gt;</code>, com o título &quot;Ingredientes&quot;; c) <code>&lt;aside&gt;</code>; d) <code>&lt;div&gt;</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-botao-que-nao-e-botao">2. O botão que não é botão</h4>
+<p><strong>Enunciado.</strong> Este &quot;botão&quot; funciona com o mouse. Quem fica de fora?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;div class=&quot;botao&quot; onclick=&quot;enviar()&quot;&gt;Enviar&lt;/div&gt;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> Quem usa teclado, porque o <code>&lt;div&gt;</code> não recebe foco e não responde a Enter nem a espaço. E quem usa leitor de tela, que ouve &quot;Enviar&quot; sem saber que dá para acionar. O certo é <code>&lt;button type=&quot;button&quot;&gt;Enviar&lt;/button&gt;</code>.</p>
+</div></details>
+<h4 id="exercicios-3-quantas-regioes">3. Quantas regiões?</h4>
+<p><strong>Enunciado.</strong> Quais elementos viram regiões da página?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;body&gt;
+  &lt;header&gt;Loja&lt;/header&gt;
+  &lt;main&gt;
+    &lt;article&gt;&lt;header&gt;Meia&lt;/header&gt;&lt;footer&gt;12 reais&lt;/footer&gt;&lt;/article&gt;
+    &lt;section&gt;Sem título&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;Contato&lt;/footer&gt;
+&lt;/body&gt;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> Três: o <code>&lt;header&gt;</code> da loja, o <code>&lt;main&gt;</code> e o <code>&lt;footer&gt;</code> do contato. Os do <code>&lt;article&gt;</code> falam só dele. A <code>&lt;section&gt;</code> não tem nome, e por isso não vira região.</p>
+</div></details>
+<h4 id="exercicios-4-progress-ou-meter">4. Progress ou meter?</h4>
+<p><strong>Enunciado.</strong> Escolha: a) o envio de um arquivo; b) a bateria do celular; c) a etapa 2 de 5 de um cadastro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong> a) <code>&lt;progress&gt;</code>; b) <code>&lt;meter&gt;</code>, porque é uma medida que sobe e desce; c) <code>&lt;progress&gt;</code>.</p>
+</div></details>
+<h3 id="exercicios-flexbox-as-contas">Flexbox: as contas</h3>
+<h4 id="exercicios-5-repartir-a-sobra">5. Repartir a sobra</h4>
+<p><strong>Enunciado.</strong> Caixa de 700. Três itens de base 100, com <code>flex-grow</code> 1, 1 e 2. Qual é a largura de cada um?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A sobra é 700 - 300 = 400, em 4 partes de 100.</p>
+<p><strong>Resposta:</strong> 200, 200 e 300.</p>
+</div></details>
+<h4 id="exercicios-6-o-vao-entra-na-conta">6. O vão entra na conta</h4>
+<p><strong>Enunciado.</strong> Caixa de 620, <code>gap: 10px</code>, três itens com <code>flex: 1</code>. Qual é a largura de cada um?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> São dois vãos: 620 - 20 = 600. A base é zero, e os 600 se dividem por três.</p>
+<p><strong>Resposta:</strong> 200 cada um.</p>
+</div></details>
+<h4 id="exercicios-7-quem-cede">7. Quem cede</h4>
+<p><strong>Enunciado.</strong> Caixa de 500. Dois itens com <code>flex-basis</code> 400 e 200, sem mexer em mais nada. Quanto fica cada um?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Faltam 100. A falta se divide na proporção da base: 400 para 200, ou 2 para 1. O primeiro cede 66,7, e o segundo, 33,3.</p>
+<p><strong>Resposta:</strong> 333,3 e 166,7.</p>
+</div></details>
+<h4 id="exercicios-8-o-espaco-em-cada-modo">8. O espaço em cada modo</h4>
+<p><strong>Enunciado.</strong> Caixa de 500 com quatro itens de 80. Onde começa o segundo item com <code>space-between</code>, <code>space-around</code> e <code>space-evenly</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Sobram 180.</p>
+<ul>
+<li><code>space-between</code>: 3 vãos de 60. Começa em 80 + 60 = 140.</li>
+<li><code>space-around</code>: cada item leva 45, metade de cada lado. Começa em 22,5 + 80 + 45 = 147,5.</li>
+<li><code>space-evenly</code>: 5 espaços de 36. Começa em 36 + 80 + 36 = 152.</li>
+</ul>
+<p><strong>Resposta:</strong> 140, 147,5 e 152.</p>
+</div></details>
+<h4 id="exercicios-9-quantas-linhas">9. Quantas linhas?</h4>
+<p><strong>Enunciado.</strong> Caixa de 640, <code>flex-wrap: wrap</code>, <code>gap: 20px</code>, sete itens de 200 que não encolhem. Quantas linhas há, e quantos itens na última?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Três itens pedem 600 + 40 = 640: cabem justo. Um quarto não cabe.</p>
+<p><strong>Resposta:</strong> três linhas, com 3, 3 e 1.</p>
+</div></details>
+<h3 id="exercicios-grid">Grid</h3>
+<h4 id="exercicios-10-as-fracoes">10. As frações</h4>
+<p><strong>Enunciado.</strong> Grade de 1000 com <code>grid-template-columns: 240px 1fr 2fr</code> e <code>gap: 20px</code>. Qual é a largura das colunas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> 1000 - 240 - 40 = 720, em 3 partes de 240.</p>
+<p><strong>Resposta:</strong> 240, 240 e 480.</p>
+</div></details>
+<h4 id="exercicios-11-menos-de-um">11. Menos de um</h4>
+<p><strong>Enunciado.</strong> Caixa de 400, um item só, de base 100, com <code>flex-grow: 0.5</code>. Ele ocupa a caixa toda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> A sobra é 300. Quando os fatores somam menos de 1, eles usam só aquela parte da sobra: metade, 150.</p>
+<p><strong>Resposta:</strong> não. Ele fica com 250.</p>
+</div></details>
+<h3 id="exercicios-consertar">Consertar</h3>
+<h4 id="exercicios-12-o-rodape-do-cartao">12. O rodapé do cartão</h4>
+<p><strong>Enunciado.</strong> Três cartões lado a lado têm textos de tamanhos diferentes, e o botão de cada um fica numa altura. Como alinhar os botões embaixo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> Os cartões já têm a mesma altura, porque o padrão é esticar. Falta o texto ocupar a sobra dentro de cada um:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.cartao { display: flex; flex-direction: column; }
+.cartao p { flex: 1; }</code></pre></div>
+</div></details>
+<h4 id="exercicios-13-a-marca-e-o-menu">13. A marca e o menu</h4>
+<p><strong>Enunciado.</strong> A marca fica à esquerda, e o menu, à direita. No celular, o menu desce. Faça sem media query.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }</code></pre></div>
+<p>Quando os dois não cabem na linha, o menu desce e fica no começo dela, porque sozinho ele não tem de quem se afastar.</p>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/html"><span>Anterior:</span> HTML e elementos</a>
+          <a class="passar__depois" href="/fundamentos-da-web/css"><span>Próxima:</span> CSS</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

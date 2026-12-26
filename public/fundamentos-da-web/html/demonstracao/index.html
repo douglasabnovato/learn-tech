@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como o navegador lê o HTML | learnTECH</title>
+    <meta name="description" content="Veja o HTML virar uma árvore, escreva o seu e receba os avisos na hora." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/html/demonstracao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Como o navegador lê o HTML | learnTECH" />
+    <meta property="og:description" content="Veja o HTML virar uma árvore, escreva o seu e receba os avisos na hora." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/html/demonstracao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="expect" href="#cena-pronta" blocking="render" />
+<link rel="stylesheet" href="/fundamentos-da-web/comum/estilo.css">
+<style>
+#html { min-height:16rem; }
+#arvore { margin:0; padding:.7rem .8rem; border:1px solid var(--linha); border-radius:.4rem; font:1rem/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+#avisos { margin:0 0 1rem; padding-left:1.25rem; }
+#avisos li + li { margin-top:.3rem; }
+#resultado { width:100%; height:18rem; border:1px solid var(--linha); border-radius:.4rem; background:#fff; color-scheme:light; }
+</style>
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="demonstracao">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><a href="/fundamentos-da-web/html">HTML e elementos</a></li>
+          </ol>
+        </nav>
+  <h1>Como o navegador lê o HTML</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+  <section aria-labelledby="t-html">
+    <h2 id="t-html">Escreva HTML</h2>
+    <p>Mude o texto e veja a página, a árvore e os avisos. O exemplo tem três erros. Ache os três.</p>
+    <div class="lado">
+      <div>
+        <label>Seu HTML <textarea id="html" spellcheck="false" autocapitalize="off">
+&lt;h1&gt;Cantina da praça&lt;/h1&gt;
+&lt;p&gt;Hoje tem &lt;strong&gt;sopa&lt;/p&gt;&lt;/strong&gt;
+&lt;h3&gt;Bebidas&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Suco&lt;/li&gt;
+  &lt;li&gt;Chá&lt;/li&gt;
+&lt;/ul&gt;
+&lt;img src="sopa.jpg"&gt;</textarea></label>
+        <p class="meta">Scripts não rodam aqui.</p>
+      </div>
+      <div>
+        <h3 id="t-avisos">Avisos</h3>
+        <p id="resumo" role="status"></p>
+        <ul id="avisos" aria-labelledby="t-avisos"></ul>
+        <h3>A página</h3>
+        <iframe id="resultado" title="A página que o seu HTML gera" sandbox=""></iframe>
+        <h3>A árvore</h3>
+        <pre id="arvore"></pre>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Uma página inteira</h2>
+    <p>A <a href="/fundamentos-da-web/html/exemplo/index.html">página da cantina</a> junta tudo o que a aula ensina. Abra e use Ctrl + U para ver o código.</p>
+  </section>
+
+        <p><a class="botao-forte" href="/fundamentos-da-web/html">Ler a aula: HTML e elementos</a></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/sistemas-e-aplicacoes/demonstracao"><span>Anterior:</span> Sistemas e aplicações</a>
+          <a class="passar__depois" href="/fundamentos-da-web/html-semantico-e-flexbox/demonstracao"><span>Próxima:</span> HTML semântico e flexbox</a>
+        </nav>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+<script src="/fundamentos-da-web/comum/cenas.js"></script>
+<script src="/fundamentos-da-web/comum/pagina.js"></script>
+<script src="/fundamentos-da-web/html/demonstracao/analise.js"></script>
+<script src="/fundamentos-da-web/html/demonstracao/cenas-da-aula.js"></script>
+<script>
+mostrarCenas(document.getElementById("cenas"), Laboratorio);
+const campo = document.getElementById("html");
+let espera;
+function atualizar() {
+  const { raiz, problemas } = Analise.analisar(campo.value);
+  document.getElementById("resumo").textContent = problemas.length === 0 ? "Nenhum problema encontrado." : problemas.length === 1 ? "1 aviso:" : `${problemas.length} avisos:`;
+  document.getElementById("avisos").replaceChildren(...problemas.map((p) => criar("li", p)));
+  document.getElementById("arvore").textContent = Analise.linhas(raiz).map(({ nivel, texto }) => "  ".repeat(nivel) + texto).join("\n") || "vazia";
+  document.getElementById("resultado").srcdoc = campo.value;
+}
+campo.addEventListener("input", () => {
+  clearTimeout(espera);
+  espera = setTimeout(atualizar, 300);
+});
+atualizar();
+</script>
+<div id="cena-pronta" hidden></div>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

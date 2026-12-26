@@ -1,0 +1,570 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Computação | learnTECH</title>
+    <meta name="description" content="Pensar em passos, medir o custo, corrigir erros de transmissão e proteger os dados." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/computacao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Computação | learnTECH" />
+    <meta property="og:description" content="Pensar em passos, medir o custo, corrigir erros de transmissão e proteger os dados." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/computacao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">Computação</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 14 de 15</p>
+        <h1>Computação</h1>
+        <p class="faixa__resumo">Pensar em passos, medir o custo, corrigir erros de transmissão e proteger os dados.</p>
+        <p class="faixa__meta"><span>14 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/computacao/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Pensamento computacional, algoritmos, custo, códigos que corrigem erros, evolução, 3D e segurança, com programas em Pascal que rodam na página.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#pensar">Pensar</a></li>
+                  <li class="guia-sumario__n3"><a href="#algoritmos">Algoritmos</a></li>
+                  <li class="guia-sumario__n3"><a href="#custo">Custo</a></li>
+                  <li class="guia-sumario__n3"><a href="#algoritmos-geneticos">Algoritmos genéticos</a></li>
+                  <li class="guia-sumario__n3"><a href="#codigos-que-corrigem-erros">Códigos que corrigem erros</a></li>
+                  <li class="guia-sumario__n3"><a href="#computacao-grafica">Computação gráfica</a></li>
+                  <li class="guia-sumario__n3"><a href="#seguranca">Segurança</a></li>
+                  <li class="guia-sumario__n3"><a href="#ler-um-trabalho-de-conclusao">Ler um trabalho de conclusão</a></li>
+                  <li class="guia-sumario__n3"><a href="#curiosidade-o-codigo-da-apollo">Curiosidade: o código da Apollo</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-descobrir-qual-mudanca-quebrou-o-site">1. Descobrir qual mudança quebrou o site</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-conferir-um-numero-digitado">2. Conferir um número digitado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-deixar-uma-pagina-rapida">3. Deixar uma página rápida</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pensar">Pensar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quatro-pilares">1. Quatro pilares</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quem-esta-em-cada-lugar">2. Quem está em cada lugar?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar-os-programas-em-pascal">Consertar os programas em Pascal</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-tipo-de-triangulo">3. Tipo de triângulo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-uniao-sem-repetir">4. União sem repetir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-elementos-comuns">5. Elementos comuns</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-so-em-r">6. Só em R</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-algoritmos">Algoritmos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-primeira-posicao">7. A primeira posição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-multiplicar-matrizes">8. Multiplicar matrizes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-qual-e-o-custo">9. Qual é o custo?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-codigos-imagem-e-seguranca">Códigos, imagem e segurança</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-conserte-a-mensagem">10. Conserte a mensagem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-poste">11. O poste</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-ache-o-risco">12. Ache o risco</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li>Antes do código vem o pensamento: <strong>dividir</strong>, achar o <strong>padrão</strong>, tirar o que não importa e escrever os <strong>passos</strong>.</li>
+<li>Um <strong>algoritmo</strong> é uma lista de passos claros, que termina.</li>
+<li>O <strong>custo</strong> mostra como o trabalho cresce quando os dados crescem. Ele pesa mais que a velocidade da máquina.</li>
+<li>Ideias simples fazem coisas grandes: corrigir uma mensagem estragada, evoluir uma solução, desenhar em 3D.</li>
+<li><strong>Segurança</strong> faz parte do programa desde o começo.</li>
+</ul>
+<h3 id="pensar">Pensar</h3>
+<h4 id="os-quatro-pilares">Os quatro pilares</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os quatro pilares: Pilar, A pergunta, Numa lista de compras" tabindex="0"><table>
+<thead><tr><th scope="col">Pilar</th><th scope="col">A pergunta</th><th scope="col">Numa lista de compras</th></tr></thead>
+<tbody>
+<tr><td>Decomposição</td><td>Que partes menores isto tem?</td><td>achar o preço, multiplicar, somar</td></tr>
+<tr><td>Reconhecimento de padrões</td><td>O que se repete?</td><td>todo item é preço vezes quantidade</td></tr>
+<tr><td>Abstração</td><td>O que posso ignorar?</td><td>a marca e a cor</td></tr>
+<tr><td>Algoritmo</td><td>Quais são os passos?</td><td>começar do zero e somar item a item</td></tr>
+</tbody></table></div>
+<h4 id="tres-jeitos-de-concluir">Três jeitos de concluir</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três jeitos de concluir: Nome, Como funciona, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">Como funciona</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Dedução</td><td>da regra para o caso. Se a regra vale, a conclusão é certa</td><td>Todo dia de chuva molha a rua. Choveu. A rua molhou.</td></tr>
+<tr><td>Indução</td><td>de muitos casos para a regra. É provável</td><td>A rua molhou nas dez vezes em que choveu. A chuva molha a rua.</td></tr>
+<tr><td>Abdução</td><td>do efeito para a melhor explicação. É um palpite</td><td>A rua está molhada. Deve ter chovido.</td></tr>
+</tbody></table></div>
+<p>Quem procura um erro num programa usa a abdução para ter um palpite e a dedução para testá-lo.</p>
+<h3 id="algoritmos">Algoritmos</h3>
+<h4 id="as-pecas">As peças</h4>
+<ul>
+<li><strong>Entrada</strong>, <strong>saída</strong> e passos que terminam.</li>
+<li><strong>Variável</strong>: um nome para um valor que pode mudar.</li>
+<li><strong>Decisão</strong>: <code>if ... then ... else</code>. Pergunte o caso mais específico primeiro.</li>
+<li><strong>Repetição</strong>: <code>for</code>, quando se sabe quantas vezes; <code>while</code>, enquanto algo for verdade; <code>repeat ... until</code>, que roda ao menos uma vez.</li>
+<li><strong>Vetor</strong>: uma fila de valores com posição. <strong>Matriz</strong>: linhas e colunas.</li>
+</ul>
+<p>Pascal e JavaScript, lado a lado:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As peças: Pascal, JavaScript" tabindex="0"><table>
+<thead><tr><th scope="col">Pascal</th><th scope="col">JavaScript</th></tr></thead>
+<tbody>
+<tr><td><code>x := 5;</code></td><td><code>x = 5;</code></td></tr>
+<tr><td><code>if x = 5 then</code></td><td><code>if (x === 5)</code></td></tr>
+<tr><td><code>7 div 2</code> e <code>7 mod 2</code></td><td><code>Math.trunc(7 / 2)</code> e <code>7 % 2</code></td></tr>
+<tr><td><code>for i := 1 to 10 do</code></td><td><code>for (let i = 1; i &lt;= 10; i++)</code></td></tr>
+<tr><td><code>array[1..10] of integer</code></td><td><code>[]</code>, com posições a partir do 0</td></tr>
+<tr><td><code>begin ... end</code></td><td><code>{ ... }</code></td></tr>
+</tbody></table></div>
+<h4 id="testar-no-papel">Testar no papel</h4>
+<p>Antes de rodar, siga o programa com poucos valores e anote cada variável. Teste sempre: o caso comum, a lista vazia, um item só, e os limites.</p>
+<h3 id="custo">Custo</h3>
+<h4 id="a-notacao-o">A notação O</h4>
+<p>Ela diz como o número de passos cresce, sem ligar para constantes.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A notação O: Custo, Exemplo, Com 1.000 itens, Se os itens dobram" tabindex="0"><table>
+<thead><tr><th scope="col">Custo</th><th scope="col">Exemplo</th><th scope="col">Com 1.000 itens</th><th scope="col">Se os itens dobram</th></tr></thead>
+<tbody>
+<tr><td>O(1)</td><td>pegar a posição 7 de um vetor</td><td>1</td><td>igual</td></tr>
+<tr><td>O(log n)</td><td>busca binária</td><td>cerca de 10</td><td>mais 1 passo</td></tr>
+<tr><td>O(n)</td><td>procurar um a um</td><td>1.000</td><td>dobra</td></tr>
+<tr><td>O(n log n)</td><td>intercalação</td><td>cerca de 10.000</td><td>pouco mais que dobra</td></tr>
+<tr><td>O(n²)</td><td>bolha</td><td>cerca de 1.000.000</td><td>quadruplica</td></tr>
+<tr><td>O(2ⁿ)</td><td>testar todas as combinações</td><td>não termina</td><td>vai ao quadrado</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Melhor, médio e pior caso.</strong> O mesmo programa pode ter três custos. Prometa o pior.</li>
+<li><strong>Memória</strong> também é custo. A intercalação é rápida e precisa de uma cópia da lista.</li>
+<li>Para listas pequenas, qualquer um serve. Prefira o mais claro.</li>
+</ul>
+<h4 id="buscar-e-ordenar">Buscar e ordenar</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Buscar e ordenar: Método, Ideia, Custo no pior caso" tabindex="0"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">Ideia</th><th scope="col">Custo no pior caso</th></tr></thead>
+<tbody>
+<tr><td>Busca sequencial</td><td>olhar um a um</td><td>O(n)</td></tr>
+<tr><td>Busca binária</td><td>olhar o do meio e jogar fora a metade. Exige lista <strong>em ordem</strong></td><td>O(log n)</td></tr>
+<tr><td>Bolha</td><td>trocar vizinhos fora de ordem</td><td>O(n²). Se já está em ordem, O(n)</td></tr>
+<tr><td>Seleção</td><td>achar o menor e pôr no lugar</td><td>sempre O(n²)</td></tr>
+<tr><td>Intercalação</td><td>dividir ao meio, ordenar cada parte e juntar</td><td>O(n log n)</td></tr>
+</tbody></table></div>
+<p>Num programa de verdade, use a ordenação da linguagem. No JavaScript, passe a comparação: <code>lista.sort((a, b) =&gt; a - b)</code>. Sem ela, os números são comparados como texto.</p>
+<h4 id="outras-duas-ideias">Outras duas ideias</h4>
+<ul>
+<li><strong>Guloso</strong>: escolhe o melhor de cada passo e não volta atrás. É rápido, e nem sempre acha o melhor total.</li>
+<li><strong>Dividir para conquistar</strong>: quebra em partes iguais ao todo, só que menores. A intercalação é assim.</li>
+</ul>
+<h3 id="algoritmos-geneticos">Algoritmos genéticos</h3>
+<p>Servem quando há combinações demais para testar. Imitam a evolução:</p>
+<ol>
+<li>sorteie uma <strong>população</strong> de soluções. Cada uma é um <strong>cromossomo</strong>, uma fila de genes;</li>
+<li>dê uma <strong>nota</strong> a cada uma;</li>
+<li>escolha os pais, com mais chance para as melhores;</li>
+<li><strong>cruze</strong>: o começo de um com o fim do outro;</li>
+<li>às vezes, faça uma <strong>mutação</strong>;</li>
+<li>repita.</li>
+</ol>
+<p>Não há garantia de achar a melhor. Na página, compare com a conta exata.</p>
+<h3 id="codigos-que-corrigem-erros">Códigos que corrigem erros</h3>
+<p>CD, satélite, celular e QR Code recebem dados estragados e mostram os certos. O truque é mandar <strong>bits a mais</strong>, com regra.</p>
+<ul>
+<li><strong>Bit de paridade</strong>: deixa par o número de uns. Percebe um erro, mas não sabe onde.</li>
+<li><strong>Código de Hamming (7, 4)</strong>: quatro bits de dados e três de conferência. Cada bit de conferência cuida de um grupo, e a soma dos grupos com problema dá a posição do erro.</li>
+<li><strong>Distância de Hamming</strong>: em quantas posições duas mensagens diferem. Se as mensagens válidas ficam a uma distância d, dá para perceber até d - 1 erros, e corrigir metade disso, arredondando para baixo.</li>
+</ul>
+<p>O Hamming (7, 4) tem distância 3: corrige um erro. Com dois, conserta o bit errado. Os códigos modernos, como Reed-Solomon e LDPC, usam a mesma ideia com mais matemática.</p>
+<h3 id="computacao-grafica">Computação gráfica</h3>
+<p>Uma cena 3D precisa de três coisas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Computação gráfica: Peça, Para que serve, No OpenGL antigo" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">Para que serve</th><th scope="col">No OpenGL antigo</th></tr></thead>
+<tbody>
+<tr><td>Modelo</td><td>os pontos e as arestas</td><td><code>glutWireTeapot</code></td></tr>
+<tr><td>Câmera</td><td>onde está, para onde olha e o que é &quot;para cima&quot;</td><td><code>gluLookAt</code></td></tr>
+<tr><td>Projeção</td><td>passar de 3D para a tela</td><td><code>gluPerspective</code>, <code>glOrtho</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Perspectiva</strong>: divide x e y pela distância. O longe fica menor.</li>
+<li><strong>Ortográfica</strong>: não divide. O tamanho não muda. Serve para plantas e peças.</li>
+</ul>
+<p>Na web, o mesmo se faz com WebGL, WebGPU ou, para casos simples, com <code>perspective</code> no CSS.</p>
+<h3 id="seguranca">Segurança</h3>
+<h4 id="o-que-proteger">O que proteger</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que proteger: Propriedade, Quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Propriedade</th><th scope="col">Quer dizer</th></tr></thead>
+<tbody>
+<tr><td>Sigilo</td><td>só lê quem pode</td></tr>
+<tr><td>Integridade</td><td>ninguém muda sem ser notado</td></tr>
+<tr><td>Autenticidade</td><td>veio mesmo de quem diz</td></tr>
+<tr><td>Disponibilidade</td><td>está no ar quando se precisa</td></tr>
+</tbody></table></div>
+<h4 id="o-que-da-errado-e-a-defesa">O que dá errado, e a defesa</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que dá errado, e a defesa: Problema, Defesa" tabindex="0"><table>
+<thead><tr><th scope="col">Problema</th><th scope="col">Defesa</th></tr></thead>
+<tbody>
+<tr><td>Dado digitado vira comando (injeção de SQL)</td><td>consultas com parâmetros</td></tr>
+<tr><td>Mensagem falsa pede senha (phishing)</td><td>não clicar: abrir o site pelo endereço. Segundo fator</td></tr>
+<tr><td>Alguém convence um funcionário por telefone</td><td>combinar um modo de confirmar quem é</td></tr>
+<tr><td>Sobrecarga derruba o serviço</td><td>limite de pedidos e proteção do provedor</td></tr>
+<tr><td>Texto maior que o espaço (buffer overflow)</td><td>linguagens que conferem os limites, e atualizações</td></tr>
+<tr><td>Rede sem fio aberta</td><td>HTTPS sempre. WPA2 ou WPA3 em casa</td></tr>
+</tbody></table></div>
+<h4 id="provar-quem-voce-e">Provar quem você é</h4>
+<p>Três tipos de prova: algo que você <strong>sabe</strong> (senha), que você <strong>tem</strong> (celular, chave) e que você <strong>é</strong> (digital, rosto). Juntar dois tipos é o segundo fator.</p>
+<p>Senha boa é longa e diferente em cada site. Guarde num gerenciador.</p>
+<h4 id="criptografia">Criptografia</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Criptografia: Tipo, Chaves, Uso" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Chaves</th><th scope="col">Uso</th></tr></thead>
+<tbody>
+<tr><td>Simétrica</td><td>a mesma para fechar e abrir</td><td>grandes volumes. Exemplo: AES</td></tr>
+<tr><td>Assimétrica</td><td>uma pública e uma privada</td><td>combinar uma chave e assinar. Exemplo: RSA</td></tr>
+</tbody></table></div>
+<p><strong>Esteganografia</strong> é outra coisa: esconde que existe uma mensagem. Sozinha, não protege.</p>
+<p>Nunca invente a sua criptografia. Use a da plataforma.</p>
+<h3 id="ler-um-trabalho-de-conclusao">Ler um trabalho de conclusão</h3>
+<p>Leia nesta ordem: resumo, introdução, conclusão. Só depois decida se vale ler o resto. Pergunte: qual era o problema? O que fizeram? Como sabem que funcionou?</p>
+<p>Seis exemplos, em uma linha cada:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ler um trabalho de conclusão: Tema, A ideia que serve hoje" tabindex="0"><table>
+<thead><tr><th scope="col">Tema</th><th scope="col">A ideia que serve hoje</th></tr></thead>
+<tbody>
+<tr><td>Traduzir telas de Delphi para Java, com banco de dados</td><td>um programa pode ler outro e escrever um terceiro. A demonstração desta aula faz isso com Pascal</td></tr>
+<tr><td>brModelo, para desenhar bancos de dados</td><td>desenhe as entidades antes das tabelas (veja a <a href="/fundamentos-da-web/banco-de-dados-e-sql">aula de Banco de dados e SQL</a>)</td></tr>
+<tr><td>Operações espaciais em bancos geográficos</td><td>bancos também respondem &quot;o que está perto daqui?&quot;</td></tr>
+<tr><td>Um processo de projeto com UML</td><td>um método simples, seguido, vale mais que um completo, ignorado</td></tr>
+<tr><td>Entrada única com OpenLDAP</td><td>uma conta para vários serviços: menos senhas, um lugar para cuidar</td></tr>
+<tr><td>Escolha da velocidade no Wi-Fi 802.11n</td><td>medir e se ajustar sozinho ganha de uma regra fixa</td></tr>
+</tbody></table></div>
+<h3 id="curiosidade-o-codigo-da-apollo">Curiosidade: o código da Apollo</h3>
+<p>O programa que guiou as naves à Lua foi transcrito a partir de fotos das folhas impressas e está aberto na internet. Nos comentários há brincadeiras de quem o escreveu, como <code>NUMERO MYSTERIOSO</code>. O Google Code, onde ele esteve, fechou. O projeto vive em outro endereço, nas fontes.</p>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td>Custo polinomial &quot;aumenta linearmente&quot;</td><td>só O(n) é linear. n² e n³ também são polinomiais</td></tr>
+<tr><td>Um bit a mais no RSA dobra o tempo de quebrar</td><td>não. Existem métodos melhores, e o tempo cresce mais devagar que isso</td></tr>
+<tr><td>RSA de 1024 bits seria seguro</td><td>hoje, no mínimo 2048. A NIST planeja desaconselhar o de 2048 depois de 2030 e deixar o RSA até 2035, por causa dos computadores quânticos</td></tr>
+<tr><td>Contra injeção, &quot;tratar&quot; os apóstrofos</td><td>use parâmetros. Tratar à mão é o último recurso</td></tr>
+<tr><td><code>glFrustum</code>, <code>glLoadIdentity</code> e parentes</td><td>o OpenGL 3.0 os marcou como antigos. Hoje usam-se shaders</td></tr>
+<tr><td>O código da Apollo está no Google Code</td><td>mudou de endereço</td></tr>
+</tbody></table></div>
+<h4 id="nos-programas-em-pascal">Nos programas em Pascal</h4>
+<p>A <a href="/fundamentos-da-web/computacao/demonstracao">demonstração da aula</a> traz estes programas com um erro cada um, para você achar:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Nos programas em Pascal: Programa, O que acontece, A correção" tabindex="0"><table>
+<thead><tr><th scope="col">Programa</th><th scope="col">O que acontece</th><th scope="col">A correção</th></tr></thead>
+<tbody>
+<tr><td>Tipo de triângulo</td><td>3, 3, 3 dá &quot;ISÓSCELES&quot;</td><td><a href="#exercicios-3-tipo-de-triangulo">exercício 3</a></td></tr>
+<tr><td>União</td><td>junta os vetores, com repetidos. União não repete</td><td><a href="#exercicios-4-uniao-sem-repetir">exercício 4</a></td></tr>
+<tr><td>Elementos comuns</td><td>mostra o 12 e nove zeros</td><td><a href="#exercicios-5-elementos-comuns">exercício 5</a></td></tr>
+<tr><td>Só em R</td><td>mostra os 10 números de R, porque compara com <code>s[i]</code>, e não <code>s[j]</code></td><td><a href="#exercicios-6-so-em-r">exercício 6</a></td></tr>
+<tr><td>Dividir pela diagonal</td><td>um zero na diagonal causa divisão por zero</td><td>confira antes de dividir</td></tr>
+<tr><td>Mudar o contador do for</td><td>muda o contador dentro do <code>for</code></td><td>outros compiladores nem aceitam. Use <code>while</code></td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li>A lista está fora de ordem. Dá para usar a busca binária?</li>
+<li>Um programa O(n²) leva 1 segundo com 1.000 itens. E com 10.000?</li>
+<li>Por que a senha e a pergunta &quot;nome da mãe&quot; não são dois fatores?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Não. Ela joga fora a metade errada. Ordene antes, ou olhe um a um.</li>
+<li>Cerca de 100 segundos: dez vezes mais itens, cem vezes mais passos.</li>
+<li>As duas são coisas que você sabe.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-descobrir-qual-mudanca-quebrou-o-site">1. Descobrir qual mudança quebrou o site</h3>
+<p>A busca binária está dentro do Git. Diga uma versão boa e a atual, ruim. O Git escolhe a do meio, você testa e responde:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git bisect start
+git bisect bad
+git bisect good v1.0
+git bisect reset</code></pre></div>
+<p>Depois de cada teste, escreva <code>git bisect good</code> ou <code>git bisect bad</code>. Mil versões se resolvem em cerca de dez testes. Termine com o <code>reset</code>.</p>
+<h3 id="usos-praticos-2-conferir-um-numero-digitado">2. Conferir um número digitado</h3>
+<p>O último algarismo de um código de barras EAN-13 confere os outros:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function eanValido(codigo) {
+  if (!/^\d{13}$/.test(codigo)) return false;
+  const soma = [...codigo].reduce((s, d, i) =&gt; s + Number(d) * (i % 2 ? 3 : 1), 0);
+  return soma % 10 === 0;
+}</code></pre></div>
+<p>Um algarismo errado sempre aparece. É a mesma ideia da paridade: percebe, mas não corrige.</p>
+<h3 id="usos-praticos-3-deixar-uma-pagina-rapida">3. Deixar uma página rápida</h3>
+<p>Procurar numa lista dentro de um laço é O(n²). Com um <code>Map</code>, vira O(n):</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function juntar(pedidos, clientes) {
+  const porId = new Map(clientes.map((c) =&gt; [c.id, c]));
+  return pedidos.map((p) =&gt; ({ ...p, cliente: porId.get(p.clienteId)?.nome ?? &quot;desconhecido&quot; }));
+}</code></pre></div>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>Pensamento computacional</td><td><a href="https://www.cs.cmu.edu/~CompThink/" target="_blank" rel="noopener noreferrer">Center for Computational Thinking<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Notação O</td><td><a href="https://xlinux.nist.gov/dads/HTML/bigOnotation.html" target="_blank" rel="noopener noreferrer">NIST DADS, big-O<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Busca binária</td><td><a href="https://xlinux.nist.gov/dads/HTML/binarySearch.html" target="_blank" rel="noopener noreferrer">NIST DADS, binary search<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Bolha e intercalação</td><td><a href="https://xlinux.nist.gov/dads/HTML/bubblesort.html" target="_blank" rel="noopener noreferrer">bubble sort<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://xlinux.nist.gov/dads/HTML/mergesort.html" target="_blank" rel="noopener noreferrer">merge sort<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>sort</code> do JavaScript</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" target="_blank" rel="noopener noreferrer">MDN, Array.prototype.sort<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Algoritmos genéticos</td><td><a href="https://en.wikipedia.org/wiki/Genetic_algorithm" target="_blank" rel="noopener noreferrer">Wikipedia, Genetic algorithm<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Hamming</td><td><a href="https://en.wikipedia.org/wiki/Hamming(7,4" target="_blank" rel="noopener noreferrer">Wikipedia, Hamming(7,4)<span class="sr-only"> (abre em nova aba)</span></a>) e <a href="https://xlinux.nist.gov/dads/HTML/HammingDistance.html" target="_blank" rel="noopener noreferrer">NIST DADS, Hamming distance<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Câmera e projeção</td><td><a href="https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluLookAt.xml" target="_blank" rel="noopener noreferrer">gluLookAt<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://registry.khronos.org/OpenGL-Refpages/gl2.1/xhtml/gluPerspective.xml" target="_blank" rel="noopener noreferrer">gluPerspective<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>O que ficou antigo no OpenGL</td><td><a href="https://registry.khronos.org/OpenGL/specs/gl/glspec31.pdf" target="_blank" rel="noopener noreferrer">OpenGL 3.1, apêndice E<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Perspectiva no CSS</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/perspective" target="_blank" rel="noopener noreferrer">MDN, perspective()<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Injeção de SQL</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP, SQL Injection Prevention<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Segurança no dia a dia</td><td><a href="https://cartilha.cert.br/" target="_blank" rel="noopener noreferrer">Cartilha do CERT.br<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Senhas</td><td><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">NIST SP 800-63B<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Tamanho das chaves</td><td><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf" target="_blank" rel="noopener noreferrer">NIST SP 800-131A<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>O fim previsto do RSA</td><td><a href="https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf" target="_blank" rel="noopener noreferrer">NIST IR 8547, rascunho<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Quanto custou quebrar 768 bits</td><td><a href="https://eprint.iacr.org/2010/006" target="_blank" rel="noopener noreferrer">Factorization of a 768-bit RSA modulus<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Código da Apollo</td><td><a href="https://www.ibiblio.org/apollo/" target="_blank" rel="noopener noreferrer">Virtual AGC<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote><p>As respostas em código são lidas desta página e executadas em testes automáticos. As outras foram conferidas à mão, e as contas da 9, 10 e 11 também estão nos testes. Dá para colar as respostas em Pascal na <a href="/fundamentos-da-web/computacao/demonstracao">demonstração</a>.</p></blockquote>
+<h3 id="exercicios-pensar">Pensar</h3>
+<h4 id="exercicios-1-quatro-pilares">1. Quatro pilares</h4>
+<p><strong>Enunciado.</strong> Organize uma festa usando os quatro pilares.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> Decompor: convidados, comida, lugar, música. Padrão: comida e bebida são &quot;quantidade por pessoa vezes pessoas&quot;. Abstrair: para calcular a comida, o nome do convidado não importa, só o número. Algoritmo: conte, multiplique, some 10% e compre.</p>
+</div></details>
+<h4 id="exercicios-2-quem-esta-em-cada-lugar">2. Quem está em cada lugar?</h4>
+<p><strong>Enunciado.</strong> Ana, Beto e Caio estão em fila. Beto não é o primeiro. Caio está logo atrás de Ana. Qual é a ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> Caio vem logo atrás de Ana, então os dois andam juntos: ou Ana, Caio, Beto, ou Beto, Ana, Caio. Beto não é o primeiro. Sobra Ana, Caio, Beto. É uma dedução.</p>
+</div></details>
+<h3 id="exercicios-consertar-os-programas-em-pascal">Consertar os programas em Pascal</h3>
+<h4 id="exercicios-3-tipo-de-triangulo">3. Tipo de triângulo</h4>
+<p><strong>Enunciado.</strong> Faça 3, 3, 3 dar &quot;EQUILÁTERO&quot;.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> Pergunte o caso mais específico primeiro:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Program Triangulo;
+var a, b, c : real;
+Begin
+  readln(a, b, c);
+  if (a &gt;= b + c) or (b &gt;= a + c) or (c &gt;= a + b) then
+    writeln('NÃO É TRIÂNGULO')
+  else if (a = b) and (b = c) then
+    writeln('EQUILÁTERO')
+  else if (a = b) or (b = c) or (a = c) then
+    writeln('ISÓSCELES')
+  else
+    writeln('QUALQUER');
+End.</code></pre></div>
+</div></details>
+<h4 id="exercicios-4-uniao-sem-repetir">4. União sem repetir</h4>
+<p><strong>Enunciado.</strong> No programa &quot;União&quot;, junte R e S em X. Quem já está em X não entra de novo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Program Uniao;
+var
+  r : array[1..10] of integer;
+  s : array[1..20] of integer;
+  x : array[1..30] of integer;
+  i, j, n : integer;
+  tem : boolean;
+Begin
+  for i := 1 to 10 do r[i] := i + 2;
+  for i := 1 to 20 do s[i] := i + 2;
+  n := 0;
+  for i := 1 to 10 do
+  begin
+    n := n + 1;
+    x[n] := r[i];
+  end;
+  for i := 1 to 20 do
+  begin
+    tem := false;
+    for j := 1 to n do
+      if x[j] = s[i] then tem := true;
+    if not tem then
+    begin
+      n := n + 1;
+      x[n] := s[i];
+    end;
+  end;
+  for i := 1 to n do write(x[i], '; ');
+End.</code></pre></div>
+<p>R não tem repetidos. Se tivesse, a mesma conferência valeria para ele.</p>
+</div></details>
+<h4 id="exercicios-5-elementos-comuns">5. Elementos comuns</h4>
+<p><strong>Enunciado.</strong> Conserte o programa &quot;Elementos comuns&quot;: mostre os que estão em R e em S.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong> Guarde quantos já achou, em <code>n</code>, e escreva sempre na próxima posição:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Program Comuns;
+var
+  r, y : array[1..10] of integer;
+  s : array[1..20] of integer;
+  i, j, n : integer;
+Begin
+  for i := 1 to 10 do r[i] := i + 2;
+  for i := 1 to 20 do s[i] := i + 2;
+  n := 0;
+  for i := 1 to 10 do
+    for j := 1 to 20 do
+      if r[i] = s[j] then
+      begin
+        n := n + 1;
+        y[n] := r[i];
+        break;
+      end;
+  for i := 1 to n do write(y[i], '; ');
+End.</code></pre></div>
+</div></details>
+<h4 id="exercicios-6-so-em-r">6. Só em R</h4>
+<p><strong>Enunciado.</strong> Conserte o programa &quot;Só em R&quot;: mostre os elementos de R que não estão em S. Ali, S vai de 5 a 24.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong> O índice de S é <code>j</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Program SoEmR;
+var
+  r : array[1..10] of integer;
+  s : array[1..20] of integer;
+  i, j : integer;
+  ecomum : boolean;
+Begin
+  for i := 1 to 10 do r[i] := i + 2;
+  for i := 1 to 20 do s[i] := i + 4;
+  for i := 1 to 10 do
+  begin
+    ecomum := false;
+    for j := 1 to 20 do
+      if r[i] = s[j] then ecomum := true;
+    if not ecomum then write(r[i], '; ');
+  end;
+End.</code></pre></div>
+</div></details>
+<h3 id="exercicios-algoritmos">Algoritmos</h3>
+<h4 id="exercicios-7-a-primeira-posicao">7. A primeira posição</h4>
+<p><strong>Enunciado.</strong> Numa lista em ordem com repetidos, ache a <strong>primeira</strong> posição do valor, com busca binária.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong> Ao achar, guarde e continue procurando à esquerda:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function primeira(lista, alvo) {
+  let [de, ate, achou] = [0, lista.length - 1, -1];
+  while (de &lt;= ate) {
+    const meio = Math.floor((de + ate) / 2);
+    if (lista[meio] === alvo) achou = meio;
+    if (lista[meio] &gt;= alvo) ate = meio - 1;
+    else de = meio + 1;
+  }
+  return achou;
+}</code></pre></div>
+</div></details>
+<h4 id="exercicios-8-multiplicar-matrizes">8. Multiplicar matrizes</h4>
+<p><strong>Enunciado.</strong> Escreva em JavaScript a multiplicação do programa &quot;Multiplicar A por B&quot;, para qualquer tamanho. Recuse tamanhos que não combinam.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function multiplicar(a, b) {
+  if (a[0].length !== b.length) throw new Error(&quot;as colunas de A precisam ser tantas quantas as linhas de B&quot;);
+  return a.map((linha) =&gt; b[0].map((_, j) =&gt; linha.reduce((soma, x, k) =&gt; soma + x * b[k][j], 0)));
+}</code></pre></div>
+<p>São três laços: para matrizes n por n, O(n³).</p>
+</div></details>
+<h4 id="exercicios-9-qual-e-o-custo">9. Qual é o custo?</h4>
+<p><strong>Enunciado.</strong> a) n² + 200n + 300; b) 5n + 20; c) um laço de 1 a n que divide n por 2 a cada volta; d) quantas comparações a seleção faz com 20 números?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong> a) O(n²): o maior termo manda; b) O(n); c) O(log n); d) 19 + 18 + ... + 1 = 190.</p>
+</div></details>
+<h3 id="exercicios-codigos-imagem-e-seguranca">Códigos, imagem e segurança</h3>
+<h4 id="exercicios-10-conserte-a-mensagem">10. Conserte a mensagem</h4>
+<p><strong>Enunciado.</strong> Chegou <code>0 1 1 0 1 1 1</code> num código de Hamming (7, 4). Qual era a mensagem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong> Grupo de p1, posições 1, 3, 5, 7: 0, 1, 1, 1, ímpar. Grupo de p2, posições 2, 3, 6, 7: 1, 1, 1, 1, par. Grupo de p4, posições 4 a 7: 0, 1, 1, 1, ímpar. Erro em 1 + 4 = 5. Corrigida: <code>0 1 1 0 0 1 1</code>. Os dados, nas posições 3, 5, 6 e 7, são <code>1 0 1 1</code>.</p>
+</div></details>
+<h4 id="exercicios-11-o-poste">11. O poste</h4>
+<p><strong>Enunciado.</strong> Um poste de 3 m está a 6 m da câmera. Outro, igual, está a 18 m. Quantas vezes o primeiro parece maior? E na projeção ortográfica?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong> 3 / 6 = 0,5 e 3 / 18 = 0,17: três vezes maior. Na ortográfica, os dois ficam iguais.</p>
+</div></details>
+<h4 id="exercicios-12-ache-o-risco">12. Ache o risco</h4>
+<p><strong>Enunciado.</strong> O que há de errado aqui, e como corrigir?
+<code>banco.prepare(&quot;SELECT * FROM pessoas WHERE nome = '&quot; + nome + &quot;'&quot;).all()</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> O texto digitado vira parte do comando. Use um parâmetro:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function procurar(banco, nome) {
+  return banco.prepare(&quot;SELECT id, nome FROM pessoas WHERE nome = ?&quot;).all(nome);
+}</code></pre></div>
+<p>E peça só as colunas de que precisa, em vez de <code>*</code>.</p>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/react-hooks"><span>Anterior:</span> React Hooks</a>
+          <a class="passar__depois" href="/fundamentos-da-web/ementa-e-projetos"><span>Próxima:</span> Ementa e projetos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
