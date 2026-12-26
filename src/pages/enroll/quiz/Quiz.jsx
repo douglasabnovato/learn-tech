@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import { FaCheck, FaLightbulb } from "react-icons/fa";
 import { FaXmark } from "react-icons/fa6";
 import PropTypes from "prop-types";
@@ -37,6 +37,9 @@ const remover = (chave) => {
 };
 
 export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
+  const idPergunta = useId();
+  const resultadoRef = useRef(null);
+  const [focarResultado, setFocarResultado] = useState(false);
   const chaveRespostas = `${storageKey}:respostas`;
   const chaveHistorico = `${storageKey}:historico`;
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -99,33 +102,52 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
     setFinalized(false);
   };
 
-  /** Detecta automaticamente se a resposta está correta após a escolha */
-  const handleAnswerSelect = (index, isCorrect) => {
-    if (selectedAnswerIndex !== null) return;
+  /** Escolher (clique, Espaço ou seta) só marca a opção; quem responde é o botão "Responder" (learn-tech#231).
+      Antes, a resposta saía sozinha 1 s depois da 1ª marcação: uma seta já respondia, o foco caía no body e o
+      resultado não era anunciado (R19 de UX do #230). */
+  const handleAnswerSelect = (index) => {
+    if (finalized) return;
     setSelectedAnswerIndex(index);
-    setFinalized(false);
-    setTimeout(() => {
-      setIsCorrect(isCorrect);
-      setFinalized(true);
-      const updatedAnswers = {
-        ...answers,
-        [currentQuestion]: { index, isCorrect },
-      };
-      setAnswers(updatedAnswers);
-      gravar(chaveRespostas, updatedAnswers);
-    }, 1000);
+  };
+
+  const handleResponder = () => {
+    if (finalized || selectedAnswerIndex === null) return;
+    const correta = Boolean(currentQ.options[selectedAnswerIndex]?.isCorrect);
+    setIsCorrect(correta);
+    setFinalized(true);
+    setFocarResultado(true);
+    const updatedAnswers = {
+      ...answers,
+      [currentQuestion]: { index: selectedAnswerIndex, isCorrect: correta },
+    };
+    setAnswers(updatedAnswers);
+    gravar(chaveRespostas, updatedAnswers);
+  };
+
+  /* Depois de responder, o foco vai ao resultado em texto. Uma resposta restaurada do localStorage não puxa o foco. */
+  useEffect(() => {
+    if (focarResultado && finalized) {
+      resultadoRef.current?.focus();
+      setFocarResultado(false);
+    }
+  }, [focarResultado, finalized]);
+
+  /* Troca de pergunta com o estado já certo no mesmo render: sem isso, o reset do useEffect chegava 1 quadro depois, e a
+     pergunta nova aparecia com a escolha e o resultado da anterior (R19 da QA no #232). */
+  const irPara = (indice) => {
+    const guardada = answers[indice];
+    setSelectedAnswerIndex(guardada ? guardada.index : null);
+    setIsCorrect(guardada ? guardada.isCorrect : false);
+    setFinalized(Boolean(guardada));
+    setCurrentQuestion(indice);
   };
 
   const handleNext = () => {
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-    }
+    if (currentQuestion < questions.length - 1) irPara(currentQuestion + 1);
   };
 
   const handlePrevious = () => {
-    if (currentQuestion > 0) {
-      setCurrentQuestion(currentQuestion - 1);
-    }
+    if (currentQuestion > 0) irPara(currentQuestion - 1);
   };
 
   const currentQ = questions[currentQuestion];
@@ -145,37 +167,37 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
               Módulo {currentQ.moduleId}
             </span>
           )}
-          <h3 className="text-lg text-neutral-800 font-semibold">
+          <h3 id={idPergunta} className="text-lg text-neutral-800 font-semibold">
             {currentQuestion + 1} . {currentQ.question}
           </h3>
         </div>
 
-        {/** Opções */}
-        <div className="space-y-2">
+        {/** Opções: rádios de verdade, fora da vista (sr-only) mas no Tab e no leitor de tela (learn-tech#229) */}
+        <div role="radiogroup" aria-labelledby={idPergunta} className="space-y-2">
           {currentQ.options.map((option, index) => (
             <div key={index} className="flex items-center gap-2">
               <input
                 type="radio"
                 name="answer"
                 id={`option-${index}`}
-                className="hidden peer"
+                className="sr-only peer"
                 value={index}
                 checked={selectedAnswerIndex === index}
-                onChange={() => handleAnswerSelect(index, option.isCorrect)}
+                onChange={() => handleAnswerSelect(index)}
                 disabled={finalized}
               />
               <label
                 htmlFor={`option-${index}`}
-                className={`inline-flex items-center w-full border rounded-lg p-3 cursor-pointer ${
+                className={`inline-flex items-center w-full border rounded-lg p-3 cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-sky-700 peer-focus-visible:ring-offset-2 ${
                   selectedAnswerIndex === index
                     ? finalized
                       ? isCorrect
-                        ? "border-green-500 bg-green-500/10 text-green-500"
-                        : "border-red-500 bg-red-500/10 text-red-500"
-                      : "border-sky-600 bg-sky-500/10 text-sky-600"
+                        ? "border-green-500 bg-green-500/10 text-green-800"
+                        : "border-red-500 bg-red-500/10 text-red-700"
+                      : "border-sky-600 bg-sky-500/10 text-sky-800"
                     : "border-neutral-200 text-neutral-600"
                 }
-                ${selectedAnswerIndex !== null && selectedAnswerIndex !== index ? "opacity-50 !cursor-not-allowed" : ""}
+                ${finalized && selectedAnswerIndex !== index ? "bg-white !text-neutral-500 !cursor-not-allowed" : ""}
                 `}
               >
                 <div className="w-full flex items-center justify-between">
@@ -187,14 +209,37 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
           ))}
         </div>
 
-        {/** Explicação pedagógica — aparece depois de responder, acerto ou erro */}
-        {finalized && currentQ.explanation && (
-          <div className="flex items-start gap-3 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 animate-in fade-in duration-300">
-            <FaLightbulb className="text-amber-500 mt-0.5 shrink-0" />
-            <div className="space-y-1">
-              <p className="text-xs font-bold text-amber-800 uppercase tracking-wide">Por que isso importa</p>
-              <p className="text-sm text-amber-900 leading-relaxed">{currentQ.explanation}</p>
-            </div>
+        {/** Responder: confirma a opção marcada. aria-disabled (e não disabled) para continuar no Tab e dizer por que não age. */}
+        {!finalized && (
+          <button
+            type="button"
+            onClick={handleResponder}
+            aria-disabled={selectedAnswerIndex === null}
+            className="bg-sky-700 text-neutral-50 py-2 px-4 rounded-lg shadow font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 aria-disabled:cursor-not-allowed aria-disabled:bg-neutral-200 aria-disabled:text-neutral-600"
+          >
+            Responder
+          </button>
+        )}
+
+        {/** Resultado em texto, com a explicação: recebe o foco depois de responder (learn-tech#231) */}
+        {finalized && (
+          <div
+            ref={resultadoRef}
+            tabIndex={-1}
+            className="space-y-3 outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-4 rounded-lg"
+          >
+            <p className={`text-sm font-semibold ${isCorrect ? "text-green-800" : "text-red-700"}`}>
+              {isCorrect ? "Resposta certa." : "Resposta errada."}
+            </p>
+            {currentQ.explanation && (
+              <div className="flex items-start gap-3 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 animate-in fade-in duration-300">
+                <FaLightbulb className="text-amber-500 mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="text-xs font-bold text-amber-800 uppercase tracking-wide">Por que isso importa</p>
+                  <p className="text-sm text-amber-900 leading-relaxed">{currentQ.explanation}</p>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -213,7 +258,7 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
             </button>
             {isQuizComplete ? (
               <button
-                className="md:w-fit w-1/2 bg-green-500 text-white py-2 px-4 rounded-lg shadow hover:bg-green-600 font-semibold"
+                className="md:w-fit w-1/2 bg-green-700 text-white py-2 px-4 rounded-lg shadow hover:bg-green-800 font-semibold"
                 onClick={handleRestart}
               >
                 🔄 Reiniciar Quiz

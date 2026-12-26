@@ -111,7 +111,7 @@ export const Conheca = () => {
                   <Destino
                     url={p.url}
                     interno={p.interno}
-                    className={`inline-flex items-center gap-2 font-semibold ${cor.texto} hover:underline w-fit after:ms-0 after:h-[1em] after:w-[1em]`}
+                    className={`inline-flex items-center gap-2 font-semibold ${cor.texto} hover:underline w-fit after:ms-0 after:px-0 after:h-[1em] after:w-[1em]`}
                   >
                     Abrir o {p.nome}
                     {/* O ↗ do link externo vem do CSS (a[target="_blank"]::after), igual nos 4 sites (learntech-content#70).
@@ -178,7 +178,7 @@ export const Conheca = () => {
                     href={l.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-semibold text-neutral-700 hover:border-indigo-500 hover:text-indigo-700"
+                    className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-semibold text-neutral-700 hover:border-indigo-500 hover:text-indigo-700 after:ms-0 after:px-0 after:h-[1em] after:w-[1em]"
                   >
                     {Icone && <Icone aria-hidden="true" />}
                     {l.label}
