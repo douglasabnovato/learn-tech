@@ -1,0 +1,309 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desafios de JavaScript: do zero à tela que sabe esperar | learnTECH</title>
+    <meta name="description" content="Onze desafios em quatro degraus: funções e listas, página, módulos e espera." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/desafios-de-javascript" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Desafios de JavaScript: do zero à tela que sabe esperar | learnTECH" />
+    <meta property="og:description" content="Onze desafios em quatro degraus: funções e listas, página, módulos e espera." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/desafios-de-javascript" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Desafios de JavaScript</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação e algoritmos</p>
+        <h1>Desafios de JavaScript: do zero à tela que sabe esperar</h1>
+        <p class="faixa__resumo">Onze desafios em quatro degraus: funções e listas, página, módulos e espera.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>11 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-separe-a-regra-da-tela">A ideia central: separe a regra da tela</a></li>
+              <li><a href="#passo-a-passo-para-qualquer-desafio">Passo a passo para qualquer desafio</a></li>
+              <li><a href="#exemplo-completo-a-lista-de-presenca-da-oficina">Exemplo completo: a lista de presença da oficina</a></li>
+              <li><a href="#degrau-1-funcoes-e-listas">Degrau 1: funções e listas</a></li>
+              <li><a href="#degrau-2-a-pagina">Degrau 2: a página</a></li>
+              <li><a href="#degrau-3-modulos">Degrau 3: módulos</a></li>
+              <li><a href="#degrau-4-esperar">Degrau 4: esperar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Onze desafios nossos, em quatro degraus: funções e listas, página, módulos e espera.</p>
+<p><strong>Para quem.</strong> Quem conhece a sintaxe e trava na hora de resolver.</p>
+<p><strong>O que foi lido.</strong> As cinco folhas de exercícios de um curso, inteiras. Delas vêm só os degraus. Enunciados, códigos e respostas são nossos.</p>
+<h2 id="a-ideia-central-separe-a-regra-da-tela">A ideia central: separe a regra da tela</h2>
+<p>Quem trava costuma tentar tudo de uma vez: ler o campo, decidir, desenhar. Divida em três:</p>
+<ol>
+<li><strong>Entrada:</strong> o que chega, e o que pode vir torto.</li>
+<li><strong>Regra:</strong> uma função que recebe e devolve. Não toca na página. <strong>Testa-se sem navegador.</strong></li>
+<li><strong>Saída:</strong> pôr o resultado na tela ou no terminal.</li>
+</ol>
+<p>Se a regra está certa e a tela está errada, você sabe onde procurar. É o maior ganho de tempo deste texto.</p>
+<h2 id="passo-a-passo-para-qualquer-desafio">Passo a passo para qualquer desafio</h2>
+<ol>
+<li>Reescreva o pedido com um exemplo: &quot;entra isto, sai aquilo&quot;.</li>
+<li>Liste três casos chatos: vazio, repetido, no limite.</li>
+<li>Escreva a função com o nome do que ela <strong>devolve</strong>.</li>
+<li>Rode os casos.</li>
+<li>Só então ligue a tela.</li>
+</ol>
+<h2 id="exemplo-completo-a-lista-de-presenca-da-oficina">Exemplo completo: a lista de presença da oficina</h2>
+<p><strong>O pedido:</strong> um campo e um botão acrescentam nomes a uma lista. <strong>Exemplo:</strong> lista com &quot;Ana&quot;, entra &quot; Beto &quot;, sai &quot;Ana, Beto&quot;. <strong>Casos chatos:</strong> vazio, &quot;ana&quot; repetida em minúscula, alguém digitando código.</p>
+<h3 id="a-regra">A regra</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>function acrescentar(lista, texto) {
+  const nome = texto.trim();
+  if (!nome) return { lista, aviso: 'Escreva um nome.' };
+  const igual = n =&gt; n.toLocaleLowerCase('pt-BR') === nome.toLocaleLowerCase('pt-BR');
+  if (lista.some(igual)) return { lista, aviso: `${nome} já está na lista.` };
+  return { lista: [...lista, nome], aviso: '' };
+}</code></pre></div>
+<p>Ela devolve uma lista <strong>nova</strong>, e não altera a que recebeu. Assim, comparar o antes e o depois continua possível.</p>
+<h3 id="a-tela">A tela</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;form id=&quot;cadastro&quot;&gt;
+  &lt;label&gt;Nome &lt;input id=&quot;campo&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;Acrescentar&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;aviso&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;ul id=&quot;nomes&quot;&gt;&lt;/ul&gt;
+&lt;script&gt;
+  const pegar = id =&gt; document.getElementById(id);
+  let lista = [];
+  pegar('cadastro').addEventListener('submit', evento =&gt; {
+    evento.preventDefault();
+    const resultado = acrescentar(lista, pegar('campo').value);
+    lista = resultado.lista;
+    pegar('aviso').textContent = resultado.aviso;
+    pegar('nomes').replaceChildren(...lista.map(nome =&gt; {
+      const item = document.createElement('li');
+      item.textContent = nome;
+      return item;
+    }));
+    if (!resultado.aviso) pegar('campo').value = '';
+    pegar('campo').focus();
+  });
+&lt;/script&gt;</code></pre></div>
+<p>Quatro escolhas que valem para sempre:</p>
+<ul>
+<li><strong><code>submit</code> no formulário</strong>, e não clique no botão: a tecla Enter também funciona.</li>
+<li><strong><code>textContent</code></strong>, e não <code>innerHTML</code>: se alguém digitar <code>&lt;img src=x onerror=...&gt;</code>, aparece como texto e não roda.</li>
+<li><strong><code>role=&quot;status&quot;</code></strong>: o leitor de tela anuncia o aviso.</li>
+<li><strong>O campo só esvazia se deu certo</strong>: quem errou corrige, sem digitar de novo.</li>
+</ul>
+<div class="guia-acoes"></div>
+<h2 id="degrau-1-funcoes-e-listas">Degrau 1: funções e listas</h2>
+<h3 id="1-devolva-os-numeros-pares-entre-dois-valores-incluindo-as-pontas">1. Devolva os números pares entre dois valores, incluindo as pontas</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>function paresEntre(inicio, fim) {
+  const pares = [];
+  const primeiro = Math.ceil(inicio / 2) * 2;
+  for (let n = primeiro; n &lt;= fim; n += 2) pares.push(n);
+  return pares;
+}</code></pre></div>
+<p><code>paresEntre(3, 9)</code> dá <code>[4, 6, 8]</code>. Começar no primeiro par e andar de 2 em 2 evita testar cada número. Se o fim vier antes do início, sai lista vazia.</p>
+</div></details>
+<h3 id="2-diga-o-nivel-de-quem-contribui-ate-2-entregas-comecando-de-3-a-9-firme-10-ou-mais-referencia">2. Diga o nível de quem contribui: até 2 entregas, &quot;começando&quot;; de 3 a 9, &quot;firme&quot;; 10 ou mais, &quot;referência&quot;</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>function nivel(entregas) {
+  if (!Number.isInteger(entregas) || entregas &lt; 0) throw new Error('Informe um número inteiro, de 0 em diante.');
+  if (entregas &gt;= 10) return 'referência';
+  if (entregas &gt;= 3) return 'firme';
+  return 'começando';
+}</code></pre></div>
+<p><strong>A armadilha é o limite.</strong> &quot;De 1 a 3&quot; e &quot;de 3 a 6&quot; deixam o 3 em dois lugares, e um &quot;de 7 acima&quot; depois de &quot;até 6&quot; deixa 6,5 em nenhum. Vá do maior para o menor, com <code>&gt;=</code>: não sobra buraco. Teste 2, 3, 9 e 10.</p>
+</div></details>
+<h3 id="3-uma-lista-de-emprestimos-vira-uma-frase-por-pessoa-em-ordem-alfabetica">3. Uma lista de empréstimos vira uma frase por pessoa, em ordem alfabética</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>function resumo(emprestimos) {
+  const porPessoa = new Map();
+  for (const { nome, livro } of emprestimos) {
+    if (!porPessoa.has(nome)) porPessoa.set(nome, []);
+    porPessoa.get(nome).push(livro);
+  }
+  return [...porPessoa]
+    .sort(([a], [b]) =&gt; a.localeCompare(b, 'pt-BR'))
+    .map(([nome, livros]) =&gt; `${nome}: ${livros.length} ${livros.length === 1 ? 'livro' : 'livros'} (${livros.join(', ')})`);
+}</code></pre></div>
+<p>Sem <code>localeCompare</code>, &quot;Ágata&quot; vai para depois de &quot;Zeca&quot;, porque a ordem padrão compara códigos de caracteres.</p>
+</div></details>
+<h3 id="4-conte-as-palavras-de-um-texto-sem-diferenciar-maiusculas">4. Conte as palavras de um texto, sem diferenciar maiúsculas</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>function contarPalavras(texto) {
+  const contagem = new Map();
+  for (const palavra of texto.toLocaleLowerCase('pt-BR').match(/[\p{L}\p{N}]+/gu) ?? []) {
+    contagem.set(palavra, (contagem.get(palavra) ?? 0) + 1);
+  }
+  return contagem;
+}</code></pre></div>
+<p><code>&quot;Sol, sol e SOL!&quot;</code> dá sol 3, e 1. O <code>\p{L}</code> com a letra <code>u</code> aceita acentos; <code>\w</code> cortaria &quot;maçã&quot; em pedaços. O <code>?? []</code> cobre o texto vazio, em que <code>match</code> devolve <code>null</code>.</p>
+</div></details>
+<h2 id="degrau-2-a-pagina">Degrau 2: a página</h2>
+<h3 id="5-cada-clique-cria-um-quadrado-e-o-mouse-sobre-ele-troca-a-cor-como-evitar-um-ouvinte-por-quadrado">5. Cada clique cria um quadrado, e o mouse sobre ele troca a cor. Como evitar um ouvinte por quadrado?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Um só ouvinte no pai basta, porque o evento sobe até ele:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;button id=&quot;novo&quot;&gt;Novo quadrado&lt;/button&gt;
+&lt;div id=&quot;area&quot;&gt;&lt;/div&gt;
+&lt;style&gt;#area &gt; div { width: 100px; height: 100px; background: #b00020; margin: 4px; }&lt;/style&gt;
+&lt;script&gt;
+  const area = document.getElementById('area');
+  document.getElementById('novo').addEventListener('click', () =&gt; area.append(document.createElement('div')));
+  area.addEventListener('mouseover', evento =&gt; {
+    if (evento.target !== area) evento.target.style.background = corAleatoria();
+  });
+&lt;/script&gt;</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>function corAleatoria(sorteio = Math.random) {
+  return '#' + Math.floor(sorteio() * 0x1000000).toString(16).padStart(6, '0');
+}</code></pre></div>
+<p>O <code>padStart</code> importa: sem ele, um número pequeno viraria <code>#ff</code>, que não é cor válida. E receber o sorteio por fora torna a função testável.</p>
+</div></details>
+<h2 id="degrau-3-modulos">Degrau 3: módulos</h2>
+<h3 id="6-um-arquivo-exporta-um-valor-e-uma-classe-como-importar-com-outros-nomes">6. Um arquivo exporta um valor e uma classe. Como importar com outros nomes?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>// oficina.js
+export const vagas = 20;
+export default class Oficina { static info() { return 'aberta'; } }
+
+// principal.js
+import MinhaOficina, { vagas as vagasDaOficina } from './oficina.js';</code></pre></div>
+<p>O <strong>padrão</strong> (<code>default</code>) entra sem chaves e com o nome que você quiser. O <strong>nomeado</strong> entra entre chaves e só muda de nome com <code>as</code>. Cada arquivo tem no máximo um padrão. No navegador, use <code>&lt;script type=&quot;module&quot;&gt;</code>.</p>
+</div></details>
+<h2 id="degrau-4-esperar">Degrau 4: esperar</h2>
+<h3 id="7-transforme-tres-esperas-aninhadas-em-linhas-retas">7. Transforme três esperas aninhadas em linhas retas</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>const esperar = ms =&gt; new Promise(pronto =&gt; setTimeout(pronto, ms));
+async function contar(vezes, passo, ms = 1000) {
+  for (let i = 1; i &lt;= vezes; i++) {
+    await esperar(ms);
+    passo(i);
+  }
+}</code></pre></div>
+<p><code>contar(3, i =&gt; console.log(i + 's'))</code> escreve uma linha por segundo. Com <code>forEach</code> no lugar do <code>for</code>, as três sairiam juntas, porque o <code>forEach</code> não espera.</p>
+</div></details>
+<h3 id="8-busque-dados-e-trate-quatro-situacoes-achou-nao-existe-erro-do-servidor-sem-rede">8. Busque dados e trate quatro situações: achou, não existe, erro do servidor, sem rede</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function buscar(url, pedir = fetch) {
+  let resposta;
+  try { resposta = await pedir(url); }
+  catch { return { estado: 'sem rede' }; }
+  if (resposta.status === 404) return { estado: 'não existe' };
+  if (!resposta.ok) return { estado: 'erro', codigo: resposta.status };
+  return { estado: 'achou', dados: await resposta.json() };
+}</code></pre></div>
+<p><strong>A armadilha:</strong> <code>fetch</code> <strong>não</strong> cai no <code>catch</code> com um 404. A página respondeu; só respondeu que não tem. Outras bibliotecas, como o Axios, fazem diferente, então um código copiado de lá engana aqui.</p>
+</div></details>
+<h3 id="9-o-que-mostrar-enquanto-espera">9. O que mostrar enquanto espera?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function mostrarBusca(url, desenhar, pedir) {
+  desenhar('Carregando...');
+  const r = await buscar(url, pedir);
+  const texto = {
+    'achou': () =&gt; r.dados.length ? r.dados.map(d =&gt; d.name).join(', ') : 'Nenhum repositório ainda.',
+    'não existe': () =&gt; 'Não achamos essa pessoa. Confira o nome.',
+    'erro': () =&gt; 'O serviço falhou. Tente daqui a pouco.',
+    'sem rede': () =&gt; 'Sem conexão. Verifique a internet.',
+  };
+  desenhar(texto[r.estado]());
+}</code></pre></div>
+<p>Repare no quinto estado, que quase todo mundo esquece: <strong>achou, mas está vazio</strong>.</p>
+</div></details>
+<h3 id="10-a-pessoa-busca-ana-muda-para-beto-e-a-resposta-de-ana-chega-por-ultimo-o-que-aparece">10. A pessoa busca &quot;ana&quot;, muda para &quot;beto&quot;, e a resposta de &quot;ana&quot; chega por último. O que aparece?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
+<p>Sem cuidado, os dados de Ana sob o nome de Beto. Guarde a vez de cada pedido:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function soOMaisRecente(tarefa) {
+  let vez = 0;
+  return async (...dados) =&gt; {
+    const minha = ++vez;
+    const resultado = await tarefa(...dados);
+    return minha === vez ? { valido: true, resultado } : { valido: false };
+  };
+}</code></pre></div>
+<p>Quem não é o último volta com <code>valido: false</code>, e a tela ignora.</p>
+</div></details>
+<h3 id="11-tres-buscas-independentes-de-um-segundo-cada-quanto-demoram">11. Três buscas independentes de um segundo cada. Quanto demoram?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 11</summary><div>
+<p>Com um <code>await</code> embaixo do outro, 3 segundos. Com <code>await Promise.all([a(), b(), c()])</code>, cerca de 1. Mas uma falha derruba as três. Se cada uma deve contar a própria história, use <code>Promise.allSettled</code>.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Resolvi um desafio sem olhar e comparei.</span></label></li>
+<li><label><input type="checkbox" /> <span>Testei o oitavo com a rede desligada.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          
+          <a class="passar__depois" href="/biblioteca/desafio-da-semana"><span>Próximo:</span> Desafio da semana</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

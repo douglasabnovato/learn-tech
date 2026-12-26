@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Algoritmos: Teoria e Prática, de Cormen, Leiserson, Rivest e Stein (parte 2): guardar respostas e achar caminhos | learnTECH</title>
+    <meta name="description" content="Guardar respostas para não refazer contas e achar o melhor caminho num mapa." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/algoritmos-parte-2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Algoritmos: Teoria e Prática, de Cormen, Leiserson, Rivest e Stein (parte 2): guardar respostas e achar caminhos | learnTECH" />
+    <meta property="og:description" content="Guardar respostas para não refazer contas e achar o melhor caminho num mapa." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/algoritmos-parte-2" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Algoritmos, parte 2</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação e algoritmos</p>
+        <h1>Algoritmos: Teoria e Prática, de Cormen, Leiserson, Rivest e Stein (parte 2): guardar respostas e achar caminhos</h1>
+        <p class="faixa__resumo">Guardar respostas para não refazer contas e achar o melhor caminho num mapa.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-nao-resolva-duas-vezes-o-mesmo-pedaco">A ideia central: não resolva duas vezes o mesmo pedaço</a></li>
+              <li><a href="#exemplo-completo-o-troco-com-menos-moedas">Exemplo completo: o troco com menos moedas</a></li>
+              <li><a href="#grafos-lugares-e-ligacoes">Grafos: lugares e ligações</a></li>
+              <li><a href="#passo-a-passo-diante-de-um-problema">Passo a passo diante de um problema</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#onde-encontrar">Onde encontrar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> A 3ª edição brasileira, de 2012, da mesma obra de <a href="/biblioteca/algoritmos-parte-1">Algoritmos, parte 1</a>. Aqui, dois assuntos do meio e do fim: programação dinâmica e grafos.</p>
+<p><strong>Para quem.</strong> Quem fez a parte 1 e quer resolver o que a força bruta não resolve.</p>
+<p><strong>O que foi lido para esta página.</strong> O começo do capítulo 15, com o corte de hastes; a seção 15.3, sobre quando a técnica serve; e partes da 22.2 e da 24.3, sobre busca em largura e Dijkstra. Os problemas e o código são nossos.</p>
+<h2 id="a-ideia-central-nao-resolva-duas-vezes-o-mesmo-pedaco">A ideia central: não resolva duas vezes o mesmo pedaço</h2>
+<p>Alguns problemas se partem em pedaços que <strong>se repetem</strong>. Uma função que chama a si mesma recalcula tudo. Guardar cada resposta muda o jogo.</p>
+<p>De quantos modos se sobe uma escada de 40 degraus, de um em um ou de dois em dois?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function modos(n) {
+  let [antes, agora] = [1, 1];
+  for (let i = 2; i &lt;= n; i++) [antes, agora] = [agora, antes + agora];
+  return agora;
+}</code></pre></div>
+<p>São <strong>165.580.141</strong> modos, achados com 39 contas. A versão que recalcula faria 331.160.281 chamadas para dar o mesmo número.</p>
+<p><strong>Quando serve?</strong> Duas condições:</p>
+<ol>
+<li>a melhor resposta do todo usa as melhores respostas das partes;</li>
+<li>as mesmas partes aparecem muitas vezes.</li>
+</ol>
+<h2 id="exemplo-completo-o-troco-com-menos-moedas">Exemplo completo: o troco com menos moedas</h2>
+<p><strong>Moedas de 1, 3 e 4. Troco de 6.</strong> Pegar sempre a maior dá 4 + 1 + 1: três. O melhor é 3 + 3: <strong>duas</strong>. A pressa, que o livro chama de estratégia gulosa, falhou aqui.</p>
+<p><strong>1. A pergunta menor.</strong> &quot;Quantas moedas para <em>v</em>?&quot; Se a última for de 3, faltam as de <em>v</em> − 3.</p>
+<p><strong>2. A regra.</strong> melhor(v) = 1 + o menor entre melhor(v − 1), melhor(v − 3) e melhor(v − 4).</p>
+<p><strong>3. A tabela, do pequeno para o grande:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o troco com menos moedas: Valor, 0, 1, 2, 3, 4, 5, 6" tabindex="0"><table>
+<thead><tr><th scope="col">Valor</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+<tbody>
+<tr><td>Moedas</td><td>0</td><td>1</td><td>2</td><td>1</td><td>1</td><td>2</td><td><strong>2</strong></td></tr>
+<tr><td>Última</td><td>–</td><td>1</td><td>1</td><td>3</td><td>4</td><td>1</td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>4. As moedas, e não só a quantidade.</strong> Guarde também a escolha, e volte por ela: no 6, a última foi 3; sobra 3; no 3, foi 3; sobra 0.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function troco(moedas, valor) {
+  const melhor = [0, ...Array(valor).fill(Infinity)];
+  const ultima = Array(valor + 1).fill(null);
+  for (let v = 1; v &lt;= valor; v++) {
+    for (const m of moedas) {
+      if (m &lt;= v &amp;&amp; melhor[v - m] + 1 &lt; melhor[v]) {
+        melhor[v] = melhor[v - m] + 1;
+        ultima[v] = m;
+      }
+    }
+  }
+  if (melhor[valor] === Infinity) return null;
+  const lista = [];
+  for (let v = valor; v &gt; 0; v -= ultima[v]) lista.push(ultima[v]);
+  return lista;
+}</code></pre></div>
+<p>Sem jeito, devolve <code>null</code>: <code>troco([4], 6)</code>. <strong>O custo:</strong> valor × quantidade de moedas. Em centavos inteiros, nunca com vírgula.</p>
+<h2 id="grafos-lugares-e-ligacoes">Grafos: lugares e ligações</h2>
+<p>Linhas de ônibus, amigos, páginas com links: tudo é ponto e ligação.</p>
+<h3 id="menos-trechos-busca-em-largura">Menos trechos: busca em largura</h3>
+<p>Visite todos os vizinhos, depois os vizinhos deles. A primeira vez que você chega é pelo caminho com <strong>menos trechos</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function caminho(mapa, de, para) {
+  const veioDe = new Map([[de, null]]);
+  const fila = [de];
+  for (const lugar of fila) {
+    if (lugar === para) {
+      const rota = [];
+      for (let x = para; x !== null; x = veioDe.get(x)) rota.unshift(x);
+      return rota;
+    }
+    for (const v of mapa[lugar] ?? []) {
+      if (!veioDe.has(v)) {
+        veioDe.set(v, lugar);
+        fila.push(v);
+      }
+    }
+  }
+  return null;
+}</code></pre></div>
+<h3 id="menos-minutos-dijkstra">Menos minutos: Dijkstra</h3>
+<p>Quando cada trecho tem um tempo, escolha sempre o lugar <strong>ainda aberto com o menor tempo</strong> e veja se, por ele, os vizinhos ficam mais perto.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function menosMinutos(mapa, de, para) {
+  const tempo = { [de]: 0 };
+  const fechados = new Set();
+  while (true) {
+    let aqui = null;
+    for (const l of Object.keys(tempo)) {
+      if (!fechados.has(l) &amp;&amp; (aqui === null || tempo[l] &lt; tempo[aqui])) aqui = l;
+    }
+    if (aqui === null) return Infinity;
+    if (aqui === para) return tempo[aqui];
+    fechados.add(aqui);
+    for (const [v, minutos] of Object.entries(mapa[aqui] ?? {})) {
+      tempo[v] = Math.min(tempo[v] ?? Infinity, tempo[aqui] + minutos);
+    }
+  }
+}</code></pre></div>
+<p><strong>O cuidado:</strong> só vale se nenhum trecho tiver valor negativo. Aqui, a pressa funciona: ninguém chega antes dando uma volta por um lugar mais longe.</p>
+<h2 id="passo-a-passo-diante-de-um-problema">Passo a passo diante de um problema</h2>
+<ol>
+<li>Resolva um caso pequeno à mão.</li>
+<li>São pontos e ligações? Pense em grafo.</li>
+<li>É &quot;o melhor&quot; entre muitas combinações? Procure a pergunta menor.</li>
+<li>As perguntas menores se repetem? Guarde numa tabela.</li>
+<li>Pensou em &quot;pegar sempre o maior&quot;? Procure um contraexemplo antes de confiar.</li>
+<li>Teste vazio, impossível e empate.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-complete-a-tabela-do-troco-ate-9">1. Complete a tabela do troco até 9</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>7: <strong>2</strong> (4 + 3). 8: <strong>2</strong> (4 + 4). 9: <strong>3</strong> (3 + 3 + 3, ou 4 + 4 + 1).</p>
+</div></details>
+<h3 id="2-com-moedas-de-1-5-10-25-e-50-a-pressa-funciona">2. Com moedas de 1, 5, 10, 25 e 50, a pressa funciona?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>Para esses valores, sim: conferimos todos os trocos de 1 a 500 contra a tabela. Mas é propriedade <strong>destas</strong> moedas, e não uma regra.</p>
+</div></details>
+<h3 id="3-a-escada-a-mao">3. A escada à mão</h3>
+<p>De quantos modos se sobem 5 degraus?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>1, 2, 3, 5, <strong>8</strong>. O último passo foi de um ou de dois: some os dois anteriores.</p>
+</div></details>
+<h3 id="4-menos-trechos">4. Menos trechos</h3>
+<p>Centro liga a Praça e Escola; Praça a Hospital; Escola a Feira; Feira a Hospital e Lago; Hospital a Lago. Do Centro ao Lago?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>Centro, Praça, Hospital, Lago: <strong>3 trechos</strong>. Pela Escola e pela Feira também são 3. A função devolve o primeiro que acha.</p>
+</div></details>
+<h3 id="5-menos-minutos">5. Menos minutos</h3>
+<p>Centro–Praça 10, Praça–Hospital 25, Hospital–Lago 5, Centro–Escola 8, Escola–Feira 12, Feira–Lago 9.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Pela Praça, 40. Pela Escola, 8 + 12 + 9 = <strong>29</strong>. O empate de trechos se desfez.</p>
+</div></details>
+<h3 id="6-mais-trechos-pode-ser-mais-rapido">6. Mais trechos pode ser mais rápido?</h3>
+<p>Acrescente uma linha direta Centro–Lago de 45 minutos.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Um trecho só, e a busca em largura a escolheria. Dijkstra continua com os <strong>29</strong>. São perguntas diferentes.</p>
+</div></details>
+<h3 id="7-a-tarde-de-feira">7. A tarde de feira</h3>
+<p>Oficinas: A das 9h às 12h, B das 9h às 10h, C das 10h às 11h, D das 11h às 13h. Quantas dá para fazer inteiras?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>Escolha sempre a que <strong>termina primeiro</strong>: B, C e D, <strong>três</strong>. Aqui a pressa funciona. Quem começa pela A, que também abre às 9h, só faz ela: a D já terá começado.</p>
+</div></details>
+<h3 id="8-e-se-cada-oficina-valer-pontos">8. E se cada oficina valer pontos?</h3>
+<p>A vale 10, e as outras, 2 cada.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Terminar primeiro dá 6 pontos. A sozinha dá <strong>10</strong>. Com pesos, a pressa falha, e volta a tabela.</p>
+</div></details>
+<h3 id="9-isto-e-programacao-dinamica">9. Isto é programação dinâmica?</h3>
+<p>Achar o maior número de uma lista.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>Não precisa: não há pedaços repetidos. Uma passada resolve.</p>
+</div></details>
+<h2 id="onde-encontrar">Onde encontrar</h2>
+<p>Cormen, Leiserson, Rivest e Stein, editora Elsevier. Lemos a 3ª edição brasileira, de 2012. A obra original está na <a href="https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" target="_blank" rel="noopener noreferrer">página da MIT Press<span class="sr-only"> (abre em nova aba)</span></a>, hoje na 4ª edição, em inglês.</p>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Preenchi a tabela do troco à mão até o 9.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/algoritmos-parte-1"><span>Anterior:</span> Algoritmos, parte 1</a>
+          <a class="passar__depois" href="/biblioteca/html-e-css"><span>Próximo:</span> HTML &amp; CSS</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MatX: o que um modelo de painel resolve, e a trava que só parece existir | learnTECH</title>
+    <meta name="description" content="Um modelo de painel em React, e a diferença entre rota protegida e dado protegido." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/matx" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="MatX: o que um modelo de painel resolve, e a trava que só parece existir | learnTECH" />
+    <meta property="og:description" content="Um modelo de painel em React, e a diferença entre rota protegida e dado protegido." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/matx" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">MatX</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Projetos comentados</p>
+        <h1>MatX: o que um modelo de painel resolve, e a trava que só parece existir</h1>
+        <p class="faixa__resumo">Um modelo de painel em React, e a diferença entre rota protegida e dado protegido.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#ficha">Ficha</a></li>
+              <li><a href="#a-ideia-central-modelo-e-casca">A ideia central: modelo é casca</a></li>
+              <li><a href="#a-trava-que-nao-trava">A trava que não trava</a></li>
+              <li><a href="#os-quatro-estados-de-uma-rota">Os quatro estados de uma rota</a></li>
+              <li><a href="#exemplo-completo-o-guarda-de-uma-clinica">Exemplo completo: o guarda de uma clínica</a></li>
+              <li><a href="#por-que-isso-ainda-nao-protege">Por que isso ainda não protege</a></li>
+              <li><a href="#a-sessao-guardada-no-navegador">A sessão guardada no navegador</a></li>
+              <li><a href="#passo-a-passo-para-adotar-um-modelo">Passo a passo para adotar um modelo</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> A ficha do MatX, um modelo gratuito de painel em React, e a lição mais útil do código: rota protegida não é dado protegido.</p>
+<p><strong>Para quem.</strong> Quem vai começar um painel por um modelo pronto.</p>
+<p><strong>O que foi lido.</strong> As rotas, a entrada, os três contextos de sessão, o menu, o servidor de mentira e o README de um projeto de estudo. As 67 telas de demonstração de componentes foram só contadas. <strong>O painel não foi instalado nem aberto:</strong> o que está aqui vem da leitura do código.</p>
+<h2 id="ficha">Ficha</h2>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ficha" tabindex="0"><table>
+<thead><tr><td></td><td></td></tr></thead>
+<tbody>
+<tr><td>O que é</td><td>modelo de painel com menu, tema, gráficos, tabelas e telas de entrada</td></tr>
+<tr><td>Feito por</td><td>UI Lib</td></tr>
+<tr><td>Licença</td><td>MIT: mantenha o arquivo <code>LICENSE</code> e o aviso de autoria</td></tr>
+<tr><td>Usa</td><td>React 18, Material UI 6, Vite, ECharts, Formik</td></tr>
+<tr><td>Origem</td><td><a href="https://ui-lib.com/downloads/matx-free-react-admin-template/" target="_blank" rel="noopener noreferrer">página oficial<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://github.com/uilibrary/matx-react" target="_blank" rel="noopener noreferrer">código<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Bom para</td><td>não gastar semanas com menu, tema e gráficos</td></tr>
+<tr><td>Cuidado com</td><td>o que é demonstração e parece pronto</td></tr>
+</tbody></table></div>
+<h2 id="a-ideia-central-modelo-e-casca">A ideia central: modelo é casca</h2>
+<p>Um modelo entrega a aparência de um sistema. Os números, as pessoas e a entrada são de mentira, para a tela não ficar vazia. O risco é esquecer quais partes são de mentira.</p>
+<p>No MatX, o servidor é simulado dentro do navegador. No arquivo de entrada dele, <strong>a senha nem é lida</strong>: basta o e-mail existir. Está certo para uma demonstração, e o código avisa que o servidor é por sua conta.</p>
+<h2 id="a-trava-que-nao-trava">A trava que não trava</h2>
+<p>As rotas do modelo trazem uma etiqueta de papel: a tela inicial é marcada para administradores, e a dos gráficos, para editores. Parece controle de acesso. Procurei no código quem lê essa etiqueta: <strong>ninguém</strong>. O guarda só pergunta &quot;entrou?&quot;, e nunca &quot;pode?&quot;.</p>
+<p>Resultado: qualquer pessoa que criar uma conta vê tudo. O mesmo guarda está na versão pública do modelo.</p>
+<p>O projeto de estudo melhorou uma parte: enquanto a sessão ainda está sendo conferida, o guarda mostra &quot;carregando&quot; em vez de mandar para a entrada. Sem isso, quem atualiza a página estando logado vê a tela de entrada piscar.</p>
+<h2 id="os-quatro-estados-de-uma-rota">Os quatro estados de uma rota</h2>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os quatro estados de uma rota: Estado, O que mostrar" tabindex="0"><table>
+<thead><tr><th scope="col">Estado</th><th scope="col">O que mostrar</th></tr></thead>
+<tbody>
+<tr><td>ainda não sei quem é</td><td>carregando</td></tr>
+<tr><td>ninguém entrou</td><td>a tela de entrada, guardando para onde a pessoa ia</td></tr>
+<tr><td>entrou e não pode</td><td>&quot;você não tem acesso&quot;, sem mandar para a entrada</td></tr>
+<tr><td>entrou e pode</td><td>a tela</td></tr>
+</tbody></table></div>
+<p>O terceiro é o que falta em quase todo modelo. Mandar para a entrada quem <strong>já</strong> entrou cria um vaivém sem fim.</p>
+<h2 id="exemplo-completo-o-guarda-de-uma-clinica">Exemplo completo: o guarda de uma clínica</h2>
+<p>Três telas: agenda, prontuário e financeiro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const TELAS = {
+  '/agenda': ['recepcao', 'saude', 'gestao'],
+  '/prontuario': ['saude'],
+  '/financeiro': ['gestao'],
+};
+
+function decidir(caminho, sessao) {
+  if (!Object.hasOwn(TELAS, caminho)) return { mostrar: 'não encontrada' };
+  if (!sessao.conferida) return { mostrar: 'carregando' };
+  if (!sessao.pessoa) return { mostrar: 'entrada', depois: caminho };
+  const pode = TELAS[caminho].includes(sessao.pessoa.papel);
+  return { mostrar: pode ? caminho : 'sem acesso' };
+}
+
+function menu(sessao) {
+  return Object.keys(TELAS).filter((caminho) =&gt; decidir(caminho, sessao).mostrar === caminho);
+}</code></pre></div>
+<p>Três cuidados que valem a leitura:</p>
+<ul>
+<li><strong>O menu usa a mesma regra da rota.</strong> Se fossem duas listas, uma hora elas discordariam, e o menu mostraria um link que leva a &quot;sem acesso&quot;.</li>
+<li><strong>Tela nova sem papel não existe.</strong> Ela só entra em <code>TELAS</code> com a lista de quem pode.</li>
+<li><strong>A gestão não vê o prontuário.</strong> Ser chefe não dá acesso a dado de saúde.</li>
+</ul>
+<h2 id="por-que-isso-ainda-nao-protege">Por que isso ainda não protege</h2>
+<p>O guarda roda no navegador da pessoa, que pode mudar o que quiser ali. A OWASP, referência em segurança na web, é direta: a checagem no navegador serve para o conforto, e quem decide é o servidor, em todo pedido.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Por que isso ainda não protege: Camada, Para quê" tabindex="0"><table>
+<thead><tr><th scope="col">Camada</th><th scope="col">Para quê</th></tr></thead>
+<tbody>
+<tr><td>guarda da rota</td><td>não mostrar tela inútil</td></tr>
+<tr><td>menu</td><td>não oferecer o que será negado</td></tr>
+<tr><td><strong>servidor, em cada pedido</strong></td><td><strong>proteger o dado</strong></td></tr>
+</tbody></table></div>
+<p>O teste é simples. Entre como recepção, copie um pedido na aba de rede e troque o endereço para o do prontuário. Se vier dado, a proteção era só aparência.</p>
+<h2 id="a-sessao-guardada-no-navegador">A sessão guardada no navegador</h2>
+<p>O modelo guarda o passe de entrada no <code>localStorage</code> e o reaproveita na volta. Dois pontos:</p>
+<ul>
+<li><strong>Qualquer script da página lê o <code>localStorage</code>.</strong> Um pacote mal-intencionado leva o passe. Um cookie com <code>HttpOnly</code> não pode ser lido por script.</li>
+<li><strong>O passe tem validade, e a conferência está desligada.</strong> O modelo só vê se há um <code>id</code> dentro. O servidor recusaria o passe vencido, mas a tela abriria antes, vazia.</li>
+</ul>
+<h2 id="passo-a-passo-para-adotar-um-modelo">Passo a passo para adotar um modelo</h2>
+<ol>
+<li>Leia a licença e guarde o arquivo dela no projeto.</li>
+<li>Rode e liste o que é de mentira: números, pessoas, entrada, notificações.</li>
+<li>Escolha <strong>uma</strong> forma de entrada. O MatX traz três; apague as outras duas.</li>
+<li>Apague as telas de demonstração, começando pelas rotas e pelo menu.</li>
+<li>Escreva a tabela de telas e papéis.</li>
+<li>Ligue o servidor de verdade e repita a checagem lá.</li>
+<li>Tente entrar onde não pode, com cada papel.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-a-recepcao-abre-prontuario-o-que-decidir-devolve">1. A recepção abre <code>/prontuario</code>. O que <code>decidir</code> devolve?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p><code>{ mostrar: 'sem acesso' }</code>.</p>
+</div></details>
+<h3 id="2-ninguem-entrou-e-o-endereco-e-agenda">2. Ninguém entrou, e o endereço é <code>/agenda</code></h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p><code>{ mostrar: 'entrada', depois: '/agenda' }</code>. Depois de entrar, a pessoa volta para onde ia.</p>
+</div></details>
+<h3 id="3-a-sessao-ainda-nao-foi-conferida-e-o-endereco-e-financeiro">3. A sessão ainda não foi conferida, e o endereço é <code>/financeiro</code></h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>Carregando. Decidir antes de saber mostraria a entrada a quem já entrou.</p>
+</div></details>
+<h3 id="4-quais-links-a-saude-ve-no-menu">4. Quais links a saúde vê no menu?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p><code>/agenda</code> e <code>/prontuario</code>.</p>
+</div></details>
+<h3 id="5-o-endereco-depois-veio-da-url-e-diz-https-outro-site-com-uso">5. O endereço <code>depois</code> veio da URL e diz <code>https://outro-site.com</code>. Uso?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Não. Aceite só caminhos do próprio site: começa com uma barra, e não com duas. Senão, a sua tela de entrada leva a pessoa para um site falso.</p>
+</div></details>
+<h3 id="6-a-tela-esconde-o-botao-excluir-de-quem-nao-pode-basta">6. A tela esconde o botão &quot;excluir&quot; de quem não pode. Basta?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Não. O pedido de exclusão pode ser feito sem o botão. O servidor confere.</p>
+</div></details>
+<h3 id="7-um-modelo-tem-67-telas-de-demonstracao-e-o-projeto-usa-6-vale-apagar-as-outras">7. Um modelo tem 67 telas de demonstração, e o projeto usa 6. Vale apagar as outras?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>Vale: são 61 telas a menos para atualizar, traduzir e proteger. Como carregam sob demanda, elas não pesam na primeira visita, mas pesam na manutenção.</p>
+</div></details>
+<h3 id="8-posso-tirar-o-arquivo-license-ja-que-e-gratuito">8. Posso tirar o arquivo <code>LICENSE</code>, já que é gratuito?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Não. A MIT permite quase tudo, com uma condição: manter o aviso de autoria e o texto da licença.</p>
+</div></details>
+<h3 id="9-o-passe-venceu-as-14h-e-a-pessoa-abre-o-painel-as-14h05-o-que-e-bom-acontecer">9. O passe venceu às 14h, e a pessoa abre o painel às 14h05. O que é bom acontecer?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>O servidor responde 401, e a tela leva à entrada, guardando o caminho. O que ela digitou não deve se perder.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Listei o que é de mentira no modelo.</span></label></li>
+<li><label><input type="checkbox" /> <span>O menu e a rota usam a mesma regra.</span></label></li>
+<li><label><input type="checkbox" /> <span>Testei um pedido proibido direto no servidor.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/adminjs"><span>Anterior:</span> AdminJS</a>
+          <a class="passar__depois" href="/biblioteca/uko"><span>Próximo:</span> Uko</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

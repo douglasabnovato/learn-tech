@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A página de um evento: contagem, programação e o dia seguinte | learnTECH</title>
+    <meta name="description" content="O que mostrar antes, durante e depois da data, com contagem e programação." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/a-pagina-de-um-evento" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A página de um evento: contagem, programação e o dia seguinte | learnTECH" />
+    <meta property="og:description" content="O que mostrar antes, durante e depois da data, com contagem e programação." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/a-pagina-de-um-evento" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">A página de um evento</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Projetos comentados</p>
+        <h1>A página de um evento: contagem, programação e o dia seguinte</h1>
+        <p class="faixa__resumo">O que mostrar antes, durante e depois da data, com contagem e programação.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-a-pagina-tem-tres-vidas">A ideia central: a página tem três vidas</a></li>
+              <li><a href="#oito-erros-comuns-e-o-conserto">Oito erros comuns, e o conserto</a></li>
+              <li><a href="#exemplo-completo-a-feira-do-livro">Exemplo completo: a Feira do Livro</a></li>
+              <li><a href="#a-contagem-nao-precisa-de-segundos">A contagem não precisa de segundos</a></li>
+              <li><a href="#imagem-de-abertura">Imagem de abertura</a></li>
+              <li><a href="#nomes-e-fotos-de-quem-participa">Nomes e fotos de quem participa</a></li>
+              <li><a href="#passo-a-passo">Passo a passo</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> O que uma página de evento precisa fazer antes, durante e depois da data, com os erros que achei lendo uma página real.</p>
+<p><strong>Para quem.</strong> Quem vai fazer o site de uma feira, um encontro ou uma formatura.</p>
+<p><strong>O que foi lido.</strong> O código de uma página de evento de tecnologia feita em grupo, com React, Vite e Tailwind. O código é do grupo e não aparece aqui. Os exemplos são nossos.</p>
+<h2 id="a-ideia-central-a-pagina-tem-tres-vidas">A ideia central: a página tem três vidas</h2>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a página tem três vidas: Quando, O que a pessoa quer, O que mostrar primeiro" tabindex="0"><table>
+<thead><tr><th scope="col">Quando</th><th scope="col">O que a pessoa quer</th><th scope="col">O que mostrar primeiro</th></tr></thead>
+<tbody>
+<tr><td>antes</td><td>saber se vai, e se inscrever</td><td>data, lugar, preço, botão</td></tr>
+<tr><td>durante</td><td>saber o que está acontecendo <strong>agora</strong></td><td>a programação do dia, com a sala</td></tr>
+<tr><td>depois</td><td>rever, e saber do próximo</td><td>fotos, materiais, aviso da próxima edição</td></tr>
+</tbody></table></div>
+<p>Quase todo site de evento é feito só para a primeira. No dia seguinte, a contagem fica negativa, e o botão &quot;inscreva-se&quot; leva a um formulário fechado.</p>
+<h2 id="oito-erros-comuns-e-o-conserto">Oito erros comuns, e o conserto</h2>
+<div class="guia-tabela" role="region" aria-label="Tabela: Oito erros comuns, e o conserto: Erro, O que acontece, Conserto" tabindex="0"><table>
+<thead><tr><th scope="col">Erro</th><th scope="col">O que acontece</th><th scope="col">Conserto</th></tr></thead>
+<tbody>
+<tr><td>contagem sem fim</td><td>mostra −1 dia depois da data</td><td>três estados: antes, durante, depois</td></tr>
+<tr><td>mês de 30 dias</td><td>120 dias viram &quot;4 meses&quot;, e faltam 3 meses e 28 dias</td><td>contar só em dias</td></tr>
+<tr><td>data sem fuso</td><td>cada país conta até uma hora diferente</td><td>escrever o fuso: <code>-03:00</code></td></tr>
+<tr><td>item de menu que só responde ao mouse</td><td>o teclado não chega nele</td><td><code>&lt;a href=&quot;#programacao&quot;&gt;</code></td></tr>
+<tr><td>descrição com o ano antigo</td><td>o buscador mostra a edição passada</td><td>data num lugar só do código</td></tr>
+<tr><td><code>lang=&quot;en&quot;</code> em página em português</td><td>o leitor de tela lê com sotaque inglês</td><td><code>lang=&quot;pt-BR&quot;</code></td></tr>
+<tr><td>carrossel que não para</td><td>cansa e atrapalha a leitura</td><td>botão de pausa, e parado para quem pediu menos movimento</td></tr>
+<tr><td>texto alternativo &quot;Slide 3&quot;</td><td>não diz nada</td><td>descrever, ou <code>alt=&quot;&quot;</code> se for enfeite</td></tr>
+</tbody></table></div>
+<p>E um que não aparece na tela: um <code>return</code> vazio esquecido antes da tabela escondia a programação inteira. O código estava lá, o build passava, e ninguém via. <strong>Abra a página e procure cada seção, uma por uma.</strong></p>
+<h2 id="exemplo-completo-a-feira-do-livro">Exemplo completo: a Feira do Livro</h2>
+<p>A feira é em 15 de maio de 2027, das 9h às 18h, em Juiz de Fora.</p>
+<p><strong>A data mora num lugar só</strong>, com o fuso:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const FEIRA = {
+  inicio: new Date('2027-05-15T09:00:00-03:00'),
+  fim: new Date('2027-05-15T18:00:00-03:00'),
+};
+
+function contagem(agora, { inicio, fim }) {
+  if (agora &gt;= fim) return { estado: 'depois' };
+  if (agora &gt;= inicio) return { estado: 'durante' };
+  const minutos = Math.ceil((inicio - agora) / 60000);
+  return {
+    estado: 'antes',
+    dias: Math.floor(minutos / 1440),
+    horas: Math.floor((minutos % 1440) / 60),
+    minutos: minutos % 60,
+  };
+}</code></pre></div>
+<p>Sem o <code>-03:00</code>, o JavaScript lê a hora como a do aparelho. Quem abrisse em Lisboa veria a contagem terminar quatro horas antes.</p>
+<p><strong>Confira três momentos:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a Feira do Livro: Agora, Resultado" tabindex="0"><table>
+<thead><tr><th scope="col">Agora</th><th scope="col">Resultado</th></tr></thead>
+<tbody>
+<tr><td>13/05, 8h30</td><td>faltam 2 dias, 0 h e 30 min</td></tr>
+<tr><td>15/05, 9h em ponto</td><td>durante</td></tr>
+<tr><td>15/05, 18h em ponto</td><td>depois</td></tr>
+</tbody></table></div>
+<p><strong>A programação é uma lista</strong>, e a tela pergunta o que está acontecendo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a Feira do Livro: Início, Fim, Sala, Atividade" tabindex="0"><table>
+<thead><tr><th scope="col">Início</th><th scope="col">Fim</th><th scope="col">Sala</th><th scope="col">Atividade</th></tr></thead>
+<tbody>
+<tr><td>09:00</td><td>10:00</td><td>Pátio</td><td>Abertura</td></tr>
+<tr><td>10:00</td><td>11:30</td><td>Sala 1</td><td>Oficina de cordel</td></tr>
+<tr><td>10:30</td><td>11:30</td><td>Sala 2</td><td>Roda de leitura</td></tr>
+<tr><td>13:00</td><td>14:00</td><td>Sala 1</td><td>Troca de livros</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>const agoraNaFeira = (lista, hora) =&gt; lista.filter((a) =&gt; a.inicio &lt;= hora &amp;&amp; hora &lt; a.fim);
+
+function choques(lista) {
+  const pares = [];
+  lista.forEach((a, i) =&gt; lista.slice(i + 1).forEach((b) =&gt; {
+    if (a.sala === b.sala &amp;&amp; a.inicio &lt; b.fim &amp;&amp; b.inicio &lt; a.fim) pares.push([a.nome, b.nome]);
+  }));
+  return pares;
+}</code></pre></div>
+<p>Comparar horas como texto funciona porque todas têm dois dígitos: &quot;09:00&quot; vem antes de &quot;10:00&quot;. Com &quot;9:00&quot;, a comparação falha.</p>
+<p><code>choques</code> roda <strong>antes</strong> de publicar. Duas atividades na mesma sala e na mesma hora são o erro mais caro da programação, e uma linha de teste acha.</p>
+<h2 id="a-contagem-nao-precisa-de-segundos">A contagem não precisa de segundos</h2>
+<p>Atualizar a cada segundo gasta bateria e não ajuda ninguém a decidir. Uma vez por minuto basta. E não a ponha numa região que o leitor de tela anuncia sozinho: ele falaria sem parar.</p>
+<h2 id="imagem-de-abertura">Imagem de abertura</h2>
+<p>Quatro tamanhos da mesma foto só ajudam se o navegador puder <strong>escolher um</strong>. Mandar carregar os quatro antes de tudo faz o contrário. Use <code>srcset</code> com larguras diferentes, e adiante só a que vai aparecer.</p>
+<h2 id="nomes-e-fotos-de-quem-participa">Nomes e fotos de quem participa</h2>
+<p>Palestrante autorizou para aquele evento. Guarde a autorização, combine até quando a foto fica no ar e tenha um contato para pedir a retirada. Num repositório público, a foto fica no histórico mesmo depois de apagada.</p>
+<h2 id="passo-a-passo">Passo a passo</h2>
+<ol>
+<li>Escreva data, hora, fuso e lugar num arquivo só.</li>
+<li>Faça as três versões da abertura e teste mudando o &quot;agora&quot;.</li>
+<li>Ponha a programação em lista e rode a busca por choques.</li>
+<li>Navegue só com Tab, do menu ao botão.</li>
+<li>Confira título, descrição e imagem de compartilhamento.</li>
+<li>Marque, na sua agenda, o dia de trocar para &quot;depois&quot;.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-as-10h45-o-que-agoranafeira-mostra">1. Às 10h45, o que <code>agoraNaFeira</code> mostra?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>Oficina de cordel e Roda de leitura.</p>
+</div></details>
+<h3 id="2-e-as-11h30-em-ponto">2. E às 11h30 em ponto?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>Nada: o fim não conta. A tela deve dizer o próximo: &quot;Troca de livros, 13h, Sala 1&quot;.</p>
+</div></details>
+<h3 id="3-entrou-contacao-de-historias-na-sala-1-das-11h-as-12h-ha-choque">3. Entrou &quot;Contação de histórias&quot;, na Sala 1, das 11h às 12h. Há choque?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>Há, com a Oficina de cordel: 11h é antes de 11h30, e 10h é antes de 12h.</p>
+</div></details>
+<h3 id="4-e-se-ela-for-das-11h30-as-12h30">4. E se ela for das 11h30 às 12h30?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>Não há: uma acaba quando a outra começa. Na vida real, deixe dez minutos para trocar a sala.</p>
+</div></details>
+<h3 id="5-sao-9h-em-juiz-de-fora-que-horas-sao-em-manaus">5. São 9h em Juiz de Fora. Que horas são em Manaus?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p><strong>8h.</strong> Numa transmissão, escreva &quot;9h, horário de Brasília&quot;.</p>
+</div></details>
+<h3 id="6-faltam-120-dias-por-que-nao-escrever-4-meses">6. Faltam 120 dias. Por que não escrever &quot;4 meses&quot;?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Porque mês não tem tamanho fixo. De 1º de agosto a 29 de novembro são 120 dias, e no calendário são 3 meses e 28 dias.</p>
+</div></details>
+<h3 id="7-o-endereco-assets-manda-guardar-tudo-por-um-ano-troquei-a-foto-e-ninguem-ve-a-nova-por-que">7. O endereço <code>/assets</code> manda guardar tudo por um ano. Troquei a foto e ninguém vê a nova. Por quê?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>O navegador obedeceu e usa a guardada. Guardar por um ano só serve para arquivo cujo <strong>nome muda</strong> quando o conteúdo muda.</p>
+</div></details>
+<h3 id="8-o-icone-do-discord-tem-o-texto-alternativo-linkedin-quem-percebe">8. O ícone do Discord tem o texto alternativo &quot;LinkedIn&quot;. Quem percebe?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Só quem usa leitor de tela, que clica e cai no lugar errado. Por isso o teste precisa ouvir a página, ou ler os nomes dos links.</p>
+</div></details>
+<h3 id="9-o-evento-foi-ontem-o-que-muda-primeiro">9. O evento foi ontem. O que muda primeiro?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>O botão. &quot;Inscreva-se&quot; vira &quot;Avise-me da próxima&quot;, ou some.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>A data está num lugar só, com fuso.</span></label></li>
+<li><label><input type="checkbox" /> <span>Mudei o &quot;agora&quot; para o dia seguinte, e a página fez sentido.</span></label></li>
+<li><label><input type="checkbox" /> <span>Achei todas as seções abrindo a página, e não lendo o código.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/estudar-por-desafio"><span>Anterior:</span> Estudar por desafio</a>
+          <a class="passar__depois" href="/biblioteca/proximo-onibus"><span>Próximo:</span> Próximo ônibus</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useContagens } from "../../services/api";
 import { Seo } from "../../components/common/Seo";
+import biblioteca from "../../constants/bibliotecaData";
 import {
   FaRoute,
   FaTrophy,
@@ -125,6 +126,36 @@ export const Recursos = () => {
           })}
         </div>
       </div>
+
+      {/* BIBLIOTECA: páginas prontas em public/, fora do React. Por isso os links são comuns, e não <Link>. */}
+      <section aria-labelledby="biblioteca-titulo" className="w-full md:px-16 sm:px-10 px-4 md:pb-20 pb-14">
+        <div className="rounded-3xl border border-neutral-200 bg-white p-6 md:p-10 space-y-6">
+          <div className="space-y-3 max-w-3xl">
+            <h2 id="biblioteca-titulo" className="text-2xl md:text-3xl font-bold text-neutral-800">
+              {biblioteca.titulo}
+            </h2>
+            <p className="text-lg text-neutral-800">{biblioteca.resumo}</p>
+          </div>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
+            {biblioteca.temas.map((tema) => (
+              <li key={tema.caminho}>
+                <a
+                  href={tema.caminho}
+                  className="flex items-center min-h-11 font-semibold text-sky-800 underline underline-offset-4 hover:text-sky-900"
+                >
+                  {tema.nome}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={biblioteca.caminho}
+            className="inline-flex items-center gap-2 min-h-11 rounded-full bg-sky-800 px-6 font-semibold text-white hover:bg-sky-900"
+          >
+            Ver os {biblioteca.total} textos <FaArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </section>
 
       {/* PARA ONDE ESTAMOS INDO */}
       <div className="w-full bg-neutral-50 border-y border-neutral-200 md:px-16 sm:px-10 px-4 md:py-20 py-14 space-y-10">

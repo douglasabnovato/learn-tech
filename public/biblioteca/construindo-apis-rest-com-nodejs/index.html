@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Construindo APIs REST com Node.js, de Caio Ribeiro Pereira: proteger a tarefa dos outros | learnTECH</title>
+    <meta name="description" content="Uma API de tarefas em que cada pessoa só vê e só muda o que é dela." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/construindo-apis-rest-com-nodejs" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Construindo APIs REST com Node.js, de Caio Ribeiro Pereira: proteger a tarefa dos outros | learnTECH" />
+    <meta property="og:description" content="Uma API de tarefas em que cada pessoa só vê e só muda o que é dela." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/construindo-apis-rest-com-nodejs" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Construindo APIs REST com Node.js</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Web: da página ao servidor</p>
+        <h1>Construindo APIs REST com Node.js, de Caio Ribeiro Pereira: proteger a tarefa dos outros</h1>
+        <p class="faixa__resumo">Uma API de tarefas em que cada pessoa só vê e só muda o que é dela.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-saber-quem-e-nao-basta">A ideia central: saber quem é não basta</a></li>
+              <li><a href="#exemplo-completo-a-lista-de-tarefas-de-cada-um">Exemplo completo: a lista de tarefas de cada um</a></li>
+              <li><a href="#passo-a-passo">Passo a passo</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#o-que-atualizar">O que atualizar</a></li>
+              <li><a href="#onde-encontrar">Onde encontrar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Um livro brasileiro que constrói uma API de tarefas: Express, SQLite, autenticação, testes, documentação, produção e uma tela que a usa.</p>
+<p><strong>Para quem.</strong> Quem já fez um servidor simples, como o de <a href="/biblioteca/primeiros-passos-com-nodejs">Primeiros passos com Node.js</a>.</p>
+<p><strong>O que foi lido para esta página.</strong> O capítulo 6 quase todo (as rotas de tarefas), as seções 7.1, 7.3 e 7.4 (autenticação) e o começo da 9.1 (testes). No arquivo, os códigos são figuras: lemos a explicação em volta. O resto não é avaliado aqui. O exemplo é nosso e foi executado.</p>
+<h2 id="a-ideia-central-saber-quem-e-nao-basta">A ideia central: saber quem é não basta</h2>
+<p>São duas perguntas, e cada uma tem o seu lugar no código:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: saber quem é não basta: Pergunta, Nome, Se falhar" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Nome</th><th scope="col">Se falhar</th></tr></thead>
+<tbody>
+<tr><td>Quem é você?</td><td>autenticação</td><td>401</td></tr>
+<tr><td>Isto é seu?</td><td>autorização</td><td>404, ou 403</td></tr>
+</tbody></table></div>
+<p>O livro faz as rotas no capítulo 6 e só no 7 põe o dono em cada consulta. Muita API real para no 6. Ela pede senha, passa nos testes e entrega a tarefa de Beto para Ana.</p>
+<h2 id="exemplo-completo-a-lista-de-tarefas-de-cada-um">Exemplo completo: a lista de tarefas de cada um</h2>
+<p><strong>As rotas.</strong> O recurso é um nome, e a ação é o método:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a lista de tarefas de cada um: Ação, Pedido, Deu certo" tabindex="0"><table>
+<thead><tr><th scope="col">Ação</th><th scope="col">Pedido</th><th scope="col">Deu certo</th></tr></thead>
+<tbody>
+<tr><td>listar</td><td><code>GET /tarefas</code></td><td>200</td></tr>
+<tr><td>criar</td><td><code>POST /tarefas</code></td><td>201</td></tr>
+<tr><td>mudar uma parte</td><td><code>PATCH /tarefas/7</code></td><td>200</td></tr>
+<tr><td>apagar</td><td><code>DELETE /tarefas/7</code></td><td>204, sem corpo</td></tr>
+</tbody></table></div>
+<p><strong>Parte 1: as tarefas.</strong> Repare que <code>dono</code> está em <strong>todas</strong> as consultas.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>import { DatabaseSync } from 'node:sqlite';
+
+const tituloLimpo = (t) =&gt; {
+  const limpo = typeof t === 'string' ? t.trim() : '';
+  return limpo &amp;&amp; limpo.length &lt;= 200 ? limpo : null;
+};
+
+export function criarTarefas(banco = new DatabaseSync(':memory:')) {
+  banco.exec(`CREATE TABLE IF NOT EXISTS tarefa (
+    id INTEGER PRIMARY KEY, dono TEXT NOT NULL, titulo TEXT NOT NULL)`);
+  return {
+    listar(dono, limite = 20) {
+      const quantas = Math.min(Math.max(Math.trunc(Number(limite)) || 20, 1), 100);
+      const linhas = banco.prepare('SELECT id, titulo FROM tarefa WHERE dono = ? ORDER BY id LIMIT ?').all(dono, quantas);
+      return { codigo: 200, tarefas: linhas.map((l) =&gt; ({ ...l })) };
+    },
+    criar(dono, corpo) {
+      const titulo = tituloLimpo(corpo?.titulo);
+      if (!titulo) return { codigo: 400 };
+      const { lastInsertRowid } = banco.prepare('INSERT INTO tarefa (dono, titulo) VALUES (?, ?)').run(dono, titulo);
+      return { codigo: 201, id: Number(lastInsertRowid) };
+    },
+    mudar(dono, id, corpo) {
+      const titulo = tituloLimpo(corpo?.titulo);
+      if (!titulo) return { codigo: 400 };
+      const { changes } = banco.prepare('UPDATE tarefa SET titulo = ? WHERE id = ? AND dono = ?').run(titulo, id, dono);
+      return { codigo: Number(changes) === 1 ? 200 : 404 };
+    },
+    apagar(dono, id) {
+      const { changes } = banco.prepare('DELETE FROM tarefa WHERE id = ? AND dono = ?').run(id, dono);
+      return { codigo: Number(changes) === 1 ? 204 : 404 };
+    },
+  };
+}</code></pre></div>
+<p><strong>Parte 2: o crachá.</strong> O livro usa JWT: depois da senha, o servidor entrega um texto assinado, e a pessoa o mostra a cada pedido. Este é o mesmo desenho, reduzido para você ver por dentro:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>import { createHmac, timingSafeEqual } from 'node:crypto';
+
+const selo = (texto, segredo) =&gt; createHmac('sha256', segredo).update(texto).digest('base64url');
+
+export function criarCracha(id, segredo, agora = Date.now(), minutos = 15) {
+  const texto = Buffer.from(JSON.stringify({ id, vence: agora + minutos * 60_000 })).toString('base64url');
+  return `${texto}.${selo(texto, segredo)}`;
+}
+
+export function lerCracha(cracha, segredo, agora = Date.now()) {
+  const partes = String(cracha).split('.');
+  if (partes.length !== 2) return null;
+  const veio = Buffer.from(partes[1]);
+  const certo = Buffer.from(selo(partes[0], segredo));
+  if (veio.length !== certo.length || !timingSafeEqual(veio, certo)) return null;
+  const { id, vence } = JSON.parse(Buffer.from(partes[0], 'base64url').toString('utf8'));
+  return agora &lt; vence ? id : null;
+}</code></pre></div>
+<p>Num projeto de verdade, use uma biblioteca pronta. O segredo é sorteado, com 32 bytes ou mais, e fica fora do código.</p>
+<h2 id="passo-a-passo">Passo a passo</h2>
+<ol>
+<li>Escreva a tabela de rotas antes do código.</li>
+<li>Ponha o dono em cada consulta, inclusive na de apagar.</li>
+<li>Tire o dono do <strong>crachá</strong>, e nunca do que a pessoa enviou.</li>
+<li>Escreva primeiro o teste do vizinho: Beto cria; Ana tenta ver, mudar e apagar; a tarefa continua lá.</li>
+<li>Limite a lista e o tamanho dos textos.</li>
+<li>Só então documente.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-403-ou-404">1. 403 ou 404?</h3>
+<p>Ana pede a tarefa de Beto.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>Aqui, <strong>404</strong>. O 403 diria &quot;existe, mas não é sua&quot;, e isso já é informação. Se as pessoas podem saber que ela existe, como numa pasta da equipe, o 403 ajuda mais.</p>
+</div></details>
+<h3 id="2-o-dono-no-corpo">2. O dono no corpo</h3>
+<p>Ana envia <code>{&quot;titulo&quot;: &quot;Pagar conta&quot;, &quot;dono&quot;: &quot;beto&quot;}</code>. De quem é a tarefa?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>De Ana. O código só lê <code>titulo</code>. O livro cuida de um caso parecido: apaga o <code>id</code> que vier no corpo. Escolher os campos aceitos é mais seguro que lembrar dos proibidos.</p>
+</div></details>
+<h3 id="3-put-ou-patch">3. PUT ou PATCH?</h3>
+<p>A tarefa é <code>{titulo: &quot;Ler&quot;, feita: true}</code>. Chega <code>{titulo: &quot;Reler&quot;}</code>.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>Com <strong>PATCH</strong>, muda uma parte: <code>feita</code> continua <code>true</code>. Com <strong>PUT</strong>, o que chega <strong>substitui</strong> tudo, e <code>feita</code> some ou volta ao padrão.</p>
+</div></details>
+<h3 id="4-o-titulo-estranho">4. O título estranho</h3>
+<p>Alguém cria a tarefa <code>'); DROP TABLE tarefa; --</code>.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>Ela é gravada com esse título, e nada mais. O <code>?</code> manda o texto separado do comando.</p>
+</div></details>
+<h3 id="5-repetir-o-pedido">5. Repetir o pedido</h3>
+<p>A rede caiu, e o celular mandou de novo. O que muda?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p><code>DELETE</code> duas vezes: 204 e depois 404, mas o resultado é o mesmo, uma tarefa a menos. <code>POST</code> duas vezes cria <strong>duas</strong> tarefas. Para evitar, o celular manda um código único do pedido, e o servidor ignora o repetido.</p>
+</div></details>
+<h3 id="6-o-cracha-e-segredo">6. O crachá é segredo?</h3>
+<p>Pegue a primeira parte e desfaça o <code>base64url</code>.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Aparece <code>{&quot;id&quot;:&quot;ana&quot;,&quot;vence&quot;:...}</code>. <strong>Assinado não é escondido</strong>: qualquer um lê. Não ponha ali senha, CPF nem e-mail.</p>
+</div></details>
+<h3 id="7-trocar-o-nome">7. Trocar o nome</h3>
+<p>Ana troca <code>ana</code> por <code>beto</code> na primeira parte e mantém o selo.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p><code>lerCracha</code> devolve <code>null</code>: o selo não combina com o texto novo, e ela não tem o segredo para fazer outro.</p>
+</div></details>
+<h3 id="8-o-cracha-sem-prazo">8. O crachá sem prazo</h3>
+<p>No trecho lido, o conteúdo do token é só o <code>id</code>. O que falta?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>O vencimento. Um crachá roubado valeria até trocarem o segredo. Com 15 minutos, no minuto 14 ele abre, e no 15 já não.</p>
+</div></details>
+<h3 id="9-a-lista-inteira">9. A lista inteira</h3>
+<p>Uma pessoa tem 10.000 tarefas de 200 bytes. Quanto viaja?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>10.000 × 200 = <strong>2 milhões de bytes</strong>, cerca de 2 MB a cada abertura. Com limite de 20, são 4.000 bytes. O próprio livro chama a lista sem limite de má prática. E quem pedir <code>limite=999999</code> recebe no máximo 100.</p>
+</div></details>
+<h2 id="o-que-atualizar">O que atualizar</h2>
+<p>Confira a versão atual de cada biblioteca antes de copiar um comando. O livro devolve 412 para erro de validação; o mais comum é <strong>400</strong> ou 422. Ele também cita guardar o token no <code>localStorage</code>: um código estranho na página consegue lê-lo ali. Um cookie <code>HttpOnly</code> não tem esse problema, mas pede <code>Secure</code> e <code>SameSite=Lax</code> ou <code>Strict</code>, e uma defesa contra pedidos forjados vindos de outros sites (CSRF): o <code>SameSite</code> sozinho não basta.</p>
+<h2 id="onde-encontrar">Onde encontrar</h2>
+<p>Caio Ribeiro Pereira, editora Casa do Código, ISBN 978-85-5519-150-3. O exemplar lido não traz o ano. Está na <a href="https://www.casadocodigo.com.br/products/livro-apis-nodejs" target="_blank" rel="noopener noreferrer">página da editora<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escrevi o teste do vizinho para um recurso do meu projeto.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/primeiros-passos-com-nodejs"><span>Anterior:</span> Primeiros passos com Node.js</a>
+          <a class="passar__depois" href="/biblioteca/aplicacoes-web-real-time-com-nodejs"><span>Próximo:</span> Aplicações web real-time com Node.js</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>C: como programar, de Paul e Harvey Deitel: o livro de mesa | learnTECH</title>
+    <meta name="description" content="Ponteiros, vetores e textos em C, com o desenho do que acontece na memória." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/c-como-programar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="C: como programar, de Paul e Harvey Deitel: o livro de mesa | learnTECH" />
+    <meta property="og:description" content="Ponteiros, vetores e textos em C, com o desenho do que acontece na memória." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/c-como-programar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">C: como programar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação e algoritmos</p>
+        <h1>C: como programar, de Paul e Harvey Deitel: o livro de mesa</h1>
+        <p class="faixa__resumo">Ponteiros, vetores e textos em C, com o desenho do que acontece na memória.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-o-endereco-tambem-e-um-valor">A ideia central: o endereço também é um valor</a></li>
+              <li><a href="#a-tabela-que-evita-metade-dos-erros">A tabela que evita metade dos erros</a></li>
+              <li><a href="#exemplo-completo-uma-funcao-que-devolve-duas-respostas">Exemplo completo: uma função que devolve duas respostas</a></li>
+              <li><a href="#passo-a-passo-para-depurar-um-ponteiro">Passo a passo para depurar um ponteiro</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#vale-a-pena-hoje">Vale a pena hoje?</a></li>
+              <li><a href="#onde-encontrar">Onde encontrar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Um livro grande, na 6ª edição, de 2011: C do começo às estruturas de dados, e uma segunda parte com C++.</p>
+<p><strong>Para quem.</strong> Quem faz uma disciplina de C. Para começar do zero por conta própria, pode cansar.</p>
+<p><strong>O que foi lido para esta página.</strong> Do capítulo 7, sobre ponteiros: declaração, operadores, passagem por referência, <code>const</code>, <code>sizeof</code>, aritmética e a relação com vetores. Os outros capítulos não são avaliados aqui. Os exemplos e os exercícios são nossos.</p>
+<h2 id="a-ideia-central-o-endereco-tambem-e-um-valor">A ideia central: o endereço também é um valor</h2>
+<p>Uma variável guarda um valor. Um ponteiro guarda <strong>onde</strong> o valor está. São só dois sinais:</p>
+<ul>
+<li><code>&amp;x</code> é &quot;o endereço de x&quot;;</li>
+<li><code>*p</code> é &quot;o que está no endereço p&quot;.</li>
+</ul>
+<div class="guia-copiavel"><pre tabindex="0"><code>   p            x
+[ 1000 ] ---&gt; [ 7 ]   (x mora no endereço 1000)</code></pre></div>
+<p><code>p</code> vale 1000. <code>*p</code> vale 7. E <code>*p = 9</code> muda o <code>x</code>.</p>
+<h2 id="a-tabela-que-evita-metade-dos-erros">A tabela que evita metade dos erros</h2>
+<div class="guia-tabela" role="region" aria-label="Tabela: A tabela que evita metade dos erros: Escrevo, Significa" tabindex="0"><table>
+<thead><tr><th scope="col">Escrevo</th><th scope="col">Significa</th></tr></thead>
+<tbody>
+<tr><td><code>int *p;</code></td><td>p é um ponteiro para int, ainda sem destino</td></tr>
+<tr><td><code>int *p = NULL;</code></td><td>não aponta para nada, e dá para testar</td></tr>
+<tr><td><code>int *a, b;</code></td><td>só <code>a</code> é ponteiro; <code>b</code> é um int comum</td></tr>
+<tr><td><code>*(v + 2)</code></td><td>o mesmo que <code>v[2]</code></td></tr>
+<tr><td><code>const int *v</code></td><td>prometo não mudar o conteúdo por aqui</td></tr>
+</tbody></table></div>
+<p><strong>Aviso sobre o livro.</strong> Na tradução lida (6ª edição, de 2011, 2ª reimpressão, de janeiro de 2014), uma frase da seção 7.5 saiu trocada: diz que <code>const</code> marca o que &quot;deve ser modificado&quot;. É o contrário, como o resto da própria seção mostra.</p>
+<h2 id="exemplo-completo-uma-funcao-que-devolve-duas-respostas">Exemplo completo: uma função que devolve duas respostas</h2>
+<p>C passa <strong>cópias</strong> para as funções. Por isso, esta troca não troca nada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void troca_errada(int a, int b) {
+    int t = a;
+    a = b;
+    b = t;
+}</code></pre></div>
+<p>Ela mexe nas cópias e as joga fora. Para mexer no original, envie o endereço:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void troca_certa(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}</code></pre></div>
+<p>Chama-se com <code>troca_certa(&amp;x, &amp;y);</code>. O mesmo truque serve para devolver mais de uma resposta. Qual a maior e a menor nota da turma?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int maior_e_menor(const int *v, int n, int *maior, int *menor) {
+    if (n &lt;= 0) return 0;
+    *maior = v[0];
+    *menor = v[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (v[i] &gt; *maior) *maior = v[i];
+        if (v[i] &lt; *menor) *menor = v[i];
+    }
+    return 1;
+}</code></pre></div>
+<p>Três decisões para copiar:</p>
+<ol>
+<li><strong>O tamanho vai junto.</strong> Dentro da função, o vetor virou um endereço, e o endereço não sabe quantas casas existem.</li>
+<li><strong>O retorno diz se deu certo.</strong> Com a turma vazia, devolve 0 e não toca nas respostas.</li>
+<li><strong>O <code>const</code></strong> avisa que as notas não serão mudadas, e o compilador cobra a promessa.</li>
+</ol>
+<h2 id="passo-a-passo-para-depurar-um-ponteiro">Passo a passo para depurar um ponteiro</h2>
+<ol>
+<li><strong>Desenhe</strong> as caixas e as setas. Sem desenho, não siga.</li>
+<li>Pergunte de cada ponteiro: para onde aponta? Já recebeu destino? O destino ainda existe?</li>
+<li>Confira os limites: a última casa de um vetor de n é a <code>n - 1</code>.</li>
+<li>Compile com avisos: <code>gcc -Wall -Wextra -g programa.c -o programa</code>.</li>
+<li>Se ainda falhar, acrescente <code>-fsanitize=address</code>, que aponta a linha do acesso errado, nos sistemas em que está disponível.</li>
+<li>Só então mude o código. Trocar <code>*</code> por <code>&amp;</code> até compilar não é depurar.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-o-que-imprime">1. O que imprime?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[4] = {10, 20, 30, 40};
+int *p = v + 1;
+printf(&quot;%d %d %d\n&quot;, *p, *(p + 2), (int)(p - v));</code></pre></div>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p><strong>20 40 1.</strong> <code>v + 1</code> é a segunda casa. Mais duas, a quarta. E a distância entre ponteiros se conta em <strong>casas</strong>, e não em bytes.</p>
+</div></details>
+<h3 id="2-enderecos">2. Endereços</h3>
+<p><code>v</code> é um vetor de int, de 4 bytes cada, e começa em 1000. Quanto vale <code>v + 3</code>? E se fosse de double, de 8 bytes?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>1000 + 3 × 4 = <strong>1012</strong>. Com double, 1000 + 3 × 8 = <strong>1024</strong>. O compilador multiplica pelo tamanho do tipo.</p>
+</div></details>
+<h3 id="3-p-ou-p">3. <code>*p++</code> ou <code>(*p)++</code>?</h3>
+<p>Com <code>v = {10, 20}</code> e <code>p = v</code>, o que fazem <code>x = *p++;</code> e depois <code>(*p)++;</code>?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>A primeira pega o 10 e anda uma casa: <code>x</code> é 10. A segunda soma 1 ao conteúdo: <code>v[1]</code> vira <strong>21</strong>. Na dúvida, escreva em duas linhas.</p>
+</div></details>
+<h3 id="4-quantos-bytes">4. Quantos bytes?</h3>
+<p><code>int v[20]</code> ocupa 80 bytes, com int de 4. Dentro de uma função que recebeu <code>int *v</code>, <code>sizeof(v)</code> dá quanto?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>O tamanho do <strong>ponteiro</strong>: 8 num sistema de 64 bits, e 4 nos de 32, como no exemplo do livro. Por isso o tamanho precisa ir junto.</p>
+</div></details>
+<h3 id="5-um-a-mais">5. Um a mais</h3>
+<p><code>for (int i = 0; i &lt;= n; i++) soma += v[i];</code>. Qual o problema?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Lê <code>v[n]</code>, que está fora. C não avisa: pode somar lixo, travar ou parecer certo por meses. O sinal é <code>&lt;</code>.</p>
+</div></details>
+<h3 id="6-inverta-um-vetor-sem-usar-outro">6. Inverta um vetor sem usar outro.</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>void inverter(int *v, int n) {
+    int *ini = v;
+    int *fim = v + n - 1;
+    while (ini &lt; fim) {
+        int t = *ini;
+        *ini = *fim;
+        *fim = t;
+        ini++;
+        fim--;
+    }
+}</code></pre></div>
+<p><code>{1, 2, 3, 4, 5}</code> vira <code>{5, 4, 3, 2, 1}</code>, e o do meio nem se mexe. Teste também com quatro casas e com uma. Com <code>n</code> igual a zero, confira antes de chamar: <code>v - 1</code> nem deveria ser calculado.</p>
+</div></details>
+<h3 id="7-o-tamanho-de-um-texto">7. O tamanho de um texto</h3>
+<p>Quantas letras há, e quantas casas ocupa &quot;casa&quot;?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>int tamanho(const char *s) {
+    int n = 0;
+    while (*s != '\0') {
+        n++;
+        s++;
+    }
+    return n;
+}</code></pre></div>
+<p>Quatro letras e <strong>cinco</strong> casas: a última guarda o <code>\0</code>, que marca o fim. Quem reserva quatro escreve fora. E, em UTF-8, <code>&quot;ção&quot;</code> dá 5, porque <code>ç</code> e <code>ã</code> ocupam dois bytes cada.</p>
+</div></details>
+<h3 id="8-o-endereco-que-venceu">8. O endereço que venceu</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int *errada(void) {
+    int x = 7;
+    return &amp;x;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p><code>x</code> deixa de existir quando a função termina, e o endereço devolvido não vale mais. Pode até imprimir 7 uma vez. Devolva o valor, ou receba de quem chama o lugar para escrever.</p>
+</div></details>
+<h3 id="9-ponteiro-sem-destino">9. Ponteiro sem destino</h3>
+<p><code>int *p; *p = 5;</code></p>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>Escreve num lugar qualquer. Comece com <code>int *p = NULL;</code> e confira antes de usar: <code>if (p != NULL)</code>. Escrever em NULL também é erro, mas costuma parar na hora, em vez de estragar outra coisa em silêncio.</p>
+</div></details>
+<h2 id="vale-a-pena-hoje">Vale a pena hoje?</h2>
+<p>C mostra o que outras linguagens escondem: memória, endereço, tamanho. Vale para sistemas, eletrônica e para entender o resto. Para fazer uma página, não. E a parte de C++ do livro é anterior ao C++ moderno: para isso, busque outro.</p>
+<h2 id="onde-encontrar">Onde encontrar</h2>
+<p>Paul Deitel e Harvey Deitel, Pearson Prentice Hall. Lemos a 6ª edição brasileira, de 2011. A edição atual, a 9ª, em inglês, está na <a href="https://deitel.com/c-how-to-program-9-e/" target="_blank" rel="noopener noreferrer">página dos autores<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Desenhei o vetor e as setas do exercício 3 antes de rodar.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/introducao-a-programacao-com-python"><span>Anterior:</span> Introdução à Programação com Python</a>
+          <a class="passar__depois" href="/biblioteca/pensar-como-quem-programa-em-c"><span>Próximo:</span> Pensar como quem programa em C</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

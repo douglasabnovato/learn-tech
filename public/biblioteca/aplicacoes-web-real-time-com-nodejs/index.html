@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aplicações web real-time com Node.js, de Caio Ribeiro Pereira: avisar sem que perguntem | learnTECH</title>
+    <meta name="description" content="Como avisar quem está com a página aberta, e o que fazer quando a conexão cai." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/aplicacoes-web-real-time-com-nodejs" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Aplicações web real-time com Node.js, de Caio Ribeiro Pereira: avisar sem que perguntem | learnTECH" />
+    <meta property="og:description" content="Como avisar quem está com a página aberta, e o que fazer quando a conexão cai." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/aplicacoes-web-real-time-com-nodejs" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Aplicações web real-time com Node.js</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Web: da página ao servidor</p>
+        <h1>Aplicações web real-time com Node.js, de Caio Ribeiro Pereira: avisar sem que perguntem</h1>
+        <p class="faixa__resumo">Como avisar quem está com a página aberta, e o que fazer quando a conexão cai.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-quem-sabe-da-novidade-e-quem-fala">A ideia central: quem sabe da novidade é quem fala</a></li>
+              <li><a href="#exemplo-completo-a-fila-da-cantina">Exemplo completo: a fila da cantina</a></li>
+              <li><a href="#passo-a-passo">Passo a passo</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#o-que-envelheceu">O que envelheceu</a></li>
+              <li><a href="#onde-encontrar">Onde encontrar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Um livro brasileiro que constrói uma agenda com bate-papo: Express, sessões, Socket.IO, MongoDB, Redis, testes e produção.</p>
+<p><strong>Para quem.</strong> Quem já fez um servidor simples e quer mensagens na hora.</p>
+<p><strong>O que foi lido para esta página.</strong> O começo do capítulo 1 e do 3 (por que não bloquear), o 6 em parte (conexão aberta, bate-papo, salas e eventos), o começo da 7.6 (histórico) e as seções 9.2 e 9.3 (vários processos). O resto não é avaliado aqui. O exemplo é nosso e foi executado.</p>
+<h2 id="a-ideia-central-quem-sabe-da-novidade-e-quem-fala">A ideia central: quem sabe da novidade é quem fala</h2>
+<p>No pedido comum, a página pergunta e o servidor responde. Se nada mudou, a viagem foi à toa. Numa conexão que <strong>fica aberta</strong>, o servidor fala quando há o que dizer.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quem sabe da novidade é quem fala: O que você precisa, Escolha, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">O que você precisa</th><th scope="col">Escolha</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td>um número novo a cada minuto</td><td>perguntar de novo</td><td>é o mais simples, e um minuto de atraso não incomoda</td></tr>
+<tr><td>só o servidor avisa</td><td>eventos do servidor (SSE)</td><td>é HTTP comum, e o navegador reconecta sozinho</td></tr>
+<tr><td>os dois lados falam o tempo todo</td><td>WebSocket</td><td>um canal só, nos dois sentidos</td></tr>
+</tbody></table></div>
+<p>O livro vai direto ao terceiro caso, com o Socket.IO. Comece pela primeira linha que resolver.</p>
+<h2 id="exemplo-completo-a-fila-da-cantina">Exemplo completo: a fila da cantina</h2>
+<p>A cozinha termina um pedido, e o celular de quem espera avisa. Só o servidor fala: SSE basta.</p>
+<p><strong>Parte 1: a sala.</strong> Uma lista de quem ouve e os últimos avisos, numerados.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>export function criarSala(guardar = 100) {
+  const ouvintes = new Set();
+  const recentes = [];
+  let numero = 0;
+  return {
+    entrar(avisar, desde = numero) {
+      const perdeu = desde &gt; numero || desde &lt; numero - recentes.length;
+      if (!perdeu) recentes.filter((e) =&gt; e.numero &gt; desde).forEach((e) =&gt; avisar(e));
+      ouvintes.add(avisar);
+      return { perdeu, sair: () =&gt; ouvintes.delete(avisar) };
+    },
+    publicar(texto) {
+      const evento = { numero: ++numero, texto };
+      recentes.push(evento);
+      if (recentes.length &gt; guardar) recentes.shift();
+      for (const avisar of ouvintes) {
+        try { avisar(evento); } catch { ouvintes.delete(avisar); }
+      }
+      return evento;
+    },
+    quantos: () =&gt; ouvintes.size,
+  };
+}</code></pre></div>
+<p><strong>Parte 2: o servidor.</strong> Cada aviso vira um texto com <code>id</code> e <code>data</code>, e termina com uma linha em branco.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>import { createServer } from 'node:http';
+
+export function criarServidor(sala) {
+  return createServer((pedido, resposta) =&gt; {
+    if (pedido.url !== '/avisos') return resposta.writeHead(404).end();
+    resposta.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' });
+    resposta.write(': conectado\n\n');
+    const enviar = (e) =&gt; resposta.write(`id: ${e.numero}\ndata: ${JSON.stringify(e)}\n\n`);
+    const ultimo = pedido.headers['last-event-id'] ?? '';
+    const desde = /^\d{1,15}$/.test(ultimo) ? Number(ultimo) : undefined;
+    const { perdeu, sair } = sala.entrar(enviar, desde);
+    if (perdeu) resposta.write('event: recarregar\ndata: {}\n\n');
+    resposta.on('close', sair);
+  });
+}</code></pre></div>
+<p><strong>Parte 3: a página.</strong> Ela precisa de um <code>&lt;ul id=&quot;lista&quot;&gt;</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const fonte = new EventSource('/avisos');
+fonte.onmessage = (e) =&gt; {
+  const item = document.createElement('li');
+  item.textContent = JSON.parse(e.data).texto;
+  document.querySelector('#lista').append(item);
+};
+fonte.addEventListener('recarregar', () =&gt; location.reload());</code></pre></div>
+<p>Quando a rede volta, o navegador reconecta e manda sozinho o último <code>id</code>, no cabeçalho <code>Last-Event-ID</code>. Por isso o aviso 42 não se perde.</p>
+<h2 id="passo-a-passo">Passo a passo</h2>
+<ol>
+<li>Escreva em uma frase quem avisa quem, e quanto atraso é aceitável.</li>
+<li>Escolha a primeira linha da tabela que atende.</li>
+<li>Numere os avisos e guarde os últimos.</li>
+<li>Tire da lista quem saiu.</li>
+<li>Desligue a rede por 10 segundos e veja se algo se perdeu.</li>
+<li>Só depois pense em dois servidores.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-o-preco-de-perguntar">1. O preço de perguntar</h3>
+<p>São 200 celulares perguntando a cada 5 segundos. Saem 30 avisos por hora.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>200 ÷ 5 = 40 pedidos por segundo, ou <strong>144.000 por hora</strong>. Com a conexão aberta, são 30 × 200 = <strong>6.000</strong> envios. É 24 vezes menos.</p>
+</div></details>
+<h3 id="2-o-atraso-de-perguntar">2. O atraso de perguntar</h3>
+<p>Com a pergunta a cada 5 segundos, quanto demora a notícia?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>No pior caso, <strong>5 segundos</strong>. Em média, 2,5.</p>
+</div></details>
+<h3 id="3-qual-escolher">3. Qual escolher?</h3>
+<p>(a) Previsão do tempo na tela da recepção. (b) Progresso de um arquivo sendo convertido. (c) Duas pessoas desenhando no mesmo quadro.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>(a) Perguntar de novo. (b) SSE: só o servidor sabe. (c) WebSocket: os dois mandam traços sem parar.</p>
+</div></details>
+<h3 id="4-o-nome-que-vira-codigo">4. O nome que vira código</h3>
+<p>No bate-papo do livro, a mensagem é montada como HTML e entra na página com <code>innerHTML</code>. O que acontece se alguém escrever <code>&lt;img src=x onerror=...&gt;</code>?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>O navegador de <strong>quem recebe</strong> executa. Nossa página usa <code>textContent</code>, e o texto aparece como texto. É o primeiro ponto a mudar se você seguir o livro.</p>
+</div></details>
+<h3 id="5-a-sala-secreta">5. A sala secreta</h3>
+<p>O livro dá à sala um nome feito com MD5 da data e hora. Dá para adivinhar?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Dá. A data em texto vai até o segundo: numa hora, são só <strong>3.600</strong> nomes possíveis. Embaralhar não cria surpresa. Use <code>crypto.randomUUID()</code> e, além do nome, confira se a pessoa pode entrar.</p>
+</div></details>
+<h3 id="6-um-ouvinte-com-defeito">6. Um ouvinte com defeito</h3>
+<p>O celular de uma pessoa causa erro no envio. Os outros recebem?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Sim, por causa do <code>try</code>. Sem ele, o laço pararia nela, e todos os seguintes ficariam sem aviso.</p>
+</div></details>
+<h3 id="7-ausencia-longa">7. Ausência longa</h3>
+<p>A sala guarda 100 avisos. O celular viu o 20 e volta quando já se está no 150.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>O mais antigo guardado é o 51. Do 21 ao 50 não há como recuperar: <code>perdeu</code> é verdadeiro, e a página recarrega. Mandar só o que resta, calado, seria pior: a pessoa acharia que viu tudo.</p>
+</div></details>
+<h3 id="8-o-servidor-reiniciou">8. O servidor reiniciou</h3>
+<p>A contagem voltou a zero, e o celular diz que viu o 41.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>41 é maior que o número atual, e <code>perdeu</code> é verdadeiro de novo. Sem essa conferência, ele ficaria mudo até o aviso 42. Se o servidor já passou do 41 na nova contagem, o número sozinho não denuncia a troca: guarde os avisos num banco.</p>
+</div></details>
+<h3 id="9-quatro-processos">9. Quatro processos</h3>
+<p>Para usar o computador todo, o livro liga um processo por núcleo. A cozinha fala com um deles. Quem ouve?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>Só quem está conectado <strong>ao mesmo processo</strong>: com quatro e gente bem dividida, um quarto. O livro mostra problema parecido com o login guardado na memória, e resolve com o Redis, um lugar comum aos quatro. Para os avisos vale a mesma saída.</p>
+</div></details>
+<h2 id="o-que-envelheceu">O que envelheceu</h2>
+<p>O exemplar lido usa Node 0.10 e Socket.IO 0.9: aproveite o desenho, e não os comandos. Ele diz que faltam navegadores com WebSocket; hoje os atuais têm. A editora anuncia uma edição atualizada para o Node 16.</p>
+<h2 id="onde-encontrar">Onde encontrar</h2>
+<p>Caio Ribeiro Pereira, editora Casa do Código. O exemplar lido não traz o ano. A edição atual está na <a href="https://www.casadocodigo.com.br/products/livro-nodejs" target="_blank" rel="noopener noreferrer">página da editora<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escrevi por que o meu projeto precisa, ou não, de tempo real.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/construindo-apis-rest-com-nodejs"><span>Anterior:</span> Construindo APIs REST com Node.js</a>
+          <a class="passar__depois" href="/biblioteca/organizacao-estruturada-de-computadores"><span>Próximo:</span> Organização Estruturada de Computadores</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
