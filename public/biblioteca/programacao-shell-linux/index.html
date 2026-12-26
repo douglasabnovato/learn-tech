@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Programação Shell Linux, de Julio Cezar Neves: o terminal que trabalha por você | learnTECH</title>
+    <meta name="description" content="O terminal que trabalha por você: filtros, laços e uma cópia de segurança que avisa se falhar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/programacao-shell-linux" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Programação Shell Linux, de Julio Cezar Neves: o terminal que trabalha por você | learnTECH" />
+    <meta property="og:description" content="O terminal que trabalha por você: filtros, laços e uma cópia de segurança que avisa se falhar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/programacao-shell-linux" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Programação Shell Linux</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Computador, terminal e segurança</p>
+        <h1>Programação Shell Linux, de Julio Cezar Neves: o terminal que trabalha por você</h1>
+        <p class="faixa__resumo">O terminal que trabalha por você: filtros, laços e uma cópia de segurança que avisa se falhar.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-pecas-pequenas-ligadas-por-um-cano">A ideia central: peças pequenas, ligadas por um cano</a></li>
+              <li><a href="#aspas-a-maior-fonte-de-defeitos">Aspas: a maior fonte de defeitos</a></li>
+              <li><a href="#deu-certo-ou-nao-o-codigo-de-retorno">Deu certo ou não? O código de retorno</a></li>
+              <li><a href="#exemplo-completo-uma-copia-de-seguranca-que-se-confere">Exemplo completo: uma cópia de segurança que se confere</a></li>
+              <li><a href="#passo-a-passo-para-o-seu-roteiro">Passo a passo para o seu roteiro</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#o-que-envelheceu">O que envelheceu</a></li>
+              <li><a href="#onde-encontrar">Onde encontrar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Um livro brasileiro, na 8ª edição, de 2010, pela Brasport: comandos na primeira parte e programação na segunda, com muito bom humor.</p>
+<p><strong>Para quem.</strong> Quem repete a mesma tarefa no computador toda semana.</p>
+<p><strong>O que foi lido para esta página.</strong> Os trechos sobre aspas e crase, <code>uniq</code>, código de retorno, <code>while</code>, a agenda de telefones e o <code>trap</code>. O resto não é avaliado aqui. Os roteiros são nossos e foram executados.</p>
+<h2 id="a-ideia-central-pecas-pequenas-ligadas-por-um-cano">A ideia central: peças pequenas, ligadas por um cano</h2>
+<p>Cada comando faz uma coisa só. O <code>|</code> leva a saída de um para a entrada do outro. Você não procura &quot;o programa que faz tudo&quot;: monta uma linha.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>printf '%s\n' &quot;erro rede&quot; &quot;ok&quot; &quot;erro disco&quot; &quot;erro rede&quot; &quot;erro rede&quot; &quot;erro disco&quot; &quot;erro tela&quot; |
+  grep '^erro' | sort | uniq -c | sort -rn | head -n 3</code></pre></div>
+<p>Lê-se da esquerda para a direita: só os erros; em ordem; conte os iguais; do maior para o menor; os três primeiros. <strong>Resultado: 3 de rede, 2 de disco, 1 de tela.</strong></p>
+<p>Monte assim também: rode a primeira peça, olhe, acrescente a segunda, olhe.</p>
+<h2 id="aspas-a-maior-fonte-de-defeitos">Aspas: a maior fonte de defeitos</h2>
+<div class="guia-tabela" role="region" aria-label="Tabela: Aspas: a maior fonte de defeitos: Escrevo, O Shell faz" tabindex="0"><table>
+<thead><tr><th scope="col">Escrevo</th><th scope="col">O Shell faz</th></tr></thead>
+<tbody>
+<tr><td><code>&quot;$nome&quot;</code></td><td>troca pelo valor e mantém como <strong>uma</strong> coisa</td></tr>
+<tr><td><code>$nome</code></td><td>troca pelo valor e <strong>corta</strong> nos espaços</td></tr>
+<tr><td><code>'$nome'</code></td><td>não troca nada: é o texto literal</td></tr>
+<tr><td><code>$(date)</code></td><td>executa e põe o resultado no lugar</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>arquivo=&quot;minhas notas.txt&quot;
+touch &quot;$arquivo&quot;
+ls $arquivo      # procura dois: &quot;minhas&quot; e &quot;notas.txt&quot;
+ls &quot;$arquivo&quot;    # certo</code></pre></div>
+<p>O livro conta esse erro numa agenda de telefones: procurar um nome composto, sem aspas dentro do roteiro, faz o <code>grep</code> tomar o sobrenome por um arquivo. <strong>Ponha aspas em toda variável.</strong></p>
+<h2 id="deu-certo-ou-nao-o-codigo-de-retorno">Deu certo ou não? O código de retorno</h2>
+<p>Todo comando termina com um número: <strong>0 é sucesso</strong>, e qualquer outro é problema. Ele fica em <code>$?</code>. O <code>if</code> do Shell não testa uma conta: ele <strong>roda um comando</strong> e olha esse número.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>if printf 'ana\nbeto\n' | grep -q '^ana$'; then
+  echo &quot;achou&quot;
+else
+  echo &quot;nao achou&quot;
+fi</code></pre></div>
+<h2 id="exemplo-completo-uma-copia-de-seguranca-que-se-confere">Exemplo completo: uma cópia de segurança que se confere</h2>
+<div class="guia-copiavel"><pre tabindex="0"><code>set -euo pipefail
+origem=&quot;${1:?Diga a pasta de origem}&quot;
+destino=&quot;${2:?Diga a pasta de destino}&quot;
+[ -d &quot;$origem&quot; ] || { echo &quot;Nao achei: $origem&quot; &gt;&amp;2; exit 1; }
+mkdir -p -- &quot;$destino&quot;
+nome=&quot;copia-$(date +%Y%m%d-%H%M%S).tar.gz&quot;
+parcial=&quot;$destino/.$nome.parcial&quot;
+trap 'rm -f -- &quot;$parcial&quot;' EXIT
+tar -czf &quot;$parcial&quot; -C &quot;$origem&quot; .
+tar -tzf &quot;$parcial&quot; &gt; /dev/null
+mv -- &quot;$parcial&quot; &quot;$destino/$nome&quot;
+echo &quot;Copia conferida: $nome&quot;</code></pre></div>
+<p>O que cada cuidado evita:</p>
+<ul>
+<li><code>set -euo pipefail</code>: seguir em frente depois de um erro, na maioria dos casos.</li>
+<li><code>${1:?...}</code>: rodar sem dizer a pasta.</li>
+<li><code>parcial</code> e <code>mv</code>: uma cópia pela metade com cara de cópia pronta.</li>
+<li><code>trap ... EXIT</code>: lixo no disco se algo parar no meio.</li>
+<li><code>tar -tzf</code>: uma cópia que não abre.</li>
+</ul>
+<p><strong>O que falta:</strong> guardar em <strong>outro</strong> disco, fora da pasta de origem, e testar a volta. Cópia nunca restaurada é só esperança.</p>
+<h2 id="passo-a-passo-para-o-seu-roteiro">Passo a passo para o seu roteiro</h2>
+<ol>
+<li>Faça a tarefa à mão e guarde os comandos que funcionaram.</li>
+<li>Troque o que muda por variáveis, entre aspas.</li>
+<li>Teste numa pasta de mentira, com um nome que tenha <strong>espaço</strong>.</li>
+<li>Troque o que apaga por <code>echo</code>, e leia o que seria feito.</li>
+<li>Rode <code>bash -n roteiro.sh</code>, que confere a escrita sem executar.</li>
+<li>Só então use no lugar certo.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-o-uniq-que-nao-junta">1. O <code>uniq</code> que não junta</h3>
+<p>Por que <code>printf 'b\na\nb\n' | uniq</code> mostra três linhas?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>Porque ele só compara linhas <strong>vizinhas</strong>. Com <code>sort</code> antes, são duas.</p>
+</div></details>
+<h3 id="2-quem-aparece-mais-de-uma-vez">2. Quem aparece mais de uma vez?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p><code>printf 'b\na\nb\n' | sort | uniq -d</code> mostra só <strong>b</strong>.</p>
+</div></details>
+<h3 id="3-o-que-sai">3. O que sai?</h3>
+<p><code>n=5; echo '$n' &quot;$n&quot;</code></p>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p><code>$n 5</code>. O apóstrofo não troca; as aspas trocam.</p>
+</div></details>
+<h3 id="4-some-os-valores-de-um-arquivo-nome-valor">4. Some os valores de um arquivo <code>nome;valor</code>.</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>printf 'cafe;12\npao;8\nleite;15\n' | awk -F';' '{ total += $2 } END { print total }'</code></pre></div>
+<p><strong>35.</strong> O <code>-F</code> diz o separador, e <code>$2</code> é a segunda coluna.</p>
+</div></details>
+<h3 id="5-troque-os-espacos-dos-nomes">5. Troque os espaços dos nomes</h3>
+<p>Todo <code>foto da praia.jpg</code> deve virar <code>foto-da-praia.jpg</code>.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>for f in *&quot; &quot;*; do
+  [ -e &quot;$f&quot; ] || continue
+  novo=&quot;${f// /-}&quot;
+  if [ -e &quot;$novo&quot; ]; then echo &quot;ja existe: $novo&quot;; else mv -- &quot;$f&quot; &quot;$novo&quot;; fi
+done</code></pre></div>
+<p>A segunda linha cuida da pasta sem nenhum caso, e o <code>if</code> evita <strong>apagar</strong> um arquivo que já tinha o nome novo.</p>
+</div></details>
+<h3 id="6-leia-linha-por-linha-sem-perder-espacos-nem-barras">6. Leia linha por linha, sem perder espaços nem barras.</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>printf '  dois espacos\nc:\\temp\n' | while IFS= read -r linha; do echo &quot;[$linha]&quot;; done</code></pre></div>
+<p>Sai <code>[  dois espacos]</code> e <code>[c:\temp]</code>. Sem <code>IFS=</code>, os espaços do começo somem. Sem <code>-r</code>, a barra some.</p>
+</div></details>
+<h3 id="7-a-conta-que-some">7. A conta que some</h3>
+<p>Por que este <code>total</code> termina em 0?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>total=0
+printf '1\n2\n3\n' | while read -r n; do total=$((total + n)); done
+echo &quot;$total&quot;</code></pre></div>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>No Bash, no modo comum, o laço depois do cano roda em outro processo, e a soma fica lá. Traga os dados pelo outro lado: <code>while ...; done &lt; &lt;(printf '1\n2\n3\n')</code>. Dá <strong>6</strong>.</p>
+</div></details>
+<h3 id="8-o-comando-perigoso">8. O comando perigoso</h3>
+<p>O que há de errado em <code>rm -rf &quot;$pasta&quot;/*</code>?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Se <code>pasta</code> estiver vazia, vira <code>rm -rf /*</code>. Escreva <code>&quot;${pasta:?}&quot;/*</code>, que para com erro. E, antes de qualquer <code>rm</code>, rode <code>ls</code> com o mesmo padrão.</p>
+</div></details>
+<h3 id="9-o-ultimo-falhou-ou-o-primeiro">9. O último falhou, ou o primeiro?</h3>
+<p><code>false | true; echo $?</code></p>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p><strong>0:</strong> vale o último do cano. Com <code>set -o pipefail</code>, dá <strong>1</strong>. Por isso a opção está no roteiro da cópia.</p>
+</div></details>
+<h2 id="o-que-envelheceu">O que envelheceu</h2>
+<p>O livro é de 2010, e alguns comandos, como <code>compress</code> e <code>finger</code>, quase não se usam. As crases ainda funcionam, mas <code>$(...)</code> é mais fácil de ler e de pôr um dentro do outro.</p>
+<h2 id="onde-encontrar">Onde encontrar</h2>
+<p>Julio Cezar Neves, editora Brasport. Lemos a 8ª edição, de 2010, ISBN 978-85-7452-440-5.</p>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Transformei uma tarefa repetida em roteiro e testei numa pasta de mentira.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/organizacao-estruturada-de-computadores"><span>Anterior:</span> Organização Estruturada de Computadores</a>
+          <a class="passar__depois" href="/biblioteca/criptografia-e-seguranca-de-redes"><span>Próximo:</span> Criptografia e Segurança de Redes</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

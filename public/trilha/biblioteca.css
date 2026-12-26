@@ -1,0 +1,125 @@
+/* biblioteca.css: o que a Biblioteca (public/biblioteca/, gerada pelo learntech-content) tem além do pagina.css. */
+.busca,
+.temas,
+.tema {
+  max-width: 72rem;
+  margin: 2.5rem auto 0;
+  padding: 0 var(--lado);
+}
+
+.busca label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.busca input {
+  width: min(100%, 32rem);
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.6rem;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.busca input:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* O lugar do aviso já fica reservado: a lista não desce quando ele chega. */
+.busca p {
+  min-height: 1.6rem;
+  margin: 0.5rem 0 0;
+  color: var(--suave);
+}
+
+.tema {
+  scroll-margin-top: 1rem;
+}
+
+.tema h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  scroll-margin-top: 1rem;
+}
+
+.tema .cartoes {
+  margin: 0;
+  padding: 0;
+}
+
+.temas {
+  margin-top: 0.5rem;
+}
+
+.temas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.temas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Poucos cartões não esticam: a coluna é a mesma em todos os temas. */
+@media (min-width: 58rem) {
+  .tema .cartoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cartao h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.cartao h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.cartao h3 a:hover {
+  text-decoration: underline;
+}
+
+.cartao .cartao__meta {
+  margin-top: 0.5rem;
+}
+
+:is(.tema, .cartao)[hidden] {
+  display: none;
+}
+
+/* Num texto, as seções são h2, e não há partes. */
+.texto > * + h2 {
+  margin-top: 3rem;
+}
+
+.texto > .guia-acoes {
+  margin: 3rem 0 0;
+}
+
+.texto > .guia-acoes + h2 {
+  margin-top: 1rem;
+}
+
+@media print {
+  :is(.busca, .temas) {
+    display: none;
+  }
+}
+
+/* Fim de biblioteca.css */

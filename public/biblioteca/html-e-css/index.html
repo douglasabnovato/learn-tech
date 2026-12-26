@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML &amp; CSS, de Jon Duckett: o livro bonito, com o que atualizar | learnTECH</title>
+    <meta name="description" content="O que continua valendo no livro mais bonito sobre o assunto, e o que fazer diferente hoje." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/html-e-css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="HTML &amp; CSS, de Jon Duckett: o livro bonito, com o que atualizar | learnTECH" />
+    <meta property="og:description" content="O que continua valendo no livro mais bonito sobre o assunto, e o que fazer diferente hoje." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/html-e-css" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">HTML &amp; CSS</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Web: da página ao servidor</p>
+        <h1>HTML &amp; CSS, de Jon Duckett: o livro bonito, com o que atualizar</h1>
+        <p class="faixa__resumo">O que continua valendo no livro mais bonito sobre o assunto, e o que fazer diferente hoje.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-tudo-e-caixa">A ideia central: tudo é caixa</a></li>
+              <li><a href="#leia-e-atualize">Leia e atualize</a></li>
+              <li><a href="#exemplo-completo-uma-pagina-de-eventos-que-se-arruma-sozinha">Exemplo completo: uma página de eventos que se arruma sozinha</a></li>
+              <li><a href="#passo-a-passo-quando-o-css-nao-funciona">Passo a passo quando &quot;o CSS não funciona&quot;</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#onde-encontrar">Onde encontrar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Um livro visual, de 2011, em inglês, da editora Wiley: estrutura, texto, links, imagens, tabelas, formulários, cor, caixas e layout.</p>
+<p><strong>Para quem.</strong> Quem aprende vendo. O inglês é simples.</p>
+<p><strong>O que foi lido para esta página.</strong> Trechos do capítulo 7 (formulários), do 10 (como as regras se combinam), do 13 (caixas) e do 15 (posição e layout). O resto não é avaliado aqui. Os exemplos são nossos e foram abertos num navegador.</p>
+<h2 id="a-ideia-central-tudo-e-caixa">A ideia central: tudo é caixa</h2>
+<p>O HTML diz <strong>o que cada coisa é</strong>. O CSS diz <strong>como a caixa dela se comporta</strong>. Quase toda dúvida de CSS é uma destas quatro:</p>
+<ol>
+<li>Qual o tamanho da caixa?</li>
+<li>Que espaço há dentro e fora?</li>
+<li>Qual regra venceu?</li>
+<li>Quem arruma as caixas em volta?</li>
+</ol>
+<h3 id="o-tamanho">O tamanho</h3>
+<p>De dentro para fora: conteúdo, espaço interno (<code>padding</code>), borda, espaço externo (<code>margin</code>). No modo padrão, <code>width</code> é <strong>só o conteúdo</strong>. Uma caixa com <code>width: 200px</code>, 20 de espaço interno e 2 de borda ocupa 200 + 40 + 4 = <strong>244</strong>. Com <code>box-sizing: border-box</code>, ocupa <strong>200</strong>.</p>
+<h3 id="quem-vence">Quem vence</h3>
+<p>Regra específica vence a geral. Em caso de empate, vence a última. Conte: identificadores, depois classes, depois elementos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem vence: Seletor, Conta" tabindex="0"><table>
+<thead><tr><th scope="col">Seletor</th><th scope="col">Conta</th><td></td></tr></thead>
+<tbody>
+<tr><td><code>p</code></td><td>0-0-1</td><td></td></tr>
+<tr><td><code>.aviso</code></td><td>0-1-0</td><td>vence <code>p</code></td></tr>
+<tr><td><code>p.aviso</code></td><td>0-1-1</td><td>vence <code>.aviso</code></td></tr>
+<tr><td><code>#topo</code></td><td>1-0-0</td><td>vence todos acima</td></tr>
+</tbody></table></div>
+<p>O <code>!important</code> passa na frente. Se você precisa dele para vencer a si mesmo, a organização é que está errada.</p>
+<h2 id="leia-e-atualize">Leia e atualize</h2>
+<div class="guia-tabela" role="region" aria-label="Tabela: Leia e atualize: No livro, Hoje" tabindex="0"><table>
+<thead><tr><th scope="col">No livro</th><th scope="col">Hoje</th></tr></thead>
+<tbody>
+<tr><td>Flash, no capítulo 9</td><td>o Flash acabou: use <code>video</code> e <code>audio</code></td></tr>
+<tr><td>colunas com <code>float</code></td><td><code>grid</code> e <code>flex</code>; o <code>float</code> ficou para o texto contornar uma imagem</td></tr>
+<tr><td>página fixa de 960 pontos</td><td>larguras que se adaptam, com um máximo</td></tr>
+<tr><td>formulários com <code>label</code></td><td>continua valendo, e muito</td></tr>
+</tbody></table></div>
+<h2 id="exemplo-completo-uma-pagina-de-eventos-que-se-arruma-sozinha">Exemplo completo: uma página de eventos que se arruma sozinha</h2>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;main class=&quot;pagina&quot;&gt;
+  &lt;h1&gt;Eventos do bairro&lt;/h1&gt;
+  &lt;ul class=&quot;cartoes&quot;&gt;
+    &lt;li&gt;&lt;h2&gt;Horta&lt;/h2&gt;&lt;p&gt;Sábado, 9h&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;h2&gt;Leitura&lt;/h2&gt;&lt;p&gt;Domingo, 15h&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;h2&gt;Conserto de bicicleta&lt;/h2&gt;&lt;p&gt;Terça, 19h&lt;/p&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;form class=&quot;aviso&quot;&gt;
+    &lt;label for=&quot;email&quot;&gt;Seu e-mail, para receber a agenda&lt;/label&gt;
+    &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; required&gt;
+    &lt;button&gt;Quero receber&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; }
+.pagina { max-width: 832px; margin-inline: auto; padding: 16px; }
+.cartoes {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  padding: 0;
+  list-style: none;
+}
+.cartoes li { padding: 16px; border: 1px solid #767676; border-radius: 8px; }
+.aviso { display: grid; gap: 8px; max-width: 24rem; }
+.aviso input, .aviso button { font: inherit; padding: 12px; }</code></pre></div>
+<p>O que notar:</p>
+<ul>
+<li>Não há <code>@media</code>. A linha das colunas diz: &quot;quantas couberem, com pelo menos 240 cada&quot;.</li>
+<li><code>max-width</code> com margem automática centra a página larga e deixa a estreita em paz.</li>
+<li>O <code>label</code> ligado pelo <code>for</code> aumenta o alvo do toque e dá nome ao campo para quem usa leitor de tela.</li>
+<li><code>type=&quot;email&quot;</code> traz o teclado certo no celular.</li>
+<li>O contorno do foco ficou como o navegador faz. <strong>Não apague o <code>outline</code></strong>: sem ele, quem usa o teclado não sabe onde está. Se mudar, troque por outro bem visível.</li>
+</ul>
+<h2 id="passo-a-passo-quando-o-css-nao-funciona">Passo a passo quando &quot;o CSS não funciona&quot;</h2>
+<ol>
+<li>Clique com o botão direito e escolha <strong>Inspecionar</strong>.</li>
+<li>A regra aparece? Se não, o seletor não acha o elemento.</li>
+<li>Aparece riscada? Outra regra venceu. O navegador mostra qual.</li>
+<li>Olhe o desenho da caixa: tamanho, espaço, borda.</li>
+<li>Teste a mudança ali, e só depois leve ao arquivo.</li>
+<li>Estreite a janela até 320 pontos. Apareceu rolagem lateral? Ache a caixa que passou.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-quantas-colunas-cabem-numa-caixa-de-800-pontos-com-cartoes-de-240-e-intervalo-de-16">1. Quantas colunas cabem numa caixa de 800 pontos, com cartões de 240 e intervalo de 16?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>Três pedem 720 + 32 = 752: cabe. Quatro pedem 960 + 48 = 1.008: não cabe. <strong>Três</strong>, cada uma com (800 − 32) ÷ 3 = <strong>256</strong>.</p>
+</div></details>
+<h3 id="2-e-numa-de-320">2. E numa de 320?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>Duas pediriam 496. <strong>Uma.</strong></p>
+</div></details>
+<h3 id="3-o-tamanho-da-caixa">3. O tamanho da caixa</h3>
+<p><code>width: 300px; padding: 10px 24px; border: 1px solid</code>, no modo padrão. Que largura ocupa?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>300 + 48 + 2 = <strong>350</strong>. O primeiro valor do <code>padding</code> é em cima e embaixo; o segundo, dos lados.</p>
+</div></details>
+<h3 id="4-que-cor">4. Que cor?</h3>
+<p><code>&lt;p class=&quot;aviso&quot; id=&quot;a&quot;&gt;</code>, com <code>p { color: red }</code>, <code>.aviso { color: blue }</code> e <code>p.aviso { color: green }</code>, nesta ordem.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p><strong>Verde.</strong> 0-1-1 vence. E, mudando a ordem, continua verde: a ordem só decide empates.</p>
+</div></details>
+<h3 id="5-as-margens-que-sumiram">5. As margens que sumiram</h3>
+<p>Um parágrafo tem 24 de margem embaixo, e o seguinte, 16 em cima. Qual a distância?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p><strong>24</strong>, e não 40: margens verticais vizinhas se juntam, e fica a maior. Dentro de <code>grid</code> ou <code>flex</code>, isso não acontece.</p>
+</div></details>
+<h3 id="6-leia-a-ordem">6. Leia a ordem</h3>
+<p><code>margin: 4px 8px 12px 16px</code>.</p>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Em cima 4, direita 8, embaixo 12, esquerda 16: no sentido do relógio.</p>
+</div></details>
+<h3 id="7-tres-colunas-de-300-com-10-de-margem-em-cada-lado-cabem-em-960">7. Três colunas de 300 com 10 de margem em cada lado cabem em 960?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>3 × (300 + 20) = <strong>960</strong>. Cabem justas. Ponha 1 de borda, no modo padrão, e viram 966: a terceira cai para a linha de baixo. Foi a dor de cabeça de uma geração, e é por isso que <code>grid</code> existe.</p>
+</div></details>
+<h3 id="8-o-texto-some-atras-do-topo-fixo">8. O texto some atrás do topo fixo</h3>
+<p>Por quê?</p>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Um elemento com <code>position: fixed</code> sai da fila, e os outros ocupam o lugar dele. Dê ao conteúdo um espaço em cima, da altura do topo. E use <code>scroll-margin-top</code>, com a mesma altura, nos itens do conteúdo: assim o Tab e os links internos não param atrás dele.</p>
+</div></details>
+<h3 id="9-so-o-placeholder-no-lugar-do-rotulo">9. Só o <code>placeholder</code> no lugar do rótulo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>Não. Ele some quando a pessoa começa a digitar, e ela esquece o que era. Use <code>label</code>.</p>
+</div></details>
+<h2 id="onde-encontrar">Onde encontrar</h2>
+<p>Jon Duckett, editora Wiley. Lemos a 1ª edição, de 2011, em inglês. O livro tem uma página própria: <a href="https://www.htmlandcssbook.com/" target="_blank" rel="noopener noreferrer">htmlandcssbook.com<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Refiz com <code>grid</code> um exemplo que o livro faz com <code>float</code>.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/algoritmos-parte-2"><span>Anterior:</span> Algoritmos, parte 2</a>
+          <a class="passar__depois" href="/biblioteca/uma-pagina-em-oito-aulas"><span>Próximo:</span> Uma página em oito aulas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

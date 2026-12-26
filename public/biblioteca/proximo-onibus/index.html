@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Próximo ônibus: uma regra de horário que não deixa ninguém no ponto | learnTECH</title>
+    <meta name="description" content="Uma regra de horário com feriado, virada do dia e fuso, que não deixa ninguém no ponto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/proximo-onibus" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Próximo ônibus: uma regra de horário que não deixa ninguém no ponto | learnTECH" />
+    <meta property="og:description" content="Uma regra de horário com feriado, virada do dia e fuso, que não deixa ninguém no ponto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/proximo-onibus" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Próximo ônibus</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Projetos comentados</p>
+        <h1>Próximo ônibus: uma regra de horário que não deixa ninguém no ponto</h1>
+        <p class="faixa__resumo">Uma regra de horário com feriado, virada do dia e fuso, que não deixa ninguém no ponto.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-o-erro-tem-um-lado-pior">A ideia central: o erro tem um lado pior</a></li>
+              <li><a href="#exemplo-completo-a-linha-serra-vale">Exemplo completo: a linha Serra–Vale</a></li>
+              <li><a href="#que-horas-sao-na-cidade-do-onibus">Que horas são na cidade do ônibus?</a></li>
+              <li><a href="#dizer-quanto-falta">Dizer quanto falta</a></li>
+              <li><a href="#a-tabela-envelhece">A tabela envelhece</a></li>
+              <li><a href="#sem-internet">Sem internet</a></li>
+              <li><a href="#passo-a-passo">Passo a passo</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Como calcular o próximo horário de uma linha, com feriado, virada do dia e fuso, a partir de um projeto real de consulta de ônibus entre duas cidades.</p>
+<p><strong>Para quem.</strong> Quem vai mostrar horário de ônibus, aula, missa ou farmácia de plantão.</p>
+<p><strong>O que foi lido.</strong> O projeto inteiro, feito em Vue 3, e as três fotos dos horários no guichê. Os horários reais são de outubro de 2023 e <strong>não</strong> aparecem aqui: use sempre os da empresa.</p>
+<h2 id="a-ideia-central-o-erro-tem-um-lado-pior">A ideia central: o erro tem um lado pior</h2>
+<p>Um aplicativo de horário pode errar para dois lados. Se esconde um ônibus que existe, a pessoa espera mais. Se mostra um que não existe, ela <strong>perde a viagem</strong>, às vezes à noite.</p>
+<p>Por isso a regra precisa de três cuidados que o relógio sozinho não dá: que dia é hoje <strong>para a linha</strong>, o que acontece depois do último e de quando é a tabela.</p>
+<h2 id="exemplo-completo-a-linha-serra-vale">Exemplo completo: a linha Serra–Vale</h2>
+<p>A linha é inventada:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a linha Serra–Vale: Saída, Dias" tabindex="0"><table>
+<thead><tr><th scope="col">Saída</th><th scope="col">Dias</th></tr></thead>
+<tbody>
+<tr><td>05:10</td><td>segunda a sábado</td></tr>
+<tr><td>06:30</td><td>todos</td></tr>
+<tr><td>12:00</td><td>todos</td></tr>
+<tr><td>17:00</td><td>domingo e feriado</td></tr>
+<tr><td>18:00</td><td>todos</td></tr>
+</tbody></table></div>
+<p><strong>Primeira regra: feriado é domingo.</strong> O projeto separava &quot;domingo e feriado&quot;, mas só conferia o domingo. Num feriado de quarta, mostraria o das 05:10, que não sai.</p>
+<p><strong>Segunda: depois do último, vem o primeiro de amanhã.</strong> &quot;Encerrado&quot; é verdade e não ajuda. A pessoa quer saber a que horas acordar.</p>
+<p><strong>Terceira: o que sai neste minuto ainda conta.</strong> O projeto procurava saídas <strong>depois</strong> de agora, e o das 18:00 sumia às 18:00.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function valeNoDia(dias, data, feriados) {
+  const domingo = new Date(`${data}T12:00:00Z`).getUTCDay() === 0;
+  const folga = domingo || feriados.has(data);
+  return dias === 'todos' || (dias === 'dom-fer') === folga;
+}
+
+function somarDias(data, n) {
+  const d = new Date(`${data}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+const emMinutos = (hora) =&gt; Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3));
+
+function proximo(saidas, agora, feriados = new Set()) {
+  for (let n = 0; n &lt;= 7; n++) {
+    const data = somarDias(agora.data, n);
+    const espera = saidas
+      .filter((s) =&gt; valeNoDia(s.dias, data, feriados))
+      .map((s) =&gt; ({ hora: s.hora, data, faltam: n * 1440 + emMinutos(s.hora) - emMinutos(agora.hora) }))
+      .filter((s) =&gt; s.faltam &gt;= 0)
+      .sort((a, b) =&gt; a.faltam - b.faltam);
+    if (espera.length) return espera[0];
+  }
+  return null;
+}</code></pre></div>
+<p><strong>O &quot;agora&quot; entra como dado.</strong> A função não olha o relógio, então o teste escolhe o dia: um feriado, a noite de sábado, o minuto exato. No projeto, a conta lia a hora por dentro, e testar o domingo exigia esperar o domingo.</p>
+<p><strong>Confira à mão.</strong> 21 de abril de 2027 é feriado e cai numa quarta:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a linha Serra–Vale: Agora, Próximo, Falta" tabindex="0"><table>
+<thead><tr><th scope="col">Agora</th><th scope="col">Próximo</th><th scope="col">Falta</th></tr></thead>
+<tbody>
+<tr><td>quarta, feriado, 05:00</td><td>06:30</td><td>1 h 30 min</td></tr>
+<tr><td>quarta, feriado, 16:00</td><td>17:00</td><td>1 h</td></tr>
+<tr><td>quarta, feriado, 18:00</td><td>18:00</td><td>saindo agora</td></tr>
+<tr><td>quarta, feriado, 18:30</td><td>quinta, 05:10</td><td>10 h 40 min</td></tr>
+<tr><td>sábado, 18:30</td><td>domingo, 06:30</td><td>12 h</td></tr>
+</tbody></table></div>
+<h2 id="que-horas-sao-na-cidade-do-onibus">Que horas são na cidade do ônibus?</h2>
+<p>O celular de quem viaja pode estar em outro fuso. Peça a hora do lugar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function agoraEm(instante, fuso = 'America/Sao_Paulo') {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: fuso, hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+  }).formatToParts(instante);
+  const p = Object.fromEntries(partes.map(({ type, value }) =&gt; [type, value]));
+  return { data: `${p.year}-${p.month}-${p.day}`, hora: `${p.hour}:${p.minute}` };
+}</code></pre></div>
+<h2 id="dizer-quanto-falta">Dizer quanto falta</h2>
+<p>&quot;Faltam mais de 1 h&quot; serve para 61 minutos e para 9 horas. Diga o valor:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function porExtenso(minutos) {
+  if (minutos === 0) return 'saindo agora';
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+  return [h &amp;&amp; `${h} h`, m &amp;&amp; `${m} min`].filter(Boolean).join(' ');
+}</code></pre></div>
+<p>O zero merece teste próprio. Em JavaScript, <code>if (minutos)</code> é falso para 0, e o aviso some justo quando o ônibus está saindo.</p>
+<h2 id="a-tabela-envelhece">A tabela envelhece</h2>
+<p>Toda tela de horário precisa responder &quot;de quando é isto?&quot;.</p>
+<ul>
+<li>Mostre a data da tabela junto do horário, e não no rodapé.</li>
+<li>Passados seis meses, troque a cor e escreva &quot;confirme com a empresa&quot;.</li>
+<li>Ponha o telefone num link que liga: <code>&lt;a href=&quot;tel:...&quot;&gt;</code>. Um link com <code>#</code> parece funcionar e não faz nada.</li>
+<li>Guarde a foto da tabela de onde os dados saíram. Ela resolve a dúvida depois.</li>
+<li>Diga que o site não é da empresa.</li>
+</ul>
+<h2 id="sem-internet">Sem internet</h2>
+<p>Quem está no ponto pode estar sem sinal. A tabela é pequena e cabe guardada no aparelho. Mas guardada <strong>com a data</strong>: horário velho sem aviso é pior que uma tela de erro.</p>
+<h2 id="passo-a-passo">Passo a passo</h2>
+<ol>
+<li>Copie a tabela e peça a outra pessoa para conferir com a foto.</li>
+<li>Escreva os casos da tabela &quot;Confira à mão&quot; antes do código.</li>
+<li>Faça a regra sem tela e sem relógio.</li>
+<li>Ligue à tela e atualize uma vez por minuto, com um só temporizador.</li>
+<li>Mostre a data da tabela e o telefone.</li>
+<li>Todo janeiro, atualize os feriados, inclusive os da cidade.</li>
+</ol>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-quarta-comum-05-00-qual-o-proximo">1. Quarta comum, 05:00. Qual o próximo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>05:10, em 10 minutos. No feriado, seria 06:30.</p>
+</div></details>
+<h3 id="2-domingo-13-00">2. Domingo, 13:00</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>17:00, em 4 h.</p>
+</div></details>
+<h3 id="3-segunda-13-00">3. Segunda, 13:00</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>18:00, em 5 h. O das 17:00 só sai em domingo e feriado.</p>
+</div></details>
+<h3 id="4-vespera-de-feriado-23-00-a-pessoa-ve-05-10-para-amanha-esta-certo">4. Véspera de feriado, 23:00. A pessoa vê 05:10 para amanhã. Está certo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>Não: amanhã é feriado, e o primeiro é 06:30, em 7 h 30 min. A regra precisa olhar a data <strong>da saída</strong>, e não a de hoje.</p>
+</div></details>
+<h3 id="5-quantas-saidas-ha-num-sabado-e-num-domingo">5. Quantas saídas há num sábado? E num domingo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Sábado: 05:10, 06:30, 12:00 e 18:00, <strong>4</strong>. Domingo: 06:30, 12:00, 17:00 e 18:00, <strong>4</strong>.</p>
+</div></details>
+<h3 id="6-sao-2h-da-manha-de-22-de-abril-em-utc-que-dia-e-em-juiz-de-fora">6. São 2h da manhã de 22 de abril em UTC. Que dia é em Juiz de Fora?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Ainda <strong>21 de abril, 23:00</strong>: três horas a menos. Quem pega o dia em UTC já está mostrando os horários de amanhã.</p>
+</div></details>
+<h3 id="7-uma-linha-so-roda-no-domingo-quantos-dias-a-busca-precisa-olhar">7. Uma linha só roda no domingo. Quantos dias a busca precisa olhar?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>Até 7 à frente: no domingo, depois da saída, a próxima é no outro domingo.</p>
+</div></details>
+<h3 id="8-a-tabela-esta-vazia-o-que-proximo-devolve">8. A tabela está vazia. O que <code>proximo</code> devolve?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p><code>null</code>. A tela diz &quot;não temos os horários desta linha&quot;, e não &quot;encerrado&quot;.</p>
+</div></details>
+<h3 id="9-a-viagem-das-23-50-chega-as-01-10-quanto-dura">9. A viagem das 23:50 chega às 01:10. Quanto dura?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>70 minutos até 01:00, mais 10: <strong>1 h 20 min</strong>. Se a conta der negativo, some 1.440.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Testei feriado, noite de sábado e o minuto exato da saída.</span></label></li>
+<li><label><input type="checkbox" /> <span>A tela diz de quando é a tabela.</span></label></li>
+<li><label><input type="checkbox" /> <span>O telefone é um link que liga.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/a-pagina-de-um-evento"><span>Anterior:</span> A página de um evento</a>
+          <a class="passar__depois" href="/biblioteca/marketing-cloud"><span>Próximo:</span> Marketing Cloud</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
