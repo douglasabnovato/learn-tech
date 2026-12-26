@@ -1,0 +1,488 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elementos da página | learnTECH</title>
+    <meta name="description" content="Telas de vários tamanhos, posição, camadas e formulários que ajudam quem preenche." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/elementos-da-pagina" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Elementos da página | learnTECH" />
+    <meta property="og:description" content="Telas de vários tamanhos, posição, camadas e formulários que ajudam quem preenche." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/elementos-da-pagina" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">Elementos da página</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 5 de 15</p>
+        <h1>Elementos da página</h1>
+        <p class="faixa__resumo">Telas de vários tamanhos, posição, camadas e formulários que ajudam quem preenche.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/elementos-da-pagina/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Veja media queries, posição, pilha e formulários funcionando, e teste com os seus valores.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#adaptar-a-tela">Adaptar à tela</a></li>
+                  <li class="guia-sumario__n3"><a href="#lugar-e-pilha">Lugar e pilha</a></li>
+                  <li class="guia-sumario__n3"><a href="#texto">Texto</a></li>
+                  <li class="guia-sumario__n3"><a href="#formularios">Formulários</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-testar-o-celular-sem-ter-um">1. Testar o celular sem ter um</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-endereco-que-ja-abre-preenchido">2. Um endereço que já abre preenchido</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-uma-versao-para-imprimir">3. Uma versão para imprimir</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-adaptar">Adaptar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-qual-e-a-cor">1. Qual é a cor?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-esconder-o-que-de-quem">2. Esconder o quê, de quem?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lugar">Lugar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-indice-que-gruda">3. O índice que gruda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quem-esta-na-frente">4. Quem está na frente?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-as-colunas-da-grade">5. As colunas da grade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-cantos-que-nao-cabem">6. Cantos que não cabem</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-texto">Texto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-linha-so">7. Uma linha só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-tabela">8. A tabela</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-formularios">Formulários</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-que-e-enviado">9. O que é enviado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-o-numero-recusado">10. O número recusado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-escolha-o-campo">11. Escolha o campo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-conserte">12. Conserte</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li>Comece pela tela estreita e use <code>min-width</code> para o que muda com mais espaço.</li>
+<li><code>position</code> muda o lugar, e <code>z-index</code> muda quem fica na frente, <strong>dentro da mesma camada</strong>.</li>
+<li><code>float</code> é para o texto dar a volta numa figura. Para colunas, use flex ou grid.</li>
+<li>Todo campo precisa de um <code>&lt;label&gt;</code>, e de um <code>name</code> para ser enviado.</li>
+<li>A validação do navegador ajuda quem preenche. Quem protege é o servidor.</li>
+</ul>
+<p>O flexbox e o grid têm uma aula só deles, a <a href="/fundamentos-da-web/html-semantico-e-flexbox">aula de HTML semântico e flexbox</a>. A caixa e as medidas estão na <a href="/fundamentos-da-web/css">aula de CSS</a>.</p>
+<h3 id="adaptar-a-tela">Adaptar à tela</h3>
+<h4 id="as-regras-com-arroba">As regras com arroba</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: As regras com arroba: Regra, Serve para" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">Serve para</th></tr></thead>
+<tbody>
+<tr><td><code>@charset &quot;UTF-8&quot;;</code></td><td>dizer a codificação do arquivo. É a primeira coisa nele</td></tr>
+<tr><td><code>@import url(&quot;base.css&quot;);</code></td><td>trazer outro arquivo. Vem antes das outras regras e atrasa a página: prefira outro <code>&lt;link&gt;</code></td></tr>
+<tr><td><code>@media (…) { … }</code></td><td>aplicar regras só em certas condições</td></tr>
+<tr><td><code>@font-face { … }</code></td><td>dar nome a uma fonte sua</td></tr>
+</tbody></table></div>
+<h4 id="media-queries">Media queries</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.lista { display: grid; gap: 1rem; }
+
+@media (min-width: 48rem) {
+  .lista { grid-template-columns: 1fr 1fr; }
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Media queries: Consulta, Vale quando" tabindex="0"><table>
+<thead><tr><th scope="col">Consulta</th><th scope="col">Vale quando</th></tr></thead>
+<tbody>
+<tr><td><code>(min-width: 600px)</code></td><td>a janela tem 600 <strong>ou mais</strong></td></tr>
+<tr><td><code>(max-width: 600px)</code></td><td>tem 600 <strong>ou menos</strong></td></tr>
+<tr><td><code>(400px &lt;= width &lt; 800px)</code></td><td>está na faixa. É a escrita mais nova</td></tr>
+<tr><td><code>(orientation: portrait)</code></td><td>é mais alta que larga, ou quadrada</td></tr>
+<tr><td><code>print</code></td><td>está imprimindo</td></tr>
+<tr><td><code>(prefers-color-scheme: dark)</code></td><td>a pessoa escolheu o tema escuro</td></tr>
+</tbody></table></div>
+<p>Junte com <code>and</code> e <code>or</code>, e negue com <code>not</code>. A vírgula separa consultas: basta uma valer.</p>
+<p>A media query <strong>não aumenta o peso</strong> do seletor. Se a regra de fora vier depois no arquivo, ela ganha. Por isso, as consultas ficam depois.</p>
+<p>No celular, nada disso funciona bem sem esta linha no HTML:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre></div>
+<h3 id="lugar-e-pilha">Lugar e pilha</h3>
+<h4 id="mostrar-e-esconder">Mostrar e esconder</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Mostrar e esconder: Regra, Ocupa lugar, O leitor de tela lê" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">Ocupa lugar</th><th scope="col">O leitor de tela lê</th></tr></thead>
+<tbody>
+<tr><td><code>display: none</code></td><td>não</td><td>não</td></tr>
+<tr><td><code>visibility: hidden</code></td><td>sim</td><td>não</td></tr>
+<tr><td><code>opacity: 0</code></td><td>sim</td><td>sim, e ainda recebe clique</td></tr>
+</tbody></table></div>
+<p><code>display</code> também muda o tipo da caixa: <code>block</code>, <code>inline</code>, <code>inline-block</code>, <code>flex</code> e <code>grid</code>.</p>
+<h4 id="as-cinco-posicoes">As cinco posições</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: As cinco posições: position, Conta a partir de, Guarda o lugar?" tabindex="0"><table>
+<thead><tr><th scope="col"><code>position</code></th><th scope="col">Conta a partir de</th><th scope="col">Guarda o lugar?</th></tr></thead>
+<tbody>
+<tr><td><code>static</code></td><td>nada: ignora <code>top</code> e os outros</td><td>sim</td></tr>
+<tr><td><code>relative</code></td><td>onde ele estaria</td><td>sim</td></tr>
+<tr><td><code>absolute</code></td><td>o ancestral posicionado mais próximo</td><td>não</td></tr>
+<tr><td><code>fixed</code></td><td>a janela</td><td>não</td></tr>
+<tr><td><code>sticky</code></td><td>o lugar dele, até a rolagem o alcançar</td><td><strong>sim</strong></td></tr>
+</tbody></table></div>
+<p>O par mais comum põe um selo no canto de um cartão:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.cartao { position: relative; }
+.selo { position: absolute; top: .5rem; right: .5rem; }</code></pre></div>
+<p><strong>O <code>sticky</code> não gruda?</strong> Confira três coisas: falta o <code>top</code>; o pai acaba logo, porque ele não sai do pai; ou um ancestral tem <code>overflow: hidden</code>, <code>auto</code> ou <code>scroll</code>.</p>
+<h4 id="quem-fica-na-frente">Quem fica na frente</h4>
+<p>Quando duas caixas ocupam o mesmo lugar, o que vem depois no HTML fica na frente, e as posicionadas ficam na frente das comuns. O <code>z-index</code> muda isso.</p>
+<p>Ele funciona em elementos posicionados e em itens de flex e de grid. Um elemento com <code>z-index</code> abre uma <strong>camada</strong>: os filhos disputam entre si, e a camada vai inteira. Por isso um 999 dentro de uma camada 1 perde para um 2 de fora. <code>opacity</code> menor que 1 e <code>transform</code> também abrem camada.</p>
+<h4 id="float">Float</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>figure { float: left; margin: 0 1rem .5rem 0; }
+footer { clear: both; }
+article { display: flow-root; }  /* contém as figuras */</code></pre></div>
+<h4 id="quando-nao-cabe">Quando não cabe</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando não cabe: overflow, O que passa da caixa" tabindex="0"><table>
+<thead><tr><th scope="col"><code>overflow</code></th><th scope="col">O que passa da caixa</th></tr></thead>
+<tbody>
+<tr><td><code>visible</code></td><td>aparece, por cima do que vier</td></tr>
+<tr><td><code>hidden</code></td><td>some</td></tr>
+<tr><td><code>auto</code></td><td>ganha rolagem, se precisar</td></tr>
+<tr><td><code>scroll</code></td><td>tem sempre a barra, onde o sistema a mostra</td></tr>
+</tbody></table></div>
+<p>Para reticências em uma linha, são três regras juntas: <code>white-space: nowrap; overflow: hidden; text-overflow: ellipsis;</code>. Se o texto importa, ele deve existir inteiro em algum lugar.</p>
+<h3 id="texto">Texto</h3>
+<h4 id="fontes">Fontes</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>body { font-family: Verdana, Geneva, sans-serif; }</code></pre></div>
+<p>O navegador usa a primeira que encontrar. Termine com uma família genérica: <code>serif</code>, <code>sans-serif</code>, <code>monospace</code>, <code>cursive</code>, <code>fantasy</code> ou <code>system-ui</code>.</p>
+<p>Para usar uma fonte sua:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@font-face {
+  font-family: &quot;Minha Fonte&quot;;
+  src: url(&quot;minha-fonte.woff2&quot;) format(&quot;woff2&quot;);
+  font-display: swap;
+}</code></pre></div>
+<p>WOFF2 é o formato para a web. <code>swap</code> mostra o texto com outra fonte enquanto a sua não chega. Fontes têm licença: confira antes.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Propriedade, Muda" tabindex="0"><table>
+<thead><tr><th scope="col">Propriedade</th><th scope="col">Muda</th></tr></thead>
+<tbody>
+<tr><td><code>font-weight</code></td><td>o peso. <code>bold</code> é 700</td></tr>
+<tr><td><code>font-style</code></td><td><code>italic</code></td></tr>
+<tr><td><code>font-variant: small-caps</code></td><td>minúsculas viram maiúsculas pequenas</td></tr>
+<tr><td><code>font-stretch</code></td><td>mais estreita ou mais larga, se a fonte tiver a versão. O nome novo é <code>font-width</code></td></tr>
+</tbody></table></div>
+<h4 id="paragrafos">Parágrafos</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Parágrafos: Propriedade, Atenção" tabindex="0"><table>
+<thead><tr><th scope="col">Propriedade</th><th scope="col">Atenção</th></tr></thead>
+<tbody>
+<tr><td><code>text-align</code></td><td><code>justify</code> abre buracos em colunas estreitas</td></tr>
+<tr><td><code>line-height</code></td><td>use um número sem unidade, como <code>1.5</code></td></tr>
+<tr><td><code>text-decoration</code></td><td>não tire o sublinhado dos links no meio do texto</td></tr>
+<tr><td><code>text-transform</code></td><td>muda só a aparência. <code>capitalize</code> sobe a inicial de <strong>cada</strong> palavra</td></tr>
+<tr><td><code>vertical-align</code></td><td>alinha na linha ou na célula da tabela, e não um bloco na página</td></tr>
+<tr><td><code>text-indent</code>, <code>letter-spacing</code>, <code>word-spacing</code></td><td>recuo e espaços</td></tr>
+<tr><td><code>white-space: pre-line</code></td><td>respeita as quebras de linha digitadas</td></tr>
+</tbody></table></div>
+<h4 id="listas-e-tabelas">Listas e tabelas</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>ol { list-style-type: upper-roman; }
+table { border-collapse: collapse; }
+tbody tr:nth-child(odd) { background: #eef5f3; }</code></pre></div>
+<p><code>border-collapse</code> junta as bordas vizinhas numa só. Numa tabela, use <code>&lt;caption&gt;</code> e <code>&lt;th scope=&quot;col&quot;&gt;</code>. Na tela estreita, ponha a tabela numa caixa com <code>overflow-x: auto</code>.</p>
+<h4 id="cantos-gradientes-e-sombras">Cantos, gradientes e sombras</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.cartao {
+  border-radius: 1rem;
+  background: linear-gradient(to right, #0b6b57, #14507a);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+}</code></pre></div>
+<ul>
+<li><strong>Cantos:</strong> quatro valores vão em sentido horário, a partir do canto de cima, à esquerda. <code>15px / 50px</code> faz cantos ovais.</li>
+<li><strong>Gradientes:</strong> <code>linear-gradient</code>, <code>radial-gradient</code> e <code>conic-gradient</code> são imagens. Vão em <code>background-image</code>.</li>
+<li><strong>Sombras:</strong> horizontal, vertical, desfoque, tamanho e cor. A de texto não tem tamanho.</li>
+</ul>
+<h3 id="formularios">Formulários</h3>
+<h4 id="o-esqueleto">O esqueleto</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;form action=&quot;/inscricao&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;
+  &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; required&gt;
+  &lt;button&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<ul>
+<li><strong><code>for</code> e <code>id</code></strong> ligam o rótulo ao campo. Clicar no rótulo leva ao campo, e o leitor de tela o lê.</li>
+<li><strong><code>name</code></strong> é o nome do dado no envio. Sem ele, o campo não vai.</li>
+<li><strong><code>method</code></strong>: com <code>get</code>, os dados aparecem no endereço, o que serve para buscas. Com <code>post</code>, vão no corpo do pedido.</li>
+</ul>
+<p>Senha e dado pessoal nunca vão por <code>get</code>: o endereço fica no histórico. E o <code>post</code> só é protegido no caminho com HTTPS.</p>
+<h4 id="qual-campo-usar">Qual campo usar</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual campo usar: Para, Use" tabindex="0"><table>
+<thead><tr><th scope="col">Para</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><td>texto curto, texto longo</td><td><code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code></td></tr>
+<tr><td>e-mail, endereço de site, busca, senha</td><td><code>type=&quot;email&quot;</code>, <code>url</code>, <code>search</code>, <code>password</code></td></tr>
+<tr><td>número que se soma, data, hora</td><td><code>type=&quot;number&quot;</code>, <code>date</code>, <code>time</code></td></tr>
+<tr><td>uma escolha entre poucas</td><td><code>type=&quot;radio&quot;</code>, todos com o mesmo <code>name</code></td></tr>
+<tr><td>várias escolhas, ou sim e não</td><td><code>type=&quot;checkbox&quot;</code></td></tr>
+<tr><td>uma escolha entre muitas</td><td><code>&lt;select&gt;</code>, com <code>&lt;optgroup&gt;</code> para agrupar</td></tr>
+<tr><td>sugestões, aceitando outros valores</td><td><code>&lt;datalist&gt;</code></td></tr>
+<tr><td>cor, valor aproximado</td><td><code>type=&quot;color&quot;</code>, <code>range</code></td></tr>
+</tbody></table></div>
+<p>CEP, CPF e telefone não são números que se somam: use texto com <code>inputmode=&quot;numeric&quot;</code>, ou <code>type=&quot;tel&quot;</code>.</p>
+<p>Agrupe os radios e as caixas num <code>&lt;fieldset&gt;</code>, com a pergunta no <code>&lt;legend&gt;</code>.</p>
+<h4 id="ajudar-quem-preenche">Ajudar quem preenche</h4>
+<ul>
+<li>O <code>placeholder</code> some quando se digita. Ele <strong>não substitui</strong> o <code>&lt;label&gt;</code>. Deixe a dica num texto à vista e ligue com <code>aria-describedby</code>.</li>
+<li><code>autocomplete</code> deixa o navegador preencher nome, e-mail e endereço.</li>
+<li><code>disabled</code> não envia. <code>readonly</code> envia, mas não deixa mudar.</li>
+</ul>
+<h4 id="validar">Validar</h4>
+<p><code>required</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code> e o próprio <code>type</code> fazem o navegador conferir antes do envio.</p>
+<p>O <code>step</code> conta a partir do <code>min</code>: com <code>min=&quot;10&quot; step=&quot;5&quot;</code>, valem 10, 15 e 20, e não 23.</p>
+<p>Qualquer pessoa pode enviar dados sem passar pela sua página. O servidor confere tudo de novo.</p>
+<h4 id="os-botoes">Os botões</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os botões: type, Faz" tabindex="0"><table>
+<thead><tr><th scope="col"><code>type</code></th><th scope="col">Faz</th></tr></thead>
+<tbody>
+<tr><td><code>submit</code></td><td>envia. É o <strong>padrão</strong> dentro de um formulário</td></tr>
+<tr><td><code>button</code></td><td>nada, até você programar</td></tr>
+<tr><td><code>reset</code></td><td>apaga o que foi preenchido. Quase nunca ajuda</td></tr>
+</tbody></table></div>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td><code>sticky</code> não deixa o espaço dele</td><td>deixa: ele continua na fila</td></tr>
+<tr><td><code>z-index</code> só funciona em posicionados</td><td>também em itens de flex e de grid</td></tr>
+<tr><td>toda regra com arroba termina em ponto e vírgula</td><td><code>@media</code> e <code>@font-face</code> terminam com chaves</td></tr>
+<tr><td><code>align-items</code> do grid aceita <code>space-between</code></td><td>quem aceita é <code>align-content</code></td></tr>
+<tr><td><code>placeholder</code> é a ajuda do campo</td><td>ele some. A ajuda fica à vista, e o nome, no <code>&lt;label&gt;</code></td></tr>
+<tr><td>use ids para as partes principais do layout</td><td>use os elementos semânticos e classes</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li>Por que um botão &quot;Mostrar senha&quot; pode enviar o formulário sem querer?</li>
+<li>Um campo vazio, com <code>name</code>, vai no envio?</li>
+<li>Numa janela de 600px, valem <code>(min-width: 600px)</code> e <code>(max-width: 600px)</code>?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque o padrão é <code>submit</code>. Escreva <code>type=&quot;button&quot;</code>.</li>
+<li>Vai, com o valor vazio: <code>idade=</code>. Quem não vai é a caixa desmarcada.</li>
+<li>As duas. Para não haver sobra, use <code>(width &lt; 600px)</code> numa delas.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-testar-o-celular-sem-ter-um">1. Testar o celular sem ter um</h3>
+<p>Abra a <a href="/fundamentos-da-web/elementos-da-pagina/exemplo/index.html">Oficina de bicicletas</a>, aperte F12 e depois Ctrl+Shift+M. O navegador imita vários tamanhos de tela. É uma boa prévia, mas o teste final é num celular de verdade.</p>
+<h3 id="usos-praticos-2-um-endereco-que-ja-abre-preenchido">2. Um endereço que já abre preenchido</h3>
+<p>Formulários com <code>get</code> criam endereços que se guardam. Uma busca com <code>&lt;input name=&quot;q&quot;&gt;</code> vira <code>/busca?q=pneu</code>: dá para salvar nos favoritos e mandar para alguém. É por isso que buscas usam <code>get</code>.</p>
+<h3 id="usos-praticos-3-uma-versao-para-imprimir">3. Uma versão para imprimir</h3>
+<p>Na Oficina de bicicletas, aperte Ctrl+P. O menu e o formulário somem, e fica só o programa. São as regras dentro de <code>@media print</code>. Serve bem para currículo, receita e recibo.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>Media queries</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using" target="_blank" rel="noopener noreferrer">Using media queries<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>@import</code> e <code>@font-face</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@import" target="_blank" rel="noopener noreferrer">@import<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face" target="_blank" rel="noopener noreferrer">@font-face<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>position</code> e <code>sticky</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position" target="_blank" rel="noopener noreferrer">position<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Camadas</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/z-index" target="_blank" rel="noopener noreferrer">z-index<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context" target="_blank" rel="noopener noreferrer">Stacking context<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>float</code>, <code>overflow</code> e <code>visibility</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float" target="_blank" rel="noopener noreferrer">float<span class="sr-only"> (abre em nova aba)</span></a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow" target="_blank" rel="noopener noreferrer">overflow<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/visibility" target="_blank" rel="noopener noreferrer">visibility<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Colunas da grade</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-column" target="_blank" rel="noopener noreferrer">grid-column<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>line-height</code> e <code>font-width</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height" target="_blank" rel="noopener noreferrer">line-height<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-stretch" target="_blank" rel="noopener noreferrer">font-stretch<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Cantos</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius" target="_blank" rel="noopener noreferrer">border-radius<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Formulários e campos</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form" target="_blank" rel="noopener noreferrer">form<span class="sr-only"> (abre em nova aba)</span></a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input" target="_blank" rel="noopener noreferrer">input<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label" target="_blank" rel="noopener noreferrer">label<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>placeholder</code> não é rótulo</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/placeholder" target="_blank" rel="noopener noreferrer">placeholder<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Validação</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank" rel="noopener noreferrer">Constraint validation<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote class="guia-copiavel"><p>As contas dos exercícios 1, 3, 4, 5, 6, 9 e 10 são refeitas em testes automáticos. As outras respostas foram feitas à mão.</p></blockquote>
+<h3 id="exercicios-adaptar">Adaptar</h3>
+<h4 id="exercicios-1-qual-e-a-cor">1. Qual é a cor?</h4>
+<p><strong>Enunciado.</strong> Qual é a cor do fundo com a janela em 480, 720 e 1100 de largura?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>body { background: white; }
+@media (min-width: 500px) { body { background: gray; } }
+@media (min-width: 1000px) { body { background: black; } }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> Branco, cinza e preto. Em 1100 valem as duas consultas, com o mesmo peso: ganha a última. Se elas trocassem de lugar, daria cinza.</p>
+</div></details>
+<h4 id="exercicios-2-esconder-o-que-de-quem">2. Esconder o quê, de quem?</h4>
+<p><strong>Enunciado.</strong> Escolha a regra: a) um menu fechado, que não pode receber foco; b) um aviso que some, sem os outros mudarem de lugar.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> a) <code>display: none</code>; b) <code>visibility: hidden</code>.</p>
+</div></details>
+<h3 id="exercicios-lugar">Lugar</h3>
+<h4 id="exercicios-3-o-indice-que-gruda">3. O índice que gruda</h4>
+<p><strong>Enunciado.</strong> Um índice de 100 de altura começa em 300 e tem <code>position: sticky; top: 20px</code>. A seção dele acaba em 1200. Onde ele aparece na janela com a rolagem em 100, 500 e 1150?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>100: ainda não chegou. 300 - 100 = 200.</li>
+<li>500: grudou, em 20.</li>
+<li>1150: o ponto mais baixo dele é 1200 - 100 = 1100. Aparece em 1100 - 1150 = -50.</li>
+</ul>
+<p><strong>Resposta:</strong> 200, 20 e -50, com metade já fora da janela.</p>
+</div></details>
+<h4 id="exercicios-4-quem-esta-na-frente">4. Quem está na frente?</h4>
+<p><strong>Enunciado.</strong> As caixas se cobrem. Ponha-as de trás para a frente.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;div id=&quot;a&quot; style=&quot;position: relative; z-index: 1&quot;&gt;&lt;p id=&quot;b&quot; style=&quot;position: relative; z-index: 50&quot;&gt;B&lt;/p&gt;&lt;/div&gt;
+&lt;div id=&quot;c&quot;&gt;C&lt;/div&gt;
+&lt;div id=&quot;d&quot; style=&quot;position: relative&quot;&gt;D&lt;/div&gt;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> C não é posicionada: fica atrás. D é posicionada sem número, e conta como 0. A tem 1 e leva B junto.</p>
+<p><strong>Resposta:</strong> C, D, A, B.</p>
+</div></details>
+<h4 id="exercicios-5-as-colunas-da-grade">5. As colunas da grade</h4>
+<p><strong>Enunciado.</strong> Numa grade de seis colunas, quais ocupam: a) <code>2 / 5</code>; b) <code>span 2 / 7</code>; c) <code>2 / -1</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong> a) 2, 3 e 4; b) 5 e 6, as duas antes da linha 7; c) de 2 a 6.</p>
+</div></details>
+<h4 id="exercicios-6-cantos-que-nao-cabem">6. Cantos que não cabem</h4>
+<p><strong>Enunciado.</strong> Uma caixa de 300 por 60 tem <code>border-radius: 50px</code>. Qual é o raio usado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Na altura, 50 + 50 = 100 não cabem em 60. Tudo encolhe por 60 ÷ 100 = 0,6.</p>
+<p><strong>Resposta:</strong> 30.</p>
+</div></details>
+<h3 id="exercicios-texto">Texto</h3>
+<h4 id="exercicios-7-uma-linha-so">7. Uma linha só</h4>
+<p><strong>Enunciado.</strong> O nome do produto deve ficar numa linha, com reticências se não couber. O que falta?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.nome { text-overflow: ellipsis; overflow: hidden; }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong> <code>white-space: nowrap</code>. Sem ele, o texto quebra e nunca passa do lado.</p>
+</div></details>
+<h4 id="exercicios-8-a-tabela">8. A tabela</h4>
+<p><strong>Enunciado.</strong> Faça linhas alternadas, uma borda só entre as células e os números à direita.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>table { border-collapse: collapse; }
+td, th { border: 1px solid #7f8b97; padding: .5rem; }
+tbody tr:nth-child(even) { background: #eef5f3; }
+.numero { text-align: right; }</code></pre></div>
+</div></details>
+<h3 id="exercicios-formularios">Formulários</h3>
+<h4 id="exercicios-9-o-que-e-enviado">9. O que é enviado?</h4>
+<p><strong>Enunciado.</strong> O que aparece no endereço depois do envio?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;form method=&quot;get&quot;&gt;
+  &lt;input name=&quot;q&quot; value=&quot;pão de queijo&quot;&gt;
+  &lt;input value=&quot;extra&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; name=&quot;fresco&quot; checked&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;forno&quot; value=&quot;lenha&quot;&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;forno&quot; value=&quot;gas&quot; checked&gt;
+  &lt;input name=&quot;loja&quot; value=&quot;3&quot; disabled&gt;
+&lt;/form&gt;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O segundo não tem <code>name</code>. O radio da lenha não está marcado, e <code>loja</code> está desligado. A caixa marcada sem <code>value</code> envia <code>on</code>.</p>
+<p><strong>Resposta:</strong> <code>?q=p%C3%A3o+de+queijo&amp;fresco=on&amp;forno=gas</code></p>
+</div></details>
+<h4 id="exercicios-10-o-numero-recusado">10. O número recusado</h4>
+<p><strong>Enunciado.</strong> Em <code>&lt;input type=&quot;number&quot; min=&quot;3&quot; max=&quot;30&quot; step=&quot;4&quot;&gt;</code>, quais destes passam: 4, 7, 15, 27, 31?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Valem 3, 7, 11, 15, 19, 23 e 27.</p>
+<p><strong>Resposta:</strong> 7, 15 e 27. O 4 está fora do passo, e o 31 passa do máximo.</p>
+</div></details>
+<h4 id="exercicios-11-escolha-o-campo">11. Escolha o campo</h4>
+<p><strong>Enunciado.</strong> a) os dias da semana em que a pessoa pode; b) o estado onde mora; c) o tamanho P, M ou G; d) o CEP.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong> a) caixas <code>checkbox</code>; b) <code>&lt;select&gt;</code>; c) <code>radio</code>; d) <code>&lt;input inputmode=&quot;numeric&quot; autocomplete=&quot;postal-code&quot;&gt;</code>, e não <code>type=&quot;number&quot;</code>, que perde o zero da esquerda.</p>
+</div></details>
+<h4 id="exercicios-12-conserte">12. Conserte</h4>
+<p><strong>Enunciado.</strong> Ache quatro problemas.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;form method=&quot;get&quot;&gt;
+  &lt;input type=&quot;password&quot; placeholder=&quot;Senha&quot;&gt;
+  &lt;button&gt;Mostrar senha&lt;/button&gt;
+  &lt;button&gt;Entrar&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>A senha iria no endereço: use <code>method=&quot;post&quot;</code>.</li>
+<li>Falta o <code>&lt;label&gt;</code>. O <code>placeholder</code> some ao digitar.</li>
+<li>Falta o <code>name</code>, e a senha não seria enviada.</li>
+<li>&quot;Mostrar senha&quot; envia o formulário: falta <code>type=&quot;button&quot;</code>.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;form method=&quot;post&quot; action=&quot;/entrar&quot;&gt;
+  &lt;label for=&quot;senha&quot;&gt;Senha&lt;/label&gt;
+  &lt;input id=&quot;senha&quot; name=&quot;senha&quot; type=&quot;password&quot; autocomplete=&quot;current-password&quot; required&gt;
+  &lt;button type=&quot;button&quot;&gt;Mostrar senha&lt;/button&gt;
+  &lt;button&gt;Entrar&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/css"><span>Anterior:</span> CSS</a>
+          <a class="passar__depois" href="/fundamentos-da-web/linguagens-e-algoritmos"><span>Próxima:</span> Linguagens e algoritmos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

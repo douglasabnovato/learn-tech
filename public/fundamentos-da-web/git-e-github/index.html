@@ -1,0 +1,512 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Git e GitHub | learnTECH</title>
+    <meta name="description" content="Guardar versões, trabalhar em branches, juntar mudanças e desfazer sem medo." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/git-e-github" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Git e GitHub | learnTECH" />
+    <meta property="og:description" content="Guardar versões, trabalhar em branches, juntar mudanças e desfazer sem medo." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/git-e-github" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">Git e GitHub</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 8 de 15</p>
+        <h1>Git e GitHub</h1>
+        <p class="faixa__resumo">Guardar versões, trabalhar em branches, juntar mudanças e desfazer sem medo.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/git-e-github/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Veja commits, branches, merge, rebase e conflitos passo a passo, e treine os comandos num Git de mentira.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#comecar">Começar</a></li>
+                  <li class="guia-sumario__n3"><a href="#gravar">Gravar</a></li>
+                  <li class="guia-sumario__n3"><a href="#branches">Branches</a></li>
+                  <li class="guia-sumario__n3"><a href="#desfazer">Desfazer</a></li>
+                  <li class="guia-sumario__n3"><a href="#trabalhar-com-outras-pessoas">Trabalhar com outras pessoas</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-quem-mudou-esta-linha-e-por-que">1. Quem mudou esta linha, e por quê?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-em-que-commit-quebrou">2. Em que commit quebrou?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-conferir-antes-de-gravar">3. Conferir antes de gravar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ideias">Ideias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-verdadeiro-ou-falso">1. Verdadeiro ou falso?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-em-que-estado-esta">2. Em que estado está?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-gravar-e-juntar">Gravar e juntar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-commit-para-cada-coisa">3. Um commit para cada coisa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-branch-da-correcao">4. A branch da correção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-conflito">5. O conflito</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-desfazer">Desfazer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-preparei-o-arquivo-errado">6. Preparei o arquivo errado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-commit-saiu-cedo-demais">7. O commit saiu cedo demais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-erro-ja-foi-enviado">8. O erro já foi enviado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-surgiu-uma-urgencia">9. Surgiu uma urgência</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-em-grupo">Em grupo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-merge-ou-rebase">10. Merge ou rebase?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-arquivo-de-senhas">11. O arquivo de senhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-repositorio-de-estudos">12. O repositório de estudos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li>O Git guarda <strong>versões</strong> da pasta inteira. Cada versão é um <strong>commit</strong>.</li>
+<li>Para gravar: mude, prepare com <code>git add</code>, grave com <code>git commit</code>.</li>
+<li>Uma <strong>branch</strong> é um nome que aponta para um commit. Criar uma é instantâneo.</li>
+<li><code>merge</code> junta duas linhas e guarda as duas. <code>rebase</code> refaz a sua em cima da outra.</li>
+<li>O que tem commit quase sempre se recupera. O que não tem pode se perder.</li>
+</ul>
+<h3 id="comecar">Começar</h3>
+<h4 id="para-que-serve">Para que serve</h4>
+<p>Sem controle de versão, a pasta enche de <code>projeto-final</code>, <code>projeto-final-2</code> e <code>agora-vai</code>. Com ele:</p>
+<ul>
+<li>dá para voltar a qualquer versão gravada;</li>
+<li>cada mudança tem autor, data e motivo;</li>
+<li>várias pessoas trabalham ao mesmo tempo, e o Git junta.</li>
+</ul>
+<p>O <strong>Git</strong> roda na sua máquina, até sem internet. O <strong>GitHub</strong>, o GitLab e o Bitbucket são sites que hospedam repositórios Git e acrescentam revisão, tarefas e publicação.</p>
+<h4 id="instalar-no-windows">Instalar no Windows</h4>
+<p>Baixe em <a href="https://git-scm.com/install/windows" target="_blank" rel="noopener noreferrer">git-scm.com<span class="sr-only"> (abre em nova aba)</span></a> e aceite as opções sugeridas. Três merecem atenção:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Instalar no Windows: Tela, Escolha" tabindex="0"><table>
+<thead><tr><th scope="col">Tela</th><th scope="col">Escolha</th></tr></thead>
+<tbody>
+<tr><td>editor padrão</td><td>o que você já usa, como o VS Code</td></tr>
+<tr><td>nome da primeira branch</td><td><code>main</code></td></tr>
+<tr><td>fim de linha dos arquivos</td><td>a sugerida</td></tr>
+</tbody></table></div>
+<p>Vem junto o <strong>Git Bash</strong>, um terminal com os comandos do Linux. No VS Code: Terminal, Novo Terminal e, na seta ao lado do <code>+</code>, Git Bash.</p>
+<h4 id="dizer-quem-e-voce">Dizer quem é você</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git config --global user.name &quot;Seu Nome&quot;
+git config --global user.email &quot;voce@example.com&quot;
+git config --global init.defaultBranch main</code></pre></div>
+<p>São <strong>dois</strong> traços em <code>--global</code>. O e-mail fica gravado em cada commit, à vista de todos num repositório público. O GitHub oferece um endereço que esconde o seu, nas configurações de e-mail.</p>
+<h4 id="criar-ou-copiar">Criar ou copiar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git init                  # começa um repositório nesta pasta
+git clone &lt;endereço&gt;      # copia um que já existe, com a história</code></pre></div>
+<h3 id="gravar">Gravar</h3>
+<h4 id="tres-lugares">Três lugares</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três lugares: Lugar, O que tem, Entra com" tabindex="0"><table>
+<thead><tr><th scope="col">Lugar</th><th scope="col">O que tem</th><th scope="col">Entra com</th></tr></thead>
+<tbody>
+<tr><td>pasta de trabalho</td><td>os arquivos que você edita</td><td>o editor</td></tr>
+<tr><td>área de preparo (<em>staging</em>)</td><td>o que vai no próximo commit</td><td><code>git add</code></td></tr>
+<tr><td>repositório</td><td>os commits</td><td><code>git commit</code></td></tr>
+</tbody></table></div>
+<h4 id="quatro-estados-de-um-arquivo">Quatro estados de um arquivo</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quatro estados de um arquivo: Estado, Quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Estado</th><th scope="col">Quer dizer</th></tr></thead>
+<tbody>
+<tr><td><em>untracked</em></td><td>novo: o Git ainda não o conhece</td></tr>
+<tr><td><em>unmodified</em></td><td>igual ao último commit</td></tr>
+<tr><td><em>modified</em></td><td>mudou, e a mudança não está preparada</td></tr>
+<tr><td><em>staged</em></td><td>preparado para o próximo commit</td></tr>
+</tbody></table></div>
+<p>Um arquivo pode estar <em>staged</em> e <em>modified</em> ao mesmo tempo, se você mexer nele depois do <code>git add</code>.</p>
+<h4 id="o-dia-a-dia">O dia a dia</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git status                        # o que mudou?
+git diff                          # o que mudou por dentro?
+git add index.html
+git diff --staged                 # o que vai no commit?
+git commit -m &quot;Corrige o telefone do rodapé&quot;
+git log --oneline --graph --all   # a história, desenhada</code></pre></div>
+<p>Um bom commit faz <strong>uma coisa</strong> e diz o motivo. &quot;ajustes&quot; não ajuda ninguém daqui a três meses.</p>
+<h4 id="o-que-nao-gravar">O que não gravar</h4>
+<p>O arquivo <code>.gitignore</code> lista o que o Git deve deixar de fora:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>node_modules/
+.env
+*.log</code></pre></div>
+<p>Ele só vale para arquivos que o Git <strong>ainda não conhece</strong>. Se já entrou num commit, use <code>git rm --cached arquivo</code>.</p>
+<p>Senha ou chave que foi parar num commit enviado deve ser <strong>trocada</strong>. Apagar num commit novo não resolve: ela continua na história.</p>
+<h3 id="branches">Branches</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>git switch -c menu    # cria e vai para ela
+git switch main       # volta
+git branch            # lista
+git branch -d menu    # apaga o nome, se já foi juntada</code></pre></div>
+<p>A branch é só um nome. <code>HEAD</code> marca onde você está. A cada commit, a branch atual avança.</p>
+<p><code>git checkout</code> faz o papel de <code>switch</code> e de <code>restore</code>. Continua valendo, e aparece em muitos tutoriais.</p>
+<h4 id="juntar-com-merge">Juntar com merge</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git switch main
+git merge menu</code></pre></div>
+<p>Se <code>main</code> não andou desde a separação, ela só avança: é o <strong>fast-forward</strong>. Se as duas andaram, nasce um commit com dois pais.</p>
+<h4 id="juntar-com-rebase">Juntar com rebase</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git switch menu
+git rebase main</code></pre></div>
+<p>Os seus commits são <strong>refeitos</strong> em cima de <code>main</code>, com códigos novos. A história fica numa linha só.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Juntar com rebase: merge, rebase" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">merge</th><th scope="col">rebase</th></tr></thead>
+<tbody>
+<tr><td>Commits antigos</td><td>ficam como estão</td><td>são trocados por novos</td></tr>
+<tr><td>História</td><td>mostra as duas linhas</td><td>uma linha só</td></tr>
+<tr><td>Quando evitar</td><td>se a história ficar difícil de ler</td><td><strong>no que outras pessoas já baixaram</strong></td></tr>
+</tbody></table></div>
+<p>O rebase não junta nada em <code>main</code>: ele prepara <code>menu</code>. Depois, um merge avança <code>main</code>.</p>
+<h4 id="conflitos">Conflitos</h4>
+<p>Acontecem quando os dois lados mudam o mesmo trecho de formas diferentes. O Git marca o arquivo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Oi
+=======
+Feliz ano novo
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; festa</code></pre></div>
+<ol>
+<li>Escreva o texto final e apague as três marcas.</li>
+<li><code>git add index.html</code></li>
+<li>No merge, <code>git commit</code>. No rebase, <code>git rebase --continue</code>.</li>
+</ol>
+<p>Para desistir: <code>git merge --abort</code> ou <code>git rebase --abort</code>.</p>
+<p>No rebase os lados se invertem: <code>HEAD</code> é a linha de destino, e o outro lado é o seu commit.</p>
+<h3 id="desfazer">Desfazer</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Desfazer: Quero, Comando, Perde algo?" tabindex="0"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Comando</th><th scope="col">Perde algo?</th></tr></thead>
+<tbody>
+<tr><td>tirar do preparo</td><td><code>git restore --staged arquivo</code></td><td>não</td></tr>
+<tr><td>jogar fora a mudança da pasta</td><td><code>git restore arquivo</code></td><td><strong>sim</strong></td></tr>
+<tr><td>refazer o último commit</td><td><code>git commit --amend</code></td><td>troca o commit</td></tr>
+<tr><td>voltar um commit e manter tudo preparado</td><td><code>git reset --soft HEAD~1</code></td><td>não</td></tr>
+<tr><td>voltar um commit e manter só na pasta</td><td><code>git reset HEAD~1</code></td><td>não</td></tr>
+<tr><td>voltar tudo</td><td><code>git reset --hard HEAD~1</code></td><td><strong>sim</strong>, o que não tem commit</td></tr>
+<tr><td>desfazer um commit já enviado</td><td><code>git revert &lt;código&gt;</code></td><td>não: cria outro commit</td></tr>
+</tbody></table></div>
+<p>Regra prática: <strong><code>reset</code> no que é só seu, <code>revert</code> no que já foi enviado.</strong></p>
+<h4 id="o-commit-que-sumiu">O commit que sumiu</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git reflog
+git reset --hard &lt;código&gt;</code></pre></div>
+<p>O <code>reflog</code> anota por onde você passou, só na sua máquina. Os commits sem nome ficam ali por algumas semanas.</p>
+<h4 id="guardar-pela-metade">Guardar pela metade</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git stash        # guarda e limpa a pasta
+git stash -u     # leva também os arquivos novos
+git stash list
+git stash pop    # devolve e tira do guardado</code></pre></div>
+<p><code>git stash apply</code> devolve e mantém a cópia. <code>git stash drop</code> joga fora um guardado. <code>git stash clear</code> joga fora <strong>todos</strong>.</p>
+<h3 id="trabalhar-com-outras-pessoas">Trabalhar com outras pessoas</h3>
+<h4 id="o-remoto">O remoto</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>git remote add origin &lt;endereço&gt;
+git push -u origin main   # a primeira vez
+git push                  # as seguintes
+git fetch                 # traz as novidades, sem mudar a sua pasta
+git pull --rebase         # traz e refaz os seus commits em cima</code></pre></div>
+<p><code>origin/main</code> é a sua <strong>lembrança</strong> do remoto. Ela só se atualiza quando você fala com ele.</p>
+<p>Se o envio for recusado, alguém enviou antes: traga e envie de novo. Não force o envio (<code>--force</code>) numa branch de todos, porque isso apaga o trabalho dos outros. Na sua branch, depois de um rebase, a opção mais segura é <code>--force-with-lease</code>: ela recusa se o remoto não estiver como você o viu pela última vez.</p>
+<h4 id="pull-request">Pull request</h4>
+<p>É o <strong>pedido</strong> para juntar uma branch em outra. É do site, e não do Git. Nele, outras pessoas leem a mudança, comentam e aprovam.</p>
+<ol>
+<li><code>git switch -c corrige-rodape</code></li>
+<li>Mude, prepare e grave.</li>
+<li><code>git push -u origin corrige-rodape</code></li>
+<li>Abra o pull request no site e explique o motivo.</li>
+<li>Depois da revisão, junte, e apague a branch.</li>
+</ol>
+<h4 id="tres-jeitos-de-organizar">Três jeitos de organizar</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três jeitos de organizar: Jeito, Como é, Serve para" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Como é</th><th scope="col">Serve para</th></tr></thead>
+<tbody>
+<tr><td>centralizado</td><td>todos gravam em <code>main</code></td><td>uma pessoa, ou duas</td></tr>
+<tr><td>uma branch por tarefa</td><td>cada mudança tem a sua e entra por pull request</td><td>a maioria dos times</td></tr>
+<tr><td>Gitflow</td><td><code>main</code>, <code>develop</code>, e branches de recurso, versão e correção</td><td>programas com várias versões em uso</td></tr>
+</tbody></table></div>
+<p>Quem criou o Gitflow recomenda, desde 2020, algo mais simples para sites que se atualizam o tempo todo.</p>
+<h4 id="publicar-um-site">Publicar um site</h4>
+<p>No GitHub: <strong>Settings</strong>, <strong>Pages</strong>, escolha a branch e a pasta. O endereço fica <code>usuario.github.io/repositorio</code>. No plano gratuito, o repositório precisa ser público. O site também é: não ponha nele nada que não possa ser visto.</p>
+<h4 id="o-primeiro-repositorio">O primeiro repositório</h4>
+<p>Um bom começo é guardar ali as anotações e os exercícios dos estudos. Escreva um <code>README.md</code> que diga o que há dentro, e atualize aos poucos. O <a href="#exercicios-12-o-repositorio-de-estudos">exercício 12</a> faz isso passo a passo.</p>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td><code>git config -global</code></td><td><code>--global</code>, com dois traços</td></tr>
+<tr><td>branches reduzem a quantidade de conflitos</td><td>elas só adiam o encontro. O que reduz conflitos é juntar cedo e em partes pequenas</td></tr>
+<tr><td>merge e rebase servem para unir branches</td><td>o rebase refaz commits. Quem une é o merge que vem depois</td></tr>
+<tr><td><code>git stash clear</code> limpa <strong>uma</strong> alteração</td><td>limpa todas. Para uma, <code>git stash drop</code></td></tr>
+<tr><td>há instalador de 32 bits</td><td>a página de hoje só oferece x64 e ARM64. O último de 32 bits foi o da versão 2.48.1</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li>Você editou, fez <code>git add</code> e editou de novo. O que vai no commit?</li>
+<li>O erro já está no remoto. <code>reset</code> ou <code>revert</code>?</li>
+<li><code>git fetch</code> mudou algum arquivo da sua pasta?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O texto da hora do <code>git add</code>. Para levar o novo, prepare de novo.</li>
+<li><code>revert</code>: desfaz sem apagar o que outras pessoas já baixaram.</li>
+<li>Não. Ele só atualiza a sua lembrança do remoto, como <code>origin/main</code>.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-quem-mudou-esta-linha-e-por-que">1. Quem mudou esta linha, e por quê?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>git log --oneline -- index.html
+git blame index.html
+git show &lt;código&gt;</code></pre></div>
+<p>O primeiro lista os commits daquele arquivo. O segundo mostra, linha a linha, o último commit que mexeu nela. O terceiro abre um commit.</p>
+<h3 id="usos-praticos-2-em-que-commit-quebrou">2. Em que commit quebrou?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>git bisect start
+git bisect bad
+git bisect good &lt;código de quando funcionava&gt;</code></pre></div>
+<p>O Git leva você a um commit do meio. Teste e responda <code>git bisect good</code> ou <code>git bisect bad</code>. Em 100 commits, bastam cerca de 7 testes. No fim, <code>git bisect reset</code>.</p>
+<h3 id="usos-praticos-3-conferir-antes-de-gravar">3. Conferir antes de gravar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>git add -p</code></pre></div>
+<p>Mostra cada trecho e pergunta se ele entra. Ajuda a não gravar um teste esquecido.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>O que é o Git, e os três lugares</td><td><a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F" target="_blank" rel="noopener noreferrer">Pro Git, 1.3<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Os quatro estados</td><td><a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository" target="_blank" rel="noopener noreferrer">Pro Git, 2.2<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Instalar no Windows</td><td><a href="https://git-scm.com/install/windows" target="_blank" rel="noopener noreferrer">git-scm.com<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>config</code></td><td><a href="https://git-scm.com/docs/git-config" target="_blank" rel="noopener noreferrer">git-config<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>switch</code> e <code>restore</code></td><td><a href="https://git-scm.com/docs/git-switch" target="_blank" rel="noopener noreferrer">git-switch<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://git-scm.com/docs/git-restore" target="_blank" rel="noopener noreferrer">git-restore<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>reset</code> e <code>revert</code></td><td><a href="https://git-scm.com/docs/git-reset" target="_blank" rel="noopener noreferrer">git-reset<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://git-scm.com/docs/git-revert" target="_blank" rel="noopener noreferrer">git-revert<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>merge</code> e <code>rebase</code></td><td><a href="https://git-scm.com/docs/git-merge" target="_blank" rel="noopener noreferrer">git-merge<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener noreferrer">git-rebase<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>stash</code></td><td><a href="https://git-scm.com/docs/git-stash" target="_blank" rel="noopener noreferrer">git-stash<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>reflog</code></td><td><a href="https://git-scm.com/docs/git-reflog" target="_blank" rel="noopener noreferrer">git-reflog<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>.gitignore</code></td><td><a href="https://git-scm.com/docs/gitignore" target="_blank" rel="noopener noreferrer">gitignore<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Gitflow, com a nota de 2020</td><td><a href="https://nvie.com/posts/a-successful-git-branching-model/" target="_blank" rel="noopener noreferrer">o artigo original<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Pull requests</td><td><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" target="_blank" rel="noopener noreferrer">GitHub Docs<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>GitHub Pages</td><td><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">GitHub Docs<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>E-mail nos commits</td><td><a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address" target="_blank" rel="noopener noreferrer">GitHub Docs<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Senha num commit</td><td><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener noreferrer">GitHub Docs<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+<p>Os conselhos sobre qual jeito serve a cada time são nossos.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote class="guia-copiavel"><p>Os comandos das respostas 3 a 9 são lidos desta página e executados no simulador, em testes automáticos. As outras foram conferidas à mão.</p>
+<p>Treine numa pasta de teste, ou na <a href="/fundamentos-da-web/git-e-github/demonstracao">demonstração da aula</a>. Nunca num projeto que importa.</p></blockquote>
+<h3 id="exercicios-ideias">Ideias</h3>
+<h4 id="exercicios-1-verdadeiro-ou-falso">1. Verdadeiro ou falso?</h4>
+<p><strong>Enunciado.</strong> a) Git e GitHub são a mesma coisa. b) O commit leva tudo o que mudou na pasta. c) Uma branch é uma cópia da pasta. d) <code>git push</code> envia, e <code>git pull</code> traz. e) Um pull request é um comando do Git. f) O <code>.gitignore</code> tira do repositório um arquivo já gravado.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> a) falso: o GitHub hospeda repositórios Git; b) falso: só o que está preparado; c) falso: é um nome que aponta para um commit; d) verdadeiro; e) falso: é um recurso do site; f) falso: só vale para arquivos que o Git ainda não conhece.</p>
+</div></details>
+<h4 id="exercicios-2-em-que-estado-esta">2. Em que estado está?</h4>
+<p><strong>Enunciado.</strong> Dê o estado de cada um: a) acabou de ser criado; b) está igual ao último commit; c) foi editado; d) foi editado e passou por <code>git add</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> a) <em>untracked</em>; b) <em>unmodified</em>; c) <em>modified</em>; d) <em>staged</em>.</p>
+</div></details>
+<h3 id="exercicios-gravar-e-juntar">Gravar e juntar</h3>
+<h4 id="exercicios-3-um-commit-para-cada-coisa">3. Um commit para cada coisa</h4>
+<p><strong>Enunciado.</strong> Você criou <code>menu.html</code> e mudou <code>index.html</code>. São dois assuntos. Grave em dois commits.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>echo &quot;Início&quot; &gt; menu.html
+echo &quot;Oi&quot; &gt; index.html</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> Prepare um de cada vez:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git add menu.html
+git commit -m &quot;Cria o menu&quot;
+git add index.html
+git commit -m &quot;Muda a saudação&quot;</code></pre></div>
+</div></details>
+<h4 id="exercicios-4-a-branch-da-correcao">4. A branch da correção</h4>
+<p><strong>Enunciado.</strong> Corrija a saudação numa branch chamada <code>corrige</code>, junte em <code>main</code> e apague a branch.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git switch -c corrige
+echo &quot;Olá, visitante&quot; &gt; index.html
+git add index.html
+git commit -m &quot;Corrige a saudação&quot;
+git switch main
+git merge corrige
+git branch -d corrige</code></pre></div>
+<p>Foi um avanço direto: <code>main</code> não tinha andado.</p>
+</div></details>
+<h4 id="exercicios-5-o-conflito">5. O conflito</h4>
+<p><strong>Enunciado.</strong> <code>main</code> e <code>festa</code> mudaram a mesma linha. Junte as duas.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git switch -c festa
+echo &quot;Feliz ano novo&quot; &gt; index.html
+git add .
+git commit -m &quot;Saudação de festa&quot;
+git switch main
+echo &quot;Oi&quot; &gt; index.html
+git add .
+git commit -m &quot;Saudação curta&quot;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git merge festa
+echo &quot;Oi e feliz ano novo&quot; &gt; index.html
+git add index.html
+git commit -m &quot;Junta as saudações&quot;</code></pre></div>
+<p>Na vida real, abra o arquivo no editor, escolha o texto e apague as marcas.</p>
+</div></details>
+<h3 id="exercicios-desfazer">Desfazer</h3>
+<h4 id="exercicios-6-preparei-o-arquivo-errado">6. Preparei o arquivo errado</h4>
+<p><strong>Enunciado.</strong> Você preparou <code>rascunho.txt</code> sem querer. Tire do preparo, sem apagar o arquivo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>echo &quot;ideias&quot; &gt; rascunho.txt
+git add .</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git restore --staged rascunho.txt</code></pre></div>
+</div></details>
+<h4 id="exercicios-7-o-commit-saiu-cedo-demais">7. O commit saiu cedo demais</h4>
+<p><strong>Enunciado.</strong> Faltou um arquivo no último commit, que ainda não foi enviado. Refaça.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>echo &quot;Oi&quot; &gt; index.html
+git add .
+git commit -m &quot;Muda a saudação e cria o rodapé&quot;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git reset --soft HEAD~1
+echo &quot;Rodapé&quot; &gt; rodape.html
+git add rodape.html
+git commit -m &quot;Muda a saudação e cria o rodapé&quot;</code></pre></div>
+<p>O caminho curto é preparar o que faltou e usar <code>git commit --amend</code>.</p>
+</div></details>
+<h4 id="exercicios-8-o-erro-ja-foi-enviado">8. O erro já foi enviado</h4>
+<p><strong>Enunciado.</strong> O último commit quebrou o site, e já está no remoto. Desfaça sem atrapalhar ninguém.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>echo &quot;quebrado&quot; &gt; index.html
+git add .
+git commit -m &quot;Muda a página inicial&quot;
+git push -u origin main</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git revert HEAD
+git push</code></pre></div>
+<p>Fora do simulador, o <code>revert</code> abre o editor para você confirmar a mensagem.</p>
+</div></details>
+<h4 id="exercicios-9-surgiu-uma-urgencia">9. Surgiu uma urgência</h4>
+<p><strong>Enunciado.</strong> Você está no meio do menu, sem nada pronto para gravar, e precisa corrigir <code>main</code> agora.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git switch -c menu
+echo &quot;pela metade&quot; &gt; menu.html</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong> O arquivo é novo, então o stash precisa do <code>-u</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git stash -u
+git switch main
+echo &quot;Olá, visitante&quot; &gt; index.html
+git add .
+git commit -m &quot;Corrige a saudação&quot;
+git switch menu
+git stash pop</code></pre></div>
+</div></details>
+<h3 id="exercicios-em-grupo">Em grupo</h3>
+<h4 id="exercicios-10-merge-ou-rebase">10. Merge ou rebase?</h4>
+<p><strong>Enunciado.</strong> a) Sua branch, que só você usa, está atrasada em relação a <code>main</code>. b) Outra pessoa também trabalha na sua branch. c) O time quer ver na história quando cada recurso entrou.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong> a) rebase deixa a história simples; b) merge, porque o rebase trocaria commits que a outra pessoa já tem; c) merge com <code>--no-ff</code>, que cria o commit de junção mesmo quando bastaria avançar.</p>
+</div></details>
+<h4 id="exercicios-11-o-arquivo-de-senhas">11. O arquivo de senhas</h4>
+<p><strong>Enunciado.</strong> O <code>.env</code>, com uma senha, entrou num commit e foi enviado. O que fazer, em ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li><strong>Troque a senha.</strong> Quem viu pode ter copiado.</li>
+<li>Ponha <code>.env</code> no <code>.gitignore</code>.</li>
+<li>Rode <code>git rm --cached .env</code> e grave.</li>
+<li>Se for preciso limpar a história, siga o guia do GitHub e avise o time. Isso não dispensa o passo 1.</li>
+</ol>
+</div></details>
+<h4 id="exercicios-12-o-repositorio-de-estudos">12. O repositório de estudos</h4>
+<p><strong>Enunciado.</strong> Crie um repositório com as suas anotações e envie ao GitHub.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> No site, crie um repositório <strong>vazio</strong>, sem README. No Git Bash:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>mkdir estudos
+cd estudos
+git init
+echo &quot;# Meus estudos&quot; &gt; README.md
+git add README.md
+git commit -m &quot;Começa as anotações&quot;
+git branch -M main
+git remote add origin https://github.com/SEU_USUARIO/estudos.git
+git push -u origin main</code></pre></div>
+<p>Na primeira vez, o GitHub pede para entrar pelo navegador. Se você criou o repositório com README, o envio é recusado: nesse caso, use <code>git clone</code> e ponha os arquivos na pasta clonada.</p>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/javascript"><span>Anterior:</span> JavaScript</a>
+          <a class="passar__depois" href="/fundamentos-da-web/orientacao-a-objetos"><span>Próxima:</span> Orientação a objetos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

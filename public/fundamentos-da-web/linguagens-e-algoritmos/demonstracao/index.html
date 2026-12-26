@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como o computador lê um programa? | learnTECH</title>
+    <meta name="description" content="Escreva um programa em português, veja as três análises, as instruções e o resultado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/linguagens-e-algoritmos/demonstracao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Como o computador lê um programa? | learnTECH" />
+    <meta property="og:description" content="Escreva um programa em português, veja as três análises, as instruções e o resultado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/linguagens-e-algoritmos/demonstracao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="expect" href="#cena-pronta" blocking="render" />
+<link rel="stylesheet" href="/fundamentos-da-web/comum/estilo.css">
+<style>
+#editor { display:grid; gap:1rem; margin-top:1rem; }
+#codigo { min-height:19rem; }
+.resposta { font-weight:600; min-height:1.5em; overflow-wrap:anywhere; }
+details { margin-top:1rem; }
+summary { cursor:pointer; font-weight:600; min-height:2.75rem; align-content:center; }
+.rolar { overflow-x:auto; max-height:22rem; border:1px solid var(--linha); border-radius:.4rem; }
+table { border-collapse:collapse; width:100%; }
+th, td { text-align:left; padding:.35rem .7rem; border-bottom:1px solid var(--linha); overflow-wrap:anywhere; }
+td { font-family:var(--mono); }
+</style>
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="demonstracao">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><a href="/fundamentos-da-web/linguagens-e-algoritmos">Linguagens e algoritmos</a></li>
+          </ol>
+        </nav>
+  <h1>Como o computador lê um programa?</h1>
+  <p>Avance passo a passo. Antes de cada clique, tente adivinhar o que muda.</p>
+  <div id="cenas"></div>
+
+  <section aria-labelledby="t-editor">
+    <h2 id="t-editor">Escreva em português e rode</h2>
+    <p>Mude o programa e erre de propósito: apague um "então", some um texto com um número.</p>
+    <form id="editor">
+      <label>Começar de um exemplo <select id="exemplo"></select></label>
+      <label>Programa <textarea id="codigo" rows="12" spellcheck="false" autocapitalize="off"></textarea></label>
+      <label>Entradas, uma por linha <textarea id="entradas" rows="3" spellcheck="false" autocapitalize="off"></textarea></label>
+      <div class="botoes"><button class="principal">Rodar</button></div>
+    </form>
+    <p class="resposta" id="aviso" role="status"></p>
+    <h3 id="t-saida">Saída</h3>
+    <pre class="saida" id="saida" aria-labelledby="t-saida"></pre>
+    <details><summary>As palavras que a análise léxica achou</summary>
+      <div class="rolar" tabindex="0" role="group" aria-label="Palavras"><table><thead><tr><th scope="col">Linha</th><th scope="col">Palavra</th><th scope="col">Tipo</th></tr></thead><tbody id="palavras"></tbody></table></div></details>
+    <details><summary>As instruções geradas</summary>
+      <div class="rolar" tabindex="0" role="group" aria-label="Instruções"><table><thead><tr><th scope="col">Nº</th><th scope="col">Instrução</th><th scope="col">Linha</th></tr></thead><tbody id="instrucoes"></tbody></table></div></details>
+    <details><summary>As palavras da linguagem</summary>
+      <p><code>leia</code>, <code>escreva</code>, <code>se … então … senão … fim_se</code>, <code>enquanto … faça … fim_enquanto</code>, <code>repita … até</code>, <code>para i de 1 até 10 passo 2 faça … fim_para</code>, <code>escolha x caso 1, 2: … outro_caso: … fim_escolha</code>.</p>
+      <p>Contas: <code>+ - * / ^ div mod</code> e <code>tamanho(texto)</code>. Comparações: <code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code>. Lógica: <code>e</code>, <code>ou</code>, <code>não</code>. Atribuição: <code>&lt;-</code>. Comentário: <code>//</code>. O acento é opcional.</p></details>
+  </section>
+
+  <section aria-labelledby="t-hanoi">
+    <h2 id="t-hanoi">Quantos movimentos?</h2>
+    <label>Discos na torre de Hanói, de 1 a 64 <input id="discos" type="number" min="1" max="64" value="3"></label>
+    <p class="resposta" id="movimentos" role="status"></p>
+  </section>
+
+        <p><a class="botao-forte" href="/fundamentos-da-web/linguagens-e-algoritmos">Ler a aula: Linguagens e algoritmos</a></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/elementos-da-pagina/demonstracao"><span>Anterior:</span> Elementos da página</a>
+          <a class="passar__depois" href="/fundamentos-da-web/javascript/demonstracao"><span>Próxima:</span> JavaScript</a>
+        </nav>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+<script src="/fundamentos-da-web/comum/cenas.js"></script>
+<script src="/fundamentos-da-web/comum/pagina.js"></script>
+<script src="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao/portugol.js"></script>
+<script src="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao/programas.js"></script>
+<script src="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao/quebra.js"></script>
+<script src="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao/cenas-da-aula.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+mostrarCenas($("cenas"), Laboratorio);
+
+for (const [nome, { titulo }] of Object.entries(Programas)) $("exemplo").add(new Option(titulo, nome));
+function carregar() {
+  const { codigo, entradas } = Programas[$("exemplo").value];
+  $("codigo").value = codigo;
+  $("entradas").value = entradas.join("\n");
+  rodar();
+}
+function tabela(id, linhas) {
+  $(id).replaceChildren(...linhas.map((celulas) => {
+    const tr = criar("tr");
+    tr.append(...celulas.map((c) => criar("td", String(c))));
+    return tr;
+  }));
+}
+function rodar() {
+  const codigo = $("codigo").value;
+  let erro = null;
+  let resultado = { saida: [], passos: 0 };
+  let instrucoes = [];
+  let palavras = [];
+  try {
+    palavras = Portugol.lexico(codigo);
+    ({ instrucoes } = Portugol.compilar(codigo));
+    resultado = Portugol.executar(instrucoes, $("entradas").value.split("\n").filter((l) => l.trim()));
+    ({ erro } = resultado);
+  } catch (e) {
+    if (!(e instanceof Portugol.Erro)) throw e;
+    erro = e;
+  }
+  const { saida, passos } = resultado;
+  $("codigo").setAttribute("aria-invalid", erro !== null);
+  $("aviso").textContent = erro ? `Erro ${erro.tipo}, linha ${erro.linha}: ${erro.message}.` : `Rodou até o fim, com ${passos} instruções executadas.`;
+  $("saida").textContent = saida.length > 500 ? `${saida.slice(0, 500).join("\n")}\n… e mais ${saida.length - 500} linhas` : saida.join("\n");
+  tabela("palavras", palavras.map((p) => [p.linha, p.texto, p.tipo]));
+  tabela("instrucoes", instrucoes.map((x, i) => [i, `${x.op} ${x.arg === undefined ? "" : typeof x.arg === "string" && x.op === "PÕE" ? `"${x.arg}"` : Portugol.mostrar(x.arg)}`, x.linha]));
+}
+$("exemplo").addEventListener("change", carregar);
+$("editor").addEventListener("submit", (e) => {
+  e.preventDefault();
+  rodar();
+});
+
+function contar() {
+  const n = Number($("discos").value);
+  const vale = Number.isInteger(n) && n >= 1 && n <= 64;
+  $("discos").setAttribute("aria-invalid", !vale);
+  if (!vale) return ($("movimentos").textContent = "Use um número inteiro de 1 a 64.");
+  const total = 2n ** BigInt(n) - 1n;
+  const anos = Number(total) / (60 * 60 * 24 * 365.25);
+  const escrever = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+  $("movimentos").textContent = `${escrever(total)} ${total === 1n ? "movimento" : "movimentos"}. ${anos >= 1 ? `A um por segundo, cerca de ${escrever(anos)} ${Math.round(anos) === 1 ? "ano" : "anos"}.` : ""}`;
+}
+$("discos").addEventListener("input", contar);
+carregar();
+contar();
+</script>
+<div id="cena-pronta" hidden></div>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

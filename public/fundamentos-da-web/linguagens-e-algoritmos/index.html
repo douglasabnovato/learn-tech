@@ -1,0 +1,514 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linguagens de programação e algoritmos | learnTECH</title>
+    <meta name="description" content="Escrever a receita antes do código, ver como o computador a lê e achar os erros." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/linguagens-e-algoritmos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Linguagens de programação e algoritmos | learnTECH" />
+    <meta property="og:description" content="Escrever a receita antes do código, ver como o computador a lê e achar os erros." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/linguagens-e-algoritmos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">Linguagens e algoritmos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 6 de 15</p>
+        <h1>Linguagens de programação e algoritmos</h1>
+        <p class="faixa__resumo">Escrever a receita antes do código, ver como o computador a lê e achar os erros.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>14 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Escreva um programa em português, veja as três análises, as instruções e o resultado.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#linguagens">Linguagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#do-texto-ao-programa">Do texto ao programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#algoritmos">Algoritmos</a></li>
+                  <li class="guia-sumario__n3"><a href="#logica">Lógica</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-der-erro">Quando der erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-ver-um-erro-de-sintaxe-parar-tudo">1. Ver um erro de sintaxe parar tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-testar-uma-ideia-antes-de-programar">2. Testar uma ideia antes de programar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-escrever-uma-pergunta-que-alguem-responde">3. Escrever uma pergunta que alguém responde</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-linguagens">Linguagens</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-qual-e-a-ferramenta">1. Qual é a ferramenta?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-que-tipo-de-erro">2. Que tipo de erro?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-programas">Programas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-maior-de-dois">3. O maior de dois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-media">4. A média</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-fatorial">5. O fatorial</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-par-ou-impar">6. Par ou ímpar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-contar-caracteres">7. Contar caracteres</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-rastrear">8. Rastrear</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-logica">Lógica</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-expressao">9. A expressão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-as-moedas">10. As moedas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-a-torre">11. A torre</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-deduzir">12. Deduzir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pesquisar">Pesquisar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-melhore-a-busca">13. Melhore a busca</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entrada">Entrada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-o-ponto-do-milhar">14. O ponto do milhar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li><strong>Algoritmo</strong> é a receita: passos claros, em ordem, que acabam.</li>
+<li><strong>Linguagem de programação</strong> é um jeito de escrever a receita que o computador entende.</li>
+<li>Antes de rodar, o programa passa por três análises: <strong>léxica</strong>, <strong>sintática</strong> e <strong>semântica</strong>.</li>
+<li>Quase todo programa é feito de <strong>sequência</strong>, <strong>decisão</strong> e <strong>repetição</strong>.</li>
+<li>Travou num erro? Leia a mensagem, reduza o problema e só então pesquise.</li>
+</ul>
+<h3 id="linguagens">Linguagens</h3>
+<h4 id="para-o-computador-e-para-a-gente">Para o computador e para a gente</h4>
+<p>O processador só entende <strong>código de máquina</strong>: números que dizem o que fazer.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Para o computador e para a gente: Baixo nível, Alto nível" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Baixo nível</th><th scope="col">Alto nível</th></tr></thead>
+<tbody>
+<tr><td>Exemplo</td><td>Assembly</td><td>Python, JavaScript, Java</td></tr>
+<tr><td>Perto de</td><td>processador</td><td>linguagem humana</td></tr>
+<tr><td>O mesmo código em outro computador</td><td>em geral, precisa ser reescrito</td><td>em geral, funciona</td></tr>
+<tr><td>Controle fino do hardware</td><td>sim</td><td>pouco</td></tr>
+<tr><td>Escrever e corrigir</td><td>demora</td><td>é mais rápido</td></tr>
+</tbody></table></div>
+<p>O <strong>assembler</strong> (montador) traduz Assembly para código de máquina.</p>
+<h4 id="html-e-css-sao-linguagens-de-programacao">HTML e CSS são linguagens de programação?</h4>
+<p>Não costumam ser chamadas assim. <strong>HTML</strong> é de marcação: diz o que cada parte é. <strong>CSS</strong> é de estilo: diz como aparece. Quem dá comportamento à página é o <strong>JavaScript</strong>.</p>
+<p>A pergunta rende discussão, e a resposta muda pouco no trabalho: são três ferramentas, e a página usa as três.</p>
+<h4 id="compilar-e-interpretar">Compilar e interpretar</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Compilar e interpretar: Compilar, Interpretar" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Compilar</th><th scope="col">Interpretar</th></tr></thead>
+<tbody>
+<tr><td>Traduz</td><td>o programa todo, antes</td><td>durante a execução</td></tr>
+<tr><td>Erro de escrita na última linha</td><td>aparece antes de começar</td><td>pode aparecer no meio, se a leitura for linha a linha</td></tr>
+<tr><td>Para rodar em outra pessoa</td><td>vai o programa pronto</td><td>é preciso ter o interpretador</td></tr>
+</tbody></table></div>
+<p>Isto é uma escolha da <strong>ferramenta</strong>, e não da linguagem. Muitas misturam as duas coisas:</p>
+<ul>
+<li>o <strong>Python</strong> mais comum compila para um código intermediário (bytecode) e depois interpreta;</li>
+<li>os navegadores fazem o mesmo com <strong>JavaScript</strong>, e compilam para código de máquina os trechos mais usados, durante a execução. É a compilação <em>just in time</em>, ou JIT.</li>
+</ul>
+<p>Por isso o JavaScript avisa de um erro de sintaxe na última linha <strong>antes</strong> de rodar a primeira.</p>
+<h3 id="do-texto-ao-programa">Do texto ao programa</h3>
+<h4 id="as-tres-analises">As três análises</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: As três análises: Análise, Pergunta, Exemplo de erro" tabindex="0"><table>
+<thead><tr><th scope="col">Análise</th><th scope="col">Pergunta</th><th scope="col">Exemplo de erro</th></tr></thead>
+<tbody>
+<tr><td><strong>Léxica</strong></td><td>esta palavra existe?</td><td><code>total &lt;- 10 § 2</code></td></tr>
+<tr><td><strong>Sintática</strong></td><td>a frase está bem montada?</td><td><code>total &lt;- 10 2</code></td></tr>
+<tr><td><strong>Semântica</strong></td><td>a frase faz sentido?</td><td><code>total &lt;- 10 - &quot;2&quot;</code></td></tr>
+</tbody></table></div>
+<p><code>se professor = &quot;Ana&quot;</code> passa pelas duas primeiras. A semântica recusa, se <code>professor</code> nunca recebeu valor.</p>
+<h4 id="analise-e-sintese">Análise e síntese</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>código fonte -&gt; análise léxica, sintática e semântica -&gt; código intermediário
+código intermediário -&gt; otimização -&gt; geração do código final</code></pre></div>
+<p>A primeira parte é a <strong>análise</strong>, também chamada de <em>front-end</em> do compilador. A segunda é a <strong>síntese</strong>, o <em>back-end</em>. Aqui essas palavras não têm a ver com as partes de um site.</p>
+<p>A <a href="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao">demonstração da aula</a> tem um compilador pequeno, com todas essas etapas. Escreva um programa em português e veja as palavras e as instruções.</p>
+<h3 id="algoritmos">Algoritmos</h3>
+<h4 id="o-que-e">O que é</h4>
+<p>Um algoritmo tem passos <strong>bem definidos</strong>, em <strong>ordem</strong>, e <strong>termina</strong>. Pode haver vários para o mesmo problema: um é melhor quando gasta menos passos, ou quando é mais fácil de entender.</p>
+<p><strong>Pseudocódigo</strong> é a receita escrita quase em português, antes de escolher a linguagem.</p>
+<h4 id="variaveis-e-tipos">Variáveis e tipos</h4>
+<p>Uma <strong>variável</strong> é um nome para um valor que pode mudar. Uma <strong>constante</strong> não muda.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Variáveis e tipos: Tipo, Exemplos, Em outras linguagens" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Exemplos</th><th scope="col">Em outras linguagens</th></tr></thead>
+<tbody>
+<tr><td>número inteiro</td><td><code>7</code></td><td><code>int</code></td></tr>
+<tr><td>número com casas</td><td><code>7.5</code></td><td><code>float</code>, <code>double</code></td></tr>
+<tr><td>texto</td><td><code>&quot;bom dia&quot;</code></td><td><code>string</code></td></tr>
+<tr><td>um caractere</td><td><code>'a'</code></td><td><code>char</code>, em algumas</td></tr>
+<tr><td>lógico</td><td><code>verdadeiro</code>, <code>falso</code></td><td><code>bool</code></td></tr>
+</tbody></table></div>
+<p><code>&quot;10&quot;</code> é um texto. Para fazer contas, converta para número.</p>
+<p>Algumas linguagens pedem o tipo, como <code>int idade = 7;</code> em Java. Outras descobrem pelo valor, como <code>idade = 7</code> em Python.</p>
+<p><strong>Atribuir não é comparar.</strong> <code>x &lt;- x + 1</code> quer dizer: calcule a direita e guarde na esquerda.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Variáveis e tipos: Português, Python, JavaScript" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Português</th><th scope="col">Python</th><th scope="col">JavaScript</th></tr></thead>
+<tbody>
+<tr><td>guardar</td><td><code>x &lt;- 5</code></td><td><code>x = 5</code></td><td><code>x = 5</code></td></tr>
+<tr><td>comparar</td><td><code>x = 5</code></td><td><code>x == 5</code></td><td><code>x === 5</code></td></tr>
+<tr><td>diferente</td><td><code>x &lt;&gt; 5</code></td><td><code>x != 5</code></td><td><code>x !== 5</code></td></tr>
+</tbody></table></div>
+<h4 id="operadores">Operadores</h4>
+<ul>
+<li><strong>Aritméticos:</strong> <code>+ - * /</code>, potência, divisão inteira (<code>div</code>) e resto (<code>mod</code>). 17 <code>div</code> 5 = 3, e 17 <code>mod</code> 5 = 2.</li>
+<li><strong>Relacionais:</strong> comparam e respondem verdadeiro ou falso.</li>
+<li><strong>Lógicos:</strong> juntam respostas.</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: Operadores: a, b, a e b, a ou b, não a" tabindex="0"><table>
+<thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">a <strong>e</strong> b</th><th scope="col">a <strong>ou</strong> b</th><th scope="col"><strong>não</strong> a</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>V</td><td>V</td><td>F</td></tr>
+<tr><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td></tr>
+<tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td></tr>
+</tbody></table></div>
+<p>Na dúvida sobre a ordem, use parênteses.</p>
+<p>O computador guarda números em binário, e alguns decimais ficam aproximados: 0.1 + 0.2 aparece como 0.30000000000000004. Para dinheiro, conte em centavos.</p>
+<h4 id="decidir">Decidir</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>se media &gt;= 5 então
+  escreva &quot;Passou&quot;
+senão
+  escreva &quot;Não passou&quot;
+fim_se</code></pre></div>
+<p>Só um dos caminhos roda. Quando a pergunta é &quot;qual destes valores?&quot;, <code>escolha</code> fica mais legível que vários <code>se</code>.</p>
+<h4 id="repetir">Repetir</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Repetir: Estrutura, Pergunta, Roda pelo menos uma vez?, Use quando" tabindex="0"><table>
+<thead><tr><th scope="col">Estrutura</th><th scope="col">Pergunta</th><th scope="col">Roda pelo menos uma vez?</th><th scope="col">Use quando</th></tr></thead>
+<tbody>
+<tr><td><code>enquanto</code></td><td>antes</td><td>não</td><td>não se sabe quantas vezes</td></tr>
+<tr><td><code>repita … até</code></td><td>depois</td><td>sim</td><td>é preciso fazer para saber</td></tr>
+<tr><td><code>para</code></td><td>conta sozinho</td><td>não</td><td>se sabe quantas vezes</td></tr>
+</tbody></table></div>
+<p><code>enquanto</code> diz quando <strong>continuar</strong>. <code>até</code> diz quando <strong>parar</strong>. Trocar um pelo outro pede a condição ao contrário.</p>
+<p>Toda repetição precisa de algo, lá dentro, que a leve ao fim.</p>
+<h4 id="o-mesmo-programa-em-tres-linguagens">O mesmo programa em três linguagens</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>soma &lt;- 0
+para i de 1 até 5 faça
+  soma &lt;- soma + i
+fim_para
+escreva soma</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>soma = 0
+for i in range(1, 6):
+    soma = soma + i
+print(soma)</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>let soma = 0;
+for (let i = 1; i &lt;= 5; i++) {
+  soma = soma + i;
+}
+console.log(soma);</code></pre></div>
+<p>Os três escrevem 15. Aprendeu a ideia numa, falta só a escrita nas outras.</p>
+<h3 id="logica">Lógica</h3>
+<h4 id="deduzir-e-supor">Deduzir e supor</h4>
+<p>Regra: <strong>se chove, levo o guarda-chuva</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Deduzir e supor: Sei que, Concluo, Certeza" tabindex="0"><table>
+<thead><tr><th scope="col">Sei que</th><th scope="col">Concluo</th><th scope="col">Certeza</th></tr></thead>
+<tbody>
+<tr><td>chove</td><td>levo</td><td>sim</td></tr>
+<tr><td>não levo</td><td>não chove</td><td>sim</td></tr>
+<tr><td>levo</td><td>chove?</td><td>não: posso ter levado por outro motivo</td></tr>
+<tr><td>não chove</td><td>não levo?</td><td>não: a regra não fala desse caso</td></tr>
+</tbody></table></div>
+<p>As duas primeiras são <strong>deduções</strong>. Tirar a causa a partir do efeito é um palpite: útil para procurar um defeito, mas é preciso conferir.</p>
+<h4 id="dividir-o-problema">Dividir o problema</h4>
+<ul>
+<li><strong>Torre de Hanói:</strong> para levar 3 discos, leve 2, mova o maior e leve os 2 para cima dele. O problema grande vira dois menores, do mesmo tipo.</li>
+<li><strong>Moeda falsa mais leve:</strong> divida em <strong>três</strong> grupos. A balança tem três respostas: esquerda, direita e igual. Com 9 moedas, bastam 2 pesagens.</li>
+<li><strong>Jarras:</strong> anote cada situação possível e siga sem repetir nenhuma.</li>
+</ul>
+<h3 id="quando-der-erro">Quando der erro</h3>
+<h4 id="antes-de-pesquisar">Antes de pesquisar</h4>
+<ol>
+<li><strong>Leia a mensagem inteira.</strong> Ela diz o tipo, o arquivo e a linha.</li>
+<li><strong>Reduza:</strong> tire partes até sobrar o menor código que ainda falha. Muitas vezes a causa aparece aqui.</li>
+<li><strong>Diga em uma frase</strong> o que você esperava e o que aconteceu.</li>
+</ol>
+<h4 id="na-busca">Na busca</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Na busca: Escreva, Para" tabindex="0"><table>
+<thead><tr><th scope="col">Escreva</th><th scope="col">Para</th></tr></thead>
+<tbody>
+<tr><td>a mensagem em inglês, com o nome da linguagem</td><td>achar mais respostas</td></tr>
+<tr><td>sem nomes do seu projeto</td><td>não limitar a busca</td></tr>
+<tr><td><code>&quot;frase exata&quot;</code></td><td>só páginas com a frase</td></tr>
+<tr><td><code>site:developer.mozilla.org flexbox</code></td><td>um site só, sem espaço depois dos dois pontos</td></tr>
+<tr><td><code>-jquery</code></td><td>tirar um termo</td></tr>
+<tr><td><code>before:2021</code>, <code>after:2024</code></td><td>por data</td></tr>
+<tr><td><code>filetype:pdf</code></td><td>um tipo de arquivo</td></tr>
+</tbody></table></div>
+<p>Não cole na busca, nem num chat, senhas, chaves ou dados de clientes que apareçam na mensagem.</p>
+<h4 id="perguntar-a-alguem">Perguntar a alguém</h4>
+<p>Uma boa pergunta tem: o que você quer fazer, o <strong>menor código</strong> que mostra o problema, a mensagem de erro em texto e o que já tentou. No Stack Overflow, procure antes se a pergunta já existe e marque a linguagem.</p>
+<p>Copiou uma resposta? Entenda antes de usar, veja a data e a licença, e teste.</p>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td>JavaScript é executado à medida que é traduzido, trecho a trecho</td><td>o arquivo todo passa pela análise antes, e há compilação durante a execução</td></tr>
+<tr><td>texto que só tem números não serve para contas</td><td>serve, depois de convertido</td></tr>
+<tr><td>baixo nível abstrai a máquina</td><td>é o contrário: alto nível abstrai, e baixo nível expõe</td></tr>
+<tr><td><code>related:</code> acha termos relacionados</td><td>não consta na lista atual de operadores do Google que consultamos</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li><code>escreva &quot;Olá</code> tem erro de qual tipo?</li>
+<li>Um programa que soma errado, mas roda, tem erro semântico?</li>
+<li>Com 27 moedas e uma mais leve, quantas pesagens bastam?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Léxico: as aspas não fecham, e a palavra não se completa.</li>
+<li>Não no sentido do compilador, que não vê problema nenhum. É um erro de <strong>lógica</strong>: só testes o encontram.</li>
+<li>Três: 27, 9, 3, 1.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-ver-um-erro-de-sintaxe-parar-tudo">1. Ver um erro de sintaxe parar tudo</h3>
+<p>No navegador, aperte F12, abra o Console e cole:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>console.log(&quot;primeira&quot;);
+console.log(&quot;segunda&quot;</code></pre></div>
+<p>Com o parêntese que falta, nada roda: nem a primeira linha. O navegador analisa tudo antes.</p>
+<h3 id="usos-praticos-2-testar-uma-ideia-antes-de-programar">2. Testar uma ideia antes de programar</h3>
+<p>Escreva a receita em português na <a href="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao">demonstração da aula</a> e rode com entradas pequenas. Teste também as bordas: zero, vazio, empate. Depois passe para a linguagem de verdade.</p>
+<h3 id="usos-praticos-3-escrever-uma-pergunta-que-alguem-responde">3. Escrever uma pergunta que alguém responde</h3>
+<p>Use este modelo, para um fórum, um colega ou uma IA:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Quero: somar os preços de uma lista.
+Código: (o menor que mostra o problema)
+Entrada: 10 e 5
+Esperava: 15
+Aconteceu: 105
+Já tentei: conferir se a lista está vazia.</code></pre></div>
+<p>Muitas vezes a resposta aparece ao preencher. Aqui, <code>105</code> já mostra que os preços são textos.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>Compilar</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Glossary/Compile" target="_blank" rel="noopener noreferrer">Compile<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Compilação durante a execução</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Glossary/Just_In_Time_Compilation" target="_blank" rel="noopener noreferrer">Just-In-Time Compilation<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>JavaScript no Chrome</td><td>V8, <a href="https://v8.dev/docs/ignition" target="_blank" rel="noopener noreferrer">Ignition<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Bytecode do Python</td><td>Python, <a href="https://docs.python.org/3/glossary.html" target="_blank" rel="noopener noreferrer">Glossary<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Comparar em JavaScript</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness" target="_blank" rel="noopener noreferrer">Equality comparisons and sameness<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Operadores da busca</td><td>Google, <a href="https://support.google.com/websearch/answer/2466433?hl=en" target="_blank" rel="noopener noreferrer">Refine Google searches<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developers.google.com/search/docs/monitor-debug/search-operators" target="_blank" rel="noopener noreferrer">Search operators<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+<p>As páginas de ajuda do Stack Overflow recusaram a leitura automática. O que o resumo diz sobre perguntar é conselho nosso, e não uma citação delas.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote class="guia-copiavel"><p>Os programas dos exercícios 3 a 8 e as respostas de 2, 9, 10 e 11 são conferidos em testes automáticos. As outras respostas foram feitas à mão. Os programas rodam na <a href="/fundamentos-da-web/linguagens-e-algoritmos/demonstracao">demonstração da aula</a>.</p></blockquote>
+<h3 id="exercicios-linguagens">Linguagens</h3>
+<h4 id="exercicios-1-qual-e-a-ferramenta">1. Qual é a ferramenta?</h4>
+<p><strong>Enunciado.</strong> Diga o que é cada um: a) traduz Assembly para código de máquina; b) traduz o programa inteiro antes de rodar; c) traduz enquanto roda; d) marca o que é título e o que é parágrafo; e) escolhe a cor do título.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> a) assembler; b) compilador; c) interpretador; d) HTML; e) CSS.</p>
+</div></details>
+<h4 id="exercicios-2-que-tipo-de-erro">2. Que tipo de erro?</h4>
+<p><strong>Enunciado.</strong> Léxico, sintático ou semântico?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>a) idade &lt;- 20 $
+b) se idade &gt; 18 escreva &quot;ok&quot; fim_se
+c) escreva idade          (a única linha do programa)
+d) x &lt;- &quot;3&quot; * 2</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> a) léxico: <code>$</code> não existe na linguagem; b) sintático: falta o <code>então</code>; c) semântico: <code>idade</code> não recebeu valor; d) semântico: texto não se multiplica.</p>
+</div></details>
+<h3 id="exercicios-programas">Programas</h3>
+<h4 id="exercicios-3-o-maior-de-dois">3. O maior de dois</h4>
+<p><strong>Enunciado.</strong> Leia dois números e mostre o maior. Lembre do empate.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>leia a, b
+se a &gt; b então
+  escreva &quot;Maior: &quot;, a
+senão
+  se b &gt; a então
+    escreva &quot;Maior: &quot;, b
+  senão
+    escreva &quot;São iguais&quot;
+  fim_se
+fim_se</code></pre></div>
+<p>Com 8 e 13, escreve <code>Maior: 13</code>.</p>
+</div></details>
+<h4 id="exercicios-4-a-media">4. A média</h4>
+<p><strong>Enunciado.</strong> Leia duas notas, mostre a média e diga se a pessoa passou, com 5 ou mais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>leia nota1, nota2
+media &lt;- (nota1 + nota2) / 2
+escreva &quot;Média: &quot;, media
+se media &gt;= 5 então
+  escreva &quot;Passou&quot;
+senão
+  escreva &quot;Não passou&quot;
+fim_se</code></pre></div>
+<p>Sem os parênteses, só a segunda nota seria dividida: 4 e 7 dariam 7.5, e não 5.5.</p>
+</div></details>
+<h4 id="exercicios-5-o-fatorial">5. O fatorial</h4>
+<p><strong>Enunciado.</strong> Calcule n!, o produto de 1 até n. Quanto dá para 5? E para 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>leia n
+resultado &lt;- 1
+para i de 2 até n faça
+  resultado &lt;- resultado * i
+fim_para
+escreva n, &quot;! = &quot;, resultado</code></pre></div>
+<p>5! = 120. Para 0, a repetição não roda, e fica o 1: certo, porque 0! = 1.</p>
+</div></details>
+<h4 id="exercicios-6-par-ou-impar">6. Par ou ímpar</h4>
+<p><strong>Enunciado.</strong> Diga se um número é par.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>leia n
+se n mod 2 = 0 então
+  escreva &quot;par&quot;
+senão
+  escreva &quot;ímpar&quot;
+fim_se</code></pre></div>
+</div></details>
+<h4 id="exercicios-7-contar-caracteres">7. Contar caracteres</h4>
+<p><strong>Enunciado.</strong> Quantos caracteres tem um texto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>leia frase
+escreva &quot;A frase tem &quot;, tamanho(frase), &quot; caracteres&quot;</code></pre></div>
+<p><code>bom dia</code> tem 7: o espaço conta.</p>
+</div></details>
+<h4 id="exercicios-8-rastrear">8. Rastrear</h4>
+<p><strong>Enunciado.</strong> Sem rodar, diga o que aparece.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>x &lt;- 1
+enquanto x &lt; 20 faça
+  x &lt;- x * 3
+fim_enquanto
+escreva x</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> x vale 1, 3, 9 e 27. Com 27, a pergunta <code>x &lt; 20</code> dá falso.</p>
+<p><strong>Resposta:</strong> 27. A repetição só confere no começo de cada volta, e por isso passa de 20.</p>
+</div></details>
+<h3 id="exercicios-logica">Lógica</h3>
+<h4 id="exercicios-9-a-expressao">9. A expressão</h4>
+<p><strong>Enunciado.</strong> Com <code>idade = 16</code> e <code>acompanhado = verdadeiro</code>, quanto vale <code>idade &gt;= 18 ou (idade &gt;= 14 e acompanhado)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> <code>falso ou (verdadeiro e verdadeiro)</code> = <code>falso ou verdadeiro</code>.</p>
+<p><strong>Resposta:</strong> verdadeiro.</p>
+</div></details>
+<h4 id="exercicios-10-as-moedas">10. As moedas</h4>
+<p><strong>Enunciado.</strong> Entre cinco moedas, uma é mais leve. Ache-a numa balança de dois pratos. E entre nove?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong> Com cinco: pese duas contra duas. Se der igual, é a que ficou fora. Se não, pese uma contra a outra do lado mais leve. No pior caso, são 2 pesagens.</p>
+<p>Com nove: pese três contra três. O grupo certo é o mais leve, ou o que ficou fora. Com as três dele, pese uma contra uma. Também são 2.</p>
+</div></details>
+<h4 id="exercicios-11-a-torre">11. A torre</h4>
+<p><strong>Enunciado.</strong> Quantos movimentos pede a torre de Hanói com 4 discos? E com 10?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Para 4: leva 3, move o maior e leva 3 de novo. 7 + 1 + 7 = 15. Cada disco a mais dobra o total e soma 1.</p>
+<p><strong>Resposta:</strong> 15 e 1.023, que é 2¹⁰ - 1.</p>
+</div></details>
+<h4 id="exercicios-12-deduzir">12. Deduzir</h4>
+<p><strong>Enunciado.</strong> Regra: &quot;se o servidor cai, o site sai do ar&quot;. O site saiu do ar. O servidor caiu? E se o site está no ar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> Com o site fora, não dá para afirmar: pode ser a rede ou o domínio. É uma pista para investigar. Com o site no ar, dá: o servidor não caiu.</p>
+</div></details>
+<h3 id="exercicios-pesquisar">Pesquisar</h3>
+<h4 id="exercicios-13-melhore-a-busca">13. Melhore a busca</h4>
+<p><strong>Enunciado.</strong> Alguém buscou: <code>meu site da padaria não funciona a função total deu erro undefined is not a function</code>. Melhore.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong> <code>javascript &quot;is not a function&quot; array</code>. Saíram o nome do projeto e a história. Ficaram a linguagem, o trecho fixo da mensagem entre aspas e um palpite: <code>array</code>, o tipo de valor que parece envolvido.</p>
+</div></details>
+<h3 id="exercicios-entrada">Entrada</h3>
+<h4 id="exercicios-14-o-ponto-do-milhar">14. O ponto do milhar</h4>
+<p><strong>Enunciado.</strong> Um programa pede o salário. A pessoa digita <code>1.000</code>, e o cálculo sai com 1 real. O programa tem defeito? O que ele deveria fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> No Brasil, o ponto separa o milhar. Na maioria das linguagens, separa os decimais. O mesmo texto tem dois sentidos, e o programa escolheu um <strong>sem avisar</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 14. O ponto do milhar: Digitado, Para a pessoa, Lido direto" tabindex="0"><table>
+<thead><tr><th scope="col">Digitado</th><th scope="col">Para a pessoa</th><th scope="col">Lido direto</th></tr></thead>
+<tbody>
+<tr><td><code>1000</code></td><td>mil</td><td>1000</td></tr>
+<tr><td><code>1.000</code></td><td>mil</td><td>1</td></tr>
+<tr><td><code>1.000,50</code></td><td>mil e cinquenta centavos</td><td>não é número</td></tr>
+<tr><td><code>1,5</code></td><td>um e meio</td><td>não é número</td></tr>
+</tbody></table></div>
+<p><strong>Resposta.</strong> Tem: ele errou calado. Quando a entrada tem dois sentidos, pergunte de novo e mostre como escrever. É o que a demonstração desta aula faz: digite <code>1.000</code> num dos programas. Num formulário só para dinheiro em reais, também serve ler sempre no formato brasileiro, e mostrar &quot;R$ 1.000,00&quot; antes de confirmar.</p>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/elementos-da-pagina"><span>Anterior:</span> Elementos da página</a>
+          <a class="passar__depois" href="/fundamentos-da-web/javascript"><span>Próxima:</span> JavaScript</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,11 +1,13 @@
 /* Trilhas.test.jsx — trilhas por objetivo (#132): tempo de cada passo, passos resolvidos pela cópia local
    e a página com objetivo, ordem e tempo estimado. Renderiza no servidor, sem dependência nova. */
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { Trilhas } from "./Trilhas";
 import { TrilhasHome } from "../home/trilhas/TrilhasHome";
 import trilhas from "../../constants/trilhasData";
+import trilhaWeb from "../../constants/trilhaWebData";
 import blog from "../../constants/blogData";
 import { CATALOGO_LOCAL } from "../../services/conteudo";
 import navbar from "../../constants/navbarData";
@@ -73,8 +75,27 @@ describe("página /trilhas", () => {
       expect(html).toContain(t.titulo);
       expect(html).toContain(t.objetivo);
     }
-    expect(html.match(/<ol/g)).toHaveLength(3);
+    /* As 3 por objetivo e a de aulas. */
+    expect(html.match(/<ol/g)).toHaveLength(4);
     expect(html.match(/passos · cerca de \d+ h/g)).toHaveLength(3);
+  });
+
+  it("a trilha Fundamentos da web vem primeiro, com as 15 aulas em links comuns para páginas que existem", () => {
+    expect(html.indexOf(trilhaWeb.titulo)).toBeLessThan(html.indexOf(trilhas.itens[0].titulo));
+    expect(trilhaWeb.aulas).toHaveLength(15);
+    for (const { nome, caminho } of trilhaWeb.aulas) {
+      expect(html).toMatch(new RegExp(`<a href="${caminho}"[^>]*>.*?${nome}</a>`));
+      expect(existsSync(`public${caminho}/index.html`), caminho).toBe(true);
+    }
+    expect(html).toContain(`href="${trilhaWeb.caminho}"`);
+  });
+
+  it("as páginas prontas usam a mesma fonte e o mesmo desenho do site", () => {
+    const iguais = [
+      ["public/trilha/inter-latin.woff2", "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"],
+      ["public/trilha/logo.svg", "src/components/logo/assets/logo192.svg"],
+    ];
+    for (const [copia, original] of iguais) expect(readFileSync(copia).equals(readFileSync(original)), copia).toBe(true);
   });
 
   it("a home leva a cada trilha e o menu tem o item Trilhas", () => {

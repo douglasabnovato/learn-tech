@@ -1,0 +1,516 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Introdução a sistemas e aplicações | learnTECH</title>
+    <meta name="description" content="O que há dentro do computador, o que o sistema operacional faz e o caminho de uma página pela rede." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/sistemas-e-aplicacoes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Introdução a sistemas e aplicações | learnTECH" />
+    <meta property="og:description" content="O que há dentro do computador, o que o sistema operacional faz e o caminho de uma página pela rede." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/sistemas-e-aplicacoes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">Sistemas e aplicações</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 1 de 15</p>
+        <h1>Introdução a sistemas e aplicações</h1>
+        <p class="faixa__resumo">O que há dentro do computador, o que o sistema operacional faz e o caminho de uma página pela rede.</p>
+        <p class="faixa__meta"><span>15 min de leitura</span> <span>13 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/sistemas-e-aplicacoes/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Veja, passo a passo, a CPU, a memória, o sistema operacional e o caminho de uma página.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#programar">Programar</a></li>
+                  <li class="guia-sumario__n3"><a href="#hardware">Hardware</a></li>
+                  <li class="guia-sumario__n3"><a href="#software">Software</a></li>
+                  <li class="guia-sumario__n3"><a href="#sistema-operacional">Sistema operacional</a></li>
+                  <li class="guia-sumario__n3"><a href="#internet">Internet</a></li>
+                  <li class="guia-sumario__n3"><a href="#web">Web</a></li>
+                  <li class="guia-sumario__n3"><a href="#aplicacoes-web">Aplicações web</a></li>
+                  <li class="guia-sumario__n3"><a href="#engenharia-de-software">Engenharia de software</a></li>
+                  <li class="guia-sumario__n3"><a href="#areas-de-trabalho">Áreas de trabalho</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-site-nao-abre-por-onde-comecar">1. O site não abre: por onde começar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-ver-o-rodizio-na-sua-maquina">2. Ver o rodízio na sua máquina</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-um-endereco-que-diz-o-que-e">3. Um endereço que diz o que é</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-programar">Programar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-menor-nota">1. A menor nota</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-passo-que-falta">2. O passo que falta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-computador">Computador</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-programa-da-maquina-de-brinquedo">3. O programa da máquina de brinquedo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-dado-ou-instrucao">4. Dado ou instrução?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-separe-as-pecas">5. Separe as peças</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-sistema-operacional">Sistema operacional</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-rodizio">6. O rodízio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-internet-e-web">Internet e web</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantos-enderecos">7. Quantos endereços</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-as-partes-do-endereco">8. As partes do endereço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-de-quem-e-o-erro">9. De quem é o erro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-estatico-ou-dinamico">10. Estático ou dinâmico?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-a-conta-que-nao-fecha">11. A conta que não fecha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-engenharia-de-software">Engenharia de software</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-pedido-vago">12. O pedido vago</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-codigo-que-funciona">13. Código que funciona</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li><strong>Programar</strong> é escrever, numa linguagem, os passos que resolvem um problema.</li>
+<li>O <strong>hardware</strong> é a parte física. O <strong>software</strong> é a parte escrita, que diz ao hardware o que fazer.</li>
+<li>O <strong>sistema operacional</strong> divide a máquina entre os programas.</li>
+<li>A <strong>internet</strong> liga redes. A <strong>web</strong> é um dos serviços que rodam sobre ela.</li>
+<li>Uma <strong>aplicação web</strong> tem uma parte no navegador, o front-end, e outra no servidor, o back-end.</li>
+</ul>
+<h3 id="programar">Programar</h3>
+<h4 id="algoritmo">Algoritmo</h4>
+<p>Um <strong>algoritmo</strong> é uma sequência de passos, clara e com fim, que resolve um problema. Ele existe antes do código. Para achar a menor nota de uma pilha de provas:</p>
+<ol>
+<li>Pegue a primeira prova e anote a nota.</li>
+<li>Pegue a próxima. Se a nota for menor, troque a anotação.</li>
+<li>Repita o passo 2 até a pilha acabar.</li>
+<li>A nota anotada é a menor.</li>
+</ol>
+<p>Os passos 2 e 3 já têm o que todo programa tem: <strong>decisão</strong> e <strong>repetição</strong>. E a pilha vazia? O passo 1 falha. Achar esses casos é metade do trabalho.</p>
+<h4 id="do-algoritmo-ao-programa">Do algoritmo ao programa</h4>
+<p>O computador só executa <strong>código de máquina</strong>, que é binário. Nós escrevemos numa <strong>linguagem de programação</strong>, com regras de escrita (a sintaxe) e de significado (a semântica). Um <strong>compilador</strong> ou um <strong>interpretador</strong> faz a ponte. A <a href="/fundamentos-da-web/linguagens-e-algoritmos">aula de Linguagens e algoritmos</a> explica a diferença.</p>
+<h3 id="hardware">Hardware</h3>
+<h4 id="as-partes">As partes</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: As partes: Parte, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Processador (CPU)</td><td>executa as instruções</td></tr>
+<tr><td>Memória RAM</td><td>guarda o que está em uso; perde tudo sem energia</td></tr>
+<tr><td>Armazenamento (SSD, HD)</td><td>guarda os arquivos, mesmo desligado</td></tr>
+<tr><td>Placa-mãe</td><td>liga as peças; os caminhos são os <strong>barramentos</strong></td></tr>
+<tr><td>Fonte</td><td>alimenta tudo</td></tr>
+</tbody></table></div>
+<p>O resto são <strong>periféricos</strong>, separados pelo sentido do dado:</p>
+<ul>
+<li><strong>de entrada:</strong> teclado, mouse, microfone;</li>
+<li><strong>de saída:</strong> monitor, impressora, caixa de som;</li>
+<li><strong>de entrada e saída:</strong> tela de toque, modem.</li>
+</ul>
+<p>Há quem ponha também o HD, o SSD e a placa de vídeo entre os periféricos, por não serem vitais para ligar a máquina.</p>
+<h4 id="o-programa-tambem-fica-na-memoria">O programa também fica na memória</h4>
+<p>Os primeiros computadores eletrônicos eram reprogramados trocando cabos e chaves. Na <strong>arquitetura de von Neumann</strong>, as instruções e os dados ficam na mesma memória. Trocar de programa é só escrever outra coisa nela.</p>
+<p>A CPU repete um ciclo: <strong>buscar</strong> a próxima instrução, <strong>decodificar</strong> e <strong>executar</strong>. O <a href="/fundamentos-da-web/sistemas-e-aplicacoes/demonstracao">visual</a> mostra uma máquina pequena que faz isso.</p>
+<p>A <strong>frequência</strong> (o clock), em GHz, conta os ciclos por segundo: 3 GHz são três bilhões. Ela só compara bem processadores da mesma família, porque o trabalho feito em cada ciclo muda de um para outro, e o número de núcleos também conta.</p>
+<h4 id="ram-e-armazenamento">RAM e armazenamento</h4>
+<p>Abrir um arquivo é copiá-lo do armazenamento para a RAM. Salvar é o caminho de volta. O <strong>HD</strong> tem discos que giram e uma cabeça que lê. O <strong>SSD</strong> não tem parte móvel e é bem mais rápido, mas costuma custar mais por gigabyte.</p>
+<h4 id="quatro-geracoes">Quatro gerações</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quatro gerações: Geração, Tecnologia" tabindex="0"><table>
+<thead><tr><th scope="col">Geração</th><th scope="col">Tecnologia</th></tr></thead>
+<tbody>
+<tr><td>1ª</td><td>válvulas</td></tr>
+<tr><td>2ª</td><td>transistores</td></tr>
+<tr><td>3ª</td><td>circuitos integrados</td></tr>
+<tr><td>4ª</td><td>muitos milhares de transistores num chip só (VLSI)</td></tr>
+</tbody></table></div>
+<h4 id="escolher-um-computador-para-programar">Escolher um computador para programar</h4>
+<p>Em 2022, uma recomendação comum era processador intermediário recente, mais de 8 GB de RAM e SSD. Os modelos envelhecem, mas a ordem da conta continua boa:</p>
+<ol>
+<li>RAM suficiente para o editor, o navegador e um servidor local abertos ao mesmo tempo. Veja se dá para aumentar depois.</li>
+<li>SSD, e não HD, para o sistema e os projetos.</li>
+<li>Processador recente. Compare por testes do uso real, e não só por GHz.</li>
+<li>Construção: teclado, tela, calor e conserto. É o que se usa o dia todo.</li>
+</ol>
+<h3 id="software">Software</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Software: Tipo, Papel" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Papel</th></tr></thead>
+<tbody>
+<tr><td>Sistema operacional</td><td>liga o hardware aos programas</td></tr>
+<tr><td>Driver</td><td>ensina o sistema a falar com um aparelho</td></tr>
+<tr><td>Ferramenta de programação</td><td>editor, compilador, interpretador</td></tr>
+<tr><td>Aplicativo</td><td>resolve um problema da pessoa</td></tr>
+</tbody></table></div>
+<p><strong>Software livre</strong> dá a liberdade de usar, estudar, mudar e redistribuir. Não quer dizer grátis. O <strong>proprietário</strong> tem o uso limitado pela licença, e também pode ser grátis.</p>
+<h3 id="sistema-operacional">Sistema operacional</h3>
+<h4 id="as-partes-2">As partes</h4>
+<ul>
+<li><strong>Núcleo (kernel):</strong> fala com o hardware e controla o acesso a ele.</li>
+<li><strong>Escalonador:</strong> decide qual programa usa a CPU agora.</li>
+<li><strong>Gerenciador de arquivos:</strong> organiza o que está no disco.</li>
+<li><strong>Interface:</strong> janelas e ícones, ou o <strong>terminal</strong>, onde se escreve o comando.</li>
+</ul>
+<h4 id="as-tres-funcoes">As três funções</h4>
+<p><strong>Processos.</strong> Um programa em execução é um <strong>processo</strong>. Cada um recebe a CPU por um instante e volta para a fila. A troca é tão rápida que tudo parece rodar junto. Com vários núcleos, alguns rodam mesmo ao mesmo tempo.</p>
+<p>O escalonador precisa equilibrar metas que brigam: ser justo, responder rápido a quem clica e não deixar a CPU parada.</p>
+<p><strong>Memória.</strong> Cada processo tem a sua área e não alcança a dos outros. A <strong>área de transferência</strong>, do copiar e colar, é um espaço que o sistema oferece para eles trocarem dados.</p>
+<p><strong>Arquivos.</strong> Um arquivo tem nome, tamanho, data e tipo. A <strong>extensão</strong>, depois do último ponto, indica o tipo, mas é só parte do nome: trocar <code>.png</code> por <code>.pdf</code> não converte nada. As <strong>pastas</strong> guardam arquivos e outras pastas, e o conjunto forma uma árvore.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As três funções: Windows, Linux e macOS" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Windows</th><th scope="col">Linux e macOS</th></tr></thead>
+<tbody>
+<tr><td>Começo da árvore</td><td>uma letra por unidade, <code>C:\</code></td><td>uma raiz só, <code>/</code></td></tr>
+<tr><td>Separador</td><td><code>\</code></td><td><code>/</code></td></tr>
+<tr><td>Exemplo</td><td><code>C:\aulas\web\notas.txt</code></td><td><code>/home/ana/aulas/notas.txt</code></td></tr>
+</tbody></table></div>
+<h4 id="onde-ele-roda">Onde ele roda</h4>
+<ul>
+<li><strong>Computador pessoal:</strong> Windows, macOS e as distribuições Linux.</li>
+<li><strong>Servidor:</strong> principalmente Linux, e também o Windows Server. O que conta é estabilidade e segurança.</li>
+<li><strong>Celular:</strong> Android, que usa o núcleo Linux, e iOS.</li>
+<li><strong>Embarcado:</strong> relógio, caixa eletrônico, roteador. Faz poucas coisas, com poucos recursos.</li>
+</ul>
+<h3 id="internet">Internet</h3>
+<h4 id="uma-rede-sem-centro">Uma rede sem centro</h4>
+<p>A <strong>ARPANET</strong> ligou os primeiros quatro computadores em 1969. Ela usava <strong>comutação de pacotes</strong>: a mensagem é cortada em partes numeradas, e cada uma pode seguir por um caminho. Se uma linha cai, as partes vão por outra.</p>
+<p>Um <strong>protocolo</strong> é um conjunto de regras combinadas para conversar. Em 1º de janeiro de 1983, a ARPANET passou a usar o <strong>TCP/IP</strong>, que ainda é a base da internet:</p>
+<ul>
+<li>o <strong>IP</strong> leva cada pacote até o endereço;</li>
+<li>o <strong>TCP</strong> numera, confere, pede de novo o que faltou e junta na ordem.</li>
+</ul>
+<h4 id="como-a-sua-casa-se-conecta">Como a sua casa se conecta</h4>
+<p>O aparelho fala com o <strong>roteador</strong> ou modem. Ele usa a <strong>rede de acesso</strong> (fibra, cabo, rádio) para chegar ao <strong>provedor</strong>, que entrega um endereço IP e a saída para a internet.</p>
+<h4 id="ip-e-mac">IP e MAC</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: IP e MAC: Endereço IP, Endereço MAC" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Endereço IP</th><th scope="col">Endereço MAC</th></tr></thead>
+<tbody>
+<tr><td>Identifica</td><td>uma conexão com a rede</td><td>uma placa de rede</td></tr>
+<tr><td>Alcance</td><td>entre redes</td><td>só dentro da rede local</td></tr>
+<tr><td>Formato</td><td>IPv4: quatro números de 0 a 255</td><td>seis bytes em hexadecimal</td></tr>
+<tr><td>Exemplo</td><td><code>203.0.113.7</code></td><td><code>00:00:5E:00:53:01</code></td></tr>
+<tr><td>Muda?</td><td>sim, conforme a rede</td><td>vem de fábrica, mas o sistema pode trocar</td></tr>
+</tbody></table></div>
+<p>O IPv4 tem cerca de 4,3 bilhões de endereços, e já não basta. O <strong>IPv6</strong> usa 128 bits.</p>
+<h4 id="dns">DNS</h4>
+<p>O <strong>DNS</strong> troca nomes por números IP. Ele é distribuído: nenhum servidor sabe tudo, e cada um indica quem sabe mais. Foi descrito em 1983 e entrou em uso em 1984.</p>
+<h3 id="web">Web</h3>
+<p>A web é de 1989, e não é a internet: é um serviço sobre ela, como o e-mail. Ela junta três ideias:</p>
+<ul>
+<li>o <strong>HTML</strong>, que escreve páginas com ligações;</li>
+<li>a <strong>URL</strong>, que dá um endereço a cada coisa;</li>
+<li>o <strong>HTTP</strong>, que pede e entrega.</li>
+</ul>
+<p>O <strong>cliente</strong> (o navegador) pede. O <strong>servidor</strong> responde.</p>
+<h4 id="as-partes-de-uma-url">As partes de uma URL</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>https://cantina.example:8443/busca?prato=sopa&amp;dia=2#precos</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: As partes de uma URL: Parte, No exemplo, Obrigatória ao escrever?" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">No exemplo</th><th scope="col">Obrigatória ao escrever?</th></tr></thead>
+<tbody>
+<tr><td>Protocolo</td><td><code>https</code></td><td>não: o navegador completa</td></tr>
+<tr><td>Servidor</td><td><code>cantina.example</code></td><td>sim</td></tr>
+<tr><td>Porta</td><td><code>8443</code></td><td>não: 443 no https e 80 no http</td></tr>
+<tr><td>Caminho</td><td><code>/busca</code></td><td>não: sem ele, vale <code>/</code></td></tr>
+<tr><td>Parâmetros</td><td><code>prato=sopa</code> e <code>dia=2</code></td><td>não</td></tr>
+<tr><td>Âncora</td><td><code>#precos</code></td><td>não; fica no navegador</td></tr>
+</tbody></table></div>
+<p>Em <code>loja.cantina.example</code>, o <code>loja</code> é um <strong>subdomínio</strong>: um nome criado por quem é dono de <code>cantina.example</code>.</p>
+<h4 id="pedido-e-resposta">Pedido e resposta</h4>
+<p>O navegador manda um verbo e um caminho: <code>GET /busca</code>. O servidor responde com um código e o conteúdo. <code>200</code> deu certo, <code>404</code> não existe, <code>500</code> o servidor falhou. O HTTP <strong>não guarda memória</strong> entre um pedido e outro. Quem faz o site lembrar de você é outra peça, como o cookie.</p>
+<h3 id="aplicacoes-web">Aplicações web</h3>
+<h4 id="pagina-site-e-aplicacao">Página, site e aplicação</h4>
+<p>Uma <strong>página</strong> é um documento com a sua URL. Um <strong>site</strong> é um conjunto de páginas. Uma <strong>aplicação web</strong> é um programa que se usa pelo navegador, sem instalar: e-mail, loja, editor de texto.</p>
+<ul>
+<li><strong>Site estático:</strong> o servidor entrega arquivos prontos. É simples, rápido e barato.</li>
+<li><strong>Site dinâmico:</strong> a página é montada na hora, em geral com dados de um banco. Quem edita usa uma tela, como a de um <strong>CMS</strong>, e não precisa mexer no código.</li>
+</ul>
+<h4 id="front-end-e-back-end">Front-end e back-end</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Front-end e back-end: Front-end, Back-end" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Front-end</th><th scope="col">Back-end</th></tr></thead>
+<tbody>
+<tr><td>Roda</td><td>no navegador</td><td>no servidor</td></tr>
+<tr><td>Cuida</td><td>do que se vê e toca</td><td>das regras e dos dados</td></tr>
+<tr><td>Linguagens</td><td>HTML, CSS, JavaScript</td><td>JavaScript, Java, Python, PHP, C#, Go</td></tr>
+<tr><td>Quem vê o código</td><td>qualquer visitante</td><td>só quem cuida do servidor</td></tr>
+</tbody></table></div>
+<p>A última linha tem uma consequência: <strong>senha e regra de negócio não podem morar no front-end</strong>. O navegador pode conferir um campo para ajudar, mas o servidor precisa conferir de novo.</p>
+<h4 id="api-endpoint-e-json">API, endpoint e JSON</h4>
+<p>Uma <strong>API</strong> é o conjunto de pedidos que um sistema aceita de outro. Cada endereço dela é um <strong>endpoint</strong>, como <code>/api/pratos/7</code>. A resposta costuma vir em <strong>JSON</strong>, que é texto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>{ &quot;nome&quot;: &quot;Feijoada&quot;, &quot;preco&quot;: 32 }</code></pre></div>
+<p>O JSON parece um objeto do JavaScript, mas é mais rígido: os nomes vão entre aspas duplas, e não há comentário.</p>
+<h4 id="tradicional-ou-spa">Tradicional ou SPA</h4>
+<p>No site tradicional, cada clique traz um documento novo. Na <strong>SPA</strong> (<em>single-page application</em>), o navegador carrega um documento só, e o JavaScript troca o conteúdo.</p>
+<p>A SPA fica mais fluida depois de aberta. Em troca, a primeira carga pesa mais, e o endereço, o botão voltar e a leitura por buscadores passam a exigir cuidado.</p>
+<h3 id="engenharia-de-software">Engenharia de software</h3>
+<h4 id="por-que-nao-e-como-fabricar">Por que não é como fabricar</h4>
+<p>Fabricar a segunda geladeira custa quase o mesmo que a primeira. Copiar um programa custa quase nada: o custo está em <strong>criar e manter</strong>.</p>
+<p>O software também não gasta com o uso. Mas ele <strong>deteriora</strong>: cada mudança feita às pressas deixa a próxima mais difícil.</p>
+<h4 id="cinco-atividades">Cinco atividades</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Cinco atividades: Atividade, Pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Atividade</th><th scope="col">Pergunta</th></tr></thead>
+<tbody>
+<tr><td>Comunicação</td><td>do que a pessoa precisa?</td></tr>
+<tr><td>Planejamento</td><td>quem faz o quê, até quando, com quais riscos?</td></tr>
+<tr><td>Modelagem</td><td>como as partes se encaixam?</td></tr>
+<tr><td>Construção</td><td>o código funciona, e os testes provam?</td></tr>
+<tr><td>Implantação</td><td>quem usa ficou bem atendido?</td></tr>
+</tbody></table></div>
+<p>Elas não acontecem uma vez só. O comum é dar voltas pequenas, com uma entrega em cada.</p>
+<h4 id="sete-principios">Sete princípios</h4>
+<ol>
+<li><strong>Ter um motivo.</strong> Se não serve a quem usa, não faça.</li>
+<li><strong>Manter simples.</strong> Simples não é malfeito: tirar o que sobra dá trabalho.</li>
+<li><strong>Manter a visão.</strong> Sem uma ideia central, o sistema vira remendo.</li>
+<li><strong>Pensar em quem vem depois.</strong> Alguém vai ler, corrigir e continuar.</li>
+<li><strong>Estar aberto ao futuro.</strong> As exigências mudam.</li>
+<li><strong>Planejar o reúso.</strong> O que se aproveita bem foi pensado para isso.</li>
+<li><strong>Pensar antes de fazer.</strong></li>
+</ol>
+<p>O 2 e o 5 puxam para lados opostos. Preparar tudo para um futuro que não chega também é complicar. Um bom acordo: deixe <strong>fácil de mudar</strong>, em vez de já deixar pronto.</p>
+<h4 id="boas-praticas">Boas práticas</h4>
+<p>Código é lido muito mais vezes do que é escrito. Nome claro, função pequena, teste e um histórico que explica o porquê valem mais do que esperteza. Código limpo não roda mais rápido por ser limpo; ele é mais fácil de corrigir.</p>
+<h3 id="areas-de-trabalho">Áreas de trabalho</h3>
+<ul>
+<li><strong>Front-end</strong>, <strong>back-end</strong> e <strong>full stack</strong>, que faz os dois.</li>
+<li><strong>Mobile:</strong> aplicativos de celular.</li>
+<li><strong>DevOps:</strong> o caminho do código até o ar, e a saúde do que está no ar.</li>
+</ul>
+<p>Três conselhos não envelhecem: comece pelos fundamentos, estude com constância e fique perto de quem sabe mais. Números de vagas e salários mudam rápido. Para decidir algo hoje, procure a pesquisa do ano.</p>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td>a ARPANET estava em 17 locais em 1966</td><td>os quatro primeiros pontos são de 1969</td></tr>
+<tr><td>o HTTP e o HTML são de meados dos anos 90</td><td>a proposta da web é de 1989, e o primeiro navegador e o primeiro servidor, de 1990</td></tr>
+<tr><td>o Red Hat é mantido pela Oracle</td><td>a Red Hat é da IBM desde 2019. A Oracle tem o Oracle Linux, que é outro</td></tr>
+<tr><td>o MAC identifica cada máquina, e é por ele que o provedor separa os aparelhos</td><td>ele é da placa de rede, vale só na rede local, e celulares usam endereços sorteados</td></tr>
+<tr><td>o caminho da URL é obrigatório</td><td>quem escreve pode omitir: vale <code>/</code></td></tr>
+<tr><td>mais frequência é mais velocidade</td><td>só vale entre processadores parecidos</td></tr>
+<tr><td>aplicação web é tudo o que roda em servidor de terceiro</td><td>o que a define é o uso pelo navegador; parte dela roda nele, e o servidor pode ser seu</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li>O computador desligou no meio de um texto não salvo. Por que ele se perdeu?</li>
+<li>O erro 404 prova que o DNS funcionou?</li>
+<li>Por que esconder um botão no front-end não protege uma função?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>A parte nova estava só na RAM, que se apaga sem energia.</li>
+<li>Prova que algum servidor recebeu o pedido e respondeu. Para isso, o nome precisou virar um IP, a não ser que o endereço já fosse um IP.</li>
+<li>Porque o código do navegador está na mão do visitante, que pode fazer o pedido sem o botão. Quem protege é o back-end.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-site-nao-abre-por-onde-comecar">1. O site não abre: por onde começar</h3>
+<p>Siga o caminho do pedido e pare no primeiro passo que falha.</p>
+<ol>
+<li>Outro site abre? Se nenhum abre, o problema é na sua conexão.</li>
+<li>O navegador diz que não achou o servidor? Confira o nome e o DNS.</li>
+<li>Apareceu um código? <code>404</code> é o caminho, e <code>500</code> é o servidor.</li>
+<li>A página abre sem estilo? Aperte F12, abra a aba Rede e procure o arquivo que falhou.</li>
+</ol>
+<p>No Git Bash, dois comandos mostram os passos separados:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>nslookup example.com
+curl -I https://example.com</code></pre></div>
+<p>O primeiro pergunta ao DNS. O segundo mostra o código da resposta.</p>
+<h3 id="usos-praticos-2-ver-o-rodizio-na-sua-maquina">2. Ver o rodízio na sua máquina</h3>
+<p>Abra o Gerenciador de Tarefas (Ctrl + Shift + Esc) e ordene os processos por CPU. São dezenas deles, para poucos núcleos. Abra um vídeo e veja a ordem mudar.</p>
+<h3 id="usos-praticos-3-um-endereco-que-diz-o-que-e">3. Um endereço que diz o que é</h3>
+<p><code>/pratos/feijoada</code> conta a quem lê o que vai abrir. <code>/p?id=7831</code> não conta. Um bom caminho também ajuda quem recebe o link numa mensagem.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>Partes da URL</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL" target="_blank" rel="noopener noreferrer">What is a URL?<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Pedido, resposta e falta de memória do HTTP</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener noreferrer">Overview of HTTP<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>JSON é texto</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON" target="_blank" rel="noopener noreferrer">Working with JSON<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>SPA</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Glossary/SPA" target="_blank" rel="noopener noreferrer">SPA<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>ARPANET em 1969, TCP/IP em 1983 e DNS em 1984</td><td>IETF, <a href="https://www.rfc-editor.org/rfc/rfc2235.txt" target="_blank" rel="noopener noreferrer">RFC 2235<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>A web em 1989 e 1990</td><td>W3C, <a href="https://www.w3.org/People/Berners-Lee/" target="_blank" rel="noopener noreferrer">Tim Berners-Lee<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Red Hat e IBM</td><td>Red Hat, <a href="https://www.redhat.com/en/about/press-releases/ibm-closes-landmark-acquisition-red-hat-34-billion-defines-open-hybrid-cloud-future" target="_blank" rel="noopener noreferrer">anúncio da compra<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Endereço MAC sorteado</td><td>Android, <a href="https://source.android.com/docs/core/connect/wifi-mac-randomization" target="_blank" rel="noopener noreferrer">Implement MAC randomization<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote class="guia-copiavel"><p>As respostas dos exercícios 1, 3, 4, 6, 7 e 8 são calculadas de novo em testes automáticos. As outras foram feitas à mão.</p></blockquote>
+<h3 id="exercicios-programar">Programar</h3>
+<h4 id="exercicios-1-a-menor-nota">1. A menor nota</h4>
+<p><strong>Enunciado.</strong> Siga o algoritmo do resumo com as notas 7, 4, 9, 4 e 6. Quantas vezes a anotação é trocada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Anota 7. O 4 é menor: troca. O 9 não é. O segundo 4 não é menor que 4: não troca. O 6 não é.</p>
+<p><strong>Resposta:</strong> a menor é 4, com uma troca.</p>
+</div></details>
+<h4 id="exercicios-2-o-passo-que-falta">2. O passo que falta</h4>
+<p><strong>Enunciado.</strong> O que há de errado neste algoritmo para atravessar a rua? &quot;1. Olhe para os dois lados. 2. Se vier carro, espere. 3. Atravesse.&quot;</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> Depois de esperar, ele atravessa sem olhar outra vez. Falta a repetição: &quot;enquanto vier carro, espere e olhe de novo&quot;. Um algoritmo precisa dizer quando repetir.</p>
+</div></details>
+<h3 id="exercicios-computador">Computador</h3>
+<h4 id="exercicios-3-o-programa-da-maquina-de-brinquedo">3. O programa da máquina de brinquedo</h4>
+<p><strong>Enunciado.</strong> Na máquina do visual, os endereços 5 e 6 guardam 20 e 8. O que fica no endereço 7?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>0: CARREGAR 5
+1: SUBTRAIR 6
+2: SUBTRAIR 6
+3: GUARDAR 7
+4: PARAR</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O acumulador vale 20, depois 12, depois 4. O 4 é guardado.</p>
+<p><strong>Resposta:</strong> 4.</p>
+</div></details>
+<h4 id="exercicios-4-dado-ou-instrucao">4. Dado ou instrução?</h4>
+<p><strong>Enunciado.</strong> O que acontece se alguém trocar o endereço 4 do exercício anterior por <code>CARREGAR 5</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O programa não para mais no 4. A CPU segue para o endereço 5 e tenta executar o que encontra. Lá está o número 20.</p>
+<p><strong>Resposta.</strong> Erro: 20 não é uma instrução. Como programa e dados dividem a memória, só a ordem do programa diz o que é o quê.</p>
+</div></details>
+<h4 id="exercicios-5-separe-as-pecas">5. Separe as peças</h4>
+<p><strong>Enunciado.</strong> Diga se cada item é de entrada, de saída ou dos dois: leitor de código de barras, projetor, tela de celular, fone com microfone.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong> Entrada; saída; os dois; os dois.</p>
+</div></details>
+<h3 id="exercicios-sistema-operacional">Sistema operacional</h3>
+<h4 id="exercicios-6-o-rodizio">6. O rodízio</h4>
+<p><strong>Enunciado.</strong> A precisa de 5 fatias, B de 2 e C de 3. Cada vez vale no máximo 2 fatias. Em que ordem eles usam a CPU, e quem termina primeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A usa 2 (faltam 3). B usa 2 e termina. C usa 2 (falta 1). A usa 2 (falta 1). C usa 1 e termina. A usa 1 e termina.</p>
+<p><strong>Resposta:</strong> A, B, C, A, C, A. O B termina primeiro.</p>
+</div></details>
+<h3 id="exercicios-internet-e-web">Internet e web</h3>
+<h4 id="exercicios-7-quantos-enderecos">7. Quantos endereços</h4>
+<p><strong>Enunciado.</strong> O IPv4 tem quatro números de 0 a 255. Quantos endereços existem? Dá um para cada pessoa, se houver 8 bilhões?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cada número tem 256 valores: 256 · 256 · 256 · 256 = 4.294.967.296.</p>
+<p><strong>Resposta.</strong> Cerca de 4,3 bilhões. Não dá nem um por pessoa.</p>
+</div></details>
+<h4 id="exercicios-8-as-partes-do-endereco">8. As partes do endereço</h4>
+<p><strong>Enunciado.</strong> Separe <code>http://horta.example/mudas/alface?mes=5&amp;tipo=roxa#rega</code>. Qual é a porta? O que não chega ao servidor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong> Protocolo <code>http</code>, servidor <code>horta.example</code>, caminho <code>/mudas/alface</code>, parâmetros <code>mes = 5</code> e <code>tipo = roxa</code>, âncora <code>rega</code>. A porta não foi escrita, e o http usa a 80. A âncora fica no navegador.</p>
+</div></details>
+<h4 id="exercicios-9-de-quem-e-o-erro">9. De quem é o erro?</h4>
+<p><strong>Enunciado.</strong> Diga onde procurar o problema: a) o navegador diz que não achou o servidor; b) <code>404</code>; c) <code>500</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) No nome ou na rede: o DNS não respondeu, ou o nome está errado.</li>
+<li>b) No caminho: o servidor respondeu que não tem aquilo.</li>
+<li>c) No servidor: ele recebeu o pedido e falhou ao atender.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-10-estatico-ou-dinamico">10. Estático ou dinâmico?</h4>
+<p><strong>Enunciado.</strong> Escolha para: a) o cardápio de um restaurante que muda os pratos todo dia; b) a página de um casamento; c) uma loja.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) Dinâmico: quem cozinha troca o prato numa tela, sem depender de quem programa.</li>
+<li>b) Estático: muda pouco, e fica simples e barato.</li>
+<li>c) Dinâmico: preço, estoque e pedido mudam a toda hora.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-11-a-conta-que-nao-fecha">11. A conta que não fecha</h4>
+<p><strong>Enunciado.</strong> Uma loja confere o desconto só no JavaScript da página. O que pode dar errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong> O visitante controla o próprio navegador e pode mandar ao servidor um pedido com o preço que quiser. O servidor precisa calcular o desconto de novo, com o preço do banco. A conta da página serve só para mostrar.</p>
+</div></details>
+<h3 id="exercicios-engenharia-de-software">Engenharia de software</h3>
+<h4 id="exercicios-12-o-pedido-vago">12. O pedido vago</h4>
+<p><strong>Enunciado.</strong> Alguém pede &quot;um sistema para a biblioteca&quot;. Qual das cinco atividades vem antes, e que perguntas ela faria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> A comunicação. Por exemplo: quem vai usar? O que hoje dá errado: livro sumido, fila, atraso? Quantos livros e leitores há? O que precisa estar pronto primeiro? Sem isso, corre-se o risco de construir bem a coisa errada.</p>
+</div></details>
+<h4 id="exercicios-13-codigo-que-funciona">13. Código que funciona</h4>
+<p><strong>Enunciado.</strong> Os dois trechos fazem a mesma coisa. Por que o segundo é melhor, se a velocidade é igual?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const f = (a) =&gt; a.filter((x) =&gt; x.d &lt; 0).length;
+
+const contarAtrasados = (livros) =&gt; livros.filter((livro) =&gt; livro.diasRestantes &lt; 0).length;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong> Porque se lê sem perguntar a quem escreveu. Quem precisar mudar a regra acha o lugar e entende o que mexe.</p>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          
+          <a class="passar__depois" href="/fundamentos-da-web/html"><span>Próxima:</span> HTML e elementos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

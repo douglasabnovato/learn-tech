@@ -1,0 +1,551 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orientação a objetos em JavaScript | learnTECH</title>
+    <meta name="description" content="Objetos, classes, herança e composição, com os dados protegidos de quem não deve mudá-los." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/orientacao-a-objetos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Orientação a objetos em JavaScript | learnTECH" />
+    <meta property="og:description" content="Objetos, classes, herança e composição, com os dados protegidos de quem não deve mudá-los." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/orientacao-a-objetos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">Orientação a objetos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 9 de 15</p>
+        <h1>Orientação a objetos em JavaScript</h1>
+        <p class="faixa__resumo">Objetos, classes, herança e composição, com os dados protegidos de quem não deve mudá-los.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/orientacao-a-objetos/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Classes, objetos, herança, dados privados e polimorfismo em JavaScript, passo a passo.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#classes-e-objetos">Classes e objetos</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-pilares">Os pilares</a></li>
+                  <li class="guia-sumario__n3"><a href="#mais-ferramentas">Mais ferramentas</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exemplo">Exemplo</a>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-voce-ja-usa-objetos-de-classes">1. Você já usa objetos de classes</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-erro-com-nome-proprio">2. Um erro com nome próprio</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-descobrir-o-que-um-objeto-sabe-fazer">3. Descobrir o que um objeto sabe fazer</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-classes-e-objetos">Classes e objetos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-de-o-nome-certo">1. Dê o nome certo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-retangulo">2. O retângulo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-objeto-ou-dois">3. Um objeto ou dois?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-dados-protegidos">Dados protegidos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-termometro">4. O termômetro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-conta-que-nao-fica-negativa">5. A conta que não fica negativa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-heranca-e-polimorfismo">Herança e polimorfismo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-os-funcionarios">6. Os funcionários</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-conserte">7. Conserte</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-sem-perguntar-o-tipo">8. Sem perguntar o tipo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mais-ferramentas">Mais ferramentas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quantos-ja-foram-criados">9. Quantos já foram criados?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-a-playlist">10. A playlist</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-contador-que-parou">11. O contador que parou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-loja-em-arquivos-separados">12. A loja em arquivos separados</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li>Um <strong>objeto</strong> junta dados (atributos) e o que se faz com eles (métodos).</li>
+<li>Uma <strong>classe</strong> é o molde. <code>new</code> cria um objeto a partir dela.</li>
+<li>Dentro de um método, <code>this</code> é o objeto que está antes do ponto na chamada.</li>
+<li><strong>É um</strong> pede herança (<code>extends</code>). <strong>Tem um</strong> pede composição.</li>
+<li>Esconda com <code>#</code> o que não pode ser mudado de qualquer jeito.</li>
+</ul>
+<h3 id="classes-e-objetos">Classes e objetos</h3>
+<h4 id="duas-formas-de-organizar">Duas formas de organizar</h4>
+<p>Na programação <strong>estruturada</strong>, o programa é dividido em funções, e os dados passam de uma para outra. Na <strong>orientada a objetos</strong>, cada dado anda junto das funções que cuidam dele.</p>
+<p>Nenhuma é melhor sempre. Para uma conta simples, uma função basta. Quando várias funções mexem nos mesmos dados, e há regras a respeitar, o objeto ajuda.</p>
+<h4 id="declarar-e-criar">Declarar e criar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Livro {
+  emprestado = false;              // valor inicial de todo livro
+
+  constructor(titulo, paginas) {   // roda a cada new
+    this.titulo = titulo;
+    this.paginas = paginas;
+  }
+  emprestar() {                    // método: sem a palavra function
+    this.emprestado = true;
+  }
+}
+const contos = new Livro(&quot;Contos&quot;, 120);
+contos.emprestar();</code></pre></div>
+<ul>
+<li><code>contos</code> é uma <strong>instância</strong> de <code>Livro</code>.</li>
+<li>O construtor é opcional. Sem ele, o JavaScript usa um vazio. Numa subclasse, o padrão repassa tudo para a superclasse.</li>
+<li>A classe precisa ser declarada <strong>antes</strong> de ser usada.</li>
+<li>Esquecer o <code>new</code> dá erro: <em>Class constructor Livro cannot be invoked without 'new'</em>.</li>
+</ul>
+<h4 id="quem-e-o-this">Quem é o <code>this</code></h4>
+<p>É o objeto antes do ponto, na hora da chamada. Se o método for passado solto, ele perde o dono:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>botao.addEventListener(&quot;click&quot;, contador.somar);         // o this será o botão
+botao.addEventListener(&quot;click&quot;, () =&gt; contador.somar()); // certo</code></pre></div>
+<h4 id="atribuir-nao-copia">Atribuir não copia</h4>
+<p>Números, textos e booleanos são copiados. Objetos, não: a atribuição dá mais um nome ao mesmo objeto.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const b = a;                   // o mesmo objeto
+const c = { ...a };            // cópia rasa: os objetos de dentro continuam os mesmos
+const d = structuredClone(a);  // cópia completa</code></pre></div>
+<p>Com objetos de uma classe, as duas cópias perdem os métodos e os dados privados. Para copiar, crie outro com <code>new</code>.</p>
+<h4 id="modo-estrito">Modo estrito</h4>
+<p>Escreva <code>&quot;use strict&quot;;</code> na primeira linha do arquivo. Um nome digitado errado passa a dar erro, em vez de criar uma variável global.</p>
+<p>O ponto e vírgula fica <strong>fora</strong> das aspas. Módulos e o interior das classes já são estritos.</p>
+<h3 id="os-pilares">Os pilares</h3>
+<h4 id="encapsulamento">Encapsulamento</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Conta {
+  #saldo = 0;                          // privado
+  depositar(valor) {
+    if (!(valor &gt; 0)) throw new RangeError(&quot;Valor inválido&quot;);
+    this.#saldo += valor;
+  }
+  get saldo() { return this.#saldo; }  // lê-se conta.saldo, sem parênteses
+}</code></pre></div>
+<p>O <code>#</code> vale para atributos e métodos. Só o código dentro das chaves da classe os vê: nem as subclasses.</p>
+<p>Há dois jeitos de dar acesso:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Encapsulamento: Escreve-se, Usa-se" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Escreve-se</th><th scope="col">Usa-se</th></tr></thead>
+<tbody>
+<tr><td>com <code>get</code> e <code>set</code></td><td><code>get saldo() { ... }</code></td><td><code>conta.saldo</code></td></tr>
+<tr><td>com métodos comuns</td><td><code>getSaldo() { ... }</code></td><td><code>conta.getSaldo()</code></td></tr>
+</tbody></table></div>
+<p>Não crie um <code>set</code> para tudo. Se qualquer um pode trocar qualquer valor, esconder não serviu para nada.</p>
+<p>O <code>#</code> protege contra enganos no código. Não guarda segredos: tudo o que vai para o navegador pode ser lido.</p>
+<h4 id="heranca">Herança</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Ebook extends Livro {
+  constructor(titulo, paginas, formato) {
+    super(titulo, paginas);   // sempre antes do this
+    this.formato = formato;
+  }
+}</code></pre></div>
+<ul>
+<li><code>super(...)</code> chama o construtor da superclasse.</li>
+<li><code>super.metodo()</code> chama a versão dela de um método.</li>
+<li><code>super.atributo</code> <strong>não</strong> lê um atributo do objeto. Para isso, use <code>this.atributo</code>.</li>
+</ul>
+<h4 id="polimorfismo">Polimorfismo</h4>
+<p>Classes diferentes respondem ao mesmo pedido, cada uma do seu jeito:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (const p of produtos) console.log(p.dados());</code></pre></div>
+<p>O laço não pergunta de que tipo é cada um. Um produto novo entra sem mexer nele. Para reescrever um método, declare outro com o mesmo nome na subclasse.</p>
+<h3 id="mais-ferramentas">Mais ferramentas</h3>
+<h4 id="o-que-e-da-classe">O que é da classe</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Musica {
+  static formato = &quot;mp3&quot;;
+  static emMinutos(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, &quot;0&quot;)}`; }
+}
+Musica.emMinutos(190); // &quot;3:10&quot;</code></pre></div>
+<p>O que é <code>static</code> pertence à classe, e não aos objetos. As subclasses também o alcançam: <code>Ebook.x</code> acha o que for estático em <code>Livro</code>.</p>
+<h4 id="composicao">Composição</h4>
+<p>Um carrinho <strong>tem</strong> produtos e <strong>tem</strong> um cupom:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Carrinho {
+  #itens = [];
+  constructor(cupom) { this.cupom = cupom; }
+  incluir(produto) { this.#itens.push(produto); }
+}</code></pre></div>
+<p>A regra do desconto fica no cupom. Mudou a regra, só o cupom muda.</p>
+<p>Na dúvida, prefira composição. A herança amarra: uma mudança na superclasse atinge todas as filhas. Mais de dois ou três níveis costumam virar confusão.</p>
+<h4 id="um-arquivo-por-classe">Um arquivo por classe</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>// livro.mjs
+import { Produto } from &quot;./produto.mjs&quot;;
+export class Livro extends Produto { /* ... */ }</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;script type=&quot;module&quot; src=&quot;principal.mjs&quot;&gt;&lt;/script&gt;</code></pre></div>
+<ul>
+<li>As chaves em <code>import { Produto }</code> são obrigatórias para o que foi exportado pelo nome.</li>
+<li>O caminho leva <code>./</code> e a extensão.</li>
+<li>Módulos não carregam ao abrir o arquivo com dois cliques: é preciso um servidor. No VS Code, a extensão Live Server faz isso. O <a href="#exemplo">exemplo</a> traz um pequeno, feito com Node.</li>
+</ul>
+<h4 id="o-que-ha-por-baixo">O que há por baixo</h4>
+<p>JavaScript procura um nome no objeto. Se não achar, sobe para o <strong>protótipo</strong> dele, onde ficam os métodos da classe, e assim por diante. Por isso o método existe uma vez só, e não em cada objeto. A <a href="/fundamentos-da-web/orientacao-a-objetos/demonstracao">demonstração da aula</a> mostra essa busca.</p>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td><code>&quot;use strict;&quot;</code>, com o ponto e vírgula dentro das aspas, liga o modo estrito</td><td>não liga, e não avisa. É <code>&quot;use strict&quot;;</code></td></tr>
+<tr><td>toda classe precisa de um construtor</td><td>é opcional. Numa subclasse, o padrão chama <code>super</code> com os mesmos valores</td></tr>
+<tr><td><code>super</code> dá acesso aos atributos da superclasse</td><td>dá acesso aos métodos. Os atributos do objeto se leem com <code>this</code></td></tr>
+<tr><td>o estático pertence só à classe que o declarou</td><td>as subclasses também o alcançam</td></tr>
+<tr><td><code>get</code> e <code>set</code> servem para nomear métodos</td><td>servem, mas a linguagem também tem <code>get</code> e <code>set</code> próprios, usados sem parênteses</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li>Uma playlist deve herdar de <code>Musica</code>?</li>
+<li>O que acontece com <code>const b = a; b.nome = &quot;Rui&quot;;</code> se <code>a</code> é um objeto?</li>
+<li>Por que <code>setTimeout(relogio.avancar, 1000)</code> falha?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Não. Uma playlist <strong>tem</strong> músicas: é composição.</li>
+<li><code>a.nome</code> também passa a ser &quot;Rui&quot;. São dois nomes para o mesmo objeto.</li>
+<li>O método vai sem o dono, e o <code>this</code> dele deixa de ser <code>relogio</code>. Use <code>() =&gt; relogio.avancar()</code>.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exemplo">
+            <h2 id="exemplo">Exemplo</h2>
+<p>Uma loja com produtos, livros e cupom de desconto, uma classe por arquivo. <a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/index.html">Veja o recibo</a> no navegador, ou baixe os sete arquivos para a mesma pasta:</p>
+<ul>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/produto.mjs" download>produto.mjs</a>, <a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/livro.mjs" download>livro.mjs</a>, <a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/cupom.mjs" download>cupom.mjs</a> e <a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/carrinho.mjs" download>carrinho.mjs</a>: as classes;</li>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/principal.mjs" download>principal.mjs</a>: monta um carrinho e mostra o recibo;</li>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/index.html" download>index.html</a>: a mesma coisa no navegador;</li>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/servir.mjs" download>servir.mjs</a>: o servidor pequeno, só para esta pasta e só para o seu computador.</li>
+</ul>
+<p>Com o Node 22, no Git Bash, dentro da pasta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>node principal.mjs
+node servir.mjs</code></pre></div>
+<p>O segundo comando mostra um endereço para abrir no navegador. Pare com Ctrl+C.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-voce-ja-usa-objetos-de-classes">1. Você já usa objetos de classes</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const hoje = new Date();
+const letras = new Set(&quot;banana&quot;);
+const partes = new URL(&quot;https://example.com/loja?pagina=2&quot;);
+partes.searchParams.get(&quot;pagina&quot;); // &quot;2&quot;</code></pre></div>
+<p>Datas, conjuntos e endereços já vêm prontos, com métodos. Antes de criar uma classe, veja se a linguagem não tem uma.</p>
+<h3 id="usos-praticos-2-um-erro-com-nome-proprio">2. Um erro com nome próprio</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>class SaldoInsuficiente extends Error {
+  constructor(falta) {
+    super(`Faltam ${falta} centavos`);
+    this.name = &quot;SaldoInsuficiente&quot;;
+    this.falta = falta;
+  }
+}</code></pre></div>
+<p>Quem chama pode separar este erro dos outros com <code>erro instanceof SaldoInsuficiente</code>, e usar <code>erro.falta</code>.</p>
+<h3 id="usos-praticos-3-descobrir-o-que-um-objeto-sabe-fazer">3. Descobrir o que um objeto sabe fazer</h3>
+<p>No console do navegador, <code>console.dir(objeto)</code> mostra os atributos e, em <code>[[Prototype]]</code>, os métodos da classe.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<p>Todas da MDN, em inglês.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>Classes</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes" target="_blank" rel="noopener noreferrer">Using classes<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Construtor</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor" target="_blank" rel="noopener noreferrer">constructor<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Atributos</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields" target="_blank" rel="noopener noreferrer">Public class fields<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>#</code></td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements" target="_blank" rel="noopener noreferrer">Private elements<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>get</code> e <code>set</code></td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get" target="_blank" rel="noopener noreferrer">getter<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>static</code></td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static" target="_blank" rel="noopener noreferrer">static<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Herança</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends" target="_blank" rel="noopener noreferrer">extends<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/super" target="_blank" rel="noopener noreferrer">super<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>this</code></td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this" target="_blank" rel="noopener noreferrer">this<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Modo estrito</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode" target="_blank" rel="noopener noreferrer">Strict mode<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Módulos</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">JavaScript modules<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Protótipos</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain" target="_blank" rel="noopener noreferrer">Inheritance and the prototype chain<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+<p>A preferência por composição e o limite de dois ou três níveis de herança são conselhos nossos.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote class="guia-copiavel"><p>O código das respostas 2 a 11 é lido desta página e executado em testes automáticos. A 1 e a 12 foram conferidas à mão.</p></blockquote>
+<h3 id="exercicios-classes-e-objetos">Classes e objetos</h3>
+<h4 id="exercicios-1-de-o-nome-certo">1. Dê o nome certo</h4>
+<p><strong>Enunciado.</strong> Em <code>const rex = new Cachorro(&quot;Rex&quot;); rex.latir();</code>, diga quem é: a) a classe; b) a instância; c) o argumento; d) o método.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> a) <code>Cachorro</code>; b) <code>rex</code>; c) <code>&quot;Rex&quot;</code>; d) <code>latir</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-retangulo">2. O retângulo</h4>
+<p><strong>Enunciado.</strong> Crie a classe <code>Retangulo</code>, com base e altura, e os métodos <code>area</code> e <code>ehQuadrado</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Retangulo {
+  constructor(base, altura) {
+    this.base = base;
+    this.altura = altura;
+  }
+  area() {
+    return this.base * this.altura;
+  }
+  ehQuadrado() {
+    return this.base === this.altura;
+  }
+}</code></pre></div>
+</div></details>
+<h4 id="exercicios-3-um-objeto-ou-dois">3. Um objeto ou dois?</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Ponto {
+  constructor(x) { this.x = x; }
+}
+const a = new Ponto(1);
+const b = a;
+const c = new Ponto(1);
+b.x = 9;
+console.log(a.x, c.x, a === b, a === c);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> <code>9 1 true false</code>. <code>b</code> é outro nome para <code>a</code>. <code>c</code> é outro objeto, mesmo tendo nascido igual.</p>
+</div></details>
+<h3 id="exercicios-dados-protegidos">Dados protegidos</h3>
+<h4 id="exercicios-4-o-termometro">4. O termômetro</h4>
+<p><strong>Enunciado.</strong> Guarde graus Celsius. Deixe ler e trocar também em Fahrenheit, e recuse valores abaixo de -273,15 °C.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Termometro {
+  #celsius = 0;
+  get celsius() {
+    return this.#celsius;
+  }
+  set celsius(valor) {
+    if (!(valor &gt;= -273.15)) throw new RangeError(&quot;Temperatura impossível&quot;);
+    this.#celsius = valor;
+  }
+  get fahrenheit() {
+    return this.#celsius * 1.8 + 32;
+  }
+  set fahrenheit(valor) {
+    this.celsius = (valor - 32) / 1.8;
+  }
+}</code></pre></div>
+<p>O <code>set fahrenheit</code> usa o <code>set celsius</code>: a regra fica num lugar só. A condição com <code>!</code> e <code>&gt;=</code> também recusa <code>NaN</code>.</p>
+</div></details>
+<h4 id="exercicios-5-a-conta-que-nao-fica-negativa">5. A conta que não fica negativa</h4>
+<p><strong>Enunciado.</strong> Crie <code>Conta</code>, com <code>depositar</code>, <code>sacar</code> e um <code>saldo</code> que só se lê. Use centavos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Conta {
+  #saldo = 0;
+  get saldo() {
+    return this.#saldo;
+  }
+  #conferir(valor) {
+    if (!Number.isSafeInteger(valor) || valor &lt;= 0) throw new RangeError(&quot;Valor inválido&quot;);
+  }
+  depositar(valor) {
+    this.#conferir(valor);
+    this.#saldo += valor;
+  }
+  sacar(valor) {
+    this.#conferir(valor);
+    if (valor &gt; this.#saldo) throw new RangeError(&quot;Saldo insuficiente&quot;);
+    this.#saldo -= valor;
+  }
+}</code></pre></div>
+<p><code>#conferir</code> é um método privado. Como não há <code>set saldo</code>, <code>conta.saldo = 999</code> não muda nada, e dá erro no modo estrito.</p>
+</div></details>
+<h3 id="exercicios-heranca-e-polimorfismo">Herança e polimorfismo</h3>
+<h4 id="exercicios-6-os-funcionarios">6. Os funcionários</h4>
+<p><strong>Enunciado.</strong> Todo funcionário tem nome e salário. Quem gerencia recebe um bônus de 20%. Escreva <code>pagamento()</code> para os dois.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Funcionario {
+  constructor(nome, salario) {
+    this.nome = nome;
+    this.salario = salario;
+  }
+  pagamento() {
+    return this.salario;
+  }
+}
+class Gerente extends Funcionario {
+  pagamento() {
+    return Math.round(super.pagamento() * 1.2);
+  }
+}</code></pre></div>
+<p><code>Gerente</code> não precisa de construtor. Com <code>super.pagamento()</code>, a conta comum não se repete.</p>
+</div></details>
+<h4 id="exercicios-7-conserte">7. Conserte</h4>
+<p><strong>Enunciado.</strong> Este código dá erro. Por quê?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Veiculo {
+  constructor(rodas) { this.rodas = rodas; }
+}
+class Moto extends Veiculo {
+  constructor(marca) {
+    this.marca = marca;
+  }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong> Falta chamar <code>super</code> antes de usar <code>this</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Veiculo {
+  constructor(rodas) { this.rodas = rodas; }
+}
+class Moto extends Veiculo {
+  constructor(marca) {
+    super(2);
+    this.marca = marca;
+  }
+}</code></pre></div>
+</div></details>
+<h4 id="exercicios-8-sem-perguntar-o-tipo">8. Sem perguntar o tipo</h4>
+<p><strong>Enunciado.</strong> Troque os <code>if</code> por polimorfismo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function som(bicho) {
+  if (bicho.tipo === &quot;gato&quot;) return &quot;miau&quot;;
+  if (bicho.tipo === &quot;pato&quot;) return &quot;quá&quot;;
+  return &quot;...&quot;;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Bicho {
+  som() { return &quot;...&quot;; }
+}
+class Gato extends Bicho {
+  som() { return &quot;miau&quot;; }
+}
+class Pato extends Bicho {
+  som() { return &quot;quá&quot;; }
+}</code></pre></div>
+<p>Para um bicho novo, cria-se uma classe, e nada do que existe muda.</p>
+</div></details>
+<h3 id="exercicios-mais-ferramentas">Mais ferramentas</h3>
+<h4 id="exercicios-9-quantos-ja-foram-criados">9. Quantos já foram criados?</h4>
+<p><strong>Enunciado.</strong> Dê a cada <code>Pedido</code> um número: 1, 2, 3...</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Pedido {
+  static #ultimo = 0;
+  constructor() {
+    this.numero = ++Pedido.#ultimo;
+  }
+  static get quantos() {
+    return Pedido.#ultimo;
+  }
+}</code></pre></div>
+<p>O contador é da classe, e privado: ninguém de fora o estraga.</p>
+</div></details>
+<h4 id="exercicios-10-a-playlist">10. A playlist</h4>
+<p><strong>Enunciado.</strong> Uma playlist tem músicas. Escreva <code>incluir</code> e <code>duracao</code>, que devolve o total em segundos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Playlist {
+  #musicas = [];
+  incluir(...musicas) {
+    this.#musicas.push(...musicas);
+    return this;
+  }
+  get duracao() {
+    return this.#musicas.reduce((soma, m) =&gt; soma + m.segundos, 0);
+  }
+}</code></pre></div>
+<p>É composição: a playlist não é uma música.</p>
+</div></details>
+<h4 id="exercicios-11-o-contador-que-parou">11. O contador que parou</h4>
+<p><strong>Enunciado.</strong> <code>depois(c.somar)</code> dá erro. Conserte sem mudar a função <code>depois</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Contador {
+  valor = 0;
+  somar() { this.valor++; }
+}
+const depois = (f) =&gt; f();
+const c = new Contador();</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong> Passe uma função que faz a chamada inteira:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Contador {
+  valor = 0;
+  somar() { this.valor++; }
+}
+const depois = (f) =&gt; f();
+const c = new Contador();
+depois(() =&gt; c.somar());</code></pre></div>
+</div></details>
+<h4 id="exercicios-12-a-loja-em-arquivos-separados">12. A loja em arquivos separados</h4>
+<p><strong>Enunciado.</strong> Monte um carrinho com produtos, livros e cupom de desconto, uma classe por arquivo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> Está em <code>exemplo/</code>:</p>
+<ul>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/produto.mjs">produto.mjs</a>: o preço é conferido num lugar só;</li>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/livro.mjs">livro.mjs</a>: herda de produto e muda <code>dados()</code>;</li>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/cupom.mjs">cupom.mjs</a>: as faixas de desconto;</li>
+<li><a href="/fundamentos-da-web/orientacao-a-objetos/exemplo/carrinho.mjs">carrinho.mjs</a>: tem produtos e tem um cupom.</li>
+</ul>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/git-e-github"><span>Anterior:</span> Git e GitHub</a>
+          <a class="passar__depois" href="/fundamentos-da-web/nodejs-e-apis"><span>Próxima:</span> Node.js e APIs</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

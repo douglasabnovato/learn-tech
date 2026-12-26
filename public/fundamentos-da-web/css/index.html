@@ -1,0 +1,485 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/fundamentos-da-web/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS | learnTECH</title>
+    <meta name="description" content="Escrever regras, entender qual delas ganha e cuidar da caixa, das medidas e das cores." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/fundamentos-da-web/css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="CSS | learnTECH" />
+    <meta property="og:description" content="Escrever regras, entender qual delas ganha e cuidar da caixa, das medidas e das cores." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/fundamentos-da-web/css" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/fundamentos-da-web">Fundamentos da web</a></li>
+            <li><span aria-current="page">CSS</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aula 4 de 15</p>
+        <h1>CSS</h1>
+        <p class="faixa__resumo">Escrever regras, entender qual delas ganha e cuidar da caixa, das medidas e das cores.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>13 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/fundamentos-da-web/css/demonstracao">Abrir a demonstração</a></p>
+        <p class="faixa__dica">Veja a cascata, a caixa e as cores do CSS, e faça as contas com os seus valores.</p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#a-aula">A aula</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-aula-em-cinco-linhas">A aula em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#escrever-regras">Escrever regras</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-ganha">Quem ganha</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-caixa">A caixa</a></li>
+                  <li class="guia-sumario__n3"><a href="#medidas">Medidas</a></li>
+                  <li class="guia-sumario__n3"><a href="#cores-e-fundo">Cores e fundo</a></li>
+                  <li class="guia-sumario__n3"><a href="#movimento">Movimento</a></li>
+                  <li class="guia-sumario__n3"><a href="#enganos-comuns">Enganos comuns</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-descobrir-por-que-o-css-nao-funcionou">1. Descobrir por que o CSS não funcionou</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-trocar-as-cores-de-um-site-num-lugar-so">2. Trocar as cores de um site num lugar só</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-conferir-uma-cor-antes-de-usar">3. Conferir uma cor antes de usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-fontes">Fontes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-seletores">Seletores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-que-cada-um-escolhe">1. O que cada um escolhe?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-escreva-o-seletor">2. Escreva o seletor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-disputa">A disputa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-calcule-o-peso">3. Calcule o peso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-qual-e-a-cor">4. Qual é a cor?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-cor-que-nao-chega">5. A cor que não chega</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-caixa">A caixa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-largura-na-tela">6. A largura na tela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-duas-colunas-que-nao-cabem">7. Duas colunas que não cabem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-distancia-entre-blocos">8. A distância entre blocos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-medidas">Medidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-em-e-rem">9. em e rem</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cores">Cores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-converta">10. Converta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-so-o-fundo">11. Só o fundo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-imagem-que-cobre">12. A imagem que cobre</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-desafio">O desafio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-uma-pagina-com-tema-seu">13. Uma página com tema seu</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="a-aula">
+            <h2 id="a-aula">A aula</h2>
+<h3 id="a-aula-em-cinco-linhas">A aula em cinco linhas</h3>
+<ul>
+<li>Uma regra tem <strong>seletor</strong> (quem) e <strong>declarações</strong> (o quê).</li>
+<li>Quando duas regras discordam, a <strong>cascata</strong> decide: importância, lugar, especificidade e ordem.</li>
+<li>O que é do texto costuma passar de pai para filho. O que é da caixa, não.</li>
+<li>Toda caixa tem conteúdo, padding, borda e margem. Use <code>box-sizing: border-box</code>.</li>
+<li>Para letras, prefira <code>rem</code>. Para cores, confira o <strong>contraste</strong>.</li>
+</ul>
+<h3 id="escrever-regras">Escrever regras</h3>
+<h4 id="a-forma">A forma</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>/* seletor     propriedade: valor; */
+a { color: blue; font-size: 1rem; }</code></pre></div>
+<p>O navegador ignora em silêncio o que não entende. Um valor escrito errado não dá aviso: aparece riscado nas ferramentas dele (F12).</p>
+<h4 id="onde-escrever">Onde escrever</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Onde escrever: Lugar, Exemplo, Quando" tabindex="0"><table>
+<thead><tr><th scope="col">Lugar</th><th scope="col">Exemplo</th><th scope="col">Quando</th></tr></thead>
+<tbody>
+<tr><td>arquivo próprio</td><td><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilo.css&quot;&gt;</code></td><td>quase sempre: serve a várias páginas</td></tr>
+<tr><td>na página</td><td><code>&lt;style&gt;…&lt;/style&gt;</code></td><td>uma página só, ou um teste</td></tr>
+<tr><td>na tag</td><td><code>&lt;p style=&quot;color: red&quot;&gt;</code></td><td>evite: ganha dos seletores e se repete</td></tr>
+</tbody></table></div>
+<h4 id="seletores">Seletores</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Seletores: Seletor, Escolhe" tabindex="0"><table>
+<thead><tr><th scope="col">Seletor</th><th scope="col">Escolhe</th></tr></thead>
+<tbody>
+<tr><td><code>p</code></td><td>todos os <code>&lt;p&gt;</code></td></tr>
+<tr><td><code>.aviso</code></td><td>quem tem a classe <code>aviso</code></td></tr>
+<tr><td><code>#topo</code></td><td>o elemento com o id <code>topo</code></td></tr>
+<tr><td><code>*</code></td><td>todos</td></tr>
+<tr><td><code>h1, h2</code></td><td>os dois</td></tr>
+<tr><td><code>p.aviso</code></td><td>um <code>&lt;p&gt;</code> com a classe</td></tr>
+<tr><td><code>nav a</code></td><td>os links dentro do <code>&lt;nav&gt;</code>, em qualquer nível</td></tr>
+<tr><td><code>nav &gt; a</code></td><td>só os filhos diretos</td></tr>
+<tr><td><code>h2 + p</code></td><td>o <code>&lt;p&gt;</code> logo depois do <code>&lt;h2&gt;</code></td></tr>
+<tr><td><code>h2 ~ p</code></td><td>todos os <code>&lt;p&gt;</code> irmãos, depois do <code>&lt;h2&gt;</code></td></tr>
+</tbody></table></div>
+<p>O espaço muda tudo: <code>p.aviso</code> é um parágrafo <strong>com</strong> a classe, e <code>p .aviso</code> é algo com a classe <strong>dentro</strong> de um parágrafo.</p>
+<h5 id="por-atributo">Por atributo</h5>
+<div class="guia-tabela" role="region" aria-label="Tabela: Por atributo: Seletor, O atributo" tabindex="0"><table>
+<thead><tr><th scope="col">Seletor</th><th scope="col">O atributo</th></tr></thead>
+<tbody>
+<tr><td><code>[href]</code></td><td>existe</td></tr>
+<tr><td><code>[type=&quot;email&quot;]</code></td><td>é igual</td></tr>
+<tr><td><code>[class~=&quot;novo&quot;]</code></td><td>contém a palavra inteira</td></tr>
+<tr><td><code>[href^=&quot;https&quot;]</code></td><td>começa com</td></tr>
+<tr><td><code>[href$=&quot;.pdf&quot;]</code></td><td>termina com</td></tr>
+<tr><td><code>[href*=&quot;loja&quot;]</code></td><td>contém o trecho</td></tr>
+</tbody></table></div>
+<h5 id="pseudo-classes-um-estado">Pseudo-classes: um estado</h5>
+<div class="guia-tabela" role="region" aria-label="Tabela: Pseudo-classes: um estado: Seletor, Quando" tabindex="0"><table>
+<thead><tr><th scope="col">Seletor</th><th scope="col">Quando</th></tr></thead>
+<tbody>
+<tr><td><code>:link</code>, <code>:visited</code></td><td>link não visitado, visitado</td></tr>
+<tr><td><code>:hover</code>, <code>:active</code></td><td>mouse em cima, sendo clicado</td></tr>
+<tr><td><code>:focus-visible</code></td><td>recebeu o foco, e o navegador julga útil mostrar</td></tr>
+<tr><td><code>:checked</code>, <code>:disabled</code>, <code>:required</code></td><td>marcado, desligado, obrigatório</td></tr>
+<tr><td><code>:first-child</code>, <code>:last-child</code>, <code>:only-child</code></td><td>primeiro, último, único filho</td></tr>
+<tr><td><code>:nth-child(even)</code></td><td>filhos de número par</td></tr>
+<tr><td><code>:empty</code></td><td>sem nada dentro</td></tr>
+<tr><td><code>:not(.x)</code></td><td>não casa com <code>.x</code></td></tr>
+</tbody></table></div>
+<p>Nos links, escreva nesta ordem: <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>. Elas têm o mesmo peso, e a última que valer ganha.</p>
+<h5 id="pseudo-elementos-uma-parte">Pseudo-elementos: uma parte</h5>
+<p><code>::first-letter</code>, <code>::first-line</code>, <code>::selection</code>, <code>::marker</code> (o ponto ou o número do item da lista), <code>::before</code> e <code>::after</code>. Os dois últimos criam uma caixa, e só aparecem com <code>content</code>.</p>
+<h3 id="quem-ganha">Quem ganha</h3>
+<h4 id="a-cascata">A cascata</h4>
+<p>Para cada propriedade, o navegador decide nesta ordem:</p>
+<ol>
+<li><strong><code>!important</code></strong> ganha do que não tem.</li>
+<li>O <strong><code>style</code> na tag</strong> ganha dos seletores.</li>
+<li>Entre seletores, ganha a maior <strong>especificidade</strong>.</li>
+<li>No empate, ganha a regra que <strong>veio por último</strong>.</li>
+</ol>
+<p>Isto vale para o CSS da sua página, sem camadas (<code>@layer</code>). Há mais regras, como a do CSS padrão do navegador, que perde para o seu.</p>
+<h4 id="a-especificidade">A especificidade</h4>
+<p>São três colunas: <strong>ids - classes - elementos</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A especificidade: Seletor, Peso" tabindex="0"><table>
+<thead><tr><th scope="col">Seletor</th><th scope="col">Peso</th></tr></thead>
+<tbody>
+<tr><td><code>*</code></td><td>0-0-0</td></tr>
+<tr><td><code>li</code></td><td>0-0-1</td></tr>
+<tr><td><code>li::marker</code></td><td>0-0-2</td></tr>
+<tr><td><code>.novo</code>, <code>[href]</code>, <code>:hover</code></td><td>0-1-0</td></tr>
+<tr><td><code>nav a.ativo</code></td><td>0-1-2</td></tr>
+<tr><td><code>#menu a:hover</code></td><td>1-1-1</td></tr>
+</tbody></table></div>
+<p>Compare da esquerda para a direita e pare na primeira diferença. Onze classes, 0-11-0, perdem para um id, 1-0-0.</p>
+<p><code>:is()</code>, <code>:not()</code> e <code>:has()</code> valem o mais pesado do que têm dentro. <code>:where()</code> vale zero.</p>
+<p><strong>Na prática:</strong> use classes e deixe os ids para links e formulários. Assim os pesos ficam parecidos, e a ordem resolve.</p>
+<h4 id="a-heranca">A herança</h4>
+<p>Se nenhuma regra fala da propriedade, ela pode vir do pai.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A herança: Passa para o filho, Não passa" tabindex="0"><table>
+<thead><tr><th scope="col">Passa para o filho</th><th scope="col">Não passa</th></tr></thead>
+<tbody>
+<tr><td><code>color</code>, <code>font-*</code>, <code>line-height</code>, <code>text-align</code></td><td><code>border</code>, <code>margin</code>, <code>padding</code>, <code>width</code>, <code>background</code></td></tr>
+</tbody></table></div>
+<p>O fundo <strong>parece</strong> passar porque o filho é transparente.</p>
+<p>Uma regra direta, por mais fraca que seja, ganha da herança. Por isso <code>a</code> não fica da cor do parágrafo: o navegador tem uma regra para links.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A herança: Valor, Faz" tabindex="0"><table>
+<thead><tr><th scope="col">Valor</th><th scope="col">Faz</th></tr></thead>
+<tbody>
+<tr><td><code>inherit</code></td><td>copia o do pai</td></tr>
+<tr><td><code>initial</code></td><td>volta ao valor inicial da propriedade, e não ao do navegador</td></tr>
+<tr><td><code>unset</code></td><td>herda, se a propriedade costuma passar; senão, <code>initial</code></td></tr>
+<tr><td><code>revert</code></td><td>volta ao que o navegador faria</td></tr>
+</tbody></table></div>
+<h3 id="a-caixa">A caixa</h3>
+<h4 id="as-quatro-partes">As quatro partes</h4>
+<p>De dentro para fora: <strong>conteúdo</strong>, <strong>padding</strong>, <strong>borda</strong> e <strong>margem</strong>. O fundo pinta até a borda. A margem é sempre transparente.</p>
+<p>Por padrão, <code>width</code> mede só o conteúdo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As quatro partes: width: 300px, padding 20, borda 5, Conteúdo, Até a borda" tabindex="0"><table>
+<thead><tr><th scope="col"><code>width: 300px</code>, padding 20, borda 5</th><th scope="col">Conteúdo</th><th scope="col">Até a borda</th></tr></thead>
+<tbody>
+<tr><td><code>content-box</code> (padrão)</td><td>300</td><td>350</td></tr>
+<tr><td><code>border-box</code></td><td>250</td><td>300</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>*, *::before, *::after { box-sizing: border-box; }</code></pre></div>
+<h4 id="um-a-quatro-valores">Um a quatro valores</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um a quatro valores: Escreva, Vale para" tabindex="0"><table>
+<thead><tr><th scope="col">Escreva</th><th scope="col">Vale para</th></tr></thead>
+<tbody>
+<tr><td><code>10px</code></td><td>os quatro lados</td></tr>
+<tr><td><code>10px 20px</code></td><td>topo e base, lados</td></tr>
+<tr><td><code>10px 20px 30px</code></td><td>topo, lados, base</td></tr>
+<tr><td><code>10px 20px 30px 40px</code></td><td>topo, direita, base, esquerda</td></tr>
+</tbody></table></div>
+<p>Serve para <code>margin</code>, <code>padding</code>, <code>border-width</code>, <code>border-style</code> e <code>border-color</code>. A margem aceita valor negativo, e o padding não.</p>
+<h4 id="margens-que-se-juntam">Margens que se juntam</h4>
+<p>Na vertical, a margem de baixo de um bloco e a de cima do próximo viram uma só: vale a <strong>maior</strong>. Também acontece entre o pai e o primeiro filho, se não houver padding, borda ou texto entre eles. Não acontece em flex nem em grid.</p>
+<h4 id="bloco-e-linha">Bloco e linha</h4>
+<ul>
+<li><strong>Bloco</strong> (<code>div</code>, <code>p</code>, <code>h1</code>): ocupa a largura toda e começa em linha nova.</li>
+<li><strong>Linha</strong> (<code>span</code>, <code>a</code>, <code>strong</code>): tem o tamanho do conteúdo e ignora <code>width</code> e <code>height</code>.</li>
+<li><strong>Os que ficam na linha e aceitam medida:</strong> <code>img</code>, <code>button</code>, <code>input</code> e <code>select</code>. <code>display: inline-block</code> faz o mesmo com os outros.</li>
+</ul>
+<h4 id="tamanho">Tamanho</h4>
+<p><code>max-width: 40rem</code> deixa o bloco encolher na tela pequena, mas não passar de 40rem na grande. Com <code>margin-inline: auto</code>, ele fica no centro.</p>
+<p>Prefira <code>min-height</code> a <code>height</code>: com altura fixa, um texto maior vaza da caixa.</p>
+<h4 id="bordas">Bordas</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.cartao { border: 1px solid gray; border-left-width: 4px; }</code></pre></div>
+<p>Sem estilo não há borda: o padrão de <code>border-style</code> é <code>none</code>. Os outros valores são <code>solid</code>, <code>dashed</code>, <code>dotted</code>, <code>double</code>, <code>groove</code>, <code>ridge</code>, <code>inset</code>, <code>outset</code> e <code>hidden</code>.</p>
+<h3 id="medidas">Medidas</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Medidas: Unidade, É relativa a" tabindex="0"><table>
+<thead><tr><th scope="col">Unidade</th><th scope="col">É relativa a</th></tr></thead>
+<tbody>
+<tr><td><code>px</code></td><td>nada: é fixa, 1/96 de polegada do CSS</td></tr>
+<tr><td><code>em</code></td><td>a letra do próprio elemento. No <code>font-size</code>, a do pai</td></tr>
+<tr><td><code>rem</code></td><td>a letra da página, em geral 16px</td></tr>
+<tr><td><code>%</code></td><td>em <code>width</code>, a largura da caixa de fora</td></tr>
+<tr><td><code>vw</code>, <code>vh</code></td><td>1% da largura ou da altura da janela</td></tr>
+</tbody></table></div>
+<p><code>em</code> dentro de <code>em</code> multiplica: 16 × 1,5 × 1,5 = 36. Com <code>rem</code> isso não acontece, e o texto cresce para quem aumenta a letra no navegador.</p>
+<p><code>0</code> não precisa de unidade.</p>
+<h3 id="cores-e-fundo">Cores e fundo</h3>
+<h4 id="quatro-escritas">Quatro escritas</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quatro escritas: Escrita, Laranja" tabindex="0"><table>
+<thead><tr><th scope="col">Escrita</th><th scope="col">Laranja</th></tr></thead>
+<tbody>
+<tr><td>nome</td><td><code>orange</code> é outro laranja: os nomes são fixos</td></tr>
+<tr><td><code>rgb(204 102 0)</code></td><td>luz vermelha, verde e azul, de 0 a 255</td></tr>
+<tr><td><code>#cc6600</code> ou <code>#c60</code></td><td>os mesmos números, na base 16</td></tr>
+<tr><td><code>hsl(30 100% 40%)</code></td><td>matiz em graus, saturação e luminosidade</td></tr>
+</tbody></table></div>
+<p>A transparência vem depois de uma barra: <code>rgb(204 102 0 / 50%)</code>. As escritas antigas, com vírgulas e com <code>rgba()</code>, continuam valendo.</p>
+<p><code>opacity: 0.5</code> apaga o elemento inteiro, com o texto. Para clarear só o fundo, use a transparência na cor.</p>
+<h4 id="contraste">Contraste</h4>
+<p>As regras de acessibilidade da W3C pedem <strong>4,5</strong> para texto comum e <strong>3</strong> para texto grande (a partir de 24px, ou de cerca de 18,7px em negrito). O cinza <code>#767676</code> no branco passa por pouco: 4,54.</p>
+<h4 id="imagem-de-fundo">Imagem de fundo</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>.topo { background: url(&quot;praia.jpg&quot;) center / cover no-repeat; }</code></pre></div>
+<p><code>cover</code> cobre a caixa e corta o que passa. <code>contain</code> mostra a imagem inteira e pode deixar sobra.</p>
+<p>Uma imagem de fundo não tem texto alternativo. Se ela informa algo, use <code>&lt;img alt=&quot;…&quot;&gt;</code>.</p>
+<h3 id="movimento">Movimento</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>.botao { transition: background-color .2s; }
+@media (prefers-reduced-motion: reduce) {
+  .botao { transition: none; }
+}</code></pre></div>
+<p><code>transition</code> suaviza a mudança de um estado para outro. <code>@keyframes</code> com <code>animation</code> descreve um movimento próprio. Algumas pessoas passam mal com movimento e avisam no sistema: a segunda regra respeita isso.</p>
+<h3 id="enganos-comuns">Enganos comuns</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
+<thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
+<tbody>
+<tr><td>some 1000, 100, 10 e 1</td><td>são colunas. Onze classes não passam de um id</td></tr>
+<tr><td>o fundo é herdado</td><td>não é. O filho é transparente</td></tr>
+<tr><td><code>px</code> é relativo ao pixel da tela</td><td>é uma unidade absoluta do CSS</td></tr>
+<tr><td><code>ul::marker</code> muda o marcador</td><td>o marcador é do item: <code>li::marker</code></td></tr>
+<tr><td><code>img</code>, <code>button</code>, <code>input</code> e <code>select</code> ignoram largura e altura</td><td>eles ficam na linha, mas aceitam</td></tr>
+</tbody></table></div>
+<p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
+<h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
+<ol>
+<li><code>.menu a</code> e <code>a.menu</code> escolhem os mesmos elementos?</li>
+<li>Um <code>&lt;p&gt;</code> com margem de 20 em cima vem depois de um com 30 embaixo. Qual é a distância?</li>
+<li>Por que <code>border: red</code> não mostra nada?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Não. O primeiro escolhe links dentro de algo com a classe. O segundo, links que têm a classe.</li>
+<li>30: vale a maior.</li>
+<li>Falta o estilo, e o padrão é <code>none</code>.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As páginas foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-descobrir-por-que-o-css-nao-funcionou">1. Descobrir por que o CSS não funcionou</h3>
+<p>Clique com o botão direito no elemento e escolha Inspecionar. No painel de estilos:</p>
+<ul>
+<li>regra <strong>riscada</strong>: perdeu para outra, ou o valor está errado;</li>
+<li>regra que <strong>não aparece</strong>: o seletor não escolheu o elemento;</li>
+<li>o desenho da <strong>caixa</strong> mostra conteúdo, padding, borda e margem, com os números.</li>
+</ul>
+<h3 id="usos-praticos-2-trocar-as-cores-de-um-site-num-lugar-so">2. Trocar as cores de um site num lugar só</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>:root { --marca: #9c3d10; }
+@media (prefers-color-scheme: dark) { :root { --marca: #ffb48a; } }
+a { color: var(--marca); }</code></pre></div>
+<p>É como o <a href="/fundamentos-da-web/css/exemplo/index.html">exemplo</a> faz o tema escuro. As variáveis são herdadas: definidas no <code>:root</code>, valem na página toda.</p>
+<h3 id="usos-praticos-3-conferir-uma-cor-antes-de-usar">3. Conferir uma cor antes de usar</h3>
+<p>Na <a href="/fundamentos-da-web/css/demonstracao">demonstração da aula</a>, em &quot;Teste o contraste&quot;, escolha a cor do texto e a do fundo. Vale para site, currículo e apresentação.</p>
+<h3 id="usos-praticos-fontes">Fontes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Assunto, Fonte" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
+<tbody>
+<tr><td>Especificidade em colunas</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity" target="_blank" rel="noopener noreferrer">Specificity<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>A ordem da cascata</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction" target="_blank" rel="noopener noreferrer">Introduction to the CSS cascade<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>!important</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important" target="_blank" rel="noopener noreferrer">important<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Herança</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance" target="_blank" rel="noopener noreferrer">Inheritance<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>O fundo não é herdado</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-color" target="_blank" rel="noopener noreferrer">background-color<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Margens que se juntam</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing" target="_blank" rel="noopener noreferrer">Margin collapsing<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Marcador do item</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker" target="_blank" rel="noopener noreferrer">::marker<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Seletores de atributo</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors" target="_blank" rel="noopener noreferrer">Attribute selectors<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Unidades</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" target="_blank" rel="noopener noreferrer">length<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>HSL</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/hsl" target="_blank" rel="noopener noreferrer">hsl()<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Contraste</td><td>W3C, <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener noreferrer">Contrast (Minimum)<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Menos movimento</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" target="_blank" rel="noopener noreferrer">prefers-reduced-motion<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+</tbody></table></div>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+            <div class="guia-acoes"></div>
+<blockquote class="guia-copiavel"><p>As contas dos exercícios 3, 4, 6 a 10 e 12 são refeitas em testes automáticos. As outras respostas foram feitas à mão.</p></blockquote>
+<h3 id="exercicios-seletores">Seletores</h3>
+<h4 id="exercicios-1-o-que-cada-um-escolhe">1. O que cada um escolhe?</h4>
+<p><strong>Enunciado.</strong> Diga em palavras: a) <code>#total</code>; b) <code>h2.destaque</code>; c) <code>h2 .destaque</code>; d) <code>ul &gt; li</code>; e) <code>a[href$=&quot;.pdf&quot;]</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> a) o elemento com o id <code>total</code>; b) os <code>&lt;h2&gt;</code> que têm a classe; c) o que tem a classe e está dentro de um <code>&lt;h2&gt;</code>; d) os itens que são filhos diretos de uma <code>&lt;ul&gt;</code>; e) os links que terminam em <code>.pdf</code>.</p>
+</div></details>
+<h4 id="exercicios-2-escreva-o-seletor">2. Escreva o seletor</h4>
+<p><strong>Enunciado.</strong> a) campos obrigatórios com foco; b) linhas pares do corpo de uma tabela; c) o primeiro parágrafo logo depois de um <code>&lt;h2&gt;</code>; d) botões que não estão desligados.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> a) <code>input:required:focus</code>; b) <code>tbody tr:nth-child(even)</code>; c) <code>h2 + p</code>; d) <code>button:not(:disabled)</code>.</p>
+</div></details>
+<h3 id="exercicios-a-disputa">A disputa</h3>
+<h4 id="exercicios-3-calcule-o-peso">3. Calcule o peso</h4>
+<p><strong>Enunciado.</strong> Dê o peso: a) <code>ul li a</code>; b) <code>.menu a:hover</code>; c) <code>#topo .menu a</code>; d) <code>input[type=&quot;text&quot;]:focus</code>; e) <code>p::first-line</code>; f) <code>:not(#x) p</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> a) 0-0-3; b) 0-2-1; c) 1-1-1; d) 0-2-1; e) 0-0-2; f) 1-0-1, porque o <code>:not()</code> vale o que tem dentro.</p>
+</div></details>
+<h4 id="exercicios-4-qual-e-a-cor">4. Qual é a cor?</h4>
+<p><strong>Enunciado.</strong> De que cor fica o link?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;nav id=&quot;menu&quot;&gt;&lt;a class=&quot;ativo&quot; href=&quot;/&quot;&gt;Início&lt;/a&gt;&lt;/nav&gt;</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>#menu a { color: black; }
+nav a.ativo { color: red; }
+.ativo { color: green; }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Os pesos são 1-0-1, 0-1-2 e 0-1-0. Só o primeiro tem id.</p>
+<p><strong>Resposta:</strong> preto. Para o ativo ficar vermelho, troque a primeira por <code>.menu a</code>, com a classe <code>menu</code> no <code>&lt;nav&gt;</code>: ela passa a 0-1-1, e perde para 0-1-2.</p>
+</div></details>
+<h4 id="exercicios-5-a-cor-que-nao-chega">5. A cor que não chega</h4>
+<p><strong>Enunciado.</strong> O texto do parágrafo fica azul, e o link dentro dele, não. Por quê, e como resolver?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>p { color: navy; }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong> O link herdaria, mas o navegador tem uma regra própria para links, e qualquer regra direta ganha da herança. Para copiar a cor do pai: <code>p a { color: inherit; }</code>. Deixe o sublinhado, para o link continuar reconhecível.</p>
+</div></details>
+<h3 id="exercicios-a-caixa">A caixa</h3>
+<h4 id="exercicios-6-a-largura-na-tela">6. A largura na tela</h4>
+<p><strong>Enunciado.</strong> <code>width: 240px; padding: 16px; border: 2px solid; margin: 12px</code>. Quanto mede até a borda, e com a margem? E com <code>border-box</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> 240 + 2 × 16 + 2 × 2 = 276. Com a margem, 276 + 24 = 300.</p>
+<p><strong>Resposta:</strong> 276 e 300. Com <code>border-box</code>, 240 e 264, e o conteúdo fica com 204.</p>
+</div></details>
+<h4 id="exercicios-7-duas-colunas-que-nao-cabem">7. Duas colunas que não cabem</h4>
+<p><strong>Enunciado.</strong> Dois blocos <code>inline-block</code> têm <code>width: 50%</code> e <code>padding: 10px</code>, numa caixa de 600. Por que o segundo desce?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cada um mede 300 + 20 = 320. Juntos, 640.</p>
+<p><strong>Resposta.</strong> Passam 40 da caixa. Com <code>border-box</code>, cada um mede 300. Ainda resta o espaço em branco entre as tags, que também ocupa lugar. O flexbox da <a href="/fundamentos-da-web/html-semantico-e-flexbox">aula de HTML semântico e flexbox</a> evita os dois problemas.</p>
+</div></details>
+<h4 id="exercicios-8-a-distancia-entre-blocos">8. A distância entre blocos</h4>
+<p><strong>Enunciado.</strong> O primeiro tem <code>margin-bottom: 24px</code>, e o segundo, <code>margin-top: 40px</code>. Qual é a distância? E se o segundo tiver -10px? E dentro de um flex em coluna, com 24 e 40?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong> 40, a maior. Com -10, 24 - 10 = 14. No flex elas não se juntam: 64.</p>
+</div></details>
+<h3 id="exercicios-medidas">Medidas</h3>
+<h4 id="exercicios-9-em-e-rem">9. em e rem</h4>
+<p><strong>Enunciado.</strong> A página tem 16px. Um <code>&lt;section&gt;</code> tem <code>font-size: 1.25em</code>. Dentro dele, um título tem <code>font-size: 2em; margin-bottom: 0.5em</code>. Quanto medem a letra e a margem do título?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O <code>&lt;section&gt;</code> fica com 20. No <code>font-size</code>, o <code>em</code> olha o pai: 2 × 20 = 40. Na margem, o <code>em</code> olha a letra do próprio título: 0,5 × 40 = 20.</p>
+<p><strong>Resposta:</strong> 40px e 20px.</p>
+</div></details>
+<h3 id="exercicios-cores">Cores</h3>
+<h4 id="exercicios-10-converta">10. Converta</h4>
+<p><strong>Enunciado.</strong> a) <code>#36c</code> em rgb; b) <code>rgb(255 0 128)</code> em hexadecimal; c) <code>hsl(0 100% 50%)</code> em rgb; d) qual é a cor de <code>hsl(200 0% 50%)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> a) <code>#36c</code> é <code>#3366cc</code>: 3 × 16 + 3 = 51, 102 e 204. b) 255 é <code>ff</code>, e 128 é 8 × 16, <code>80</code>.</p>
+<p><strong>Resposta.</strong> a) <code>rgb(51 102 204)</code>; b) <code>#ff0080</code>; c) <code>rgb(255 0 0)</code>, vermelho; d) cinza, <code>rgb(128 128 128)</code>: sem saturação, o matiz não aparece.</p>
+</div></details>
+<h4 id="exercicios-11-so-o-fundo">11. Só o fundo</h4>
+<p><strong>Enunciado.</strong> O texto sobre um cartão ficou apagado depois desta regra. Conserte.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.cartao { background-color: black; color: white; opacity: 0.6; }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong> <code>opacity</code> apaga tudo, com o texto. Ponha a transparência só na cor do fundo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>.cartao { background-color: rgb(0 0 0 / 60%); color: white; }</code></pre></div>
+<p>Confira o contraste com o que fica atrás do cartão.</p>
+</div></details>
+<h4 id="exercicios-12-a-imagem-que-cobre">12. A imagem que cobre</h4>
+<p><strong>Enunciado.</strong> Uma imagem de 800 por 400 é fundo de uma caixa de 400 por 400. Que tamanho ela fica com <code>cover</code> e com <code>contain</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> As escalas são 400 ÷ 800 = 0,5 e 400 ÷ 400 = 1. O <code>cover</code> usa a maior, e o <code>contain</code>, a menor.</p>
+<p><strong>Resposta:</strong> 800 por 400, com 400 de largura cortados; e 400 por 200, com sobra em cima ou embaixo.</p>
+</div></details>
+<h3 id="exercicios-o-desafio">O desafio</h3>
+<h4 id="exercicios-13-uma-pagina-com-tema-seu">13. Uma página com tema seu</h4>
+<p><strong>Enunciado.</strong> Refaça uma página pronta com três coisas: elementos semânticos, CSS organizado e um tema próprio com animação.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong> Uma solução está em <a href="/fundamentos-da-web/css/exemplo/index.html">Lugares para conhecer</a>, escrita do zero:</p>
+<ul>
+<li><strong>Semântica:</strong> <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, um <code>&lt;article&gt;</code> por lugar e <code>&lt;footer&gt;</code>, com um <code>&lt;h1&gt;</code> só.</li>
+<li><strong>CSS organizado:</strong> variáveis primeiro, depois a base, as seções e a animação.</li>
+<li><strong>Tema e movimento:</strong> o título surge, a foto cresce de leve com o mouse, e tudo para se a pessoa pediu menos movimento.</li>
+</ul>
+</div></details>
+          </section>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outras aulas">
+          <a class="passar__antes" href="/fundamentos-da-web/html-semantico-e-flexbox"><span>Anterior:</span> HTML semântico e flexbox</a>
+          <a class="passar__depois" href="/fundamentos-da-web/elementos-da-pagina"><span>Próxima:</span> Elementos da página</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
