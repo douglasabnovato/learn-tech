@@ -5,8 +5,8 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  // public/fundamentos-da-web e public/biblioteca são geradas pelo learntech-content, que confere e testa esse código.
-  { ignores: ['dist', 'public/fundamentos-da-web', 'public/biblioteca'] },
+  // public/fundamentos-da-web, public/biblioteca e public/laboratorio são geradas pelo learntech-content, que confere e testa esse código.
+  { ignores: ['dist', 'public/fundamentos-da-web', 'public/biblioteca', 'public/laboratorio'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa6";
 import * as aprenderLocal from "../../constants/aprenderData";
+import laboratorio from "../../constants/laboratorioData";
 import { usePagina } from "../../services/api";
 import { hidratar } from "../../services/hidratar";
 import { Seo } from "../../components/common/Seo";
@@ -54,6 +55,24 @@ export const Aprender = () => {
           })}
         </div>
       </div>
+
+      {/* LABORATÓRIO: páginas prontas em public/, fora do React. Por isso os links são comuns, e não <Link>. */}
+      <section aria-labelledby="laboratorio-titulo" className="w-full md:px-16 sm:px-10 px-4 md:pb-20 pb-14">
+        <div className="rounded-3xl border border-neutral-200 bg-white p-6 md:p-10 space-y-6">
+          <div className="space-y-3 max-w-3xl">
+            <h2 id="laboratorio-titulo" className="text-2xl md:text-3xl font-bold text-neutral-800">
+              {laboratorio.titulo}
+            </h2>
+            <p className="text-lg text-neutral-800">{laboratorio.resumo}</p>
+          </div>
+          <a
+            href={laboratorio.caminho}
+            className="inline-flex items-center gap-2 min-h-11 rounded-full bg-sky-800 px-6 font-semibold text-white hover:bg-sky-900"
+          >
+            Abrir o Laboratório <FaArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </section>
 
       {/* CITAÇÃO */}
       <div className="w-full bg-neutral-900 md:px-16 sm:px-10 px-4 md:py-20 py-14">
