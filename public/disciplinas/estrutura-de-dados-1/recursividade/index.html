@@ -94,7 +94,7 @@
                   <li class="guia-sumario__n4"><a href="#exercicios-3-quantas-vezes-a-letra-aparece">3. Quantas vezes a letra aparece?</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-4-caminhos-no-quarteirao">4. Caminhos no quarteirão</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-5-inverter-sem-outro-vetor">5. Inverter sem outro vetor</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-ponto-dos-milhares">6. O ponto dos milhares</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-plaqueta-do-medidor">6. A plaqueta do medidor</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-entender-e-transformar">Entender e transformar</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-7-dobrar-de-um-lado-cortar-do-outro">7. Dobrar de um lado, cortar do outro</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-8-quem-usa-mais-pilha">8. Quem usa mais pilha?</a></li>
@@ -318,24 +318,24 @@ int reduzir(int n) {
 <p><strong>Quantas chamadas?</strong> Para 5 elementos, 3: duas trocas e o caso base. Para 1.000, 501.</p>
 <p><strong>Vetor vazio:</strong> a chamada é com <code>inicio</code> 0 e <code>fim</code> −1. O caso base resolve.</p>
 </div></details>
-<h4 id="exercicios-6-o-ponto-dos-milhares">6. O ponto dos milhares</h4>
-<p><strong>Enunciado.</strong> Mostre um inteiro positivo com pontos entre os milhares: 1234567 aparece como 1.234.567.</p>
+<h4 id="exercicios-6-a-plaqueta-do-medidor">6. A plaqueta do medidor</h4>
+<p><strong>Enunciado.</strong> O número de um medidor de água é gravado na plaqueta em pares, contados a partir da direita, com um traço entre eles: 7051203 aparece como 7-05-12-03. Escreva uma função recursiva que mostre qualquer número assim.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
 <p><strong>Resolução.</strong></p>
 <ol>
-<li>Caso base: um número menor que 1.000 não tem ponto.</li>
-<li>Os três últimos algarismos são <code>n % 1000</code>. O resto do número é <code>n / 1000</code>.</li>
-<li>Mostre primeiro o resto do número, com a mesma função. Depois, o ponto e os três últimos.</li>
+<li>Caso base: um número menor que 100 não tem traço.</li>
+<li>Os dois últimos algarismos são <code>n % 100</code>. O resto do número é <code>n / 100</code>.</li>
+<li>Mostre primeiro o resto do número, com a mesma função. Depois, o traço e os dois últimos.</li>
 </ol>
 <div class="guia-copiavel"><pre tabindex="0"><code>void mostrar(long long n) {
-    if (n &lt; 1000) { std::cout &lt;&lt; n; return; }
-    mostrar(n / 1000);
-    std::cout &lt;&lt; '.' &lt;&lt; std::setw(3) &lt;&lt; std::setfill('0') &lt;&lt; n % 1000;
+    if (n &lt; 100) { std::cout &lt;&lt; n; return; }
+    mostrar(n / 100);
+    std::cout &lt;&lt; '-' &lt;&lt; std::setw(2) &lt;&lt; std::setfill('0') &lt;&lt; n % 100;
 }</code></pre></div>
-<p><strong>A armadilha.</strong> Para 1002003, <code>n % 1000</code> vale 3. Sem completar com zeros, a tela mostra 1.2.3. O certo é <strong>1.002.003</strong>.</p>
+<p><strong>A armadilha.</strong> Para 7051203, <code>n % 100</code> vale 3. Sem completar com zeros, a tela mostra 7-5-12-3. O certo é <strong>7-05-12-03</strong>.</p>
 <p><strong>O zero continua ligado.</strong> O <code>setfill('0')</code> vale também depois da função. Para alinhar outra coisa com espaços, volte com <code>std::setfill(' ')</code>.</p>
 <p><strong>Por que a recursão combina?</strong> Os algarismos saem da conta do fim para o começo, e a tela precisa deles do começo para o fim. Mostrar <strong>depois</strong> da chamada inverte a ordem.</p>
-<p><strong>Quantas chamadas?</strong> Uma por grupo: 3 para 1234567.</p>
+<p><strong>Quantas chamadas?</strong> Uma por par: 4 para 7051203.</p>
 </div></details>
 <h3 id="exercicios-entender-e-transformar">Entender e transformar</h3>
 <h4 id="exercicios-7-dobrar-de-um-lado-cortar-do-outro">7. Dobrar de um lado, cortar do outro</h4>
