@@ -1,9 +1,11 @@
-/* biblioteca.js: a busca da lista. Sem JavaScript, a lista aparece inteira. */
+/* biblioteca.js: a busca das listas da Biblioteca e do Laboratório. Sem JavaScript, a lista aparece inteira. */
 (() => {
   const campo = document.getElementById("busca");
   const estado = document.getElementById("busca-estado");
   if (!campo || !estado) return;
   const indice = document.querySelector(".temas");
+  /* O nome do que se busca, no singular e no plural, com o gênero já certo. */
+  const { nada = "Nenhum texto encontrado", um = "texto encontrado", varios = "textos encontrados" } = estado.dataset;
   const simples = (s) =>
     s
       .toLowerCase()
@@ -32,8 +34,8 @@
       achados += noTema;
     }
     if (!palavras.length) estado.textContent = "";
-    else if (!achados) estado.textContent = "Nenhum texto encontrado. Tente uma palavra só.";
-    else estado.textContent = achados === 1 ? "1 texto encontrado" : `${achados} textos encontrados`;
+    else if (!achados) estado.textContent = `${nada}. Tente uma palavra só.`;
+    else estado.textContent = `${achados} ${achados === 1 ? um : varios}`;
   };
 
   campo.addEventListener("input", buscar);
