@@ -63,7 +63,7 @@
         <p class="faixa__numero">Banco de Dados (IF): capítulo 1 de 4</p>
         <h1>A chave que deixou 81 voos de fora</h1>
         <p class="faixa__resumo">O que torna uma linha única, como uma chave curta demais perde dados e quando inventar um número.</p>
-        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>9 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/a-chave-que-deixou-81-voos-de-fora">Abrir a demonstração</a></p>
       </header>
 
@@ -77,7 +77,7 @@
                 <ul>
                   <li class="guia-sumario__n3"><a href="#a-ideia-central-a-chave-e-uma-promessa">A ideia central: a chave é uma promessa</a></li>
                   <li class="guia-sumario__n3"><a href="#exemplo-completo-a-chave-cresce">Exemplo completo: a chave cresce</a></li>
-                  <li class="guia-sumario__n3"><a href="#como-o-erro-nasceu">Como o erro nasceu</a></li>
+                  <li class="guia-sumario__n3"><a href="#como-um-erro-desses-nasce">Como um erro desses nasce</a></li>
                   <li class="guia-sumario__n3"><a href="#chave-longa-ou-numero-inventado">Chave longa ou número inventado?</a></li>
                   <li class="guia-sumario__n3"><a href="#quando-a-ligacao-vira-coisa">Quando a ligação vira coisa</a></li>
                   <li class="guia-sumario__n3"><a href="#passo-a-passo-receber-um-banco-que-nao-e-seu">Passo a passo: receber um banco que não é seu</a></li>
@@ -98,7 +98,7 @@
                   <li class="guia-sumario__n3"><a href="#exercicios-quando-o-negocio-muda">Quando o negócio muda</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-7-mudou-o-horario">7. Mudou o horário</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-8-sobra-alguma">8. Sobra alguma?</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-9-duas-companhias">9. Duas companhias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-duas-radios">9. Duas rádios</a></li>
                 </ul>
               </li>
               <li>
@@ -116,90 +116,90 @@
         <article class="guia-corpo">
           <section class="guia-parte" aria-labelledby="resumo">
             <h2 id="resumo">Resumo</h2>
-<p>Nas aulas, usávamos o banco de uma companhia aérea, com mais de 2.300 voos. Ele veio do Oracle e foi adaptado para o MySQL. Carregado hoje com as chaves dessa adaptação, <strong>81 voos são recusados</strong>, e 394 reservas ficam apontando para um horário que não existe. Nenhuma linha do arquivo está errada. O erro está numa decisão de desenho: o que torna um voo único?</p>
+<p>Num trabalho de aula, carregamos um banco de voos, e <strong>81 voos foram recusados</strong>: a chave era o número e o dia, e o mesmo número voava duas vezes no mesmo dia. Nenhuma linha estava errada; errada estava a promessa da chave.</p>
+<p>Neste capítulo, o mesmo erro aparece numa rádio de bairro inventada. O Café da Rua vai ao ar às 7h e volta às 19h. O que torna cada exibição única?</p>
 <p><strong>Antes de começar:</strong> <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a> mostra o que é uma tabela. <strong>Chave</strong> é a coluna, ou o conjunto de colunas, que identifica uma linha. <strong>Chave estrangeira</strong> é a que aponta para uma linha de outra tabela. Para desenhar antes de criar as tabelas, veja <a href="/disciplinas/banco-de-dados-ads/do-pedido-ao-diagrama">Do pedido ao diagrama</a> e <a href="/disciplinas/banco-de-dados-ads/do-desenho-as-tabelas">Do desenho às tabelas</a>.</p>
 <h3 id="a-ideia-central-a-chave-e-uma-promessa">A ideia central: a chave é uma promessa</h3>
-<p>Escolher <code>(numero, dia)</code> como chave é prometer: &quot;o mesmo número não sai duas vezes no mesmo dia&quot;. O banco acredita e passa a recusar quem descumpre.</p>
+<p>Escolher <code>(programa, dia)</code> como chave é prometer: &quot;o mesmo programa não vai ao ar duas vezes no mesmo dia&quot;. O banco acredita e passa a recusar quem descumpre.</p>
 <p>Antes de prometer, faça a pergunta em voz alta a quem conhece o assunto: <strong>pode acontecer duas vezes?</strong></p>
 <div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a chave é uma promessa: Coisa, Chave tentadora, Pode repetir?" tabindex="0"><table>
 <thead><tr><th scope="col">Coisa</th><th scope="col">Chave tentadora</th><th scope="col">Pode repetir?</th></tr></thead>
 <tbody>
-<tr><td>voo</td><td>número</td><td>sim: o mesmo número sai todo dia</td></tr>
-<tr><td>voo</td><td>número e dia</td><td>sim: de manhã e à noite</td></tr>
-<tr><td>voo</td><td>número, dia e hora</td><td>não</td></tr>
+<tr><td>exibição</td><td>programa</td><td>sim: o mesmo programa volta outro dia</td></tr>
+<tr><td>exibição</td><td>programa e dia</td><td>sim: de manhã e de novo à noite</td></tr>
+<tr><td>exibição</td><td>programa, dia e hora</td><td>não</td></tr>
 <tr><td>pessoa</td><td>nome</td><td>sim: homônimos</td></tr>
 <tr><td>consulta médica</td><td>paciente e dia</td><td>sim: dois médicos no mesmo dia</td></tr>
 </tbody></table></div>
-<p><strong>Longa demais também erra.</strong> Se a chave for <code>(numero, dia, hora, destino)</code>, o banco aceita dois voos 10 no mesmo instante, um para o Rio e outro para Lisboa. A chave certa é a <strong>menor</strong> que nunca repete: tire uma coluna por vez, e pare quando a promessa quebrar.</p>
+<p><strong>Longa demais também erra.</strong> Se a chave for <code>(programa, dia, hora, estudio)</code>, o banco aceita duas exibições do mesmo programa no mesmo instante, uma gravada na Sede e outra na Escola. A chave certa é a <strong>menor</strong> que nunca repete: tire uma coluna por vez e, quando a promessa quebrar, devolva a última.</p>
 <h3 id="exemplo-completo-a-chave-cresce">Exemplo completo: a chave cresce</h3>
-<p><strong>1. A versão curta.</strong> Dois voos 10 no mesmo dia:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE voo_curto (numero INTEGER, dia TEXT, hora TEXT, destino TEXT, PRIMARY KEY (numero, dia));
-INSERT INTO voo_curto VALUES (10, '2026-03-01', '08:00', 'Rio de Janeiro');
-INSERT INTO voo_curto VALUES (10, '2026-03-01', '18:00', 'Rio de Janeiro');</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>ERRO: UNIQUE constraint failed: voo_curto.numero, voo_curto.dia</samp></pre>
-<p>O banco fez o que foi pedido. Se quem carrega não lê a mensagem, o voo das 18h simplesmente não existe.</p>
+<p><strong>1. A versão curta.</strong> O Café da Rua é o programa 1, e vai ao ar duas vezes no dia 4 de maio:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE exibicao_curta (programa INTEGER, dia TEXT, hora TEXT, estudio TEXT, PRIMARY KEY (programa, dia));
+INSERT INTO exibicao_curta VALUES (1, '2026-05-04', '07:00', 'Sede');
+INSERT INTO exibicao_curta VALUES (1, '2026-05-04', '19:00', 'Sede');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>ERRO: UNIQUE constraint failed: exibicao_curta.programa, exibicao_curta.dia</samp></pre>
+<p>O banco fez o que foi pedido. Se quem carrega não lê a mensagem, a edição das 19h some do cadastro.</p>
 <p><strong>2. A versão certa.</strong> A hora entra na chave, e os dois entram na tabela:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE voo_certo (numero INTEGER, dia TEXT, hora TEXT, destino TEXT, PRIMARY KEY (numero, dia, hora));
-INSERT INTO voo_certo VALUES (10, '2026-03-01', '08:00', 'Rio de Janeiro'), (10, '2026-03-01', '18:00', 'Rio de Janeiro');
-SELECT COUNT(*) FROM voo_certo;</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE exibicao_certa (programa INTEGER, dia TEXT, hora TEXT, estudio TEXT, PRIMARY KEY (programa, dia, hora));
+INSERT INTO exibicao_certa VALUES (1, '2026-05-04', '07:00', 'Sede'), (1, '2026-05-04', '19:00', 'Sede');
+SELECT COUNT(*) FROM exibicao_certa;</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>2</samp></pre>
-<p><strong>3. Quem aponta para o voo leva a chave inteira.</strong> A reserva precisa das três colunas:</p>
+<p><strong>3. Quem aponta para a exibição leva a chave inteira.</strong> Uma pessoa participa de uma exibição, e a participação precisa das três colunas. No SQLite, a primeira linha abaixo liga a conferência das chaves estrangeiras, que costuma vir desligada:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>PRAGMA foreign_keys = ON;
-CREATE TABLE reserva_certa (
-  passageiro INTEGER, numero INTEGER, dia TEXT, hora TEXT,
-  PRIMARY KEY (passageiro, numero, dia, hora),
-  FOREIGN KEY (numero, dia, hora) REFERENCES voo_certo (numero, dia, hora)
+CREATE TABLE participacao_certa (
+  pessoa INTEGER, programa INTEGER, dia TEXT, hora TEXT,
+  PRIMARY KEY (pessoa, programa, dia, hora),
+  FOREIGN KEY (programa, dia, hora) REFERENCES exibicao_certa (programa, dia, hora)
 );
-INSERT INTO reserva_certa VALUES (1, 10, '2026-03-01', '18:00');
-INSERT INTO reserva_certa VALUES (2, 10, '2026-03-01', '19:00');</code></pre></div>
+INSERT INTO participacao_certa VALUES (1, 1, '2026-05-04', '07:00');
+INSERT INTO participacao_certa VALUES (2, 1, '2026-05-04', '08:00');</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>ERRO: FOREIGN KEY constraint failed</samp></pre>
-<p>Não há voo às 19h, e a reserva foi recusada. É isso que uma chave estrangeira faz por você.</p>
-<p>Fiz o mesmo com o banco da aula. Com a hora na chave, entram <strong>2.312 voos, e nenhum é recusado</strong>. Todas as 4.267 reservas acham o seu voo.</p>
-<h3 id="como-o-erro-nasceu">Como o erro nasceu</h3>
-<p>No Oracle, uma coluna <code>DATE</code> guarda dia <strong>e hora</strong>. Lá, a chave <code>(número, data)</code> já trazia a hora dentro, e estava certa.</p>
-<p>No MySQL, <code>DATE</code> guarda só o dia. Quem adaptou criou uma coluna para a hora, o que também está certo, mas <strong>não aumentou a chave</strong>. O nome da coluna ficou igual, o conteúdo encolheu, e a promessa mudou sem ninguém notar.</p>
-<blockquote><p><strong>Não executado.</strong> Esta causa é a nossa explicação, a partir das duas versões da tabela e da documentação do <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html" target="_blank" rel="noopener noreferrer">Oracle 19c<span class="sr-only"> (abre em nova aba)</span></a> e do <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/datetime.html" target="_blank" rel="noopener noreferrer">MySQL 8.0<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. Não rodamos Oracle nem MySQL. Os 81 voos recusados foram medidos no SQLite.</p></blockquote>
+<p>Não há exibição às 8h, e a participação foi recusada. É isso que uma chave estrangeira faz por você.</p>
+<h3 id="como-um-erro-desses-nasce">Como um erro desses nasce</h3>
+<p>No Oracle, uma coluna <code>DATE</code> guarda dia <strong>e hora</strong>. Lá, a chave <code>(programa, data)</code> já traz a hora dentro, e está certa.</p>
+<p>No MySQL, <code>DATE</code> guarda só o dia. Quem leva a tabela de um para o outro cria uma coluna para a hora, o que também está certo, mas pode esquecer de <strong>aumentar a chave</strong>. O nome da coluna fica igual, o conteúdo encolhe, e a promessa muda sem ninguém notar.</p>
+<blockquote><p><strong>Não executado.</strong> É assim que explicamos os 81 voos. O que cada tipo guarda vem da documentação do <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html" target="_blank" rel="noopener noreferrer">Oracle 19c<span class="sr-only"> (abre em nova aba)</span></a> e do <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/datetime.html" target="_blank" rel="noopener noreferrer">MySQL 8.0<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. Não rodamos Oracle nem MySQL.</p></blockquote>
 <blockquote><p>Ao trocar de banco, confira o que cada tipo guarda. O mesmo nome não garante o mesmo conteúdo.</p></blockquote>
 <h3 id="chave-longa-ou-numero-inventado">Chave longa ou número inventado?</h3>
-<p>Três colunas em cada reserva cansam. O outro caminho é dar um número a cada voo e <strong>guardar a promessa ao lado</strong>:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE voo_com_id (id INTEGER PRIMARY KEY, numero INTEGER NOT NULL, dia TEXT NOT NULL, hora TEXT NOT NULL, UNIQUE (numero, dia, hora));
-INSERT INTO voo_com_id (numero, dia, hora) VALUES (10, '2026-03-01', '08:00');
-INSERT INTO voo_com_id (numero, dia, hora) VALUES (10, '2026-03-01', '08:00');</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>ERRO: UNIQUE constraint failed: voo_com_id.numero, voo_com_id.dia, voo_com_id.hora</samp></pre>
+<p>Três colunas em cada participação cansam. O outro caminho é dar um número a cada exibição e <strong>guardar a promessa ao lado</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE exibicao_com_id (id INTEGER PRIMARY KEY, programa INTEGER NOT NULL, dia TEXT NOT NULL, hora TEXT NOT NULL, UNIQUE (programa, dia, hora));
+INSERT INTO exibicao_com_id (programa, dia, hora) VALUES (1, '2026-05-04', '07:00');
+INSERT INTO exibicao_com_id (programa, dia, hora) VALUES (1, '2026-05-04', '07:00');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>ERRO: UNIQUE constraint failed: exibicao_com_id.programa, exibicao_com_id.dia, exibicao_com_id.hora</samp></pre>
 <div class="guia-tabela" role="region" aria-label="Tabela: Chave longa ou número inventado?: Chave longa, Número inventado e UNIQUE" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">Chave longa</th><th scope="col">Número inventado e <code>UNIQUE</code></th></tr></thead>
 <tbody>
-<tr><th scope="row">a reserva guarda</th><td>três colunas</td><td>uma</td></tr>
-<tr><th scope="row">ver o dia da reserva</th><td>já está nela</td><td>precisa juntar com o voo</td></tr>
-<tr><th scope="row">mudar a hora do voo</th><td>muda em todas as reservas</td><td>muda num lugar só</td></tr>
-<tr><th scope="row">esquecer o <code>UNIQUE</code></th><td>não se aplica</td><td>aceita o mesmo voo duas vezes</td></tr>
+<tr><th scope="row">a participação guarda</th><td>três colunas</td><td>uma</td></tr>
+<tr><th scope="row">ver o dia da participação</th><td>já está nela</td><td>precisa juntar com a exibição</td></tr>
+<tr><th scope="row">mudar a hora da exibição</th><td>muda em todas as participações</td><td>muda num lugar só</td></tr>
+<tr><th scope="row">esquecer o <code>UNIQUE</code></th><td>não se aplica</td><td>aceita a mesma exibição duas vezes</td></tr>
 </tbody></table></div>
 <p>O segundo caminho é o mais comum hoje. O erro mais comum nele é a última linha.</p>
 <h3 id="quando-a-ligacao-vira-coisa">Quando a ligação vira coisa</h3>
-<p>Passageiro e voo são <strong>muitos para muitos</strong>: cada um tem vários do outro. A tabela do meio, a reserva, junta os dois. Ela tem uma linha para cada par.</p>
-<p>Às vezes, só uma parte das pessoas tem certos dados, como o número do cartão de milhas. Ela ganha uma tabela própria, que aponta para a de passageiros. Os livros chamam isso de <strong>especialização</strong>.</p>
-<p>Aqui entra um passo a mais. E se algo se ligar <strong>à ligação</strong>? A mala não é da pessoa, nem do voo. É daquela pessoa <strong>naquele</strong> voo. Os livros chamam a reserva, nesse papel, de <strong>entidade associativa</strong>. Aí o número inventado ajuda muito:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE reserva_viva (id INTEGER PRIMARY KEY, passageiro INTEGER NOT NULL, voo INTEGER NOT NULL REFERENCES voo_com_id (id), UNIQUE (passageiro, voo));
-CREATE TABLE mala (etiqueta TEXT PRIMARY KEY, reserva INTEGER NOT NULL REFERENCES reserva_viva (id), quilos INTEGER NOT NULL);
-INSERT INTO reserva_viva (passageiro, voo) VALUES (1, 1), (2, 1);
-INSERT INTO mala VALUES ('A1', 1, 20), ('A2', 1, 8), ('B1', 2, 15);
-SELECT r.passageiro, COUNT(*), SUM(m.quilos) FROM reserva_viva r JOIN mala m ON m.reserva = r.id GROUP BY r.id;
-INSERT INTO mala VALUES ('C1', 9, 10);</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>1 | 2 | 28
-2 | 1 | 15
+<p>Pessoa e exibição são <strong>muitos para muitos</strong>: cada uma tem várias da outra. A tabela do meio, a participação, junta as duas. Ela tem uma linha para cada par.</p>
+<p>Às vezes, só uma parte das linhas tem certos dados. Na nossa rádio, só as exibições gravadas na rua têm autorização da prefeitura. Elas ganham uma tabela própria, que aponta para a de exibições. Os livros chamam isso de <strong>especialização</strong>.</p>
+<p>Aqui entra um passo a mais. E se algo se ligar <strong>à ligação</strong>? O recado que um participante deixa no ar não é só da pessoa, nem só da exibição. É daquela pessoa <strong>naquela</strong> exibição. Os livros chamam a participação, nesse papel, de <strong>entidade associativa</strong>. Aí o número inventado ajuda muito:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE participacao_viva (id INTEGER PRIMARY KEY, pessoa INTEGER NOT NULL, exibicao INTEGER NOT NULL REFERENCES exibicao_com_id (id), UNIQUE (pessoa, exibicao));
+CREATE TABLE recado (numero INTEGER PRIMARY KEY, participacao INTEGER NOT NULL REFERENCES participacao_viva (id), segundos INTEGER NOT NULL);
+INSERT INTO participacao_viva (pessoa, exibicao) VALUES (1, 1), (2, 1);
+INSERT INTO recado VALUES (1, 1, 20), (2, 1, 45), (3, 2, 30);
+SELECT p.pessoa, COUNT(*), SUM(r.segundos) FROM participacao_viva p JOIN recado r ON r.participacao = p.id GROUP BY p.id;
+INSERT INTO recado VALUES (4, 9, 15);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 2 | 65
+2 | 1 | 30
 ERRO: FOREIGN KEY constraint failed</samp></pre>
-<p>Não há mala sem reserva. Se a mala apontasse para a pessoa e para o voo, em separado, o banco aceitaria a mala de alguém que não vai naquele voo.</p>
+<p>Não há recado sem participação. Se o recado apontasse para a pessoa e para a exibição, em separado, o banco aceitaria o recado de alguém que não participou daquela exibição.</p>
 <h3 id="passo-a-passo-receber-um-banco-que-nao-e-seu">Passo a passo: receber um banco que não é seu</h3>
 <ol>
 <li><strong>Conte o que veio.</strong> Linhas no arquivo e linhas na tabela têm de ser o mesmo número.</li>
-<li><strong>Leia cada recusa.</strong> Uma recusa ou é dado errado, ou é chave errada.</li>
+<li><strong>Leia cada recusa.</strong> Pode ser dado errado, chave errada ou ordem errada: a linha chegou antes daquela para a qual aponta.</li>
 <li><strong>Procure órfãos:</strong> linhas que apontam para algo que não existe.</li>
-<li><strong>Teste a chave</strong> antes de criá-la. Se a consulta abaixo devolver linhas, a chave é curta demais.</li>
+<li><strong>Teste a chave</strong> antes de criá-la. Se a consulta abaixo devolver linhas, olhe cada uma: ou a chave é curta demais, ou a mesma linha veio repetida.</li>
 </ol>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT numero, dia, COUNT(*) FROM voo_certo GROUP BY numero, dia HAVING COUNT(*) &gt; 1;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>10 | 2026-03-01 | 2</samp></pre>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT programa, dia, COUNT(*) FROM exibicao_certa GROUP BY programa, dia HAVING COUNT(*) &gt; 1;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 2026-05-04 | 2</samp></pre>
 <ol start="5">
-<li><strong>Entenda os nomes.</strong> No banco da aula, <code>NM_PSGR</code> era nome de passageiro, e <code>DT_</code>, data. Faça a lista antes da primeira consulta.</li>
+<li><strong>Entenda os nomes.</strong> Bancos antigos costumam abreviar: <code>DT_EXIB</code> pode ser a data da exibição, e <code>NM_PROG</code>, o nome do programa. Faça a lista antes da primeira consulta.</li>
 </ol>
 <h3 id="para-fazer-hoje">Para fazer hoje</h3>
 <p>Escolha uma tabela sua, ou uma planilha. Escreva a promessa da chave numa frase, com &quot;nunca&quot;. Depois procure uma linha que a desmente.</p>
@@ -211,7 +211,7 @@ ERRO: FOREIGN KEY constraint failed</samp></pre>
 <p>As consultas rodaram no SQLite. Tente responder antes de abrir a resolução.</p>
 <h3 id="exercicios-escolher-a-chave">Escolher a chave</h3>
 <h4 id="exercicios-1-qual-e-a-chave">1. Qual é a chave?</h4>
-<p><strong>Enunciado.</strong> Uma escola guarda notas: aluno, matéria, bimestre, nota.</p>
+<p><strong>Enunciado.</strong> Uma escola guarda notas: aluno, matéria, bimestre, nota. Que colunas formam a chave?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
 <p><strong>Resolução.</strong> Aluno, matéria e bimestre. Tire um e pergunte: sem o bimestre, a mesma pessoa só teria uma nota de matemática no ano.</p>
 </div></details>
@@ -232,36 +232,36 @@ ERRO: FOREIGN KEY constraint failed</samp></pre>
 <p><strong>Resolução.</strong> Chave errada, quase sempre: duas pessoas podem ter o mesmo nome. Se as duas linhas forem <strong>a mesma</strong> pessoa, aí é dado repetido. Olhe as duas antes de decidir.</p>
 </div></details>
 <h4 id="exercicios-5-conte-os-orfaos">5. Conte os órfãos</h4>
-<p><strong>Enunciado.</strong> Escreva a consulta que acha rotas com um destino que não está na tabela de aeroportos.</p>
+<p><strong>Enunciado.</strong> Cada gravação guarda o código do estúdio. Escreva a consulta que acha gravações com um código que não está na tabela de estúdios.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
 <p><strong>Resolução.</strong></p>
-<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE aeroporto (codigo TEXT PRIMARY KEY);
-CREATE TABLE rota (id INTEGER PRIMARY KEY, destino TEXT);
-INSERT INTO aeroporto VALUES ('GIG'), ('JDF');
-INSERT INTO rota VALUES (1, 'GIG'), (2, 'XXX'), (3, 'JDF');
-SELECT id, destino FROM rota r WHERE NOT EXISTS (SELECT 1 FROM aeroporto a WHERE a.codigo = r.destino);</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE estudio (codigo TEXT PRIMARY KEY);
+CREATE TABLE gravacao (id INTEGER PRIMARY KEY, estudio TEXT);
+INSERT INTO estudio VALUES ('SED'), ('ESC');
+INSERT INTO gravacao VALUES (1, 'SED'), (2, 'XXX'), (3, 'ESC');
+SELECT id, estudio FROM gravacao g WHERE NOT EXISTS (SELECT 1 FROM estudio e WHERE e.codigo = g.estudio);</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>2 | XXX</samp></pre>
 </div></details>
 <h4 id="exercicios-6-a-conta-fecha">6. A conta fecha?</h4>
-<p><strong>Enunciado.</strong> O arquivo tem 2.312 voos, e a tabela ficou com 2.231. Quantos faltam, e qual o próximo passo?</p>
+<p><strong>Enunciado.</strong> O arquivo de uma rádio tem 640 exibições, e a tabela ficou com 611. Quantas faltam, e qual o próximo passo?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
-<p><strong>Resolução.</strong> Faltam <strong>81</strong>. Separe as linhas recusadas num arquivo e procure o que têm em comum. Aqui, todas repetiam número e dia.</p>
+<p><strong>Resolução.</strong> Faltam 640 − 611 = <strong>29</strong>. Separe as linhas recusadas num arquivo e procure o que têm em comum. Se todas repetirem programa e dia, com horas diferentes, o problema é a chave, e não os dados.</p>
 </div></details>
 <h3 id="exercicios-quando-o-negocio-muda">Quando o negócio muda</h3>
 <h4 id="exercicios-7-mudou-o-horario">7. Mudou o horário</h4>
-<p><strong>Enunciado.</strong> O voo das 8h passou para as 9h. O que muda em cada desenho?</p>
+<p><strong>Enunciado.</strong> A exibição das 20h passou para as 21h, e já há participações marcadas nela. O que muda em cada desenho?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
-<p><strong>Resolução.</strong> Com a chave longa, muda o voo e também todas as reservas dele, juntos, numa transação. Com o número inventado, muda uma linha.</p>
+<p><strong>Resolução.</strong> Com a chave longa, muda a exibição e também todas as participações dela. Por padrão, o banco recusa mudar só um dos lados. Um caminho é criar a chave estrangeira com <code>ON UPDATE CASCADE</code>, que leva a mudança às participações. Com o número inventado, muda uma linha.</p>
 </div></details>
 <h4 id="exercicios-8-sobra-alguma">8. Sobra alguma?</h4>
-<p><strong>Enunciado.</strong> Numa tabela de dependentes, a chave proposta é (funcionário, número do dependente, nome do dependente). O número recomeça em 1 para cada funcionário.</p>
+<p><strong>Enunciado.</strong> Numa tabela de dependentes, a chave proposta é (funcionário, número do dependente, nome do dependente). O número recomeça em 1 para cada funcionário. Sobra alguma coluna?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
 <p><strong>Resolução.</strong> Sobra o nome. Funcionário e número já não repetem. Com o nome na chave, corrigir um acento mudaria a chave, e o mesmo dependente 1 poderia entrar duas vezes, com nomes diferentes.</p>
 </div></details>
-<h4 id="exercicios-9-duas-companhias">9. Duas companhias</h4>
-<p><strong>Enunciado.</strong> O sistema vai receber outra companhia, que também tem um voo 10 às 8h. E agora?</p>
+<h4 id="exercicios-9-duas-radios">9. Duas rádios</h4>
+<p><strong>Enunciado.</strong> O sistema vai receber outra rádio, que numera os programas do mesmo jeito e também tem um programa 1 às 7h. E agora?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
-<p><strong>Resolução.</strong> A companhia entra na promessa: <code>UNIQUE (companhia, numero, dia, hora)</code>. Toda vez que o negócio cresce, releia as chaves.</p>
+<p><strong>Resolução.</strong> A rádio entra na promessa: <code>UNIQUE (radio, programa, dia, hora)</code>. O mesmo vale na tabela de programas, já que cada rádio tem o seu programa 1. Toda vez que o negócio cresce, releia as chaves.</p>
 </div></details>
           </section>
 
@@ -271,7 +271,8 @@ SELECT id, destino FROM rota r WHERE NOT EXISTS (SELECT 1 FROM aeroporto a WHERE
 <h3 id="usos-praticos-1-a-carga-que-parou-no-meio-e-a-que-nao-parou">1. A carga que parou no meio, e a que não parou</h3>
 <p>Uma loja passa o cadastro de produtos para o PostgreSQL com o comando <code>COPY</code>. Numa linha, o preço está escrito &quot;a combinar&quot;.</p>
 <p>O manual descreve duas atitudes. Por padrão, a carga inteira falha. Com a opção <code>ON_ERROR ignore</code>, a linha ruim é descartada, a carga segue, e um aviso no fim traz a contagem das ignoradas.</p>
-<p>A segunda parece mais prática, e é a que pede mais cuidado. &quot;Entraram 980 de 1.000&quot; só aparece naquele aviso. Guarde o número, ache as 20 linhas e decida cada uma: dado errado ou desenho errado?</p>
+<p>A opção existe desde a versão 17 e vale para valor que não cabe no tipo da coluna, como este. Uma chave repetida continua parando a carga.</p>
+<p>A segunda atitude parece mais prática, e é a que pede mais cuidado. &quot;Entraram 980 de 1.000&quot; só aparece naquele aviso. Guarde o número, ache as 20 linhas e decida cada uma: dado errado ou desenho errado?</p>
 <p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/sql-copy.html" target="_blank" rel="noopener noreferrer">PostgreSQL, COPY, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
 <h3 id="usos-praticos-2-a-agenda-da-clinica">2. A agenda da clínica</h3>
 <p><strong>Exemplo nosso.</strong> A chave da consulta é (paciente, dia). Funciona por meses, até o dia em que dona Cida marca o cardiologista de manhã e o exame à tarde. O sistema recusa, e a recepção anota o segundo horário num papel.</p>
