@@ -383,6 +383,13 @@ const disciplinasData = {
       "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade",
       "capitulos": 10,
       "exercicios": 90
+    },
+    {
+      "nome": "Tempo, Mudança e Carreira",
+      "resumo": "Uma gráfica de bairro e um aprendiz: escolher o que cabe no dia, mudar com as pessoas, achar um caminho, contratar com respeito, inovar pequeno e ver quem paga.",
+      "caminho": "/disciplinas/tempo-mudanca-e-carreira",
+      "capitulos": 6,
+      "exercicios": 54
     }
   ]
 };
