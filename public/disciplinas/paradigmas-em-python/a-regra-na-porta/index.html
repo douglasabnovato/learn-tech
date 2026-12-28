@@ -1,0 +1,318 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A regra na porta | Paradigmas em Python | learnTECH</title>
+    <meta name="description" content="Classe, objeto, propriedade, igualdade e composição." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/a-regra-na-porta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A regra na porta | Paradigmas em Python | learnTECH" />
+    <meta property="og:description" content="Classe, objeto, propriedade, igualdade e composição." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/a-regra-na-porta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/paradigmas-em-python">Paradigmas em Python</a></li>
+            <li><span aria-current="page">A regra na porta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Paradigmas em Python: capítulo 5 de 8</p>
+        <h1>A regra na porta</h1>
+        <p class="faixa__resumo">Classe, objeto, propriedade, igualdade e composição.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-regra-na-porta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-que-e-da-classe-e-o-que-e-de-cada-objeto">A ideia central: o que é da classe e o que é de cada objeto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-caixa-d-agua-da-escola">Exemplo completo: a caixa d'água da escola</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-que-se-le-por-ai">Cuidado com o que se lê por aí</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-objetos-iguais-e-diferentes">Objetos iguais e diferentes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-dois-pontos-iguais">1. Dois pontos iguais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-ponto-que-nao-muda">2. O ponto que não muda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-aluna-na-turma-errada">3. A aluna na turma errada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-de-quem-e-o-dado">De quem é o dado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quantas-senhas">4. Quantas senhas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-dois-sublinhados">5. Dois sublinhados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-caixa-nivel-10">6. Caixa(nivel=10)</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-dividir-o-trabalho">Dividir o trabalho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-historico">7. O histórico</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-emprestar-a-lista">8. Emprestar a lista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-cem-litros-no-caminho">9. Cem litros no caminho</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-data-que-ninguem-altera-por-dentro">1. A data que ninguém altera por dentro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-primeiro-as-escolhas-depois-os-dados">2. Primeiro as escolhas, depois os dados</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-sala-com-trinta-lugares">3. A sala com trinta lugares</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Uma classe vale a pena quando existe uma <strong>regra</strong> que não pode ser quebrada, e mais de um lugar do programa mexe nos dados.</p>
+<h3 id="a-ideia-central-o-que-e-da-classe-e-o-que-e-de-cada-objeto">A ideia central: o que é da classe e o que é de cada objeto</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que é da classe e o que é de cada objeto: Palavra, O que é, Na caixa d'água" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">O que é</th><th scope="col">Na caixa d'água</th></tr></thead>
+<tbody>
+<tr><td>classe</td><td>o molde</td><td><code>CaixaDagua</code></td></tr>
+<tr><td>objeto</td><td>um caso concreto</td><td>a caixa da escola</td></tr>
+<tr><td>atributo</td><td>um dado do objeto</td><td>capacidade, nível</td></tr>
+<tr><td>método</td><td>o que ele sabe fazer</td><td>encher, usar</td></tr>
+<tr><td>estado</td><td>os valores de agora</td><td>300 de 500 litros</td></tr>
+<tr><td><code>self</code></td><td>o objeto que recebeu a chamada</td><td><code>escola</code> em <code>escola.usar(50)</code></td></tr>
+</tbody></table></div>
+<p><strong>Encapsular</strong> é deixar uma porta só para mudar o estado, com a regra na porta.</p>
+<h3 id="exemplo-completo-a-caixa-d-agua-da-escola">Exemplo completo: a caixa d'água da escola</h3>
+<p>A regra: o nível nunca é negativo nem passa da capacidade.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class CaixaDagua:
+    def __init__(self, capacidade):
+        if capacidade &lt;= 0:
+            raise ValueError('A capacidade precisa ser maior que zero')
+        self._capacidade = capacidade
+        self._nivel = 0
+
+    @property
+    def nivel(self):
+        return self._nivel
+
+    @property
+    def livre(self):
+        return self._capacidade - self._nivel
+
+    def encher(self, litros):
+        self._conferir(litros)
+        entrou = min(litros, self.livre)
+        self._nivel += entrou
+        return litros - entrou
+
+    def usar(self, litros):
+        self._conferir(litros)
+        if litros &gt; self._nivel:
+            raise ValueError(f'Só há {self._nivel} litros')
+        self._nivel -= litros
+
+    @staticmethod
+    def _conferir(litros):
+        if litros &lt;= 0:
+            raise ValueError('Os litros precisam ser mais que zero')
+
+escola = CaixaDagua(500)
+print(escola.encher(300), escola.nivel, escola.livre)
+print(escola.encher(300), escola.nivel)
+escola.usar(120)
+print(escola.nivel)
+escola.nivel = 9999</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>0 300 200
+100 500
+380
+AttributeError: property 'nivel' of 'CaixaDagua' object has no setter</samp></pre>
+<p>O que observar:</p>
+<ul>
+<li><code>encher</code> devolve o que transbordou. Quem chama decide o que fazer.</li>
+<li><code>nivel</code> parece um atributo, mas é só de leitura. <code>livre</code> é <strong>calculado</strong>: guardar os dois abriria a chance de um contradizer o outro.</li>
+<li>O <code>_</code> na frente diz &quot;é assunto interno&quot;. O Python não impede; é um combinado entre pessoas.</li>
+<li><code>_conferir</code> não usa <code>self</code>, e por isso é um método estático.</li>
+</ul>
+<h3 id="cuidado-com-o-que-se-le-por-ai">Cuidado com o que se lê por aí</h3>
+<p>Há apostila que chama o <code>@classmethod</code> de estático. Ele não é: recebe a classe sozinho, no primeiro parâmetro, como mostra o exercício 4. O <code>@staticmethod</code> não recebe nem o objeto nem a classe, só o que você passar.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva a regra numa frase: &quot;o nível nunca passa da capacidade&quot;.</li>
+<li>Ponha a regra no <code>__init__</code>: um objeto não deve nem nascer errado.</li>
+<li>Dê aos métodos nomes do assunto: <code>usar</code>, e não <code>set_nivel</code>.</li>
+<li>Comece com o atributo aberto. Passe a <code>@property</code> quando houver regra ou conta.</li>
+<li>Não guarde o que dá para calcular.</li>
+<li>Teste a regra tentando quebrá-la: zero, negativo, demais.</li>
+</ol>
+<p>Se não aparecer regra no passo 1, talvez uma função e um dicionário bastem.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escrevi em uma frase a regra que uma classe minha protege, e tentei quebrá-la.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Uma classe vale a pena quando há uma regra que não pode ser quebrada.</p>
+<h3 id="exercicios-objetos-iguais-e-diferentes">Objetos iguais e diferentes</h3>
+<h4 id="exercicios-1-dois-pontos-iguais">1. Dois pontos iguais</h4>
+<p><strong>Enunciado.</strong> A classe <code>Ponto</code> só guarda x e y no <code>__init__</code>. <code>Ponto(1, 2) == Ponto(1, 2)</code> dá verdadeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Sem outra instrução, o <code>==</code> entre objetos de uma classe sua pergunta se são o mesmo objeto.</p>
+<p><strong>Resposta:</strong> <strong>não, dá <code>False</code>: são dois objetos</strong>. Defina <code>__eq__</code> ou use uma <code>dataclass</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-ponto-que-nao-muda">2. O ponto que não muda</h4>
+<p><strong>Enunciado.</strong> O que acontece na última linha?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Ponto:
+    x: int
+    y: int
+
+p = Ponto(1, 2)
+p.x = 9</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O <code>frozen=True</code> pede um objeto que não muda depois de criado.</p>
+<p><strong>Resposta:</strong> <strong><code>FrozenInstanceError</code>: a mudança é recusada</strong>. Para ter outro valor, crie outro ponto.</p>
+</div></details>
+<h4 id="exercicios-3-a-aluna-na-turma-errada">3. A aluna na turma errada</h4>
+<p><strong>Enunciado.</strong> Ana entrou só na turma <code>a</code>. O que mostra a última linha?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Turma:
+    alunos = []
+    def entrar(self, nome):
+        self.alunos.append(nome)
+
+a, b = Turma(), Turma()
+a.entrar('Ana')
+print(b.alunos)</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <code>alunos</code> foi escrito na classe. É uma lista só, e as duas turmas a usam.</p>
+<p><strong>Resposta:</strong> <strong><code>['Ana']</code>: ela aparece também na turma <code>b</code></strong>. Crie a lista no <code>__init__</code>, com <code>self.alunos = []</code>.</p>
+</div></details>
+<h3 id="exercicios-de-quem-e-o-dado">De quem é o dado</h3>
+<h4 id="exercicios-4-quantas-senhas">4. Quantas senhas?</h4>
+<p><strong>Enunciado.</strong> Uma classe <code>Senha</code> numera as senhas da fila e precisa saber quantas já saíram. Esse total é de cada senha ou da classe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Cada senha tem o seu número. O total é um só, para todas.</p>
+<p><strong>Resposta:</strong> <strong>da classe: some em <code>Senha._emitidas</code></strong>. Um <code>@classmethod</code>, como <code>def emitidas(cls): return cls._emitidas</code>, recebe a classe em <code>cls</code> e lê o total sem precisar de um objeto.</p>
+</div></details>
+<h4 id="exercicios-5-dois-sublinhados">5. Dois sublinhados</h4>
+<p><strong>Enunciado.</strong> Na classe <code>Cofre</code>, alguém guardou uma senha em <code>self.__segredo</code>, achando que ninguém chega nela. Está certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O Python só junta o nome da classe na frente: <code>_Cofre__segredo</code>. Quem souber disso lê o valor.</p>
+<p><strong>Resposta:</strong> <strong>não está: a troca de nome não esconde nada</strong>. Ela evita choque com classes filhas.</p>
+</div></details>
+<h4 id="exercicios-6-caixa-nivel-10">6. Caixa(nivel=10)</h4>
+<p><strong>Enunciado.</strong> Uma lista de caixas aparece na tela como endereços de memória. O que escrever na classe para aparecer <code>Caixa(nivel=10)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O Python usa um método especial para mostrar o objeto a quem programa.</p>
+<p><strong>Resposta:</strong> <strong>um <code>__repr__</code> que devolva esse texto</strong>. Ajuda muito na hora de investigar.</p>
+</div></details>
+<h3 id="exercicios-dividir-o-trabalho">Dividir o trabalho</h3>
+<h4 id="exercicios-7-o-historico">7. O histórico</h4>
+<p><strong>Enunciado.</strong> A caixa d'água precisa guardar o que aconteceu a cada dia e filtrar por data. Isso fica na mesma classe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Filtrar por data é outro assunto, com trabalho próprio.</p>
+<p><strong>Resposta:</strong> <strong>crie uma classe <code>Historico</code>, e a caixa tem um histórico</strong>. Isso se chama composição.</p>
+</div></details>
+<h4 id="exercicios-8-emprestar-a-lista">8. Emprestar a lista</h4>
+<p><strong>Enunciado.</strong> A propriedade <code>itens</code> do histórico devolve <code>tuple(self._itens)</code>, e não a própria lista. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Quem recebe a própria lista pode acrescentar ou apagar por fora, sem passar pela regra.</p>
+<p><strong>Resposta:</strong> <strong>para ninguém mudar o histórico por fora</strong>. A tupla é uma cópia que não muda.</p>
+</div></details>
+<h4 id="exercicios-9-cem-litros-no-caminho">9. Cem litros no caminho</h4>
+<p><strong>Enunciado.</strong> Você vai passar 100 litros de uma caixa para outra. Qual é o cuidado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Se tirar 100 da primeira e na segunda só couberem 60, <code>encher</code> devolve 40. Se ninguém olhar essa resposta, os 40 litros somem do programa.</p>
+<p><strong>Resposta:</strong> <strong>confira antes se a primeira tem 100 e se a segunda tem 100 livres, e só então mexa</strong>. Em banco de dados, a transação garante que as duas mudanças valem juntas, ou nenhuma.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-data-que-ninguem-altera-por-dentro">1. A data que ninguém altera por dentro</h3>
+<p>No Python, os objetos de data e hora são imutáveis: não há comando que mude o dia de uma data que já existe. Quem quer outro dia recebe um objeto novo.</p>
+<p><strong>O que fazer:</strong> em dados que viajam por muitas partes do programa, faça o mesmo. Uma <code>dataclass</code> com <code>frozen=True</code> recusa mudanças depois de criada.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/datetime.html" target="_blank" rel="noopener noreferrer">Python, módulo datetime (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-primeiro-as-escolhas-depois-os-dados">2. Primeiro as escolhas, depois os dados</h3>
+<p>No scikit-learn, o objeto do modelo nasce só com as escolhas de quem o cria. Os dados entram depois, pelo método <code>fit</code>. O guia pede que a criação só guarde os parâmetros, e que a conferência deles fique para o <code>fit</code>.</p>
+<p><strong>O que fazer:</strong> repare que esta é outra escolha, diferente da caixa d'água, que confere ao nascer. No seu projeto, decida em qual porta fica a regra e escreva isso na classe.</p>
+<p><strong>Fonte:</strong> <a href="https://scikit-learn.org/stable/developers/develop.html" target="_blank" rel="noopener noreferrer">scikit-learn, como criar um modelo (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-sala-com-trinta-lugares">3. A sala com trinta lugares</h3>
+<p>O sistema de um curso guarda o número de inscritos num campo aberto. Três telas somam 1 nele, e só duas conferem se há vaga. Um dia, a sala tem 33 pessoas para 30 cadeiras.</p>
+<p><strong>O que fazer:</strong> crie um único pedido, <code>inscrever</code>, que confere a vaga e soma. Faça as três telas usarem esse pedido.</p>
+<p><strong>Exemplo nosso, inventado:</strong> o curso e a sala.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Paradigmas de Linguagens de Programação em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/paradigmas-em-python/quem-descobre-avisa"><span>Anterior:</span> Quem descobre avisa</a>
+          <a class="passar__depois" href="/disciplinas/paradigmas-em-python/todo-x-e-um-y"><span>Próximo:</span> Todo X é um Y?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

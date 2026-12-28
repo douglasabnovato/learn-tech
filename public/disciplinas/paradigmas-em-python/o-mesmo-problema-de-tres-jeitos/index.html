@@ -1,0 +1,308 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O mesmo problema de três jeitos | Paradigmas em Python | learnTECH</title>
+    <meta name="description" content="Estruturado, orientado a objetos e funcional, lado a lado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/o-mesmo-problema-de-tres-jeitos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O mesmo problema de três jeitos | Paradigmas em Python | learnTECH" />
+    <meta property="og:description" content="Estruturado, orientado a objetos e funcional, lado a lado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/o-mesmo-problema-de-tres-jeitos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/paradigmas-em-python">Paradigmas em Python</a></li>
+            <li><span aria-current="page">O mesmo problema de três jeitos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Paradigmas em Python: capítulo 1 de 8</p>
+        <h1>O mesmo problema de três jeitos</h1>
+        <p class="faixa__resumo">Estruturado, orientado a objetos e funcional, lado a lado.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-mesmo-problema-de-tres-jeitos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-que-cada-estilo-protege">A ideia central: o que cada estilo protege</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-caderneta-da-cantina">Exemplo completo: a caderneta da cantina</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#continue-por-aqui">Continue por aqui</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-estilo">Escolher o estilo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-relatorio-do-mes">1. O relatório do mês</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-desconto-de-500">2. Desconto de -500</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-mil-cadernetas-novas">3. Mil cadernetas novas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-surpresas-da-linguagem">Surpresas da linguagem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-lista-que-lembra">4. A lista que lembra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-contador-que-nao-soma">5. O contador que não soma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-segunda-lista-vazia">6. A segunda lista vazia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-conversa-com-a-pessoa-e-com-o-erro">Conversa com a pessoa e com o erro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-ler-numero-com-eval">7. Ler número com eval</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-sublinhado-protege">8. O sublinhado protege?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-sem-fim">9. Sem fim</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-valor-que-qualquer-um-muda">1. O valor que qualquer um muda</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-funcao-ou-classe-para-responder-a-uma-pagina">2. Função ou classe para responder a uma página</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-conta-do-desconto-numa-cantina">3. A conta do desconto numa cantina</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>O que é.</strong> Uma visita guiada aos estilos de programar: estruturado, orientado a objetos e funcional. A linguagem é uma só, o Python, que aceita os três.
+<strong>Para quem.</strong> Quem já escreve <code>for</code> e <code>def</code>, e ouviu que &quot;agora tem de ser orientado a objetos&quot;.
+<strong>O que foi lido para esta página.</strong> O plano de ensino da disciplina e partes de três temas: Python estruturado, orientado a objetos e em outros paradigmas. O exemplo e os exercícios são nossos.</p>
+<h3 id="a-ideia-central-o-que-cada-estilo-protege">A ideia central: o que cada estilo protege</h3>
+<p>Paradigma é um jeito de organizar o programa. A escolha fica mais fácil quando você pergunta <strong>o que costuma dar errado</strong> no seu problema.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que cada estilo protege: Estilo, Organiza por, Protege de, Cuidado" tabindex="0"><table>
+<thead><tr><th scope="col">Estilo</th><th scope="col">Organiza por</th><th scope="col">Protege de</th><th scope="col">Cuidado</th></tr></thead>
+<tbody>
+<tr><td>estruturado</td><td>passos e funções</td><td>código que ninguém consegue seguir</td><td>dado solto que qualquer um muda</td></tr>
+<tr><td>orientado a objetos</td><td>dados com as regras deles</td><td>estado inválido</td><td>classe demais para pouco problema</td></tr>
+<tr><td>funcional</td><td>funções que só dependem da entrada</td><td>efeito colateral, a mudança escondida</td><td>cópia demais, linha esperta demais</td></tr>
+</tbody></table></div>
+<p>Há ainda o <strong>lógico</strong>, em que se declaram fatos e regras e o sistema procura a resposta, como no Prolog. Ele não aparece no exemplo.</p>
+<h3 id="exemplo-completo-a-caderneta-da-cantina">Exemplo completo: a caderneta da cantina</h3>
+<p>A cantina anota fiado em centavos. Compra é positiva, pagamento é negativo. A pergunta: <strong>quem deve mais que o limite?</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>movimentos = [('Ana', 1200), ('Beto', 800), ('Ana', 900), ('Beto', -800), ('Caio', 2500)]</code></pre></div>
+<p><strong>Jeito 1: estruturado.</strong> Passo a passo, de cima para baixo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>def devedores(movimentos, limite):
+    saldos = {}
+    for nome, valor in movimentos:
+        saldos[nome] = saldos.get(nome, 0) + valor
+    nomes = []
+    for nome in saldos:
+        if saldos[nome] &gt; limite:
+            nomes.append(nome)
+    return sorted(nomes)</code></pre></div>
+<p><strong>Jeito 2: orientado a objetos.</strong> O saldo mora junto das regras. Ninguém paga mais do que deve.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Caderneta:
+    def __init__(self, limite):
+        self._limite = limite
+        self._saldos = {}
+
+    def saldo(self, nome):
+        return self._saldos.get(nome, 0)
+
+    def comprar(self, nome, valor):
+        if valor &lt;= 0:
+            raise ValueError('A compra precisa ser maior que zero')
+        self._saldos[nome] = self.saldo(nome) + valor
+
+    def pagar(self, nome, valor):
+        if not 0 &lt; valor &lt;= self.saldo(nome):
+            raise ValueError('O pagamento precisa caber na dívida')
+        self._saldos[nome] = self.saldo(nome) - valor
+
+    def devedores(self):
+        return sorted(nome for nome, saldo in self._saldos.items() if saldo &gt; self._limite)</code></pre></div>
+<p><strong>Jeito 3: funcional.</strong> Nada muda de valor. Cada passo devolve uma caderneta nova.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>from functools import reduce
+
+def anotar(saldos, movimento):
+    nome, valor = movimento
+    return {**saldos, nome: saldos.get(nome, 0) + valor}
+
+def devedores_puro(movimentos, limite):
+    saldos = reduce(anotar, movimentos, {})
+    return sorted(nome for nome, saldo in saldos.items() if saldo &gt; limite)</code></pre></div>
+<p>Com limite de 2.000, os três respondem <code>['Ana', 'Caio']</code>: Ana deve 2.100, Caio 2.500, e Beto quitou.</p>
+<p><strong>Qual usar aqui?</strong> Para um relatório lido uma vez, o primeiro. Para o sistema da cantina, em que gente erra ao digitar, o segundo. Para guardar cada versão da caderneta e comparar, o terceiro: nenhuma muda. Em testes, o primeiro também serve, porque só depende do que recebe. Um programa de verdade costuma misturar: classe por fora, funções puras por dentro.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva a pergunta e um caso com a resposta feita à mão.</li>
+<li>Resolva do jeito estruturado, numa função que <strong>recebe</strong> tudo e <strong>devolve</strong> a resposta.</li>
+<li>Separe o cálculo da conversa: <code>input</code> e <code>print</code> ficam fora da função.</li>
+<li>Pergunte: existe um dado que não pode ficar inválido? Só então crie a classe.</li>
+<li>Há uma função que muda algo fora dela? Faça com que devolva o valor novo.</li>
+<li>Rode o caso do passo 1 nas versões que fez. As respostas têm de bater.</li>
+</ol>
+<h3 id="continue-por-aqui">Continue por aqui</h3>
+<p>O próximo capítulo é <a href="/disciplinas/paradigmas-em-python/a-etiqueta-e-o-valor">A etiqueta e o valor</a>. Classes com mais calma estão em <a href="/disciplinas/orientacao-a-objetos/classes-e-objetos">Orientação a Objetos</a>.</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Paradigmas de Linguagens de Programação em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023.</p>
+<p><strong>Para ler mais.</strong> O plano de ensino indica Ljubomir Perkovic, <em>Introdução à Computação Usando Python</em>, 1ª ed., LTC, 2016; Robert W. Sebesta, <em>Conceitos de Linguagens de Programação</em>, 11ª ed., Bookman, 2018; e Allen Tucker e Robert Noonan, <em>Linguagens de Programação: Princípios e Paradigmas</em>, 2ª ed., AMGH, 2014. Esses livros não foram lidos para esta página.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Peguei um programa meu e separei o cálculo do <code>input</code> e do <code>print</code>.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Antes de escolher o estilo, pergunte o que costuma dar errado no seu problema.</p>
+<h3 id="exercicios-escolher-o-estilo">Escolher o estilo</h3>
+<h4 id="exercicios-1-o-relatorio-do-mes">1. O relatório do mês</h4>
+<p><strong>Enunciado.</strong> Um programa lê um arquivo uma vez por mês, soma e imprime. Vale criar classes para isso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> São passos em ordem, feitos uma vez, sem ninguém mexendo nos dados no meio do caminho.</p>
+<p><strong>Resposta:</strong> <strong>não: uma ou duas funções, no estilo estruturado, bastam</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-desconto-de-500">2. Desconto de -500</h4>
+<p><strong>Enunciado.</strong> Na caderneta da cantina, alguém registra uma compra de -500 para “dar um desconto”. O que acontece em cada um dos três jeitos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O jeito passo a passo e o funcional só somam, e a dívida baixa sem deixar motivo. A classe confere o valor antes.</p>
+<p><strong>Resposta:</strong> <strong>os dois primeiros aceitam calados; a classe recusa</strong>. Se desconto existe, ele merece um pedido próprio, com regra e motivo.</p>
+</div></details>
+<h4 id="exercicios-3-mil-cadernetas-novas">3. Mil cadernetas novas</h4>
+<p><strong>Enunciado.</strong> No jeito funcional, cada movimento copia os saldos que já existiam. Se mil pessoas diferentes compram uma vez cada, quantos saldos são copiados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A primeira compra copia 0, a segunda copia 1, e assim até 999. Some de 0 a 999: 999 × 1.000 ÷ 2.</p>
+<p><strong>Resposta:</strong> <strong>499.500 saldos copiados</strong>. Para uma cantina, não se nota; para um milhão de linhas, sim.</p>
+</div></details>
+<h3 id="exercicios-surpresas-da-linguagem">Surpresas da linguagem</h3>
+<h4 id="exercicios-4-a-lista-que-lembra">4. A lista que lembra</h4>
+<p><strong>Enunciado.</strong> As duas chamadas pedem uma lista com um item só. O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>def juntar(item, lista=[]):
+    lista.append(item)
+    return lista
+
+print(juntar('pão'), juntar('suco'))</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A lista padrão é criada uma vez, quando o <code>def</code> roda. As duas chamadas usam a mesma.</p>
+<p><strong>Resposta:</strong> <strong><code>['pão', 'suco']</code> duas vezes</strong>. O certo é <code>lista=None</code>, e criar a lista dentro da função.</p>
+</div></details>
+<h4 id="exercicios-5-o-contador-que-nao-soma">5. O contador que não soma</h4>
+<p><strong>Enunciado.</strong> Chamar <code>somar()</code> dá erro, e não 1. Por quê?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>total = 0
+
+def somar():
+    total = total + 1</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Como a função atribui um valor a <code>total</code>, o Python trata <code>total</code> como nome só dela. E ele é lido antes de ter valor.</p>
+<p><strong>Resposta:</strong> <strong><code>UnboundLocalError</code>: o <code>total</code> de dentro ainda não existe</strong>. Melhor receber o valor e devolver o novo.</p>
+</div></details>
+<h4 id="exercicios-6-a-segunda-lista-vazia">6. A segunda lista vazia</h4>
+<p><strong>Enunciado.</strong> O que mostra este programa?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>dobros = map(lambda n: n * 2, [1, 2, 3])
+print(list(dobros), list(dobros))</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O <code>map</code> entrega cada valor uma vez. A primeira lista leva os três.</p>
+<p><strong>Resposta:</strong> <strong><code>[2, 4, 6] []</code>: a segunda lista sai vazia</strong>. Quem precisa dos valores de novo guarda a lista.</p>
+</div></details>
+<h3 id="exercicios-conversa-com-a-pessoa-e-com-o-erro">Conversa com a pessoa e com o erro</h3>
+<h4 id="exercicios-7-ler-numero-com-eval">7. Ler número com eval</h4>
+<p><strong>Enunciado.</strong> Um exemplo de curso lê a idade com <code>eval(input())</code>. Qual é o perigo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>eval</code> executa o que a pessoa digitar, e não só números. Digitar um comando roda o comando.</p>
+<p><strong>Resposta:</strong> <strong>a pessoa pode rodar qualquer código no seu programa</strong>. Use <code>int(input())</code> e trate o erro.</p>
+</div></details>
+<h4 id="exercicios-8-o-sublinhado-protege">8. O sublinhado protege?</h4>
+<p><strong>Enunciado.</strong> Na classe <code>Caderneta</code>, os saldos ficam em <code>_saldos</code>. O sublinhado impede alguém de mexer ali?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ele é um combinado entre pessoas. O Python não bloqueia nada.</p>
+<p><strong>Resposta:</strong> <strong>não impede: só avisa “não use de fora”</strong>. Com dois sublinhados, o nome é trocado, mas ainda se chega nele.</p>
+</div></details>
+<h4 id="exercicios-9-sem-fim">9. Sem fim</h4>
+<p><strong>Enunciado.</strong> Uma função chama a si mesma e não tem caso de parada. O que o Python faz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Cada chamada espera a seguinte, e a pilha de chamadas em espera cresce. O Python tem um limite, por padrão perto de mil.</p>
+<p><strong>Resposta:</strong> <strong>interrompe com <code>RecursionError</code></strong>. Toda recursão precisa de um caso que responda sem chamar de novo.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-valor-que-qualquer-um-muda">1. O valor que qualquer um muda</h3>
+<p>O guia de estilo de Python do Google manda evitar o estado global que muda: aquela variável do arquivo que várias funções alteram. Nos raros casos em que ela se justifica, o acesso de fora deve passar por funções.</p>
+<p><strong>O que fazer:</strong> procure no seu programa uma variável fora das funções que alguém altera. Passe o valor como parâmetro e devolva o novo.</p>
+<p><strong>Fonte:</strong> <a href="https://google.github.io/styleguide/pyguide.html" target="_blank" rel="noopener noreferrer">Google, guia de estilo de Python (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-funcao-ou-classe-para-responder-a-uma-pagina">2. Função ou classe para responder a uma página</h3>
+<p>No Django, o pedaço do site que responde a um endereço pode ser uma função ou uma classe. A documentação diz que a classe não substitui a função: ela separa em métodos o que se faz ao ler e ao enviar um formulário.</p>
+<p><strong>O que fazer:</strong> comece com uma função. Se ela virar uma corrente de “se está lendo, se está enviando”, passe para a classe.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.djangoproject.com/en/stable/topics/class-based-views/intro/" target="_blank" rel="noopener noreferrer">Django, introdução às páginas feitas com classes (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-conta-do-desconto-numa-cantina">3. A conta do desconto numa cantina</h3>
+<p>Uma cantina calcula o desconto dentro do botão de vender. Para conferir a conta, alguém precisa abrir a tela e fazer uma venda falsa.</p>
+<p><strong>O que fazer:</strong> tire a conta do botão e faça uma função que recebe o preço e devolve o desconto. Teste com cinco preços, sem abrir a tela.</p>
+<p><strong>Exemplo nosso, inventado:</strong> a cantina e o botão.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Paradigmas de Linguagens de Programação em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/paradigmas-em-python/a-etiqueta-e-o-valor"><span>Próximo:</span> A etiqueta e o valor</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

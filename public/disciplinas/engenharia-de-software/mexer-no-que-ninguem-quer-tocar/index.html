@@ -1,0 +1,247 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mexer no que ninguém quer tocar | Engenharia de Software | learnTECH</title>
+    <meta name="description" content="O código antigo é o documento que ninguém escreveu. Como descobrir o que ele faz e trocá-lo aos poucos, sem parar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software/mexer-no-que-ninguem-quer-tocar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Mexer no que ninguém quer tocar | Engenharia de Software | learnTECH" />
+    <meta property="og:description" content="O código antigo é o documento que ninguém escreveu. Como descobrir o que ele faz e trocá-lo aos poucos, sem parar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software/mexer-no-que-ninguem-quer-tocar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/engenharia-de-software">Engenharia de Software</a></li>
+            <li><span aria-current="page">Mexer no que ninguém quer tocar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Engenharia de Software: capítulo 7 de 8</p>
+        <h1>Mexer no que ninguém quer tocar</h1>
+        <p class="faixa__resumo">O código antigo é o documento que ninguém escreveu. Como descobrir o que ele faz e trocá-lo aos poucos, sem parar.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/mexer-no-que-ninguem-quer-tocar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-codigo-antigo-e-o-documento">A ideia central: o código antigo é o documento</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-funcao-de-uma-letra">Exemplo completo: a função de uma letra</a></li>
+                  <li class="guia-sumario__n3"><a href="#trocar-sem-parar">Trocar sem parar</a></li>
+                  <li class="guia-sumario__n3"><a href="#arrumar-nao-e-mudar">Arrumar não é mudar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-o-arquivo-assustador">Passo a passo: o arquivo assustador</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-comparar-o-antigo-e-o-novo">Comparar o antigo e o novo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-tipo-2-com-15-dias">1. O tipo 2 com 15 dias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-as-21-diferencas">2. As 21 diferenças</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-so-ate-10-dias">3. Só até 10 dias</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mexer-com-cuidado">Mexer com cuidado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quatro-motivos">4. Quatro motivos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-defeito-de-estimacao">5. O defeito de estimação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-sem-testes">6. Sem testes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-trocar-ou-reescrever">Trocar ou reescrever</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-oito-meses-lado-a-lado">7. Oito meses lado a lado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-do-zero">8. Do zero</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-rodar-os-dois-e-devolver-o-antigo">1. Rodar os dois e devolver o antigo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-planilha-de-dez-anos">2. A planilha de dez anos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-divida-dita-em-dias">3. A dívida dita em dias</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Todo sistema que dá certo envelhece. Ele muda porque o mundo muda, e cada mudança o deixa um pouco mais torto. Um dia chega a frase: &quot;vamos reescrever do zero&quot;. Quase sempre é a pior ideia da sala. Este capítulo mostra a outra.</p>
+<p><strong>Antes de começar:</strong> testes, do <a href="/disciplinas/engenharia-de-software/todos-os-testes-passaram-e-dai">capítulo 4</a>, e versões, em <a href="/disciplinas/engenharia-de-software-ads/guardar-cada-versao">Guardar cada versão</a>.</p>
+<h3 id="a-ideia-central-o-codigo-antigo-e-o-documento">A ideia central: o código antigo é o documento</h3>
+<p>Ninguém escreveu todas as regras. Mas o programa as <strong>executa</strong> há dez anos, e as pessoas contam com elas, até com as estranhas. Antes de mudar, descubra o que ele faz. Não o que deveria fazer: o que <strong>faz</strong>.</p>
+<p>Há quatro motivos para mexer: corrigir um defeito, adaptar ao que mudou fora, melhorar o que existe e prevenir o próximo problema. Aqui, o assunto é <strong>como</strong> mexer.</p>
+<h3 id="exemplo-completo-a-funcao-de-uma-letra">Exemplo completo: a função de uma letra</h3>
+<p>O código antigo chama-se <code>antigo(d, t)</code> e tem três blocos quase iguais. Alguém pergunta a regra, e todos respondem: &quot;folga de 2 dias, 2 reais por dia, teto de 20, sócio paga metade&quot;. Escreve-se a versão nova, limpa, com essa regra.</p>
+<p>Em vez de confiar, <strong>compare</strong>: de 0 a 30 dias, com os três tipos de pessoa. São 93 casos.</p>
+<blockquote><p>Diferentes: <strong>21</strong>.</p></blockquote>
+<p>Todos no tipo 3. Olhando de perto:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a função de uma letra: Dias, tipo 3, Antigo, Novo" tabindex="0"><table>
+<thead><tr><th scope="col">Dias, tipo 3</th><th scope="col">Antigo</th><th scope="col">Novo</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>0</td><td>6</td></tr>
+<tr><td>15</td><td>30</td><td>20</td></tr>
+</tbody></table></div>
+<p>O tipo 3 tem folga de <strong>3</strong> dias e <strong>não tem teto</strong>. Ninguém lembrava. É um defeito de dez anos, ou um acordo com as escolas? O código não diz. Só as pessoas dizem.</p>
+<p>A comparação não decidiu quem está certo. Ela transformou uma surpresa em <strong>pergunta</strong>, antes de chegar à conta de alguém.</p>
+<p>A <a href="/laboratorio/mexer-no-que-ninguem-quer-tocar">demonstração</a> compara a função antiga e a nova dia a dia, por tipo de pessoa, e conta as diferenças conforme você amplia os casos.</p>
+<h3 id="trocar-sem-parar">Trocar sem parar</h3>
+<p>Martin Fowler chamou de <a href="https://martinfowler.com/bliki/StranglerFigApplication.html" target="_blank" rel="noopener noreferrer">figueira estranguladora<span class="sr-only"> (abre em nova aba)</span></a>: a planta nova cresce em volta da árvore antiga e, aos poucos, toma o lugar dela.</p>
+<ol>
+<li>Ponha uma porta na frente do sistema antigo. Tudo passa por ela, e nada muda.</li>
+<li>Escolha <strong>uma</strong> parte pequena e faça a nova.</li>
+<li>Rode as duas, use a resposta da antiga e anote as diferenças.</li>
+<li>Sem surpresas, passe a usar a nova. A antiga fica pronta para voltar.</li>
+<li>Apague a parte antiga. Este passo é o mais esquecido.</li>
+<li>Próxima parte.</li>
+</ol>
+<p>Se o projeto for cancelado no meio, o que já trocou continua valendo. Na reescrita total, não sobraria nada.</p>
+<h3 id="arrumar-nao-e-mudar">Arrumar não é mudar</h3>
+<p><strong>Refatorar</strong> é melhorar a forma sem mudar o resultado. Regra de ouro: um commit arruma, <strong>outro</strong> muda. Misturados, ninguém consegue revisar, e, se der errado, não se sabe qual dos dois culpar.</p>
+<h3 id="passo-a-passo-o-arquivo-assustador">Passo a passo: o arquivo assustador</h3>
+<ol>
+<li>Não limpe nada ainda.</li>
+<li>Escreva testes que registram o que ele faz <strong>hoje</strong>, certo ou errado.</li>
+<li>Dê nomes às coisas. Só isso já ajuda.</li>
+<li>Separe um pedaço, rode os testes, guarde. Repita.</li>
+<li>Achou comportamento estranho? Pergunte. Não conserte em silêncio.</li>
+<li>Faça a mudança pedida.</li>
+<li>Deixe um pouco melhor do que achou, e pare.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha uma função feia. Escreva três testes do que ela faz hoje, sem mudar uma linha dela.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A função antiga e a nova são as do capítulo.</p>
+<h3 id="exercicios-comparar-o-antigo-e-o-novo">Comparar o antigo e o novo</h3>
+<h4 id="exercicios-1-o-tipo-2-com-15-dias">1. O tipo 2 com 15 dias</h4>
+<p><strong>Enunciado.</strong> Quanto o código antigo cobra do tipo 2, com 15 dias?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> São 30, limitados a 20, pela metade: <strong>10</strong>. O novo dá o mesmo.</p>
+</div></details>
+<h4 id="exercicios-2-as-21-diferencas">2. As 21 diferenças</h4>
+<p><strong>Enunciado.</strong> De onde vêm as 21 diferenças entre a função antiga e a nova?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Uma em 3 dias, pela folga. Vinte de 11 a 30 dias, pela falta de teto.</p>
+</div></details>
+<h4 id="exercicios-3-so-ate-10-dias">3. Só até 10 dias</h4>
+<p><strong>Enunciado.</strong> Se a comparação fosse só até 10 dias, quantas diferenças apareceriam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Apareceria <strong>uma</strong> só, a dos 3 dias. A escolha dos casos continua mandando.</p>
+</div></details>
+<h3 id="exercicios-mexer-com-cuidado">Mexer com cuidado</h3>
+<h4 id="exercicios-4-quatro-motivos">4. Quatro motivos</h4>
+<p><strong>Enunciado.</strong> Mudou a lei do imposto; a tela trava; pediram modo escuro. Cada caso é corrigir, adaptar, melhorar ou prevenir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A lei nova pede adaptar. A tela que trava, corrigir. O modo escuro, melhorar.</p>
+</div></details>
+<h4 id="exercicios-5-o-defeito-de-estimacao">5. O defeito de estimação</h4>
+<p><strong>Enunciado.</strong> O comportamento estranho é mesmo um defeito, e os clientes já contam com ele. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Trate como mudança: avise, dê prazo e, se preciso, mantenha para os antigos. Consertar calado quebra a confiança.</p>
+</div></details>
+<h4 id="exercicios-6-sem-testes">6. Sem testes</h4>
+<p><strong>Enunciado.</strong> Não há testes, e a função depende do banco e da hora. Por onde começar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Passe a hora e os dados como parâmetros. É uma mudança pequena, e torna o resto testável.</p>
+</div></details>
+<h3 id="exercicios-trocar-ou-reescrever">Trocar ou reescrever</h3>
+<h4 id="exercicios-7-oito-meses-lado-a-lado">7. Oito meses lado a lado</h4>
+<p><strong>Enunciado.</strong> O novo sistema roda ao lado do antigo há oito meses. Qual é o risco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ficar com dois para sempre: cada mudança é feita duas vezes. Marque a data de apagar.</p>
+</div></details>
+<h4 id="exercicios-8-do-zero">8. Do zero</h4>
+<p><strong>Enunciado.</strong> Em que casos reescrever do zero vale a pena?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Quando ele é pequeno, bem entendido, ou a base não tem mais como rodar. Mesmo assim, compare com o antigo antes de trocar.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-rodar-os-dois-e-devolver-o-antigo">1. Rodar os dois e devolver o antigo</h3>
+<p>O GitHub precisava trocar o código que decide quem pode mexer em cada projeto. Errar ali é grave. Fizeram uma ferramenta, a <strong>Scientist</strong>, que executa o código antigo e o novo, em ordem sorteada, e devolve sempre a resposta do <strong>antigo</strong>. As diferenças, e o tempo de cada um, ficam anotados.</p>
+<p>Se o código novo quebra, quem usa o site não percebe. Há um limite, e eles avisam: só serve para o que <strong>lê</strong>. Se o candidato grava no mesmo banco, a experiência deixa de ser experiência. E ela custa máquina: liga-se aos poucos, e só pelo tempo necessário.</p>
+<p><strong>Fonte:</strong> <a href="https://github.blog/developer-skills/application-development/scientist/" target="_blank" rel="noopener noreferrer">GitHub, a ferramenta Scientist<span class="sr-only"> (abre em nova aba)</span></a>, em inglês, de 2016</p>
+<h3 id="usos-praticos-2-a-planilha-de-dez-anos">2. A planilha de dez anos</h3>
+<p><strong>Exemplo nosso.</strong> Uma cooperativa trocou a planilha do rateio por um sistema. Rodaram os dois por três meses. No segundo, 14 famílias deram diferente: a planilha arredondava para cima, por um acordo antigo que ninguém tinha contado. O acordo virou regra escrita.</p>
+<h3 id="usos-praticos-3-a-divida-dita-em-dias">3. A dívida dita em dias</h3>
+<p><strong>Exemplo nosso.</strong> &quot;O código está ruim&quot; nunca ganhou espaço na agenda. &quot;Cada relatório leva 3 dias, e poderia levar 1; fazemos dois por mês&quot; ganhou uma semana. Depois da arrumação, o relatório seguinte levou um dia e meio.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Engenharia de Software do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/engenharia-de-software/solucoes-com-nome-proprio"><span>Anterior:</span> Soluções com nome próprio</a>
+          <a class="passar__depois" href="/disciplinas/engenharia-de-software/a-forma-do-predio-inteiro"><span>Próximo:</span> A forma do prédio inteiro</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

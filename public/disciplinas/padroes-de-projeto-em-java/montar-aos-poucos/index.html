@@ -1,0 +1,313 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Montar aos poucos, copiar o pronto | Padrões de Projeto em Java | learnTECH</title>
+    <meta name="description" content="Construtor passo a passo, protótipo e singleton, com os preços de cada um." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/montar-aos-poucos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Montar aos poucos, copiar o pronto | Padrões de Projeto em Java | learnTECH" />
+    <meta property="og:description" content="Construtor passo a passo, protótipo e singleton, com os preços de cada um." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/montar-aos-poucos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/padroes-de-projeto-em-java">Padrões de Projeto em Java</a></li>
+            <li><span aria-current="page">Montar aos poucos, copiar o pronto</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Padrões de Projeto em Java: capítulo 3 de 11</p>
+        <h1>Montar aos poucos, copiar o pronto</h1>
+        <p class="faixa__resumo">Construtor passo a passo, protótipo e singleton, com os preços de cada um.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/montar-aos-poucos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-tres-jeitos-de-nao-depender-do-new">A ideia central: três jeitos de não depender do new</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-reserva-que-se-explica">Exemplo completo: a reserva que se explica</a></li>
+                  <li class="guia-sumario__n3"><a href="#copiar-o-pronto-sem-copiar-o-problema">Copiar o pronto, sem copiar o problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-unico-com-desconfianca">O único, com desconfiança</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher-o-jeito-de-criar">Passo a passo: escolher o jeito de criar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-so-o-brinquedo">1. Só o brinquedo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-por-que-uma-copia">2. Por que uma cópia?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-dois-parametros">3. Dois parâmetros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-copiar">Copiar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-congelado-ate-onde">4. Congelado até onde?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-outro-nome">5. Outro nome</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-nome-da-festa">6. O nome da festa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-unico">O único</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-sozinhos-passam-juntos-falham">7. Sozinhos passam, juntos falham</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-segunda-sala">8. A segunda sala</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-usuario-atual">9. O usuário atual</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-texto-montado-por-partes">1. O texto montado por partes</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-copiar-campo-por-campo">2. Copiar campo por campo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-tres-sim-e-nao-em-seguida">3. Três sim e não em seguida</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Reserva para a Bia, sábado, quebra-cabeça, sem pilha, com sacola, sem multa.&quot; No programa, isso virou <code>new Reserva('Bia', 6, 'quebra-cabeça', false, true, false)</code>. O Davi trocou os dois últimos valores de lugar, e a Bia ficou sem sacola e com multa. O programa não reclamou: para ele, os dois são só <code>true</code> ou <code>false</code>.</p>
+<p><strong>Para quem é.</strong> Quem tem construtores com muitos parâmetros, copia objetos ou guarda algo &quot;que só pode existir um&quot;. <strong>Para ir mais fundo:</strong> as fábricas, no <a href="/disciplinas/padroes-de-projeto-em-java/quem-cria-o-brinquedo">capítulo 2</a>; referência e cópia em Java, em <a href="/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos">Objetos que trabalham juntos</a>.</p>
+<h3 id="a-ideia-central-tres-jeitos-de-nao-depender-do-new">A ideia central: três jeitos de não depender do <code>new</code></h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: três jeitos de não depender do new: Padrão, Problema, Solução" tabindex="0"><table>
+<thead><tr><th scope="col">Padrão</th><th scope="col">Problema</th><th scope="col">Solução</th></tr></thead>
+<tbody>
+<tr><td><strong><em>Builder</strong></em> (construtor passo a passo)</td><td>muitas partes, várias opcionais</td><td>dizer uma por vez, com nome, e conferir no fim</td></tr>
+<tr><td><strong><em>Prototype</strong></em> (protótipo)</td><td>montar do zero é longo, e já há um bom exemplar</td><td>copiar o exemplar e mudar o que difere</td></tr>
+<tr><td><strong><em>Singleton</strong></em> (único)</td><td>dois exemplares seriam um erro</td><td>a própria classe garante um só</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-a-reserva-que-se-explica">Exemplo completo: a reserva que se explica</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>class MontaReserva {
+  #dados = { sacola: false, multa: 0 };
+  de(crianca) { this.#dados.crianca = crianca; return this; }
+  leva(brinquedo) { this.#dados.brinquedo = brinquedo; return this; }
+  noDia(dia) { this.#dados.dia = dia; return this; }
+  comSacola() { this.#dados.sacola = true; return this; }
+  pronta() {
+    const falta = ['crianca', 'brinquedo', 'dia'].filter((c) =&gt; !this.#dados[c]);
+    if (falta.length) throw new Error('falta: ' + falta.join(', '));
+    return Object.freeze({ ...this.#dados });
+  }
+}
+console.log(new MontaReserva().de('Bia').leva('quebra-cabeça').noDia('sábado').comSacola().pronta());
+try { new MontaReserva().de('Bia').pronta(); } catch (erro) { console.log(erro.message); }</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{
+  sacola: true,
+  multa: 0,
+  crianca: 'Bia',
+  brinquedo: 'quebra-cabeça',
+  dia: 'sábado'
+}
+falta: brinquedo, dia</samp></pre>
+<p>Três coisas melhoraram. Cada parte tem <strong>nome</strong>. Nenhuma reserva sai <strong>pela metade</strong>, porque o <code>pronta</code> confere tudo junto. E a reserva pronta não muda mais.</p>
+<p>Cada passo devolve <code>this</code>, e por isso as chamadas se encadeiam. Em JavaScript, um objeto com nomes (<code>{ crianca, dia }</code>) já resolve boa parte disso. Em Java, que não tem parâmetro com nome, o padrão rende mais:</p>
+<blockquote><p><strong>Java não compilado aqui.</strong></p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>Reserva r = Reserva.para(&quot;Bia&quot;)
+        .leva(&quot;quebra-cabeça&quot;)
+        .noDia(DayOfWeek.SATURDAY)
+        .comSacola()
+        .pronta();</code></pre></div>
+<h3 id="copiar-o-pronto-sem-copiar-o-problema">Copiar o pronto, sem copiar o problema</h3>
+<p>O kit de aniversário tem doze itens, e quase toda festa muda só um. Mais fácil copiar o <strong>exemplar</strong> e ajustar. O perigo está na cópia rasa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const exemplar = { nome: 'kit festa', itens: ['toalha', 'copos'] };
+
+const rasa = { ...exemplar, nome: 'festa da Bia' };
+rasa.itens.push('balões');
+console.log('exemplar depois da cópia rasa :', exemplar.itens);
+
+exemplar.itens.pop();
+const copiar = (k) =&gt; ({ ...k, itens: [...k.itens] });
+const funda = copiar(exemplar);
+funda.itens.push('velas');
+console.log('exemplar depois da cópia funda:', exemplar.itens);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>exemplar depois da cópia rasa : [ 'toalha', 'copos', 'balões' ]
+exemplar depois da cópia funda: [ 'toalha', 'copos' ]</samp></pre>
+<p>Na primeira, os dois kits apontavam para a <strong>mesma lista</strong>. Os balões da Bia foram parar em todas as festas seguintes. Uma cópia de verdade leva junto tudo o que pode mudar.</p>
+<p>Em Java há o método <code>clone()</code>, que copia <strong>campo por campo</strong>: é a cópia rasa. Ele só funciona em classes que declaram a interface <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Cloneable.html" target="_blank" rel="noopener noreferrer"><code>Cloneable</code><span class="sr-only"> (abre em nova aba)</span></a>, que é uma autorização e não traz método nenhum. Muita gente prefere um método próprio, como <code>kit.copia()</code>, que diz o que copia.</p>
+<h3 id="o-unico-com-desconfianca">O único, com desconfiança</h3>
+<p>A brinquedoteca tem um livro de empréstimos. Dois livros, e o mesmo urso sai duas vezes. O <em>singleton</em> faz a classe garantir um só:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class LivroDeEmprestimos {
+  static #unico;
+  static pegar() { return (this.#unico ??= new LivroDeEmprestimos()); }
+  linhas = [];
+}
+LivroDeEmprestimos.pegar().linhas.push('urso → Bia');
+console.log(LivroDeEmprestimos.pegar() === LivroDeEmprestimos.pegar());
+console.log(LivroDeEmprestimos.pegar().linhas);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>true
+[ 'urso → Bia' ]</samp></pre>
+<p>Aqui nada impede um <code>new LivroDeEmprestimos()</code> por fora. Em Java, o construtor <code>private</code> fecha essa porta. Lá, crie o único já na declaração do campo, ou use um <code>enum</code> de um valor só: criar na primeira chamada pode gerar dois, se duas tarefas chegarem juntas.</p>
+<p>É o padrão mais fácil de escrever e o mais fácil de abusar. Três preços:</p>
+<ul>
+<li><strong>Dependência escondida.</strong> Qualquer função pode usar o livro, e a assinatura dela não conta.</li>
+<li><strong>Testes grudados.</strong> O que um teste escreve no livro aparece no seguinte.</li>
+<li><strong>&quot;Único&quot; onde?</strong> É um por programa rodando. Com dois servidores, são dois livros. Quem garante um empréstimo só é o <strong>banco de dados</strong>.</li>
+</ul>
+<p>Quase sempre serve o mais simples: crie <strong>um</strong> no começo do programa e entregue a quem precisa. Continua um só, e todos veem quem usa.</p>
+<h3 id="passo-a-passo-escolher-o-jeito-de-criar">Passo a passo: escolher o jeito de criar</h3>
+<ol>
+<li>São até três partes, todas obrigatórias? Construtor comum.</li>
+<li>Há opcionais, ou vários do mesmo tipo em seguida? Passo a passo, ou nomes.</li>
+<li>O que não pode sair pela metade? Escreva no <code>pronta</code>.</li>
+<li>Vai copiar? Liste o que dentro do objeto <strong>pode mudar</strong> e copie isso também.</li>
+<li>Teste a cópia: mude-a e confira o original.</li>
+<li>Acha que só pode existir um? Pergunte o que acontece com dois. &quot;Nada&quot; quer dizer que não é singleton.</li>
+<li>Se for um só, crie no começo e passe adiante.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache uma chamada sua com dois <code>true</code> ou <code>false</code> seguidos. Reescreva de um jeito que se leia em voz alta.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As peças são as do capítulo: <code>MontaReserva</code>, com criança, brinquedo e dia obrigatórios; o kit de festa, que se copia; e o <code>LivroDeEmprestimos</code>, que é único.</p>
+<h3 id="exercicios-passo-a-passo">Passo a passo</h3>
+<h4 id="exercicios-1-so-o-brinquedo">1. Só o brinquedo</h4>
+<p><strong>Enunciado.</strong> O que sai de <code>new MontaReserva().leva('pipa').pronta()</code>? Lembre-se do que é obrigatório.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Foi dito só o brinquedo. A <code>pronta</code> confere os três campos e junta os que faltam numa mensagem.</p>
+<p><strong>Resposta:</strong> <strong>um erro, com a mensagem <code>falta: crianca, dia</code></strong>. Nenhuma reserva sai pela metade.</p>
+</div></details>
+<h4 id="exercicios-2-por-que-uma-copia">2. Por que uma cópia?</h4>
+<p><strong>Enunciado.</strong> O método <code>pronta</code> devolve <code>Object.freeze({ ...this.#dados })</code>. Por que uma cópia, e não os próprios dados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Quem montou ainda tem o montador na mão. Congelar os dados dele faria o próximo <code>noDia</code> dar erro. Sem cópia e sem congelar, <code>noDia</code> mudaria uma reserva já entregue.</p>
+<p><strong>Resposta:</strong> <strong>para separar a reserva entregue do montador</strong>. Cada um segue a sua vida.</p>
+</div></details>
+<h4 id="exercicios-3-dois-parametros">3. Dois parâmetros</h4>
+<p><strong>Enunciado.</strong> Uma classe <code>Ponto</code> tem só dois parâmetros, os dois obrigatórios. Vale um construtor passo a passo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O padrão ajuda com muitas partes, ou com várias opcionais. Aqui são duas, e nenhuma é opcional.</p>
+<p><strong>Resposta:</strong> <strong>não: <code>new Ponto(3, 4)</code> já é claro</strong>. Padrão a mais também tem preço.</p>
+</div></details>
+<h3 id="exercicios-copiar">Copiar</h3>
+<h4 id="exercicios-4-congelado-ate-onde">4. Congelado até onde?</h4>
+<p><strong>Enunciado.</strong> A reserva pronta está congelada com <code>Object.freeze</code>. Uma lista guardada dentro dela também estaria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O <code>Object.freeze</code> protege os campos do objeto. A lista é outro objeto, e continua aceitando itens.</p>
+<p><strong>Resposta:</strong> <strong>não: ele protege só o primeiro nível</strong>. É o mesmo cuidado da cópia rasa.</p>
+</div></details>
+<h4 id="exercicios-5-outro-nome">5. Outro nome</h4>
+<p><strong>Enunciado.</strong> Depois de <code>const b = a;</code>, com <code>a</code> sendo um objeto, <code>b</code> é uma cópia?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O <code>b</code> passa a apontar para o mesmo objeto. Mudar um campo por <code>b</code> aparece em <code>a</code>.</p>
+<p><strong>Resposta:</strong> <strong>não: são dois nomes para o mesmo objeto</strong>. É menos ainda que a cópia rasa.</p>
+</div></details>
+<h4 id="exercicios-6-o-nome-da-festa">6. O nome da festa</h4>
+<p><strong>Enunciado.</strong> Na cópia rasa do kit, trocar o nome para “festa da Bia” mudou o nome do exemplar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O nome é um texto, e a cópia ganhou um campo próprio. Só a lista de itens era a mesma nos dois.</p>
+<p><strong>Resposta:</strong> <strong>não: só a lista estava dividida</strong>. Texto e número não sofrem com a cópia rasa.</p>
+</div></details>
+<h3 id="exercicios-o-unico">O único</h3>
+<h4 id="exercicios-7-sozinhos-passam-juntos-falham">7. Sozinhos passam, juntos falham</h4>
+<p><strong>Enunciado.</strong> Dois testes passam quando rodam sozinhos e falham quando rodam juntos. Os dois usam <code>LivroDeEmprestimos.pegar()</code>. O que houve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O livro é um só no programa. O que o primeiro teste escreveu continua lá quando o segundo começa.</p>
+<p><strong>Resposta:</strong> <strong>o segundo achou as linhas do primeiro</strong>. Faça o código receber o livro como parâmetro, em vez de chamar <code>pegar()</code>, e entregue um novo a cada teste.</p>
+</div></details>
+<h4 id="exercicios-8-a-segunda-sala">8. A segunda sala</h4>
+<p><strong>Enunciado.</strong> A Marta abriu uma segunda sala, com outro computador. O singleton garante que o urso não saia duas vezes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O único vale para um programa rodando. Dois computadores são dois programas, com dois livros.</p>
+<p><strong>Resposta:</strong> <strong>não: cada computador tem o seu único</strong>. A garantia vai para o banco: um empréstimo aberto por brinquedo.</p>
+</div></details>
+<h4 id="exercicios-9-o-usuario-atual">9. O usuário atual</h4>
+<p><strong>Enunciado.</strong> “Guarde o usuário atual num singleton”, sugeriram, num servidor que atende cem pessoas. O que pode acontecer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Haveria um campo só para as cem. O último a entrar troca o usuário de todos os outros.</p>
+<p><strong>Resposta:</strong> <strong>uma pessoa pode ver os dados da outra</strong>. O usuário atual é um por pedido, e não por programa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-texto-montado-por-partes">1. O texto montado por partes</h3>
+<p>O <code>StringBuilder</code> do Java junta pedaços com <code>append</code> e entrega o texto no fim. Cada <code>append</code> devolve o próprio objeto, e por isso as chamadas se encadeiam.</p>
+<p><strong>O que fazer:</strong> para juntar muitos pedaços dentro de um laço, use um <code>StringBuilder</code>. Para dois ou três pedaços, o sinal de mais é mais claro.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html" target="_blank" rel="noopener noreferrer">Java 21, StringBuilder (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-copiar-campo-por-campo">2. Copiar campo por campo</h3>
+<p>Em Java, <code>clone()</code> copia cada campo do objeto. Só funciona em classe que declara <code>Cloneable</code>; nas outras, dá erro. Uma lista guardada num campo continua dividida entre o original e a cópia.</p>
+<p><strong>O que fazer:</strong> escreva um método próprio, como <code>copia()</code>, e copie também as listas de dentro. Depois mude a cópia e confira se o original ficou igual.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Cloneable.html" target="_blank" rel="noopener noreferrer">Java 21, Cloneable (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-tres-sim-e-nao-em-seguida">3. Três sim e não em seguida</h3>
+<p><strong>Exemplo nosso, inventado:</strong> uma chamada terminava em <code>true, false, true</code>. Alguém trocou dois deles, e os clientes de um mês inteiro ficaram sem recibo.</p>
+<p><strong>O que fazer:</strong> procure chamadas com dois ou mais <code>true</code> e <code>false</code> seguidos. Troque por partes com nome, e confira tudo num passo final.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Padrões de Projetos de Software com Java do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/padroes-de-projeto-em-java/quem-cria-o-brinquedo"><span>Anterior:</span> Quem cria o brinquedo</a>
+          <a class="passar__depois" href="/disciplinas/padroes-de-projeto-em-java/embrulhar-sem-abrir"><span>Próximo:</span> Embrulhar sem abrir</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

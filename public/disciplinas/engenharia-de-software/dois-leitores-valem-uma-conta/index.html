@@ -1,0 +1,271 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dois leitores valem uma conta | Engenharia de Software | learnTECH</title>
+    <meta name="description" content="Se dois revisores acham defeitos diferentes, há muito mais escondido. Como estimar os que ninguém viu e revisar bem." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software/dois-leitores-valem-uma-conta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Dois leitores valem uma conta | Engenharia de Software | learnTECH" />
+    <meta property="og:description" content="Se dois revisores acham defeitos diferentes, há muito mais escondido. Como estimar os que ninguém viu e revisar bem." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software/dois-leitores-valem-uma-conta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/engenharia-de-software">Engenharia de Software</a></li>
+            <li><span aria-current="page">Dois leitores valem uma conta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Engenharia de Software: capítulo 5 de 8</p>
+        <h1>Dois leitores valem uma conta</h1>
+        <p class="faixa__resumo">Se dois revisores acham defeitos diferentes, há muito mais escondido. Como estimar os que ninguém viu e revisar bem.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/dois-leitores-valem-uma-conta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-ler-acha-o-que-rodar-nao-acha">A ideia central: ler acha o que rodar não acha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-contar-os-que-ninguem-viu">Exemplo completo: contar os que ninguém viu</a></li>
+                  <li class="guia-sumario__n3"><a href="#revisar-bem">Revisar bem</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-inspecao-com-papeis">A inspeção, com papéis</a></li>
+                  <li class="guia-sumario__n3"><a href="#da-pessoa-ao-processo">Da pessoa ao processo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-revisao-de-30-minutos">Passo a passo: uma revisão de 30 minutos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-a-conta">Fazer a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-oito-e-seis">1. Oito e seis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-nenhum-em-comum">2. Nenhum em comum</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-os-mesmos-sete">3. Os mesmos sete</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-estraga-a-conta">O que estraga a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-sem-conversar">4. Sem conversar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-verificar-validar-e-aprovar">Verificar, validar e aprovar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-botao-que-ninguem-acha">5. O botão que ninguém acha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-briga-de-gosto">6. Briga de gosto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-explicou-aprovou">7. Explicou, aprovou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-certificado">8. O certificado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-dia-para-responder">1. Um dia para responder</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-edital-lido-por-duas-pessoas">2. O edital lido por duas pessoas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-cada-um-com-a-sua-pergunta">3. Cada um com a sua pergunta</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Duas pessoas revisam o mesmo código, sem conversar. Uma acha 12 defeitos; a outra, 10. Seis são os mesmos. Quantos existem ao todo, contando os que <strong>ninguém</strong> viu? Dá para estimar, com a conta que os biólogos usam para contar peixes.</p>
+<p><strong>Antes de começar:</strong> o <a href="/disciplinas/engenharia-de-software/todos-os-testes-passaram-e-dai">capítulo 4</a>, sobre testes.</p>
+<h3 id="a-ideia-central-ler-acha-o-que-rodar-nao-acha">A ideia central: ler acha o que rodar não acha</h3>
+<p>São duas perguntas diferentes:</p>
+<ul>
+<li><strong>Verificar:</strong> fizemos direito o que foi pedido?</li>
+<li><strong>Validar:</strong> o que foi pedido é o que a pessoa precisava?</li>
+</ul>
+<p>O teste precisa de algo que rode. A leitura serve para tudo: um pedido, um desenho, um texto, um código. E ela aponta o lugar do defeito, enquanto o teste mostra só o sintoma.</p>
+<h3 id="exemplo-completo-contar-os-que-ninguem-viu">Exemplo completo: contar os que ninguém viu</h3>
+<p>Pense num lago. Marque 12 peixes e solte. Depois pesque 10: 6 têm marca, ou 60%. Então os 12 marcados devem ser 60% do lago, que tem uns 20 peixes.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: contar os que ninguém viu: Defeitos" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Defeitos</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ana achou</th><td>12</td></tr>
+<tr><th scope="row">Beto achou</th><td>10</td></tr>
+<tr><th scope="row">os dois acharam</th><td>6</td></tr>
+<tr><th scope="row"><strong>ao todo, diferentes</strong></th><td>12 + 10 − 6 = <strong>16</strong></td></tr>
+<tr><th scope="row"><strong>estimativa do total</strong></th><td>12 × 10 ÷ 6 = <strong>20</strong></td></tr>
+<tr><th scope="row"><strong>faltam</strong></th><td><strong>4</strong></td></tr>
+</tbody></table></div>
+<p>Se só 2 fossem comuns, a estimativa subiria para 60. <strong>Pouca coincidência é mau sinal</strong>: cada um viu um pedaço de algo muito maior.</p>
+<p>É uma estimativa, e supõe que os defeitos são igualmente fáceis de achar. Não são: os óbvios os dois veem. Então o total real costuma ser <strong>maior</strong>.</p>
+<p>A <a href="/laboratorio/dois-leitores-valem-uma-conta">demonstração</a> muda quantos defeitos os dois acharam em comum, testa a versão de Chapman e mostra por que a conta fica para menos.</p>
+<h3 id="revisar-bem">Revisar bem</h3>
+<ul>
+<li><strong>Pouco por vez.</strong> O guia do Google diz que <a href="https://google.github.io/eng-practices/review/developer/small-cls.html" target="_blank" rel="noopener noreferrer">100 linhas<span class="sr-only"> (abre em nova aba)</span></a> costumam ser um bom tamanho e que 1.000 são demais.</li>
+<li><strong>Com lista.</strong> Cada um procura uma coisa: um olha os erros, outro a segurança, outro os nomes.</li>
+<li><strong>O código, e não a pessoa.</strong> &quot;Aqui falta tratar o vazio&quot;, e não &quot;você esqueceu&quot;.</li>
+<li><strong>Aponte, não conserte ali.</strong> Senão a revisão vira discussão de solução.</li>
+<li><strong>O que a máquina faz, a máquina faz.</strong> Espaço, aspas e formato não merecem gente.</li>
+</ul>
+<h3 id="a-inspecao-com-papeis">A inspeção, com papéis</h3>
+<p>Quando o erro custa muito, a revisão vira reunião com regra. É a <strong>inspeção</strong>, que Michael Fagan <a href="https://en.wikipedia.org/wiki/Fagan_inspection" target="_blank" rel="noopener noreferrer">publicou em 1976<span class="sr-only"> (abre em nova aba)</span></a>, na IBM:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A inspeção, com papéis: Papel, Faz" tabindex="0"><table>
+<thead><tr><th scope="col">Papel</th><th scope="col">Faz</th></tr></thead>
+<tbody>
+<tr><td>quem escreveu (<em>autor</em>)</td><td>responde dúvidas; não defende</td></tr>
+<tr><td>quem conduz (<em>moderador</em>)</td><td>marca, cuida do tempo e decide se precisa repetir</td></tr>
+<tr><td>quem lê (<em>leitor</em>)</td><td>explica o texto em voz alta, com as suas palavras</td></tr>
+<tr><td>quem procura (<em>inspetores</em>)</td><td>todos, com a lista na mão</td></tr>
+<tr><td>quem anota (<em>registrador</em>)</td><td>defeito, lugar e gravidade</td></tr>
+</tbody></table></div>
+<p>São seis passos: planejar, apresentar, <strong>ler sozinho</strong>, reunir, consertar e conferir. Não corte o terceiro: se ninguém leu antes, a reunião só lê em grupo. Onde se acha mais, sozinho ou na reunião, é assunto em que os estudos discordam. Conte nos dois, e veja o seu caso. O chefe não participa: a conta de defeitos não pode virar nota de ninguém.</p>
+<p>Em que documento, por quem e quando se confere é o <strong>plano de qualidade</strong>, uma folha que está em <a href="/disciplinas/engenharia-de-software-ads/medir-a-qualidade">Medir a qualidade</a>. Acrescente a ela uma coluna: <strong>o que fazer se não passar</strong>. Sem isso, todo mundo descobre no dia da entrega que o critério era enfeite.</p>
+<h3 id="da-pessoa-ao-processo">Da pessoa ao processo</h3>
+<p>Se o mesmo defeito aparece em toda revisão, o problema é o <strong>jeito de trabalhar</strong>. Modelos de maturidade tratam disso. No Brasil, há o <a href="https://softex.br/mpsbr/" target="_blank" rel="noopener noreferrer">MPS.BR<span class="sr-only"> (abre em nova aba)</span></a>, da Softex, com sete níveis, do <strong>G</strong>, parcialmente gerenciado, ao <strong>A</strong>, em otimização. No mundo, o mais conhecido é o CMMI.</p>
+<p>A ideia geral, em três degraus:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Da pessoa ao processo: Degrau, A pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Degrau</th><th scope="col">A pergunta</th></tr></thead>
+<tbody>
+<tr><td>gerenciado</td><td>este projeto sabe o que prometeu e onde está?</td></tr>
+<tr><td>definido</td><td>a empresa tem um jeito comum, que cada projeto adapta?</td></tr>
+<tr><td>medido</td><td>os números mostram se o jeito funciona?</td></tr>
+</tbody></table></div>
+<p>Pular degrau não dá certo: medir um processo que muda a cada semana não diz nada. E o certificado atesta o processo. Não atesta que o produto é bom.</p>
+<h3 id="passo-a-passo-uma-revisao-de-30-minutos">Passo a passo: uma revisão de 30 minutos</h3>
+<ol>
+<li>Quem escreveu diz o objetivo em duas linhas e o que já testou.</li>
+<li>Leia o teste antes do código: ele conta a intenção.</li>
+<li>Pergunte: o que acontece com vazio, erro e dois ao mesmo tempo?</li>
+<li>Marque o que <strong>impede</strong> e o que é gosto. Sem misturar.</li>
+<li>Escreva um elogio verdadeiro, se houver.</li>
+<li>Volte uma vez para conferir o conserto. Não abra assunto novo.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Peça a duas pessoas que leiam a mesma página sua, em separado. Faça a conta.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A conta do capítulo: os de um, vezes os do outro, divididos pelos comuns.</p>
+<h3 id="exercicios-fazer-a-conta">Fazer a conta</h3>
+<h4 id="exercicios-1-oito-e-seis">1. Oito e seis</h4>
+<p><strong>Enunciado.</strong> Ana achou 8 defeitos, Beto achou 6, e 4 são comuns. Quantos existem? Quantos faltam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 8 × 6 ÷ 4 = <strong>12</strong>. Diferentes: 10. Faltam <strong>2</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-nenhum-em-comum">2. Nenhum em comum</h4>
+<p><strong>Enunciado.</strong> Ana achou 5, Beto achou 5, e nenhum é comum. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A conta não funciona: divide por zero. É o pior sinal: há muito mais do que se viu. A <a href="https://en.wikipedia.org/wiki/Mark_and_recapture" target="_blank" rel="noopener noreferrer">versão de Chapman<span class="sr-only"> (abre em nova aba)</span></a> evita a divisão por zero: (5 + 1) × (5 + 1) ÷ (0 + 1) − 1 = <strong>35</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-os-mesmos-sete">3. Os mesmos sete</h4>
+<p><strong>Enunciado.</strong> Ana e Beto acharam 7 defeitos cada um, e são os mesmos 7. A revisão terminou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A conta diz 7, e faltam 0. Mas talvez os dois tenham o mesmo ponto cego. Chame alguém de outra área.</p>
+</div></details>
+<h3 id="exercicios-o-que-estraga-a-conta">O que estraga a conta</h3>
+<h4 id="exercicios-4-sem-conversar">4. Sem conversar</h4>
+<p><strong>Enunciado.</strong> Por que os dois leitores não podem conversar antes de comparar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Se um conta ao outro, a coincidência aumenta sem motivo, e a estimativa cai.</p>
+</div></details>
+<h3 id="exercicios-verificar-validar-e-aprovar">Verificar, validar e aprovar</h3>
+<h4 id="exercicios-5-o-botao-que-ninguem-acha">5. O botão que ninguém acha</h4>
+<p><strong>Enunciado.</strong> O botão está na cor combinada, mas a pessoa não acha o botão. Isso é verificar ou validar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A cor combinada é verificação. A pessoa que não acha o botão só aparece na validação, com gente usando.</p>
+</div></details>
+<h4 id="exercicios-6-briga-de-gosto">6. Briga de gosto</h4>
+<p><strong>Enunciado.</strong> A revisão virou uma briga de gosto. O que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Escreva o combinado num guia e deixe a ferramenta cobrar. Na revisão, só o que o guia não cobre.</p>
+</div></details>
+<h4 id="exercicios-7-explicou-aprovou">7. Explicou, aprovou</h4>
+<p><strong>Enunciado.</strong> O revisor não entendeu um trecho. O autor explicou, e ele aprovou. Bastou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não. O próximo leitor não terá o autor por perto. A explicação vai para o código: um nome melhor ou um comentário.</p>
+</div></details>
+<h4 id="exercicios-8-o-certificado">8. O certificado</h4>
+<p><strong>Enunciado.</strong> Uma empresa de 4 pessoas precisa de certificado de maturidade?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Raramente, salvo se um contrato exigir. Mas as perguntas do primeiro degrau servem para qualquer tamanho.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-um-dia-para-responder">1. Um dia para responder</h3>
+<p>O guia de revisão do Google trata a demora como problema da <strong>equipe</strong>, e não de quem espera. O limite é um dia útil: no máximo, a resposta sai na manhã seguinte. Mas ninguém precisa largar um trabalho concentrado para revisar. Espera-se a próxima pausa.</p>
+<p>Há dois atalhos honestos. Chegou grande demais? Peça que seja dividido, em vez de fingir que leu. Faltam só detalhes pequenos? Aprove <strong>com</strong> os comentários. O que não vale é baixar a exigência para ir mais rápido.</p>
+<p><strong>Fonte:</strong> <a href="https://google.github.io/eng-practices/review/reviewer/speed.html" target="_blank" rel="noopener noreferrer">Google, a velocidade da revisão de código<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-edital-lido-por-duas-pessoas">2. O edital lido por duas pessoas</h3>
+<p><strong>Exemplo nosso.</strong> Duas pessoas leram, em separado, um edital de 12 páginas. Uma marcou 9 problemas, e a outra, 8. Só 2 eram os mesmos: a conta dá 36. Em vez de publicar, chamaram mais duas. O edital mudou de forma, e não só de vírgula.</p>
+<h3 id="usos-praticos-3-cada-um-com-a-sua-pergunta">3. Cada um com a sua pergunta</h3>
+<p><strong>Exemplo nosso.</strong> Três revisores liam tudo e achavam sempre os mesmos erros de nome. Dividiram: um pergunta &quot;e se vier vazio?&quot;, outro &quot;quem pode fazer isto?&quot;, e o terceiro &quot;dá para entender daqui a um ano?&quot;. O formato ficou com a ferramenta.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Engenharia de Software do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/engenharia-de-software/todos-os-testes-passaram-e-dai"><span>Anterior:</span> Todos os testes passaram. E daí?</a>
+          <a class="passar__depois" href="/disciplinas/engenharia-de-software/solucoes-com-nome-proprio"><span>Próximo:</span> Soluções com nome próprio</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

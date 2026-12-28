@@ -164,7 +164,7 @@
 </tbody></table></div>
 <p>O fio direto A–B custa 4, e dar a volta por C custa <strong>3</strong>. O caminho com menos paradas não é sempre o melhor. Este é o método de <strong>Dijkstra</strong>, passo a passo em <a href="/disciplinas/algoritmos-e-complexidade/o-caminho-mais-barato-e-a-volta-completa">Algoritmos e Complexidade, capítulo 10</a>.</p>
 <h3 id="quem-escreve-a-tabela-o-boato">Quem escreve a tabela: o boato</h3>
-<p>Aqui, cada um conta só aos <strong>vizinhos</strong> a que distância está de cada destino (método de <strong>Bellman-Ford</strong>). É simples, e tem um defeito famoso.</p>
+<p>Não é o boato de <a href="/disciplinas/sistemas-distribuidos/deixe-recado">Deixe recado</a>, que espalha uma notícia ao acaso. Aqui, cada um conta só aos <strong>vizinhos</strong> a que distância está de cada destino (método de <strong>Bellman-Ford</strong>). É simples, e tem um defeito famoso.</p>
 <p>A, B e C estão em linha, com custo 1 cada. O fio B–C cai. Mas A tinha dito: &quot;chego a C em 2&quot;. B acredita e anota 3. A ouve e anota 4. E assim vai: 5, 6, 7…</p>
 <p>Cada um acha que o outro sabe o caminho. O protocolo <a href="https://www.rfc-editor.org/rfc/rfc2453.html" target="_blank" rel="noopener noreferrer">RIP<span class="sr-only"> (abre em nova aba)</span></a> corta isso dizendo que <strong>16 é infinito</strong>. Aqui, são sete trocas até desistir, contando uma troca quando os dois já falaram. O remédio que evita este caso é não contar a um vizinho as rotas que você aprendeu <strong>com ele</strong>.</p>
 <h3 id="o-pacote-que-anda-em-circulos">O pacote que anda em círculos</h3>
@@ -210,7 +210,7 @@
 </tbody></table></div>
 <p>Quem distingue é a <strong>porta</strong>. A resposta que chega à 40002 vai ao <code>.8</code>. E a que chega a uma porta sem linha? Jogada fora. É por isso que ninguém de fora alcança o seu computador sem você abrir a porta, e por isso jogos e chamadas precisam de truques.</p>
 <p>Quem dá o endereço de dentro é o <a href="https://www.rfc-editor.org/rfc/rfc2131.html" target="_blank" rel="noopener noreferrer">DHCP<span class="sr-only"> (abre em nova aba)</span></a>: o aparelho grita &quot;alguém me dá um?&quot;, recebe uma oferta, aceita e ganha confirmação. É emprestado, por um prazo.</p>
-<p>O <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener noreferrer">IPv6<span class="sr-only"> (abre em nova aba)</span></a> tem <strong>128 bits</strong>: endereço de sobra, sem essa troca. A proteção que o NAT dava por acaso passa a ser trabalho do firewall.</p>
+<p>O <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener noreferrer">IPv6<span class="sr-only"> (abre em nova aba)</span></a> tem <strong>128 bits</strong>: endereço de sobra, sem essa troca. A proteção que o NAT dava por acaso passa a ser trabalho do firewall, visto em <a href="/disciplinas/seguranca-da-informacao/as-defesas-do-dia-a-dia">As defesas do dia a dia</a>.</p>
 <h3 id="passo-a-passo-nao-chega-na-outra-rede">Passo a passo: &quot;não chega na outra rede&quot;</h3>
 <ol>
 <li>Calcule a faixa dos dois lados. São mesmo diferentes?</li>

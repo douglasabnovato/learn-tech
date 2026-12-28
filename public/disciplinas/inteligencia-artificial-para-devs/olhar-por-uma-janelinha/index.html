@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Olhar por uma janelinha | Inteligência Artificial para Devs | learnTECH</title>
+    <meta name="description" content="O filtro que anda pela foto, a redução e a caixa em volta do objeto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/olhar-por-uma-janelinha" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Olhar por uma janelinha | Inteligência Artificial para Devs | learnTECH" />
+    <meta property="og:description" content="O filtro que anda pela foto, a redução e a caixa em volta do objeto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/olhar-por-uma-janelinha" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/inteligencia-artificial-para-devs">Inteligência Artificial para Devs</a></li>
+            <li><span aria-current="page">Olhar por uma janelinha</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Inteligência Artificial para Devs: capítulo 8 de 10</p>
+        <h1>Olhar por uma janelinha</h1>
+        <p class="faixa__resumo">O filtro que anda pela foto, a redução e a caixa em volta do objeto.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/olhar-por-uma-janelinha">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-mesmo-olho-em-todos-os-lugares">A ideia central: o mesmo olho em todos os lugares</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-achar-a-borda-de-uma-garrafa">Exemplo completo: achar a borda de uma garrafa</a></li>
+                  <li class="guia-sumario__n3"><a href="#resumir-o-maior-de-cada-quadro">Resumir: o maior de cada quadro</a></li>
+                  <li class="guia-sumario__n3"><a href="#que-pergunta-voce-esta-fazendo-a-imagem">Que pergunta você está fazendo à imagem?</a></li>
+                  <li class="guia-sumario__n3"><a href="#duas-redes-que-trabalham-em-par">Duas redes que trabalham em par</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-projeto-com-imagens">Passo a passo: um projeto com imagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tamanho-e-peso">Tamanho e peso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-mapa">1. O mapa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-uma-borda-de-zeros">2. Uma borda de zeros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-dez-contra-milhares">3. Dez contra milhares</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-em-cores">4. Em cores</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-o-filtro-ve">O que o filtro vê</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-bordas-deitadas">5. Bordas deitadas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-parede-branca">6. A parede branca</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fotos-de-verdade">Fotos de verdade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-mesma-garrafa-dez-vezes">7. A mesma garrafa dez vezes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-duas-caixas">8. Duas caixas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-no-espelho">9. No espelho</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-aprendeu-o-hospital">1. Aprendeu o hospital</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-que-80-pixels-nao-mostram">2. O que 80 pixels não mostram</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-rostos-e-erros-desiguais">3. Rostos, e erros desiguais</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A câmera fica em cima da esteira. Téo ligou cada pixel da foto a cada neurônio e treinou. Funcionou com a garrafa no meio. Quando ela passou dois dedos para a direita, a rede não reconheceu mais. &quot;Ué&quot;, diz Ivone, &quot;a garrafa é a mesma.&quot;</p>
+<p><strong>Para quem é.</strong> Quem entendeu a <a href="/disciplinas/inteligencia-artificial-para-devs/varios-neuronios">rede de camadas</a>.</p>
+<h3 id="a-ideia-central-o-mesmo-olho-em-todos-os-lugares">A ideia central: o mesmo olho em todos os lugares</h3>
+<p>Em vez de um peso para cada pixel, use uma <strong>janelinha</strong> de 3 por 3, com nove pesos, e passe-a pela foto inteira. Em cada parada, multiplique, some e anote. O resultado é outra tabela, o <strong>mapa de características</strong>: ele diz <strong>onde</strong> a janela achou o que procura.</p>
+<p>Essa operação se chama, no meio de IA, <strong>convolução</strong>, e a janelinha, <strong>filtro</strong>. A rede que usa isso é a <strong>rede convolucional</strong> (CNN). Dois ganhos:</p>
+<ul>
+<li><strong>menos números:</strong> nove pesos servem para a foto toda;</li>
+<li><strong>o lugar importa menos:</strong> a borda é achada em qualquer canto.</li>
+</ul>
+<h3 id="exemplo-completo-achar-a-borda-de-uma-garrafa">Exemplo completo: achar a borda de uma garrafa</h3>
+<p>A foto tem 8 por 8 pixels, com 9 onde é claro. O filtro tira a coluna da esquerda da coluna da direita:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const foto = ['00000000', '00099000', '00099000', '00999900', '00999900', '00999900', '00999900', '00000000']
+  .map((linha) =&gt; [...linha].map(Number));
+const borda = [[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]];
+function passar(imagem, filtro) {
+  const lado = imagem.length - filtro.length + 1;
+  return Array.from({ length: lado }, (_, l) =&gt; Array.from({ length: lado }, (_, c) =&gt;
+    filtro.reduce((s, linha, i) =&gt; s + linha.reduce((t, peso, j) =&gt; t + peso * imagem[l + i][c + j], 0), 0)));
+}
+const mostrar = (tabela) =&gt; console.log(tabela.map((l) =&gt; l.map((v) =&gt; String(v).padStart(4)).join('')).join('\n'));
+mostrar(passar(foto, borda));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>   0  18  18 -18 -18   0
+   9  27  18 -18 -27  -9
+  18  27   9  -9 -27 -18
+  27  27   0   0 -27 -27
+  27  27   0   0 -27 -27
+  18  18   0   0 -18 -18</samp></pre>
+<p>À esquerda da garrafa, números <strong>positivos</strong>: ali o escuro vira claro. À direita, <strong>negativos</strong>. No meio do corpo, onde os vizinhos dos dois lados são iguais, zero. O filtro acha bordas em pé.</p>
+<p>Aqui fomos nós que escrevemos os nove pesos. <strong>Numa rede, eles são aprendidos</strong>, com a retropropagação, e há dezenas de filtros por camada.</p>
+<h3 id="resumir-o-maior-de-cada-quadro">Resumir: o maior de cada quadro</h3>
+<p>Depois do filtro, costuma vir a ReLU, que zera os negativos, e a <strong>redução</strong> (<em>pooling</em>): de cada quadro de 2 por 2, fica só o maior.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const relu = (tabela) =&gt; tabela.map((l) =&gt; l.map((v) =&gt; Math.max(0, v)));
+function maiorDeCada(tabela) {
+  const meio = tabela.length / 2;
+  return Array.from({ length: meio }, (_, l) =&gt; Array.from({ length: meio }, (_, c) =&gt;
+    Math.max(tabela[2 * l][2 * c], tabela[2 * l][2 * c + 1], tabela[2 * l + 1][2 * c], tabela[2 * l + 1][2 * c + 1])));
+}
+const andou = foto.map((linha) =&gt; [0, ...linha.slice(0, -1)]);
+mostrar(maiorDeCada(relu(passar(foto, borda))));
+console.log('a mesma garrafa, um pixel à direita:');
+mostrar(maiorDeCada(relu(passar(andou, borda))));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>  27  18   0
+  27   9   0
+  27   0   0
+a mesma garrafa, um pixel à direita:
+   9  27   0
+  27  27   0
+  27  27   0</samp></pre>
+<p>De 36 números para 9. E veja com honestidade: as duas tabelas são <strong>parecidas</strong>, com a borda no mesmo lado, mas não iguais. A redução dá <strong>alguma</strong> folga, e não imunidade. Por isso se treina também com fotos deslocadas, giradas e mais escuras. Isso se chama <strong>aumento de dados</strong>.</p>
+<p>Um filtro acha bordas. A camada seguinte passa filtros sobre o mapa de bordas e acha cantos; a outra, gargalos. No fim, uma camada comum junta os achados e dá o nome.</p>
+<h3 id="que-pergunta-voce-esta-fazendo-a-imagem">Que pergunta você está fazendo à imagem?</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Que pergunta você está fazendo à imagem?: Tarefa, Resposta, Na esteira" tabindex="0"><table>
+<thead><tr><th scope="col">Tarefa</th><th scope="col">Resposta</th><th scope="col">Na esteira</th></tr></thead>
+<tbody>
+<tr><td><strong>classificação</strong></td><td>um nome para a foto</td><td>&quot;vidro&quot;</td></tr>
+<tr><td><strong>marcação</strong></td><td>vários nomes</td><td>&quot;vidro, verde, quebrado&quot;</td></tr>
+<tr><td><strong>detecção</strong></td><td>caixas com nomes</td><td>três garrafas, e onde</td></tr>
+<tr><td><strong>segmentação</strong></td><td>um nome por pixel</td><td>o contorno exato</td></tr>
+</tbody></table></div>
+<p>Quanto mais fina a resposta, mais caro o rótulo: desenhar o contorno demora muito mais do que dizer o nome.</p>
+<p>Na detecção, como saber se a caixa está certa? Divida a área em comum pela área total coberta pelas duas. É a <strong>interseção sobre união</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function sobreposicao(a, b) {
+  const largura = Math.max(0, Math.min(a.x + a.l, b.x + b.l) - Math.max(a.x, b.x));
+  const altura = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  const comum = largura * altura;
+  return comum / (a.l * a.h + b.l * b.h - comum);
+}
+const certa = { x: 10, y: 10, l: 20, h: 40 };
+console.log(sobreposicao(certa, { x: 15, y: 10, l: 20, h: 40 }), sobreposicao(certa, { x: 60, y: 10, l: 20, h: 40 }));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>0.6 0</samp></pre>
+<p>Um costume é aceitar a caixa a partir de 0,5.</p>
+<h3 id="duas-redes-que-trabalham-em-par">Duas redes que trabalham em par</h3>
+<ul>
+<li><strong>Autoencoder:</strong> uma parte espreme a imagem em poucos números, e a outra tenta refazê-la. Serve para resumir, tirar ruído e notar o estranho: o que ela refaz mal é diferente do que viu.</li>
+<li><strong>Rede adversária</strong> (GAN): uma inventa imagens, e a outra tenta descobrir quais são falsas. Uma melhora a outra. É de <a href="https://en.wikipedia.org/wiki/Generative_adversarial_network" target="_blank" rel="noopener noreferrer">2014<span class="sr-only"> (abre em nova aba)</span></a>.</li>
+</ul>
+<h3 id="passo-a-passo-um-projeto-com-imagens">Passo a passo: um projeto com imagens</h3>
+<ol>
+<li>Qual das quatro perguntas é a sua? Escolha a mais simples que resolve.</li>
+<li>Fotografe <strong>no lugar de uso</strong>: mesma luz, mesma câmera, mesma sujeira.</li>
+<li>Reduza a foto e olhe: você ainda reconhece?</li>
+<li>Separe treino e teste por <strong>dia</strong> ou por <strong>objeto</strong>, e não por foto.</li>
+<li>Comece por uma rede já treinada em muitas imagens e ajuste só o fim.</li>
+<li>Olhe os erros, um por um. O que eles têm em comum?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Desenhe um L numa grade de 6 × 6, passe o filtro de borda à mão e pinte onde deu positivo.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A janela tem 3 por 3 e anda de um em um pixel. Largura do mapa: lado da foto − 3 + 1.</p>
+<h3 id="exercicios-tamanho-e-peso">Tamanho e peso</h3>
+<h4 id="exercicios-1-o-mapa">1. O mapa</h4>
+<p><strong>Enunciado.</strong> Uma foto de 8 × 8 passa por uma janela de 3 × 3. Que tamanho tem o mapa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 8 − 3 + 1 = 6, na largura e na altura.</p>
+<p><strong>Resposta:</strong> <strong>6 por 6, com 36 casas no total</strong>. A janela não pode sair da foto.</p>
+</div></details>
+<h4 id="exercicios-2-uma-borda-de-zeros">2. Uma borda de zeros</h4>
+<p><strong>Enunciado.</strong> Pus uma borda de zeros, de um pixel, em volta da mesma foto de 8 × 8. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A foto vira 10 × 10, e 10 − 3 + 1 = 8.</p>
+<p><strong>Resposta:</strong> <strong>sai 8 por 8, o tamanho original</strong>. É o motivo mais comum para usar a borda.</p>
+</div></details>
+<h4 id="exercicios-3-dez-contra-milhares">3. Dez contra milhares</h4>
+<p><strong>Enunciado.</strong> Quantos números tem um filtro 3 × 3 com viés? E ligar 64 pixels a 36 neurônios, cada um com viés?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Filtro: 3 × 3 + 1 = 10. Ligar tudo: 64 × 36 + 36 = 2.340.</p>
+<p><strong>Resposta:</strong> <strong>10 contra 2.340, na mesma foto pequena</strong>. O filtro usa os mesmos pesos em todo lugar.</p>
+</div></details>
+<h4 id="exercicios-4-em-cores">4. Em cores</h4>
+<p><strong>Enunciado.</strong> A foto agora é colorida, com três números por pixel. Quantos números tem o filtro 3 × 3 com viés?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 3 × 3 × 3 = 27, mais o viés.</p>
+<p><strong>Resposta:</strong> <strong>28 números: 27 pesos e o viés</strong>. A janela olha as três cores ao mesmo tempo.</p>
+</div></details>
+<h3 id="exercicios-o-que-o-filtro-ve">O que o filtro vê</h3>
+<h4 id="exercicios-5-bordas-deitadas">5. Bordas deitadas</h4>
+<p><strong>Enunciado.</strong> O filtro do capítulo acha bordas em pé. Que pesos achariam bordas deitadas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Vire o filtro: em vez de direita menos esquerda, faça baixo menos cima.</p>
+<p><strong>Resposta:</strong> <strong>linha de cima com −1, do meio com 0, de baixo com 1</strong>. A soma dos nove continua zero.</p>
+</div></details>
+<h4 id="exercicios-6-a-parede-branca">6. A parede branca</h4>
+<p><strong>Enunciado.</strong> Quanto dá o filtro de borda numa parede branca, em que todos os pixels valem 9?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Direita: 27. Esquerda: 27. 27 − 27 = 0.</p>
+<p><strong>Resposta:</strong> <strong>zero, porque não há diferença entre os lados</strong>. Se a parede toda clareia por igual, continua zero.</p>
+</div></details>
+<h3 id="exercicios-fotos-de-verdade">Fotos de verdade</h3>
+<h4 id="exercicios-7-a-mesma-garrafa-dez-vezes">7. A mesma garrafa dez vezes</h4>
+<p><strong>Enunciado.</strong> Na esteira há dez fotos seguidas da mesma garrafa. Sorteei, foto a foto, quais vão para o teste. Há problema?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A mesma garrafa acaba no treino e no teste.</p>
+<p><strong>Resposta:</strong> <strong>sim: o acerto sai alto e não vale</strong>. Separe por garrafa, e não por foto.</p>
+</div></details>
+<h4 id="exercicios-8-duas-caixas">8. Duas caixas</h4>
+<p><strong>Enunciado.</strong> Qual é a sobreposição de duas caixas iguais? E a de duas caixas que não se tocam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Iguais: a parte comum é tudo, e a divisão dá 1. Sem se tocar: a parte comum é zero.</p>
+<p><strong>Resposta:</strong> <strong>1 para as iguais e 0 para as separadas</strong>. Os outros casos ficam no meio.</p>
+</div></details>
+<h4 id="exercicios-9-no-espelho">9. No espelho</h4>
+<p><strong>Enunciado.</strong> Espelhei todas as fotos do treino para dobrar os dados. Isso sempre pode ser feito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Garrafa espelhada continua garrafa. Já o “b” espelhado vira “d”.</p>
+<p><strong>Resposta:</strong> <strong>não: só quando o espelho não muda a resposta</strong>. Pense em letras, placas e setas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-aprendeu-o-hospital">1. Aprendeu o hospital</h3>
+<p>Numa pesquisa com radiografias do peito, as redes sabiam dizer de que sistema hospitalar vinha a imagem em 99,95% dos casos de um deles e em 99,98% dos de outro. Isso não era a doença, mas podia ajudar a “acertar”.</p>
+<p><strong>O que fazer:</strong> teste com imagens de um lugar que não entrou no treino. E procure pistas que não deveriam contar: etiqueta, fundo, câmera.</p>
+<p><strong>Fonte:</strong> <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683" target="_blank" rel="noopener noreferrer">PLOS Medicine, radiografias de vários hospitais (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-que-80-pixels-nao-mostram">2. O que 80 pixels não mostram</h3>
+<p>O sistema dos pepinos reduzia cada foto a 80 por 80 pixels. Para separar, a família olha também a cor, a textura e os pequenos arranhões.</p>
+<p><strong>O que fazer:</strong> reduza dez fotos ao tamanho que a rede vai receber e tente separá-las você mesmo. O que você não enxerga ali a rede também não tem de onde tirar.</p>
+<p><strong>Fonte:</strong> <a href="https://cloud.google.com/blog/products/gcp/how-a-japanese-cucumber-farmer-is-using-deep-learning-and-tensorflow" target="_blank" rel="noopener noreferrer">Google Cloud, os pepinos e a rede (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-rostos-e-erros-desiguais">3. Rostos, e erros desiguais</h3>
+<p>Um estudo do NIST com programas de reconhecimento de rostos achou, em certas comparações, alarmes falsos de 10 a 100 vezes mais frequentes para rostos asiáticos e negros do que para brancos. A diferença mudava conforme o programa.</p>
+<p><strong>O que fazer:</strong> peça o erro separado por grupo, e do programa exato que será usado. Sem esse número, não ponha a decisão na mão dele.</p>
+<p><strong>Fonte:</strong> <a href="https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software" target="_blank" rel="noopener noreferrer">NIST, estudo de 2019 sobre reconhecimento de rostos (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Inteligência Artificial para Devs do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/inteligencia-artificial-para-devs/varios-neuronios"><span>Anterior:</span> Vários neurônios</a>
+          <a class="passar__depois" href="/disciplinas/inteligencia-artificial-para-devs/texto-e-voz-viram-numeros"><span>Próximo:</span> Texto e voz viram números</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

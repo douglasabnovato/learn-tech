@@ -1,0 +1,323 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um de cada vez | Padrões de Projeto em Java | learnTECH</title>
+    <meta name="description" content="Estado, iterador e mediador: uma situação, um item e um centro." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/um-de-cada-vez" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um de cada vez | Padrões de Projeto em Java | learnTECH" />
+    <meta property="og:description" content="Estado, iterador e mediador: uma situação, um item e um centro." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/um-de-cada-vez" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/padroes-de-projeto-em-java">Padrões de Projeto em Java</a></li>
+            <li><span aria-current="page">Um de cada vez</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Padrões de Projeto em Java: capítulo 8 de 11</p>
+        <h1>Um de cada vez</h1>
+        <p class="faixa__resumo">Estado, iterador e mediador: uma situação, um item e um centro.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-de-cada-vez">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-uma-vez-um-lugar-uma-situacao">A ideia central: uma vez, um lugar, uma situação</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-um-brinquedo-uma-situacao">Exemplo completo: um brinquedo, uma situação</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-iterador-receber-sem-ver-a-prateleira">O iterador: receber sem ver a prateleira</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-mediador-um-combinado-no-meio">O mediador: um combinado no meio</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-desenhar-os-estados">Passo a passo: desenhar os estados</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-situacoes">As situações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tres-campos-soltos">1. Três campos soltos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-em-conserto">2. Em conserto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-e-quando-se-perde">3. E quando se perde?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-mistura-impossivel">4. A mistura impossível</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-um-item-por-vez">Um item por vez</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-item-pulado">5. O item pulado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-conserte-o-laco">6. Conserte o laço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-so-os-dois-primeiros">7. Só os dois primeiros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-centro">O centro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-cinco-pecas">8. Cinco peças</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-avisar-ou-combinar">9. Avisar ou combinar?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-erro-que-avisa-cedo">1. O erro que avisa cedo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-estado-de-cada-vez">2. Um estado de cada vez</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-enviado-sem-estar-pago">3. Enviado sem estar pago</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Às três da tarde, o mesmo carrinho estava &quot;emprestado&quot; e &quot;em conserto&quot;. O programa guardava dois campos, <code>emprestado</code> e <code>quebrado</code>, e ninguém tinha dito que os dois não podiam ser verdade juntos. Enquanto o Davi procurava o erro, duas voluntárias mexiam na mesma prateleira, e a contagem não fechava.</p>
+<p><strong>Para quem é.</strong> Quem tem objetos que mudam de situação, coleções que mudam durante a contagem, ou peças que falam todas com todas. <strong>Para ir mais fundo:</strong> o laço que percorre uma lista em Java, em <a href="/disciplinas/orientacao-a-objetos/colecoes-e-genericos">Coleções e genéricos</a>.</p>
+<h3 id="a-ideia-central-uma-vez-um-lugar-uma-situacao">A ideia central: uma vez, um lugar, uma situação</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: uma vez, um lugar, uma situação: Padrão, O que fica &quot;um de cada vez&quot;" tabindex="0"><table>
+<thead><tr><th scope="col">Padrão</th><th scope="col">O que fica &quot;um de cada vez&quot;</th></tr></thead>
+<tbody>
+<tr><td><strong>iterador</strong> (<em>iterator</em>)</td><td>os <strong>itens</strong>: quem percorre recebe um, sem ver como estão guardados</td></tr>
+<tr><td><strong>estado</strong> (<em>state</em>)</td><td>a <strong>situação</strong>: o objeto está em uma, e ela diz o que pode</td></tr>
+<tr><td><strong>mediador</strong> (<em>mediator</em>)</td><td>a <strong>conversa</strong>: as peças falam com o centro, e não umas com as outras</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-um-brinquedo-uma-situacao">Exemplo completo: um brinquedo, uma situação</h3>
+<p>Dois campos de sim ou não permitem quatro combinações, e só três fazem sentido. Com <strong>um</strong> estado, a combinação impossível deixa de existir:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const estados = {
+  prateleira: { emprestar: 'emprestado', quebrar: 'conserto' },
+  emprestado: { devolver: 'prateleira', quebrar: 'conserto' },
+  conserto: { consertar: 'prateleira', aposentar: 'aposentado' },
+  aposentado: {},
+};
+class Brinquedo {
+  constructor(nome) { this.nome = nome; this.estado = 'prateleira'; }
+  pode() { return Object.keys(estados[this.estado]); }
+  agir(acao) {
+    const proximo = Object.hasOwn(estados[this.estado], acao) &amp;&amp; estados[this.estado][acao];
+    if (!proximo) return `${this.nome}: não dá para ${acao} (está em ${this.estado})`;
+    const antes = this.estado;
+    this.estado = proximo;
+    return `${this.nome}: ${antes} → ${proximo}`;
+  }
+}
+const carrinho = new Brinquedo('carrinho');
+for (const acao of ['emprestar', 'quebrar', 'emprestar', 'consertar']) console.log(carrinho.agir(acao));
+console.log('agora pode:', carrinho.pode());</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>carrinho: prateleira → emprestado
+carrinho: emprestado → conserto
+carrinho: não dá para emprestar (está em conserto)
+carrinho: conserto → prateleira
+agora pode: [ 'emprestar', 'quebrar' ]</samp></pre>
+<p>A tabela é o desenho. Dá para lê-la com a Marta, que não programa, e ela acha o que falta: &quot;e quando a criança <strong>perde</strong> o brinquedo?&quot;</p>
+<p>O padrão <em>State</em> do livro faz um passo a mais: cada situação é uma <strong>classe</strong>, com o seu comportamento. Em Java, cada valor de um <code>enum</code> também pode ter o seu código. Compensa quando cada estado tem muito código próprio. Quando só mudam as transições, a tabela é mais clara.</p>
+<blockquote><p><strong>Java não compilado aqui.</strong></p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>enum Estado {
+    PRATELEIRA { @Override Estado emprestar() { return EMPRESTADO; } },
+    EMPRESTADO { @Override Estado devolver() { return PRATELEIRA; } };
+
+    Estado emprestar() { throw new IllegalStateException(&quot;não dá, está em &quot; + this); }
+    Estado devolver() { throw new IllegalStateException(&quot;não dá, está em &quot; + this); }
+}</code></pre></div>
+<p>O brinquedo guarda o estado e troca assim: <code>estado = estado.emprestar();</code>. No trecho estão só duas das quatro situações.</p>
+<p>Estado e estratégia têm desenho igual. Na estratégia, <strong>quem usa</strong> escolhe a regra. No estado, é o próprio objeto que passa de uma situação a outra.</p>
+<h3 id="o-iterador-receber-sem-ver-a-prateleira">O iterador: receber sem ver a prateleira</h3>
+<p>A brinquedoteca tem duas salas, cada uma guardada de um jeito. Quem conta não deveria saber:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const sala1 = ['urso', 'pipa'];
+const sala2 = new Map([['A1', 'dominó'], ['B4', 'damas']]);
+function* todos() { yield* sala1; yield* sala2.values(); }
+for (const nome of todos()) console.log(nome);
+const it = todos();
+console.log(it.next(), it.next().value);
+
+const vistos = [];
+const outra = ['a', 'b', 'c', 'd'];
+for (const x of outra) { vistos.push(x); if (x === 'b') outra.splice(1, 1); }
+console.log('vistos:', vistos, '| ficou:', outra);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>urso
+pipa
+dominó
+damas
+{ value: 'urso', done: false } pipa
+vistos: [ 'a', 'b', 'd' ] | ficou: [ 'a', 'c', 'd' ]</samp></pre>
+<p>No fim, um defeito de propósito: o <code>c</code> <strong>não foi visto</strong>. O laço tirou o <code>b</code>, todos andaram uma casa, e o <code>c</code> caiu no lugar já visitado. Muitas coleções do Java preferem avisar: lançam um erro quando percebem a mudança no meio do caminho. Percorra uma cópia, ou anote o que tirar e tire depois.</p>
+<h3 id="o-mediador-um-combinado-no-meio">O mediador: um combinado no meio</h3>
+<p>Na sala de festas, três coisas dependem umas das outras: som, luz e porta. Se cada uma falar com as outras, são três ligações, uma por par. Com o mediador, também são três: com tão poucas peças, o ganho é ter o combinado num lugar só. Com dez peças, são 45 contra 10.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const sala = { som: 'desligado', luz: 'acesa', porta: 'aberta' };
+const combinado = {
+  começou: () =&gt; { sala.som = 'alto'; sala.luz = 'colorida'; sala.porta = 'fechada'; },
+  parabéns: () =&gt; { sala.som = 'baixo'; sala.luz = 'apagada'; },
+  acabou: () =&gt; { sala.som = 'desligado'; sala.luz = 'acesa'; sala.porta = 'aberta'; },
+};
+const avisar = (fato) =&gt; { combinado[fato](); return Object.values(sala).join(', '); };
+for (const fato of Object.keys(combinado)) console.log(fato, '→', avisar(fato));
+for (const n of [3, 6, 10]) console.log(n, 'peças:', n * (n - 1) / 2, 'ligações diretas ou', n, 'com mediador');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>começou → alto, colorida, fechada
+parabéns → baixo, apagada, fechada
+acabou → desligado, acesa, aberta
+3 peças: 3 ligações diretas ou 3 com mediador
+6 peças: 15 ligações diretas ou 6 com mediador
+10 peças: 45 ligações diretas ou 10 com mediador</samp></pre>
+<p>É uma versão reduzida: num sistema maior, a própria porta avisaria o centro ao se fechar. O combinado inteiro está num lugar, e dá para ler. O som não sabe que a luz existe.</p>
+<p>O perigo é conhecido: o mediador vira o dono de tudo. Quando fica comprido demais para ler de uma vez, divida por assunto. E não o confunda com o observador. No observador, quem avisa <strong>não sabe</strong> o que vai acontecer. No mediador, alguém <strong>decide</strong> o que acontece.</p>
+<h3 id="passo-a-passo-desenhar-os-estados">Passo a passo: desenhar os estados</h3>
+<ol>
+<li>Liste as situações, com as palavras de quem trabalha ali.</li>
+<li>Para cada uma: que ações existem, e para onde levam?</li>
+<li>Pergunte por cada casa vazia: é proibido ou foi esquecido?</li>
+<li>Troque os campos de sim ou não por <strong>um</strong> campo de estado.</li>
+<li>Mude o estado só num lugar.</li>
+<li>Teste uma ação permitida e uma proibida em cada situação.</li>
+<li>Grave quando mudou. A pergunta &quot;desde quando?&quot; sempre vem.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache um objeto seu com dois ou mais campos de sim ou não. Liste as combinações e risque as impossíveis.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O carrinho pode estar na prateleira, emprestado, em conserto ou aposentado. Na sala de festas, um centro combina som, luz e porta.</p>
+<h3 id="exercicios-as-situacoes">As situações</h3>
+<h4 id="exercicios-1-tres-campos-soltos">1. Três campos soltos</h4>
+<p><strong>Enunciado.</strong> Um programa guarda a situação em três campos de sim ou não. Quantas combinações existem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Cada campo tem dois valores: 2 × 2 × 2 = 8.</p>
+<p><strong>Resposta:</strong> <strong>são 8 combinações, mesmo as que não fazem sentido</strong>. Se só quatro valem, há quatro defeitos esperando.</p>
+</div></details>
+<h4 id="exercicios-2-em-conserto">2. Em conserto</h4>
+<p><strong>Enunciado.</strong> O carrinho está em conserto. Pela tabela do capítulo, o que o método <code>pode()</code> devolve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Procure a linha <code>conserto</code>. Ela tem duas ações: uma volta para a prateleira, e a outra aposenta.</p>
+<p><strong>Resposta:</strong> <strong>devolve a lista <code>['consertar', 'aposentar']</code>, com as duas ações</strong>. Emprestar não aparece ali.</p>
+</div></details>
+<h4 id="exercicios-3-e-quando-se-perde">3. E quando se perde?</h4>
+<p><strong>Enunciado.</strong> Inclua na tabela a situação “perdido”, com a volta para quando o brinquedo for achado. O que muda nas funções?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Em <code>emprestado</code>, entre a ação <code>perder: 'perdido'</code>. Depois, a situação nova: <code>perdido: { achar: 'prateleira' }</code>.</p>
+<p><strong>Resposta:</strong> <strong>nada muda nas funções: só a tabela cresce</strong>. É o bom de ter o desenho num lugar.</p>
+</div></details>
+<h4 id="exercicios-4-a-mistura-impossivel">4. A mistura impossível</h4>
+<p><strong>Enunciado.</strong> O programa antigo tinha dois campos: <code>emprestado</code> e <code>quebrado</code>. Pela regra da casa, que combinação não faz sentido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Brinquedo quebrado volta e vai para o conserto. Então não pode estar com a criança ao mesmo tempo.</p>
+<p><strong>Resposta:</strong> <strong>os dois com “sim”: emprestado e quebrado</strong>. Se a Marta quiser saber que quebrou na casa da criança, falta uma situação.</p>
+</div></details>
+<h3 id="exercicios-um-item-por-vez">Um item por vez</h3>
+<h4 id="exercicios-5-o-item-pulado">5. O item pulado</h4>
+<p><strong>Enunciado.</strong> O laço percorre <code>['a', 'b', 'c', 'd']</code> e tira o <code>b</code> quando o encontra. Por que o <code>c</code> não é visto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Contando a partir de 1: ao tirar o item da posição 2, o <code>c</code> passa da 3 para a 2. O laço já vai para a 3, onde está o <code>d</code>. No código, a contagem começa em 0.</p>
+<p><strong>Resposta:</strong> <strong>porque ele caiu numa posição já visitada</strong>. Nenhum erro aparece.</p>
+</div></details>
+<h4 id="exercicios-6-conserte-o-laco">6. Conserte o laço</h4>
+<p><strong>Enunciado.</strong> Escreva duas formas de tirar o <code>b</code> da lista <code>outra</code> sem pular nenhum item.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Percorra uma cópia: <code>for (const x of [...outra])</code>. Ou crie a lista nova: <code>outra.filter((x) =&gt; x !== 'b')</code>.</p>
+<p><strong>Resposta:</strong> <strong>percorrer uma cópia ou filtrar para outra lista</strong>. As duas deixam a lista percorrida em paz.</p>
+</div></details>
+<h4 id="exercicios-7-so-os-dois-primeiros">7. Só os dois primeiros</h4>
+<p><strong>Enunciado.</strong> A Marta só quer os dois primeiros nomes de <code>todos()</code>, que percorre duas salas. É preciso passar pelas duas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Peça o iterador com <code>const it = todos();</code> e chame <code>it.next().value</code> duas vezes. Saem urso e pipa, da primeira sala.</p>
+<p><strong>Resposta:</strong> <strong>não: a segunda sala nem chega a ser aberta</strong>. O iterador só anda quando alguém pede.</p>
+</div></details>
+<h3 id="exercicios-o-centro">O centro</h3>
+<h4 id="exercicios-8-cinco-pecas">8. Cinco peças</h4>
+<p><strong>Enunciado.</strong> Com 5 peças que dependem umas das outras, quantas ligações diretas pode haver? E com um mediador no meio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Conte uma ligação por par: 5 × 4 ÷ 2 = 10. Com o centro, uma para cada peça.</p>
+<p><strong>Resposta:</strong> <strong>10 ligações diretas, ou 5 com o mediador</strong>. Com 10 peças, seriam 45 ou 10.</p>
+</div></details>
+<h4 id="exercicios-9-avisar-ou-combinar">9. Avisar ou combinar?</h4>
+<p><strong>Enunciado.</strong> Quando a festa começa, cinco programas de outras equipes querem saber. É caso de mediador ou de observador?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> No mediador, o centro conhece as peças e decide o que cada uma faz. Aqui, quem avisa não deve decidir pelos outros.</p>
+<p><strong>Resposta:</strong> <strong>observador: quem avisa não conhece os cinco</strong>. Cada equipe decide o que fazer com a notícia.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-erro-que-avisa-cedo">1. O erro que avisa cedo</h3>
+<p>Muitas coleções do Java lançam <code>ConcurrentModificationException</code> quando percebem que mudaram no meio do caminho. Pode acontecer até com uma tarefa (<em>thread</em>) só: por exemplo, ao chamar <code>lista.remove</code> dentro do laço. O manual avisa que essa percepção não é garantida.</p>
+<p><strong>O que fazer:</strong> para tirar itens em Java, use <code>removeIf</code>, ou o <code>remove</code> do próprio iterador. Não conte com o erro para achar o defeito.</p>
+<p><strong>Fontes:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ConcurrentModificationException.html" target="_blank" rel="noopener noreferrer">Java 21, ConcurrentModificationException (em inglês)<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Iterator.html" target="_blank" rel="noopener noreferrer">Iterator (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-estado-de-cada-vez">2. Um estado de cada vez</h3>
+<p>O Java descreve cada tarefa por um estado, tirado de uma lista fechada. O manual diz que ela só pode estar em um por vez.</p>
+<p><strong>O que fazer:</strong> escreva os estados do seu objeto como uma lista fechada, num <code>enum</code>, e não como vários campos de sim ou não.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html" target="_blank" rel="noopener noreferrer">Java 21, Thread.State (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-enviado-sem-estar-pago">3. Enviado sem estar pago</h3>
+<p><strong>Exemplo nosso, inventado:</strong> o pedido de uma loja tinha os campos <code>pago</code> e <code>enviado</code>. Um dia, saiu um pacote com <code>enviado</code> marcado e <code>pago</code> vazio.</p>
+<p><strong>O que fazer:</strong> troque os dois campos por um só, com os valores criado, pago, enviado e entregue. Só deixe passar para enviado quem está em pago.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Padrões de Projetos de Software com Java do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/padroes-de-projeto-em-java/o-pedido-vira-objeto"><span>Anterior:</span> O pedido vira objeto</a>
+          <a class="passar__depois" href="/disciplinas/padroes-de-projeto-em-java/o-roteiro-e-a-visita"><span>Próximo:</span> O roteiro fixo e a visita</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

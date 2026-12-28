@@ -1,0 +1,311 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muitos que parecem um | Sistemas Distribuídos | learnTECH</title>
+    <meta name="description" content="O que é um sistema distribuído: o que ele esconde, como se organiza e quando é melhor não ter um." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/muitos-que-parecem-um" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Muitos que parecem um | Sistemas Distribuídos | learnTECH" />
+    <meta property="og:description" content="O que é um sistema distribuído: o que ele esconde, como se organiza e quando é melhor não ter um." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/muitos-que-parecem-um" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a></li>
+            <li><span aria-current="page">Muitos que parecem um</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Distribuídos: capítulo 1 de 13</p>
+        <h1>Muitos que parecem um</h1>
+        <p class="faixa__resumo">O que é um sistema distribuído: o que ele esconde, como se organiza e quando é melhor não ter um.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/muitos-que-parecem-um">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-esconder-a-distancia-sem-negar-que-ela-existe">A ideia central: esconder a distância, sem negar que ela existe</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-familias">Três famílias</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-onde-esta-o-livro">Exemplo completo: onde está o livro?</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-formas-de-organizar">As formas de organizar</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-camada-do-meio">A camada do meio</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-sistema-que-cuida-de-si">O sistema que cuida de si</a></li>
+                  <li class="guia-sumario__n3"><a href="#levar-o-dado-ou-levar-o-programa">Levar o dado ou levar o programa?</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-atende-muita-gente">Quem atende muita gente</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-desenhar-a-primeira-versao">Passo a passo: desenhar a primeira versão</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quantas-cabem">Quantas cabem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-catalogo-central">1. O catálogo central</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-uma-copia-em-cada-uma">2. Uma cópia em cada uma</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-perguntar-e-esconder">Perguntar e esconder</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-folego-1">3. Fôlego 1</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-esconder-tudo">4. Esconder tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lembrar-regular-e-mover">Lembrar, regular e mover</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-servidor-reiniciou">5. O servidor reiniciou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-80-e-50">6. 80% e 50%</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-corretor-no-navegador">7. O corretor no navegador</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-crescer">Crescer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-oito-prefeituras">8. Oito prefeituras</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-regra-que-liga-e-desliga-copias-sozinha">1. A regra que liga e desliga cópias sozinha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-relatorio-que-atravessava-a-rede">2. O relatório que atravessava a rede</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-sistema-que-nao-precisava-ser-distribuido">3. O sistema que não precisava ser distribuído</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Oito bibliotecas de bairro emprestam livros entre si. Quem procura &quot;Iracema&quot; não quer saber em qual das oito ele está. Quer digitar o nome e receber uma resposta. Fazer oito computadores parecerem <strong>um</strong> é o trabalho de um sistema distribuído.</p>
+<p><strong>Antes de começar:</strong> nada. Este capítulo abre a disciplina.</p>
+<h3 id="a-ideia-central-esconder-a-distancia-sem-negar-que-ela-existe">A ideia central: esconder a distância, sem negar que ela existe</h3>
+<p>Um <strong>sistema distribuído</strong> são computadores independentes que, para quem usa, parecem um só. Esconder a distância chama-se <strong>transparência</strong>, e há várias:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: esconder a distância, sem negar que ela existe: Esconde, Na rede de bibliotecas" tabindex="0"><table>
+<thead><tr><th scope="col">Esconde</th><th scope="col">Na rede de bibliotecas</th></tr></thead>
+<tbody>
+<tr><td><strong>acesso</strong></td><td>cada uma guarda os dados de um jeito, e a tela é a mesma</td></tr>
+<tr><td><strong>lugar</strong></td><td>ninguém precisa saber em qual prédio está o livro</td></tr>
+<tr><td><strong>mudança</strong></td><td>o acervo mudou de prédio, e o endereço da página, não</td></tr>
+<tr><td><strong>cópia</strong></td><td>há três cópias do catálogo, e parece uma</td></tr>
+<tr><td><strong>disputa</strong></td><td>duas pessoas reservam ao mesmo tempo, e uma não atropela a outra</td></tr>
+<tr><td><strong>falha</strong></td><td>uma biblioteca caiu, e a busca continua</td></tr>
+</tbody></table></div>
+<p>Esconder <strong>tudo</strong> é um erro. Se a biblioteca vizinha está fora do ar, a pessoa espera um minuto olhando a tela, sem saber por quê. Mostre: &quot;a biblioteca do Centro não respondeu&quot;.</p>
+<p>As outras metas:</p>
+<ul>
+<li><strong>dar acesso</strong> a recursos que estão longe;</li>
+<li><strong>ser aberto:</strong> regras publicadas, para que outro programa possa entrar na rede;</li>
+<li><strong>crescer</strong> em tamanho, em distância e em número de donos.</li>
+</ul>
+<p><strong>O que os novatos supõem.</strong> Há uma lista famosa de enganos: a rede é confiável; a demora é zero; a largura é infinita; a rede é segura; o desenho dela não muda; há um só administrador; mandar é de graça; tudo é igual por dentro. Cada um deles é falso, e cada capítulo daqui trata de algum.</p>
+<h3 id="tres-familias">Três famílias</h3>
+<ul>
+<li><strong>De cálculo.</strong> Muitas máquinas para uma conta. No <strong>aglomerado</strong> (<em>cluster</em>), são iguais, numa sala. Na <strong>grade</strong>, são de donos diferentes.</li>
+<li><strong>De informação.</strong> Sistemas de empresa que precisam concordar: a reserva, a multa e o cadastro. É o assunto do <a href="/disciplinas/sistemas-distribuidos/metade-feito">capítulo 7</a>.</li>
+<li><strong>Espalhados no ambiente.</strong> Sensores, relógios, a casa. São pequenos, têm bateria e entram e saem da rede. Quem os projeta supõe que tudo muda o tempo todo.</li>
+</ul>
+<h3 id="exemplo-completo-onde-esta-o-livro">Exemplo completo: onde está o livro?</h3>
+<p>As ligações entre as oito bibliotecas, inventadas para o exemplo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>A: B C
+B: A D E
+C: A E F
+D: B G
+E: B C G
+F: C H
+G: D E H
+H: F G</code></pre></div>
+<p><strong>Jeito 1, um catálogo central.</strong> A pergunta, e recebe a resposta: <strong>2</strong> mensagens. É simples e rápido. Se o catálogo cai, ninguém acha nada.</p>
+<p><strong>Jeito 2, perguntar aos vizinhos.</strong> Não há catálogo. A pergunta a B e a C, que perguntam aos vizinhos deles, e assim por diante. É a <strong>inundação</strong>. Quem já ouviu a pergunta não a repassa. E ela leva um <strong>fôlego</strong>, que cai 1 a cada passo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: onde está o livro?: Fôlego, Mensagens, Bibliotecas alcançadas" tabindex="0"><table>
+<thead><tr><th scope="col">Fôlego</th><th scope="col">Mensagens</th><th scope="col">Bibliotecas alcançadas</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>2</td><td>6</td><td>6</td></tr>
+<tr><td>3</td><td>10</td><td><strong>8</strong></td></tr>
+<tr><td>4</td><td>13</td><td>8</td></tr>
+</tbody></table></div>
+<p>Só a pergunta já custa 10 mensagens. Com fôlego 2, a pessoa ouve &quot;não achei&quot;, e o livro estava em H. Com 4, gastam-se 3 a mais, à toa.</p>
+<p><strong>Jeito 3, misturar.</strong> Três bibliotecas maiores, as <strong>superpares</strong>, guardam o catálogo das vizinhas. A pergunta à sua, que pergunta às outras duas. Com as respostas, são <code>2 + 2*2</code>, ou seja, 6 mensagens.</p>
+<p>Há um quarto jeito, sem chefe e sem inundar: combinar <strong>antes</strong> quem guarda cada nome. É o <a href="/disciplinas/sistemas-distribuidos/quem-guarda-este-nome">capítulo 10</a>.</p>
+<p>A <a href="/laboratorio/muitos-que-parecem-um">demonstração</a> deixa você mudar o fôlego da pergunta, ligar cópias e levar o dado ou o programa.</p>
+<h3 id="as-formas-de-organizar">As formas de organizar</h3>
+<p>Os três jeitos são <strong>arquiteturas de sistema</strong>: centralizada, descentralizada e híbrida. A rede em que cada um se liga a quem quiser, como no jeito 2, é a <strong>ponto a ponto não estruturada</strong>. A do capítulo 10, em que uma conta decide quem guarda o quê, é a <strong>estruturada</strong>. Dentro do programa, há também um <strong>estilo</strong>, que diz como as partes se falam:</p>
+<ul>
+<li><strong>camadas:</strong> cada uma só chama a de baixo. Tela, regras, dados;</li>
+<li><strong>objetos:</strong> cada um chama o outro, como no <a href="/disciplinas/sistemas-distribuidos/chamar-de-longe">capítulo 8</a>;</li>
+<li><strong>dados no centro:</strong> todos leem e gravam no mesmo lugar;</li>
+<li><strong>acontecimentos:</strong> um avisa, e quem quiser escuta, como no <a href="/disciplinas/sistemas-distribuidos/deixe-recado">capítulo 9</a>.</li>
+</ul>
+<p>As camadas podem ser cortadas em qualquer altura. A tela no celular e o resto longe. Ou a tela <strong>e</strong> as regras no celular, e só os dados longe. Quanto mais fica com a pessoa, menos ela espera, e mais difícil é atualizar todo mundo.</p>
+<h3 id="a-camada-do-meio">A camada do meio</h3>
+<p>Oito bibliotecas, três marcas de computador, duas linguagens. Em vez de cada programa resolver isso, põe-se uma camada entre o sistema operacional e os programas: o <strong>middleware</strong>. Ele oferece, pronto: chamar de longe, mandar recado, achar pelo nome, provar quem é.</p>
+<p>O preço: ele foi feito para o caso geral. Para o seu caso, às vezes é preciso <strong>interceptar</strong> uma chamada no caminho e acrescentar algo, como mandar para duas cópias. Quem chama não percebe.</p>
+<h3 id="o-sistema-que-cuida-de-si">O sistema que cuida de si</h3>
+<p>Às 18h, todos consultam o catálogo. Alguém liga outra cópia à mão? O sistema pode fazer isso, numa volta que não acaba: <strong>medir, comparar, agir</strong>.</p>
+<p>A regra: acima de 70% de uso, mais uma cópia. Abaixo de 30%, menos uma. Com 3 cópias a 72%, entra a quarta, e o uso cai para <code>3*72/4</code>, ou seja, 54%. Fica quieto.</p>
+<p>E se a segunda regra fosse &quot;abaixo de 60%, menos uma&quot;? Com 54%, a quarta sai. O uso volta a 72%, e ela entra. <strong>Para sempre.</strong> Entre subir e descer, deixe uma folga maior que o efeito de uma cópia.</p>
+<h3 id="levar-o-dado-ou-levar-o-programa">Levar o dado ou levar o programa?</h3>
+<p>A estatística precisa ler 50 GB que estão no Centro. A linha passa 100 milhões de bits por segundo.</p>
+<ul>
+<li>Trazer os dados: <code>50*8*1000/100</code> dá 4.000 segundos, mais de uma hora.</li>
+<li>Mandar o programa, de 5 MB, e trazer só o resultado: <code>5*8/100</code> dá 0,4 segundo de ida.</li>
+</ul>
+<p>É a <strong>migração de código</strong>. Ela pode ser:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Levar o dado ou levar o programa?: O que viaja, Onde recomeça" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">O que viaja</th><th scope="col">Onde recomeça</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>fraca</strong></th><td>só o código, com alguns dados</td><td>do início</td></tr>
+<tr><th scope="row"><strong>forte</strong></th><td>o código <strong>e</strong> o ponto em que estava</td><td>de onde parou</td></tr>
+</tbody></table></div>
+<p>O programa que a página manda ao seu navegador é migração <a href="https://en.wikipedia.org/wiki/Code_mobility" target="_blank" rel="noopener noreferrer">fraca<span class="sr-only"> (abre em nova aba)</span></a>. Mudar uma máquina virtual de prédio, ligada, é forte. Nos dois casos, quem recebe roda código de outro: ele precisa ficar numa caixa, sem acesso ao resto.</p>
+<p>E o que o programa usava? Um arquivo local não viaja junto. Ou se copia, ou se deixa um caminho até ele, ou se troca por um igual do lugar novo.</p>
+<h3 id="quem-atende-muita-gente">Quem atende muita gente</h3>
+<p>Um servidor pode atender um por vez, ou abrir uma linha de execução para cada pedido. A caixa que isola um programa está em <a href="/disciplinas/computacao-em-nuvem/fatias-da-mesma-maquina">Fatias da mesma máquina</a>.</p>
+<p>Aqui importa outra escolha. O servidor <strong>lembra</strong> de quem pediu?</p>
+<ul>
+<li><strong>Lembra:</strong> a conversa é curta: &quot;o próximo&quot;. Se ele cair, a conversa se perde.</li>
+<li><strong>Não lembra:</strong> cada pedido traz tudo: &quot;os livros de 21 a 40 de Machado&quot;. Qualquer cópia responde, e cair não estraga nada.</li>
+</ul>
+<h3 id="passo-a-passo-desenhar-a-primeira-versao">Passo a passo: desenhar a primeira versão</h3>
+<ol>
+<li>Precisa mesmo ser distribuído? Um computador só, com cópia de segurança, evita os outros doze capítulos.</li>
+<li>Liste o que está longe por natureza: pessoas, prédios, donos.</li>
+<li>Comece <strong>centralizado</strong>. Meça.</li>
+<li>O que aperta? Se é leitura, ponha cópias. Se é distância, ponha uma cópia perto.</li>
+<li>Escolha servidores que não lembram.</li>
+<li>Diga na tela quando algo longe não respondeu.</li>
+<li>Só automatize o cuidado que você já faz à mão, com uma regra escrita.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha um aplicativo. O que ele esconde de você, e o que ele deveria mostrar quando falha?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nos de conta, escreva a unidade ao lado de cada número. Nos outros, pergunte o que a pessoa vê.</p>
+<h3 id="exercicios-quantas-cabem">Quantas cabem</h3>
+<h4 id="exercicios-1-o-catalogo-central">1. O catálogo central</h4>
+<p><strong>Enunciado.</strong> O catálogo central atende 400 consultas por segundo. Cada biblioteca faz 10. Quantas cabem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A conta é <code>400/10</code>, e dá <strong>40</strong> bibliotecas.</p>
+</div></details>
+<h4 id="exercicios-2-uma-copia-em-cada-uma">2. Uma cópia em cada uma</h4>
+<p><strong>Enunciado.</strong> Cada uma passa a guardar uma cópia que responde a 75% das consultas. Quantas cabem agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Só um quarto chega ao centro: <code>400/(10*0.25)</code> dá <strong>160</strong>.</p>
+</div></details>
+<h3 id="exercicios-perguntar-e-esconder">Perguntar e esconder</h3>
+<h4 id="exercicios-3-folego-1">3. Fôlego 1</h4>
+<p><strong>Enunciado.</strong> Na rede do exemplo, D pergunta com fôlego 1. Quem ela alcança?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Ela mesma, <strong>B e G</strong>. São 2 mensagens.</p>
+</div></details>
+<h4 id="exercicios-4-esconder-tudo">4. Esconder tudo</h4>
+<p><strong>Enunciado.</strong> Conserte a frase: &quot;O sistema deve esconder todas as falhas.&quot;</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> &quot;Deve continuar com as que respondem e <strong>dizer</strong> quais faltaram.&quot; Não dá para esconder uma espera sem fim.</p>
+</div></details>
+<h3 id="exercicios-lembrar-regular-e-mover">Lembrar, regular e mover</h3>
+<h4 id="exercicios-5-o-servidor-reiniciou">5. O servidor reiniciou</h4>
+<p><strong>Enunciado.</strong> O servidor lembra em que página cada pessoa está. Ele reiniciou. O que a pessoa vê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> &quot;Próxima&quot; não funciona mais. Se o pedido trouxesse o número da página, nada mudaria.</p>
+</div></details>
+<h4 id="exercicios-6-80-e-50">6. 80% e 50%</h4>
+<p><strong>Enunciado.</strong> A regra liga uma cópia acima de 80% e desliga abaixo de 50%. Há 2 cópias a 84%. Vai oscilar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Com 3, <code>2*84/3</code> dá 56%. Fica acima de 50: <strong>não</strong> oscila. Mas a folga é pequena.</p>
+</div></details>
+<h4 id="exercicios-7-o-corretor-no-navegador">7. O corretor no navegador</h4>
+<p><strong>Enunciado.</strong> Um corretor ortográfico roda no navegador. Que migração é? E o que se ganha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Fraca</strong>. A resposta sai sem ida e volta a cada letra.</p>
+</div></details>
+<h3 id="exercicios-crescer">Crescer</h3>
+<h4 id="exercicios-8-oito-prefeituras">8. Oito prefeituras</h4>
+<p><strong>Enunciado.</strong> Oito bibliotecas, e cada uma é de uma prefeitura. Qual das três formas de crescer aperta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O número de <strong>donos</strong>. Regras de acesso, senhas e horários são de cada um. Máquina mais forte não resolve.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-regra-que-liga-e-desliga-copias-sozinha">1. A regra que liga e desliga cópias sozinha</h3>
+<p>O Kubernetes, que cuida de programas em muitas máquinas, tem um ajuste automático. A cada <strong>15 segundos</strong>, ele mede o uso e faz uma conta: cópias de agora × uso medido ÷ uso desejado, arredondando para cima. Com 3 cópias a 90% e o alvo em 60%, são 4,5: ele pede 5.</p>
+<p>E a gangorra do capítulo? Há dois freios de fábrica. Se a diferença é de até <strong>10%</strong>, ele não mexe. E, para desligar cópias, considera o maior pedido dos últimos <strong>5 minutos</strong>. Assim, uma queda de uso passageira não derruba ninguém.</p>
+<p><strong>Fonte:</strong> <a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/" target="_blank" rel="noopener noreferrer">Kubernetes, ajuste automático de cópias<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-relatorio-que-atravessava-a-rede">2. O relatório que atravessava a rede</h3>
+<p><strong>Exemplo nosso.</strong> Um programa baixava 2 milhões de linhas para somar uma coluna. Levava vinte minutos. A soma passou a ser feita no banco, e só o total viaja. É levar o programa até o dado, com uma linha de SQL.</p>
+<h3 id="usos-praticos-3-o-sistema-que-nao-precisava-ser-distribuido">3. O sistema que não precisava ser distribuído</h3>
+<p><strong>Exemplo nosso.</strong> Uma associação de bairro queria &quot;servidores em três cidades&quot; para 200 sócios. Listaram o que estava longe por natureza: nada. Ficou um computador só, com cópia de segurança em outro lugar, e ninguém sentiu falta do resto.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Distribuídos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/sistemas-distribuidos/um-bit-contra-a-repeticao"><span>Próximo:</span> Um bit contra a repetição</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

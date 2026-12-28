@@ -1,0 +1,377 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do modelo ao projeto | Modelagem de Sistemas em UML | learnTECH</title>
+    <meta name="description" content="O estudo de caso continua: sequência, classes completas, programa e conferência." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/do-modelo-ao-projeto" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Do modelo ao projeto | Modelagem de Sistemas em UML | learnTECH" />
+    <meta property="og:description" content="O estudo de caso continua: sequência, classes completas, programa e conferência." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/do-modelo-ao-projeto" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/modelagem-de-sistemas-em-uml">Modelagem de Sistemas em UML</a></li>
+            <li><span aria-current="page">Do modelo ao projeto</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Modelagem de Sistemas em UML: capítulo 5 de 6</p>
+        <h1>Do modelo ao projeto</h1>
+        <p class="faixa__resumo">O estudo de caso continua: sequência, classes completas, programa e conferência.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/do-modelo-ao-projeto">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-analise-nomeia-o-projeto-distribui">A ideia central: a análise nomeia, o projeto distribui</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-emprestar-objeto-por-objeto">Exemplo completo: emprestar, objeto por objeto</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-do-modelo-ao-projeto">Passo a passo: do modelo ao projeto</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-faz-o-que">Quem faz o quê</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-confere">1. Quem confere?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-guardar-ou-calcular">2. Guardar ou calcular?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-agora-sao-4">3. Agora são 4</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-ordem-importa">A ordem importa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-pacote-que-sumiu">4. O pacote que sumiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-mesmo-lote-dois-itens">5. Mesmo lote, dois itens</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-devolveu-demais">6. Devolveu demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cruzar-o-modelo">Cruzar o modelo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-que-o-cruzamento-diz">7. O que o cruzamento diz?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-mais-um-caso">8. Mais um caso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-lista-vazia">9. Lista vazia</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-tudo-ou-nada-com-ajuda-do-banco">1. Tudo ou nada, com ajuda do banco</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-desenho-junto-do-codigo">2. O desenho junto do código</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-pergunta-na-revisao">3. A pergunta na revisão</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O modelo do <a href="/disciplinas/modelagem-de-sistemas-em-uml/do-pedido-ao-modelo">capítulo 4</a> ficou bonito, e a turma da horta aprovou. Falta uma pergunta que ninguém fez: quando alguém aperta &quot;emprestar&quot;, <strong>quem</strong> confere o atraso? E quem confere o lote?</p>
+<p><strong>Antes de começar:</strong> o capítulo 4, e quem deve fazer cada conta, em outra disciplina, Modelagem de Sistemas.</p>
+<h3 id="a-ideia-central-a-analise-nomeia-o-projeto-distribui">A ideia central: a análise nomeia, o projeto distribui</h3>
+<p>Na análise, &quot;o empréstimo segue a regra R3&quot; bastava. No projeto, a regra precisa de <strong>dono</strong>: um objeto que tem o dado e responde pela conta.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a análise nomeia, o projeto distribui: Regra, Dado de que precisa, Dono" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">Dado de que precisa</th><th scope="col">Dono</th></tr></thead>
+<tbody>
+<tr><td>R1, atraso</td><td>dia, prazo e o que já voltou</td><td>o <strong>Empréstimo</strong> diz se está atrasado; a <strong>Casa</strong> olha todos</td></tr>
+<tr><td>R2, limite</td><td>a soma do pedido</td><td>a <strong>Casa</strong>, antes de existir empréstimo</td></tr>
+<tr><td>R3, lote bom</td><td>estado, validade e quantidade</td><td>o <strong>Lote</strong></td></tr>
+<tr><td>R4, dobro</td><td>os itens</td><td>o <strong>Empréstimo</strong></td></tr>
+<tr><td>R5, lote novo</td><td>o que chegou</td><td>a <strong>Casa</strong> cria</td></tr>
+</tbody></table></div>
+<p>A classe Casa não estava na análise. Ninguém a citou, porque ela é o próprio lugar. Ela aparece no projeto porque alguém precisa receber o pedido e coordenar.</p>
+<h3 id="exemplo-completo-emprestar-objeto-por-objeto">Exemplo completo: emprestar, objeto por objeto</h3>
+<h4 id="1-a-sequencia">1. A sequência</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. A sequência: Ordem, De, Para, Mensagem" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem</th><th scope="col">De</th><th scope="col">Para</th><th scope="col">Mensagem</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Página</td><td>Casa</td><td><code>emprestar(socio, itens, hoje)</code></td></tr>
+<tr><td>2</td><td>Casa</td><td>cada Empréstimo do sócio</td><td><code>atrasado(hoje)</code></td></tr>
+<tr><td>3</td><td>Casa</td><td>ela mesma</td><td>a soma vai de 1 a 3?</td></tr>
+<tr><td>4</td><td>Casa</td><td>o Lote de cada item</td><td><code>podeSair(quantos, hoje)</code></td></tr>
+<tr><td>5</td><td>Casa</td><td>o Lote de cada item</td><td><code>retirar(quantos, hoje)</code></td></tr>
+<tr><td>6</td><td>Casa</td><td>Empréstimo</td><td>cria</td></tr>
+<tr><td>7</td><td>Casa</td><td>Página</td><td>responde: o empréstimo, com <code>devidos</code></td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/do-modelo-ao-projeto">demonstração</a> segue essas mensagens uma a uma.</p>
+<p>Repare: <strong>pergunta a todos</strong> os lotes antes de retirar de qualquer um. É o &quot;nada foi baixado&quot;, do desvio 4b, virando ordem de mensagens. Falta um cuidado, que está no exercício 5: dois itens do mesmo lote precisam ser juntados antes. E cada quantidade tem de ser 1 ou mais.</p>
+<h4 id="2-as-classes-agora-completas">2. As classes, agora completas</h4>
+<div class="guia-classe"><p><strong>Casa</strong></p><ul aria-label="Campos"><li><code>+ emprestimos: Emprestimo[]</code></li><li><code>+ lotes: Lote[]</code></li></ul><ul aria-label="Métodos"><li><code>+ emprestar(socio, itens, hoje): Emprestimo</code></li><li><code>+ devolver(emprestimo, variedade, quantos, vence): Lote</code></li></ul></div>
+<div class="guia-classe"><p><strong>Emprestimo</strong></p><ul aria-label="Campos"><li><code>+ socio: Socio</code></li><li><code>+ itens: Item[]</code></li><li><code>+ dia: int</code></li><li><code>- devolvidos: int</code></li><li><code>+ /devidos: int</code></li><li><code>+ /aberto: boolean</code></li></ul><ul aria-label="Métodos"><li><code>+ atrasado(hoje): boolean</code></li><li><code>+ receber(quantos)</code></li></ul></div>
+<div class="guia-classe"><p><strong>Lote</strong></p><ul aria-label="Campos"><li><code>+ variedade: String</code></li><li><code>- estado: String</code></li><li><code>- pacotes: int</code></li><li><code>- vence: int</code></li></ul><ul aria-label="Métodos"><li><code>+ testar(germinacao)</code></li><li><code>+ podeSair(quantos, hoje): boolean</code></li><li><code>+ retirar(quantos, hoje)</code></li></ul></div>
+<p>A barra em <code>/devidos</code> e em <code>/aberto</code> quer dizer: calculado, e não guardado.</p>
+<p>O <code>-</code> quer dizer privado: ninguém de fora lê nem escreve ali. No programa, o estado e os pacotes do lote podem ser lidos por fora, mas só mudam por <code>testar</code> e <code>retirar</code>. Assim, a regra tem uma porta só.</p>
+<p>Sócio e Item continuam como no capítulo 4. No programa, para caber, o sócio é só um nome.</p>
+<p>E <code>devidos</code> não é guardado: é 2 vezes os pacotes levados, calculado. Um número guardado que se pode calcular é um número que um dia discorda.</p>
+<h4 id="3-o-programa">3. O programa</h4>
+<p>As três classes têm menos de 50 linhas, e o programa inteiro está mais abaixo. O coração:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>emprestar(socio, itens, hoje) {
+  if (this.emprestimos.some((e) =&gt; e.socio === socio &amp;&amp; e.atrasado(hoje))) throw new Error('sócio com devolução atrasada');
+  const total = itens.reduce((s, i) =&gt; s + i.quantos, 0);
+  if (total &lt; 1 || total &gt; LIMITE) throw new Error('de 1 a 3 pacotes por vez');
+  if (!itens.every((i) =&gt; i.lote.podeSair(i.quantos, hoje))) throw new Error('lote não pode sair');
+  itens.forEach((i) =&gt; i.lote.retirar(i.quantos, hoje));
+  const e = new Emprestimo(socio, itens, hoje);
+  this.emprestimos.push(e); return e;
+}</code></pre></div>
+<p>Compare com a sequência: é a mesma lista, na mesma ordem.</p>
+<h4 id="4-a-historia-de-rute-rodada">4. A história de Rute, rodada</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. A história de Rute, rodada: Dia, O que ela faz, O que a casa responde" tabindex="0"><table>
+<thead><tr><th scope="col">Dia</th><th scope="col">O que ela faz</th><th scope="col">O que a casa responde</th></tr></thead>
+<tbody>
+<tr><td>40</td><td>leva 2 de feijão</td><td>deve 4</td></tr>
+<tr><td>100</td><td>pede 1 de milho, em teste</td><td>lote não pode sair</td></tr>
+<tr><td>100</td><td>leva 1 de feijão</td><td>deve mais 2, 6 ao todo</td></tr>
+<tr><td>280</td><td>pede 1 de feijão</td><td>leva: é o último dia do prazo</td></tr>
+<tr><td>281</td><td>pede 1 de feijão</td><td>sócio com devolução atrasada</td></tr>
+<tr><td>281</td><td>devolve os 4 do primeiro</td><td>nasce um lote em teste</td></tr>
+<tr><td>281</td><td>pede 1 de feijão</td><td>leva</td></tr>
+</tbody></table></div>
+<p>O programa inteiro, para rodar em casa, com essa história no fim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const LIMITE = 3, PRAZO = 240, MINIMO = 60;
+class Lote {
+  #estado = 'em teste'; #pacotes; #vence;
+  constructor(variedade, pacotes, vence) { this.variedade = variedade; this.#pacotes = pacotes; this.#vence = vence; }
+  get estado() { return this.#estado; }
+  get pacotes() { return this.#pacotes; }
+  testar(germinacao) {
+    if (this.#estado !== 'em teste') throw new Error('este lote já foi testado');
+    this.#estado = germinacao &gt;= MINIMO ? 'disponível' : 'reprovado';
+  }
+  podeSair(quantos, hoje) { return this.#estado === 'disponível' &amp;&amp; hoje &lt;= this.#vence &amp;&amp; quantos &lt;= this.#pacotes; }
+  retirar(quantos, hoje) {
+    if (!this.podeSair(quantos, hoje)) throw new Error('lote não pode sair');
+    this.#pacotes -= quantos;
+    if (this.#pacotes === 0) this.#estado = 'esgotado';
+  }
+}
+class Emprestimo {
+  #devolvidos = 0;
+  constructor(socio, itens, dia) { this.socio = socio; this.itens = itens; this.dia = dia; }
+  get devidos() { return 2 * this.itens.reduce((s, i) =&gt; s + i.quantos, 0); }
+  get aberto() { return this.#devolvidos &lt; this.devidos; }
+  atrasado(hoje) { return this.aberto &amp;&amp; hoje &gt; this.dia + PRAZO; }
+  receber(quantos) {
+    if (quantos &gt; this.devidos - this.#devolvidos) throw new Error('devolução maior que a dívida');
+    this.#devolvidos += quantos;
+  }
+}
+class Casa {
+  emprestimos = []; lotes = [];
+  emprestar(socio, itens, hoje) {
+    if (this.emprestimos.some((e) =&gt; e.socio === socio &amp;&amp; e.atrasado(hoje))) throw new Error('sócio com devolução atrasada');
+    const total = itens.reduce((s, i) =&gt; s + i.quantos, 0);
+    if (total &lt; 1 || total &gt; LIMITE) throw new Error('de 1 a 3 pacotes por vez');
+    if (!itens.every((i) =&gt; i.lote.podeSair(i.quantos, hoje))) throw new Error('lote não pode sair');
+    itens.forEach((i) =&gt; i.lote.retirar(i.quantos, hoje));
+    const e = new Emprestimo(socio, itens, hoje);
+    this.emprestimos.push(e); return e;
+  }
+  devolver(emprestimo, variedade, quantos, vence) {
+    emprestimo.receber(quantos);
+    const lote = new Lote(variedade, quantos, vence);
+    this.lotes.push(lote); return lote;
+  }
+}
+
+const casa = new Casa(), feijao = new Lote('feijão', 10, 900), milho = new Lote('milho', 4, 900);
+feijao.testar(80);
+const tenta = (dia, acao) =&gt; { try { console.log('dia', dia + ':', acao()); } catch (erro) { console.log('dia', dia + ':', erro.message); } };
+const pede = (dia, lote, quantos) =&gt; tenta(dia, () =&gt; 'leva, e por este deve ' + casa.emprestar('Rute', [{ lote, quantos }], dia).devidos);
+pede(40, feijao, 2);
+pede(100, milho, 1);
+pede(100, feijao, 1);
+pede(280, feijao, 1);
+pede(281, feijao, 1);
+tenta(281, () =&gt; 'nasce um lote ' + casa.devolver(casa.emprestimos[0], 'feijão', 4, 1200).estado);
+pede(281, feijao, 1);
+console.log('sobram', feijao.pacotes, 'pacotes do primeiro lote');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>dia 40: leva, e por este deve 4
+dia 100: lote não pode sair
+dia 100: leva, e por este deve 2
+dia 280: leva, e por este deve 2
+dia 281: sócio com devolução atrasada
+dia 281: nasce um lote em teste
+dia 281: leva, e por este deve 2
+sobram 5 pacotes do primeiro lote</samp></pre>
+<h4 id="5-cruzar-tudo">5. Cruzar tudo</h4>
+<p>Um programa pequeno compara os requisitos, os casos, as mensagens e as classes. O modelo tem também as sequências de Devolver e de Testar, que não estão aqui. Ele acusa:</p>
+<pre class="guia-tela" tabindex="0"><samp>R6 não aparece em nenhum caso de uso
+Lote.descartar existe, e ninguém chama</samp></pre>
+<p><strong>R6, o aviso.</strong> Todos leram a regra, e ninguém desenhou quem avisa. Não há pessoa apertando botão: quem começa é o <strong>relógio</strong>. Na UML, o tempo pode ser um ator. Falta o caso &quot;Avisar do prazo&quot;, e a peça <code>Aviso</code>, do <a href="/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir">capítulo 2</a>. Ele é escrito no <a href="/disciplinas/modelagem-de-sistemas-em-uml/cinco-perguntas-antes-de-mexer">capítulo 6</a>.</p>
+<p><strong>Descartar.</strong> Uma versão do desenho trazia essa operação no lote, e ninguém a tinha pedido. Ou se apaga, ou se pergunta: &quot;o que vocês fazem com o lote reprovado?&quot;. A turma respondeu: vira ração das galinhas, e querem anotar quanto. É uma regra nova.</p>
+<p>Um achado era um esquecimento, e o outro, uma pergunta boa. O programa não sabe a diferença. Ele só garante que alguém olhe.</p>
+<h4 id="6-onde-cada-parte-mora">6. Onde cada parte mora</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Onde cada parte mora: Classe, Pacote, Máquina" tabindex="0"><table>
+<thead><tr><th scope="col">Classe</th><th scope="col">Pacote</th><th scope="col">Máquina</th></tr></thead>
+<tbody>
+<tr><td>Casa, Emprestimo</td><td>empréstimos</td><td>servidor, e o balcão, pela N1</td></tr>
+<tr><td>Lote</td><td>catálogo</td><td>servidor, e o balcão</td></tr>
+<tr><td>Página</td><td>telas</td><td>navegador</td></tr>
+</tbody></table></div>
+<p>A exigência N1, funcionar sem internet, só aparece <strong>aqui</strong>. Nenhuma destas três classes mudou por ela. Mudou onde os arquivos ficam, e falta uma peça: a que anota no balcão e manda depois. Por isso o estudo termina no desenho de implantação, do <a href="/disciplinas/modelagem-de-sistemas-em-uml/onde-isso-roda">capítulo 3</a>.</p>
+<h3 id="passo-a-passo-do-modelo-ao-projeto">Passo a passo: do modelo ao projeto</h3>
+<ol>
+<li>Para cada regra, ache o dado, e dele o dono.</li>
+<li>Desenhe a sequência do caso mais importante. Depois, a do pior desvio.</li>
+<li>Leve cada mensagem para a classe que a recebe.</li>
+<li>Marque o que é privado: tudo, menos o que alguém chama.</li>
+<li>Programe na ordem da sequência.</li>
+<li>Rode uma história com dias e nomes.</li>
+<li>Cruze: requisito, caso, mensagem, classe, teste.</li>
+<li>Leve os achados a quem pediu.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha uma regra de um sistema seu. Quem é o dono dela no código? Há mais de um?</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As classes são Casa, Emprestimo e Lote. A Casa recebe o pedido, confere o atraso, soma os pacotes, pergunta aos lotes e só depois retira. O limite é de 3 pacotes.</p>
+<h3 id="exercicios-quem-faz-o-que">Quem faz o quê</h3>
+<h4 id="exercicios-1-quem-confere">1. Quem confere?</h4>
+<p><strong>Enunciado.</strong> A página do balcão já avisa quando se escolhem mais de 3 pacotes. A Casa precisa conferir o limite outra vez?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O pedido pode chegar por outra página, ou por outro programa. A página ajuda, mas não garante.</p>
+<p><strong>Resposta:</strong> <strong>precisa: a regra mora na Casa, e a página só ajuda</strong>. Assim, nenhum caminho escapa dela.</p>
+</div></details>
+<h4 id="exercicios-2-guardar-ou-calcular">2. Guardar ou calcular?</h4>
+<p><strong>Enunciado.</strong> Vale guardar um campo <code>atrasado</code> em cada empréstimo, com sim ou não?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O valor certo muda sozinho quando o dia vira, e ninguém mexeu no empréstimo.</p>
+<p><strong>Resposta:</strong> <strong>não: guarde o dia do empréstimo e calcule o atraso</strong>. Um campo guardado passaria a mentir à meia-noite.</p>
+</div></details>
+<h4 id="exercicios-3-agora-sao-4">3. Agora são 4</h4>
+<p><strong>Enunciado.</strong> A horta aumentou o limite de 3 para 4 pacotes por empréstimo. No código há um número, <code>LIMITE</code>, e uma frase de erro com “de 1 a 3” escrito à mão. O que muda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O número é só o começo. Procure o 3 nos textos, nos desenhos e nos testes.</p>
+<p><strong>Resposta:</strong> <strong>o <code>LIMITE</code>, a frase do erro, a regra R2, o caso de uso, o desenho e os testes</strong>. Se a frase usar o <code>LIMITE</code>, ela não envelhece.</p>
+</div></details>
+<h3 id="exercicios-a-ordem-importa">A ordem importa</h3>
+<h4 id="exercicios-4-o-pacote-que-sumiu">4. O pacote que sumiu</h4>
+<p><strong>Enunciado.</strong> Alguém mudou o programa: ele retira de cada lote logo depois de perguntar. O pedido é 1 do L1, que tem 10, e 1 do L2, que está em teste. O que fica registrado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O L1 responde sim e baixa para 9. O L2 responde não, e o pedido para.</p>
+<p><strong>Resposta:</strong> <strong>o L1 fica com 9, e não há empréstimo</strong>. O conserto é perguntar a todos antes de retirar.</p>
+</div></details>
+<h4 id="exercicios-5-mesmo-lote-dois-itens">5. Mesmo lote, dois itens</h4>
+<p><strong>Enunciado.</strong> O L1 tem 2 pacotes. Um pedido traz dois itens do L1: um com 2 e outro com 1. O total é 3. O programa do capítulo pergunta a todos e depois retira. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Cada pergunta, sozinha, recebe sim: 2 cabem, e 1 cabe. Ao retirar, o primeiro item leva os 2.</p>
+<p><strong>Resposta:</strong> <strong>o segundo item quebra, depois de o primeiro já ter saído</strong>. O conserto é juntar os itens do mesmo lote antes de perguntar.</p>
+</div></details>
+<h4 id="exercicios-6-devolveu-demais">6. Devolveu demais</h4>
+<p><strong>Enunciado.</strong> Rute deve 4 pacotes e traz 6. O programa responde “devolução maior que a dívida”. O que falta decidir, e quem decide?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Os 2 a mais podem ser doação, crédito ou engano. São três regras diferentes.</p>
+<p><strong>Resposta:</strong> <strong>se os 2 a mais viram doação: quem decide é a horta</strong>. Quem programa não inventa a regra.</p>
+</div></details>
+<h3 id="exercicios-cruzar-o-modelo">Cruzar o modelo</h3>
+<h4 id="exercicios-7-o-que-o-cruzamento-diz">7. O que o cruzamento diz?</h4>
+<p><strong>Enunciado.</strong> As regras vão de R1 a R6. Os casos de uso citam R1, R2, R3, R4 e R5. Uma classe tem a operação <code>descartar</code>, que nenhuma sequência chama. Quais são os achados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Procure a regra sem caso e a operação sem quem a chame.</p>
+<p><strong>Resposta:</strong> <strong>a R6 não está em nenhum caso, e ninguém chama <code>descartar</code></strong>. O primeiro é esquecimento; o segundo pede uma conversa.</p>
+</div></details>
+<h4 id="exercicios-8-mais-um-caso">8. Mais um caso</h4>
+<p><strong>Enunciado.</strong> Acrescentaram o caso “Avisar do prazo”, que cita a R6. Ninguém desenhou a sequência dele, e <code>descartar</code> continua sem uso. O que o cruzamento acusa agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A R6 saiu da lista, porque um caso já a cita. Procure o caso sem mensagens.</p>
+<p><strong>Resposta:</strong> <strong>o caso novo não tem sequência, e <code>descartar</code> continua lá</strong>. Cada conserto pode mostrar o próximo passo.</p>
+</div></details>
+<h4 id="exercicios-9-lista-vazia">9. Lista vazia</h4>
+<p><strong>Enunciado.</strong> O cruzamento não achou mais nada: regras, casos, mensagens e classes concordam. O sistema está certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O programa compara os desenhos entre si. Todos podem repetir o mesmo engano.</p>
+<p><strong>Resposta:</strong> <strong>os desenhos concordam, e isso não prova que estão certos</strong>. Conte a história de Rute a quem trabalha no balcão.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-tudo-ou-nada-com-ajuda-do-banco">1. Tudo ou nada, com ajuda do banco</h3>
+<p>O manual do PostgreSQL explica a transação: vários passos viram uma operação só. Se um erro impede o fim, nenhum dos passos muda o banco.</p>
+<p><strong>O que fazer:</strong> procure no seu sistema os casos em que se grava em duas tabelas do mesmo banco. Ponha as gravações numa transação só. O que sai do banco, como uma mensagem, fica fora dela. Perguntar antes continua útil, para dizer à pessoa qual item não pode sair.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">PostgreSQL, transações (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-desenho-junto-do-codigo">2. O desenho junto do código</h3>
+<p>O GitHub transforma em diagrama um texto escrito em Mermaid, dentro de um arquivo Markdown, de uma issue ou de um pull request. Entre os tipos que ele cita está o de sequência.</p>
+<p><strong>O que fazer:</strong> escreva a sequência do caso principal no próprio repositório. Quando o código mudar, mude o desenho no mesmo pull request. Quem revisa vê os dois.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.github.com/pt/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams" target="_blank" rel="noopener noreferrer">GitHub, criar diagramas<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-pergunta-na-revisao">3. A pergunta na revisão</h3>
+<p><strong>Exemplo nosso, inventado:</strong> numa revisão, a tela calculava o desconto. A pergunta foi: “quem tem os dados do desconto?”. Era o pedido. A conta mudou de lugar, e o aplicativo passou a mostrar o mesmo valor.</p>
+<p><strong>O que fazer:</strong> em cada revisão, escolha uma conta e pergunte de quem é o dado. Se o dono for outro objeto, proponha a mudança com um exemplo.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/modelagem-de-sistemas-em-uml/do-pedido-ao-modelo"><span>Anterior:</span> Do pedido ao modelo</a>
+          <a class="passar__depois" href="/disciplinas/modelagem-de-sistemas-em-uml/cinco-perguntas-antes-de-mexer"><span>Próximo:</span> Cinco perguntas antes de mexer</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

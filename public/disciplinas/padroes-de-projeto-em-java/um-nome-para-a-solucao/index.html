@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um nome para a solução que volta | Padrões de Projeto em Java | learnTECH</title>
+    <meta name="description" content="Problema, solução, preço e nome, e por que compor em vez de herdar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/um-nome-para-a-solucao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um nome para a solução que volta | Padrões de Projeto em Java | learnTECH" />
+    <meta property="og:description" content="Problema, solução, preço e nome, e por que compor em vez de herdar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/um-nome-para-a-solucao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/padroes-de-projeto-em-java">Padrões de Projeto em Java</a></li>
+            <li><span aria-current="page">Um nome para a solução que volta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Padrões de Projeto em Java: capítulo 1 de 11</p>
+        <h1>Um nome para a solução que volta</h1>
+        <p class="faixa__resumo">Problema, solução, preço e nome, e por que compor em vez de herdar.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-nome-para-a-solucao">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-problema-solucao-e-preco-com-um-nome">A ideia central: problema, solução e preço, com um nome</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-onde-veio">De onde veio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-heranca-multiplica-a-composicao-soma">Exemplo completo: a herança multiplica, a composição soma</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-muda-de-uma-linguagem-para-outra">O que muda de uma linguagem para outra</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-ler-um-padrao-novo">Passo a passo: ler um padrão novo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-e-um-padrao">O que é um padrão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-repeticao-e-condicao">1. Repetição e condição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-que-ficou-de-fora">2. O que ficou de fora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-artigo-pela-metade">3. O artigo pela metade</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-e-classificar">Contar e classificar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-seis-extras">4. Seis extras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-kit-que-combina">5. O kit que combina</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-impressora-nova">6. A impressora nova</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decidir">Decidir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-por-que-os-23">7. Por que os 23?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-do-urso-para-a-forma">8. Do urso para a forma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-nome-que-ninguem-conhece">9. O nome que ninguém conhece</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-manual-fala-pelo-nome">1. O manual fala pelo nome</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-linguagem-pode-ja-trazer-pronto">2. A linguagem pode já trazer pronto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-comentario-que-virou-uma-frase">3. O comentário que virou uma frase</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A brinquedoteca do bairro empresta brinquedos como uma biblioteca empresta livros. O Davi, que cuida do programa, passou a tarde inventando um jeito de pôr pilha, capa e etiqueta nos brinquedos sem criar uma classe para cada mistura. Mostrou para uma amiga, orgulhoso. &quot;Ah, um decorador&quot;, disse ela. O Davi ficou um pouco triste e muito aliviado. Se tem nome, alguém já tropeçou ali antes.</p>
+<p><strong>Para quem é.</strong> Quem já escreve classes e quer entender o que os outros querem dizer com &quot;padrão&quot;. <strong>Para ir mais fundo:</strong> quando usar e quando desistir, com três padrões prontos, em <a href="/disciplinas/engenharia-de-software/solucoes-com-nome-proprio">Soluções com nome próprio</a>; e classes em Java, a partir de <a href="/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces">Classes abstratas e interfaces</a>.</p>
+<h3 id="a-ideia-central-problema-solucao-e-preco-com-um-nome">A ideia central: problema, solução e preço, com um nome</h3>
+<p>Um <strong>padrão de projeto</strong> é a descrição de um problema que volta sempre e de uma solução que costuma servir. Não é código para copiar. Tem quatro partes:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: problema, solução e preço, com um nome: Parte, Pergunta, Exemplo: decorador" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Pergunta</th><th scope="col">Exemplo: decorador</th></tr></thead>
+<tbody>
+<tr><td><strong>nome</strong></td><td>como falamos disso?</td><td>&quot;embrulha com um decorador&quot;</td></tr>
+<tr><td><strong>problema</strong></td><td>quando ele aparece?</td><td>muitos extras que se misturam</td></tr>
+<tr><td><strong>solução</strong></td><td>quem são as peças e quem chama quem?</td><td>cada extra embrulha o anterior</td></tr>
+<tr><td><strong>preço</strong></td><td>o que piora?</td><td>muitos objetos pequenos, difíceis de seguir</td></tr>
+</tbody></table></div>
+<p>Quem decora só o nome e a solução usa o padrão no lugar errado. O problema vem primeiro, e o preço nunca some.</p>
+<h3 id="de-onde-veio">De onde veio</h3>
+<p>A ideia nasceu longe do computador. O arquiteto Christopher Alexander escreveu, nos anos 1970, sobre problemas que se repetem em casas e cidades. Em 1987, Kent Beck e Ward Cunningham <a href="https://en.wikipedia.org/wiki/Software_design_pattern" target="_blank" rel="noopener noreferrer">levaram a ideia para os programas<span class="sr-only"> (abre em nova aba)</span></a>. Em 1994, quatro autores publicaram <a href="https://en.wikipedia.org/wiki/Design_Patterns" target="_blank" rel="noopener noreferrer"><em>Design Patterns</em><span class="sr-only"> (abre em nova aba)</span></a>, com 23 padrões. Os quatro ganharam o apelido de <em>Gang of Four</em>, e por isso se diz &quot;padrões <strong>GoF</strong>&quot;.</p>
+<p>Eles se dividem pela pergunta que respondem:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: De onde veio: Família, Pergunta, Padrões, e onde estão aqui" tabindex="0"><table>
+<thead><tr><th scope="col">Família</th><th scope="col">Pergunta</th><th scope="col">Padrões, e onde estão aqui</th></tr></thead>
+<tbody>
+<tr><td><strong>criação</strong></td><td>quem faz o objeto, e como?</td><td>fábricas (<a href="/disciplinas/padroes-de-projeto-em-java/quem-cria-o-brinquedo">2</a>); construtor passo a passo, protótipo, único (<a href="/disciplinas/padroes-de-projeto-em-java/montar-aos-poucos">3</a>)</td></tr>
+<tr><td><strong>estrutura</strong></td><td>como os objetos se encaixam?</td><td>decorador, procurador (<a href="/disciplinas/padroes-de-projeto-em-java/embrulhar-sem-abrir">4</a>); fachada, composto (<a href="/disciplinas/padroes-de-projeto-em-java/um-balcao-na-frente">5</a>); ponte, peso-mosca (<a href="/disciplinas/padroes-de-projeto-em-java/separar-para-nao-multiplicar">6</a>); adaptador (em outra disciplina)</td></tr>
+<tr><td><strong>comportamento</strong></td><td>quem faz o quê, e quem avisa quem?</td><td>comando, memento, cadeia (<a href="/disciplinas/padroes-de-projeto-em-java/o-pedido-vira-objeto">7</a>); iterador, mediador, estado (<a href="/disciplinas/padroes-de-projeto-em-java/um-de-cada-vez">8</a>); método-modelo, visitante, interpretador (<a href="/disciplinas/padroes-de-projeto-em-java/o-roteiro-e-a-visita">9</a>); estratégia e observador (em outra disciplina)</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-a-heranca-multiplica-a-composicao-soma">Exemplo completo: a herança multiplica, a composição soma</h3>
+<p>O livro dos quatro repete um conselho: prefira <strong>compor</strong> objetos a <strong>herdar</strong> de classes. A conta do Davi mostra por quê. Cada extra pode estar ou não no brinquedo. Com herança, cada mistura pede uma classe:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const extras = ['pilha', 'capa', 'etiqueta'];
+const misturas = (lista) =&gt; lista.reduce((todas, x) =&gt; [...todas, ...todas.map((m) =&gt; [...m, x])], [[]]);
+const classe = (m) =&gt; 'Brinquedo' + m.map((x) =&gt; 'Com' + x[0].toUpperCase() + x.slice(1)).join('');
+for (const m of misturas(extras)) console.log(classe(m));
+for (const n of [3, 5, 10]) console.log(n, 'extras →', 2 ** n, 'classes por herança, ou', n + 1, 'peças por composição');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Brinquedo
+BrinquedoComPilha
+BrinquedoComCapa
+BrinquedoComPilhaComCapa
+BrinquedoComEtiqueta
+BrinquedoComPilhaComEtiqueta
+BrinquedoComCapaComEtiqueta
+BrinquedoComPilhaComCapaComEtiqueta
+3 extras → 8 classes por herança, ou 4 peças por composição
+5 extras → 32 classes por herança, ou 6 peças por composição
+10 extras → 1024 classes por herança, ou 11 peças por composição</samp></pre>
+<p>Com composição, há <strong>uma</strong> classe de brinquedo e uma peça por extra. A mistura se monta na hora. É isso que a amiga reconheceu, e o <a href="/disciplinas/padroes-de-projeto-em-java/embrulhar-sem-abrir">capítulo 4</a> constrói.</p>
+<p>O outro conselho do livro é programar para a <strong>interface</strong>, e não para a classe concreta: quem usa o brinquedo pede &quot;algo que tenha preço e nome&quot;, e não &quot;um <code>CarrinhoDeControle</code>&quot;. Quase todos os padrões deste curso são um desses dois conselhos, aplicado a um lugar.</p>
+<h3 id="o-que-muda-de-uma-linguagem-para-outra">O que muda de uma linguagem para outra</h3>
+<p>O livro usa C++ e Smalltalk. Em outras linguagens, parte dos padrões encolhe. Peter Norvig mostrou que <a href="https://en.wikipedia.org/wiki/Design_Patterns" target="_blank" rel="noopener noreferrer">16 dos 23<span class="sr-only"> (abre em nova aba)</span></a> ficam mais simples ou desaparecem em Lisp ou Dylan. Em Java, a partir da versão 8, que trouxe funções como valores, uma estratégia pode ser uma linha (<a href="/disciplinas/orientacao-a-objetos/funcoes-como-valores-e-fluxos">Funções como valores e fluxos</a>).</p>
+<p>Isso não apaga a ideia. O problema continua, com outra roupa. Por isso o nome vale mais que o desenho.</p>
+<p>Uma nota sobre o código deste curso: o exemplo que <strong>roda e é conferido</strong> está em JavaScript. Parte dos desenhos aparece também em Java, a linguagem da disciplina, com o aviso de que não foi compilada aqui.</p>
+<h3 id="passo-a-passo-ler-um-padrao-novo">Passo a passo: ler um padrão novo</h3>
+<ol>
+<li>Leia o <strong>problema</strong> e feche a página. Onde você já viu isso?</li>
+<li>Resolva do seu jeito, em cinco linhas.</li>
+<li>Volte e compare a solução. O que ela protege que a sua não protegia?</li>
+<li>Leia o <strong>preço</strong>. Você pagaria?</li>
+<li>Desenhe as peças com nomes do <strong>seu</strong> assunto, e não os do livro.</li>
+<li>Procure um caso na biblioteca da sua linguagem.</li>
+<li>Escreva uma frase: &quot;uso quando ___; não uso quando ___&quot;.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache no seu código uma solução que você já repetiu três vezes. Escreva o problema em uma frase e dê um nome a ela.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O cenário é a brinquedoteca do capítulo: o Davi programa, a Marta coordena, e cada brinquedo pode levar extras como pilha, capa e etiqueta.</p>
+<h3 id="exercicios-o-que-e-um-padrao">O que é um padrão</h3>
+<h4 id="exercicios-1-repeticao-e-condicao">1. Repetição e condição</h4>
+<p><strong>Enunciado.</strong> “Usei <code>if</code> e <code>for</code> no meu programa. Isso são padrões de projeto?” Responda ao colega.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O <code>if</code> e o <code>for</code> são recursos da linguagem. O padrão descreve como classes e objetos se dividem e conversam.</p>
+<p><strong>Resposta:</strong> <strong>não: são peças da linguagem, e não desenhos</strong>. O padrão usa essas peças.</p>
+</div></details>
+<h4 id="exercicios-2-o-que-ficou-de-fora">2. O que ficou de fora</h4>
+<p><strong>Enunciado.</strong> Um colega copiou o código de um decorador da internet. No projeto dele não há extras que se misturam. O que ele esqueceu?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Um padrão tem nome, problema, solução e preço. Ele trouxe a solução e o preço para um problema que não tem.</p>
+<p><strong>Resposta:</strong> <strong>esqueceu o problema, e ficou só com o preço</strong>. Sem o problema, o código simples é melhor.</p>
+</div></details>
+<h4 id="exercicios-3-o-artigo-pela-metade">3. O artigo pela metade</h4>
+<p><strong>Enunciado.</strong> Um artigo diz: “use o composto, com um nó e uma lista de filhos, e o código melhora”. Que partes do padrão faltam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O nome está lá: composto. A solução também: o nó e a lista. Ninguém disse quando usar nem o que piora.</p>
+<p><strong>Resposta:</strong> <strong>faltam o problema e o preço</strong>. Pergunte pelos dois antes de adotar.</p>
+</div></details>
+<h3 id="exercicios-contar-e-classificar">Contar e classificar</h3>
+<h4 id="exercicios-4-seis-extras">4. Seis extras</h4>
+<p><strong>Enunciado.</strong> Um brinquedo pode levar até 6 extras, em qualquer mistura. Quantas classes a herança pede? E quantas peças a composição?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Cada extra pode estar ou não: 2 × 2 × 2 × 2 × 2 × 2 = 64. Na composição, uma peça para o brinquedo e uma para cada extra.</p>
+<p><strong>Resposta:</strong> <strong>64 classes por herança; 7 peças por composição</strong>. O sétimo extra levaria a 128 e 8.</p>
+</div></details>
+<h4 id="exercicios-5-o-kit-que-combina">5. O kit que combina</h4>
+<p><strong>Enunciado.</strong> Em que família entra “montar um kit de festa em que tudo combina”: criação, estrutura ou comportamento?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A dúvida é quem faz os objetos e como garantir que sejam do mesmo tema.</p>
+<p><strong>Resposta:</strong> <strong>criação, e o padrão é a fábrica abstrata</strong>. O próximo capítulo monta esse kit.</p>
+</div></details>
+<h4 id="exercicios-6-a-impressora-nova">6. A impressora nova</h4>
+<p><strong>Enunciado.</strong> Em que família entra “usar a impressora nova com o programa velho, que fala de outro jeito”?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A dúvida é como encaixar duas peças que já existem.</p>
+<p><strong>Resposta:</strong> <strong>estrutura, e o padrão é o adaptador</strong>. Ele traduz de um jeito de falar para o outro.</p>
+</div></details>
+<h3 id="exercicios-decidir">Decidir</h3>
+<h4 id="exercicios-7-por-que-os-23">7. Por que os 23?</h4>
+<p><strong>Enunciado.</strong> Em algumas linguagens, 16 dos 23 padrões ficam mais simples ou somem. Por que estudar todos, então?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A linguagem pode encurtar a solução, mas o problema continua a aparecer. E há muito código escrito em linguagens em que eles não encolhem.</p>
+<p><strong>Resposta:</strong> <strong>porque o problema continua, e o nome ajuda a conversar</strong>. Você também vai ler código dos outros.</p>
+</div></details>
+<h4 id="exercicios-8-do-urso-para-a-forma">8. Do urso para a forma</h4>
+<p><strong>Enunciado.</strong> Troque por interface: “a função <code>limpar</code> recebe um <code>UrsoDePelucia</code>”. Escreva a frase nova.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O que <code>limpar</code> precisa saber é como o brinquedo se lava, e não qual é a classe dele.</p>
+<p><strong>Resposta:</strong> <strong>“recebe algo que saiba dizer como se lava”</strong>. O urso serve, a fantasia serve, e o próximo também.</p>
+</div></details>
+<h4 id="exercicios-9-o-nome-que-ninguem-conhece">9. O nome que ninguém conhece</h4>
+<p><strong>Enunciado.</strong> Na equipe, ninguém conhece o nome “memento”. Vale a pena chamar a classe de <code>FichaMemento</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O nome do padrão existe para as pessoas se entenderem. Aqui, ele não cumpre esse papel.</p>
+<p><strong>Resposta:</strong> <strong>melhor <code>FotoDaFicha</code>, com o padrão citado num comentário</strong>. Quem quiser estudar tem a pista.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-manual-fala-pelo-nome">1. O manual fala pelo nome</h3>
+<p>O manual do Spring, muito usado em Java na web, apresenta o seu núcleo dizendo que ele é desenhado em torno do padrão <em>front controller</em>: um ponto central recebe, e outras peças fazem o trabalho.</p>
+<p><strong>O que fazer:</strong> achou o nome de um padrão num manual? Leia o problema dele antes de continuar. O resto do texto fica mais fácil.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html" target="_blank" rel="noopener noreferrer">Spring, DispatcherServlet (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-linguagem-pode-ja-trazer-pronto">2. A linguagem pode já trazer pronto</h3>
+<p>Peter Norvig mostrou que 16 dos 23 padrões do livro clássico ficam mais simples, ou somem, com recursos das linguagens Lisp e Dylan.</p>
+<p><strong>O que fazer:</strong> antes de escrever as classes de um padrão, procure se a sua linguagem já resolve aquilo com uma função ou com uma peça da biblioteca.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Design_Patterns" target="_blank" rel="noopener noreferrer">Wikipédia, Design Patterns (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-comentario-que-virou-uma-frase">3. O comentário que virou uma frase</h3>
+<p><strong>Exemplo nosso, inventado:</strong> numa revisão, alguém escreveu: “isto está virando uma fachada com regra dentro”. Quem fez o código entendeu na hora e levou a regra para outro lugar.</p>
+<p><strong>O que fazer:</strong> use o nome quando a equipe o conhece. Se alguém não conhece, diga o problema em uma frase e ponha o nome depois.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Padrões de Projetos de Software com Java do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/padroes-de-projeto-em-java/quem-cria-o-brinquedo"><span>Próximo:</span> Quem cria o brinquedo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

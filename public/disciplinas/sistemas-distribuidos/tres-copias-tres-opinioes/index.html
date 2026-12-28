@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Três cópias, três opiniões | Sistemas Distribuídos | learnTECH</title>
+    <meta name="description" content="Quantas cópias gravar e quantas ler para nunca ver o valor velho, e o que escolher quando a rede se parte." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/tres-copias-tres-opinioes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Três cópias, três opiniões | Sistemas Distribuídos | learnTECH" />
+    <meta property="og:description" content="Quantas cópias gravar e quantas ler para nunca ver o valor velho, e o que escolher quando a rede se parte." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/tres-copias-tres-opinioes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a></li>
+            <li><span aria-current="page">Três cópias, três opiniões</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Distribuídos: capítulo 6 de 13</p>
+        <h1>Três cópias, três opiniões</h1>
+        <p class="faixa__resumo">Quantas cópias gravar e quantas ler para nunca ver o valor velho, e o que escolher quando a rede se parte.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/tres-copias-tres-opinioes">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-os-grupos-precisam-se-cruzar">A ideia central: os grupos precisam se cruzar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-contar-todas-as-escolhas">Exemplo completo: contar todas as escolhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#mais-copias-mais-firme">Mais cópias, mais firme?</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-a-rede-se-parte">Quando a rede se parte</a></li>
+                  <li class="guia-sumario__n3"><a href="#eventualmente-iguais">Eventualmente iguais</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher-para-cada-dado">Passo a passo: escolher para cada dado</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-copias">Contar cópias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-gravar-em-4">1. Gravar em 4</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-uma-caiu">2. Uma caiu</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-versoes-diferentes">Versões diferentes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-azul-ou-verde">3. Azul ou verde</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-nao-se-conheciam">4. Não se conheciam</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher">Escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-ler-muito-gravar-pouco">5. Ler muito, gravar pouco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-tudo-no-mesmo-predio">6. Tudo no mesmo prédio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-curtida-vaga-e-texto">7. Curtida, vaga e texto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-apagar-por-engano">8. Apagar por engano</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-banco-que-deixa-voce-escolher-a-cada-leitura">1. O banco que deixa você escolher a cada leitura</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-salvei-e-nao-apareceu">2. &quot;Salvei e não apareceu&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-os-dois-ultimos-ingressos">3. Os dois últimos ingressos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Para não perder os dados, você guarda três cópias. Agora elas discordam. Qual é a certa? Guardar mais cópias resolveu um problema e criou outro. A saída é uma conta de somar.</p>
+<p><strong>Antes de começar:</strong> por que só a maioria pode ter chefe, no <a href="/disciplinas/sistemas-distribuidos/quem-manda-quando-o-chefe-some">capítulo 4</a>.</p>
+<h3 id="a-ideia-central-os-grupos-precisam-se-cruzar">A ideia central: os grupos precisam se cruzar</h3>
+<p>Não é preciso falar com todas as cópias. Basta que o grupo de quem <strong>lê</strong> tenha sempre alguém do grupo de quem <strong>gravou</strong>.</p>
+<p><strong>gravações + leituras &gt; cópias</strong></p>
+<p>Com 3 cópias, grave em 2 e leia de 2: 2 + 2 &gt; 3. Não há como escolher dois grupos de dois, entre três, sem repetir alguém. Quem lê compara as <strong>versões</strong> e fica com a mais nova.</p>
+<h3 id="exemplo-completo-contar-todas-as-escolhas">Exemplo completo: contar todas as escolhas</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: contar todas as escolhas: Cópias, Grava em, Lê de, Escolhas possíveis, Leem o velho" tabindex="0"><table>
+<thead><tr><th scope="col">Cópias</th><th scope="col">Grava em</th><th scope="col">Lê de</th><th scope="col">Escolhas possíveis</th><th scope="col">Leem o velho</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>1</td><td>1</td><td>9</td><td><strong>6</strong></td></tr>
+<tr><td>3</td><td>2</td><td>1</td><td>9</td><td>3</td></tr>
+<tr><td>3</td><td>2</td><td>2</td><td>9</td><td><strong>0</strong></td></tr>
+<tr><td>3</td><td>3</td><td>1</td><td>3</td><td>0</td></tr>
+<tr><td>5</td><td>2</td><td>3</td><td>100</td><td>10</td></tr>
+<tr><td>5</td><td>3</td><td>3</td><td>100</td><td>0</td></tr>
+</tbody></table></div>
+<p>Na primeira linha, você grava e, ao recarregar a página, vê o antigo em 6 de 9 escolhas. &quot;Salvei e não apareceu.&quot;</p>
+<p>A quarta linha lê rápido, de uma só. Mas, se <strong>uma</strong> cópia cair, ninguém grava.</p>
+<p>Para gravar, o cruzamento entre leitura e gravação não basta. Duas gravações ao mesmo tempo também precisam se cruzar. Por isso se grava na <strong>maioria</strong>. E a conta supõe que a gravação terminou: uma que parou no meio pode aparecer numa leitura e sumir na seguinte. Bancos de verdade tratam esse caso.</p>
+<p>A <a href="/laboratorio/tres-copias-tres-opinioes">demonstração</a> deixa você mudar de quantas cópias se lê e quantas máquinas existem.</p>
+<h3 id="mais-copias-mais-firme">Mais cópias, mais firme?</h3>
+<p>Cada máquina fica no ar 99% do tempo, e as falhas são independentes.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Mais cópias, mais firme?: Precisa de, No ar" tabindex="0"><table>
+<thead><tr><th scope="col">Precisa de</th><th scope="col">No ar</th></tr></thead>
+<tbody>
+<tr><td>1 de 1</td><td>99%</td></tr>
+<tr><td>2 de 2</td><td><strong>98,01%</strong></td></tr>
+<tr><td>2 de 3</td><td>99,97%</td></tr>
+<tr><td>3 de 4</td><td>99,94%</td></tr>
+<tr><td>3 de 5</td><td>99,999%</td></tr>
+</tbody></table></div>
+<p>Com duas cópias, precisando das duas, ficou <strong>pior</strong> que com uma. E quatro é pior que três. Daí o número ímpar.</p>
+<h3 id="quando-a-rede-se-parte">Quando a rede se parte</h3>
+<p>A ligação caiu, e chega um pedido ao lado pequeno. Só há duas respostas:</p>
+<ul>
+<li><strong>recusar:</strong> ninguém vê dado errado, e alguém fica sem serviço;</li>
+<li><strong>aceitar:</strong> todos são atendidos, e será preciso conciliar depois.</li>
+</ul>
+<p>Não existe a terceira. É o que o <strong>teorema CAP</strong> diz, sem mistério. O C, de consistência, quer dizer que toda leitura vê a última gravação. Sem rede partida, essa escolha nem aparece. E a escolha é por <strong>dado</strong>: o saldo recusa; o carrinho de compras aceita.</p>
+<h3 id="eventualmente-iguais">Eventualmente iguais</h3>
+<p>Muitos sistemas gravam numa cópia e espalham depois. Se ninguém mais mudar, todas ficam iguais. Enquanto isso, a pessoa precisa ao menos <strong>ver o que ela mesma gravou</strong>. Truque comum: por alguns segundos, leia da cópia em que gravou.</p>
+<p>O que cada pessoa pode ver enquanto as cópias não se igualam tem nome e contrato: é o <a href="/disciplinas/sistemas-distribuidos/o-que-se-pode-ver">capítulo 11</a>.</p>
+<h3 id="passo-a-passo-escolher-para-cada-dado">Passo a passo: escolher para cada dado</h3>
+<ol>
+<li>O que acontece se alguém vir o valor de um minuto atrás?</li>
+<li>O que acontece se ninguém puder gravar por dez minutos?</li>
+<li>O primeiro é pior? Use a maioria. O segundo? Aceite e concilie.</li>
+<li>Escreva a regra de conciliar <strong>antes</strong>.</li>
+<li>Mostre na tela quando o dado pode estar velho.</li>
+<li>Teste com uma cópia atrasada de propósito.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha três dados do seu projeto. Para cada um: ver velho ou não poder gravar, o que é pior?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A conta é gravações + leituras &gt; cópias. Depois pergunte o que acontece se uma cair.</p>
+<h3 id="exercicios-contar-copias">Contar cópias</h3>
+<h4 id="exercicios-1-gravar-em-4">1. Gravar em 4</h4>
+<p><strong>Enunciado.</strong> São cinco cópias, e se grava em 4. De quantas é preciso ler?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> De <strong>2</strong>, porque 4 + 2 é maior que 5.</p>
+</div></details>
+<h4 id="exercicios-2-uma-caiu">2. Uma caiu</h4>
+<p><strong>Enunciado.</strong> São três cópias, e uma caiu. Gravando em 2 e lendo de 2, ainda funciona?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Funciona, porque ainda há duas. Com duas caídas, não.</p>
+</div></details>
+<h3 id="exercicios-versoes-diferentes">Versões diferentes</h3>
+<h4 id="exercicios-3-azul-ou-verde">3. Azul ou verde</h4>
+<p><strong>Enunciado.</strong> Leram-se duas cópias: versão 7, &quot;azul&quot;; versão 9, &quot;verde&quot;. Qual vale?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Verde. E aproveite para atualizar a atrasada.</p>
+</div></details>
+<h4 id="exercicios-4-nao-se-conheciam">4. Não se conheciam</h4>
+<p><strong>Enunciado.</strong> As duas cópias têm versões que não se conheciam. O que fazer agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Conflito, como no <a href="/disciplinas/sistemas-distribuidos/que-horas-sao-depende">capítulo 5</a>. Aplique a regra combinada ou pergunte.</p>
+</div></details>
+<h3 id="exercicios-escolher">Escolher</h3>
+<h4 id="exercicios-5-ler-muito-gravar-pouco">5. Ler muito, gravar pouco</h4>
+<p><strong>Enunciado.</strong> Há muitas leituras e raras gravações. Que escolha favorece a leitura?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Gravar em mais e ler de menos: 3 e 1. O preço é não gravar se uma cair.</p>
+</div></details>
+<h4 id="exercicios-6-tudo-no-mesmo-predio">6. Tudo no mesmo prédio</h4>
+<p><strong>Enunciado.</strong> Três cópias no mesmo prédio. A conta de 99,97% vale?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não. A falta de luz derruba as três. As falhas não são independentes.</p>
+</div></details>
+<h4 id="exercicios-7-curtida-vaga-e-texto">7. Curtida, vaga e texto</h4>
+<p><strong>Enunciado.</strong> Com a rede partida, você recusa ou aceita? Uma curtida; a última vaga do voo; um texto que alguém ainda escreve.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Aceitar; recusar; aceitar e juntar depois.</p>
+</div></details>
+<h4 id="exercicios-8-apagar-por-engano">8. Apagar por engano</h4>
+<p><strong>Enunciado.</strong> Ter várias cópias protege contra alguém apagar um dado por engano?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não. O engano é copiado para todas. Para isso serve a cópia de segurança, com versões antigas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-banco-que-deixa-voce-escolher-a-cada-leitura">1. O banco que deixa você escolher a cada leitura</h3>
+<p>No DynamoDB, da Amazon, toda leitura é &quot;eventual&quot; se você não disser nada: ela pode não mostrar uma gravação que acabou de terminar. Repita pouco depois, e a nova aparece.</p>
+<p>Quem precisa da última liga uma opção, <code>ConsistentRead</code>, e paga o <strong>dobro</strong>. A escolha é por pedido, e não do sistema inteiro. E há um limite: em alguns índices, a leitura forte nem existe. Vale ler essa página antes de desenhar as tabelas.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html" target="_blank" rel="noopener noreferrer">AWS, leituras no DynamoDB<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-salvei-e-nao-apareceu">2. &quot;Salvei e não apareceu&quot;</h3>
+<p><strong>Exemplo nosso.</strong> O site gravava no banco principal e lia de uma cópia. Quem mudava o próprio nome via o antigo e salvava de novo, três vezes. O conserto: por dez segundos depois de gravar, aquela pessoa lê do principal. As outras continuam na cópia.</p>
+<h3 id="usos-praticos-3-os-dois-ultimos-ingressos">3. Os dois últimos ingressos</h3>
+<p><strong>Exemplo nosso.</strong> A página dizia &quot;restam 2&quot; com um minuto de atraso, e tudo bem. O erro era confiar nesse número para vender. Agora a página pode estar velha, e a compra confere no banco principal antes de cobrar.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Distribuídos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-distribuidos/que-horas-sao-depende"><span>Anterior:</span> Que horas são? Depende</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-distribuidos/metade-feito"><span>Próximo:</span> Metade feito</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

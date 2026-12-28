@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ler um gráfico | Matemática e Lógica | learnTECH</title>
+    <meta name="description" content="Raiz, máximo e mínimo, intervalos e o eixo que engana." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/matematica-e-logica/ler-um-grafico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Ler um gráfico | Matemática e Lógica | learnTECH" />
+    <meta property="og:description" content="Raiz, máximo e mínimo, intervalos e o eixo que engana." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/matematica-e-logica/ler-um-grafico" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/matematica-e-logica">Matemática e Lógica</a></li>
+            <li><span aria-current="page">Ler um gráfico</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Matemática e Lógica: capítulo 3 de 7</p>
+        <h1>Ler um gráfico</h1>
+        <p class="faixa__resumo">Raiz, máximo e mínimo, intervalos e o eixo que engana.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/ler-um-grafico">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-cada-ponto-e-uma-resposta">A ideia central: cada ponto é uma resposta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-preco-do-pastel">Exemplo completo: o preço do pastel</a></li>
+                  <li class="guia-sumario__n3"><a href="#intervalos-a-ponta-entra-ou-nao">Intervalos: a ponta entra ou não?</a></li>
+                  <li class="guia-sumario__n3"><a href="#distancia-o-valor-absoluto">Distância: o valor absoluto</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-e-e-o-que-nao-e-funcao">O que é e o que não é função</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-material">Cuidado com o material</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-ler-antes-de-concluir">Passo a passo: ler antes de concluir</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-preco-do-pastel">O preço do pastel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-entre-dois-precos">1. Entre dois preços</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-acima-de-120">2. Acima de 120</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-recheio-subiu">3. O recheio subiu</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-raiz-e-maximo">Raiz e máximo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-linha-deitada">4. A linha deitada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-maximo-da-festa">5. O máximo da festa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-pico-do-almoco">6. O pico do almoço</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-intervalos-e-regua">Intervalos e régua</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-turno-das-12h">7. O turno das 12h</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-distancia-ate-10">8. A distância até 10</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-circulo">9. O círculo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-barra-comeca-no-zero">1. A barra começa no zero</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-por-que-os-lacos-param-antes-do-fim">2. Por que os laços param antes do fim</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-preco-testado-por-um-dia">3. O preço testado por um dia</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;A que preço vendo o pastel?&quot; Barato demais, não paga o recheio. Caro demais, ninguém compra. Em algum lugar no meio está a resposta, e um desenho mostra onde.</p>
+<h3 id="a-ideia-central-cada-ponto-e-uma-resposta">A ideia central: cada ponto é uma resposta</h3>
+<p>Um ponto no <strong>plano cartesiano</strong> é um par: (6, 160) diz &quot;com o preço 6, o lucro é 160&quot;. Primeiro o de baixo, depois o do lado. (160, 6) é outro ponto, e outra frase.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cada ponto é uma resposta: O que procurar, Onde está no desenho, O que responde" tabindex="0"><table>
+<thead><tr><th scope="col">O que procurar</th><th scope="col">Onde está no desenho</th><th scope="col">O que responde</th></tr></thead>
+<tbody>
+<tr><td><strong>raiz</strong></td><td>onde a altura é zero</td><td>quando dá zero?</td></tr>
+<tr><td><strong>máximo</strong></td><td>o ponto mais alto</td><td>qual é o maior valor? Melhor ou pior, depende do assunto</td></tr>
+<tr><td><strong>mínimo</strong></td><td>o ponto mais baixo</td><td>e o menor?</td></tr>
+<tr><td><strong>sobe</strong> ou <strong>desce</strong></td><td>da esquerda para a direita</td><td>mais disso dá mais daquilo?</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-o-preco-do-pastel">Exemplo completo: o preço do pastel</h3>
+<p>Cada pastel custa R$ 2. Dona Célia estima vender 100 menos 10 para cada real do preço: a R$ 4, seriam 60. É uma estimativa, a testar no primeiro dia.</p>
+<blockquote><p>lucro(p) = (p − 2) × (100 − 10p)</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>const lucro = (p) =&gt; (p - 2) * (100 - 10 * p);
+for (let p = 1; p &lt;= 11; p++) {
+  const valor = lucro(p);
+  const barra = valor &gt; 0 ? '#'.repeat(valor / 10) : '';
+  console.log(`${String(p).padStart(2)} ${String(valor).padStart(5)} ${barra}`.trimEnd());
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp> 1   -90
+ 2     0
+ 3    70 #######
+ 4   120 ############
+ 5   150 ###############
+ 6   160 ################
+ 7   150 ###############
+ 8   120 ############
+ 9    70 #######
+10     0
+11   -90</samp></pre>
+<p>Leia em voz alta:</p>
+<ul>
+<li><strong>Raízes: 2 e 10.</strong> A R$ 2, não há ganho. A R$ 10, ninguém compra.</li>
+<li><strong>Máximo: R$ 6</strong>, com lucro de R$ 160. Duas respostas diferentes: <em>onde</em> está o melhor e <em>quanto</em> ele vale.</li>
+<li><strong>Sobe até 6 e desce depois.</strong></li>
+<li><strong>É igual dos dois lados:</strong> o melhor preço fica no meio das raízes, (2 + 10) ÷ 2.</li>
+</ul>
+<p>E uma armadilha: a R$ 11, a fórmula &quot;vende&quot; −10 pastéis. O −90 é só a conta seguindo sozinha. A estimativa vale até R$ 10; o <a href="/disciplinas/matematica-e-logica/uma-entrada-uma-saida">capítulo 4</a> dá nome a isso.</p>
+<h3 id="intervalos-a-ponta-entra-ou-nao">Intervalos: a ponta entra ou não?</h3>
+<p>&quot;Preço entre 2 e 10&quot; deixa dúvida. A notação resolve:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Intervalos: a ponta entra ou não?: Escrita, Desenho, Quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Escrita</th><th scope="col">Desenho</th><th scope="col">Quer dizer</th></tr></thead>
+<tbody>
+<tr><td>[2, 10]</td><td>●──●</td><td>2 ≤ p ≤ 10: com as pontas</td></tr>
+<tr><td>(2, 10) ou ]2, 10[</td><td>○──○</td><td>2 &lt; p &lt; 10: sem elas</td></tr>
+<tr><td>[2, 10) ou [2, 10[</td><td>●──○</td><td>2 ≤ p &lt; 10: só a primeira</td></tr>
+<tr><td>[2, +∞)</td><td>●──→</td><td>de 2 em diante</td></tr>
+</tbody></table></div>
+<p>Na escrita, (2, 10) também poderia ser um ponto: o assunto diz qual dos dois é, e ]2, 10[ evita a dúvida. Com centavos, separe por ponto e vírgula.</p>
+<p>O preço que <strong>dá lucro</strong> está em (2, 10). O tamanho do intervalo é 8 nos três primeiros casos: uma ponta não ocupa espaço.</p>
+<h3 id="distancia-o-valor-absoluto">Distância: o valor absoluto</h3>
+<p>A distância de x até 6, sem sinal, se escreve |x − 6|. &quot;Preço a no máximo 1 real do ideal&quot; é |p − 6| ≤ 1, ou seja, [5, 7]. Nesse intervalo, o lucro não cai abaixo de 150.</p>
+<h3 id="o-que-e-e-o-que-nao-e-funcao">O que é e o que não é função</h3>
+<p>Um gráfico é de <strong>função</strong> quando cada valor de baixo tem <strong>uma</strong> resposta. Passe uma régua em pé pelo desenho: se ela tocar a linha em dois pontos, não é.</p>
+<p>Preço → lucro é função. Lucro → preço, não: 120 vem de R$ 4 e de R$ 8.</p>
+<p>E função não precisa ter fórmula. A tabela &quot;hora → tamanho da fila&quot;, anotada no papel, é uma.</p>
+<h3 id="cuidado-com-o-material">Cuidado com o material</h3>
+<p>O material escreve o segundo trimestre do ano como o intervalo [4, 6]. Num intervalo de números reais estão também 4,5 e 5,99. Se os meses são inteiros, escreva {4, 5, 6}. A diferença aparece no programa: &quot;até o mês 6&quot; inclui o dia 30 de junho?</p>
+<h3 id="passo-a-passo-ler-antes-de-concluir">Passo a passo: ler antes de concluir</h3>
+<ol>
+<li>O que está em cada eixo, e em que unidade?</li>
+<li>O eixo começa em zero?</li>
+<li>Leia um ponto em voz alta, como frase.</li>
+<li>Ache raiz, máximo e mínimo.</li>
+<li>Diga onde sobe e onde desce.</li>
+<li>Pergunte o que o desenho <strong>não</strong> mostra: quem mediu, quando, quantas vezes.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Peguei um gráfico de uma notícia e conferi onde o eixo começa.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O pastel custa R$ 2 para fazer. No preço p, a estimativa é vender 100 − 10p, e o lucro é (p − 2) × (100 − 10p).</p>
+<h3 id="exercicios-o-preco-do-pastel">O preço do pastel</h3>
+<h4 id="exercicios-1-entre-dois-precos">1. Entre dois preços</h4>
+<p><strong>Enunciado.</strong> Dona Célia quer cobrar R$ 5,50 pelo pastel. Pela estimativa, qual é o lucro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> (5,50 − 2) × (100 − 55) = 3,50 × 45 = 157,50.</p>
+<p><strong>Resposta:</strong> <strong>R$ 157,50, um pouco abaixo do máximo</strong>. Entre dois preços inteiros também há resposta.</p>
+</div></details>
+<h4 id="exercicios-2-acima-de-120">2. Acima de 120</h4>
+<p><strong>Enunciado.</strong> Em que preços do pastel o lucro estimado passa de R$ 120? Escreva como intervalo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O lucro é 120 em R$ 4 e em R$ 8. Entre eles, a curva fica acima.</p>
+<p><strong>Resposta:</strong> <strong>entre 4 e 8, sem as pontas: (4, 8)</strong>. Nas pontas ele é igual a 120.</p>
+</div></details>
+<h4 id="exercicios-3-o-recheio-subiu">3. O recheio subiu</h4>
+<p><strong>Enunciado.</strong> O recheio subiu, e fazer o pastel passou a custar R$ 4. Qual é o novo melhor preço?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> As raízes agora são 4 e 10. O meio é (4 + 10) ÷ 2 = 7. O lucro ali é 3 × 30 = 90.</p>
+<p><strong>Resposta:</strong> <strong>R$ 7, com lucro de R$ 90</strong>. O custo subiu 2, e o melhor preço, só 1.</p>
+</div></details>
+<h3 id="exercicios-raiz-e-maximo">Raiz e máximo</h3>
+<h4 id="exercicios-4-a-linha-deitada">4. A linha deitada</h4>
+<p><strong>Enunciado.</strong> O gráfico é uma linha deitada em y = 5. Ele tem raiz? E se fosse em y = 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Raiz é onde a linha toca o zero. A de cima nunca toca; a outra está toda nele.</p>
+<p><strong>Resposta:</strong> <strong>em 5, nenhuma; em 0, infinitas raízes</strong>. Todo ponto da segunda linha dá zero.</p>
+</div></details>
+<h4 id="exercicios-5-o-maximo-da-festa">5. O máximo da festa</h4>
+<p><strong>Enunciado.</strong> O maior movimento foi às 20h, com 210 pessoas. O que é o máximo: 20h ou 210?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Um número diz quanto, e o outro diz quando. O valor é 210, e ele acontece às 20h.</p>
+<p><strong>Resposta:</strong> <strong>o valor máximo é 210, às 20h</strong>. Diga os dois, para ninguém trocar.</p>
+</div></details>
+<h4 id="exercicios-6-o-pico-do-almoco">6. O pico do almoço</h4>
+<p><strong>Enunciado.</strong> Às 13h houve um pico de 90 pessoas; às 20h, de 210. O das 13h é um máximo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Ele é maior que os vizinhos, mas não é o maior de todos.</p>
+<p><strong>Resposta:</strong> <strong>é um máximo local; o global foi às 20h</strong>. As duas palavras evitam confusão.</p>
+</div></details>
+<h3 id="exercicios-intervalos-e-regua">Intervalos e régua</h3>
+<h4 id="exercicios-7-o-turno-das-12h">7. O turno das 12h</h4>
+<p><strong>Enunciado.</strong> Os turnos são [8, 12] e [12, 16]. O que há de errado, e como corrigir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O colchete inclui a ponta. Quem chega às 12h em ponto está nos dois turnos.</p>
+<p><strong>Resposta:</strong> <strong>o 12 aparece duas vezes: use [8, 12) e [12, 16)</strong>. Assim eles se encaixam sem repetir.</p>
+</div></details>
+<h4 id="exercicios-8-a-distancia-ate-10">8. A distância até 10</h4>
+<p><strong>Enunciado.</strong> Que números reais satisfazem |x − 10| &lt; 4? Leia a frase como distância.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> São os que ficam a menos de 4 do 10. Para baixo, até 6; para cima, até 14.</p>
+<p><strong>Resposta:</strong> <strong>os que estão entre 6 e 14: (6, 14)</strong>. As pontas ficam fora, porque o sinal é “menor”.</p>
+</div></details>
+<h4 id="exercicios-9-o-circulo">9. O círculo</h4>
+<p><strong>Enunciado.</strong> Um círculo desenhado no plano é o gráfico de uma função? Use a régua em pé.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Passando pelo meio, a régua em pé toca o círculo em dois pontos.</p>
+<p><strong>Resposta:</strong> <strong>não: um mesmo x teria duas respostas</strong>. A metade de cima, sozinha, seria.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-barra-comeca-no-zero">1. A barra começa no zero</h3>
+<p>O guia do instituto de estatística britânico diz que o eixo de um gráfico de barras deve sempre começar em zero. Em gráfico de linha, o corte pode ajudar a ver a tendência, mas o zero ainda é melhor se ela aparecer bem.</p>
+<p><strong>O que fazer:</strong> ao receber um gráfico de barras, olhe primeiro onde o eixo começa. Se não for no zero, leia os números, e não o tamanho das barras.</p>
+<p><strong>Fonte:</strong> <a href="https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines" target="_blank" rel="noopener noreferrer">ONS, eixos e linhas de grade (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-por-que-os-lacos-param-antes-do-fim">2. Por que os laços param antes do fim</h3>
+<p>Dijkstra comparou quatro formas de escrever um intervalo de inteiros. Em duas, a diferença entre as pontas é o tamanho, e o fim de um é o começo do seguinte. Entre elas, ficou com a que inclui o começo e exclui o fim: a outra obrigaria a escrever −1 para começar em 0.</p>
+<p><strong>O que fazer:</strong> em horários, páginas e períodos de cobrança, guarde “de, inclusive” e “até, exclusive”. Escreva isso perto do campo.</p>
+<p><strong>Fonte:</strong> <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html" target="_blank" rel="noopener noreferrer">E. W. Dijkstra, EWD831 (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-preco-testado-por-um-dia">3. O preço testado por um dia</h3>
+<p><strong>Exemplo nosso, inventado:</strong> uma lanchonete subiu o suco de R$ 6 para R$ 8 num sábado de festa e vendeu mais. Concluiu que preço alto atrai. Na semana comum, as vendas caíram.</p>
+<p><strong>O que fazer:</strong> compare dias parecidos e meça mais de uma vez. Um ponto do gráfico não mostra para que lado a linha vai.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Matemática e Lógica do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/matematica-e-logica/contar-sem-listar"><span>Anterior:</span> Contar sem listar</a>
+          <a class="passar__depois" href="/disciplinas/matematica-e-logica/uma-entrada-uma-saida"><span>Próximo:</span> Uma entrada, uma saída</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
