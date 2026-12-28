@@ -322,6 +322,13 @@ const disciplinasData = {
       "exercicios": 63
     },
     {
+      "nome": "Teoria dos Números",
+      "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",
+      "caminho": "/disciplinas/teoria-dos-numeros",
+      "capitulos": 10,
+      "exercicios": 80
+    },
+    {
       "nome": "Padrões de Projeto em Java",
       "resumo": "Uma brinquedoteca de bairro mostra os padrões clássicos pelo problema que cada um resolve, e quando é melhor não usar.",
       "caminho": "/disciplinas/padroes-de-projeto-em-java",
