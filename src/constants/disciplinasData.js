@@ -315,6 +315,13 @@ const disciplinasData = {
       "exercicios": 45
     },
     {
+      "nome": "Ler em inglês",
+      "resumo": "Ler o que o trabalho pede e o que dá gosto: a página de documentação, a mensagem de erro e um livro curto.",
+      "caminho": "/disciplinas/ler-em-ingles",
+      "capitulos": 2,
+      "exercicios": 18
+    },
+    {
       "nome": "Inteligência Artificial para Devs",
       "resumo": "Uma cooperativa de reciclagem ensina o computador a separar, prever, juntar e responder, e descobre onde ele erra.",
       "caminho": "/disciplinas/inteligencia-artificial-para-devs",
