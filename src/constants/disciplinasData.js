@@ -119,6 +119,13 @@ const disciplinasData = {
       "exercicios": 72
     },
     {
+      "nome": "Sistemas Operacionais",
+      "resumo": "O que acontece quando vários programas querem a mesma coisa: pedidos ao núcleo, prioridade, corridas, impasses, memória, arquivos e aparelhos.",
+      "caminho": "/disciplinas/sistemas-operacionais",
+      "capitulos": 10,
+      "exercicios": 80
+    },
+    {
       "nome": "Sistemas Distribuídos",
       "resumo": "Como muitos computadores parecem um só: repetir sem estrago, escolher quem manda, concordar sobre a hora, guardar cópias e provar quem é.",
       "caminho": "/disciplinas/sistemas-distribuidos",
