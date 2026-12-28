@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Por que &quot;ação&quot; virou &quot;aÃ§Ã£o&quot; | Introdução à Ciência da Computação | learnTECH</title>
+    <meta name="description" content="O arquivo só tem números: como cada letra vira bytes, por que o texto entorta e como desentortar sem perder nada." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/introducao-a-computacao/por-que-acao-virou-outra-palavra" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Por que &quot;ação&quot; virou &quot;aÃ§Ã£o&quot; | Introdução à Ciência da Computação | learnTECH" />
+    <meta property="og:description" content="O arquivo só tem números: como cada letra vira bytes, por que o texto entorta e como desentortar sem perder nada." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/introducao-a-computacao/por-que-acao-virou-outra-palavra" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/introducao-a-computacao">Introdução à Ciência da Computação</a></li>
+            <li><span aria-current="page">Por que &quot;ação&quot; virou &quot;aÃ§Ã£o&quot;</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Introdução à Ciência da Computação: capítulo 1 de 6</p>
+        <h1>Por que &quot;ação&quot; virou &quot;aÃ§Ã£o&quot;</h1>
+        <p class="faixa__resumo">O arquivo só tem números: como cada letra vira bytes, por que o texto entorta e como desentortar sem perder nada.</p>
+        <p class="faixa__meta"><span>4 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/por-que-acao-virou-outra-palavra">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-arquivo-nao-tem-letras">A ideia central: o arquivo não tem letras</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-acao">Exemplo completo: &quot;ação&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-losango-com-interrogacao">O losango com interrogação</a></li>
+                  <li class="guia-sumario__n3"><a href="#quantas-letras-tem">Quantas letras tem?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-texto-torto">Passo a passo: texto torto</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-bytes">Contar bytes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-pao">1. Pão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-computador">2. Computador</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-c3-a3-na-tabela-errada">3. C3 A3 na tabela errada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-erro-escondido">O erro escondido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-sem-acento-abre-certo">4. Sem acento, abre certo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-um-campo-de-160-bytes">5. Um campo de 160 bytes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-mil-bytes-mil-letras">6. Mil bytes, mil letras?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar-e-combinar">Consertar e combinar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-todo-a-virou-losango">7. Todo ã virou losango</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-tabela-so-nossa">8. Uma tabela só nossa</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-pagina-que-diz-como-quer-ser-lida">1. A página que diz como quer ser lida</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-planilha-que-abre-torta">2. A planilha que abre torta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-busca-que-nao-acha-a-pessoa">3. A busca que não acha a pessoa</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Você já viu isto num e-mail: &quot;InformaÃ§Ãµes sobre a sua inscriÃ§Ã£o&quot;. Não foi vírus nem defeito da impressora. Alguém guardou certo e alguém leu com a tabela errada. Dá para fazer a conta de volta, letra por letra.</p>
+<p><strong>Antes de começar:</strong> números em binário, em <a href="/disciplinas/logica-computacional/o-mesmo-numero-com-outra-roupa">O mesmo número, com outra roupa</a>.</p>
+<h3 id="a-ideia-central-o-arquivo-nao-tem-letras">A ideia central: o arquivo não tem letras</h3>
+<p>Um arquivo só tem <strong>bytes</strong>, números de 0 a 255. A letra existe na cabeça de quem lê, com uma tabela combinada. São dois combinados:</p>
+<ol>
+<li>cada caractere tem um <strong>número</strong> (Unicode): A é 65, ã é 227, 😀 é 128.512;</li>
+<li>esse número vira bytes de um <strong>jeito</strong> (UTF-8, por exemplo).</li>
+</ol>
+<p>Em UTF-8, o que é comum em inglês ocupa pouco, e o resto ocupa mais: <a href="https://www.rfc-editor.org/rfc/rfc3629.html" target="_blank" rel="noopener noreferrer">de 1 a 4 bytes<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o arquivo não tem letras: Caractere, Número, Bytes" tabindex="0"><table>
+<thead><tr><th scope="col">Caractere</th><th scope="col">Número</th><th scope="col">Bytes</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>65</td><td><code>41</code></td></tr>
+<tr><td>ã</td><td>227</td><td><code><span class="guia-inteiro">C3 A3</span></code></td></tr>
+<tr><td>€</td><td>8364</td><td><code><span class="guia-inteiro">E2 82 AC</span></code></td></tr>
+<tr><td>😀</td><td>128512</td><td><code>F0 9F 98 80</code></td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-acao">Exemplo completo: &quot;ação&quot;</h3>
+<p>Quatro letras, <strong>seis</strong> bytes:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>a    ç      ã      o
+61   C3 A7  C3 A3  6F</code></pre></div>
+<p>Agora alguém abre com uma tabela antiga, a Latin-1, em que <strong>cada byte é uma letra</strong>. O C3 é &quot;Ã&quot;, o A7 é &quot;§&quot;, o A3 é &quot;£&quot;. Resultado: <code>aÃ§Ã£o</code>.</p>
+<p>Nada se perdeu. É a mesma sequência, lida errada. Por isso dá para desfazer: volte aos bytes e leia com a tabela certa.</p>
+<p>O estrago vem depois. Alguém vê o texto torto e <strong>salva</strong>. Agora os bytes são os de &quot;Ã&quot; e &quot;§&quot;, e cada nova volta piora.</p>
+<h3 id="o-losango-com-interrogacao">O losango com interrogação</h3>
+<p>O contrário também acontece. O arquivo está em Latin-1, e o programa espera UTF-8. O byte E3 sozinho não forma nada válido, e aparece &quot;�&quot;. Aqui há perigo: se o programa <strong>salvar</strong>, a letra original some de vez.</p>
+<p>A <a href="/laboratorio/por-que-acao-virou-outra-palavra">demonstração</a> mostra os bytes, a leitura errada e o que se perde ao salvar.</p>
+<h3 id="quantas-letras-tem">Quantas letras tem?</h3>
+<p>Depende de quem conta. Para &quot;ação&quot;: 4 caracteres, 6 bytes. Para 😀, o JavaScript responde <strong>2</strong>, porque guarda por dentro de outro jeito.</p>
+<p>Um campo &quot;no máximo 20&quot; precisa dizer 20 <strong>o quê</strong>. Cortar no byte 20 pode partir um &quot;ã&quot; ao meio.</p>
+<h3 id="passo-a-passo-texto-torto">Passo a passo: texto torto</h3>
+<ol>
+<li><strong>Não salve.</strong> Guarde uma cópia.</li>
+<li>Apareceu &quot;Ã&quot; seguido de símbolo? São bytes UTF-8 lidos como Latin-1.</li>
+<li>Apareceu &quot;�&quot;? O contrário, ou já se perdeu.</li>
+<li>Abra de novo, dizendo a tabela certa.</li>
+<li>Ache <strong>onde</strong> virou: arquivo, banco, página ou e-mail.</li>
+<li>Conserte ali. E use UTF-8 em tudo.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Salve &quot;ação&quot; num arquivo. Abra o arquivo escolhendo outra codificação. Volte sem salvar.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nos de conta, escreva os bytes de cada letra antes de somar.</p>
+<h3 id="exercicios-contar-bytes">Contar bytes</h3>
+<h4 id="exercicios-1-pao">1. Pão</h4>
+<p><strong>Enunciado.</strong> Quantos bytes tem a palavra &quot;pão&quot;, guardada em UTF-8?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O p ocupa 1 byte, o ã ocupa 2 e o o ocupa 1: <strong>4</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-computador">2. Computador</h4>
+<p><strong>Enunciado.</strong> E a palavra &quot;computador&quot;, guardada em UTF-8, tem quantos bytes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Nenhuma letra tem acento, e cada uma ocupa 1 byte: <strong>10</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-c3-a3-na-tabela-errada">3. C3 A3 na tabela errada</h4>
+<p><strong>Enunciado.</strong> Os bytes <code>C3 A3</code> lidos como Latin-1. O que aparece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <code>Ã£</code>. Cada byte virou uma letra: C3 é Ã, e A3 é £.</p>
+</div></details>
+<h3 id="exercicios-o-erro-escondido">O erro escondido</h3>
+<h4 id="exercicios-4-sem-acento-abre-certo">4. Sem acento, abre certo</h4>
+<p><strong>Enunciado.</strong> Um arquivo só com letras sem acento abre certo nas duas tabelas. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> De 0 a 127, as duas são iguais. O erro fica escondido até o primeiro &quot;ã&quot;.</p>
+</div></details>
+<h4 id="exercicios-5-um-campo-de-160-bytes">5. Um campo de 160 bytes</h4>
+<p><strong>Enunciado.</strong> Um campo de 160 bytes, só com &quot;ã&quot; em UTF-8. Quantos cabem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> <strong>80</strong>. Cada &quot;ã&quot; gasta 2 bytes, e 160 ÷ 2 = 80.</p>
+</div></details>
+<h4 id="exercicios-6-mil-bytes-mil-letras">6. Mil bytes, mil letras?</h4>
+<p><strong>Enunciado.</strong> Um arquivo de 1.000 bytes tem 1.000 letras?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> No máximo. Com acentos, há menos letras que bytes.</p>
+</div></details>
+<h3 id="exercicios-consertar-e-combinar">Consertar e combinar</h3>
+<h4 id="exercicios-7-todo-a-virou-losango">7. Todo ã virou losango</h4>
+<p><strong>Enunciado.</strong> Todo &quot;ã&quot; virou &quot;�&quot;, e o arquivo foi salvo. Dá para recuperar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não pelos bytes: todas as letras perdidas viraram o mesmo símbolo. Só pela cópia ou pelo sentido.</p>
+</div></details>
+<h4 id="exercicios-8-uma-tabela-so-nossa">8. Uma tabela só nossa</h4>
+<p><strong>Enunciado.</strong> &quot;Vamos usar uma tabela só nossa, mais compacta.&quot; O que responder?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Todo programa do mundo leria errado. O combinado vale por ser de todos.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-pagina-que-diz-como-quer-ser-lida">1. A página que diz como quer ser lida</h3>
+<p>O W3C, que cuida dos padrões da web, explica o problema em uma imagem: a codificação é a chave que abre os bytes. Sem a chave certa, o que se lê é lixo, e nem o buscador entende a página.</p>
+<p>A recomendação dele é usar sempre UTF-8, que serve para quase qualquer caractere e evita converter de uma tabela para outra. E há um aviso: escrever &quot;UTF-8&quot; na página não muda os bytes. É preciso <strong>salvar</strong> o arquivo em UTF-8 também.</p>
+<p><strong>Fonte:</strong> <a href="https://www.w3.org/International/questions/qa-what-is-encoding" target="_blank" rel="noopener noreferrer">W3C, o que é codificação de caracteres<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-a-planilha-que-abre-torta">2. A planilha que abre torta</h3>
+<p><strong>Exemplo nosso.</strong> Uma escola exporta a lista de alunos, e &quot;José&quot; vira &quot;JosÃ©&quot; na planilha. O arquivo está certo: foi o programa que adivinhou a tabela. A secretária fecha sem salvar, abre de novo pela opção de importar e escolhe UTF-8.</p>
+<h3 id="usos-praticos-3-a-busca-que-nao-acha-a-pessoa">3. A busca que não acha a pessoa</h3>
+<p><strong>Exemplo nosso.</strong> O &quot;é&quot; pode ser guardado como um caractere só, ou como dois: &quot;e&quot; e o acento. Na tela, são iguais. Na busca, não. O sistema passa os dois lados para a mesma forma antes de comparar.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução à Ciência da Computação do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/introducao-a-computacao/a-mesma-conta-em-quatro-alturas"><span>Próximo:</span> A mesma conta em quatro alturas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

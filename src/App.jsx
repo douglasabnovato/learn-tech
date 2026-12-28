@@ -63,76 +63,73 @@ const Termos = pagina(() => import("./pages/docs/Termos"), "Termos");
 
 const Privacy = pagina(() => import("./pages/docs/Privacidade"), "Privacy");
 
+/* Cada endereço e a sua página. Em lista, e não em 19 <Route>, a entrada fica menor (learn-tech#152).
+   Rota nova entra aqui e no vercel.json: o rotasVercel.test.js confere. */
+const ROTAS = [
+  ["/", Home],
+  ["/programs", Programs],
+  ["/trilhas", Trilhas],
+  ["/privacy", Privacy],
+  ["/terms", Termos],
+  ["/careers", Carreiras],
+  ["/aprender", Aprender],
+  ["/blogs", Blogs],
+  ["/blog/:id", BlogOne],
+  ["/softskills", Softskills],
+  ["/mentorias", Mentorias],
+  ["/resources", Recursos],
+  ["/conheca", Conheca],
+  ["/about", About],
+  ["/falaae", FalaAe],
+  ["/category", CategoriesAll],
+  ["/program/:category/:id/enroll", EnrollPrograms],
+  ["/program/:category/:id", Detail],
+  ["*", NotFound],
+];
+
+/* Uma parte que não é essencial: chega sob demanda e, se o pedaço dela não baixar, só ela some. */
+const SemAviso = ({ children }) => (
+  <LimiteDeErro silencioso>
+    <Suspense fallback={null}>{children}</Suspense>
+  </LimiteDeErro>
+);
+
 function App() {
   return (
-    <>
-      <Router>
-        {/* A cada troca de rota, o foco vai para o h1 da nova página, e o leitor de tela anuncia a troca (#194). */}
-        <LimiteDeErro silencioso>
-          <Suspense fallback={null}>
-            <FocoNaTroca />
-          </Suspense>
-        </LimiteDeErro>
-        <main className="w-full bg-neutral-50 flex min-h-screen flex-col text-neutral-500">
-          {/* Navbar section */}
-          <Navbar />
+    <Router>
+      {/* A cada troca de rota, o foco vai para o h1 da nova página, e o leitor de tela anuncia a troca (#194). */}
+      <SemAviso>
+        <FocoNaTroca />
+      </SemAviso>
+      <main className="w-full bg-neutral-50 flex min-h-screen flex-col text-neutral-500">
+        {/* Navbar section */}
+        <Navbar />
 
-          {/* Routes */}
-          {/* O fallback ocupa a tela inteira: com 60vh, o rodapé aparecia no meio da tela enquanto a página
+        {/* Routes */}
+        {/* O fallback ocupa a tela inteira: com 60vh, o rodapé aparecia no meio da tela enquanto a página
               carregava e era empurrado para baixo quando ela chegava (CLS 0,40 no celular, #142). */}
-          <LimiteDasPaginas>
-            <Suspense fallback={<div className="flex min-h-screen items-center justify-center">Carregando...</div>}>
-              <Routes>
-                {/* Home */}
-                <Route path="/" element={<Home />} />
+        <LimiteDasPaginas>
+          <Suspense fallback={<div className="flex min-h-screen items-center justify-center">Carregando...</div>}>
+            <Routes>
+              {ROTAS.map(([caminho, Pagina]) => (
+                <Route key={caminho} path={caminho} element={<Pagina />} />
+              ))}
+            </Routes>
+          </Suspense>
+        </LimiteDasPaginas>
 
-                {/* Pages */}
-                <Route path="/programs" element={<Programs />} />
-                <Route path="/trilhas" element={<Trilhas />} />
+        {/* Footer Section: se o pedaço do rodapé não baixar, a página segue sem ele (revisão R19, #154-1). */}
+        <SemAviso>
+          <Footer />
+        </SemAviso>
 
-                {/* Institutional Pages */}
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/terms" element={<Termos />} />
-                <Route path="/careers" element={<Carreiras />} />
-                <Route path="/aprender" element={<Aprender />} />
-                <Route path="/blogs" element={<Blogs />} />
-                <Route path="/blog/:id" element={<BlogOne />} />
-                <Route path="/softskills" element={<Softskills />} />
-                <Route path="/mentorias" element={<Mentorias />} />
-                <Route path="/resources" element={<Recursos />} />
-                <Route path="/conheca" element={<Conheca />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/falaae" element={<FalaAe />} />
-                <Route path="/category" element={<CategoriesAll />} />
-
-                {/* Dynamic Program Routes */}
-                <Route path="/program/:category/:id/enroll" element={<EnrollPrograms />} />
-
-                <Route path="/program/:category/:id" element={<Detail />} />
-
-                {/* Fallback Route */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </LimiteDasPaginas>
-
-          {/* Footer Section: se o pedaço do rodapé não baixar, a página segue sem ele (revisão R19, #154-1). */}
-          <LimiteDeErro silencioso>
-            <Suspense fallback={null}>
-              <Footer />
-            </Suspense>
-          </LimiteDeErro>
-
-          {/* Button ToTop: sob demanda e, como o rodapé, dentro de um LimiteDeErro silencioso. Se o pedaço dele não
+        {/* Button ToTop: sob demanda e, como o rodapé, dentro de um LimiteDeErro silencioso. Se o pedaço dele não
               baixar, só o botão some; sem o limite, o erro desmontava o app inteiro (R19 do #170, nota 3). */}
-          <LimiteDeErro silencioso>
-            <Suspense fallback={null}>
-              <ScrollToTop />
-            </Suspense>
-          </LimiteDeErro>
-        </main>
-      </Router>
-    </>
+        <SemAviso>
+          <ScrollToTop />
+        </SemAviso>
+      </main>
+    </Router>
   );
 }
 

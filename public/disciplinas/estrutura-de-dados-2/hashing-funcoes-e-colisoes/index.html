@@ -1,0 +1,474 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hashing: funções e colisões | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Achar uma chave sem procurar: a conta que dá a posição, o que fazer quando duas caem juntas e o sorteio da função." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Hashing: funções e colisões | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Achar uma chave sem procurar: a conta que dá a posição, o que fazer quando duas caem juntas e o sorteio da função." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Hashing: funções e colisões</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 2 de 10</p>
+        <h1>Hashing: funções e colisões</h1>
+        <p class="faixa__resumo">Achar uma chave sem procurar: a conta que dá a posição, o que fazer quando duas caem juntas e o sorteio da função.</p>
+        <p class="faixa__meta"><span>14 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/hashing-funcoes-e-colisoes">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#funcoes-hash">Funções hash</a></li>
+                  <li class="guia-sumario__n3"><a href="#sortear-a-funcao">Sortear a função</a></li>
+                  <li class="guia-sumario__n3"><a href="#colisoes-sao-certas">Colisões são certas</a></li>
+                  <li class="guia-sumario__n3"><a href="#enderecamento-aberto">Endereçamento aberto</a></li>
+                  <li class="guia-sumario__n3"><a href="#encadeamento">Encadeamento</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanto-a-tabela-pode-encher">Quanto a tabela pode encher</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-nao-usar">Quando não usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-funcoes">Funções</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-divisao">1. Divisão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-tamanho-da-tabela">2. O tamanho da tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-dobra">3. Dobra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-uma-funcao-que-muda-de-ideia">4. Uma função que muda de ideia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-enderecamento-aberto">Endereçamento aberto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-inserir-com-sondagem-linear">5. Inserir com sondagem linear</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-contar-as-casas-da-busca">6. Contar as casas da busca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-remover">7. Remover</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-hash-duplo">8. Hash duplo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-um-passo-que-nao-passa-por-todas">9. Um passo que não passa por todas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-encadeamento">Encadeamento</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-listas">10. Listas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-encadeamento-coalescido">11. Encadeamento coalescido</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ocupacao">Ocupação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-escolher-o-tamanho">12. Escolher o tamanho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-escolher-a-estrutura">13. Escolher a estrutura</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-hashing-universal">Hashing universal</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-outra-funcao-da-familia">14. Outra função da família</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-dois-erros">15. Dois erros</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-duas-linguagens-duas-respostas-para-a-colisao">1. Duas linguagens, duas respostas para a colisão</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-quando-alguem-escolhe-as-chaves-de-proposito">2. Quando alguém escolhe as chaves de propósito</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-no-git-o-nome-vem-do-conteudo">3. No Git, o nome vem do conteúdo</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> a lista ligada está no <a href="/disciplinas/estrutura-de-dados-1/listas">capítulo 6 de Estrutura de Dados I</a>, e é usada aqui sem repetir.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Numa tabela hash, a própria chave diz em que posição ela fica.</li>
+<li>Uma <strong>função hash</strong> transforma a chave nessa posição.</li>
+<li>Duas chaves podem ir para a mesma posição: é uma <strong>colisão</strong>, e não dá para evitar todas.</li>
+<li>Uma boa tabela espalha bem as chaves e sabe o que fazer nas colisões.</li>
+</ul>
+<h4 id="por-que-nao-usar-a-chave-como-indice">Por que não usar a chave como índice</h4>
+<p>Uma loja com 500 produtos usa códigos de 9 dígitos. Um vetor com uma casa para cada código teria 1 bilhão de casas, quase todas vazias.</p>
+<p>A tabela hash usa poucas casas. Com 701, por exemplo, a função leva cada código a um número de 0 a 700. Achar um produto não exige passar pelos outros.</p>
+<h3 id="funcoes-hash">Funções hash</h3>
+<p>Uma boa função é rápida, usa a chave inteira e espalha as chaves pela tabela. E a mesma chave dá <strong>sempre</strong> a mesma posição.</p>
+<h4 id="divisao">Divisão</h4>
+<p>A posição é o resto da divisão pelo tamanho: <code>chave % tamanho</code>. Com 7 posições, o 24 vai para a 3.</p>
+<p>O tamanho importa. Com 8 posições e chaves múltiplas de 8, todas vão para a posição 0. Um tamanho <strong>primo</strong> evita quase todas essas coincidências. Quase: com 7 posições, os múltiplos de 7 ainda ficam juntos.</p>
+<blockquote><p><strong>Cuidado no C++:</strong> o resto de um número negativo é negativo ou zero. <code>-1 % 7</code> dá -1, que não é posição. A função <code>dividir</code> soma o tamanho nesses casos.</p></blockquote>
+<h4 id="multiplicacao">Multiplicação</h4>
+<ol>
+<li>Multiplique a chave por cerca de 0,618.</li>
+<li>Fique só com a parte depois da vírgula.</li>
+<li>Multiplique pelo tamanho da tabela e corte as casas decimais.</li>
+</ol>
+<p>Com 8 posições, as chaves de 1 a 8 vão para 4, 1, 6, 3, 0, 5, 2 e 7: nenhuma colisão. O tamanho não precisa ser primo. Com uma potência de 2, a conta pode ser feita só com inteiros, como em <code>multiplicar</code>.</p>
+<h4 id="dobra">Dobra</h4>
+<p>Serve para chaves longas: corta em pedaços e soma. O código 482913657 vira 482 + 913 + 657 = 2.052. Depois, vem o resto da divisão.</p>
+<p>Trocar os pedaços de lugar não muda a soma, e isso causa colisões.</p>
+<h4 id="textos">Textos</h4>
+<p>Cada letra é um número para o computador. Só somar não basta: AMOR, ROMA e MORA têm as mesmas letras e a mesma soma.</p>
+<p>A saída comum é fazer a <strong>posição</strong> da letra contar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>h = h * 31 + letra;</code></pre></div>
+<p>Com 7 posições, AMOR vai para a 2, ROMA, para a 1, e MORA, para a 0.</p>
+<h3 id="sortear-a-funcao">Sortear a função</h3>
+<h4 id="hashing-universal">Hashing universal</h4>
+<p>Toda função fixa tem um ponto fraco. Com 101 posições e o resto da divisão, as chaves 0, 101, 202, 303 e assim por diante caem <strong>todas</strong> na posição 0. Quem conhece a função pode escolher essas chaves de propósito.</p>
+<p>A saída é ter uma <strong>família</strong> de funções e sortear uma quando a tabela é criada. A família mais conhecida usa um primo <code>p</code> maior que todas as chaves:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>posição = ((a × chave + b) % p) % tamanho</code></pre></div>
+<p>O sorteio escolhe <code>a</code>, de 1 a p − 1, e <code>b</code>, de 0 a p − 1. Cada par é uma função.</p>
+<p>Com p = 11, 5 posições, a = 3 e b = 4:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Hashing universal: Chave, 3 × chave + 4, % 11, % 5" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">3 × chave + 4</th><th scope="col">% 11</th><th scope="col">% 5</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>13</td><td>2</td><td><strong>2</strong></td></tr>
+<tr><td>8</td><td>28</td><td>6</td><td><strong>1</strong></td></tr>
+<tr><td>1</td><td>7</td><td>7</td><td><strong>2</strong></td></tr>
+</tbody></table></div>
+<p>Pelo resto da divisão por 5, o 3 e o 8 colidiriam sempre. Aqui, não. Mas o 3 e o 1 colidiram: sortear não acaba com as colisões.</p>
+<h5 id="o-que-ela-garante">O que ela garante</h5>
+<p>Uma família é <strong>universal</strong> quando, para qualquer par de chaves diferentes, no máximo 1 em cada <code>m</code> funções faz as duas colidirem. O <code>m</code> é o número de posições.</p>
+<p>No exemplo, há 10 × 11 = 110 funções. O limite é 110 ÷ 5 = 22. Contando uma por uma, cada par de chaves colide em <strong>14</strong> delas, seja qual for o par.</p>
+<p>A garantia é sobre o <strong>sorteio</strong>, e não sobre as chaves. Quem escolhe as chaves não sabe que função saiu. Ainda pode sair uma função ruim para elas, mas é raro, e basta sortear outra e refazer a tabela.</p>
+<p>Com as 100 chaves múltiplas de 101 e 101 posições:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que ela garante: Função, Pares de chaves que colidem" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Pares de chaves que colidem</th></tr></thead>
+<tbody>
+<tr><td>resto da divisão</td><td>4.950, que são todos</td></tr>
+<tr><td>sorteada, na média de 2.000 sorteios</td><td>uns 48</td></tr>
+</tbody></table></div>
+<h5 id="em-c">Em C++</h5>
+<div class="guia-copiavel"><pre tabindex="0"><code>FuncaoUniversal f = FuncaoUniversal::sortear(101, gerador);
+int posicao = f.posicao(chave);</code></pre></div>
+<p>Dois cuidados:</p>
+<ul>
+<li><strong>sorteie uma vez</strong> e guarde a função junto da tabela. Se cada busca sortear outra, ela procura na casa errada;</li>
+<li>a multiplicação passa de 32 bits. O código usa 64, e o primo 2.147.483.647.</li>
+</ul>
+<blockquote><p><strong>Fonte:</strong> a definição e a família são de Carter e Wegman, na década de 1970 (<a href="https://en.wikipedia.org/wiki/Universal_hashing" target="_blank" rel="noopener noreferrer">Wikipedia, Universal hashing<span class="sr-only"> (abre em nova aba)</span></a>). As contas são nossas.</p></blockquote>
+<h3 id="colisoes-sao-certas">Colisões são certas</h3>
+<p>Numa turma de 23 pessoas, a chance de duas fazerem aniversário no mesmo dia passa de 50%. São 365 dias para só 23 pessoas.</p>
+<p>Numa tabela é igual: com 365 posições e 23 chaves bem espalhadas, é mais provável ter uma colisão que não ter. Por isso, toda tabela precisa de um plano. Há dois tipos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Colisões são certas: Plano, Onde fica a chave que colidiu" tabindex="0"><table>
+<thead><tr><th scope="col">Plano</th><th scope="col">Onde fica a chave que colidiu</th></tr></thead>
+<tbody>
+<tr><td>endereçamento aberto</td><td>em outra casa da própria tabela</td></tr>
+<tr><td>encadeamento</td><td>numa lista da mesma posição</td></tr>
+</tbody></table></div>
+<h3 id="enderecamento-aberto">Endereçamento aberto</h3>
+<h4 id="sondagem-linear">Sondagem linear</h4>
+<p>Se a casa está ocupada, tenta a próxima. Do fim da tabela, volta ao começo.</p>
+<p>A busca faz o mesmo caminho e para em dois casos:</p>
+<ul>
+<li>achou a chave;</li>
+<li>chegou a uma <strong>casa livre</strong>: se a chave estivesse na tabela, teria ficado ali ou antes.</li>
+</ul>
+<p>O problema é o <strong>agrupamento</strong>. As casas cheias formam blocos. Quem cai num bloco anda até o fim dele e o deixa maior.</p>
+<h4 id="remover">Remover</h4>
+<p>Deixar a casa livre é um erro. A casa pode estar no meio do caminho de outra chave, e a busca pararia cedo demais.</p>
+<p>A saída é deixar uma <strong>marca de removida</strong>:</p>
+<ul>
+<li>a busca passa por ela;</li>
+<li>a inserção pode ocupar o lugar dela, depois de ver que a chave não está mais à frente.</li>
+</ul>
+<p>Muitas marcas deixam a busca lenta. Um dia, é preciso refazer a tabela.</p>
+<h4 id="hash-duplo">Hash duplo</h4>
+<p>Uma segunda função diz de quantas em quantas casas a chave anda:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Hash duplo: Função, Conta" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Conta</th></tr></thead>
+<tbody>
+<tr><td>posição</td><td><code>chave % tamanho</code></td></tr>
+<tr><td>passo</td><td><code>1 + chave % (tamanho - 1)</code></td></tr>
+</tbody></table></div>
+<p>Duas chaves que começam juntas costumam seguir caminhos diferentes, e os blocos quase somem.</p>
+<p>O passo nunca é 0, porque a chave não sairia do lugar. E o tamanho primo garante que o caminho passe por <strong>todas</strong> as casas.</p>
+<h3 id="encadeamento">Encadeamento</h3>
+<h4 id="separado">Separado</h4>
+<p>Cada posição guarda uma lista ligada. Colidiu? Entra na lista. A tabela nunca enche, e remover é só tirar da lista. O preço é a memória dos ponteiros.</p>
+<h4 id="coalescido">Coalescido</h4>
+<p>É um meio-termo: as listas ficam dentro da própria tabela. Cada casa guarda a chave e o número da próxima casa da lista. Quem colide vai para uma casa vaga, a partir do fim, e é ligado à lista.</p>
+<h3 id="quanto-a-tabela-pode-encher">Quanto a tabela pode encher</h3>
+<p>A <strong>ocupação</strong> é o número de chaves dividido pelo número de posições. Estas são as médias de casas olhadas, ou de chaves comparadas nas listas, numa tabela de 10.007 posições com chaves sorteadas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto a tabela pode encher: Ocupação, Busca, Sondagem linear, Hash duplo, Encadeamento" tabindex="0"><table>
+<thead><tr><th scope="col">Ocupação</th><th scope="col">Busca</th><th scope="col">Sondagem linear</th><th scope="col">Hash duplo</th><th scope="col">Encadeamento</th></tr></thead>
+<tbody>
+<tr><td>50%</td><td>que acha</td><td>1,5</td><td>1,4</td><td>1,3</td></tr>
+<tr><td>50%</td><td>que não acha</td><td>2,5</td><td>2,0</td><td>0,5</td></tr>
+<tr><td>75%</td><td>que acha</td><td>2,5</td><td>1,9</td><td>1,4</td></tr>
+<tr><td>75%</td><td>que não acha</td><td>8,5</td><td>4,0</td><td>0,8</td></tr>
+<tr><td>90%</td><td>que acha</td><td>mais de 5</td><td>2,6</td><td>1,5</td></tr>
+<tr><td>90%</td><td>que não acha</td><td><strong>mais de 40</strong></td><td>10</td><td>0,9</td></tr>
+</tbody></table></div>
+<p>O tamanho da tabela quase não aparece na conta: o que pesa é a <strong>ocupação</strong>. Com espaço de sobra, a busca olha 1 ou 2 casas, com mil ou com um milhão de chaves.</p>
+<p>No pior caso, todas as chaves caem juntas, e a busca olha uma por uma. Quando a tabela enche demais, é hora de crescer: é o assunto do próximo capítulo.</p>
+<h3 id="quando-nao-usar">Quando não usar</h3>
+<p>A tabela hash não guarda ordem. Ela não responde bem a perguntas como &quot;qual é a menor chave?&quot; ou &quot;quais ficam entre 10 e 20?&quot;. Para isso, uma <a href="/disciplinas/estrutura-de-dados-1/arvores">árvore de busca</a> serve melhor.</p>
+<p>A <a href="/laboratorio/hashing-funcoes-e-colisoes">demonstração</a> mostra as funções, as colisões, a busca e a remoção, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que a busca pode parar numa casa livre?</li>
+<li>Por que ela não pode parar numa casa removida?</li>
+<li>O que o hash duplo resolve que a sondagem linear não resolve?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque a inserção teria usado essa casa. Se a chave não está nela nem antes, não está na tabela.</li>
+<li>Porque a casa podia estar ocupada quando outra chave passou por ela e foi mais longe.</li>
+<li>O agrupamento: chaves que começam na mesma casa costumam andar com passos diferentes.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-funcoes">Funções</h3>
+<h4 id="exercicios-1-divisao">1. Divisão</h4>
+<p><strong>Enunciado.</strong> Uma tabela tem 11 posições e usa o resto da divisão. Para onde vão 45, 72, 11 e -4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Divisão: Chave, Conta, Posição" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Conta</th><th scope="col">Posição</th></tr></thead>
+<tbody>
+<tr><td>45</td><td>4 × 11 = 44, sobra 1</td><td>1</td></tr>
+<tr><td>72</td><td>6 × 11 = 66, sobram 6</td><td>6</td></tr>
+<tr><td>11</td><td>não sobra nada</td><td>0</td></tr>
+<tr><td>-4</td><td>o C++ dá -4; soma 11</td><td>7</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 1, 6, 0 e 7. Função <code>dividir</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-tamanho-da-tabela">2. O tamanho da tabela</h4>
+<p><strong>Enunciado.</strong> As chaves são 30, 45, 60 e 75. Compare uma tabela de 15 posições com uma de 13.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Todas são múltiplas de 15, e o resto por 15 é 0. Por 13, os restos são 4, 6, 8 e 10.</p>
+<p><strong>Resposta:</strong> com 15, as 4 colidem. Com 13, que é primo, nenhuma colide.</p>
+</div></details>
+<h4 id="exercicios-3-dobra">3. Dobra</h4>
+<p><strong>Enunciado.</strong> O código 731208456 é cortado em 3 pedaços de 3 dígitos. A tabela tem 1.000 posições. Qual é a posição? Que outro código colide com ele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 731 + 208 + 456 = 1.395, e o resto por 1.000 é 395.</p>
+<p><strong>Resposta:</strong> posição 395. O código 208731456 tem os mesmos pedaços em outra ordem: dá a mesma soma e colide.</p>
+</div></details>
+<h4 id="exercicios-4-uma-funcao-que-muda-de-ideia">4. Uma função que muda de ideia</h4>
+<p><strong>Enunciado.</strong> Um programa guarda pessoas numa tabela e calcula a posição pela <strong>idade</strong>. O que acontece no aniversário de alguém?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta:</strong> a conta passa a dar outra posição, e a busca procura no lugar errado. A pessoa está na tabela e não é achada. A chave tem de ser algo que não muda enquanto está guardado.</p>
+</div></details>
+<h3 id="exercicios-enderecamento-aberto">Endereçamento aberto</h3>
+<h4 id="exercicios-5-inserir-com-sondagem-linear">5. Inserir com sondagem linear</h4>
+<p><strong>Enunciado.</strong> Numa tabela de 7 posições, insira 10, 17, 4, 24 e 6, nessa ordem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 5. Inserir com sondagem linear: Chave, Começa em, Casas ocupadas no caminho, Fica em" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Começa em</th><th scope="col">Casas ocupadas no caminho</th><th scope="col">Fica em</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>3</td><td>nenhuma</td><td>3</td></tr>
+<tr><td>17</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td>4</td><td>4</td><td>4</td><td>5</td></tr>
+<tr><td>24</td><td>3</td><td>3, 4, 5</td><td>6</td></tr>
+<tr><td>6</td><td>6</td><td>6</td><td>0</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 6, livre, livre, 10, 17, 4, 24. O 6 passou do fim e voltou ao começo.</p>
+</div></details>
+<h4 id="exercicios-6-contar-as-casas-da-busca">6. Contar as casas da busca</h4>
+<p><strong>Enunciado.</strong> Na tabela do exercício 5, quantas casas a busca olha para achar o 24? E para ver que o 31 não está?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O 24 começa na 3 e está na 6: olha 3, 4, 5 e 6. O 31 também começa na 3: olha 3, 4, 5, 6, 0 e para na 1, que está livre.</p>
+<p><strong>Resposta:</strong> 4 casas e 6 casas.</p>
+</div></details>
+<h4 id="exercicios-7-remover">7. Remover</h4>
+<p><strong>Enunciado.</strong> Na mesma tabela, remova o 17 e insira o 24 de novo. Um programa ocupa a primeira casa marcada sem buscar antes. O que dá errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A casa 4 fica com a marca. O 24 começa na 3, que está ocupada, e o programa o guarda na 4. Mas o 24 já estava na 6.</p>
+<p><strong>Resposta:</strong> a tabela fica com dois 24. Se um for removido, a busca ainda acha o outro. Por isso, <code>inserir</code> começa por uma busca.</p>
+</div></details>
+<h4 id="exercicios-8-hash-duplo">8. Hash duplo</h4>
+<p><strong>Enunciado.</strong> Com 7 posições e o passo <code>1 + chave % 6</code>, insira 10, 17, 4 e 24.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Hash duplo: Chave, Começa em, Passo, Caminho" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Começa em</th><th scope="col">Passo</th><th scope="col">Caminho</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>3</td><td>5</td><td>3</td></tr>
+<tr><td>17</td><td>3</td><td>6</td><td>3, 2</td></tr>
+<tr><td>4</td><td>4</td><td>5</td><td>4</td></tr>
+<tr><td>24</td><td>3</td><td>1</td><td>3, 4, 5</td></tr>
+</tbody></table></div>
+<p>O 17 faz 3 + 6 = 9, e o resto por 7 é 2.</p>
+<p><strong>Resposta:</strong> livre, livre, 17, 10, 4, 24, livre.</p>
+</div></details>
+<h4 id="exercicios-9-um-passo-que-nao-passa-por-todas">9. Um passo que não passa por todas</h4>
+<p><strong>Enunciado.</strong> Uma tabela tem 8 posições. Uma chave começa na 1 e tem passo 4. Que casas ela visita? O que isso ensina?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> 1, 5, 9 % 8 = 1, 5…</p>
+<p><strong>Resposta:</strong> só a 1 e a 5. Com as duas ocupadas, a inserção falha, mesmo com 6 casas livres. Com um tamanho primo, qualquer passo de 1 a <code>tamanho - 1</code> passa por todas.</p>
+</div></details>
+<h3 id="exercicios-encadeamento">Encadeamento</h3>
+<h4 id="exercicios-10-listas">10. Listas</h4>
+<p><strong>Enunciado.</strong> Numa tabela de 5 posições com listas, insira 12, 7, 20, 2 e 35, sempre na frente. Como ficam as listas? Quantas chaves a busca compara para achar o 12?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O 12, o 7 e o 2 vão para a posição 2. O 20 e o 35 vão para a 0.</p>
+<p><strong>Resposta:</strong> posição 0: 35, 20. Posição 2: 2, 7, 12. As outras ficam vazias. A busca compara 3 chaves.</p>
+</div></details>
+<h4 id="exercicios-11-encadeamento-coalescido">11. Encadeamento coalescido</h4>
+<p><strong>Enunciado.</strong> Numa tabela de 7 posições, quem colide vai para a última casa livre da tabela e é ligado ao fim da lista. Insira 9, 16, 5 e 13.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. Encadeamento coalescido: Chave, Posição, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Posição</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td>9</td><td>2</td><td>fica na 2</td></tr>
+<tr><td>16</td><td>2</td><td>colide; vai para a 6, e a 2 aponta para a 6</td></tr>
+<tr><td>5</td><td>5</td><td>fica na 5</td></tr>
+<tr><td>13</td><td>6</td><td>a casa tem o 16; vai para a 4, e a 6 aponta para a 4</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> a lista que começa na 2 é 9, 16, 13. O 13 não colidiu com o 9: as duas listas se juntaram. É daí que vem o nome.</p>
+</div></details>
+<h3 id="exercicios-ocupacao">Ocupação</h3>
+<h4 id="exercicios-12-escolher-o-tamanho">12. Escolher o tamanho</h4>
+<p><strong>Enunciado.</strong> Um programa vai guardar 600 chaves com sondagem linear e quer no máximo 50% de ocupação. Que tamanho usar? E se usar 800 posições?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> 600 dividido por 0,5 dá 1.200. O primeiro primo a partir daí é 1.201. Com 800 posições, a ocupação é 600 / 800 = 75%.</p>
+<p><strong>Resposta:</strong> 1.201. Com 800, uma busca que não acha olha, em média, 8,5 casas, e não 2,5. Além disso, 800 não é primo.</p>
+</div></details>
+<h4 id="exercicios-13-escolher-a-estrutura">13. Escolher a estrutura</h4>
+<p><strong>Enunciado.</strong> Tabela hash serve para cada caso?</p>
+<ul>
+<li>a) achar o cadastro pelo número do cliente;</li>
+<li>b) listar os pedidos do dia 10 ao dia 20;</li>
+<li>c) contar quantas vezes cada palavra aparece num texto.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> Sim: é uma busca por uma chave exata.</li>
+<li><strong>b)</strong> Não: a tabela não guarda ordem. Uma árvore de busca responde melhor.</li>
+<li><strong>c)</strong> Sim: a palavra é a chave, e o contador vai junto.</li>
+</ul>
+</div></details>
+<h3 id="exercicios-hashing-universal">Hashing universal</h3>
+<h4 id="exercicios-14-outra-funcao-da-familia">14. Outra função da família</h4>
+<p><strong>Enunciado.</strong> Com p = 11, 5 posições, a = 2 e b = 5, calcule as posições das chaves 3, 8 e 1. Alguma colide?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 14. Outra função da família: Chave, 2 × chave + 5, % 11, % 5" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">2 × chave + 5</th><th scope="col">% 11</th><th scope="col">% 5</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>11</td><td>0</td><td>0</td></tr>
+<tr><td>8</td><td>21</td><td>10</td><td>0</td></tr>
+<tr><td>1</td><td>7</td><td>7</td><td>2</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> o 3 e o 8 vão para a posição 0. Com a = 3 e b = 4, no resumo, eles não colidiam. Nenhuma função serve para todas as chaves, e por isso a garantia fala do sorteio.</p>
+</div></details>
+<h4 id="exercicios-15-dois-erros">15. Dois erros</h4>
+<p><strong>Enunciado.</strong> Diga o que dá errado: (a) o sorteio aceita <code>a = 0</code>; (b) a tabela chama <code>sortear</code> no começo de cada inserção e de cada busca.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<p>(a) Com <code>a = 0</code>, a chave some da conta: a posição é sempre <code>b % p % tamanho</code>. Todas as chaves colidem.</p>
+<p>(b) Cada função manda a chave para um lugar. A inserção guarda pela primeira função, e a busca procura pela segunda. Quase sempre, ela olha a posição errada e diz que a chave não existe.</p>
+<p><strong>Resposta:</strong> <code>a</code> começa em 1, e a função é sorteada uma vez, quando a tabela nasce. Só se troca de função refazendo a tabela inteira.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-duas-linguagens-duas-respostas-para-a-colisao">1. Duas linguagens, duas respostas para a colisão</h3>
+<p>O dicionário do Python e o <code>HashMap</code> do Java são tabelas hash. Cada um escolheu um plano deste capítulo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Duas linguagens, duas respostas para a colisão: Python, dict, Java, HashMap" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Python, <code>dict</code></th><th scope="col">Java, <code>HashMap</code></th></tr></thead>
+<tbody>
+<tr><th scope="row">Colisão</th><td>endereçamento aberto</td><td>encadeamento</td></tr>
+<tr><th scope="row">Cresce quando</th><td>2/3 das casas estão em uso</td><td>a ocupação passa de 75%</td></tr>
+<tr><th scope="row">Remoção</th><td>deixa uma marca, chamada <em>dummy</em></td><td>tira da lista</td></tr>
+</tbody></table></div>
+<p>O Java tem um cuidado a mais. Se uma posição junta muitas chaves (o limite é 8), e a tabela já tem 64 posições ou mais, a lista vira uma <strong>árvore</strong>. Assim, uma posição cheia demais não deixa a busca tão lenta.</p>
+<p><strong>Fontes:</strong> o código do CPython, <a href="https://github.com/python/cpython/blob/main/Objects/dictobject.c" target="_blank" rel="noopener noreferrer">dictobject.c<span class="sr-only"> (abre em nova aba)</span></a>, e o do OpenJDK, <a href="https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/HashMap.java" target="_blank" rel="noopener noreferrer">HashMap.java<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-quando-alguem-escolhe-as-chaves-de-proposito">2. Quando alguém escolhe as chaves de propósito</h3>
+<p>Um site guarda numa tabela os campos que chegam de um formulário. Quem conhece a função hash pode mandar milhares de nomes que caem na mesma posição. Cada inserção passa por todas as anteriores, e o servidor trava.</p>
+<p>A defesa do Python é misturar um número <strong>sorteado</strong> ao cálculo do hash dos textos. O número muda a cada execução do programa, e quem ataca não sabe que nomes colidem. Isso é o padrão desde a versão 3.3.</p>
+<p>Há um efeito que dá para ver: <code>hash(&quot;casa&quot;)</code> costuma dar um valor diferente cada vez que o programa roda.</p>
+<p><strong>Fonte:</strong> documentação do Python, <a href="https://docs.python.org/3/reference/datamodel.html#object.__hash__" target="_blank" rel="noopener noreferrer">object.\_\_hash\_\_<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-no-git-o-nome-vem-do-conteudo">3. No Git, o nome vem do conteúdo</h3>
+<p>O Git guarda cada arquivo com um nome calculado a partir do que há nele. Ele junta um pequeno cabeçalho ao conteúdo e aplica uma função hash, a SHA-1. O resultado tem 40 caracteres:</p>
+<ul>
+<li>os 2 primeiros dão nome a uma pasta;</li>
+<li>os outros 38 dão nome ao arquivo.</li>
+</ul>
+<p>Dois arquivos com o mesmo conteúdo têm o mesmo nome, e o Git guarda um só.</p>
+<p>A função é de outro tipo. A SHA-1 não devolve uma posição numa tabela pequena, e sim um número de 160 bits. Colisões por acaso são tão raras que o Git usa o resultado como nome.</p>
+<p>De propósito é outra história. Em 2017, pesquisadores mostraram duas entradas diferentes com a mesma SHA-1. O Git passou a usar uma versão reforçada, que resiste a esse ataque, e escolheu a SHA-256 para o lugar dela.</p>
+<p><strong>Fontes:</strong> Pro Git, <a href="https://git-scm.com/book/en/v2/Git-Internals-Git-Objects" target="_blank" rel="noopener noreferrer">Git Internals: Git Objects<span class="sr-only"> (abre em nova aba)</span></a>, e a documentação do Git, <a href="https://git-scm.com/docs/hash-function-transition" target="_blank" rel="noopener noreferrer">hash-function-transition<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/quicksort-e-timsort"><span>Anterior:</span> Quicksort e Timsort</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/hashing-que-cresce"><span>Próximo:</span> Hashing que cresce</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

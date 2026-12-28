@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O link que apaga | Linguagem de Programação I e II | learnTECH</title>
+    <meta name="description" content="GET só lê e POST muda, o 303 depois de incluir e o nome que virou código." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/linguagem-de-programacao/o-link-que-apaga" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O link que apaga | Linguagem de Programação I e II | learnTECH" />
+    <meta property="og:description" content="GET só lê e POST muda, o 303 depois de incluir e o nome que virou código." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/linguagem-de-programacao/o-link-que-apaga" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/linguagem-de-programacao">Linguagem de Programação I e II</a></li>
+            <li><span aria-current="page">O link que apaga</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Linguagem de Programação I e II: capítulo 1 de 4</p>
+        <h1>O link que apaga</h1>
+        <p class="faixa__resumo">GET só lê e POST muda, o 303 depois de incluir e o nome que virou código.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-link-que-apaga">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-ler-nao-muda-nada">A ideia central: ler não muda nada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-agenda">Exemplo completo: a agenda</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-nome-que-virou-codigo">O nome que virou código</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-ao-mesmo-tempo">Dois ao mesmo tempo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-programa-inteiro-para-copiar">O programa inteiro, para copiar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-ou-mudar">Ler ou mudar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-get-ou-post">1. GET ou POST?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-endereco-da-busca">2. O endereço da busca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-senha-no-endereco">3. A senha no endereço</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mostrar-o-que-a-pessoa-digitou">Mostrar o que a pessoa digitou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-escape-na-mao">4. Escape na mão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-duas-vezes">5. Duas vezes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quando-algo-da-errado">Quando algo dá errado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-que-falta">6. O que falta?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-botao-certo">7. O botão certo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quem-perdeu">8. Quem perdeu?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-cancelar-a-inscricao-sem-ninguem-pedir">1. Cancelar a inscrição sem ninguém pedir</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-trocar-o-get-por-post-nao-e-o-fim">2. Trocar o GET por POST não é o fim</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-reserva-que-se-confirmou-sozinha">3. A reserva que se confirmou sozinha</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p class="guia-aviso">Este capítulo cita um programa pelo nome, como <code>agenda.mjs</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<p>Uma agenda feita em aula tinha, ao lado de cada contato, um link &quot;Remover&quot;. Funcionava. Só que robôs de busca seguem <strong>todos</strong> os links de uma página. O primeiro que passasse por ali esvaziaria a agenda, sem má intenção nenhuma.</p>
+<blockquote><p><strong>Sobre os trechos em PHP:</strong> foram conferidos na leitura e no manual, e não executados. O programa em JavaScript, inteiro no fim da página, faz o mesmo e foi testado.</p></blockquote>
+<p><strong>Antes de começar:</strong> pedido, resposta e códigos estão em <a href="/fundamentos-da-web/nodejs-e-apis">Node.js e APIs</a>.</p>
+<h3 id="a-ideia-central-ler-nao-muda-nada">A ideia central: ler não muda nada</h3>
+<p>Um pedido <code>GET</code> é uma <strong>leitura</strong>. A <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.1" target="_blank" rel="noopener noreferrer">regra da web, em inglês,<span class="sr-only"> (abre em nova aba)</span></a> diz que ler não altera nada no servidor. Por isso o navegador pode repetir, um robô pode seguir e o histórico pode guardar.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: ler não muda nada: Para, Use, Na página" tabindex="0"><table>
+<thead><tr><th scope="col">Para</th><th scope="col">Use</th><th scope="col">Na página</th></tr></thead>
+<tbody>
+<tr><td>ver uma lista, abrir, buscar</td><td><code>GET</code></td><td>link ou formulário de busca</td></tr>
+<tr><td>incluir, mudar, remover, enviar</td><td><code>POST</code></td><td>botão dentro de um formulário</td></tr>
+</tbody></table></div>
+<p>Pergunta para decidir: <strong>se um robô fizer isto mil vezes, alguém se prejudica?</strong> Se sim, é <code>POST</code>.</p>
+<h3 id="exemplo-completo-a-agenda">Exemplo completo: a agenda</h3>
+<p><strong>1. Ver o problema.</strong> Na agenda antiga, cada contato vinha assim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;li&gt;Ana &lt;a href=&quot;/remover?id=1&quot;&gt;Remover&lt;/a&gt;&lt;/li&gt;</code></pre></div>
+<p>No teste, um robô de poucas linhas lê a página e segue cada link. A agenda começa com três contatos e termina com <strong>zero</strong>.</p>
+<p><strong>2. Trocar o link por um botão.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;form method=&quot;post&quot; action=&quot;/remover&quot;&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;1&quot;&gt;
+  &lt;button&gt;Remover Ana&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p>O mesmo robô passa, e os três continuam lá. O botão diz o nome, e quem ouve a página sabe o que vai remover.</p>
+<p><strong>3. Recusar no servidor.</strong> Mudar a página não basta: alguém pode digitar o endereço. Com <code>GET</code>, <code>/remover</code> responde <strong>405</strong>, &quot;método não aceito&quot;.</p>
+<p><strong>4. Mandar de volta.</strong> Depois de incluir, o servidor não mostra a lista. Ele responde <strong>303</strong>, &quot;veja em /&quot;. O navegador abre a lista com <code>GET</code>. Se a pessoa apertar F5, só a leitura se repete. Sem isso, F5 inclui o contato de novo.</p>
+<h3 id="o-nome-que-virou-codigo">O nome que virou código</h3>
+<p>Outro ponto da agenda antiga: ela escrevia o nome direto na página. Num trecho nosso, o mesmo defeito fica assim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;li&gt;&lt;?= $pessoa-&gt;nome ?&gt;&lt;/li&gt;</code></pre></div>
+<p>Se alguém cadastra <code>&lt;b&gt;Ana&lt;/b&gt;</code>, a tela mostra <strong>Ana</strong> em negrito. Parece bobo. Mas, se dá para mandar uma etiqueta, dá para mandar um <code>&lt;script&gt;</code>, que roda no navegador de <strong>quem abre a lista</strong>. O nome dessa falha é <strong>XSS</strong>.</p>
+<p>A cura é trocar os caracteres especiais na hora de mostrar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;li&gt;&lt;?= htmlspecialchars($pessoa-&gt;nome) ?&gt;&lt;/li&gt;</code></pre></div>
+<p><code>&lt;b&gt;</code> vira <code>&amp;lt;b&amp;gt;</code>, e a tela mostra o texto como foi digitado.</p>
+<blockquote><p>Guarde o que a pessoa digitou. Troque os caracteres <strong>ao mostrar</strong>. O mesmo nome vai para a página, para uma planilha e para um e-mail, e cada lugar tem suas próprias regras.</p></blockquote>
+<h3 id="dois-ao-mesmo-tempo">Dois ao mesmo tempo</h3>
+<p>A agenda ficava num arquivo. Cada pedido lia tudo, mudava e gravava tudo. Veja o que acontece com dois pedidos juntos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Dois ao mesmo tempo: Pedido de Ana, Pedido de Bruno, No arquivo" tabindex="0"><table>
+<thead><tr><th scope="col">Pedido de Ana</th><th scope="col">Pedido de Bruno</th><th scope="col">No arquivo</th></tr></thead>
+<tbody>
+<tr><td>lê: vazio</td><td></td><td>vazio</td></tr>
+<tr><td></td><td>lê: vazio</td><td>vazio</td></tr>
+<tr><td>grava: Ana</td><td></td><td>Ana</td></tr>
+<tr><td></td><td>grava: Bruno</td><td><strong>Bruno</strong></td></tr>
+</tbody></table></div>
+<p>O contato de Ana sumiu, e as duas pessoas viram &quot;incluído com sucesso&quot;. Travar só a gravação não resolve, porque o erro nasceu na leitura. É preciso travar do começo ao fim, ou usar um banco de dados, que é feito para isso.</p>
+<p>Outro cuidado: o arquivo era lido com <code>unserialize</code>. O <a href="https://www.php.net/manual/en/function.unserialize.php" target="_blank" rel="noopener noreferrer">manual do PHP, em inglês,<span class="sr-only"> (abre em nova aba)</span></a> avisa para <strong>nunca</strong> usar essa função com dados que vêm de fora, porque eles podem fazer código rodar. Para trocar dados, use JSON.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Liste o que a página faz. Marque o que <strong>muda</strong> algo.</li>
+<li>O que muda vira formulário com <code>POST</code>.</li>
+<li>No servidor, recuse outro método com 405.</li>
+<li>Depois de mudar, responda 303 para uma página de leitura.</li>
+<li>Confira os dados no servidor, mesmo que o formulário já confira.</li>
+<li>Troque os caracteres especiais em tudo o que veio de uma pessoa.</li>
+</ol>
+<p>Com login, falta mais um passo: outro site pode ter um formulário que envia para o seu, usando a sessão aberta de quem visita. A proteção é um código secreto em cada formulário. O <a href="https://laravel.com/docs/12.x/csrf" target="_blank" rel="noopener noreferrer">Laravel<span class="sr-only"> (abre em nova aba)</span></a> e outras ferramentas já trazem isso, com o nome de <strong>proteção CSRF</strong>.</p>
+<h3 id="o-programa-inteiro-para-copiar">O programa inteiro, para copiar</h3>
+<p>Roda no Node 22 ou mais novo, sem instalar nada. Salve como <code>agenda.mjs</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>// Uma agenda em HTTP puro, escrita agora. &quot;antiga: true&quot; imita os enganos do exemplo da aula.
+import http from &quot;node:http&quot;;
+
+export const escapar = (t) =&gt; String(t).replaceAll(&quot;&amp;&quot;, &quot;&amp;amp;&quot;).replaceAll(&quot;&lt;&quot;, &quot;&amp;lt;&quot;).replaceAll(&quot;&gt;&quot;, &quot;&amp;gt;&quot;).replaceAll('&quot;', &quot;&amp;quot;&quot;).replaceAll(&quot;'&quot;, &quot;&amp;#039;&quot;);
+
+export function criarAgenda({ antiga = false } = {}) {
+  const contatos = new Map();
+  let proximo = 1;
+  const mostrar = antiga ? String : escapar;
+  const incluir = (nome) =&gt; { if (nome?.trim()) contatos.set(proximo++, nome.trim()); };
+  const linha = ([id, nome]) =&gt; antiga
+    ? `&lt;li&gt;${mostrar(nome)} &lt;a href=&quot;/remover?id=${id}&quot;&gt;Remover&lt;/a&gt;&lt;/li&gt;`
+    : `&lt;li&gt;${mostrar(nome)} &lt;form method=&quot;post&quot; action=&quot;/remover&quot;&gt;&lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;${id}&quot;&gt;&lt;button&gt;Remover ${mostrar(nome)}&lt;/button&gt;&lt;/form&gt;&lt;/li&gt;`;
+  const pagina = () =&gt; `&lt;!doctype html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Agenda&lt;/title&gt;&lt;h1&gt;Agenda&lt;/h1&gt;&lt;ul&gt;${[...contatos].map(linha).join(&quot;&quot;)}&lt;/ul&gt;&lt;form method=&quot;${antiga ? &quot;get&quot; : &quot;post&quot;}&quot; action=&quot;/incluir&quot;&gt;&lt;label&gt;Nome &lt;input name=&quot;nome&quot; required&gt;&lt;/label&gt; &lt;button&gt;Incluir&lt;/button&gt;&lt;/form&gt;&lt;/html&gt;`;
+
+  const servidor = http.createServer(async (pedido, resposta) =&gt; {
+    const url = new URL(pedido.url, &quot;http://localhost&quot;);
+    const responder = (codigo, texto = &quot;&quot;, cabecalhos = {}) =&gt; resposta.writeHead(codigo, { &quot;content-type&quot;: &quot;text/html; charset=utf-8&quot;, ...cabecalhos }).end(texto);
+    if (url.pathname === &quot;/&quot;) return pedido.method === &quot;GET&quot; ? responder(200, pagina()) : responder(405, &quot;&quot;, { allow: &quot;GET&quot; });
+    if (![&quot;/incluir&quot;, &quot;/remover&quot;].includes(url.pathname)) return responder(404, &quot;Não encontrei&quot;);
+    if (!antiga &amp;&amp; pedido.method !== &quot;POST&quot;) return responder(405, &quot;Use o botão da página&quot;, { allow: &quot;POST&quot; });
+    let corpo = &quot;&quot;;
+    for await (const parte of pedido) if ((corpo += parte).length &gt; 10_000) return responder(413, &quot;Grande demais&quot;, { connection: &quot;close&quot; });
+    const dados = antiga ? url.searchParams : new URLSearchParams(corpo);
+    if (url.pathname === &quot;/incluir&quot;) incluir(dados.get(&quot;nome&quot;));
+    else contatos.delete(Number(dados.get(&quot;id&quot;)));
+    return antiga ? responder(200, &quot;Feito&quot;) : responder(303, &quot;&quot;, { location: &quot;/&quot; });
+  });
+  return { servidor, contatos, incluir };
+}
+
+// node agenda.mjs [antiga]
+if (process.argv[1]?.endsWith(&quot;agenda.mjs&quot;)) {
+  const { servidor, incluir } = criarAgenda({ antiga: process.argv[2] === &quot;antiga&quot; });
+  [&quot;Ana&quot;, &quot;Bruno&quot;, &quot;Carla&quot;].forEach(incluir);
+  servidor.listen(3000, &quot;127.0.0.1&quot;, () =&gt; console.log(&quot;Abra http://localhost:3000 (Ctrl+C para parar)&quot;));
+}</code></pre></div>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Rode a versão antiga e abra <code>http://localhost:3000</code>. Cadastre <code>&lt;b&gt;seu nome&lt;/b&gt;</code> e veja o que aparece. Na pasta do arquivo, num terminal do Linux, do Mac ou no Git Bash:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>node agenda.mjs antiga</code></pre></div>
+<p>Depois pare com Ctrl+C, rode <code>node agenda.mjs</code>, que é a versão nova, e cadastre o mesmo nome.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Pense primeiro em quem recebe o pedido: ele lê ou muda alguma coisa?</p>
+<h3 id="exercicios-ler-ou-mudar">Ler ou mudar</h3>
+<h4 id="exercicios-1-get-ou-post">1. GET ou POST?</h4>
+<p><strong>Enunciado.</strong> Escolha o método de cada pedido: buscar um produto, sair da conta, baixar um relatório, curtir uma foto.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> GET, POST, GET, POST. Sair muda a sessão: com um link, qualquer página poderia desconectar você.</p>
+</div></details>
+<h4 id="exercicios-2-o-endereco-da-busca">2. O endereço da busca</h4>
+<p><strong>Enunciado.</strong> Por que o formulário de busca de um site deve usar <code>GET</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Porque só lê, e o endereço com a pergunta pode ser salvo e enviado a alguém.</p>
+</div></details>
+<h4 id="exercicios-3-a-senha-no-endereco">3. A senha no endereço</h4>
+<p><strong>Enunciado.</strong> Um formulário de login usa <code>GET</code>. Onde a senha vai parar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> No endereço. Fica no histórico do navegador e nos registros do servidor. Use <code>POST</code>, com HTTPS.</p>
+</div></details>
+<h3 id="exercicios-mostrar-o-que-a-pessoa-digitou">Mostrar o que a pessoa digitou</h3>
+<h4 id="exercicios-4-escape-na-mao">4. Escape na mão</h4>
+<p><strong>Enunciado.</strong> Como fica o texto <code>Pão &amp; &quot;Cia&quot; &lt;3</code> depois da troca dos caracteres especiais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> <code>Pão &amp;amp; &amp;quot;Cia&amp;quot; &amp;lt;3</code>. O <code>&amp;</code> é trocado primeiro. Se fosse por último, estragaria os outros.</p>
+</div></details>
+<h4 id="exercicios-5-duas-vezes">5. Duas vezes</h4>
+<p><strong>Enunciado.</strong> A tela mostra <code>Tom &amp;amp; Jerry</code>. O que aconteceu?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O texto foi trocado duas vezes: uma ao guardar e outra ao mostrar. Troque só ao mostrar.</p>
+</div></details>
+<h3 id="exercicios-quando-algo-da-errado">Quando algo dá errado</h3>
+<h4 id="exercicios-6-o-que-falta">6. O que falta?</h4>
+<p><strong>Enunciado.</strong> O servidor recebe <code>POST /remover</code> com um <code>id</code> que não existe.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Nada quebra: não há o que remover, e o resultado desejado, &quot;não estar lá&quot;, já vale. Voltar para a lista basta.</p>
+</div></details>
+<h4 id="exercicios-7-o-botao-certo">7. O botão certo</h4>
+<p><strong>Enunciado.</strong> Uma lista tem dez botões &quot;Remover&quot;. Qual o problema para quem usa leitor de tela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Fora da linha, os dez soam iguais. &quot;Remover Ana&quot; resolve.</p>
+</div></details>
+<h4 id="exercicios-8-quem-perdeu">8. Quem perdeu?</h4>
+<p><strong>Enunciado.</strong> Três pedidos leem o arquivo com 5 contatos, incluem um cada e gravam. Quantos ficam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> <strong>6</strong>: os 5 e o do último que gravou. Dois se perderam.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-cancelar-a-inscricao-sem-ninguem-pedir">1. Cancelar a inscrição sem ninguém pedir</h3>
+<p>Uma loja manda ofertas por e-mail. No fim da mensagem há um link: &quot;cancelar inscrição&quot;. Um dia, centenas de pessoas saem da lista na mesma hora, e nenhuma delas clicou.</p>
+<p>Programas que filtram mensagens indesejadas abrem os endereços do e-mail para conferir se são perigosos. A RFC 8058, um padrão da internet, foi escrita por causa disso. Nela, o programa de e-mail cancela com um <code>POST</code>, e abrir o endereço não cancela nada. Na sua página, faça o mesmo: o link abre uma tela, e o botão dela cancela.</p>
+<p><strong>Fonte:</strong> <a href="https://www.rfc-editor.org/rfc/rfc8058.html" target="_blank" rel="noopener noreferrer">RFC 8058, cancelar a inscrição com um clique, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-trocar-o-get-por-post-nao-e-o-fim">2. Trocar o <code>GET</code> por <code>POST</code> não é o fim</h3>
+<p>Um site muda o e-mail da conta com um formulário <code>POST</code>. Parece seguro. Só que outra página, em outro site, pode ter um formulário escondido que envia para o mesmo endereço, e o navegador de quem está com a conta aberta manda a sessão junto.</p>
+<p>A documentação do Laravel mostra esse ataque e a defesa: um código secreto por sessão, que vai dentro de cada formulário. O outro site não conhece o código, e o pedido é recusado. Na tela, basta a linha <code>@csrf</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://laravel.com/docs/12.x/csrf" target="_blank" rel="noopener noreferrer">Laravel, proteção CSRF, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-reserva-que-se-confirmou-sozinha">3. A reserva que se confirmou sozinha</h3>
+<p><strong>Exemplo nosso.</strong> Um salão de festas manda por mensagem o link &quot;confirmar reserva&quot;. O aplicativo de mensagens abre o link para montar a prévia, com título e imagem. A reserva fica confirmada antes de a pessoa ler.</p>
+<p>O conserto tem duas partes. O link abre uma página que mostra o dia e a hora e não muda nada. Nela, o botão &quot;Confirmar o salão no sábado, 10h&quot; envia um <code>POST</code>. E, se a pessoa apertar duas vezes, a segunda encontra a reserva já confirmada e não faz outra.</p>
+          </section>
+
+          <p class="atualizado">Capítulos 1 e 2: Conteúdo criado a partir do trabalho da disciplina de Linguagem de Programação I do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulos 3 e 4: Conteúdo criado a partir do estudo da disciplina de Linguagem de Programação II do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/linguagem-de-programacao/o-objeto-que-sabe-dizer-nao"><span>Próximo:</span> O objeto que sabe dizer não</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

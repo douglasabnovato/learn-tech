@@ -254,7 +254,7 @@ a {
 
 /* No celular, a última parte repetiria o título logo abaixo. */
 @media (max-width: 30rem) {
-  .migalhas li:nth-child(3):has(> [aria-current="page"]) {
+  .migalhas li:nth-child(n + 3):has(> [aria-current="page"]) {
     display: none;
   }
 }
@@ -338,6 +338,26 @@ a {
 .faixa__resumo {
   margin: 0 0 1rem;
   font-size: 1.15rem;
+}
+
+/* O que não pode esperar a leitura, como o número para ligar: o link tem 44 px de altura para o dedo. */
+.faixa__aviso {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid currentColor;
+  border-radius: 0.75rem;
+  background: var(--fundo);
+}
+
+.faixa__aviso p {
+  margin: 0;
+}
+
+.faixa__aviso a[href^="tel:"] {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 2.75rem;
 }
 
 .faixa__meta,
@@ -620,8 +640,60 @@ a {
   font-size: 0.95rem;
 }
 
+/* O que o programa mostra na tela: sem o botão "Copiar". */
+.guia-corpo .guia-tela {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--linha);
+  background: none;
+}
+
+.guia-tela samp {
+  font: 0.95rem var(--mono);
+}
+
+/* A caixa de um diagrama de classes: nome, campos e métodos. */
+.guia-corpo .guia-classe {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  border: 2px solid var(--linha);
+}
+
+.guia-corpo .guia-classe > * {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  list-style: none;
+}
+
+.guia-corpo .guia-classe > p {
+  text-align: center;
+}
+
+.guia-classe > * + * {
+  border-top: 2px solid var(--linha);
+}
+
+.guia-aviso {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--fio);
+  border-radius: 0.6rem;
+  background: var(--caixa);
+}
+
+/* De onde vem a disciplina, no fim da lista de capítulos. */
+.origem {
+  max-width: 72rem;
+  margin: 2rem auto 0;
+  padding: 0 var(--lado);
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
 /* A sombra só aparece do lado que ainda tem coluna escondida. */
 .guia-tabela {
+  /* O aviso "(abre em nova aba)" tem posição própria: sem isto, ele sai da tabela e alarga a página. */
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--fio);
   border-radius: 0.6rem;
@@ -646,11 +718,21 @@ a {
   vertical-align: top;
 }
 
+/* A palavra de código com hífen ou colchete não parte. */
+.guia-tabela .guia-inteiro {
+  white-space: nowrap;
+}
+
+/* O nome dentro da célula fica inteiro: a tabela já rola por dentro quando não cabe. */
+.guia-tabela code {
+  overflow-wrap: normal;
+}
+
 .guia-tabela th {
   background: var(--caixa);
 }
 
-.guia-tabela tbody tr:last-child td {
+.guia-tabela tbody tr:last-child :is(th, td) {
   border-bottom: 0;
 }
 

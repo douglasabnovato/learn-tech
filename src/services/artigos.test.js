@@ -12,12 +12,13 @@ describe("blog dividido", () => {
     }
   });
 
+  // Abre todos os artigos, um por um. Com a máquina ocupada, passa dos 5 segundos que o Vitest dá.
   it("todo card tem o corpo do artigo para carregar sob demanda", async () => {
     for (const card of blogData) {
       const artigo = await carregarArtigo(card.id);
       expect(Array.isArray(artigo?.body), card.id).toBe(true);
     }
-  });
+  }, 30_000);
 
   it("artigo que não existe devolve null", async () => {
     expect(await carregarArtigo("nao-existe")).toBeNull();

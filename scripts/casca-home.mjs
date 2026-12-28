@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gravarCascas } from "./cascas-das-paginas.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -93,4 +94,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const faltas = faltasNoDist(final, folhas.join("\n"));
   if (faltas.length) throw new Error(`casca-home: o dist/ não fecha com a casca: ${faltas.join("; ")}`);
   console.log(`casca-home: hero no dist/index.html (${(casca.length / 1024).toFixed(1)} kB)`);
+  await gravarCascas({ raiz: RAIZ, build });
 }

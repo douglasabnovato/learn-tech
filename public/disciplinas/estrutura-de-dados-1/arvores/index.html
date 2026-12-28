@@ -1,0 +1,768 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Árvores | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Nós com vários filhos, os quatro percursos e a árvore de busca, que descarta um lado a cada comparação." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/arvores" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Árvores | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Nós com vários filhos, os quatro percursos e a árvore de busca, que descarta um lado a cada comparação." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/arvores" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Árvores</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 8 de 11</p>
+        <h1>Árvores</h1>
+        <p class="faixa__resumo">Nós com vários filhos, os quatro percursos e a árvore de busca, que descarta um lado a cada comparação.</p>
+        <p class="faixa__meta"><span>24 min de leitura</span> <span>22 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/arvores">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#pesquisa-sequencial-e-pesquisa-binaria">Pesquisa sequencial e pesquisa binária</a></li>
+                  <li class="guia-sumario__n3"><a href="#definicoes">Definições</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-binaria">Árvore binária</a></li>
+                  <li class="guia-sumario__n3"><a href="#percursos">Percursos</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-molde-da-recursao">O molde da recursão</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-binaria-de-busca">Árvore binária de busca</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvores-gerais">Árvores gerais</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-de-expressao">Árvore de expressão</a></li>
+                  <li class="guia-sumario__n3"><a href="#na-biblioteca-do-c">Na biblioteca do C++</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-binaria">Árvore binária</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-verdadeiro-ou-falso">1. Verdadeiro ou falso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-que-percurso-e-este">2. Que percurso é este?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quanto-falta-para-encher">3. Quanto falta para encher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quantos-nos-ha-em-cada-nivel">4. Quantos nós há em cada nível</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-caminho-mais-pesado">5. O caminho mais pesado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-uma-e-o-espelho-da-outra">6. Uma é o espelho da outra?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-descobrir-o-que-a-funcao-devolve">7. Descobrir o que a função devolve</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-trocar-a-fila-por-uma-pilha">8. Trocar a fila por uma pilha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-ler-uma-arvore-guardada-num-vetor">9. Ler uma árvore guardada num vetor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-binaria-de-busca">Árvore binária de busca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-ordens-que-dao-a-mesma-arvore">10. Ordens que dão a mesma árvore</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-a-busca-impossivel">11. A busca impossível</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-valor-que-desequilibra">12. O valor que desequilibra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-dois-jeitos-de-remover-a-raiz">13. Dois jeitos de remover a raiz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-quantos-sao-menores">14. Quantos são menores?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-o-preco-mais-perto">15. O preço mais perto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-juntar-duas-arvores">16. Juntar duas árvores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-17-quando-ha-valores-repetidos">17. Quando há valores repetidos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-18-arvore-ou-vetor-em-ordem">18. Árvore ou vetor em ordem?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvores-gerais-e-de-expressao">Árvores gerais e de expressão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-19-ida-e-volta">19. Ida e volta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-20-folhas-e-grau">20. Folhas e grau</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-21-da-conta-para-a-arvore">21. Da conta para a árvore</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-22-so-os-parenteses-que-fazem-falta">22. Só os parênteses que fazem falta</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-pagina-que-voce-esta-lendo">1. A página que você está lendo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-dicionario-em-ordem-em-java">2. Um dicionário em ordem, em Java</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-indice-de-um-banco-de-dados">3. O índice de um banco de dados</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Numa lista, cada nó aponta para um. Numa <strong>árvore</strong>, um nó pode apontar para vários.</li>
+<li>Quase toda função de árvore é recursiva: resolva os filhos e junte com o nó.</li>
+<li>Na <strong>árvore binária de busca</strong>, cada comparação descarta um lado inteiro.</li>
+<li>Isso só é rápido se a árvore for <strong>baixa</strong>. Inserir em ordem crescente a transforma numa lista.</li>
+</ul>
+<h3 id="pesquisa-sequencial-e-pesquisa-binaria">Pesquisa sequencial e pesquisa binária</h3>
+<p>Procurar num vetor qualquer é olhar um por um: O(n). Num vetor em ordem, a pesquisa binária do <a href="/disciplinas/estrutura-de-dados-1/recursividade">capítulo 2</a> corta a metade a cada olhada: O(log n).</p>
+<p>Mas manter o vetor em ordem custa caro. Inserir no meio empurra os outros: O(n). A árvore de busca tenta ficar com os dois: procurar depressa <strong>e</strong> inserir sem empurrar ninguém.</p>
+<h3 id="definicoes">Definições</h3>
+<p>Vamos usar esta árvore:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        50
+       /  \
+     30    70
+    /  \     \
+  20    40    80</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Definições: Palavra, Significado, No exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">Significado</th><th scope="col">No exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Raiz</strong></td><td>o nó que não tem pai</td><td>50</td></tr>
+<tr><td><strong>Pai</strong> e <strong>filho</strong></td><td>os dois lados de uma seta</td><td>30 é pai de 20</td></tr>
+<tr><td><strong>Folha</strong></td><td>nó sem filhos</td><td>20, 40, 80</td></tr>
+<tr><td><strong>Grau</strong> de um nó</td><td>quantos filhos ele tem</td><td>30 tem grau 2, e 70, grau 1</td></tr>
+<tr><td><strong>Grau da árvore</strong></td><td>o maior grau entre os nós</td><td>2</td></tr>
+<tr><td><strong>Nível</strong></td><td>quantas setas da raiz até o nó</td><td>50 está no nível 0, e 40, no 2</td></tr>
+<tr><td><strong>Altura</strong> de um nó</td><td>quantas setas até a folha mais distante abaixo dele</td><td>30 tem altura 1</td></tr>
+<tr><td><strong>Altura da árvore</strong></td><td>a altura da raiz</td><td>2</td></tr>
+<tr><td><strong>Subárvore</strong></td><td>um nó com tudo o que está abaixo dele</td><td>30, 20 e 40</td></tr>
+</tbody></table></div>
+<p>Por convenção, a árvore <strong>vazia</strong> tem altura <strong>−1</strong>. Assim, a conta &quot;1 + a maior altura dos filhos&quot; dá 0 para uma folha, sem caso especial.</p>
+<p>Há livros que começam os níveis em 1. Confira a convenção antes de comparar respostas.</p>
+<h3 id="arvore-binaria">Árvore binária</h3>
+<p>Cada nó tem no máximo dois filhos, e eles têm <strong>lado</strong>: um filho só à esquerda é diferente de um filho só à direita.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Árvore binária: Forma, Regra" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">Regra</th></tr></thead>
+<tbody>
+<tr><td><strong>Estritamente binária</strong></td><td>todo nó tem 0 ou 2 filhos</td></tr>
+<tr><td><strong>Cheia</strong></td><td>todos os níveis estão completos</td></tr>
+<tr><td><strong>Completa</strong></td><td>só o último nível pode não estar completo, e ele é preenchido da esquerda para a direita</td></tr>
+</tbody></table></div>
+<p>Numa árvore cheia, o nível i tem 2ⁱ nós. No total, são 2^(h+1) − 1. Com altura 2: 1 + 2 + 4 = 7.</p>
+<p>Os nomes mudam de um livro para outro. O que aqui é &quot;cheia&quot; pode aparecer como &quot;perfeita&quot;.</p>
+<h4 id="representacao">Representação</h4>
+<p><strong>Num vetor:</strong> cada casa guarda o valor e as <strong>posições</strong> dos dois filhos, com −1 para &quot;não tem&quot;.</p>
+<p><strong>Encadeada:</strong> cada nó guarda o valor e dois ponteiros. É a forma mais comum:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>struct No {
+    int valor;
+    std::unique_ptr&lt;No&gt; esq;
+    std::unique_ptr&lt;No&gt; dir;
+};</code></pre></div>
+<h3 id="percursos">Percursos</h3>
+<p>Numa lista, só há um caminho natural. Numa árvore, é preciso escolher <strong>quando</strong> visitar o nó:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Percursos: Percurso, Ordem, No exemplo, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Percurso</th><th scope="col">Ordem</th><th scope="col">No exemplo</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td><strong>Pré-ordem</strong></td><td>nó, esquerda, direita</td><td>50, 30, 20, 40, 70, 80</td><td>copiar a árvore</td></tr>
+<tr><td><strong>Em ordem</strong></td><td>esquerda, nó, direita</td><td>20, 30, 40, 50, 70, 80</td><td>listar em ordem crescente</td></tr>
+<tr><td><strong>Pós-ordem</strong></td><td>esquerda, direita, nó</td><td>20, 40, 30, 80, 70, 50</td><td>apagar a árvore</td></tr>
+<tr><td><strong>Em largura</strong></td><td>nível por nível</td><td>50, 30, 70, 20, 40, 80</td><td>achar o nó mais perto da raiz</td></tr>
+</tbody></table></div>
+<p>Os três primeiros vão fundo antes de ir para o lado. Usam uma <strong>pilha</strong>, que costuma ser a de chamadas. O último usa uma <strong>fila</strong>: sai um nó, entram os filhos dele. São as duas estruturas do <a href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas">capítulo 7</a>.</p>
+<p>Todos custam O(n), porque passam uma vez por cada nó.</p>
+<p><strong>Por que pós-ordem para apagar?</strong> Se o pai sumir primeiro, perdemos o endereço dos filhos.</p>
+<h3 id="o-molde-da-recursao">O molde da recursão</h3>
+<p>A maioria das funções do capítulo cabe neste molde:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int contar(const No* p) {
+    if (p == nullptr) return 0;                    // árvore vazia
+    return 1 + contar(p-&gt;esq.get()) + contar(p-&gt;dir.get());
+}</code></pre></div>
+<p>Para a altura, troque a soma pelo maior dos dois lados e o 0 por −1.</p>
+<p><strong>O limite:</strong> a pilha de chamadas chega à altura da árvore. Numa árvore que virou uma lista muito longa, ela pode estourar, até na hora de apagar os nós.</p>
+<h3 id="arvore-binaria-de-busca">Árvore binária de busca</h3>
+<p><strong>Regra:</strong> à esquerda de um nó, <strong>todos</strong> são menores que ele. À direita, <strong>todos</strong> são maiores.</p>
+<p>Repare no &quot;todos&quot;. Não basta olhar os filhos: a cena &quot;Erro: conferir só os filhos&quot;, da <a href="/laboratorio/arvores">demonstração</a>, mostra uma árvore errada em que cada pai combina com os próprios filhos.</p>
+<p><strong>E os repetidos?</strong> O material aceita valores iguais à direita. A nossa versão os recusa, o que deixa as contas mais simples.</p>
+<h4 id="buscar">Buscar</h4>
+<p>Compare com o nó. Igual: achou. Menor: esquerda. Maior: direita. Sem nó: não está.</p>
+<p>Numa árvore binária qualquer, seria preciso olhar os dois lados.</p>
+<h4 id="inserir">Inserir</h4>
+<p>Faça a busca. O lugar onde ela termina sem achar é o lugar do nó novo. Ele entra sempre como <strong>folha</strong>.</p>
+<h4 id="remover">Remover</h4>
+<p>São três casos:</p>
+<ol>
+<li><strong>Folha:</strong> é só tirar.</li>
+<li><strong>Um filho:</strong> ele sobe para o lugar do pai.</li>
+<li><strong>Dois filhos:</strong> troque o valor pelo do <strong>menor da direita</strong> e remova esse menor. Ele não tem filho à esquerda e, por isso, cai no caso 1 ou 2.</li>
+</ol>
+<p>O maior da esquerda também serviria.</p>
+<h4 id="quanto-custa">Quanto custa</h4>
+<p>As três operações descem um caminho: custam O(altura). E a altura depende da <strong>ordem de inserção</strong>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa: Mesmos valores, outra ordem, Altura" tabindex="0"><table>
+<thead><tr><th scope="col">Mesmos valores, outra ordem</th><th scope="col">Altura</th></tr></thead>
+<tbody>
+<tr><td>30, 10, 40, 20, 50</td><td>2</td></tr>
+<tr><td>10, 20, 30, 40, 50</td><td>4</td></tr>
+</tbody></table></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa: Quantidade de nós, Menor altura, Maior altura" tabindex="0"><table>
+<thead><tr><th scope="col">Quantidade de nós</th><th scope="col">Menor altura</th><th scope="col">Maior altura</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>2</td><td>6</td></tr>
+<tr><td>1.000</td><td>9</td><td>999</td></tr>
+<tr><td>1.000.000</td><td>19</td><td>999.999</td></tr>
+</tbody></table></div>
+<p>No melhor caso, O(log n). No pior, O(n): a árvore virou uma lista.</p>
+<h4 id="arvores-que-se-equilibram">Árvores que se equilibram</h4>
+<p>Uma árvore <strong>AVL</strong> exige que, em todo nó, as alturas dos dois lados difiram no máximo em 1. Com essa regra, a altura fica O(log n). O trabalho é consertar a árvore a cada inserção e remoção, o que não faz parte deste capítulo.</p>
+<h3 id="arvores-gerais">Árvores gerais</h3>
+<p>Na árvore binária, cada nó tem até dois filhos. Numa <strong>árvore geral</strong>, tem quantos precisar. É o caso das pastas do computador:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>A   (pasta principal)
+├── B
+│   ├── E
+│   └── F
+├── C
+│   └── G
+└── D</code></pre></div>
+<p>O A tem grau 3, e a altura é 2. Nenhum filho é &quot;o da esquerda&quot;: eles só têm uma ordem, o primeiro, o segundo, o terceiro.</p>
+<h4 id="como-guardar">Como guardar</h4>
+<p>Dar a cada nó um ponteiro por filho possível desperdiça memória: quase todos ficariam vazios. A saída usa só <strong>dois</strong> ponteiros por nó:</p>
+<ul>
+<li>um para o <strong>primeiro filho</strong>;</li>
+<li>outro para o <strong>próximo irmão</strong>.</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: Como guardar: Nó, Primeiro filho, Próximo irmão" tabindex="0"><table>
+<thead><tr><th scope="col">Nó</th><th scope="col">Primeiro filho</th><th scope="col">Próximo irmão</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>B</td><td>não tem</td></tr>
+<tr><td>B</td><td>E</td><td>C</td></tr>
+<tr><td>C</td><td>G</td><td>D</td></tr>
+<tr><td>D</td><td>não tem</td><td>não tem</td></tr>
+<tr><td>E</td><td>não tem</td><td>F</td></tr>
+<tr><td>F</td><td>não tem</td><td>não tem</td></tr>
+<tr><td>G</td><td>não tem</td><td>não tem</td></tr>
+</tbody></table></div>
+<p>Para visitar os filhos de um nó, vá ao primeiro e siga de irmão em irmão. É uma lista encadeada.</p>
+<h4 id="e-uma-arvore-binaria">É uma árvore binária</h4>
+<p>Dois ponteiros por nó é o que uma árvore binária tem. Ponha o primeiro filho à esquerda e o próximo irmão à direita:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        A
+       /
+      B
+     / \
+    E   C
+     \  / \
+     F G   D</code></pre></div>
+<p>O desenho muda, mas a informação é a mesma, e dá para voltar. Repare que a raiz nunca tem nada à direita: ela não tem irmãos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: É uma árvore binária: Na árvore geral, Na binária que a guarda" tabindex="0"><table>
+<thead><tr><th scope="col">Na árvore geral</th><th scope="col">Na binária que a guarda</th></tr></thead>
+<tbody>
+<tr><td>ser folha</td><td>não ter nada <strong>à esquerda</strong></td></tr>
+<tr><td>altura 2</td><td>altura 3: descer para a direita não é descer de nível</td></tr>
+<tr><td>pré-ordem: A, B, E, F, C, G, D</td><td>pré-ordem: a mesma</td></tr>
+<tr><td>pós-ordem: E, F, B, G, C, D, A</td><td><strong>em ordem</strong>: a mesma</td></tr>
+</tbody></table></div>
+<p>A altura da árvore geral precisa de outra conta. Só a esquerda soma 1:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int alturaGeral(const NoGeral* p) {
+    if (p == nullptr) return -1;
+    return std::max(1 + alturaGeral(p-&gt;filho.get()), alturaGeral(p-&gt;irmao.get()));
+}</code></pre></div>
+<h3 id="arvore-de-expressao">Árvore de expressão</h3>
+<p>Uma conta também é uma árvore. Os números são as folhas, e cada operação tem dois filhos, que são os lados dela. Esta é a árvore de (5 − 3) × (4 + 2):</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        *
+      /   \
+     -     +
+    / \   / \
+   5   3 4   2</code></pre></div>
+<p>Não há parênteses no desenho. Eles dizem o que se calcula primeiro, e a árvore já mostra isso: o que está <strong>mais embaixo</strong> vem antes.</p>
+<h4 id="calcular">Calcular</h4>
+<p>Para fazer a conta de um nó, é preciso ter os dois lados prontos. É uma <strong>pós-ordem</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int calcular(const NoConta* p) {
+    if (p-&gt;esq == nullptr) return p-&gt;numero;       // folha
+    int a = calcular(p-&gt;esq.get());
+    int b = calcular(p-&gt;dir.get());
+    return aplicar(p-&gt;operacao, a, b);
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Calcular: Passo, Nó, Conta" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">Nó</th><th scope="col">Conta</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>−</td><td>5 − 3 = 2</td></tr>
+<tr><td>2</td><td>+</td><td>4 + 2 = 6</td></tr>
+<tr><td>3</td><td>×</td><td>2 × 6 = 12</td></tr>
+</tbody></table></div>
+<h4 id="os-percursos-escrevem-a-conta">Os percursos escrevem a conta</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os percursos escrevem a conta: Percurso, Resultado" tabindex="0"><table>
+<thead><tr><th scope="col">Percurso</th><th scope="col">Resultado</th></tr></thead>
+<tbody>
+<tr><td>Pré-ordem</td><td><code>* - 5 3 + 4 2</code></td></tr>
+<tr><td>Em ordem</td><td><code>5 - 3 * 4 + 2</code></td></tr>
+<tr><td>Pós-ordem</td><td><code>5 3 - 4 2 + *</code></td></tr>
+</tbody></table></div>
+<p>A pré-ordem e a pós-ordem guardam a conta inteira, sem parênteses. A &quot;em ordem&quot; <strong>perde</strong> informação: 5 − 3 × 4 + 2 dá −5, e não 12. Para escrevê-la do jeito comum, é preciso pôr os parênteses de volta.</p>
+<h4 id="montar-a-arvore">Montar a árvore</h4>
+<p>Leia a forma da pós-ordem da esquerda para a direita, com uma pilha <strong>de árvores</strong>:</p>
+<ol>
+<li>número: empilhe uma folha;</li>
+<li>operação: desempilhe duas árvores e junte as duas sob a operação;</li>
+<li>no fim, a única árvore da pilha é a conta.</li>
+</ol>
+<p><strong>Cuidado com a ordem.</strong> A primeira que sai da pilha é o lado <strong>direito</strong>.</p>
+<p><strong>Para que montar a árvore, se a pilha já calcula?</strong> Porque a árvore fica. Dá para calcular de novo com outros valores, simplificar ou traduzir. É o que um compilador faz com as contas de um programa.</p>
+<h3 id="na-biblioteca-do-c">Na biblioteca do C++</h3>
+<p><code>std::set</code> e <code>std::map</code> guardam as chaves em ordem e garantem O(log n) para buscar, inserir e remover. Em geral, por dentro, são árvores que se equilibram.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>A pré-ordem de uma árvore de busca começa com 40. O que isso diz sobre o 40?</li>
+<li>Numa árvore cheia de altura 3, quantos nós há? E quantas folhas?</li>
+<li>Onde está o menor valor de uma árvore de busca?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Ele é a raiz: a pré-ordem visita o nó antes de tudo.</li>
+<li>2⁴ − 1 = 15 nós, e 2³ = 8 folhas.</li>
+<li>Descendo sempre para a esquerda, até não dar mais. Pode não ser uma folha, porque ainda pode ter um filho à direita.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Os exercícios 1, 2 e 4 a 8 usam a <strong>árvore M</strong>, que não é de busca:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>           12
+         /    \
+        7      20
+       / \       \
+      9   2       5
+         /
+        15</code></pre></div>
+<h3 id="exercicios-arvore-binaria">Árvore binária</h3>
+<h4 id="exercicios-1-verdadeiro-ou-falso">1. Verdadeiro ou falso</h4>
+<p><strong>Enunciado.</strong> Sobre a árvore M: (a) o 2 é folha; (b) o 20 tem grau 1; (c) o 15 está no nível 3; (d) a subárvore do 7 tem 4 nós; (e) o 20 tem altura 2.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a) Falso.</strong> O 2 tem um filho, o 15. As folhas são 9, 15 e 5.</li>
+<li><strong>(b) Verdadeiro.</strong> O único filho é o 5.</li>
+<li><strong>(c) Verdadeiro.</strong> São três setas: 12 → 7 → 2 → 15.</li>
+<li><strong>(d) Verdadeiro.</strong> São o 7, o 9, o 2 e o 15.</li>
+<li><strong>(e) Falso.</strong> Do 20 até a folha mais distante abaixo dele há uma seta. A altura é 1.</li>
+</ul>
+<p><strong>Não confunda:</strong> o nível se conta da raiz para baixo, e a altura, do nó até a folha mais distante.</p>
+</div></details>
+<h4 id="exercicios-2-que-percurso-e-este">2. Que percurso é este?</h4>
+<p><strong>Enunciado.</strong> Três programas percorreram a árvore M. Diga qual percurso cada um usou.</p>
+<ul>
+<li>(a) 9, 7, 15, 2, 12, 20, 5</li>
+<li>(b) 12, 7, 20, 9, 2, 5, 15</li>
+<li>(c) 9, 15, 2, 7, 5, 20, 12</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Procure a raiz, o 12:</p>
+<ul>
+<li><strong>(c)</strong> Ela está no fim: é <strong>pós-ordem</strong>.</li>
+<li><strong>(b)</strong> Ela está no começo. Pode ser pré-ordem ou em largura. O segundo é o 7, nos dois casos. O terceiro decide: na pré-ordem viria o 9, filho do 7. Veio o 20, do mesmo nível: é <strong>em largura</strong>.</li>
+<li><strong>(a)</strong> Ela está no meio, com 9, 7, 15 e 2 antes e 20 e 5 depois. São exatamente os dois lados dela: é <strong>em ordem</strong>.</li>
+</ul>
+<p><strong>Resposta:</strong> em ordem, em largura e pós-ordem.</p>
+</div></details>
+<h4 id="exercicios-3-quanto-falta-para-encher">3. Quanto falta para encher</h4>
+<p><strong>Enunciado.</strong> Uma árvore <strong>completa</strong> tem 25 nós. Qual é a altura? Quantos nós faltam para ela ficar cheia? Quantas folhas ela tem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>Altura.</strong> Com altura 3 cabem 15 nós, e com altura 4, 31. Então a altura é <strong>4</strong>.</li>
+<li><strong>Faltam</strong> 31 − 25 = <strong>6</strong>.</li>
+<li><strong>Folhas.</strong> O último nível tem 25 − 15 = 10 nós, todos folhas. Eles têm 5 pais entre os 8 nós do nível 3. Os outros 3 desse nível também são folhas: 10 + 3 = <strong>13</strong>.</li>
+</ul>
+<p><strong>Cuidado.</strong> As folhas de uma árvore completa podem estar em dois níveis, e não só no último.</p>
+</div></details>
+<h4 id="exercicios-4-quantos-nos-ha-em-cada-nivel">4. Quantos nós há em cada nível</h4>
+<p><strong>Enunciado.</strong> Conte os nós do nível k, sem descer abaixo dele.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Em vez de levar o nível do nó, leve <strong>quanto falta</strong> para chegar:</p>
+<ul>
+<li>árvore vazia: 0;</li>
+<li>falta 0: este nó é do nível pedido, conte 1 e não desça;</li>
+<li>senão, some os dois lados, com um a menos.</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Quantos nós há em cada nível: k, 0, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><th scope="col">k</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><td>Árvore M</td><td>1</td><td>2</td><td>3</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<p>A soma da linha é 7, o total de nós.</p>
+<p><strong>Resposta:</strong> função <code>quantosNoNivel</code>.</p>
+</div></details>
+<h4 id="exercicios-5-o-caminho-mais-pesado">5. O caminho mais pesado</h4>
+<p><strong>Enunciado.</strong> Some os valores no caminho da raiz até cada folha. Qual é a maior soma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Na árvore M há três caminhos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 5. O caminho mais pesado: Folha, Caminho, Soma" tabindex="0"><table>
+<thead><tr><th scope="col">Folha</th><th scope="col">Caminho</th><th scope="col">Soma</th></tr></thead>
+<tbody>
+<tr><td>9</td><td>12, 7, 9</td><td>28</td></tr>
+<tr><td>15</td><td>12, 7, 2, 15</td><td>36</td></tr>
+<tr><td>5</td><td>12, 20, 5</td><td>37</td></tr>
+</tbody></table></div>
+<p>A resposta é <strong>37</strong>. O caminho mais longo não é o mais pesado.</p>
+<p><strong>A armadilha.</strong> O molde do resumo pede &quot;o maior dos dois lados&quot;, com 0 para o lado vazio. Mas o caminho precisa terminar numa <strong>folha</strong>. Se o 5 valesse −5, a conta do 20 escolheria o lado vazio e daria 20, a soma de um caminho que para no meio. O certo é 15. Com um filho só, siga por ele, sem comparar.</p>
+<p><strong>Árvore vazia:</strong> não há caminho, e a função recusa.</p>
+<p><strong>Resposta:</strong> função <code>caminhoMaisPesado</code>.</p>
+</div></details>
+<h4 id="exercicios-6-uma-e-o-espelho-da-outra">6. Uma é o espelho da outra?</h4>
+<p><strong>Enunciado.</strong> Diga se uma árvore é a imagem da outra num espelho: o que está à esquerda numa está à direita na outra.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Desça nas duas ao mesmo tempo, em sentidos contrários:</p>
+<ul>
+<li>as duas vazias: sim;</li>
+<li>só uma vazia: não;</li>
+<li>senão, os valores precisam ser iguais, a <strong>esquerda</strong> de uma precisa ser espelho da <strong>direita</strong> da outra, e vice-versa.</li>
+</ul>
+<p><strong>Exemplo.</strong> Na árvore M, em ordem, sai 9, 7, 15, 2, 12, 20, 5. No espelho dela, sai 5, 20, 12, 2, 15, 7, 9: a lista ao contrário.</p>
+<p><strong>Basta comparar as duas listas?</strong> Não. Árvores de formas diferentes podem dar a mesma lista em ordem.</p>
+<p><strong>Custo:</strong> O(n). Ela para no primeiro lugar diferente.</p>
+<p><strong>Resposta:</strong> função <code>saoEspelho</code>.</p>
+</div></details>
+<h4 id="exercicios-7-descobrir-o-que-a-funcao-devolve">7. Descobrir o que a função devolve</h4>
+<p><strong>Enunciado.</strong> Um colega escreveu esta função e chamou de <code>altura</code>. O que ela devolve para a árvore M? O nome está certo?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int altura(const No* p) {
+    if (p == nullptr) return 0;
+    int e = altura(p-&gt;esq.get());
+    int d = altura(p-&gt;dir.get());
+    return e &gt; d ? e + 1 : d + 1;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Das folhas para cima: 9 e 15 devolvem 1; o 2 devolve 2; o 7, 3; o 5, 1; o 20, 2. A raiz devolve <strong>4</strong>.</p>
+<p>A altura da árvore M é 3. A função conta <strong>níveis</strong>, e não setas: dá sempre 1 a mais que a nossa altura.</p>
+<p><strong>Está errada?</strong> Depende da convenção. Há livros que contam assim. O erro é misturar as duas no mesmo programa. O conserto é devolver −1 para a árvore vazia, ou trocar o nome para <code>niveis</code>.</p>
+</div></details>
+<h4 id="exercicios-8-trocar-a-fila-por-uma-pilha">8. Trocar a fila por uma pilha</h4>
+<p><strong>Enunciado.</strong> No percurso em largura, alguém usou uma pilha no lugar da fila, sem mudar mais nada: tira um nó, visita, coloca o filho da esquerda e depois o da direita. Em que ordem a árvore M é visitada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Trocar a fila por uma pilha: Sai, Pilha depois (topo à direita)" tabindex="0"><table>
+<thead><tr><th scope="col">Sai</th><th scope="col">Pilha depois (topo à direita)</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>7, 20</td></tr>
+<tr><td>20</td><td>7, 5</td></tr>
+<tr><td>5</td><td>7</td></tr>
+<tr><td>7</td><td>9, 2</td></tr>
+<tr><td>2</td><td>9, 15</td></tr>
+<tr><td>15</td><td>9</td></tr>
+<tr><td>9</td><td>vazia</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 12, 20, 5, 7, 2, 15, 9. Não é mais nível por nível: a pilha vai fundo antes de ir para o lado. É a pré-ordem com os lados trocados, porque o último que entrou, o da direita, sai primeiro.</p>
+<p><strong>Para ter a pré-ordem comum</strong>, coloque a direita antes da esquerda. É o que faz <code>preOrdemComPilha</code>.</p>
+</div></details>
+<h4 id="exercicios-9-ler-uma-arvore-guardada-num-vetor">9. Ler uma árvore guardada num vetor</h4>
+<p><strong>Enunciado.</strong> Cada casa guarda o valor e as posições dos filhos, com −1 para &quot;não tem&quot;. Descubra a raiz e desenhe a árvore.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Ler uma árvore guardada num vetor: Casa, 0, 1, 2, 3" tabindex="0"><table>
+<thead><tr><th scope="col">Casa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+<tbody>
+<tr><td>Valor</td><td>5</td><td>8</td><td>1</td><td>4</td></tr>
+<tr><td>Esquerda</td><td>−1</td><td>3</td><td>−1</td><td>2</td></tr>
+<tr><td>Direita</td><td>−1</td><td>0</td><td>−1</td><td>−1</td></tr>
+</tbody></table></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A raiz é o nó que não é filho de ninguém. As casas 3, 0 e 2 aparecem como filhos. Falta a casa <strong>1</strong>: a raiz é o 8.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>      8
+     / \
+    4   5
+   /
+  1</code></pre></div>
+<p><strong>Um jeito rápido de achar a raiz:</strong> some as posições de todas as casas (0 + 1 + 2 + 3 = 6) e desconte as que aparecem como filhos (3 + 0 + 2 = 5). Sobra 1, a casa da raiz.</p>
+<p><strong>Na prática,</strong> guarda-se a posição da raiz à parte, para não procurar.</p>
+</div></details>
+<h3 id="exercicios-arvore-binaria-de-busca">Árvore binária de busca</h3>
+<h4 id="exercicios-10-ordens-que-dao-a-mesma-arvore">10. Ordens que dão a mesma árvore</h4>
+<p><strong>Enunciado.</strong> Quais destas ordens de inserção montam a mesma árvore de busca?</p>
+<ul>
+<li>(a) 40, 20, 60, 10, 30</li>
+<li>(b) 40, 60, 20, 30, 10</li>
+<li>(c) 20, 40, 10, 60, 30</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro valor é sempre a raiz. Só isso já separa a (c), com raiz 20.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>(a) e (b)            (c)
+
+      40               20
+     /  \             /  \
+   20    60         10    40
+  /  \                   /  \
+10    30               30    60</code></pre></div>
+<p>Na (a) e na (b), o 20 entra antes do 10 e do 30, que são os filhos dele. A ordem entre lados diferentes não importa.</p>
+<p><strong>Resposta:</strong> (a) e (b). A regra: a árvore é a mesma quando cada pai entra antes dos filhos.</p>
+</div></details>
+<h4 id="exercicios-11-a-busca-impossivel">11. A busca impossível</h4>
+<p><strong>Enunciado.</strong> Um programa anotou os nós visitados ao procurar o 45. Uma das anotações não pode ter vindo de uma árvore de busca. Qual?</p>
+<ul>
+<li>(a) 80, 20, 60, 45</li>
+<li>(b) 30, 70, 25, 45</li>
+<li>(c) 10, 50, 40, 45</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Cada passo aperta os limites do que ainda pode aparecer:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. A busca impossível: Anotação, Limites, passo a passo, Possível?" tabindex="0"><table>
+<thead><tr><th scope="col">Anotação</th><th scope="col">Limites, passo a passo</th><th scope="col">Possível?</th></tr></thead>
+<tbody>
+<tr><td>(a)</td><td>menor que 80; maior que 20; menor que 60</td><td>sim</td></tr>
+<tr><td>(b)</td><td>maior que 30; menor que 70; e aparece o <strong>25</strong></td><td><strong>não</strong></td></tr>
+<tr><td>(c)</td><td>maior que 10; menor que 50; maior que 40</td><td>sim</td></tr>
+</tbody></table></div>
+<p>Na (b), a busca foi para a direita do 30. Ali todos são maiores que 30, e o 25 não poderia estar.</p>
+<p><strong>Resposta:</strong> a (b). É a mesma ideia de <code>ehDeBusca</code>: os limites vêm de todos os nós de cima, e não só do pai.</p>
+</div></details>
+<h4 id="exercicios-12-o-valor-que-desequilibra">12. O valor que desequilibra</h4>
+<p><strong>Enunciado.</strong> A árvore recebeu 40, 20, 60 e 10, nessa ordem. Entre 5, 30 e 70, qual valor, inserido sozinho, faz ela deixar de ser AVL?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Antes da inserção, o 20 tem altura 0 à esquerda e −1 à direita: diferença 1, no limite.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 12. O valor que desequilibra: Insere, Onde entra, No nó 20, Na raiz, AVL?" tabindex="0"><table>
+<thead><tr><th scope="col">Insere</th><th scope="col">Onde entra</th><th scope="col">No nó 20</th><th scope="col">Na raiz</th><th scope="col">AVL?</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>abaixo do 10</td><td>1 e −1: diferença <strong>2</strong></td><td>2 e 0: diferença <strong>2</strong></td><td>não</td></tr>
+<tr><td>30</td><td>à direita do 20</td><td>0 e 0</td><td>1 e 0</td><td>sim</td></tr>
+<tr><td>70</td><td>à direita do 60</td><td>0 e −1</td><td>1 e 1</td><td>sim</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> o 5. O 30 até melhora a árvore. Função <code>ehAVL</code>.</p>
+</div></details>
+<h4 id="exercicios-13-dois-jeitos-de-remover-a-raiz">13. Dois jeitos de remover a raiz</h4>
+<p><strong>Enunciado.</strong> A árvore recebeu 40, 20, 60, 10, 30, 50 e 70, nessa ordem. Remova o 40 (a) pondo no lugar o menor da direita e (b) o maior da esquerda. Mostre que as duas respostas servem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>(a) menor da direita     (b) maior da esquerda
+
+        50                      30
+       /  \                    /  \
+     20    60                20    60
+    /  \     \              /     /  \
+  10    30    70          10    50    70</code></pre></div>
+<p>Em ordem, as duas dão 10, 20, 30, 50, 60, 70. A regra continua valendo porque o substituto é <strong>vizinho</strong> do 40 na lista em ordem: não há ninguém entre eles.</p>
+<p><strong>Para que alternar entre os dois jeitos?</strong> Remover sempre do mesmo lado, muitas vezes, tende a deixar esse lado mais vazio.</p>
+<p><strong>Resposta:</strong> a operação <code>remover</code> usa o jeito (a).</p>
+</div></details>
+<h4 id="exercicios-14-quantos-sao-menores">14. Quantos são menores?</h4>
+<p><strong>Enunciado.</strong> Diga quantos valores da árvore são menores que x, sem visitar os que com certeza não são.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>O nó é maior ou igual a x? Ele não conta, nem ninguém à direita. Siga só para a <strong>esquerda</strong>.</li>
+<li>O nó é menor? Conte 1 e olhe os <strong>dois</strong> lados: à direita também pode haver menores.</li>
+</ul>
+<p><strong>Exemplo.</strong> Na árvore do exercício 13, antes de remover, com x = 55: contam 40, 20, 10, 30 e 50. Resposta: <strong>5</strong>. O 60 é visitado e não conta, e o 70 nem é visitado.</p>
+<p><strong>Custo:</strong> O(n) no pior caso, porque visita todos os que contam. Se cada nó guardasse o tamanho da sua subárvore, bastaria descer um caminho: O(altura).</p>
+<p><strong>Resposta:</strong> operação <code>quantosMenores</code>.</p>
+</div></details>
+<h4 id="exercicios-15-o-preco-mais-perto">15. O preço mais perto</h4>
+<p><strong>Enunciado.</strong> Uma loja guarda preços numa árvore de busca. Alguém quer gastar 47. Que preço está mais perto? No empate, fique com o mais barato.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> Faça a busca do 47, guardando o melhor até agora. Na árvore do exercício 13:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 15. O preço mais perto: Visita, Distância, Melhor" tabindex="0"><table>
+<thead><tr><th scope="col">Visita</th><th scope="col">Distância</th><th scope="col">Melhor</th></tr></thead>
+<tbody>
+<tr><td>40</td><td>7</td><td>40</td></tr>
+<tr><td>60</td><td>13</td><td>40</td></tr>
+<tr><td>50</td><td>3</td><td><strong>50</strong></td></tr>
+</tbody></table></div>
+<p><strong>Por que basta um caminho?</strong> No 40, vamos para a direita. À esquerda dele todos são menores que 40 e, portanto, estão mais longe do 47.</p>
+<p><strong>No empate.</strong> Com 45, o 40 e o 50 estão a 5. A resposta é 40.</p>
+<p><strong>Custo:</strong> O(altura).</p>
+<p><strong>Resposta:</strong> operação <code>maisPerto</code>. Numa árvore vazia, ela devolve &quot;nada&quot;.</p>
+</div></details>
+<h4 id="exercicios-16-juntar-duas-arvores">16. Juntar duas árvores</h4>
+<p><strong>Enunciado.</strong> Junte duas árvores de busca numa só, com a menor altura possível.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resolução.</strong> Inserir os valores de uma na outra funciona, mas pode deixar a árvore alta. Um caminho melhor:</p>
+<ol>
+<li>percorra cada árvore em ordem: saem duas listas crescentes;</li>
+<li>intercale as duas, sem repetir valores;</li>
+<li>monte a árvore a partir do <strong>meio</strong> da lista, e faça o mesmo com cada metade.</li>
+</ol>
+<p><strong>Exemplo.</strong> {10, 30, 50} e {20, 30, 60} dão 10, 20, 30, 50, 60. O meio é o 30:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>      30
+     /  \
+   10    50
+     \     \
+     20    60</code></pre></div>
+<p><strong>Custo:</strong> O(n + m). Cada passo olha cada valor uma vez.</p>
+<p><strong>Resposta:</strong> percurso <code>emOrdem</code>, a intercalação e a função <code>deOrdenado</code>.</p>
+</div></details>
+<h4 id="exercicios-17-quando-ha-valores-repetidos">17. Quando há valores repetidos</h4>
+<p><strong>Enunciado.</strong> Uma turma tirou 7, 7, 8, 5 e 7. A nossa árvore recusa repetidos. Como guardar as notas sem perder nenhuma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 17</span></summary><div>
+<p><strong>Resolução.</strong> Há três caminhos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 17. Quando há valores repetidos: Ideia, Problema" tabindex="0"><table>
+<thead><tr><th scope="col">Ideia</th><th scope="col">Problema</th></tr></thead>
+<tbody>
+<tr><td>aceitar iguais à direita</td><td>três notas 7 formam uma fila: a árvore cresce à toa</td></tr>
+<tr><td>guardar uma <strong>quantidade</strong> em cada nó</td><td>nenhum, se só a nota interessa</td></tr>
+<tr><td>guardar em cada nó a <strong>lista</strong> de alunos</td><td>gasta mais memória, mas não perde os nomes</td></tr>
+</tbody></table></div>
+<p>Com a quantidade, bastam 3 nós: 7 (3 vezes), 8 (1 vez) e 5 (1 vez). Ao remover um 7, desconte 1. O nó só some quando a quantidade chega a zero.</p>
+<p><strong>Resposta:</strong> a quantidade, para contar notas; a lista, para saber de quem são.</p>
+</div></details>
+<h4 id="exercicios-18-arvore-ou-vetor-em-ordem">18. Árvore ou vetor em ordem?</h4>
+<p><strong>Enunciado.</strong> Um programa carrega um milhão de códigos. Compare uma árvore de busca equilibrada e um vetor em ordem em dois usos: (a) os códigos nunca mudam, e só há buscas; (b) entram e saem códigos o dia todo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 18</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 18. Árvore ou vetor em ordem?: Vetor em ordem, Árvore equilibrada" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Vetor em ordem</th><th scope="col">Árvore equilibrada</th></tr></thead>
+<tbody>
+<tr><td>Buscar</td><td>até 20 comparações</td><td>O(log n)</td></tr>
+<tr><td>Inserir ou remover</td><td>O(n): empurra os outros</td><td>O(log n)</td></tr>
+<tr><td>Memória por código</td><td>só o código</td><td>o código e dois ponteiros</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>(a) Vetor.</strong> A pesquisa binária é tão boa quanto a árvore, e ele gasta menos memória.</li>
+<li><strong>(b) Árvore.</strong> Uma inserção no começo do vetor empurraria um milhão de valores.</li>
+</ul>
+<p><strong>De onde vem o 20?</strong> Cada comparação corta a metade, e 2²⁰ = 1.048.576 já passa de um milhão.</p>
+</div></details>
+<h3 id="exercicios-arvores-gerais-e-de-expressao">Árvores gerais e de expressão</h3>
+<h4 id="exercicios-19-ida-e-volta">19. Ida e volta</h4>
+<p><strong>Enunciado.</strong> (a) Guarde esta árvore geral com primeiro filho e próximo irmão, e desenhe a binária: o 1 tem os filhos 2, 3 e 4; o 3 tem os filhos 5 e 6. (b) Uma binária guarda uma árvore geral. A raiz é o 7, com o 8 à esquerda. O 8 tem o 9 à esquerda e o 10 à direita. Desenhe a árvore geral.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 19</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<p>(a) O primeiro filho vai para a esquerda, e o próximo irmão, para a direita:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>      1
+     /
+    2
+     \
+      3
+     / \
+    5   4
+     \
+      6</code></pre></div>
+<p>(b) À esquerda do 7 está o primeiro filho dele, o 8. À direita do 8 está o irmão, o 10. À esquerda do 8 está o filho dele, o 9:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>7
+├── 8
+│   └── 9
+└── 10</code></pre></div>
+<p><strong>Confira pela pré-ordem</strong>, que tem de ser igual nas duas: 1, 2, 3, 5, 6, 4 em (a), e 7, 8, 9, 10 em (b).</p>
+</div></details>
+<h4 id="exercicios-20-folhas-e-grau">20. Folhas e grau</h4>
+<p><strong>Enunciado.</strong> Com primeiro filho e próximo irmão, escreva funções que contem as folhas da árvore geral e que achem o grau dela.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 20</span></summary><div>
+<p><strong>Resolução.</strong> Folha é quem não tem <strong>filho</strong>. Ter irmão não muda nada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int folhasGeral(const NoGeral* p) {
+    if (p == nullptr) return 0;
+    int aqui = p-&gt;filho == nullptr ? 1 : 0;
+    return aqui + folhasGeral(p-&gt;filho.get()) + folhasGeral(p-&gt;irmao.get());
+}</code></pre></div>
+<p>O grau de um nó é o tamanho da lista de filhos. O da árvore é o maior deles:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int grauGeral(const NoGeral* p) {
+    if (p == nullptr) return 0;
+    int filhos = 0;
+    for (const NoGeral* f = p-&gt;filho.get(); f != nullptr; f = f-&gt;irmao.get()) filhos++;
+    return std::max({filhos, grauGeral(p-&gt;filho.get()), grauGeral(p-&gt;irmao.get())});
+}</code></pre></div>
+<p>Na árvore do resumo, são 4 folhas (E, F, G e D) e grau 3.</p>
+<p><strong>Quanto custa?</strong> Ainda O(n): cada nó é contado uma vez, na lista do pai dele.</p>
+<p><strong>O erro comum</strong> é usar a função de folhas da árvore binária. Ela pede os dois lados vazios e acharia só F, G e D: o E tem um irmão e ficaria de fora.</p>
+<p><strong>Resposta:</strong> funções <code>folhasGeral</code> e <code>grauGeral</code>.</p>
+</div></details>
+<h4 id="exercicios-21-da-conta-para-a-arvore">21. Da conta para a árvore</h4>
+<p><strong>Enunciado.</strong> Para 8 − 2 − 3 × 4: (a) desenhe a árvore; (b) calcule; (c) escreva a pré-ordem e a pós-ordem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 21</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<p>(a) A raiz é a <strong>última</strong> operação a ser feita. A multiplicação vem antes das subtrações, e elas são feitas da esquerda para a direita. A última é a segunda subtração:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        -
+      /   \
+     -     *
+    / \   / \
+   8   2 3   4</code></pre></div>
+<p>(b) 8 − 2 = 6; 3 × 4 = 12; 6 − 12 = <strong>−6</strong>.</p>
+<p>(c) Pré-ordem: <code>- - 8 2 * 3 4</code>. Pós-ordem: <code>8 2 - 3 4 * -</code>.</p>
+<p><strong>Cuidado.</strong> Pôr a primeira subtração na raiz muda a conta para 8 − (2 − 3 × 4), que dá 18.</p>
+</div></details>
+<h4 id="exercicios-22-so-os-parenteses-que-fazem-falta">22. Só os parênteses que fazem falta</h4>
+<p><strong>Enunciado.</strong> Escreva a conta de uma árvore do jeito comum, pondo parênteses só onde a árvore se perderia sem eles.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 22</span></summary><div>
+<p><strong>Resolução.</strong> Dê uma força a cada operação: <code>*</code> e <code>/</code> valem 2; <code>+</code> e <code>-</code> valem 1. Um lado precisa de parênteses em dois casos:</p>
+<ol>
+<li>a operação dele é <strong>mais fraca</strong> que a do pai;</li>
+<li>ele é o lado <strong>direito</strong>, e a força é <strong>igual</strong>.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 22. Só os parênteses que fazem falta: Árvore, Escrita, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Árvore</th><th scope="col">Escrita</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td>(5 − 3) × (4 + 2)</td><td>(5 - 3) * (4 + 2)</td><td>as duas são mais fracas que a multiplicação</td></tr>
+<tr><td>(8 − 2) − 3</td><td>8 - 2 - 3</td><td>força igual, mas à esquerda: já é a ordem da leitura</td></tr>
+<tr><td>8 − (2 − 3)</td><td>8 - (2 - 3)</td><td>força igual, à direita</td></tr>
+<tr><td>8 + (2 × 3)</td><td>8 + 2 * 3</td><td>a multiplicação é mais forte</td></tr>
+</tbody></table></div>
+<p><strong>E em 8 + (2 + 3)?</strong> A regra mantém os parênteses. O resultado seria o mesmo sem eles, mas a leitura daria <strong>outra árvore</strong>. Com <code>-</code> e <code>/</code>, até o resultado mudaria.</p>
+<p><strong>Resposta:</strong> função <code>escrever</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-a-pagina-que-voce-esta-lendo">1. A página que você está lendo</h3>
+<p>O navegador transforma uma página da internet numa árvore, chamada <strong>DOM</strong>. A raiz é o documento. Um título, uma lista e cada item dela são nós. Um nó pode ter quantos filhos quiser, então ela não é binária.</p>
+<p>Os filhos têm ordem, e a documentação define a &quot;ordem da árvore&quot;: primeiro o nó, depois cada filho, um de cada vez. É a nossa <strong>pré-ordem</strong>.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Anatomy_of_the_DOM" target="_blank" rel="noopener noreferrer">MDN, Anatomy of the DOM<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-dicionario-em-ordem-em-java">2. Um dicionário em ordem, em Java</h3>
+<p>A classe <code>TreeMap</code> guarda pares de chave e valor numa árvore <strong>rubro-negra</strong>, que é uma árvore de busca que se equilibra. Por isso, ela garante O(log n) para buscar, inserir e remover, mesmo quando as chaves chegam em ordem.</p>
+<p>Como as chaves ficam em ordem, ela também responde a perguntas da nossa árvore:</p>
+<ul>
+<li>a próxima chave maior que esta (<code>higherKey</code>), que é o nosso <strong>sucessor</strong>;</li>
+<li>as chaves entre duas outras (<code>subMap</code>), que é o nosso <strong>intervalo</strong>.</li>
+</ul>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener noreferrer">Oracle, TreeMap, Java 21<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-indice-de-um-banco-de-dados">3. O índice de um banco de dados</h3>
+<p>O PostgreSQL guarda índices numa árvore <strong>B</strong>. Ela não é binária: cada nó é uma página, com muitas chaves e muitos filhos. As páginas de cima levam às de baixo, e as folhas apontam para as linhas da tabela. Em geral, mais de 99% das páginas são folhas.</p>
+<p>Quando uma página enche, ela se divide em duas, e o pai recebe mais um filho. Se a divisão chega à raiz, nasce uma raiz nova <strong>em cima</strong>. É o contrário da nossa árvore, que cresce por baixo.</p>
+<p>Na nossa explicação: com muitos filhos por nó, a árvore fica muito baixa, e poucas páginas precisam ser lidas do disco para achar uma linha.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/btree.html" target="_blank" rel="noopener noreferrer">PostgreSQL, B-Tree Indexes<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas"><span>Anterior:</span> Pilhas e filas</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/heaps"><span>Próximo:</span> Heaps</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

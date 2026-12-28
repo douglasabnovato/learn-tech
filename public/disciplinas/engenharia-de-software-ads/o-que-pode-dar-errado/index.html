@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O que pode dar errado | Engenharia de Software (ADS) | learnTECH</title>
+    <meta name="description" content="Riscos: achar, pesar, responder e saber quando aceitar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software-ads/o-que-pode-dar-errado" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O que pode dar errado | Engenharia de Software (ADS) | learnTECH" />
+    <meta property="og:description" content="Riscos: achar, pesar, responder e saber quando aceitar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software-ads/o-que-pode-dar-errado" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/engenharia-de-software-ads">Engenharia de Software (ADS)</a></li>
+            <li><span aria-current="page">O que pode dar errado</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Engenharia de Software (ADS): capítulo 2 de 9</p>
+        <h1>O que pode dar errado</h1>
+        <p class="faixa__resumo">Riscos: achar, pesar, responder e saber quando aceitar.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-que-pode-dar-errado">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-risco-e-o-que-ainda-nao-aconteceu">A ideia central: risco é o que ainda não aconteceu</a></li>
+                  <li class="guia-sumario__n3"><a href="#onde-procurar">Onde procurar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-lista-da-oficina">Exemplo completo: a lista da oficina</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-fazer-com-cada-um">O que fazer com cada um</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-material">Cuidado com o material</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-hora-de-riscos">Passo a passo: uma hora de riscos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escrever-o-risco">Escrever o risco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-sistema-pode-ficar-ruim">1. O sistema pode ficar ruim</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-so-o-caio-sabe">2. Só o Caio sabe</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pesar">Pesar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-qual-pesa-mais">3. Qual pesa mais?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-soma-dos-pesos">4. A soma dos pesos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-de-onde-vem-o-0-25">5. De onde vem o 0,25?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-responder">Responder</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-copiamos-o-caderno">6. Copiamos o caderno</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-aconteceu">7. Aconteceu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-atrai-coisa-ruim">8. Atrai coisa ruim</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-aceitar">9. Aceitar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-comece-pela-duvida-que-derruba-tudo">1. Comece pela dúvida que derruba tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-quanto-erro-cabe-no-trimestre">2. Quanto erro cabe no trimestre</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-aviso-que-ninguem-recebeu">3. O aviso que ninguém recebeu</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Todo projeto tem uma frase que ninguém disse em voz alta: &quot;e se o Caio viajar em março?&quot;. Falar disso cedo custa cinco minutos. Descobrir em março custa o mês.</p>
+<h3 id="a-ideia-central-risco-e-o-que-ainda-nao-aconteceu">A ideia central: risco é o que ainda não aconteceu</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: risco é o que ainda não aconteceu: Risco, Problema" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Risco</th><th scope="col">Problema</th></tr></thead>
+<tbody>
+<tr><th scope="row">Quando</th><td>pode acontecer</td><td>já aconteceu</td></tr>
+<tr><th scope="row">O que se faz</th><td>prepara-se</td><td>conserta-se</td></tr>
+<tr><th scope="row">Exemplo</th><td>o caderno pode se perder na mudança</td><td>o caderno sumiu</td></tr>
+</tbody></table></div>
+<p>Um risco tem três partes: o <strong>fato</strong>, a <strong>chance</strong> e o <strong>estrago</strong>. &quot;A internet é ruim&quot; ainda não é um risco escrito. &quot;A internet cair no sábado de manhã e a fila parar&quot; é.</p>
+<p>Risco também pode ser bom: a escola vizinha talvez queira usar a agenda. No trabalho com software, o costume é cuidar primeiro do que machuca.</p>
+<h3 id="onde-procurar">Onde procurar</h3>
+<p>Ninguém acha risco olhando para a parede. Passe por esta lista e pergunte &quot;o que aqui pode falhar?&quot;:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Onde procurar: Assunto, Pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Assunto</th><th scope="col">Pergunta</th></tr></thead>
+<tbody>
+<tr><td>Tamanho</td><td>é maior do que tudo o que já fizemos?</td></tr>
+<tr><td>Quem pediu</td><td>tem tempo de responder? concorda com o pedido?</td></tr>
+<tr><td>Pedido</td><td>está claro, ou muda toda semana?</td></tr>
+<tr><td>Equipe</td><td>sabe fazer? o que só uma pessoa sabe?</td></tr>
+<tr><td>Tecnologia</td><td>alguém já usou isto a sério?</td></tr>
+<tr><td>Dados</td><td>há cópia? alguém já testou a volta?</td></tr>
+<tr><td>Fora de nós</td><td>lei, prazo da escola, serviço de outra empresa</td></tr>
+</tbody></table></div>
+<p>Três jeitos de juntar respostas: uma conversa em que todos dizem o que temem, a lista de projetos passados e a entrevista com quem já passou por isso.</p>
+<h3 id="exemplo-completo-a-lista-da-oficina">Exemplo completo: a lista da oficina</h3>
+<p>A chance vai de 0 a 1. O estrago é medido em <strong>dias perdidos</strong>. O produto dos dois diz quanto cada risco pesa.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const riscos = [
+  { fato: 'o caderno se perde antes de ser copiado', chance: 0.1, dias: 20 },
+  { fato: 'ninguém usa o celular na oficina', chance: 0.25, dias: 10 },
+  { fato: 'Caio viaja no meio do projeto', chance: 0.5, dias: 4 },
+  { fato: 'a internet cai no sábado', chance: 0.75, dias: 1 },
+];
+const comPeso = riscos.map((r) =&gt; ({ ...r, peso: r.chance * r.dias }));
+comPeso.sort((a, b) =&gt; b.peso - a.peso);
+for (const r of comPeso) console.log(`${r.peso.toFixed(2)}  ${r.fato}`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2.50  ninguém usa o celular na oficina
+2.00  o caderno se perde antes de ser copiado
+2.00  Caio viaja no meio do projeto
+0.75  a internet cai no sábado</samp></pre>
+<p>O mais provável, a internet, ficou por último. E dois riscos empataram, mas são bem diferentes: a viagem de Caio atrapalha; o caderno perdido <strong>não tem volta</strong>. O número põe a conversa em ordem. Não decide sozinho.</p>
+<h3 id="o-que-fazer-com-cada-um">O que fazer com cada um</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que fazer com cada um: Resposta, O que é, Na oficina" tabindex="0"><table>
+<thead><tr><th scope="col">Resposta</th><th scope="col">O que é</th><th scope="col">Na oficina</th></tr></thead>
+<tbody>
+<tr><td>Evitar</td><td>mudar o plano para o risco sumir</td><td>usar o computador do balcão, e não depender do celular da oficina</td></tr>
+<tr><td>Diminuir</td><td>baixar a chance ou o estrago</td><td>Rita acompanha o que Caio faz, uma vez por semana</td></tr>
+<tr><td>Passar adiante</td><td>outro assume o custo</td><td>contratar seguro, ou um serviço com garantia</td></tr>
+<tr><td>Aceitar</td><td>saber e seguir</td><td>internet: anotar no papel e copiar depois</td></tr>
+</tbody></table></div>
+<p>Cada resposta tem <strong>dono</strong> e <strong>data</strong>. &quot;Todo mundo cuida&quot; quer dizer que ninguém cuida.</p>
+<p>Escreva também o <strong>sinal de alerta</strong>. Para Caio: &quot;a passagem foi comprada&quot;. O sinal avisa antes do problema.</p>
+<h3 id="cuidado-com-o-material">Cuidado com o material</h3>
+<p>O material do curso usa uma viagem como exemplo e chama de <em>eliminação</em> a compra do seguro. O seguro não elimina a doença nem a chance dela: passa parte do <strong>custo</strong> a outra empresa. Por isso, aqui ele aparece em &quot;passar adiante&quot;.</p>
+<h3 id="passo-a-passo-uma-hora-de-riscos">Passo a passo: uma hora de riscos</h3>
+<ol>
+<li>Junte quem faz e quem usa.</li>
+<li>Dez minutos em silêncio: cada um escreve o que teme.</li>
+<li>Reescreva cada item como fato, chance e estrago.</li>
+<li>Ordene pelo peso e olhe de novo os que <strong>não têm volta</strong>.</li>
+<li>Para os três primeiros, escolha resposta, dono, data e sinal de alerta.</li>
+<li>Releia a lista a cada duas semanas. Tire o que passou e ponha o que surgiu.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escrevi um risco do que estou fazendo com fato, chance, estrago e quem cuida dele.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Risco se escreve com três partes: o fato, a chance e o estrago. O peso é a chance vezes o estrago.</p>
+<h3 id="exercicios-escrever-o-risco">Escrever o risco</h3>
+<h4 id="exercicios-1-o-sistema-pode-ficar-ruim">1. O sistema pode ficar ruim</h4>
+<p><strong>Enunciado.</strong> “O sistema pode ficar ruim.” Isso é um risco bem escrito? Se não, como ficaria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Falta o fato: o que acontece, quando e com quem.</p>
+<p><strong>Resposta:</strong> <strong>não é</strong>. Melhor: “a lista demorar mais de dois segundos no celular da oficina, e a pessoa voltar ao caderno”.</p>
+</div></details>
+<h4 id="exercicios-2-so-o-caio-sabe">2. Só o Caio sabe</h4>
+<p><strong>Enunciado.</strong> Só o Caio sabe publicar a agenda. O risco é o Caio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Se ele viajar ou adoecer, ninguém publica. O problema é depender de uma pessoa só.</p>
+<p><strong>Resposta:</strong> <strong>o risco é a situação, e não a pessoa</strong>. A resposta é ensinar mais alguém e escrever o caminho.</p>
+</div></details>
+<h3 id="exercicios-pesar">Pesar</h3>
+<h4 id="exercicios-3-qual-pesa-mais">3. Qual pesa mais?</h4>
+<p><strong>Enunciado.</strong> Um risco tem chance de 0,5 e estrago de 6 dias. Outro tem chance de 0,2 e estrago de 20 dias. Qual pesa mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Multiplique: 0,5 × 6 = 3 e 0,2 × 20 = 4.</p>
+<p><strong>Resposta:</strong> <strong>o segundo, com peso 4</strong>. E 20 dias perdidos talvez nem caibam no prazo.</p>
+</div></details>
+<h4 id="exercicios-4-a-soma-dos-pesos">4. A soma dos pesos</h4>
+<p><strong>Enunciado.</strong> Os quatro riscos da oficina pesam 2,5, 2, 2 e 0,75 dias. O que significa a soma deles?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 2,5 + 2 + 2 + 0,75 = 7,25. É uma média de muitos projetos parecidos, e não o que vai acontecer neste.</p>
+<p><strong>Resposta:</strong> <strong>7,25 dias de perda média esperada</strong>, se as chances estiverem certas. É um começo para a folga, não uma garantia.</p>
+</div></details>
+<h4 id="exercicios-5-de-onde-vem-o-0-25">5. De onde vem o 0,25?</h4>
+<p><strong>Enunciado.</strong> Alguém pergunta como você sabe que a chance é 0,25, e não 0,3. O que responder?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Não há medida por trás. É o palpite de quem conhece o trabalho.</p>
+<p><strong>Resposta:</strong> <strong>que não sabe, e que é um palpite</strong>. Use poucos valores, como 0,1, 0,25, 0,5 e 0,75, e gaste o tempo na resposta.</p>
+</div></details>
+<h3 id="exercicios-responder">Responder</h3>
+<h4 id="exercicios-6-copiamos-o-caderno">6. Copiamos o caderno</h4>
+<p><strong>Enunciado.</strong> O risco era perder o caderno da agenda. Já foi feita uma cópia. O risco acabou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A chance de perder tudo caiu. Mas uma cópia que não abre não serve.</p>
+<p><strong>Resposta:</strong> <strong>baixou, mas não acabou</strong>. Teste num sábado calmo: dá para refazer a agenda só com a cópia?</p>
+</div></details>
+<h4 id="exercicios-7-aconteceu">7. Aconteceu</h4>
+<p><strong>Enunciado.</strong> O Caio viajou mesmo no meio do projeto. O que muda na lista de riscos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O que já aconteceu deixa de ser risco: é um problema, com alguém para resolver.</p>
+<p><strong>Resposta:</strong> <strong>ele sai da lista e vira tarefa</strong>. Depois, anote o que avisou antes: serve de alerta no próximo projeto.</p>
+</div></details>
+<h4 id="exercicios-8-atrai-coisa-ruim">8. Atrai coisa ruim</h4>
+<p><strong>Enunciado.</strong> O chefe não quer falar de riscos porque “atrai coisa ruim”. Como começar a conversa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Uma lista comprida assusta. Um caso com número e dono é concreto.</p>
+<p><strong>Resposta:</strong> <strong>com um só</strong>: “se o Caio viajar, perdemos 4 dias; com uma hora por semana de acompanhamento, perdemos 1”.</p>
+</div></details>
+<h4 id="exercicios-9-aceitar">9. Aceitar</h4>
+<p><strong>Enunciado.</strong> Faz sentido olhar para um risco e decidir não fazer nada com ele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Compare o custo de prevenir com o peso do risco, que é a chance vezes o estrago.</p>
+<p><strong>Resposta:</strong> <strong>faz, quando prevenir custa mais que esse peso</strong> e o estrago tem conserto. Escreva que aceitou, para ninguém achar que foi esquecimento.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-comece-pela-duvida-que-derruba-tudo">1. Comece pela dúvida que derruba tudo</h3>
+<p>O serviço britânico de registro de eleitores dependia de conversar com os sistemas de mais de 400 prefeituras. Se isso não fosse possível, o serviço não funcionaria. A equipe cuidou disso primeiro, ainda na fase de testar ideias.</p>
+<p><strong>O que fazer:</strong> escreva a frase “se isto não der certo, o resto não serve”. O que vier depois dela é a primeira coisa a testar.</p>
+<p><strong>Fonte:</strong> <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works" target="_blank" rel="noopener noreferrer">Governo britânico, a fase alfa<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-quanto-erro-cabe-no-trimestre">2. Quanto erro cabe no trimestre</h3>
+<p>Equipes do Google combinam quanto um serviço pode falhar num trimestre. Enquanto sobra parte desse limite, dá para publicar novidades. A decisão deixa de ser uma queda de braço entre quem quer mudar e quem quer estabilidade.</p>
+<p><strong>O que fazer:</strong> combine antes quanto de falha é aceitável e o que acontece quando o limite acabar. No calor do problema, ninguém combina bem.</p>
+<p><strong>Fonte:</strong> <a href="https://sre.google/sre-book/embracing-risk/" target="_blank" rel="noopener noreferrer">Google, aceitar o risco<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-aviso-que-ninguem-recebeu">3. O aviso que ninguém recebeu</h3>
+<p>No caso do GitLab, em 2017, a rotina de cópia falhava e mandava um e-mail de aviso. O servidor de quem recebia recusava essas mensagens. A equipe só soube quando precisou dessas cópias, e a pasta estava vazia. Salvou-se com outra cópia, tirada umas 6 horas antes.</p>
+<p><strong>O que fazer:</strong> provoque uma falha de propósito e veja se o aviso chega a uma pessoa. Desconfie também do silêncio: peça um “deu certo” por semana.</p>
+<p><strong>Fonte:</strong> <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener noreferrer">GitLab, relato da falha de 31 de janeiro<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Engenharia de Software do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/engenharia-de-software-ads/por-que-projetos-atrasam"><span>Anterior:</span> Por que projetos atrasam</a>
+          <a class="passar__depois" href="/disciplinas/engenharia-de-software-ads/o-que-o-sistema-precisa-fazer"><span>Próximo:</span> O que o sistema precisa fazer</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

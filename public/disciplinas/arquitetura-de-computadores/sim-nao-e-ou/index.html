@@ -1,0 +1,304 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sim, não, e, ou | Arquitetura de Computadores | learnTECH</title>
+    <meta name="description" content="Sete portas, oito luzes num byte e a máscara que muda só o que interessa." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/sim-nao-e-ou" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Sim, não, e, ou | Arquitetura de Computadores | learnTECH" />
+    <meta property="og:description" content="Sete portas, oito luzes num byte e a máscara que muda só o que interessa." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/sim-nao-e-ou" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/arquitetura-de-computadores">Arquitetura de Computadores</a></li>
+            <li><span aria-current="page">Sim, não, e, ou</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Arquitetura de Computadores: capítulo 4 de 7</p>
+        <h1>Sim, não, e, ou</h1>
+        <p class="faixa__resumo">Sete portas, oito luzes num byte e a máscara que muda só o que interessa.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/sim-nao-e-ou">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-mesma-pergunta-bit-a-bit">A ideia central: a mesma pergunta, bit a bit</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-oito-luzes-num-byte">Exemplo completo: oito luzes num byte</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-porta-que-faz-todas">Uma porta que faz todas</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-porta-como-torneira">A porta como torneira</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-guardar-varios-sins-e-naos-num-numero">Passo a passo: guardar vários sins e nãos num número</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-que-porta-resolve">Que porta resolve?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-roleta">1. A roleta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-as-tres-janelas">2. As três janelas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-apagar-a-luz-da-quadra">3. Apagar a luz da quadra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-os-dois-arbitros">4. Os dois árbitros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contas-com-mascara">Contas com máscara</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-coluna-por-coluna">5. Coluna por coluna</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-limpar-metade-do-byte">6. Limpar metade do byte</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-byte-vale-13">7. O byte vale 13</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cuidado-e-economia">Cuidado e economia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-faltou-uma-barra">8. Faltou uma barra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quantas-nao-e">9. Quantas NÃO E?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-uma-porta-so-para-ir-a-lua">1. Uma porta só para ir à Lua</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-as-permissoes-num-numero">2. As permissões num número</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-destaque-que-apagava-sozinho">3. O destaque que apagava sozinho</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O placar tem oito luzes de aviso: tempo pedido, falta técnica, bola do time A, prorrogação… Davi criou oito variáveis. Lia usou <strong>um byte</strong>, com uma luz por bit, e muda qualquer uma com uma conta só. São as mesmas perguntas de sim ou não, feitas oito de cada vez.</p>
+<p><strong>Para quem é.</strong> Quem já conhece o E, o OU e o NÃO e a tabela com todos os casos, em <a href="/disciplinas/logica-computacional/da-frase-ao-circuito">Da frase ao circuito</a>.</p>
+<h3 id="a-ideia-central-a-mesma-pergunta-bit-a-bit">A ideia central: a mesma pergunta, bit a bit</h3>
+<p>Uma <strong>porta</strong> recebe sins e nãos, 1 e 0, e responde com um só. Na prática são tensões: alta e baixa. As sete que têm nome:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a mesma pergunta, bit a bit: A, B, E (AND), OU (OR), NÃO E (NAND), NÃO OU (NOR), OU exclusivo (XOR), iguais (XNOR)" tabindex="0"><table>
+<thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">E (AND)</th><th scope="col">OU (OR)</th><th scope="col">NÃO E (NAND)</th><th scope="col">NÃO OU (NOR)</th><th scope="col">OU exclusivo (XOR)</th><th scope="col">iguais (XNOR)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>A sétima é o NÃO, com uma entrada só. Duas valem decorar: <strong>XOR</strong> responde &quot;são diferentes?&quot;, e <strong>XNOR</strong>, &quot;são iguais?&quot;.</p>
+<p>O processador não usa uma porta por vez. Ele põe uma ao lado da outra e compara o byte inteiro, coluna por coluna.</p>
+<h3 id="exemplo-completo-oito-luzes-num-byte">Exemplo completo: oito luzes num byte</h3>
+<p>Cada luz ganha um bit. O número com só aquele bit ligado chama-se <strong>máscara</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: oito luzes num byte: O que fazer, Conta, Por que funciona" tabindex="0"><table>
+<thead><tr><th scope="col">O que fazer</th><th scope="col">Conta</th><th scope="col">Por que funciona</th></tr></thead>
+<tbody>
+<tr><td>ligar</td><td><code>luzes OU máscara</code></td><td>OU com 1 dá 1; OU com 0 não muda</td></tr>
+<tr><td>desligar</td><td><code>luzes E NÃO máscara</code></td><td>E com 0 dá 0; E com 1 não muda</td></tr>
+<tr><td>trocar</td><td><code>luzes XOR máscara</code></td><td>XOR com 1 inverte</td></tr>
+<tr><td>perguntar</td><td><code>luzes E máscara</code></td><td>sobra só o bit que interessa</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>const TEMPO = 1, FALTA = 2, BOLA_A = 4, EXTRA = 8;
+const ver = (n) =&gt; n.toString(2).padStart(8, '0');
+let luzes = 0;
+luzes |= TEMPO | BOLA_A;   console.log(ver(luzes), 'ligou tempo e bola do A');
+luzes |= TEMPO;            console.log(ver(luzes), 'ligou de novo: nada muda');
+luzes &amp;= ~TEMPO;           console.log(ver(luzes), 'desligou o tempo');
+luzes ^= BOLA_A;           console.log(ver(luzes), 'trocou a bola');
+luzes ^= BOLA_A;           console.log(ver(luzes), 'trocou outra vez: voltou');
+console.log((luzes &amp; BOLA_A) !== 0, (luzes &amp; FALTA) !== 0);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>00000101 ligou tempo e bola do A
+00000101 ligou de novo: nada muda
+00000100 desligou o tempo
+00000000 trocou a bola
+00000100 trocou outra vez: voltou
+true false</samp></pre>
+<p>&quot;Ligar de novo não muda&quot; e &quot;trocar duas vezes volta&quot; são propriedades úteis. A primeira protege contra o botão apertado duas vezes. A segunda é um perigo: quem usa &quot;trocar&quot; no lugar de &quot;ligar&quot; depende de quantas vezes o aviso chegou.</p>
+<blockquote><p><strong>Cuidado com a ordem.</strong> Em JavaScript e em C, <code>luzes &amp; 4 === 4</code> faz a comparação <strong>antes</strong>. Use parênteses: <code>(luzes &amp; 4) === 4</code>.</p></blockquote>
+<h3 id="uma-porta-que-faz-todas">Uma porta que faz todas</h3>
+<p>Com NÃO E dá para construir as outras. Confira em todos os casos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const nand = (a, b) =&gt; (a &amp;&amp; b ? 0 : 1);
+const nao = (a) =&gt; nand(a, a);
+const e = (a, b) =&gt; nao(nand(a, b));
+const ou = (a, b) =&gt; nand(nao(a), nao(b));
+const xor = (a, b) =&gt; { const m = nand(a, b); return nand(nand(a, m), nand(b, m)); };
+let certos = 0;
+for (const a of [0, 1]) for (const b of [0, 1]) {
+  if (e(a, b) === (a &amp; b) &amp;&amp; ou(a, b) === (a | b) &amp;&amp; xor(a, b) === (a ^ b)) certos++;
+}
+console.log(`${certos} de 4 casos certos`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4 de 4 casos certos</samp></pre>
+<p>Para uma fábrica, isso vale ouro: uma peça só, repetida. Com a NÃO OU também funciona.</p>
+<h3 id="a-porta-como-torneira">A porta como torneira</h3>
+<p>Ligue num E um sinal que pisca e uma chave. Chave em 1: o pisca passa. Chave em 0: não passa nada. A porta virou uma <strong>torneira</strong>.</p>
+<p>O circuito do laboratório junta duas. O pisca (o relógio) e a chave A entram num NÃO E. O resultado e a chave B entram num NÃO OU. Quando a luz pisca?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const nor = (a, b) =&gt; (a || b ? 0 : 1);
+for (const A of [0, 1]) for (const B of [0, 1]) {
+  const luz = [0, 1, 0, 1].map((relogio) =&gt; nor(nand(A, relogio), B)).join('');
+  console.log(`A=${A} B=${B}  luz: ${luz}`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>A=0 B=0  luz: 0000
+A=0 B=1  luz: 0000
+A=1 B=0  luz: 0101
+A=1 B=1  luz: 0000</samp></pre>
+<p>Só com A ligada <strong>e</strong> B desligada. A é a torneira. B é o &quot;cala a boca&quot;: ligada, apaga tudo. É assim que um pedaço do computador é posto para dormir.</p>
+<h3 id="passo-a-passo-guardar-varios-sins-e-naos-num-numero">Passo a passo: guardar vários sins e nãos num número</h3>
+<ol>
+<li>Dê a cada pergunta uma potência de 2 e um <strong>nome</strong> no código.</li>
+<li>Escreva as quatro contas em funções: ligar, desligar, trocar, perguntar.</li>
+<li>Prefira ligar e desligar. Use trocar só quando o clique é a informação.</li>
+<li>Nunca mude o valor de um bit que já está gravado em algum lugar.</li>
+<li>São poucas perguntas, e o espaço não importa? Use campos com nome. É mais fácil de ler.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache um &quot;ligar e desligar&quot; num aplicativo seu. Clique duas vezes rápido. Ele terminou como você esperava?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas luzes do placar, o tempo vale 1, a falta vale 2, a bola do A vale 4 e a prorrogação vale 8.</p>
+<h3 id="exercicios-que-porta-resolve">Que porta resolve?</h3>
+<h4 id="exercicios-1-a-roleta">1. A roleta</h4>
+<p><strong>Enunciado.</strong> A roleta da quadra só libera com crachá e também com a digital. Que porta faz isso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Falta um, não libera. Só há sim quando os dois são sim.</p>
+<p><strong>Resposta:</strong> a porta <strong>E</strong>: ela só dá 1 quando as duas entradas são 1.</p>
+</div></details>
+<h4 id="exercicios-2-as-tres-janelas">2. As três janelas</h4>
+<p><strong>Enunciado.</strong> Um aviso acende se alguma das três janelas estiver aberta. O sensor dá 1 quando a janela está fechada. Que porta usar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O aviso só fica apagado quando as três estão fechadas, ou seja, quando os três sensores dão 1. É o contrário do E.</p>
+<p><strong>Resposta:</strong> a porta <strong>NÃO E</strong>: ela só dá 0 quando todas as entradas são 1.</p>
+</div></details>
+<h4 id="exercicios-3-apagar-a-luz-da-quadra">3. Apagar a luz da quadra</h4>
+<p><strong>Enunciado.</strong> Pode apagar a luz quando não há jogo nem treino. Que porta diz &quot;pode apagar&quot;?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Se há jogo, não pode. Se há treino, também não. Só sobra o caso em que os dois são 0.</p>
+<p><strong>Resposta:</strong> a porta <strong>NÃO OU</strong>: ela só dá 1 quando as duas entradas são 0.</p>
+</div></details>
+<h4 id="exercicios-4-os-dois-arbitros">4. Os dois árbitros</h4>
+<p><strong>Enunciado.</strong> Dois árbitros marcam, cada um, se houve falta. A mesa é chamada quando eles discordam. Que porta chama a mesa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Discordar é um dizer 1 e o outro dizer 0, em qualquer ordem.</p>
+<p><strong>Resposta:</strong> a porta <strong>OU exclusivo (XOR)</strong>. Para &quot;os dois concordam&quot;, seria a XNOR.</p>
+</div></details>
+<h3 id="exercicios-contas-com-mascara">Contas com máscara</h3>
+<h4 id="exercicios-5-coluna-por-coluna">5. Coluna por coluna</h4>
+<p><strong>Enunciado.</strong> Faça, bit a bit, <code>1010</code> E <code>0011</code>. Depois, <code>1010</code> XOR <code>0011</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Compare coluna por coluna. No E, só a terceira coluna tem 1 nos dois. No XOR, dão 1 as colunas em que eles são diferentes: a primeira e a quarta.</p>
+<p><strong>Resposta:</strong> o E dá <strong><code>0010</code></strong>, e o XOR dá <strong><code>1001</code></strong>.</p>
+</div></details>
+<h4 id="exercicios-6-limpar-metade-do-byte">6. Limpar metade do byte</h4>
+<p><strong>Enunciado.</strong> Que máscara, usada com E, limpa os quatro bits da esquerda de um byte e deixa os outros como estão?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> E com 0 dá 0, e E com 1 não muda. Ponha 0 no que quer limpar e 1 no que quer manter.</p>
+<p><strong>Resposta:</strong> a máscara <strong><code>00001111</code></strong>, que em hexadecimal é <code>0F</code>.</p>
+</div></details>
+<h4 id="exercicios-7-o-byte-vale-13">7. O byte vale 13</h4>
+<p><strong>Enunciado.</strong> O placar guarda as luzes no número 13. Quais dos avisos estão acesos agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Separe em potências de 2: 13 = 8 + 4 + 1. O 2, que é a falta, ficou de fora.</p>
+<p><strong>Resposta:</strong> <strong>prorrogação, bola do A e tempo</strong> estão acesos. A falta está apagada.</p>
+</div></details>
+<h3 id="exercicios-cuidado-e-economia">Cuidado e economia</h3>
+<h4 id="exercicios-8-faltou-uma-barra">8. Faltou uma barra</h4>
+<p><strong>Enunciado.</strong> No código das luzes, alguém escreveu <code>luzes = TEMPO</code> no lugar de <code>luzes |= TEMPO</code>. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O <code>|=</code> junta o bit do tempo com os que já estavam lá. O <code>=</code> põe o número 1 no lugar de tudo.</p>
+<p><strong>Resposta:</strong> <strong>todas as outras luzes apagam</strong>, e só o tempo fica aceso.</p>
+</div></details>
+<h4 id="exercicios-9-quantas-nao-e">9. Quantas NÃO E?</h4>
+<p><strong>Enunciado.</strong> Usando só portas NÃO E, de duas entradas, quantas bastam para fazer um OU? E um XOR, com a receita do capítulo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> No OU, uma porta nega o A, outra nega o B, e a terceira junta. No XOR, a primeira junta A e B, duas comparam o resultado com cada um, e a quarta fecha.</p>
+<p><strong>Resposta:</strong> <strong>3 para o OU e 4 para o XOR</strong>, todas iguais.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-uma-porta-so-para-ir-a-lua">1. Uma porta só para ir à Lua</h3>
+<p>O computador de bordo das missões Apollo ajudava a navegar até a Lua. Na versão que levou pessoas, ele tinha cerca de 2.800 circuitos integrados, e a maioria trazia duas portas NÃO OU.</p>
+<p>Com a NÃO OU dá para montar qualquer outra porta. Gastam-se mais portas, e em troca há um tipo só de peça para comprar, testar e entender.</p>
+<p><strong>O que fazer:</strong> quando a segurança conta mais que o tamanho, prefira poucas peças bem conhecidas a muitas peças especiais. Vale para circuitos e também para programas.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Apollo_Guidance_Computer" target="_blank" rel="noopener noreferrer">Wikipedia, Apollo Guidance Computer<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-as-permissoes-num-numero">2. As permissões num número</h3>
+<p>O Discord guarda o que cada cargo pode fazer num número só, com um bit para cada permissão. Expulsar vale 2, banir vale 4, e enviar mensagens vale 2.048.</p>
+<p>Um cargo com as três guarda 2.054. Juntam-se permissões com OU e se confere uma delas com E.</p>
+<p><strong>O que fazer:</strong> dê um <strong>nome</strong> a cada bit no código. Um <code>if (p &amp; 4)</code> solto não diz nada a quem lê seis meses depois. Em JavaScript, guarde o número em <code>BigInt</code>. Os operadores <code>|</code> e <code>&amp;</code> comuns só enxergam 32 bits, o último é o do sinal, e já há permissões além dele.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.discord.com/developers/topics/permissions" target="_blank" rel="noopener noreferrer">Discord, permissões<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-destaque-que-apagava-sozinho">3. O destaque que apagava sozinho</h3>
+<p><strong>Exemplo nosso:</strong> o botão &quot;destacar&quot; de um aplicativo usava trocar. Com a rede ruim, o celular mandava o pedido outra vez, por garantia. O segundo pedido desfazia o primeiro, e o destaque sumia.</p>
+<p>Ninguém conseguia repetir o defeito no escritório, onde a rede era boa.</p>
+<p><strong>O que fazer:</strong> mande o resultado desejado, &quot;destacado: sim&quot;, e não a ordem &quot;troque&quot;. Repetir passa a não ter efeito.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Arquitetura de Computadores do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/arquitetura-de-computadores/letras-tambem-sao-numeros"><span>Anterior:</span> Letras também são números</a>
+          <a class="passar__depois" href="/disciplinas/arquitetura-de-computadores/portas-que-somam"><span>Próximo:</span> Portas que somam</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

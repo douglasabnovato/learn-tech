@@ -1,0 +1,505 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um formulário que reage | Desenvolvimento Web (IF) | learnTECH</title>
+    <meta name="description" content="Ler número, mostrar e esconder campos, e conferir tudo antes de enviar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-web-if/um-formulario-que-reage" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um formulário que reage | Desenvolvimento Web (IF) | learnTECH" />
+    <meta property="og:description" content="Ler número, mostrar e esconder campos, e conferir tudo antes de enviar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-web-if/um-formulario-que-reage" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-web-if">Desenvolvimento Web (IF)</a></li>
+            <li><span aria-current="page">Um formulário que reage</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento Web (IF): capítulo 1 de 4</p>
+        <h1>Um formulário que reage</h1>
+        <p class="faixa__resumo">Ler número, mostrar e esconder campos, e conferir tudo antes de enviar.</p>
+        <p class="faixa__meta"><span>14 min de leitura</span> <span>10 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-formulario-que-reage">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#o-capitulo-em-cinco-linhas">O capítulo em cinco linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-ponto-de-partida">O ponto de partida</a></li>
+                  <li class="guia-sumario__n3"><a href="#todo-campo-entrega-texto">Todo campo entrega texto</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-reagir">Quando reagir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-inscricao-na-feira-de-ciencias">Exemplo completo: a inscrição na feira de ciências</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-e-mail">O e-mail</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-formulario-dentro-da-tabela">Um formulário dentro da tabela</a></li>
+                  <li class="guia-sumario__n3"><a href="#onde-isso-aparece-no-trabalho">Onde isso aparece no trabalho</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-pagina-inteira-para-copiar">A página inteira, para copiar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-texto-ou-numero">Texto ou número</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-que-aparece">1. O que aparece?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-leia-o-numero">2. Leia o número</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-idade-no-limite">3. A idade no limite</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-nota-de-corte">4. A nota de corte</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-a-pessoa-ve-e-o-que-e-enviado">O que a pessoa vê e o que é enviado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-bronca-em-dobro">5. A bronca em dobro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-campo-que-nao-chegou">6. O campo que não chegou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-cidade-de-outro-estado">7. A cidade de outro estado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-regras-e-ajuda">Regras e ajuda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-qual-regra-de-e-mail">8. Qual regra de e-mail?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-ajuda-que-some-no-celular">9. A ajuda que some no celular</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-crie-um-campo-novo">10. Crie um campo novo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-total-que-chega-vazio">1. O total que chega vazio</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-data-invalida-nao-ajuda-ninguem">2. &quot;Data inválida&quot; não ajuda ninguém</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-entrega-ou-retirada">3. Entrega ou retirada</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> os campos, o <code>label</code> e o envio estão em <a href="/fundamentos-da-web/elementos-da-pagina">Elementos da página</a>. Eventos e DOM estão em <a href="/fundamentos-da-web/javascript">JavaScript</a>. Aqui, os dois trabalham juntos.</p>
+<h3 id="o-capitulo-em-cinco-linhas">O capítulo em cinco linhas</h3>
+<ul>
+<li>Todo campo entrega <strong>texto</strong>, mesmo quando a pessoa digita um número.</li>
+<li>A regra fica numa função que não conhece a página. A página só pergunta e mostra.</li>
+<li>Um campo que depende de outro precisa ser refeito quando o outro muda.</li>
+<li>O erro aparece ao lado do campo, diz como corrigir, e o foco vai até ele.</li>
+<li>A conferência no navegador ajuda a pessoa. Quem protege é o servidor.</li>
+</ul>
+<h3 id="o-ponto-de-partida">O ponto de partida</h3>
+<p>Nas aulas de 2016 e 2017, os exercícios eram páginas pequenas, uma para cada ideia: a lista de cidades que muda com o estado, o campo que aparece conforme a idade, a nota que impede o envio, o e-mail conferido na saída.</p>
+<p>Cada uma funciona sozinha. Juntas, num formulário de verdade, aparecem os cuidados que faltavam. É o que este capítulo faz.</p>
+<h3 id="todo-campo-entrega-texto">Todo campo entrega texto</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Todo campo entrega texto: Conta, Resultado, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Conta</th><th scope="col">Resultado</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">&quot;5&quot; + &quot;5&quot;</span></code></td><td><code>&quot;55&quot;</code></td><td>o <code>+</code> com textos junta</td></tr>
+<tr><td><code><span class="guia-inteiro">&quot;5&quot; - &quot;5&quot;</span></code></td><td><code>0</code></td><td>o <code>-</code> não existe para texto, e o JavaScript converte</td></tr>
+<tr><td><code>&quot;10&quot; &gt; &quot;9&quot;</code></td><td><code>false</code></td><td>dois textos: compara letra por letra, e &quot;1&quot; vem antes de &quot;9&quot;</td></tr>
+<tr><td><code><span class="guia-inteiro">&quot;10&quot; &gt; 9</span></code></td><td><code>true</code></td><td>com um número, converte</td></tr>
+<tr><td><code><span class="guia-inteiro">&quot;&quot; &gt; 18</span></code></td><td><code>false</code></td><td>texto vazio vira 0</td></tr>
+<tr><td><code>&quot;abc&quot; &gt; 18</code></td><td><code>false</code></td><td>vira &quot;não é número&quot;, e toda comparação dá falso</td></tr>
+</tbody></table></div>
+<p>A armadilha é que <strong>metade funciona</strong>. Subtrair dá certo, somar dá 55, e a pessoa procura o erro no lugar errado.</p>
+<p><code>parseInt</code> também engana: <code>parseInt(&quot;17 anos&quot;)</code> dá 17, e <code>parseInt(&quot;7,9&quot;)</code> dá 7. Ele lê até onde entende e joga o resto fora, sem avisar. Para um formulário, é melhor recusar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function lerNumero(texto) {
+  const limpo = texto.trim().replace(&quot;,&quot;, &quot;.&quot;);
+  return /^-?\d+(\.\d+)?$/.test(limpo) ? Number(limpo) : null;
+}</code></pre></div>
+<p>A vírgula do brasileiro é aceita. O resto que não for número vira <code>null</code>, e <code>null</code> pede uma mensagem.</p>
+<h3 id="quando-reagir">Quando reagir</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando reagir: Evento, Acontece, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Evento</th><th scope="col">Acontece</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td><code>input</code></td><td>a cada mudança no texto</td><td>mostrar ou esconder, contar letras</td></tr>
+<tr><td><code>change</code></td><td>ao terminar a mudança</td><td>lista de opções, conferir um campo</td></tr>
+<tr><td><code>blur</code></td><td>ao sair do campo, mesmo sem mudar</td><td>quase nunca sozinho</td></tr>
+<tr><td><code>submit</code></td><td>ao enviar, pelo botão ou pela tecla Enter</td><td>a conferência final</td></tr>
+</tbody></table></div>
+<p>Quando os dois do meio acontecem está no MDN, em inglês: <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event" target="_blank" rel="noopener noreferrer">change<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event" target="_blank" rel="noopener noreferrer">blur<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p><strong>Não dê bronca em quem ainda não chegou lá.</strong> Conferir no <code>blur</code> faz o campo vazio reclamar só porque a pessoa passou por ele com a tecla Tab. E um <code>alert</code> nessa hora interrompe tudo.</p>
+<p><strong>O envio tem um detalhe.</strong> Escrito no HTML, <code>onsubmit=&quot;valida()&quot;</code> chama a função e envia do mesmo jeito. Só <code>onsubmit=&quot;return valida()&quot;</code> consegue parar. Medido no navegador: sem o <code>return</code>, a função respondeu &quot;não&quot;, e o formulário foi. Com <code>addEventListener</code>, use <code>e.preventDefault()</code>, que não depende disso.</p>
+<h3 id="exemplo-completo-a-inscricao-na-feira-de-ciencias">Exemplo completo: a inscrição na feira de ciências</h3>
+<p>A página inteira está no fim do capítulo, em quatro arquivos, para copiar. Abra e preencha junto. São oito campos, e três dependem de outros.</p>
+<p><strong>1. A idade decide o responsável.</strong> Menor de 18 anos: o campo aparece.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const pedeResponsavel = (texto) =&gt; idadeValida(texto) !== null &amp;&amp; idadeValida(texto) &lt; 18;</code></pre></div>
+<p>No exercício da época, a conta era <code>idade &gt; 18</code>. Quem tem <strong>exatamente 18</strong> caía no lado errado. A pergunta &quot;e se for igual?&quot; acha esse erro sempre.</p>
+<p>Esconder não basta. Um campo escondido com um valor antigo <strong>vai no envio</strong>. Por isso, ele é escondido e desligado:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>$(&quot;bloco-responsavel&quot;).hidden = !pede;
+$(&quot;responsavel&quot;).disabled = !pede;</code></pre></div>
+<p><strong>2. O estado decide as cidades.</strong> Trocar o estado refaz a lista inteira, e a escolha anterior cai.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>$(&quot;cidade&quot;).replaceChildren(primeira, ...lista.map((c) =&gt; new Option(c, c)));</code></pre></div>
+<p><code>new Option</code> cria a opção a partir do texto. Montar HTML com pedaços de texto também funciona, até o dia em que o nome vem de outra pessoa e traz uma etiqueta dentro.</p>
+<p>No exercício da época, voltar o estado para o branco deixava as cidades antigas na lista. Aqui, estado vazio dá lista vazia.</p>
+<p><strong>3. A senha é conferida enquanto se digita, com calma.</strong> Quem digitou metade não errou ainda:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a inscrição na feira de ciências: Senha, Repetição, Aparece" tabindex="0"><table>
+<thead><tr><th scope="col">Senha</th><th scope="col">Repetição</th><th scope="col">Aparece</th></tr></thead>
+<tbody>
+<tr><td><code>12345678</code></td><td><code>1234</code></td><td>Continue digitando…</td></tr>
+<tr><td><code>12345678</code></td><td><code>12345679</code></td><td>As senhas estão diferentes.</td></tr>
+<tr><td><code>12345678</code></td><td><code>12345678</code></td><td>As senhas são iguais.</td></tr>
+</tbody></table></div>
+<p><strong>4. O envio confere tudo de uma vez.</strong> A função recebe os dados e devolve os erros por campo. Vazio quer dizer &quot;pode ir&quot;:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const erros = Regras.conferir(dados());
+for (const c of CAMPOS) mostrarErro(c, erros[c]);
+const primeiro = CAMPOS.find((c) =&gt; erros[c]);
+if (primeiro) $(primeiro).focus();</code></pre></div>
+<p>Envie o formulário em branco: aparecem <strong>5 erros</strong>, e o foco vai para o nome. A cidade não reclama ainda, porque depende do estado. O responsável também não, porque a idade não foi dita.</p>
+<p><strong>5. O que iria para o servidor.</strong> Com 15 anos, vai <code>responsavel = Rui</code>. Mude para 18, envie de novo, e o responsável não vai mais.</p>
+<h3 id="o-e-mail">O e-mail</h3>
+<p>A versão da época pedia três letras antes do <code>@</code> e outros três caracteres depois dele, sem olhar quais. Isso recusa <code>eu@example.com</code>, que é válido, e aceita <code>abc@@@@@</code>.</p>
+<p>Uma conferência simples olha a forma: algo, um <code>@</code>, algo com ponto. <strong>Se o e-mail existe, só se sabe mandando uma mensagem.</strong> Quanto mais esperta a regra, mais gente de verdade ela recusa.</p>
+<h3 id="um-formulario-dentro-da-tabela">Um formulário dentro da tabela</h3>
+<p>O cadastro da época punha o <code>&lt;form&gt;</code> dentro de <code>&lt;table&gt;</code>, para alinhar. Medido no navegador, os campos ainda são enviados. Mas três coisas se perdem:</p>
+<ul>
+<li>os rótulos sem <code>for</code> não levam ao campo;</li>
+<li>a opinião não é enviada, porque o <code>&lt;textarea&gt;</code> não tem <code>name</code>;</li>
+<li>a foto vai só pelo nome do arquivo, porque falta <code>enctype=&quot;multipart/form-data&quot;</code>.</li>
+</ul>
+<p>Nenhuma delas aparece na tela. Para achar, olhe o que saiu: aba <strong>Rede</strong> das ferramentas do navegador.</p>
+<h3 id="onde-isso-aparece-no-trabalho">Onde isso aparece no trabalho</h3>
+<ul>
+<li><strong>Cadastro e compra:</strong> CEP que preenche o endereço, bandeira do cartão, entrega ou retirada.</li>
+<li><strong>Sistemas internos:</strong> o tipo de chamado decide os próximos campos.</li>
+<li><strong>Atendimento:</strong> um formulário claro diminui ligações pedindo ajuda.</li>
+<li><strong>Testes:</strong> com a regra numa função, &quot;exatamente 18&quot; vira uma linha de teste.</li>
+</ul>
+<h3 id="a-pagina-inteira-para-copiar">A página inteira, para copiar</h3>
+<p>Salve os quatro arquivos na mesma pasta e abra o <code>index.html</code> com dois cliques. Nada é enviado. Use dados inventados.</p>
+<h4 id="index-html">index.html</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Um formulário que reage&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;estilo.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Feira de ciências&lt;/h1&gt;
+  &lt;p&gt;Página de estudo: nada é enviado. Use dados inventados.&lt;/p&gt;
+  &lt;form id=&quot;inscricao&quot; novalidate&gt;
+    &lt;h2&gt;Inscrição&lt;/h2&gt;
+    &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;nome&quot;&gt;Nome&lt;/label&gt;&lt;input id=&quot;nome&quot; name=&quot;nome&quot; autocomplete=&quot;name&quot; aria-describedby=&quot;erro-nome&quot;&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-nome&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;idade&quot;&gt;Idade, em anos&lt;/label&gt;&lt;input id=&quot;idade&quot; name=&quot;idade&quot; inputmode=&quot;numeric&quot; aria-describedby=&quot;erro-idade&quot;&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-idade&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;campo&quot; id=&quot;bloco-responsavel&quot; hidden&gt;&lt;label for=&quot;responsavel&quot;&gt;Nome do responsável&lt;/label&gt;&lt;input id=&quot;responsavel&quot; name=&quot;responsavel&quot; disabled aria-describedby=&quot;erro-responsavel&quot;&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-responsavel&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;dupla&quot;&gt;
+      &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;uf&quot;&gt;Estado&lt;/label&gt;&lt;select id=&quot;uf&quot; name=&quot;uf&quot; aria-describedby=&quot;erro-uf&quot;&gt;&lt;option value=&quot;&quot;&gt;Escolha o estado&lt;/option&gt;&lt;option value=&quot;MG&quot;&gt;Minas Gerais&lt;/option&gt;&lt;option value=&quot;RJ&quot;&gt;Rio de Janeiro&lt;/option&gt;&lt;option value=&quot;SP&quot;&gt;São Paulo&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-uf&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;cidade&quot;&gt;Cidade&lt;/label&gt;&lt;select id=&quot;cidade&quot; name=&quot;cidade&quot; aria-describedby=&quot;erro-cidade&quot;&gt;&lt;/select&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-cidade&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; aria-describedby=&quot;erro-email&quot;&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-email&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;dupla&quot;&gt;
+      &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;senha&quot;&gt;Senha, com 8 caracteres ou mais&lt;/label&gt;&lt;input id=&quot;senha&quot; name=&quot;senha&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot; aria-describedby=&quot;erro-senha&quot;&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-senha&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;repetida&quot;&gt;Repita a senha&lt;/label&gt;&lt;input id=&quot;repetida&quot; name=&quot;repetida&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot; aria-describedby=&quot;situacao erro-repetida&quot;&gt;&lt;p id=&quot;situacao&quot;&gt;&lt;/p&gt;&lt;p class=&quot;erro&quot; id=&quot;erro-repetida&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button&gt;Inscrever&lt;/button&gt;
+    &lt;p role=&quot;status&quot; id=&quot;resultado&quot;&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;section aria-labelledby=&quot;t-conta&quot;&gt;
+    &lt;h2 id=&quot;t-conta&quot;&gt;A conta que virava 55&lt;/h2&gt;
+    &lt;div class=&quot;dupla&quot;&gt;
+      &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;a&quot;&gt;Primeiro número&lt;/label&gt;&lt;input id=&quot;a&quot; inputmode=&quot;decimal&quot; value=&quot;5&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;campo&quot;&gt;&lt;label for=&quot;b&quot;&gt;Segundo número&lt;/label&gt;&lt;input id=&quot;b&quot; inputmode=&quot;decimal&quot; value=&quot;5&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;button&quot; id=&quot;somar&quot;&gt;Somar&lt;/button&gt; &lt;button type=&quot;button&quot; id=&quot;subtrair&quot;&gt;Subtrair&lt;/button&gt;
+    &lt;p role=&quot;status&quot; id=&quot;conta&quot;&gt;&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;script src=&quot;regras.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;pagina.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<h4 id="regras-js">regras.js</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>// As regras do formulário, sem tocar na página: por isso dá para testar no Node.
+globalThis.Regras = (() =&gt; {
+  const CIDADES = {
+    MG: [&quot;Belo Horizonte&quot;, &quot;Juiz de Fora&quot;, &quot;Uberlândia&quot;],
+    RJ: [&quot;Duque de Caxias&quot;, &quot;Rio de Janeiro&quot;, &quot;São Gonçalo&quot;],
+    SP: [&quot;Campinas&quot;, &quot;Osasco&quot;, &quot;São Paulo&quot;],
+  };
+
+  // Todo campo entrega texto. &quot;7,5&quot; vira 7.5; &quot;&quot;, &quot;7 anos&quot; e &quot;abc&quot; viram null.
+  function lerNumero(texto) {
+    const limpo = texto.trim().replace(&quot;,&quot;, &quot;.&quot;);
+    return /^-?\d+(\.\d+)?$/.test(limpo) ? Number(limpo) : null;
+  }
+
+  function calcular(operacao, textoA, textoB) {
+    const [a, b] = [lerNumero(textoA), lerNumero(textoB)];
+    if (a === null || b === null) return { erro: &quot;Escreva os dois números.&quot; };
+    return { valor: operacao === &quot;somar&quot; ? a + b : a - b };
+  }
+
+  const cidadesDe = (uf) =&gt; (Object.hasOwn(CIDADES, uf) ? CIDADES[uf] : []);
+
+  function idadeValida(texto) {
+    const idade = lerNumero(texto);
+    return idade !== null &amp;&amp; Number.isInteger(idade) &amp;&amp; idade &gt;= 0 &amp;&amp; idade &lt;= 120 ? idade : null;
+  }
+  // Sem idade, ainda não se sabe: o campo do responsável fica escondido.
+  const pedeResponsavel = (texto) =&gt; idadeValida(texto) !== null &amp;&amp; idadeValida(texto) &lt; 18;
+
+  // Confere só a forma. Se o e-mail existe, só se sabe enviando uma mensagem.
+  const pareceEmail = (texto) =&gt; /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(texto.trim());
+
+  function situacaoDaSenha(senha, repetida) {
+    if (!repetida) return &quot;&quot;;
+    if (senha === repetida) return &quot;As senhas são iguais.&quot;;
+    return senha.startsWith(repetida) ? &quot;Continue digitando…&quot; : &quot;As senhas estão diferentes.&quot;;
+  }
+
+  // Devolve um objeto { campo: mensagem }. Vazio quer dizer que pode enviar.
+  function conferir(d) {
+    const erros = {};
+    if (!d.nome.trim()) erros.nome = &quot;Escreva o seu nome.&quot;;
+    if (idadeValida(d.idade) === null) erros.idade = &quot;Escreva a idade em anos, só com números.&quot;;
+    else if (pedeResponsavel(d.idade) &amp;&amp; !d.responsavel.trim()) erros.responsavel = &quot;Para menores de 18 anos, escreva o nome do responsável.&quot;;
+    if (!cidadesDe(d.uf).length) erros.uf = &quot;Escolha o estado.&quot;;
+    else if (!cidadesDe(d.uf).includes(d.cidade)) erros.cidade = &quot;Escolha a cidade.&quot;;
+    if (!pareceEmail(d.email)) erros.email = &quot;Escreva o e-mail completo, como nome@example.com.&quot;;
+    if (d.senha.length &lt; 8) erros.senha = &quot;Use pelo menos 8 caracteres.&quot;;
+    else if (d.senha !== d.repetida) erros.repetida = &quot;Repita a mesma senha.&quot;;
+    return erros;
+  }
+
+  return { lerNumero, calcular, cidadesDe, idadeValida, pedeResponsavel, pareceEmail, situacaoDaSenha, conferir };
+})();</code></pre></div>
+<h4 id="pagina-js">pagina.js</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>// Liga as regras à página. Nada aqui decide: só lê os campos, pergunta às regras e mostra.
+const $ = (id) =&gt; document.getElementById(id);
+const form = $(&quot;inscricao&quot;);
+const CAMPOS = [&quot;nome&quot;, &quot;idade&quot;, &quot;responsavel&quot;, &quot;uf&quot;, &quot;cidade&quot;, &quot;email&quot;, &quot;senha&quot;, &quot;repetida&quot;];
+const dados = () =&gt; Object.fromEntries(CAMPOS.map((c) =&gt; [c, $(c).value]));
+
+function mostrarErro(campo, texto = &quot;&quot;) {
+  $(`erro-${campo}`).textContent = texto;
+  $(campo).toggleAttribute(&quot;aria-invalid&quot;, Boolean(texto));
+  if (texto) $(campo).setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+}
+
+function verIdade() {
+  const pede = Regras.pedeResponsavel($(&quot;idade&quot;).value);
+  $(&quot;bloco-responsavel&quot;).hidden = !pede;
+  $(&quot;responsavel&quot;).disabled = !pede; // escondido e desligado: não vai no envio
+}
+
+function verCidades() {
+  const lista = Regras.cidadesDe($(&quot;uf&quot;).value);
+  const primeira = new Option(lista.length ? &quot;Escolha a cidade&quot; : &quot;Escolha antes o estado&quot;, &quot;&quot;);
+  $(&quot;cidade&quot;).replaceChildren(primeira, ...lista.map((c) =&gt; new Option(c, c)));
+  $(&quot;cidade&quot;).disabled = !lista.length;
+}
+
+$(&quot;idade&quot;).addEventListener(&quot;input&quot;, verIdade);
+$(&quot;uf&quot;).addEventListener(&quot;change&quot;, verCidades);
+for (const id of [&quot;senha&quot;, &quot;repetida&quot;]) $(id).addEventListener(&quot;input&quot;, () =&gt; ($(&quot;situacao&quot;).textContent = Regras.situacaoDaSenha($(&quot;senha&quot;).value, $(&quot;repetida&quot;).value)));
+
+// Ao sair do campo: só confere o que já foi preenchido. Não se dá bronca em quem ainda não chegou lá.
+for (const c of CAMPOS) $(c).addEventListener(&quot;change&quot;, () =&gt; $(c).value &amp;&amp; mostrarErro(c, Regras.conferir(dados())[c]));
+
+form.addEventListener(&quot;submit&quot;, (e) =&gt; {
+  e.preventDefault(); // nesta página de estudo não há servidor
+  const erros = Regras.conferir(dados());
+  for (const c of CAMPOS) mostrarErro(c, erros[c]);
+  const primeiro = CAMPOS.find((c) =&gt; erros[c]);
+  if (primeiro) {
+    $(&quot;resultado&quot;).textContent = `Falta corrigir: ${Object.keys(erros).length}.`;
+    $(primeiro).focus();
+    return;
+  }
+  const enviados = [...new FormData(form)].filter(([k]) =&gt; ![&quot;senha&quot;, &quot;repetida&quot;].includes(k));
+  $(&quot;resultado&quot;).textContent = `Pronto. Iria para o servidor: ${enviados.map(([k, v]) =&gt; `${k} = ${v}`).join(&quot;; &quot;)}; e a senha.`;
+});
+
+for (const op of [&quot;somar&quot;, &quot;subtrair&quot;]) $(op).addEventListener(&quot;click&quot;, () =&gt; {
+  const r = Regras.calcular(op, $(&quot;a&quot;).value, $(&quot;b&quot;).value);
+  $(&quot;conta&quot;).textContent = r.erro ?? `Resultado: ${String(Number(r.valor.toFixed(10))).replace(&quot;.&quot;, &quot;,&quot;)}`;
+});
+
+verIdade();
+verCidades();</code></pre></div>
+<h4 id="estilo-css">estilo.css</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>:root { color-scheme:light dark; --fundo:#fff; --texto:#1b1f24; --linha:#6b7683; --caixa:#f3f5f8; --destaque:#1a56c4; --erro:#b3261e; }
+@media (prefers-color-scheme:dark) { :root { --fundo:#0f1318; --texto:#e8ecf1; --linha:#768390; --caixa:#1a2027; --destaque:#8ab8ff; --erro:#ff9d94; } }
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width:46rem; padding:1rem; background:var(--fundo); color:var(--texto); font:1rem/1.6 system-ui, sans-serif; overflow-wrap:break-word; }
+a { color:var(--destaque); }
+label { display:block; font-weight:600; }
+input, select, button { font:inherit; color:inherit; background:var(--fundo); border:1px solid var(--linha); border-radius:.3rem; padding:.5rem .6rem; min-height:2.75rem; max-width:100%; }
+input, select { width:100%; }
+button { cursor:pointer; font-weight:600; background:var(--caixa); }
+:focus-visible { outline:3px solid var(--destaque); outline-offset:2px; }
+.campo { margin:0 0 1rem; }
+.erro { color:var(--erro); margin:.25rem 0 0; }
+.erro:empty { display:none; }
+[aria-invalid=&quot;true&quot;] { border:2px solid var(--erro); }
+.dupla { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap:0 1rem; }
+[role=&quot;status&quot;] { min-height:1.6em; font-weight:600; }</code></pre></div>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Sei dizer por que 5 + 5 deu 55, e 5 − 5 deu 0.</span></label></li>
+<li><label><input type="checkbox" /> <span>Meu campo escondido não vai no envio.</span></label></li>
+<li><label><input type="checkbox" /> <span>Testei o valor exato do limite.</span></label></li>
+<li><label><input type="checkbox" /> <span>Preenchi o formulário inteiro só com o teclado.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As contas rodaram no navegador. Tente responder antes de abrir a resolução.</p>
+<h3 id="exercicios-texto-ou-numero">Texto ou número</h3>
+<h4 id="exercicios-1-o-que-aparece">1. O que aparece?</h4>
+<p><strong>Enunciado.</strong> A pessoa digita 10 no primeiro campo e 2 no segundo. O que dá <code>a.value + b.value</code>? E <code>a.value &gt; b.value</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> São textos. A soma junta: <code>&quot;102&quot;</code>. A comparação olha a primeira letra: &quot;1&quot; vem antes de &quot;2&quot;, então <code>&quot;10&quot; &gt; &quot;2&quot;</code> é <strong>falso</strong>. Convertendo, dá 12 e verdadeiro.</p>
+</div></details>
+<h4 id="exercicios-2-leia-o-numero">2. Leia o número</h4>
+<p><strong>Enunciado.</strong> O que <code>lerNumero</code> devolve para <code>&quot; 7,5 &quot;</code>, <code>&quot;1.299,90&quot;</code>, <code>&quot;&quot;</code> e <code>&quot;3x&quot;</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <code>7.5</code>, <code>null</code>, <code>null</code> e <code>null</code>. O segundo tem ponto e vírgula: a função troca a vírgula, sobra <code>1.299.90</code>, e isso não é um número. Para valores com milhar, a regra precisa ser outra: tire os pontos e depois troque a vírgula. Só que aí <code>7.5</code> viraria 75. Escolha um jeito e diga qual é, ao lado do campo.</p>
+</div></details>
+<h4 id="exercicios-3-a-idade-no-limite">3. A idade no limite</h4>
+<p><strong>Enunciado.</strong> Quem responde ao campo do responsável com 17, 18, vazio e &quot;dezoito&quot;?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Só o de <strong>17</strong>. Com 18, a pessoa é maior. Vazio e &quot;dezoito&quot; ainda não dizem a idade: o campo não aparece, e o envio pede a idade em números.</p>
+</div></details>
+<h4 id="exercicios-4-a-nota-de-corte">4. A nota de corte</h4>
+<p><strong>Enunciado.</strong> Um exercício da época liberava o envio com <code>nota &gt; 5</code>. A escola aprova com 5. O que está errado, e qual a conta certa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Quem tirou 5 é barrado. O certo é <code>nota &gt;= 5</code>. E a nota precisa virar número antes: com vírgula, <code>&quot;7,5&quot; &gt;= 5</code> é <strong>falso</strong>, porque &quot;7,5&quot; não é número para o JavaScript.</p>
+</div></details>
+<h3 id="exercicios-o-que-a-pessoa-ve-e-o-que-e-enviado">O que a pessoa vê e o que é enviado</h3>
+<h4 id="exercicios-5-a-bronca-em-dobro">5. A bronca em dobro</h4>
+<p><strong>Enunciado.</strong> A página tinha uma função que conferia e avisava, e outra que chamava a primeira e avisava também. O que a pessoa vê ao enviar uma nota baixa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Dois avisos iguais.</strong> Separe: uma função só responde sim ou não, e quem chamou decide mostrar.</p>
+</div></details>
+<h4 id="exercicios-6-o-campo-que-nao-chegou">6. O campo que não chegou</h4>
+<p><strong>Enunciado.</strong> O formulário tem <code>&lt;textarea rows=&quot;8&quot;&gt;</code>, e o servidor não recebe a opinião. Conserte.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Falta <code>name</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;label for=&quot;opiniao&quot;&gt;Opinião&lt;/label&gt;
+&lt;textarea id=&quot;opiniao&quot; name=&quot;opiniao&quot; rows=&quot;8&quot;&gt;&lt;/textarea&gt;</code></pre></div>
+</div></details>
+<h4 id="exercicios-7-a-cidade-de-outro-estado">7. A cidade de outro estado</h4>
+<p><strong>Enunciado.</strong> A pessoa escolhe MG e Juiz de Fora, troca para SP e envia. O que acontece na nossa página?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A lista foi refeita e a cidade voltou a ficar vazia. O envio mostra &quot;Escolha a cidade.&quot; Sem refazer, iria &quot;SP, Juiz de Fora&quot;.</p>
+</div></details>
+<h3 id="exercicios-regras-e-ajuda">Regras e ajuda</h3>
+<h4 id="exercicios-8-qual-regra-de-e-mail">8. Qual regra de e-mail?</h4>
+<p><strong>Enunciado.</strong> Diga o que cada regra faz com <code>eu@example.com</code>, <code>ana@exemplo</code> e <code>ana @example.com</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Qual regra de e-mail?: E-mail \ regra, Regra da época, Nossa regra" tabindex="0"><table>
+<thead><tr><th scope="col">E-mail \ regra</th><th scope="col">Regra da época</th><th scope="col">Nossa regra</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>eu@example.com</code></th><td>recusa: só 2 letras antes do @</td><td>aceita</td></tr>
+<tr><th scope="row"><code>ana@exemplo</code></th><td>aceita</td><td>recusa: falta o ponto</td></tr>
+<tr><th scope="row"><code>ana @example.com</code></th><td>aceita</td><td>recusa: tem espaço</td></tr>
+</tbody></table></div>
+</div></details>
+<h4 id="exercicios-9-a-ajuda-que-some-no-celular">9. A ajuda que some no celular</h4>
+<p><strong>Enunciado.</strong> Uma página explicava HTML, CSS e JavaScript quando o mouse passava por cima da palavra. Quem não consegue ler?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Quem usa celular, teclado ou leitor de tela. O texto que aparece com o mouse tem um critério só dele na <a href="https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html" target="_blank" rel="noopener noreferrer">WCAG 2.2, 1.4.13, em inglês<span class="sr-only"> (abre em nova aba)</span></a>. O mais simples é trocar por um botão que abre a explicação, ou por <code>&lt;details&gt;</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;details&gt;&lt;summary&gt;O que é CSS?&lt;/summary&gt;&lt;p&gt;A linguagem que diz como a página aparece.&lt;/p&gt;&lt;/details&gt;</code></pre></div>
+</div></details>
+<h4 id="exercicios-10-crie-um-campo-novo">10. Crie um campo novo</h4>
+<p><strong>Enunciado.</strong> Inclua &quot;Qual é o seu ônibus?&quot;, que só aparece para quem marcou &quot;Vou de ônibus&quot;. Quais são os passos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Escreva a regra: <code>const pedeOnibus = (marcado, linha) =&gt; marcado &amp;&amp; !linha.trim();</code></li>
+<li>Teste os dois lados: marcado e vazio pede; desmarcado não pede.</li>
+<li>Na página, esconda <strong>e desligue</strong> o campo quando a caixa estiver desmarcada.</li>
+<li>Junte o erro à lista do envio.</li>
+<li>Marque, preencha, desmarque e envie: a linha não pode ir.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-total-que-chega-vazio">1. O total que chega vazio</h3>
+<p>Num sistema de pedidos, a página soma os itens e mostra o total num campo desligado, para ninguém digitar por cima. No servidor, o total chega vazio.</p>
+<p>O campo com <code>disabled</code> não vai no envio. Se a pessoa não pode mudar o valor, mas ele precisa ir, use <code>readonly</code>: o campo aparece, recebe o foco e é enviado. E o servidor refaz a soma de todo jeito, porque o que vem da página pode ter sido trocado.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled" target="_blank" rel="noopener noreferrer">MDN, o atributo disabled, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-data-invalida-nao-ajuda-ninguem">2. &quot;Data inválida&quot; não ajuda ninguém</h3>
+<p>Uma escola recebe ligações todo começo de ano, porque a matrícula mostra &quot;Data inválida&quot; e nada mais. A pessoa escreveu 5/3, sem o ano.</p>
+<p>O tutorial de formulários do W3C pede mensagens curtas, fáceis de entender e que digam como consertar. &quot;Escreva dia, mês e ano, como 05/03/2012&quot; resolve sem telefonema. Se houver vários erros, ele sugere uma lista no alto da página, com um link para cada campo.</p>
+<p><strong>Fonte:</strong> <a href="https://www.w3.org/WAI/tutorials/forms/notifications/" target="_blank" rel="noopener noreferrer">W3C, avisos em formulários, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-entrega-ou-retirada">3. Entrega ou retirada</h3>
+<p><strong>Exemplo nosso.</strong> Uma padaria aceita encomendas pela página. Quem escolhe &quot;entrega&quot; vê os campos de rua e número; quem escolhe &quot;retirar na loja&quot; vê o horário.</p>
+<p>Uma pessoa começa pela entrega, escreve o endereço e muda para retirada. Se o endereço só ficar escondido, ele vai junto, e o motoboy sai com o bolo de quem vem buscar. Esconda e desligue. E teste a ida e a volta: escolher, preencher, mudar de ideia e enviar.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Desenvolvimento Web do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-web-if/a-pagina-de-2016-refeita"><span>Próximo:</span> A página de 2016, refeita</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O estado combinado | Aplicações de Cloud, IoT e Indústria 4.0 em Python | learnTECH</title>
+    <meta name="description" content="O que foi pedido e o que está feito são coisas diferentes, e a regra só avisa quando muda." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/cloud-iot-e-industria-em-python/o-estado-combinado" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O estado combinado | Aplicações de Cloud, IoT e Indústria 4.0 em Python | learnTECH" />
+    <meta property="og:description" content="O que foi pedido e o que está feito são coisas diferentes, e a regra só avisa quando muda." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/cloud-iot-e-industria-em-python/o-estado-combinado" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/cloud-iot-e-industria-em-python">Aplicações de Cloud, IoT e Indústria 4.0 em Python</a></li>
+            <li><span aria-current="page">O estado combinado</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aplicações de Cloud, IoT e Indústria 4.0 em Python: capítulo 6 de 9</p>
+        <h1>O estado combinado</h1>
+        <p class="faixa__resumo">O que foi pedido e o que está feito são coisas diferentes, e a regra só avisa quando muda.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-estado-combinado">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-pedido-e-uma-coisa-estado-e-outra">A ideia central: pedido é uma coisa, estado é outra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-sombra-da-camara">Exemplo completo: a sombra da câmara</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher-ou-montar-a-plataforma">Passo a passo: escolher ou montar a plataforma</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pedido-e-estado">Pedido e estado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-tela-otimista">1. A tela otimista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-cinco-pedidos-em-dois-dias">2. Cinco pedidos em dois dias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-botao-da-parede">3. O botão da parede</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ordem-e-disputa">Ordem e disputa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-porcao-de-racao">4. A porção de ração</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-portao-de-ontem">5. O portão de ontem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dois-pedidos-juntos">6. Dois pedidos juntos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-regras-e-plataforma">Regras e plataforma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-trinta-minutos-de-silencio">7. Trinta minutos de silêncio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-montar-ou-assinar">8. Montar ou assinar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-duzentas-placas">9. Duzentas placas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-cada-um-escreve-no-seu-lado">1. Cada um escreve no seu lado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-plataforma-que-mudou-de-maos">2. A plataforma que mudou de mãos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-ar-condicionado-do-escritorio">3. O ar-condicionado do escritório</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Do celular, a Dona Celeste mudou a câmara para 10 graus. A tela mostrou &quot;10&quot;. No dia seguinte, a câmara estava a 12. A placa tinha ficado sem rede justo naquela hora, e a ordem nunca chegou.</p>
+<p>— Mas ali dizia 10! — reclamou ela.
+— Ali dizia o que a senhora <strong>pediu</strong> — explicou o Ravi. — Não o que a câmara <strong>estava fazendo</strong>.</p>
+<p><strong>Para quem é.</strong> Para quem vai escolher uma plataforma de IoT ou montar uma. <strong>Para ir mais fundo:</strong> <a href="/disciplinas/big-data-em-python/so-quando-pedirem">Só quando pedirem</a> e o resto do curso de Big Data, para quando as leituras se acumulam.</p>
+<h3 id="a-ideia-central-pedido-e-uma-coisa-estado-e-outra">A ideia central: pedido é uma coisa, estado é outra</h3>
+<p>Entre os aparelhos e as telas fica a <strong>plataforma</strong>, também chamada de <em>middleware</em>. Ela evita que cada projeto refaça as mesmas peças:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: pedido é uma coisa, estado é outra: Peça, Pergunta que responde" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">Pergunta que responde</th></tr></thead>
+<tbody>
+<tr><td><strong>cadastro</strong></td><td>que aparelhos são meus, e quem é cada um?</td></tr>
+<tr><td><strong>entrada</strong></td><td>como a mensagem chega, por MQTT, HTTP ou CoAP?</td></tr>
+<tr><td><strong>histórico</strong></td><td>qual era a temperatura ontem?</td></tr>
+<tr><td><strong>regras</strong></td><td>se passar de 13, avisar quem?</td></tr>
+<tr><td><strong>estado</strong></td><td>o que foi pedido, e o que ele diz estar fazendo?</td></tr>
+<tr><td><strong>atualização</strong></td><td>como mando o programa novo para todos?</td></tr>
+</tbody></table></div>
+<p>A quinta peça resolve a história da abertura. A plataforma guarda uma <strong>cópia do estado</strong> do aparelho, com dois lados: o <strong>desejado</strong>, escrito pelas telas, e o <strong>relatado</strong>, escrito só pelo aparelho. A diferença entre os dois é a tarefa pendente. A Amazon chama essa cópia de <a href="https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html" target="_blank" rel="noopener noreferrer">sombra do aparelho<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>Com isso, a ordem não se perde: quando a placa voltar, ela pergunta &quot;o que falta?&quot;, faz e relata.</p>
+<h3 id="exemplo-completo-a-sombra-da-camara">Exemplo completo: a sombra da câmara</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Sombra {
+  desejado = {}; relatado = {}; versao = 0;
+  pedir(mudanca) { Object.assign(this.desejado, mudanca); this.versao++; }
+  relatar(estado) { Object.assign(this.relatado, estado); this.versao++; }
+  falta() {
+    return Object.fromEntries(Object.entries(this.desejado).filter(([k, v]) =&gt; this.relatado[k] !== v));
+  }
+  tela() {
+    const f = this.falta();
+    return Object.entries(this.relatado).map(([k, v]) =&gt; (k in f ? `${k}: ${v} (pedido: ${f[k]}, aguardando)` : `${k}: ${v}`)).join(' | ');
+  }
+}
+const camara = new Sombra();
+camara.relatar({ alvo: 12, ventilador: 'automático' });
+camara.pedir({ alvo: 10 });
+console.log('sem rede: ', camara.tela());
+camara.pedir({ alvo: 9 });
+camara.pedir({ alvo: 10.5 });
+console.log('ao voltar, falta:', camara.falta());
+
+const placa = { alvo: 12, limites: [10, 14] };
+const aplicar = (falta) =&gt; {
+  const [min, max] = placa.limites;
+  if ('alvo' in falta) placa.alvo = Math.min(max, Math.max(min, falta.alvo));
+  return { alvo: placa.alvo };
+};
+camara.relatar(aplicar(camara.falta()));
+console.log('com rede: ', camara.tela());</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>sem rede:  alvo: 12 (pedido: 10, aguardando) | ventilador: automático
+ao voltar, falta: { alvo: 10.5 }
+com rede:  alvo: 10.5 | ventilador: automático</samp></pre>
+<p>Repare em duas coisas. Os três pedidos feitos sem rede viraram <strong>um</strong>, o último. Isso é ótimo para &quot;qual o alvo&quot; e seria péssimo para &quot;abra o portão três vezes&quot;: estado se substitui, ordem se enfileira.</p>
+<p>E a placa não obedece a qualquer pedido. Ela tem limites próprios. Se alguém pedir 2 graus por engano, ela fica em 10 e relata 10, e a tela mostra os dois números:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>camara.pedir({ alvo: 2 });
+camara.relatar(aplicar(camara.falta()));
+console.log(camara.tela());</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>alvo: 10 (pedido: 2, aguardando) | ventilador: automático</samp></pre>
+<p>Falta uma peça: &quot;aguardando&quot; aqui engana, porque a placa já respondeu e não vai obedecer. Num sistema de verdade, ela relata também o motivo (<code>recusado: fora de 10 a 14</code>), e a tela mostra &quot;recusado&quot;.</p>
+<h4 id="regras-que-nao-gritam">Regras que não gritam</h4>
+<p>A regra &quot;passou de 13, avise&quot; manda uma mensagem por leitura enquanto durar o calor. O certo é avisar na <strong>mudança</strong> de estado: quando começou e quando acabou.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const leituras = [11, 12, 13.2, 13.5, 13.1, 12.9, 13.3, 12.4, 11.8];
+const ingenua = leituras.filter((g) =&gt; g &gt; 13).length;
+let quente = false;
+const avisos = [];
+for (const g of leituras) {
+  if (!quente &amp;&amp; g &gt; 13) { quente = true; avisos.push(`esquentou (${g})`); }
+  if (quente &amp;&amp; g &lt; 12.5) { quente = false; avisos.push(`normalizou (${g})`); }
+}
+console.log('regra ingênua:', ingenua, 'mensagens');
+console.log('na mudança:   ', avisos.join(', '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>regra ingênua: 4 mensagens
+na mudança:    esquentou (13.2), normalizou (12.4)</samp></pre>
+<p>É a folga do <a href="/disciplinas/cloud-iot-e-industria-em-python/sentir-e-agir">capítulo 2</a>, agora protegendo a paciência das pessoas.</p>
+<h4 id="pronta-ou-montada">Pronta ou montada?</h4>
+<p>Há plataformas de vários tipos. O <a href="https://www.mathworks.com/help/thingspeak/" target="_blank" rel="noopener noreferrer">ThingSpeak<span class="sr-only"> (abre em nova aba)</span></a> recebe dados em canais e os analisa com MATLAB, e é comum em ensino. O <a href="https://thingsboard.io/docs/why-thingsboard/" target="_blank" rel="noopener noreferrer">ThingsBoard<span class="sr-only"> (abre em nova aba)</span></a> traz cadastro, painéis e regras e se instala na própria máquina. O código é público, mas, desde a versão 4.4, a licença põe limites ao uso. Leia a licença antes de escolher: ela também muda. As grandes nuvens vendem as peças separadas. E algumas acabam: o Xively, muito citado em cursos, passou de dono em dono, e hoje o endereço dele <a href="https://en.wikipedia.org/wiki/Xively" target="_blank" rel="noopener noreferrer">leva a outra página<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>Para escolher, a pergunta que mais economiza dor é: <strong>consigo tirar meus dados e trocar de endereço sem subir na escada?</strong></p>
+<h3 id="passo-a-passo-escolher-ou-montar-a-plataforma">Passo a passo: escolher ou montar a plataforma</h3>
+<ol>
+<li>Liste as seis peças e marque as que você precisa hoje.</li>
+<li>Separe desejado e relatado desde o primeiro aparelho.</li>
+<li>Dê limites próprios à placa.</li>
+<li>Escreva cada regra com começo, fim e quem recebe.</li>
+<li>Teste a exportação dos dados antes de assinar.</li>
+<li>Guarde o endereço da plataforma numa configuração, e não dentro do programa.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Num aplicativo que controla algo, desligue a internet do aparelho e mude um valor. A tela mostra o pedido ou o estado?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Pedido e estado, estado e ordem, regra que avisa e regra que cansa.</p>
+<h3 id="exercicios-pedido-e-estado">Pedido e estado</h3>
+<h4 id="exercicios-1-a-tela-otimista">1. A tela otimista</h4>
+<p><strong>Enunciado.</strong> A tela mostra o valor pedido assim que a pessoa toca, sem avisar que é só um pedido. Qual é o risco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Se o aparelho estiver sem rede, nada mudou, e a pessoa vai embora tranquila. Foi assim que a câmara ficou em 12.</p>
+<p><strong>Resposta:</strong> <strong>a pessoa acredita que já foi feito</strong>. Mostre o relatado e, ao lado, o pedido pendente.</p>
+</div></details>
+<h4 id="exercicios-2-cinco-pedidos-em-dois-dias">2. Cinco pedidos em dois dias</h4>
+<p><strong>Enunciado.</strong> O aparelho ficou dois dias sem rede, e chegaram cinco pedidos de alvo. Quantos ele aplica ao voltar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Alvo é estado, e estado se substitui. A diferença entre o desejado e o relatado mostra só o último valor.</p>
+<p><strong>Resposta:</strong> <strong>um só, o último pedido</strong>. Os outros quatro já não valem.</p>
+</div></details>
+<h4 id="exercicios-3-o-botao-da-parede">3. O botão da parede</h4>
+<p><strong>Enunciado.</strong> Alguém girou o botão na parede e mudou o alvo da câmara para 11. O que a placa deve fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Ela relata o que está fazendo de verdade: 11. O desejado antigo continua na plataforma, e alguém tem de decidir sobre ele.</p>
+<p><strong>Resposta:</strong> <strong>relatar 11 na mesma hora</strong>. Se o desejado não for atualizado, a próxima conversa desfaz o gesto da pessoa.</p>
+</div></details>
+<h3 id="exercicios-ordem-e-disputa">Ordem e disputa</h3>
+<h4 id="exercicios-4-a-porcao-de-racao">4. A porção de ração</h4>
+<p><strong>Enunciado.</strong> &quot;Libere uma porção de ração&quot; é estado ou ordem? O que muda no jeito de guardar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Três pedidos são três porções, e não uma. Se o último substituísse os outros, os animais comeriam menos.</p>
+<p><strong>Resposta:</strong> <strong>é uma ordem, e precisa de fila</strong>. Dê também um número e uma validade a cada pedido.</p>
+</div></details>
+<h4 id="exercicios-5-o-portao-de-ontem">5. O portão de ontem</h4>
+<p><strong>Enunciado.</strong> Por que uma ordem como &quot;abra o portão&quot; precisa de validade?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Se a rede caiu ontem e voltou hoje, a ordem ainda está na fila. Cumprida agora, abriria o portão sem ninguém por perto.</p>
+<p><strong>Resposta:</strong> <strong>para não ser cumprida tarde demais</strong>. Ordem vencida se descarta e se anota.</p>
+</div></details>
+<h4 id="exercicios-6-dois-pedidos-juntos">6. Dois pedidos juntos</h4>
+<p><strong>Enunciado.</strong> Duas pessoas pedem alvos diferentes quase ao mesmo tempo. Qual deles vale?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Vale o que chegar por último, porque ele substitui o outro. O número da versão ajuda a perceber a disputa.</p>
+<p><strong>Resposta:</strong> <strong>o último que chegar</strong>. Um pedido feito em cima de uma versão antiga pode ser recusado, e a pessoa decide de novo.</p>
+</div></details>
+<h3 id="exercicios-regras-e-plataforma">Regras e plataforma</h3>
+<h4 id="exercicios-7-trinta-minutos-de-silencio">7. Trinta minutos de silêncio</h4>
+<p><strong>Enunciado.</strong> A regra é: avisar quando não houver notícia há 30 minutos. Quem deve executá-la, a placa ou a plataforma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Pense em quem ainda está de pé quando a regra precisa funcionar. A placa sem energia não executa nada.</p>
+<p><strong>Resposta:</strong> <strong>a plataforma, que continua ligada</strong>. Uma placa desligada não consegue avisar que está desligada.</p>
+</div></details>
+<h4 id="exercicios-8-montar-ou-assinar">8. Montar ou assinar</h4>
+<p><strong>Enunciado.</strong> Quando vale a pena montar a própria plataforma, em vez de usar uma pronta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Some o tempo de manter, e não só o de fazer. Com poucos aparelhos e poucas peças, a conta pode fechar.</p>
+<p><strong>Resposta:</strong> <strong>quando são poucas peças, ou quando os dados não podem sair dali</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-duzentas-placas">9. Duzentas placas</h4>
+<p><strong>Enunciado.</strong> A plataforma mudou de preço, e o endereço dela está escrito dentro do programa de 200 placas. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O endereço vive no programa, e mudar o endereço é trocar o programa das 200. Tudo depende de dar para atualizar à distância.</p>
+<p><strong>Resposta:</strong> <strong>é preciso atualizar as duzentas</strong>. À distância, é um dia de trabalho com cuidado. Sem isso, é uma escada por placa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-cada-um-escreve-no-seu-lado">1. Cada um escreve no seu lado</h3>
+<p>O manual da Amazon chama a cópia do estado de sombra do aparelho. Ele pede que o aparelho escreva só no estado relatado, e os aplicativos, só no desejado. Se os dois escrevem no mesmo lugar, ninguém sabe quem tem razão.</p>
+<p><strong>O que fazer:</strong> no seu banco de dados, crie duas colunas, pedido e estado. Escreva ao lado de cada uma quem pode mudá-la.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html" target="_blank" rel="noopener noreferrer">AWS, sombra do aparelho<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-plataforma-que-mudou-de-maos">2. A plataforma que mudou de mãos</h3>
+<p>O Xively aparece em muito curso de IoT. Ele passou de dono em dono, e hoje o endereço dele leva a outra página.</p>
+<p><strong>O que fazer:</strong> aprenda as seis peças, que valem para qualquer plataforma, e não só os botões de uma. Antes de assinar, exporte seus dados uma vez, de verdade, e abra o arquivo. Se não der, você já sabe o preço de sair.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Xively" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Xively</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-ar-condicionado-do-escritorio">3. O ar-condicionado do escritório</h3>
+<p><strong>Exemplo nosso:</strong> o aplicativo mostra 23 assim que alguém toca. O aparelho estava em manutenção e recusou. Três pessoas abriram chamado, porque a tela dizia uma coisa e a sala, outra.</p>
+<p><strong>O que fazer:</strong> mostre três palavras na tela: aguardando, feito e recusado. Cada uma evita um telefonema.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Aplicações de Cloud, IoT e Indústria 4.0 em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/cloud-iot-e-industria-em-python/cada-conversa-um-protocolo"><span>Anterior:</span> Cada conversa, um protocolo</a>
+          <a class="passar__depois" href="/disciplinas/cloud-iot-e-industria-em-python/a-fabrica-que-se-ve"><span>Próximo:</span> A fábrica que se vê</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

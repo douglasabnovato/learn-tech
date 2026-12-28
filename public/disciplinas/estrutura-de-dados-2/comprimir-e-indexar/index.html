@@ -1,0 +1,543 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comprimir e indexar | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Escrever o mesmo texto com menos bits, por letras ou por palavras, e montar o índice de uma busca." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/comprimir-e-indexar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Comprimir e indexar | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Escrever o mesmo texto com menos bits, por letras ou por palavras, e montar o índice de uma busca." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/comprimir-e-indexar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Comprimir e indexar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 10 de 10</p>
+        <h1>Comprimir e indexar</h1>
+        <p class="faixa__resumo">Escrever o mesmo texto com menos bits, por letras ou por palavras, e montar o índice de uma busca.</p>
+        <p class="faixa__meta"><span>18 min de leitura</span> <span>16 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/comprimir-e-indexar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#com-perda-e-sem-perda">Com perda e sem perda</a></li>
+                  <li class="guia-sumario__n3"><a href="#contar-repeticoes">Contar repetições</a></li>
+                  <li class="guia-sumario__n3"><a href="#huffman">Huffman</a></li>
+                  <li class="guia-sumario__n3"><a href="#huffman-por-palavras">Huffman por palavras</a></li>
+                  <li class="guia-sumario__n3"><a href="#huffman-adaptativo">Huffman adaptativo</a></li>
+                  <li class="guia-sumario__n3"><a href="#lz77">LZ77</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparando">Comparando</a></li>
+                  <li class="guia-sumario__n3"><a href="#indice-invertido">Índice invertido</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repeticoes">Repetições</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-comprimir">1. Comprimir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-descomprimir">2. Descomprimir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-texto-com-algarismos">3. O texto com algarismos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-huffman">Huffman</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-montar-a-arvore">4. Montar a árvore</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-contar-os-bits">5. Contar os bits</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-partir-das-contagens">6. A partir das contagens</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quando-nao-adianta">7. Quando não adianta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ler-os-bits">8. Ler os bits</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lz77">LZ77</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-comprimir">9. Comprimir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-descomprimir">10. Descomprimir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-indice-invertido">Índice invertido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-montar-e-consultar">11. Montar e consultar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-frase-exata">12. A frase exata</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-huffman-por-palavras">Huffman por palavras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-a-primeira-juncao">13. A primeira junção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-a-busca-que-acha-demais">14. A busca que acha demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-huffman-adaptativo">Huffman adaptativo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-comprimir-ccac">15. Comprimir CCAC</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-um-bit-errado">16. Um bit errado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-gzip-usa-o-lz77-e-o-huffman-juntos">1. O gzip usa o LZ77 e o Huffman juntos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-tabela-de-huffman-pode-ir-so-com-os-tamanhos">2. A tabela de Huffman pode ir só com os tamanhos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-busca-de-texto-do-sqlite">3. A busca de texto do SQLite</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li><strong>Comprimir</strong> é escrever a mesma coisa com menos bits. Isso só funciona se houver algo repetido ou previsível.</li>
+<li>Há três formas de aproveitar a repetição: contar letras iguais seguidas, dar códigos curtos às letras comuns e apontar para o que já passou.</li>
+<li><strong>Indexar</strong> é o contrário: gastar mais espaço para achar mais rápido.</li>
+<li>Um <strong>índice invertido</strong> guarda, para cada palavra, a lista dos documentos em que ela aparece.</li>
+</ul>
+<h3 id="com-perda-e-sem-perda">Com perda e sem perda</h3>
+<ul>
+<li><strong>Sem perda:</strong> o texto volta igual, letra por letra. É o que serve para textos e programas.</li>
+<li><strong>Com perda:</strong> volta algo parecido, sem o que quase ninguém percebe. Serve para fotos, som e vídeo.</li>
+</ul>
+<p>Este capítulo só trata da compressão sem perda.</p>
+<h3 id="contar-repeticoes">Contar repetições</h3>
+<p>Em inglês, <em>run-length encoding</em>, ou RLE. Uma sequência de letras iguais vira o número e a letra: <code>AAAABBBCCD</code> vira <code>4A3BCCD</code>.</p>
+<p>Com duas letras ou menos, não vale a pena: <code>2C</code> tem o mesmo tamanho de <code>CC</code>, e <code>1D</code> é maior que <code>D</code>.</p>
+<p>Esta forma de escrever tem um limite: <strong>o texto não pode ter algarismos</strong>. Eles se confundiriam com as contagens. Formatos de verdade marcam as contagens de outro jeito.</p>
+<h3 id="huffman">Huffman</h3>
+<h4 id="a-ideia">A ideia</h4>
+<p>Sem comprimir, cada letra daqui ocupa 8 bits. O Huffman dá <strong>menos bits às letras comuns</strong> e mais às raras.</p>
+<p>Para a leitura não ter dúvida, nenhum código pode ser o começo de outro. Se <code>0</code> é o A e <code>01</code> é o Q, não dá para saber como ler <code>01</code>. Uma árvore resolve isso: as letras ficam só nas folhas, e o código é o caminho até elas. Esquerda é 0, e direita é 1.</p>
+<h4 id="como-montar">Como montar</h4>
+<ol>
+<li>Conte as letras. Cada uma é uma árvore de um nó só, com a contagem dela.</li>
+<li>Tire as duas árvores de menor soma e junte as duas numa só.</li>
+<li>Repita até sobrar uma.</li>
+</ol>
+<p>Uma fila de prioridade entrega sempre a menor. Com <code>n</code> letras no texto e <code>k</code> letras diferentes, o custo é O(n + k log k).</p>
+<p>Para <code>ARARAQUARA</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Como montar: Letra, A, R, Q, U" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">A</th><th scope="col">R</th><th scope="col">Q</th><th scope="col">U</th></tr></thead>
+<tbody>
+<tr><td>Vezes</td><td>5</td><td>3</td><td>1</td><td>1</td></tr>
+<tr><td>Código</td><td>0</td><td>11</td><td>100</td><td>101</td></tr>
+</tbody></table></div>
+<p>São 5·1 + 3·2 + 1·3 + 1·3 = 17 bits, e não 80. Quando há empate, a árvore pode mudar, mas o total é o mesmo.</p>
+<h4 id="os-cuidados">Os cuidados</h4>
+<ul>
+<li><strong>A tabela vai junto.</strong> Sem ela, ninguém lê os bits. Num texto curto, ela pode ocupar mais do que se economizou.</li>
+<li><strong>Uma letra só.</strong> O texto <code>AAAA</code> tem uma árvore de um nó, e o caminho seria vazio. O código daqui usa <code>0</code>.</li>
+<li><strong>O fim.</strong> Um arquivo guarda bytes inteiros, e os bits podem acabar no meio de um. É preciso guardar também quantas letras existem, ou uma marca de fim.</li>
+</ul>
+<h3 id="huffman-por-palavras">Huffman por palavras</h3>
+<h4 id="a-ideia-2">A ideia</h4>
+<p>Num texto em português, as repetições estão nas <strong>palavras</strong>, e não só nas letras. Dá para usar o Huffman com cada palavra no papel de uma letra.</p>
+<p>Muda também o código. No lugar de bits, cada código é feito de <strong>bytes inteiros</strong>. A árvore deixa de ter 2 filhos por nó e pode ter até 256. Ler um byte por vez é mais simples e mais rápido que separar bits.</p>
+<h4 id="cortar-o-texto">Cortar o texto</h4>
+<p>O texto vira uma lista de palavras e de separadores. Entre duas palavras quase sempre há um espaço só. Então ele <strong>não é guardado</strong>: quem descomprime põe um espaço entre duas palavras seguidas. Os outros separadores, como a vírgula com espaço, entram na lista.</p>
+<p><code>o rato viu o gato, e o gato viu o rato</code> tem 38 letras e vira 12 partes:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>o | rato | viu | o | gato | &quot;, &quot; | e | o | gato | viu | o | rato</code></pre></div>
+<p>São 6 partes diferentes. Com até 256 filhos por nó, cada uma tem um código de 1 byte. O texto ocupa <strong>12 bytes</strong>, e não 38. Falta somar a lista de palavras.</p>
+<h4 id="a-primeira-juncao-e-menor">A primeira junção é menor</h4>
+<p>Para ver a árvore, use até 4 filhos por nó. Com 6 partes, juntar 4 deixaria 3 para a raiz, que ficaria com um lugar vazio. Um código curto seria desperdiçado.</p>
+<p>Por isso, só a <strong>primeira</strong> junção pode ser menor. Com <code>n</code> partes e até <code>f</code> filhos, ela junta <code>2 + (n − 2) % (f − 1)</code>. Aqui, são 2 + 4 % 3 = 3:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A primeira junção é menor: Parte, Vezes, Código" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Vezes</th><th scope="col">Código</th></tr></thead>
+<tbody>
+<tr><td>rato</td><td>2</td><td>0</td></tr>
+<tr><td>viu</td><td>2</td><td>1</td></tr>
+<tr><td>o</td><td>4</td><td>2</td></tr>
+<tr><td><code>,</code></td><td>1</td><td>3 0</td></tr>
+<tr><td>e</td><td>1</td><td>3 1</td></tr>
+<tr><td>gato</td><td>2</td><td>3 2</td></tr>
+</tbody></table></div>
+<p>Dá 8·1 + 4·2 = 16 bytes.</p>
+<h4 id="procurar-sem-descomprimir">Procurar sem descomprimir</h4>
+<p>Para achar &quot;gato&quot;, basta procurar o código dele nos bytes. Mas há um perigo: o byte <code>2</code>, sozinho, é o código de &quot;o&quot; e também o fim do código de &quot;gato&quot;. Procurar &quot;o&quot; acharia os dois.</p>
+<p>A saída usa até <strong>128</strong> filhos por nó. Assim, sobra um bit em cada byte, e ele <strong>marca o primeiro byte</strong> de cada código. O &quot;o&quot; passa a ser <code>130</code>, e &quot;gato&quot;, <code>131 2</code>. Agora os dois não se confundem, e qualquer busca do <a href="/disciplinas/estrutura-de-dados-2/achar-um-texto">capítulo 9</a> serve.</p>
+<p>O preço é pequeno. Nos dez resumos desta disciplina, antes de esta parte ser escrita, que somavam 58 mil bytes:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Procurar sem descomprimir: Filhos por nó, Texto comprimido, Lista de palavras" tabindex="0"><table>
+<thead><tr><th scope="col">Filhos por nó</th><th scope="col">Texto comprimido</th><th scope="col">Lista de palavras</th></tr></thead>
+<tbody>
+<tr><td>até 256</td><td>29%</td><td>21%</td></tr>
+<tr><td>até 128, com a marca</td><td>32%</td><td>21%</td></tr>
+</tbody></table></div>
+<p>A lista pesa num texto pequeno. Num texto grande, as palavras se repetem, e ela quase some na conta. Os autores do método chegaram a cerca de 30% em textos grandes em inglês.</p>
+<blockquote><p><strong>Fonte:</strong> Edleno de Moura, Gonzalo Navarro, Nivio Ziviani e Ricardo Baeza-Yates, <a href="https://users.dcc.uchile.cl/~gnavarro/ps/tois00.pdf" target="_blank" rel="noopener noreferrer">Fast and Flexible Word Searching on Compressed Text<span class="sr-only"> (abre em nova aba)</span></a>. O código, o exemplo e as medidas da tabela são nossos.</p></blockquote>
+<h3 id="huffman-adaptativo">Huffman adaptativo</h3>
+<h4 id="a-ideia-3">A ideia</h4>
+<p>O Huffman comum lê o texto duas vezes, uma para contar e outra para comprimir. E manda a tabela junto.</p>
+<p>O <strong>adaptativo</strong> lê uma vez só. Quem comprime e quem descomprime começam com a mesma árvore. A cada letra:</p>
+<ol>
+<li>use a árvore de <strong>agora</strong> para escrever ou ler a letra;</li>
+<li>some um à contagem dela e acerte a árvore.</li>
+</ol>
+<p>Os dois fazem as mesmas contas, na mesma ordem. Por isso, têm sempre a mesma árvore, e a tabela não precisa ir.</p>
+<h4 id="um-exemplo">Um exemplo</h4>
+<p>O alfabeto é A, B, C e D, e cada letra começa valendo 1. O texto é <code>DADADDDD</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um exemplo: Letra, Código usado, Códigos depois dela: A, B, C, D" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">Código usado</th><th scope="col">Códigos depois dela: A, B, C, D</th></tr></thead>
+<tbody>
+<tr><td>começo</td><td></td><td>00, 01, 10, 11</td></tr>
+<tr><td>D</td><td>11</td><td>11, 01, 10, 00</td></tr>
+<tr><td>A</td><td>11</td><td>01, 11, 10, 00</td></tr>
+<tr><td>D</td><td>00</td><td>01, 001, 000, 1</td></tr>
+<tr><td>A</td><td>01</td><td>00, 011, 010, 1</td></tr>
+<tr><td>D</td><td>1</td><td>00, 011, 010, 1</td></tr>
+<tr><td>D</td><td>1</td><td>00, 011, 010, 1</td></tr>
+<tr><td>D</td><td>1</td><td>10, 111, 110, 0</td></tr>
+<tr><td>D</td><td>0</td><td>10, 111, 110, 0</td></tr>
+</tbody></table></div>
+<p>São 12 bits. Com 2 bits por letra, seriam 16. Repare que <code>11</code> foi o D e, logo depois, o A: um código só vale naquele momento.</p>
+<h4 id="acertar-a-arvore-sem-refazer-tudo">Acertar a árvore sem refazer tudo</h4>
+<p>Montar outra árvore a cada letra funcionaria, mas sairia caro. Há um jeito que mexe só num caminho.</p>
+<p>Ponha os nós em fila, da raiz até o mais leve, com os irmãos lado a lado. Numa árvore de Huffman, dá para fazer isso sem que o peso <strong>aumente</strong> ao longo da fila. Para somar um a uma letra:</p>
+<ol>
+<li>ache o <strong>primeiro</strong> da fila com o mesmo peso do nó;</li>
+<li>se não é ele mesmo, os dois trocam de lugar, cada um com tudo o que tem embaixo;</li>
+<li>some um, suba para o pai e repita, até a raiz.</li>
+</ol>
+<p>Sem a troca, o nó ficaria mais pesado que um vizinho da frente, e a fila sairia de ordem.</p>
+<h4 id="os-cuidados-2">Os cuidados</h4>
+<ul>
+<li><strong>Letra nova.</strong> Aqui, o alfabeto é combinado antes. Outras versões começam vazias e têm um código especial, que avisa: &quot;vem aí uma letra nova&quot;.</li>
+<li><strong>Um erro estraga o resto.</strong> Se um bit chega errado, as contagens dos dois lados ficam diferentes, e dali em diante nada mais confere.</li>
+<li><strong>Ler do meio não dá.</strong> Para ler o fim, é preciso passar por tudo. No Huffman por palavras com a marca, dá para começar em qualquer código.</li>
+</ul>
+<blockquote><p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Adaptive_Huffman_coding" target="_blank" rel="noopener noreferrer">Wikipedia, Adaptive Huffman coding<span class="sr-only"> (abre em nova aba)</span></a>, sobre os métodos FGK e de Vitter. Começar com todas as letras valendo 1 é uma simplificação nossa.</p></blockquote>
+<h3 id="lz77">LZ77</h3>
+<p>O nome vem de Lempel e Ziv, e do ano, 1977.</p>
+<h4 id="a-ideia-4">A ideia</h4>
+<p>Muitos trechos já apareceram antes. No lugar de escrever de novo, aponte: <strong>volte tantas casas, copie tantas letras e escreva mais uma</strong>.</p>
+<p><code>TARTARUGA</code> vira:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia: Trio, O que escreve" tabindex="0"><table>
+<thead><tr><th scope="col">Trio</th><th scope="col">O que escreve</th></tr></thead>
+<tbody>
+<tr><td>(0, 0, T) (0, 0, A) (0, 0, R)</td><td><code>TAR</code></td></tr>
+<tr><td>(3, 3, U)</td><td><code>TARU</code></td></tr>
+<tr><td>(0, 0, G) (0, 0, A)</td><td><code>GA</code></td></tr>
+</tbody></table></div>
+<p>A busca olha só uma <strong>janela</strong>: as últimas letras lidas. Uma janela maior acha mais repetições, mas demora mais e pede números maiores.</p>
+<h4 id="a-copia-que-passa-do-fim">A cópia que passa do fim</h4>
+<p><code>BANANADA</code> usa o trio (2, 3, D): volte 2 e copie 3. Só há 2 letras ali, mas copiando <strong>uma por vez</strong> a terceira já foi escrita. Por isso, <code>AAAAAAAB</code> cabe em dois trios.</p>
+<h4 id="o-cuidado">O cuidado</h4>
+<p>Quem descomprime lê números de um arquivo. Se um deles manda voltar para antes do começo, o arquivo está errado. Confira antes de copiar.</p>
+<h3 id="comparando">Comparando</h3>
+<p>Textos de 10 mil letras, em milhares de bits:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparando: Texto, Sem comprimir, Repetições, Huffman, LZ77" tabindex="0"><table>
+<thead><tr><th scope="col">Texto</th><th scope="col">Sem comprimir</th><th scope="col">Repetições</th><th scope="col">Huffman</th><th scope="col">LZ77</th></tr></thead>
+<tbody>
+<tr><td>8 letras, sorteadas por igual</td><td>80</td><td>79</td><td>30</td><td>62</td></tr>
+<tr><td>8 letras, e uma aparece 70% das vezes</td><td>80</td><td>53</td><td>19</td><td>35</td></tr>
+<tr><td>a mesma frase, repetida até o fim</td><td>80</td><td>80</td><td>30</td><td>1</td></tr>
+<tr><td>de 20 a 79 letras iguais seguidas</td><td>80</td><td>4</td><td>30</td><td>4</td></tr>
+</tbody></table></div>
+<p>O Huffman está sem a tabela. No LZ77, cada trio foi contado com 28 bits: 12 para voltar, 8 para copiar e 8 para a letra.</p>
+<p><strong>Nenhuma ganha sempre.</strong> O Huffman aproveita as letras comuns, mas não vê que a frase se repete. O LZ77 vê. O formato do <code>gzip</code> usa os dois juntos, como mostram os <a href="#usos-praticos-e-fontes">usos práticos</a>.</p>
+<h3 id="indice-invertido">Índice invertido</h3>
+<h4 id="a-ideia-5">A ideia</h4>
+<p>Um livro lista as palavras de cada página. O índice no fim do livro faz o <strong>inverso</strong>: para cada palavra, lista as páginas.</p>
+<p>Com três documentos:</p>
+<ol>
+<li>o gato viu o rato</li>
+<li>o rato viu o queijo</li>
+<li>o gato comeu o queijo</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia: Palavra, Documentos" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">Documentos</th></tr></thead>
+<tbody>
+<tr><td>comeu</td><td>3</td></tr>
+<tr><td>gato</td><td>1, 3</td></tr>
+<tr><td>o</td><td>1, 2, 3</td></tr>
+<tr><td>queijo</td><td>2, 3</td></tr>
+<tr><td>rato</td><td>1, 2</td></tr>
+<tr><td>viu</td><td>1, 2</td></tr>
+</tbody></table></div>
+<p>As palavras são o <strong>vocabulário</strong>, e as listas são as <strong>ocorrências</strong>. O vocabulário pode ficar numa tabela hash, numa árvore ou numa árvore B.</p>
+<h4 id="as-buscas">As buscas</h4>
+<ul>
+<li><strong>Uma palavra:</strong> leia a lista dela.</li>
+<li><strong>gato E queijo:</strong> o que está nas duas listas. Como elas estão em ordem, basta andar nas duas ao mesmo tempo: quem tem o menor número avança.</li>
+<li><strong>gato OU queijo:</strong> o que está em pelo menos uma.</li>
+<li><strong>Uma frase exata:</strong> o índice guarda também as <strong>posições</strong>. Para &quot;rato viu&quot;, o <code>viu</code> tem de estar logo depois do <code>rato</code>.</li>
+</ul>
+<h4 id="o-preco">O preço</h4>
+<p>O índice ocupa espaço, e cada documento novo muda várias listas. Também é preciso decidir o que é uma palavra: aqui, <code>Gato</code> e <code>gato</code> são a mesma, mas <code>gato</code> e <code>gatos</code> são duas. Palavras muito comuns, como <code>o</code>, têm listas enormes.</p>
+<p>A <a href="/laboratorio/comprimir-e-indexar">demonstração</a> mostra as repetições, o Huffman por letras, o LZ77 e o índice, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que nenhum código de Huffman pode ser o começo de outro?</li>
+<li>Por que o LZ77 pode copiar 7 letras se só há uma para trás?</li>
+<li>O que falta ao índice que só guarda os documentos, e não as posições?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque os bits vêm colados. A leitura não saberia onde uma letra acaba.</li>
+<li>Porque copia uma por vez. Cada letra escrita já serve para a próxima.</li>
+<li>Ele não sabe responder a uma frase exata. As palavras podem estar no documento, mas longe uma da outra.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-repeticoes">Repetições</h3>
+<h4 id="exercicios-1-comprimir">1. Comprimir</h4>
+<p><strong>Enunciado.</strong> Comprima <code>BRRRRRUUUM</code>, trocando só as sequências de 3 letras ou mais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O B está sozinho e fica como está. São 5 letras R, que viram <code>5R</code>, e 3 letras U, que viram <code>3U</code>. O M fica como está.</p>
+<p><strong>Resposta:</strong> <code>B5R3UM</code>. De 10 letras, ficaram 6.</p>
+</div></details>
+<h4 id="exercicios-2-descomprimir">2. Descomprimir</h4>
+<p><strong>Enunciado.</strong> Que texto está em <code>12AB3C</code>? Quantas letras ele tem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O número pode ter mais de um algarismo: é 12, e não 1 e 2. Então são 12 letras A. O B não tem número antes, e vale uma vez. Depois, 3 letras C.</p>
+<p><strong>Resposta:</strong> <code>AAAAAAAAAAAABCCC</code>, com 12 + 1 + 3 = 16 letras.</p>
+</div></details>
+<h4 id="exercicios-3-o-texto-com-algarismos">3. O texto com algarismos</h4>
+<p><strong>Enunciado.</strong> O que acontece se o texto for <code>3A</code>, e o programa não reclamar dos algarismos? Dê uma forma de resolver.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Nada se repete, e o código sai igual: <code>3A</code>. Na volta, o programa lê &quot;três vezes o A&quot; e escreve <code>AAA</code>. O texto mudou.</p>
+<p><strong>Resposta:</strong> uma saída é escolher uma letra de marca, como <code>#</code>, e escrever <code>#3A</code> só quando for uma contagem. Um <code>#</code> do próprio texto passa a ser sempre escrito como contagem: <code>#1#</code>.</p>
+</div></details>
+<h3 id="exercicios-huffman">Huffman</h3>
+<h4 id="exercicios-4-montar-a-arvore">4. Montar a árvore</h4>
+<p><strong>Enunciado.</strong> Monte os códigos de <code>ABACAXI</code>. No empate, junte primeiro as que vêm antes no alfabeto, e as letras antes das somas.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> As contagens são A 3, B 1, C 1, I 1 e X 1.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Montar a árvore: Junta, Soma" tabindex="0"><table>
+<thead><tr><th scope="col">Junta</th><th scope="col">Soma</th></tr></thead>
+<tbody>
+<tr><td>B e C</td><td>2</td></tr>
+<tr><td>I e X</td><td>2</td></tr>
+<tr><td>as duas somas</td><td>4</td></tr>
+<tr><td>o A, com 3, e a soma 4</td><td>7</td></tr>
+</tbody></table></div>
+<p>O A fica à esquerda da raiz.</p>
+<p><strong>Resposta:</strong> A <code>0</code>, B <code>100</code>, C <code>101</code>, I <code>110</code> e X <code>111</code>.</p>
+</div></details>
+<h4 id="exercicios-5-contar-os-bits">5. Contar os bits</h4>
+<p><strong>Enunciado.</strong> Quantos bits <code>ABACAXI</code> ocupa com esses códigos? E com 3 bits para cada letra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> São 3 letras A, com 1 bit, e 4 letras com 3 bits: 3 + 12 = 15. O texto vira <code>010001010111110</code>. Com 3 bits para cada uma, são 7 · 3 = 21.</p>
+<p><strong>Resposta:</strong> 15 bits, contra 21. A tabela não está na conta.</p>
+</div></details>
+<h4 id="exercicios-6-a-partir-das-contagens">6. A partir das contagens</h4>
+<p><strong>Enunciado.</strong> Num texto de 100 letras há 40 A, 25 B, 20 C, 10 D e 5 E. Quantos bits o Huffman usa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Some o valor de cada junção. Cada letra paga um bit em cada junção de que participa.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. A partir das contagens: Junta, Soma" tabindex="0"><table>
+<thead><tr><th scope="col">Junta</th><th scope="col">Soma</th></tr></thead>
+<tbody>
+<tr><td>E 5 e D 10</td><td>15</td></tr>
+<tr><td>essa soma e o C 20</td><td>35</td></tr>
+<tr><td>o B 25 e essa soma</td><td>60</td></tr>
+<tr><td>o A 40 e essa soma</td><td>100</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 15 + 35 + 60 + 100 = 210 bits, ou 2,1 bits por letra. Os códigos têm 1, 2, 3, 4 e 4 bits.</p>
+</div></details>
+<h4 id="exercicios-7-quando-nao-adianta">7. Quando não adianta</h4>
+<p><strong>Enunciado.</strong> Um texto usa 8 letras, todas o mesmo número de vezes. Quanto o Huffman economiza, comparado com 3 bits por letra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> As junções vão de duas em duas: 8 árvores viram 4, depois 2, depois 1. Todas as letras ficam no mesmo nível, o terceiro.</p>
+<p><strong>Resposta:</strong> nada. Todos os códigos têm 3 bits, e ainda é preciso guardar a tabela.</p>
+</div></details>
+<h4 id="exercicios-8-ler-os-bits">8. Ler os bits</h4>
+<p><strong>Enunciado.</strong> Com A <code>0</code>, B <code>10</code> e N <code>11</code>, leia <code>10011011</code>. E o que há de errado em <code>1001101</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Leia até chegar a uma folha, escreva a letra e volte para a raiz: <code>10</code>, <code>0</code>, <code>11</code>, <code>0</code>, <code>11</code>. No segundo, os bits são <code>10</code>, <code>0</code>, <code>11</code>, <code>0</code> e <code>1</code>. O último <code>1</code> não chega a nenhuma folha.</p>
+<p><strong>Resposta:</strong> <code>BANAN</code>. O segundo está incompleto: falta pelo menos um bit.</p>
+</div></details>
+<h3 id="exercicios-lz77">LZ77</h3>
+<h4 id="exercicios-9-comprimir">9. Comprimir</h4>
+<p><strong>Enunciado.</strong> Escreva os trios do LZ77 para o texto <code>ABCABCABCD</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> As três primeiras letras são novas. Na posição 3, voltando 3 casas, o trecho igual tem 6 letras: <code>ABCABC</code>. Ele passa da posição 3, e isso é permitido. A próxima é o D.</p>
+<p><strong>Resposta:</strong> (0, 0, A) (0, 0, B) (0, 0, C) (3, 6, D).</p>
+</div></details>
+<h4 id="exercicios-10-descomprimir">10. Descomprimir</h4>
+<p><strong>Enunciado.</strong> Que texto está em (0, 0, C) (0, 0, O) (2, 2, espaço) (5, 3, A) (0, 0, D) (0, 0, A)?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Descomprimir: Trio, O que faz, Texto até aqui" tabindex="0"><table>
+<thead><tr><th scope="col">Trio</th><th scope="col">O que faz</th><th scope="col">Texto até aqui</th></tr></thead>
+<tbody>
+<tr><td>os dois primeiros</td><td>escreve C e O</td><td><code>CO</code></td></tr>
+<tr><td>(2, 2, espaço)</td><td>copia <code>CO</code></td><td><code>COCO</code></td></tr>
+<tr><td>(5, 3, A)</td><td>volta ao começo e copia <code>COC</code></td><td><code><span class="guia-inteiro">COCO COCA</span></code></td></tr>
+<tr><td>os dois últimos</td><td>escreve D e A</td><td><code>COCO COCADA</code></td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <code>COCO COCADA</code>.</p>
+</div></details>
+<h3 id="exercicios-indice-invertido">Índice invertido</h3>
+<h4 id="exercicios-11-montar-e-consultar">11. Montar e consultar</h4>
+<p><strong>Enunciado.</strong> Os documentos são: 1, &quot;a casa azul&quot;; 2, &quot;azul da casa&quot;; 3, &quot;casa verde e carro azul&quot;. Onde estão <code>casa E azul</code> e <code>verde OU da</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> As listas são: casa 1, 2 e 3; azul 1, 2 e 3; verde 3; da 2. O &quot;e&quot; fica com o que está nas duas listas, e o &quot;ou&quot; junta as duas, em ordem.</p>
+<p><strong>Resposta:</strong> <code>casa E azul</code> está em 1, 2 e 3. <code>verde OU da</code> está em 2 e 3.</p>
+</div></details>
+<h4 id="exercicios-12-a-frase-exata">12. A frase exata</h4>
+<p><strong>Enunciado.</strong> Nos mesmos documentos, onde está a frase &quot;casa azul&quot;? Conte as posições do zero.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 12. A frase exata: Documento, Posição de casa, Posição de azul, Azul logo depois?" tabindex="0"><table>
+<thead><tr><th scope="col">Documento</th><th scope="col">Posição de casa</th><th scope="col">Posição de azul</th><th scope="col">Azul logo depois?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>2</td><td>sim</td></tr>
+<tr><td>2</td><td>2</td><td>0</td><td>não</td></tr>
+<tr><td>3</td><td>0</td><td>4</td><td>não</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> só no documento 1. A busca com &quot;e&quot; traria os três.</p>
+</div></details>
+<h3 id="exercicios-huffman-por-palavras">Huffman por palavras</h3>
+<h4 id="exercicios-13-a-primeira-juncao">13. A primeira junção</h4>
+<p><strong>Enunciado.</strong> Um texto tem 6 palavras diferentes. A primeira aparece 5 vezes; a segunda, 3; a terceira e a quarta, 2; as outras duas, 1. Cada nó pode ter até 4 filhos. Quantas entram na primeira junção? Quantos bytes ocupa o texto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> A primeira junção tem 2 + (6 − 2) % 3 = 2 + 1 = <strong>3</strong> palavras. São as mais raras: 1, 1 e uma das que aparecem 2 vezes. Elas somam 4.</p>
+<p>Sobram 4 nós: 5, 3, 2 e o grupo de 4. Eles enchem a raiz.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 13. A primeira junção: Palavras, Vezes, Bytes" tabindex="0"><table>
+<thead><tr><th scope="col">Palavras</th><th scope="col">Vezes</th><th scope="col">Bytes</th></tr></thead>
+<tbody>
+<tr><td>as de 5, 3 e 2</td><td>10</td><td>1 cada</td></tr>
+<tr><td>as três do grupo</td><td>4</td><td>2 cada</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 3 palavras na primeira junção, e 10 + 8 = 18 bytes.</p>
+<p><strong>O erro comum</strong> é juntar 4 logo no começo. Sobrariam 3 nós na raiz, com um lugar vazio, e o total subiria: 4 palavras teriam 2 bytes.</p>
+</div></details>
+<h4 id="exercicios-14-a-busca-que-acha-demais">14. A busca que acha demais</h4>
+<p><strong>Enunciado.</strong> Sem a marca, &quot;sol&quot; tem o código <code>7</code>, e &quot;girassol&quot;, o código <code>250 7</code>. O texto comprimido é <code>7 250 7 12</code>. Quantas vezes a busca direta por &quot;sol&quot; acha? E com a marca?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Sem a marca, o byte 7 aparece duas vezes. A segunda é o fim de &quot;girassol&quot;.</p>
+<p>Com a marca, o primeiro byte de cada código tem um bit a mais. O começo de um código é sempre 128 ou mais, e o resto é sempre menor que 128. Um código nunca começa no meio de outro.</p>
+<p><strong>Resposta:</strong> sem a marca, 2, e uma está errada. Com a marca, 1. A outra saída é descomprimir desde o começo, o que perde a vantagem.</p>
+</div></details>
+<h3 id="exercicios-huffman-adaptativo">Huffman adaptativo</h3>
+<h4 id="exercicios-15-comprimir-ccac">15. Comprimir <code>CCAC</code></h4>
+<p><strong>Enunciado.</strong> O alfabeto é A, B e C. Os códigos começam em A = 1, B = 00 e C = 01, e cada letra vale 1. Comprima <code>CCAC</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> No começo, a fila de pesos é: raiz 3, o par de B e C com 2, A com 1, B com 1, C com 1.</p>
+<ol>
+<li><strong>C</strong> sai como <code>01</code>. O primeiro da fila com peso 1 é o A. O C troca de lugar com ele e passa a valer 2. O pai dele é a raiz, que vai a 4. Agora C = <code>1</code>, B = <code>00</code> e A = <code>01</code>.</li>
+<li><strong>C</strong> sai como <code>1</code>. Ele vale 2, e o par de B e A também vale 2 e está na frente. Eles trocam, e o C vai a 3. Agora C = <code>0</code>, B = <code>10</code> e A = <code>11</code>.</li>
+<li><strong>A</strong> sai como <code>11</code>. Ele e o B valem 1, e o B está na frente. Eles trocam, e o A vai a 2. O pai vai a 3. Agora A = <code>10</code> e B = <code>11</code>.</li>
+<li><strong>C</strong> sai como <code>0</code>.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>01 1 11 0</code>, ou <code>011110</code>. São 6 bits.</p>
+<p><strong>Confira a volta:</strong> com a mesma árvore do começo, <code>01</code> é C. Faça as mesmas trocas, e o próximo bit, <code>1</code>, também é C.</p>
+</div></details>
+<h4 id="exercicios-16-um-bit-errado">16. Um bit errado</h4>
+<p><strong>Enunciado.</strong> No exercício 15, o primeiro bit chegou trocado: <code>111110</code>. O que lê quem descomprime? Compare com o Huffman comum.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro <code>1</code> é lido como A, e não como C. O A já é o primeiro da fila com peso 1, e nada troca: ele só passa a valer 2. Quem lê segue com contagens que não são as de quem escreveu.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 16. Um bit errado: Bits, Lê, Era" tabindex="0"><table>
+<thead><tr><th scope="col">Bits</th><th scope="col">Lê</th><th scope="col">Era</th></tr></thead>
+<tbody>
+<tr><td><code>1</code></td><td>A</td><td>C</td></tr>
+<tr><td><code>1</code></td><td>A</td><td>C</td></tr>
+<tr><td><code>11</code></td><td>C</td><td>A</td></tr>
+<tr><td><code>10</code></td><td>C</td><td>C</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> lê <code>AACC</code>, e não <code>CCAC</code>. Acertou só a última letra, e por sorte: as duas árvores já são diferentes. No Huffman comum, um bit errado também estraga algumas letras. Mas a tabela não muda, e muitas vezes a leitura volta a acertar mais adiante. No adaptativo, as contagens ficam diferentes até o fim.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-gzip-usa-o-lz77-e-o-huffman-juntos">1. O gzip usa o LZ77 e o Huffman juntos</h3>
+<p>O DEFLATE é o formato de compressão que o <code>gzip</code> usa. A norma dele diz como as duas ideias se combinam: primeiro, os trechos repetidos viram pares de tamanho e distância; depois, o Huffman comprime as letras e os pares.</p>
+<p>Alguns limites, para comparar com o código do capítulo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. O gzip usa o LZ77 e o Huffman juntos: No DEFLATE, No código daqui" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">No DEFLATE</th><th scope="col">No código daqui</th></tr></thead>
+<tbody>
+<tr><th scope="row">Voltar até</th><td>32.768 bytes</td><td>4.095 letras</td></tr>
+<tr><th scope="row">Copiar</th><td>de 3 a 258 bytes</td><td>de 0 a 255 letras</td></tr>
+</tbody></table></div>
+<p>A cópia que passa do fim também vale lá: a norma dá o exemplo de copiar 5 voltando 2. E, quando comprimir não ajuda, existe um tipo de bloco <strong>sem compressão</strong>.</p>
+<p><strong>Fonte:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1951.txt" target="_blank" rel="noopener noreferrer">RFC 1951<span class="sr-only"> (abre em nova aba)</span></a>, a norma do DEFLATE</p>
+<h3 id="usos-praticos-2-a-tabela-de-huffman-pode-ir-so-com-os-tamanhos">2. A tabela de Huffman pode ir só com os tamanhos</h3>
+<p>O capítulo avisa que a tabela precisa ir junto. O DEFLATE faz isso com pouco espaço: guarda só <strong>quantos bits</strong> tem o código de cada letra.</p>
+<p>Isso basta porque há uma regra. Os códigos curtos vêm antes dos longos. Os de mesmo tamanho são números seguidos, na ordem das letras. Para <code>ARARAQUARA</code>, os tamanhos são A 1, Q 3, R 2 e U 3, e a regra dá:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. A tabela de Huffman pode ir só com os tamanhos: Letra, A, R, Q, U" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">A</th><th scope="col">R</th><th scope="col">Q</th><th scope="col">U</th></tr></thead>
+<tbody>
+<tr><td>Código</td><td>0</td><td>10</td><td>110</td><td>111</td></tr>
+</tbody></table></div>
+<p>Os códigos não são os mesmos da nossa árvore, mas os tamanhos são. O total continua em 17 bits.</p>
+<p><strong>Fonte:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1951.txt" target="_blank" rel="noopener noreferrer">RFC 1951<span class="sr-only"> (abre em nova aba)</span></a>, seção 3.2.2. O exemplo é nosso</p>
+<h3 id="usos-praticos-3-a-busca-de-texto-do-sqlite">3. A busca de texto do SQLite</h3>
+<p>O SQLite é um banco de dados que cabe num arquivo. O módulo FTS5 dele procura palavras em muitos textos, com um índice que guarda, para cada palavra, a linha, a coluna e a posição:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE VIRTUAL TABLE notas USING fts5(texto);
+SELECT * FROM notas WHERE notas MATCH 'gato AND queijo';
+SELECT * FROM notas WHERE notas MATCH '&quot;rato viu&quot;';</code></pre></div>
+<p>Dá para guardar menos com a opção <code>detail</code>. Num teste da documentação, o índice completo tem 743 MiB. Só com a linha e a coluna, 340. Só com a linha, 134. O preço é o que o capítulo mostra: <strong>sem as posições, não há busca por frase</strong>.</p>
+<p><strong>Fonte:</strong> <a href="https://www.sqlite.org/fts5.html" target="_blank" rel="noopener noreferrer">SQLite, FTS5<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/achar-um-texto"><span>Anterior:</span> Achar um texto</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

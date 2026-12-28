@@ -1,0 +1,421 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Árvores: mudar, medir, achar | Laboratório de Programação II | learnTECH</title>
+    <meta name="description" content="Espelhar, medir cada nível, achar um caminho e tirar o menor sem perder o filho dele." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/arvores-mudar-medir-achar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Árvores: mudar, medir, achar | Laboratório de Programação II | learnTECH" />
+    <meta property="og:description" content="Espelhar, medir cada nível, achar um caminho e tirar o menor sem perder o filho dele." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/arvores-mudar-medir-achar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-2">Laboratório de Programação II</a></li>
+            <li><span aria-current="page">Árvores: mudar, medir, achar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação II: capítulo 6 de 6</p>
+        <h1>Árvores: mudar, medir, achar</h1>
+        <p class="faixa__resumo">Espelhar, medir cada nível, achar um caminho e tirar o menor sem perder o filho dele.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/arvores-mudar-medir-achar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#mudar-a-arvore-inteira">Mudar a árvore inteira</a></li>
+                  <li class="guia-sumario__n3"><a href="#medir-por-nivel">Medir por nível</a></li>
+                  <li class="guia-sumario__n3"><a href="#achar-o-caminho">Achar o caminho</a></li>
+                  <li class="guia-sumario__n3"><a href="#tirar-o-menor-e-o-maior">Tirar o menor e o maior</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-binaria">Árvore binária</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-espelhar">1. Espelhar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-so-os-valores">2. Só os valores?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-media-por-nivel">3. Média por nível</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-somar-as-folhas">4. Somar as folhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-caminho-e-os-pares">5. O caminho e os pares</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-ancestral-comum">6. O ancestral comum</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-distancia-entre-dois-nos">7. A distância entre dois nós</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-binaria-de-busca">Árvore binária de busca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-tirar-o-menor">8. Tirar o menor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-tirar-o-menor-ate-acabar">9. Tirar o menor até acabar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-tirar-a-raiz">10. Tirar a raiz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-preencher-de-p-a-q">11. Preencher de p a q</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-arvore-e-igual-ao-seu-espelho">12. A árvore é igual ao seu espelho?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-achar-quem-esta-acima-na-pagina">1. Achar quem está acima, na página</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-procurar-e-apagar-pastas">2. Procurar e apagar pastas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-tirar-um-no-sem-copiar-o-valor-em-c">3. Tirar um nó sem copiar o valor, em C++</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> nó, folha, nível, altura, percursos e árvore de busca estão no <a href="/disciplinas/estrutura-de-dados-1/arvores">capítulo 8 de Estrutura de Dados I</a>. Este capítulo não repete essa parte.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Trocar os dois filhos de cada nó <strong>espelha</strong> a árvore inteira.</li>
+<li>Uma fila separa os níveis, se contarmos quantos nós ela tem antes de começar.</li>
+<li>Para achar um caminho, anote ao entrar e <strong>apague ao voltar</strong>.</li>
+<li>O menor de uma árvore de busca pode ter um filho, e ele não pode se perder.</li>
+</ul>
+<p>O exemplo das próximas seções é esta árvore, que <strong>não</strong> é de busca:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>       7
+     /   \
+    2     4
+   / \     \
+  5   9     1</code></pre></div>
+<h3 id="mudar-a-arvore-inteira">Mudar a árvore inteira</h3>
+<h4 id="espelhar">Espelhar</h4>
+<p>Em cada nó, troque o filho da esquerda com o da direita. Depois, faça o mesmo nos dois filhos.</p>
+<p>A troca é de <strong>ponteiros</strong>, e não de valores. Cada filho leva junto tudo o que está abaixo dele. Trocar só os valores dos dois filhos deixaria os netos no lado errado.</p>
+<p>Dois fatos ajudam a conferir:</p>
+<ul>
+<li>espelhar duas vezes devolve a árvore do começo;</li>
+<li>o percurso em ordem sai ao contrário. Uma árvore de busca espelhada tem os maiores à esquerda, e a busca comum não funciona mais nela.</li>
+</ul>
+<p>Custo: O(n), porque passa uma vez por nó.</p>
+<h4 id="preencher-de-p-a-q">Preencher de p a q</h4>
+<p>Queremos uma árvore de busca com todos os inteiros de p a q, e a mais baixa possível.</p>
+<ol>
+<li>Se p &gt; q, a árvore é vazia.</li>
+<li>O número do meio vira a raiz.</li>
+<li>À esquerda, preencha de p até o meio menos 1.</li>
+<li>À direita, preencha do meio mais 1 até q.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: Preencher de p a q: Valores, Níveis, preenchendo pelo meio, Níveis, inserindo em ordem" tabindex="0"><table>
+<thead><tr><th scope="col">Valores</th><th scope="col">Níveis, preenchendo pelo meio</th><th scope="col">Níveis, inserindo em ordem</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>3</td><td>7</td></tr>
+<tr><td>1.000</td><td>10</td><td>1.000</td></tr>
+</tbody></table></div>
+<p>O <a href="/disciplinas/estrutura-de-dados-1/arvores">capítulo 8 de Estrutura de Dados I</a> faz o mesmo a partir de um vetor em ordem. Aqui, nem o vetor é preciso.</p>
+<p><strong>Cuidado com árvores muito altas.</strong> Aqui, cada nó apaga os filhos, que apagam os deles: é uma recursão. Numa árvore baixa, isso não é problema. Numa que virou uma lista de centenas de milhares de nós, a pilha de chamadas pode estourar até na hora de apagar.</p>
+<h3 id="medir-por-nivel">Medir por nível</h3>
+<p>A média de um nível é a soma dos valores dele, dividida por quantos são. O percurso em largura visita nível por nível, mas a fila mistura o fim de um nível com o começo do outro. Como saber onde um acaba?</p>
+<p><strong>Conte antes.</strong> No começo de cada volta, a fila tem um nível inteiro, e nada mais:</p>
+<ol>
+<li>guarde quantos nós estão na fila;</li>
+<li>tire exatamente esses, somando, e ponha os filhos no fim;</li>
+<li>o que sobrou na fila é o próximo nível, inteiro.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: Medir por nível: Nível, Nós, Média" tabindex="0"><table>
+<thead><tr><th scope="col">Nível</th><th scope="col">Nós</th><th scope="col">Média</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>7</td><td>7</td></tr>
+<tr><td>1</td><td>2, 4</td><td>3</td></tr>
+<tr><td>2</td><td>5, 9, 1</td><td>5</td></tr>
+</tbody></table></div>
+<p><strong>O erro comum</strong> é usar <code>fila.size()</code> como limite do laço. O tamanho muda a cada filho que entra, e os níveis se misturam.</p>
+<h3 id="achar-o-caminho">Achar o caminho</h3>
+<h4 id="numa-arvore-qualquer">Numa árvore qualquer</h4>
+<p>Na árvore de busca, cada comparação diz de que lado descer. Numa árvore qualquer, é preciso <strong>tentar</strong>:</p>
+<ol>
+<li>anote o nó no caminho;</li>
+<li>se é o valor procurado, acabou;</li>
+<li>procure à esquerda e, se não achar, à direita;</li>
+<li>se não achou em nenhum dos lados, <strong>apague</strong> o nó e volte.</li>
+</ol>
+<p>Procurando o 1, o programa anota e apaga o 2, o 5 e o 9. Sobra 7, 4, 1.</p>
+<p>Sem o passo 4, a lista mostraria <strong>por onde o programa passou</strong>, e não o caminho. Este jeito de anotar, tentar e desfazer se chama <em>backtracking</em>. Ele também resolve labirintos e quebra-cabeças.</p>
+<p>Custo: O(n) no pior caso. Na árvore de busca, seria O(altura).</p>
+<h4 id="o-ancestral-comum">O ancestral comum</h4>
+<p>Qual é o nó mais baixo que está acima do 5 e do 9? Ache os dois caminhos e ande nos dois ao mesmo tempo, enquanto forem iguais:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O ancestral comum: Passo, Até o 5, Até o 9" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">Até o 5</th><th scope="col">Até o 9</th><td></td></tr></thead>
+<tbody>
+<tr><td>1</td><td>7</td><td>7</td><td>iguais</td></tr>
+<tr><td>2</td><td>2</td><td>2</td><td>iguais</td></tr>
+<tr><td>3</td><td>5</td><td>9</td><td>diferentes</td></tr>
+</tbody></table></div>
+<p>O último igual é a resposta: <strong>2</strong>. Se um dos nós está acima do outro, a resposta é ele mesmo.</p>
+<p>Isso só funciona com valores sem repetição. Se houver repetidos, compare os nós, e não os valores.</p>
+<h3 id="tirar-o-menor-e-o-maior">Tirar o menor e o maior</h3>
+<p>Numa árvore de busca, o menor está no fim da descida pela esquerda. Ele não tem filho à esquerda, mas <strong>pode ter à direita</strong>.</p>
+<p>Esse filho sobe para o lugar dele. A ordem continua certa: tudo o que está abaixo do menor é maior que ele e menor que o pai dele.</p>
+<p>O caso especial é a <strong>raiz</strong> sem filho à esquerda: não há pai para religar. O nosso código evita o <code>if</code> guardando o endereço do ponteiro que leva ao nó, e não o do pai. Esse ponteiro pode ser o de um pai ou o da própria raiz.</p>
+<p>O maior é o mesmo, com os lados trocados.</p>
+<h4 id="tirar-um-no-com-dois-filhos">Tirar um nó com dois filhos</h4>
+<p>Com <code>tirarMaior</code>, a remoção mais difícil fica curta:</p>
+<ol>
+<li>tire o maior da <strong>esquerda</strong>;</li>
+<li>ponha o valor dele no lugar do nó.</li>
+</ol>
+<p>Ele é maior que todos os outros da esquerda e menor que todos da direita. O menor da direita também serviria, e é o que Estrutura de Dados I usa.</p>
+<p>A <a href="/laboratorio/arvores-mudar-medir-achar">demonstração</a> mostra cada uma dessas operações, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Uma árvore só com a raiz fica diferente depois de espelhada?</li>
+<li>Na árvore do exemplo, qual é o ancestral comum do 4 e do 1?</li>
+<li>Por que o menor de uma árvore de busca nunca tem filho à esquerda?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Não. Os dois filhos são vazios, e trocá-los não muda nada.</li>
+<li>O 4. Ele está acima do 1, e os caminhos 7, 4 e 7, 4, 1 são iguais até ele.</li>
+<li>Porque esse filho seria menor que ele, e então ele não seria o menor.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Contar os nós de cada nível, o caminho mais pesado, comparar uma árvore com o espelho de outra e juntar duas árvores já estão nos <a href="/disciplinas/estrutura-de-dados-1/arvores#exercicios-resolvidos">exercícios do capítulo 8 de Estrutura de Dados I</a>.</p>
+<p>A <strong>árvore A</strong>, usada em vários exercícios:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>       7
+     /   \
+    2     4
+   / \     \
+  5   9     1</code></pre></div>
+<h3 id="exercicios-arvore-binaria">Árvore binária</h3>
+<h4 id="exercicios-1-espelhar">1. Espelhar</h4>
+<p><strong>Enunciado.</strong> Espelhe a árvore A: em cada nó, o filho da esquerda e o da direita trocam de lugar.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O 7 troca 2 e 4 de lado. O 4 passa o 1 para a esquerda. O 2 troca 5 e 9.</p>
+<p><strong>Resposta:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>       7
+     /   \
+    4     2
+   /     / \
+  1     9   5</code></pre></div>
+<p>Função <code>espelhar</code>.</p>
+</div></details>
+<h4 id="exercicios-2-so-os-valores">2. Só os valores?</h4>
+<p><strong>Enunciado.</strong> Alguém espelhou trocando os <strong>valores</strong> dos filhos, e não os ponteiros. O que dá errado na árvore A?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> No 7, o 2 e o 4 trocam de lugar. Mas o 5 e o 9 continuam à esquerda, agora abaixo do 4.</p>
+<p><strong>Resposta:</strong> os netos não mudam de lado. Além disso, o 1 é filho único, e não há com quem trocar o valor.</p>
+</div></details>
+<h4 id="exercicios-3-media-por-nivel">3. Média por nível</h4>
+<p><strong>Enunciado.</strong> Calcule a média de cada nível da árvore A.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Média por nível: Fila no começo da volta, Quantos, Soma, Média" tabindex="0"><table>
+<thead><tr><th scope="col">Fila no começo da volta</th><th scope="col">Quantos</th><th scope="col">Soma</th><th scope="col">Média</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>1</td><td>7</td><td>7</td></tr>
+<tr><td>2, 4</td><td>2</td><td>6</td><td>3</td></tr>
+<tr><td>5, 9, 1</td><td>3</td><td>15</td><td>5</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 7, 3 e 5. Função <code>mediasPorNivel</code>.</p>
+</div></details>
+<h4 id="exercicios-4-somar-as-folhas">4. Somar as folhas</h4>
+<p><strong>Enunciado.</strong> Some só os valores das folhas.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> São três casos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int somaDasFolhas(const No* p) {
+    if (p == nullptr) return 0;
+    if (!p-&gt;esq &amp;&amp; !p-&gt;dir) return p-&gt;valor;
+    return somaDasFolhas(p-&gt;esq.get()) + somaDasFolhas(p-&gt;dir.get());
+}</code></pre></div>
+<p>O primeiro caso é necessário: o 4 tem um filho só, e o outro lado é vazio.</p>
+<p><strong>Resposta:</strong> na árvore A, 5 + 9 + 1 = <strong>15</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-o-caminho-e-os-pares">5. O caminho e os pares</h4>
+<p><strong>Enunciado.</strong> Ache o caminho até o 1 na árvore A. Quantos valores dele são pares?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O programa anota 7, 2, 5; apaga o 5; anota e apaga o 9; apaga o 2; anota 4 e 1.</p>
+<p><strong>Resposta:</strong> 7, 4, 1. Só o 4 é par: <strong>1</strong>. Funções <code>caminho</code> e <code>paresNoCaminho</code>.</p>
+</div></details>
+<h4 id="exercicios-6-o-ancestral-comum">6. O ancestral comum</h4>
+<p><strong>Enunciado.</strong> Na árvore A, ache o ancestral comum: a) do 5 e do 9; b) do 9 e do 1; c) do 2 e do 5.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. O ancestral comum: Par, Caminhos, Último igual" tabindex="0"><table>
+<thead><tr><th scope="col">Par</th><th scope="col">Caminhos</th><th scope="col">Último igual</th></tr></thead>
+<tbody>
+<tr><td>5 e 9</td><td>7, 2, 5 e 7, 2, 9</td><td><strong>2</strong></td></tr>
+<tr><td>9 e 1</td><td>7, 2, 9 e 7, 4, 1</td><td><strong>7</strong></td></tr>
+<tr><td>2 e 5</td><td>7, 2 e 7, 2, 5</td><td><strong>2</strong></td></tr>
+</tbody></table></div>
+<p>Função <code>ancestralComum</code>.</p>
+</div></details>
+<h4 id="exercicios-7-a-distancia-entre-dois-nos">7. A distância entre dois nós</h4>
+<p><strong>Enunciado.</strong> Quantas ligações há entre o 5 e o 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Suba do 5 até o ancestral comum, que é o 7, e desça até o 1. São 2 ligações de cada lado.</p>
+<p>Com os caminhos: some os tamanhos e tire duas vezes o tamanho do caminho até o ancestral. 3 + 3 - 2 × 1 = 4.</p>
+<p><strong>Resposta:</strong> <strong>4</strong>.</p>
+</div></details>
+<h3 id="exercicios-arvore-binaria-de-busca">Árvore binária de busca</h3>
+<p>A <strong>árvore B</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        50
+      /    \
+    30      70
+   /  \
+  20   40
+    \
+     25</code></pre></div>
+<h4 id="exercicios-8-tirar-o-menor">8. Tirar o menor</h4>
+<p><strong>Enunciado.</strong> Tire o menor da árvore B. Quem fica à esquerda do 30?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Desça: 50, 30, 20. O 20 não tem filho à esquerda. O filho dele à direita, o 25, sobe.</p>
+<p><strong>Resposta:</strong> o <strong>25</strong>. Função <code>tirarMenor</code>.</p>
+</div></details>
+<h4 id="exercicios-9-tirar-o-menor-ate-acabar">9. Tirar o menor até acabar</h4>
+<p><strong>Enunciado.</strong> O que acontece se <code>tirarMenor</code> for chamada até a árvore esvaziar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta:</strong> os valores saem <strong>em ordem crescente</strong>: 20, 25, 30, 40, 50, 70. No fim, ela devolve <code>std::nullopt</code>, que avisa que não há mais ninguém. Cada chamada custa O(altura).</p>
+</div></details>
+<h4 id="exercicios-10-tirar-a-raiz">10. Tirar a raiz</h4>
+<p><strong>Enunciado.</strong> Tire o 50 da árvore B, trocando-o pelo maior da esquerda.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> À esquerda estão 20, 25, 30 e 40. O maior é o 40, que é folha. Ele sai de lá, e o valor dele vai para a raiz.</p>
+<p><strong>Resposta:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        40
+      /    \
+    30      70
+   /
+  20
+    \
+     25</code></pre></div>
+<p>Função <code>tirarRaiz</code>. Se não há ninguém à esquerda, o filho da direita sobe.</p>
+</div></details>
+<h4 id="exercicios-11-preencher-de-p-a-q">11. Preencher de p a q</h4>
+<p><strong>Enunciado.</strong> Monte a árvore de busca mais baixa com os números de 10 a 15.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> O meio é 10 + (15 - 10) / 2, que dá 12, porque a divisão entre inteiros corta as casas decimais.</p>
+<ul>
+<li>À esquerda, de 10 a 11: o meio é 10, e o 11 fica à direita dele.</li>
+<li>À direita, de 13 a 15: o meio é 14, com 13 e 15 dos lados.</li>
+</ul>
+<p><strong>Resposta:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        12
+      /    \
+    10      14
+      \    /  \
+      11  13   15</code></pre></div>
+<p>Função <code>preencher</code>.</p>
+<p><strong>Por que não (p + q) / 2?</strong> Com números muito grandes, a soma p + q pode passar do limite do <code>int</code>. A conta com a diferença evita isso quando p e q têm o mesmo sinal.</p>
+<p><strong>E nos extremos?</strong> O nosso código calcula a diferença em <code>long long</code>, que serve para quaisquer dois <code>int</code>. Ele também só chama um lado quando há números nele. Se p fosse o menor <code>int</code>, a conta meio - 1 passaria do limite.</p>
+</div></details>
+<h4 id="exercicios-12-a-arvore-e-igual-ao-seu-espelho">12. A árvore é igual ao seu espelho?</h4>
+<p><strong>Enunciado.</strong> Diga se uma árvore é simétrica, sem mudá-la.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Compare os dois lados da raiz, <strong>cruzando</strong> os filhos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>bool espelhos(const No* a, const No* b) {
+    if (a == nullptr || b == nullptr) return a == b;
+    return a-&gt;valor == b-&gt;valor
+        &amp;&amp; espelhos(a-&gt;esq.get(), b-&gt;dir.get())
+        &amp;&amp; espelhos(a-&gt;dir.get(), b-&gt;esq.get());
+}</code></pre></div>
+<p>A primeira linha diz sim quando os dois lados são vazios, e não quando só um é.</p>
+<p><strong>Resposta:</strong> <code>espelhos(raiz, raiz)</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-achar-quem-esta-acima-na-pagina">1. Achar quem está acima, na página</h3>
+<p>Uma página da internet é uma árvore de elementos. Um clique cai no elemento mais fundo, como o texto de um botão. Muitas vezes, o programa precisa do elemento <strong>de fora</strong>: o botão inteiro ou o cartão onde ele está.</p>
+<p>A função <code>closest</code> faz isso. Ela começa no próprio elemento e sobe em direção à raiz, até achar um que sirva. Se nenhum serve, devolve <code>null</code>.</p>
+<p>É o nosso caminho, percorrido de baixo para cima. Lá, cada elemento sabe quem é o pai. Nos nossos nós, não: por isso, descemos a partir da raiz.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/closest" target="_blank" rel="noopener noreferrer">MDN, Element.closest<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-procurar-e-apagar-pastas">2. Procurar e apagar pastas</h3>
+<p>As pastas de um computador também formam uma árvore. O comando <code>find</code>, do Linux, tem duas opções que são ideias deste assunto:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Procurar e apagar pastas: Opção, O que faz, Na árvore" tabindex="0"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th><th scope="col">Na árvore</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">-maxdepth</span></code></td><td>limita quantos níveis descer</td><td>parar num nível</td></tr>
+<tr><td><code><span class="guia-inteiro">-depth</span></code></td><td>trata o conteúdo antes da própria pasta</td><td>os filhos antes do pai</td></tr>
+</tbody></table></div>
+<p>A ação de apagar, <code>-delete</code>, liga o <code>-depth</code> sozinha. Faz sentido: o conteúdo precisa sair antes da pasta.</p>
+<p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man1/find.1.html" target="_blank" rel="noopener noreferrer">Linux, find(1)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-tirar-um-no-sem-copiar-o-valor-em-c">3. Tirar um nó sem copiar o valor, em C++</h3>
+<p>O <code>std::set</code> guarda valores em ordem. A função <code>extract</code> tira um nó de dentro dele <strong>sem copiar nem mover</strong> o valor: só os ponteiros mudam. Quem chamou passa a ser o dono do nó.</p>
+<p>Para tirar o menor, basta <code>s.extract(s.begin())</code>, com o conjunto não vazio. Uma diferença para o nosso <code>tirarMenor</code>: a árvore da biblioteca pode se reequilibrar depois da saída. A nossa não se reequilibra.</p>
+<p><strong>Fonte:</strong> <a href="https://en.cppreference.com/w/cpp/container/set/extract" target="_blank" rel="noopener noreferrer">cppreference, set::extract<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Laboratório de Programação II (DCC121) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-2/pilhas-e-filas-em-uso"><span>Anterior:</span> Pilhas e filas em uso</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-2"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

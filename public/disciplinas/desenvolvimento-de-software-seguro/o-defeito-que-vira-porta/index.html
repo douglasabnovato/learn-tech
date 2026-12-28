@@ -1,0 +1,284 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O defeito que vira porta | Desenvolvimento de Software Seguro | learnTECH</title>
+    <meta name="description" content="Defeito e vulnerabilidade, confiável e seguro, e para que lado o programa cai." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-de-software-seguro/o-defeito-que-vira-porta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O defeito que vira porta | Desenvolvimento de Software Seguro | learnTECH" />
+    <meta property="og:description" content="Defeito e vulnerabilidade, confiável e seguro, e para que lado o programa cai." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-de-software-seguro/o-defeito-que-vira-porta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-de-software-seguro">Desenvolvimento de Software Seguro</a></li>
+            <li><span aria-current="page">O defeito que vira porta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento de Software Seguro: capítulo 1 de 10</p>
+        <h1>O defeito que vira porta</h1>
+        <p class="faixa__resumo">Defeito e vulnerabilidade, confiável e seguro, e para que lado o programa cai.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-defeito-que-vira-porta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-que-o-defeito-deixa-fazer">A ideia central: o que o defeito deixa fazer?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-pergunta-que-pede-demais">Exemplo completo: a pergunta que pede demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-da-errado-para-que-lado-cai">Quando dá errado, para que lado cai?</a></li>
+                  <li class="guia-sumario__n3"><a href="#quatro-habitos-de-desenho">Quatro hábitos de desenho</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-olhar-um-defeito-com-outros-olhos">Passo a passo: olhar um defeito com outros olhos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-separar">Separar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-so-defeito-ou-vulnerabilidade">1. Só defeito ou vulnerabilidade?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quem-errou">2. Quem errou?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-nunca-caiu">3. Nunca caiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-funcao-nao-usada">4. A função não usada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decidir-antes">Decidir antes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-sim-exato">5. O sim exato</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-catraca-sem-energia">6. A catraca sem energia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-endereco-escondido">7. O endereço escondido</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-diminuir-e-testar">Diminuir e testar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-que-sai-primeiro">8. O que sai primeiro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-teste-que-falta">9. O teste que falta</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-uso-normal-nao-mostra">1. O uso normal não mostra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-consertar-nao-bastava">2. Consertar não bastava</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-gaveta-do-mercado">3. A gaveta do mercado</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A Rádio Girassol é a rádio comunitária do bairro. A Dalva apresenta, e o Rui cuida do site, onde os ouvintes mandam recados e pedem música. Num sábado, dois problemas chegaram juntos. Um: o relógio da página atrasava um minuto. Outro: quem mexesse num número do endereço lia recados que ainda não tinham ido ao ar. Os dois são defeitos. Só um deles deixa alguém entrar.</p>
+<p><strong>Para quem é.</strong> Quem já escreve programas e quer que eles aguentem gente mal-intencionada.</p>
+<h3 id="a-ideia-central-o-que-o-defeito-deixa-fazer">A ideia central: o que o defeito deixa fazer?</h3>
+<p>Um defeito vira <strong>vulnerabilidade</strong> quando deixa alguém fazer o que não devia: ler, mudar, apagar, parar ou mandar. A pergunta não é &quot;está errado?&quot;, e sim &quot;<strong>quem ganha o quê com esse erro?</strong>&quot;.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que o defeito deixa fazer?: Palavra, O que é, Na rádio" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">O que é</th><th scope="col">Na rádio</th></tr></thead>
+<tbody>
+<tr><td>defeito</td><td>o programa faz diferente do combinado</td><td>o relógio atrasa</td></tr>
+<tr><td>vulnerabilidade</td><td>um defeito, uma configuração ou uma decisão que abre passagem</td><td>recado aberto a qualquer número</td></tr>
+<tr><td><em>exploit</em></td><td>o código ou a sequência que usa a passagem</td><td>trocar o número no endereço</td></tr>
+<tr><td><em>payload</em></td><td>o que se faz depois de passar</td><td>copiar os telefones</td></tr>
+</tbody></table></div>
+<p>Nem toda vulnerabilidade é erro de digitação. Uma senha de fábrica que ninguém trocou e um desenho mal pensado também abrem portas, com todo o código &quot;certo&quot;.</p>
+<p>E <strong>confiável</strong> não é o mesmo que <strong>seguro</strong>. Confiável é acertar com quem usa direito. Seguro é também não ceder a quem usa <strong>torto de propósito</strong>. O usuário comum tropeça no erro uma vez. O outro procura, acha e repete.</p>
+<h3 id="exemplo-completo-a-pergunta-que-pede-demais">Exemplo completo: a pergunta que pede demais</h3>
+<p>O site tem um teste de conexão: o navegador manda uma palavra, diz o tamanho dela, e o servidor devolve igual.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const memoria = 'oi' + '|recado da Lia: ligue 0000-0000|senha do painel: girassol';
+const eco = (tamanho) =&gt; memoria.slice(0, tamanho);
+console.log('pedido honesto  :', eco(2));
+console.log('pedido exagerado:', eco(47));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>pedido honesto  : oi
+pedido exagerado: oi|recado da Lia: ligue 0000-0000|senha do pain</samp></pre>
+<p>O programa nunca falhou com quem disse a verdade. Passou em todos os testes. O defeito estava em <strong>acreditar no tamanho informado</strong> por quem está do outro lado.</p>
+<p>O conserto compara o que foi dito com o que chegou:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function ecoSeguro(palavra, tamanho) {
+  if (!Number.isInteger(tamanho) || tamanho !== palavra.length) return 'recusado';
+  return palavra;
+}
+console.log(ecoSeguro('oi', 2), '|', ecoSeguro('oi', 47), '|', ecoSeguro('oi', -1));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>oi | recusado | recusado</samp></pre>
+<p>O nosso exemplo é um brinquedo. O defeito é de verdade, e tem nome: volta no trabalho, logo abaixo.</p>
+<h3 id="quando-da-errado-para-que-lado-cai">Quando dá errado, para que lado cai?</h3>
+<p>Todo programa um dia falha: o banco some, a rede cai, chega um valor estranho. A escolha é feita antes. <strong>Falhar fechado</strong> quer dizer que, na dúvida, a resposta é &quot;não&quot;.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const consultar = () =&gt; { throw new Error('banco fora do ar'); };
+function podeAberto(quem) { try { return consultar(quem); } catch { return true; } }
+function podeFechado(quem) { try { return consultar(quem) === true; } catch { return false; } }
+console.log('falha aberta :', podeAberto('qualquer um'));
+console.log('falha fechada:', podeFechado('qualquer um'));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>falha aberta : true
+falha fechada: false</samp></pre>
+<p>A versão aberta costuma nascer de boa intenção: &quot;não vamos travar o usuário&quot;. Aí basta derrubar o banco para virar administrador.</p>
+<p>Há exceção. A saída de incêndio <a href="https://en.wikipedia.org/wiki/Fail-safe" target="_blank" rel="noopener noreferrer">falha <strong>aberta</strong><span class="sr-only"> (abre em nova aba)</span></a>, porque ali o pior é prender gente. Decida pelo dano, e escreva a decisão.</p>
+<h3 id="quatro-habitos-de-desenho">Quatro hábitos de desenho</h3>
+<ol>
+<li><strong>Pequeno.</strong> Cada tela, opção e porta a mais é um lugar a mais para defender. O que ninguém usa sai.</li>
+<li><strong>Na dúvida, não.</strong> Diga o que pode. O resto é recusado.</li>
+<li><strong>Sem depender de segredo no desenho.</strong> Suponha que leram o seu código. O segredo é a chave, que se troca, e não o jeito de funcionar.</li>
+<li><strong>Mais de uma camada.</strong> Uma barreira vai falhar um dia. A seguinte limita o estrago.</li>
+</ol>
+<p>O terceiro confunde. Mostrar o código não o deixa seguro por si: alguém ainda precisa <strong>ler</strong>. E esconder também não basta: quem ataca testa por fora.</p>
+<h3 id="passo-a-passo-olhar-um-defeito-com-outros-olhos">Passo a passo: olhar um defeito com outros olhos</h3>
+<ol>
+<li>Escreva o defeito em uma linha.</li>
+<li>Pergunte: quem consegue provocar? Qualquer um, quem tem conta ou só a equipe?</li>
+<li>Pergunte: o que a pessoa lê, muda, apaga ou para?</li>
+<li>Se a resposta não for &quot;nada&quot;, trate como vulnerabilidade: avise pouca gente e conserte antes de contar.</li>
+<li>Procure o mesmo erro em outros lugares. Quem errou uma vez copiou a linha.</li>
+<li>Escreva um teste que tenta de novo.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Pegue o último defeito que você consertou e responda: quem ganharia o quê com ele?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Para cada caso, pergunte: quem ganha o quê com esse erro? Dois exemplos voltam aqui. No teste de conexão, o servidor devolve a palavra que recebeu, com o tamanho que a pessoa disse. Na conferência de permissão, a versão fechada nega a entrada quando o banco não responde.</p>
+<h3 id="exercicios-separar">Separar</h3>
+<h4 id="exercicios-1-so-defeito-ou-vulnerabilidade">1. Só defeito ou vulnerabilidade?</h4>
+<p><strong>Enunciado.</strong> Classifique: (a) um botão desalinhado; (b) a página de administração abre sem pedir senha; (c) a soma dos votos conta duas vezes quem aperta rápido.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Em (a), ninguém ganha nada. Em (b), um estranho entra. Em (c), alguém muda o resultado da votação.</p>
+<p><strong>Resposta:</strong> <strong>(a) só defeito; (b) e (c) vulnerabilidade</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-quem-errou">2. Quem errou?</h4>
+<p><strong>Enunciado.</strong> No primeiro teste de conexão, alguém disse que a palavra tinha 47 letras, e ela tinha 2. Quem errou: quem pediu ou quem respondeu?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Quem pede pode mentir. Quem decide se acredita é o programa.</p>
+<p><strong>Resposta:</strong> <strong>quem respondeu</strong>, porque acreditou no tamanho sem conferir.</p>
+</div></details>
+<h4 id="exercicios-3-nunca-caiu">3. Nunca caiu</h4>
+<p><strong>Enunciado.</strong> “Nosso sistema nunca caiu, então é seguro.” O que há de errado na frase?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não cair é acertar com quem usa direito. Falta saber de quem tenta de propósito, e de quem já entrou sem fazer barulho.</p>
+<p><strong>Resposta:</strong> <strong>isso mostra que é confiável, e não que é seguro</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-a-funcao-nao-usada">4. A função não usada</h4>
+<p><strong>Enunciado.</strong> Um componente tem uma vulnerabilidade numa função que você não usa. É urgente?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O perigo depende de alguém chegar até ela. Hoje talvez não chegue. Mas o uso muda, e a anotação se perde.</p>
+<p><strong>Resposta:</strong> <strong>é menos urgente</strong>. Confirme que ninguém chega a ela, anote e atualize assim que der.</p>
+</div></details>
+<h3 id="exercicios-decidir-antes">Decidir antes</h3>
+<h4 id="exercicios-5-o-sim-exato">5. O sim exato</h4>
+<p><strong>Enunciado.</strong> A versão fechada só libera quando a resposta do banco é exatamente <code>true</code>. Por que não aceitar qualquer resposta que “pareça” sim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A consulta pode devolver um texto ou um objeto. Num <code>if</code>, quase todos valem como sim, até o texto <code>'negado'</code>.</p>
+<p><strong>Resposta:</strong> <strong>porque quase tudo parece sim num <code>if</code></strong>. Só o <code>true</code> exato deve liberar.</p>
+</div></details>
+<h4 id="exercicios-6-a-catraca-sem-energia">6. A catraca sem energia</h4>
+<p><strong>Enunciado.</strong> A catraca de um prédio fica sem energia. Ela deve falhar aberta ou fechada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Pense em cada sentido. Quem quer sair pode estar fugindo de um incêndio. Quem quer entrar pode esperar.</p>
+<p><strong>Resposta:</strong> <strong>para sair, aberta; para entrar, fechada</strong>. É a mesma catraca, com duas decisões.</p>
+</div></details>
+<h4 id="exercicios-7-o-endereco-escondido">7. O endereço escondido</h4>
+<p><strong>Enunciado.</strong> “Ninguém vai achar esse endereço, ele não está em nenhum menu.” Isso protege a página?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Endereço vaza em histórico, em registro e em mensagem encaminhada. A proteção não pode depender de ele ser segredo.</p>
+<p><strong>Resposta:</strong> <strong>não protege</strong>. Confira a permissão na própria página.</p>
+</div></details>
+<h3 id="exercicios-diminuir-e-testar">Diminuir e testar</h3>
+<h4 id="exercicios-8-o-que-sai-primeiro">8. O que sai primeiro?</h4>
+<p><strong>Enunciado.</strong> O site tem uma busca antiga, uma busca nova e uma tela de teste. O que você tira primeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Cada tela a mais é um lugar a mais para defender. A de teste não serve ao ouvinte e costuma ser a menos cuidada.</p>
+<p><strong>Resposta:</strong> <strong>a tela de teste</strong>. Depois, a busca antiga.</p>
+</div></details>
+<h4 id="exercicios-9-o-teste-que-falta">9. O teste que falta</h4>
+<p><strong>Enunciado.</strong> O conserto do teste de conexão recusa o tamanho que não bate com a palavra. Ele só foi testado com o pedido honesto: palavra “oi”, tamanho 2. O que falta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O pedido honesto já passava antes do conserto. Ele não mostra se algo mudou.</p>
+<p><strong>Resposta:</strong> <strong>os casos tortos</strong>: tamanho maior, menor, negativo, com vírgula, e texto no lugar do número.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-uso-normal-nao-mostra">1. O uso normal não mostra</h3>
+<p>Um artigo de 1975 dá um motivo para manter pequena a parte que protege: um erro que abre passagem não é notado no uso normal, porque quem usa direito não experimenta o caminho errado. Só lendo com calma se acha.</p>
+<p><strong>O que fazer:</strong> separe num arquivo pequeno o código que decide quem pode o quê. Peça para outra pessoa ler esse arquivo linha por linha.</p>
+<p><strong>Fonte:</strong> <a href="https://web.mit.edu/Saltzer/www/publications/protection/Basic.html" target="_blank" rel="noopener noreferrer">Saltzer e Schroeder, <em>The Protection of Information in Computer Systems</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-consertar-nao-bastava">2. Consertar não bastava</h3>
+<p>No Heartbleed, instalar a versão corrigida era só o começo. A falha não deixava rastro no registro, e a chave do servidor podia ter saído. Com ela, dava para ler conversas e se passar pelo site.</p>
+<p><strong>O que fazer:</strong> ao fechar uma porta, pergunte o que pode ter saído por ela. Troque chaves e senhas que estavam ao alcance, depois de instalar a correção.</p>
+<p><strong>Fonte:</strong> <a href="https://heartbleed.com/" target="_blank" rel="noopener noreferrer">Heartbleed<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-gaveta-do-mercado">3. A gaveta do mercado</h3>
+<p><strong>Exemplo nosso:</strong> no mercadinho, a gaveta do caixa emperra às vezes. É um incômodo. Um dia, descobrem que ela abre com um tapa do lado. O defeito é o mesmo, e agora é outra conversa.</p>
+<p><strong>O que fazer:</strong> olhe a lista de defeitos antigos e pequenos. Para cada um, pergunte: alguém ganharia alguma coisa com isto?</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Desenvolvimento de Software Seguro do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-de-software-seguro/onde-comeca-a-desconfianca"><span>Próximo:</span> Onde começa a desconfiança</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

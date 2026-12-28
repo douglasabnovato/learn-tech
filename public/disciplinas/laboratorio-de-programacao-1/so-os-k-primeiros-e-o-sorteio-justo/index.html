@@ -1,0 +1,438 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Só os k primeiros e o sorteio justo | Laboratório de Programação I | learnTECH</title>
+    <meta name="description" content="Achar os dez primeiros sem ordenar todos, montar um placar e embaralhar sem favorecer ninguém." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/so-os-k-primeiros-e-o-sorteio-justo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Só os k primeiros e o sorteio justo | Laboratório de Programação I | learnTECH" />
+    <meta property="og:description" content="Achar os dez primeiros sem ordenar todos, montar um placar e embaralhar sem favorecer ninguém." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/so-os-k-primeiros-e-o-sorteio-justo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-1">Laboratório de Programação I</a></li>
+            <li><span aria-current="page">Só os k primeiros e o sorteio justo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação I: capítulo 3 de 7</p>
+        <h1>Só os k primeiros e o sorteio justo</h1>
+        <p class="faixa__resumo">Achar os dez primeiros sem ordenar todos, montar um placar e embaralhar sem favorecer ninguém.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/so-os-k-primeiros-e-o-sorteio-justo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-k-primeiros">Os k primeiros</a></li>
+                  <li class="guia-sumario__n3"><a href="#na-pratica-um-placar-com-registros">Na prática: um placar com registros</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-sorteio">O sorteio</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-fila-no-papel">1. A fila no papel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-melhor-e-a-pior-ordem">2. A melhor e a pior ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-os-menores">3. Os menores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-separacao-no-papel">4. A separação no papel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-todos-iguais">5. Todos iguais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar">Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-placar-trocou-os-donos">6. O placar trocou os donos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-embaralhador-apressado">7. O embaralhador apressado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-sempre-o-mesmo-sorteio">8. Sempre o mesmo sorteio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar">Usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-valor-do-meio">9. O valor do meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-quantas-ordens-o-gerador-alcanca">10. Quantas ordens o gerador alcança?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-tres-ganhadores">11. Três ganhadores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-so-os-k-primeiros-da-mistura">12. Só os k primeiros da mistura</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-primeira-pagina-de-uma-busca">1. A primeira página de uma busca</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-tela-que-deveria-ser-sorteada">2. A tela que deveria ser sorteada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-embaralhar-sem-fazer-a-conta">3. Embaralhar sem fazer a conta</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Antes deste capítulo, leia <a href="/disciplinas/laboratorio-de-programacao-1/maior-e-menor">Maior e menor</a> e <a href="/disciplinas/algoritmos/estruturas">estruturas</a>.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Para mostrar os 10 primeiros de mil, não é preciso ordenar os mil.</li>
+<li>Uma fila pequena, em ordem, guarda os melhores até agora e esquece o resto.</li>
+<li>Para embaralhar, cada posição sorteia entre as cartas que ainda não têm lugar.</li>
+<li>Um sorteio é justo quando todo resultado tem a mesma chance. Um detalhe de uma unidade estraga isso.</li>
+</ul>
+<h3 id="os-k-primeiros">Os k primeiros</h3>
+<h4 id="a-fila-com-k-lugares">A fila com k lugares</h4>
+<p>Guarde os k maiores vistos até agora, do maior para o menor. Para cada valor novo:</p>
+<ol>
+<li>Se a fila está cheia e ele não passa do último, esqueça-o. Custa <strong>uma</strong> comparação.</li>
+<li>Se passa, o último sai, os menores andam uma casa, e ele entra.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>while (i &gt; 0 &amp;&amp; fila[i - 1] &lt; x) {
+    fila[i] = fila[i - 1];
+    i--;
+}
+fila[i] = x;</code></pre></div>
+<p>Ande <strong>a partir da ponta livre</strong>. Pela outra ponta, um valor cai por cima do vizinho antes de ele andar.</p>
+<p>O programa <code>primeiros.c</code> faz isso, e nem guarda os valores: lê um, decide e segue. A memória é a dos k lugares, com qualquer quantidade de entradas.</p>
+<p>Para os 10 maiores entre 1.000 valores diferentes:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A fila com k lugares: Ordem de chegada, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem de chegada</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>do maior para o menor</td><td>999</td></tr>
+<tr><td>do menor para o maior</td><td>9.945</td></tr>
+<tr><td>embaralhada, em 20 testes</td><td>de 1.208 a 1.353</td></tr>
+</tbody></table></div>
+<p>Em ordem crescente, todo valor entra e empurra a fila inteira. Se isso for comum e o k for grande, use a <a href="/disciplinas/estrutura-de-dados-1/heaps">heap</a>: ela troca k por log k.</p>
+<h4 id="o-k-esimo-sem-a-fila">O k-ésimo, sem a fila</h4>
+<p>Às vezes só interessa <strong>um</strong> lugar: o valor do meio, por exemplo. O programa <code>kesimo.c</code> escolhe um valor, o <strong>pivô</strong>, e separa os outros: menores à esquerda, o resto à direita. O pivô para no lugar definitivo.</p>
+<ul>
+<li>Se é o lugar procurado, acabou.</li>
+<li>Se não, só um dos lados interessa. O outro é abandonado.</li>
+</ul>
+<p>É a separação do <a href="/disciplinas/estrutura-de-dados-2/quicksort-e-timsort">Quicksort</a>, mas o Quicksort continua dos dois lados. Este método se chama <strong>quickselect</strong>.</p>
+<p>Com 100 valores embaralhados, achar o 50º custou 312 comparações, na média de 300 testes. O melhor teste fez 99, e o pior, 653. Com escolhas ruins de pivô, pode chegar a 4.950: a soma de 99 até 1.</p>
+<p><strong>Cuidado:</strong> ele muda a ordem do vetor. Se a ordem original importa, trabalhe numa cópia.</p>
+<h4 id="qual-usar">Qual usar?</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual usar?: Você quer, Use" tabindex="0"><table>
+<thead><tr><th scope="col">Você quer</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><td>só o maior</td><td>um laço, como no <a href="/disciplinas/laboratorio-de-programacao-1/maior-e-menor">capítulo 1</a></td></tr>
+<tr><td>poucos primeiros, em ordem</td><td>a fila</td></tr>
+<tr><td>muitos primeiros, ou valores que não cabem na memória</td><td>a heap</td></tr>
+<tr><td>um lugar só, ou os k primeiros em qualquer ordem</td><td>o quickselect</td></tr>
+<tr><td>consultar muitas vezes</td><td>ordene uma vez</td></tr>
+</tbody></table></div>
+<h3 id="na-pratica-um-placar-com-registros">Na prática: um placar com registros</h3>
+<p>Um placar não guarda só pontos. Cada lugar é uma <strong>ficha</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>typedef struct {
+    char nome[16];
+    int pontos;
+} Jogador;</code></pre></div>
+<p>O programa <code>placar.c</code> compara os pontos e move a <strong>ficha inteira</strong>: <code>fila[i] = fila[i - 1]</code> copia o nome junto. Com um vetor de nomes e outro de pontos, seria preciso mover os dois, e basta esquecer um para trocar os donos.</p>
+<p>Duas decisões precisam ser tomadas antes de escrever o código:</p>
+<ul>
+<li><strong>Quem fica na frente no empate?</strong> Com <code>&lt;</code>, quem chegou antes. Com <code>&lt;=</code>, quem chegou depois.</li>
+<li><strong>Que número aparece no empate?</strong> Aqui, os empatados dividem o lugar: 1, 2, 2, 4.</li>
+</ul>
+<p>Empates no último lugar também precisam de regra: <code>placar.c</code> corta em k, e quem empatou com o último fica de fora. Se isso for um prêmio, avise antes.</p>
+<h3 id="o-sorteio">O sorteio</h3>
+<h4 id="de-onde-vem-o-numero">De onde vem o número</h4>
+<p>Um programa comum não joga um dado. Ele faz uma conta com o número anterior, e o resultado parece sorteado. O primeiro número é a <strong>semente</strong>. A mesma semente dá sempre a mesma sequência.</p>
+<p>Isso ajuda nos testes: o erro aparece de novo. Mas quem conhece a semente conhece o resultado. <strong>Nunca use um gerador assim para senhas, dinheiro ou prêmios de verdade.</strong> Para isso, o sistema tem geradores próprios.</p>
+<p>O C tem <code>rand</code> e <code>srand</code>, mas a sequência muda de um compilador para outro. Os programas daqui trazem o próprio gerador, para que todos vejam a mesma tela: cada número é 16.807 vezes o anterior, no resto da divisão por 2.147.483.647.</p>
+<h4 id="um-numero-de-0-a-n-1">Um número de 0 a n − 1</h4>
+<p>O jeito curto é <code>r % n</code>. Ele favorece alguns. Se o gerador dá de 0 a 4 e são 3 pessoas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um número de 0 a n − 1: Número, 0, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><th scope="col">Número</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><td>Resto por 3</td><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>A pessoa 2 tem um caso, e as outras têm dois. O conserto: jogue fora a sobra (o 3 e o 4) e sorteie de novo. É o que faz a função <code>sorteia</code>. Com um gerador de bilhões de números e n pequeno, a diferença é minúscula, mas o conserto custa só um laço.</p>
+<h4 id="embaralhar">Embaralhar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = n - 1; i &gt; 0; i--) {
+    int j = sorteia(estado, i + 1);
+    int guarda = v[i];
+    v[i] = v[j];
+    v[j] = guarda;
+}</code></pre></div>
+<p>A última posição sorteia entre todas as n cartas. A seguinte, entre as n − 1 que sobraram, e assim por diante. São n × (n − 1) × … × 1 caminhos, um para cada ordem. Este método é conhecido como <strong>Fisher-Yates</strong>.</p>
+<p>Três versões parecidas estão erradas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Embaralhar: Troca, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Troca</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td><code>sorteia(estado, i)</code></td><td>nenhuma carta fica no lugar em que começou</td></tr>
+<tr><td><code>sorteia(estado, n)</code>, com i de 0 a n − 1</td><td>algumas ordens saem mais que outras</td></tr>
+<tr><td>ordenar com uma comparação sorteada</td><td>a resposta de &quot;quem vem antes?&quot; muda a cada pergunta, e o resultado fica torto</td></tr>
+</tbody></table></div>
+<h4 id="sortear-sem-saber-quantos-virao">Sortear sem saber quantos virão</h4>
+<p>Os nomes chegam aos poucos, e não dá para guardar todos. O programa <code>ganhadores.c</code> guarda só k:</p>
+<ol>
+<li>Os k primeiros entram.</li>
+<li>O de número m entra com chance de k em m, no lugar de um dos guardados, sorteado.</li>
+</ol>
+<p>No fim, todos tiveram a mesma chance. Com 1 ganhador e 4 participantes, o primeiro precisa resistir ao segundo, ao terceiro e ao quarto: 1/2 × 2/3 × 3/4 = 1/4. O último entra com 1/4. É a <strong>amostragem por reservatório</strong>.</p>
+<p>A <a href="/laboratorio/so-os-k-primeiros-e-o-sorteio-justo">demonstração</a> mostra a fila, a separação, o sorteio e três erros.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>A fila de 10 está cheia. Quantas comparações custa um valor que não entra?</li>
+<li>No embaralhamento, por que a carta precisa poder ficar onde está?</li>
+<li>Duas pessoas usam o mesmo programa e a mesma semente. O que acontece?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Uma, com o último da fila.</li>
+<li>Porque ficar no lugar faz parte de muitas das ordens possíveis. Sem isso, elas nunca saem.</li>
+<li>Recebem a mesma sequência. É bom para testar e ruim para um sorteio de verdade.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>kesimo.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam um programa pelo nome. O código inteiro dele entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As linhas soltas ficam dentro do <code>main</code>. As posições contam a partir de 0.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-a-fila-no-papel">1. A fila no papel</h4>
+<p><strong>Enunciado.</strong> Chegam 5, 8, 2, 9 e 1. Mostre a fila dos 2 maiores a cada chegada e conte as comparações.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. A fila no papel: Chega, O que acontece, Fila, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Chega</th><th scope="col">O que acontece</th><th scope="col">Fila</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>fila vazia</td><td>5</td><td>0</td></tr>
+<tr><td>8</td><td>passa do 5</td><td>8 5</td><td>1</td></tr>
+<tr><td>2</td><td>não passa do último</td><td>8 5</td><td>1</td></tr>
+<tr><td>9</td><td>passa do 5, que sai, e do 8</td><td>9 8</td><td>2</td></tr>
+<tr><td>1</td><td>não passa do último</td><td>9 8</td><td>1</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 9 e 8, com 5 comparações.</p>
+</div></details>
+<h4 id="exercicios-2-a-melhor-e-a-pior-ordem">2. A melhor e a pior ordem</h4>
+<p><strong>Enunciado.</strong> Com 6 valores diferentes e fila de 2 lugares, qual ordem de chegada dá menos trabalho? E qual dá mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Do maior para o menor, só os 2 primeiros entram. O segundo custa 1 comparação, e cada um dos outros 4 custa 1: são 5.</p>
+<p>Do menor para o maior, todos entram. O segundo custa 1. Cada um dos outros 4 custa 2: uma com o último e uma com o primeiro. São 9.</p>
+<p><strong>Resposta:</strong> decrescente, com 5; crescente, com 9.</p>
+</div></details>
+<h4 id="exercicios-3-os-menores">3. Os menores</h4>
+<p><strong>Enunciado.</strong> Mude o laço para achar os 3 <strong>menores</strong> de 6, 2, 9, 4 e 1, em ordem crescente.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[5] = {6, 2, 9, 4, 1};
+int fila[3] = {0};
+int tem = 0;
+for (int k = 0; k &lt; 5; k++) {
+    if (tem == 3 &amp;&amp; v[k] &gt;= fila[2]) {
+        continue;
+    }
+    int i = tem;
+    if (tem == 3) {
+        i = 2;
+    } else {
+        tem++;
+    }
+    while (i &gt; 0 &amp;&amp; fila[i - 1] &gt; v[k]) {
+        fila[i] = fila[i - 1];
+        i--;
+    }
+    fila[i] = v[k];
+}
+printf(&quot;%d %d %d\n&quot;, fila[0], fila[1], fila[2]);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>1 2 4</samp></pre>
+<p><strong>Resolução.</strong> As duas comparações se invertem: a que recusa e a que empurra. O resto fica igual. Inverter só uma delas é um erro comum.</p>
+</div></details>
+<h4 id="exercicios-4-a-separacao-no-papel">4. A separação no papel</h4>
+<p><strong>Enunciado.</strong> Separe 6, 3, 8, 2 e 5, com o 5 de pivô. Em que posição ele para?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[5] = {6, 3, 8, 2, 5};
+int m = 0;
+for (int i = 0; i &lt; 4; i++) {
+    if (v[i] &lt; v[4]) {
+        int g = v[i];
+        v[i] = v[m];
+        v[m] = g;
+        m++;
+    }
+}
+int g = v[4];
+v[4] = v[m];
+v[m] = g;
+printf(&quot;posicao %d: %d %d %d %d %d\n&quot;, m, v[0], v[1], v[2], v[3], v[4]);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>posicao 2: 3 2 5 6 8</samp></pre>
+<p><strong>Resolução.</strong> Há 2 menores que o 5, e por isso ele para na posição 2. Os dois lados não ficaram em ordem, e nem precisavam: já se sabe que o 5 é o terceiro menor.</p>
+</div></details>
+<h4 id="exercicios-5-todos-iguais">5. Todos iguais</h4>
+<p><strong>Enunciado.</strong> Um vetor tem 100 valores iguais. Quanto custa achar o maior com <code>kesimo.c</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Nenhum valor é menor que o pivô, e ele para sempre na primeira posição. Cada separação elimina só um valor: 99 + 98 + … + 1.</p>
+<p><strong>Resposta:</strong> 4.950 comparações, o pior caso. Uma separação em três partes (menores, iguais e maiores) resolve isso.</p>
+</div></details>
+<h3 id="exercicios-consertar">Consertar</h3>
+<h4 id="exercicios-6-o-placar-trocou-os-donos">6. O placar trocou os donos</h4>
+<p><strong>Enunciado.</strong> Ana tem 30 pontos, e Bia tem 45. O programa deveria pôr Bia na frente. O que saiu errado?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char nome[2][4] = {&quot;Ana&quot;, &quot;Bia&quot;};
+int pontos[2] = {30, 45};
+if (pontos[0] &lt; pontos[1]) {
+    int g = pontos[0];
+    pontos[0] = pontos[1];
+    pontos[1] = g;
+}
+printf(&quot;%s %d\n%s %d\n&quot;, nome[0], pontos[0], nome[1], pontos[1]);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>Ana 45
+Bia 30</samp></pre>
+<p><strong>Resolução.</strong> Só os pontos trocaram de lugar. Os nomes ficaram.</p>
+<p><strong>Resposta:</strong> troque também os nomes ou, melhor, use uma estrutura. Com <code>Jogador g = f[0]; f[0] = f[1]; f[1] = g;</code>, a ficha inteira muda de lugar.</p>
+</div></details>
+<h4 id="exercicios-7-o-embaralhador-apressado">7. O embaralhador apressado</h4>
+<p><strong>Enunciado.</strong> Um colega troca cada carta com outra, sorteada entre <strong>todas</strong>. Com 3 cartas, por que não é justo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> São 3 sorteios com 3 resultados cada: 3 × 3 × 3 = 27 caminhos. As ordens são 6. Como 27 não se divide por 6, alguma ordem fica com mais caminhos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. O embaralhador apressado: Ordem, 123, 132, 213, 231, 312, 321" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem</th><th scope="col">123</th><th scope="col">132</th><th scope="col">213</th><th scope="col">231</th><th scope="col">312</th><th scope="col">321</th></tr></thead>
+<tbody>
+<tr><td>Caminhos</td><td>4</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> três ordens saem com 5 em 27, e as outras, com 4 em 27. Sorteie só entre as cartas que ainda não têm lugar: 3 × 2 = 6 caminhos, um para cada ordem.</p>
+</div></details>
+<h4 id="exercicios-8-sempre-o-mesmo-sorteio">8. Sempre o mesmo sorteio</h4>
+<p><strong>Enunciado.</strong> O programa usa sempre a semente 1. Rodou duas vezes, e o resultado foi igual. É um defeito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta:</strong> não do gerador: é assim que ele funciona. Para um jogo, a semente precisa mudar, e é comum usar a hora. Para achar um erro, é melhor deixá-la fixa ou escrevê-la na tela.</p>
+<p>A hora também não serve para prêmios. Quem sabe mais ou menos quando o programa rodou tem poucas sementes para testar.</p>
+</div></details>
+<h3 id="exercicios-usar">Usar</h3>
+<h4 id="exercicios-9-o-valor-do-meio">9. O valor do meio</h4>
+<p><strong>Enunciado.</strong> Ache a mediana de 9, 1, 7, 3 e 5. Por que ela pode ser melhor do que a média?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> São 5 valores: a mediana é o terceiro menor. Em <code>kesimo.c</code>, digite <code>5 3</code> e os valores. A resposta é 5.</p>
+<p>Se o 9 fosse 900, a média iria de 5 para 183,2. A mediana continuaria 5.</p>
+<p><strong>Resposta:</strong> 5. Um valor muito fora do comum puxa a média e quase não mexe na mediana.</p>
+</div></details>
+<h4 id="exercicios-10-quantas-ordens-o-gerador-alcanca">10. Quantas ordens o gerador alcança?</h4>
+<p><strong>Enunciado.</strong> O gerador deste capítulo aceita 2.147.483.646 sementes. Ele consegue produzir todas as ordens de 12 cartas? E de 13?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Cada semente dá uma ordem. Com 12 cartas, há 479.001.600 ordens, menos que o número de sementes. Com 13, são 6.227.020.800.</p>
+<p><strong>Resposta:</strong> com 13, é impossível: há mais ordens que sementes. Com 12, sobra semente, mas isso não prova que todas saem. Um baralho de 52 cartas pede um gerador com muito mais estados.</p>
+</div></details>
+<h4 id="exercicios-11-tres-ganhadores">11. Três ganhadores</h4>
+<p><strong>Enunciado.</strong> São 3 ganhadores, e chegam 10 pessoas. Qual é a chance da primeira? E a da última?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> A última entra com chance de 3 em 10. A primeira já está dentro. A cada chegada m, ela só sai se o sorteio, de m números, cair exatamente no lugar dela: resiste com chance (m − 1)/m. De 4 a 10: 3/4 × 4/5 × 5/6 × 6/7 × 7/8 × 8/9 × 9/10. Quase tudo se cancela, e sobra 3/10.</p>
+<p><strong>Resposta:</strong> 3 em 10 para as duas.</p>
+</div></details>
+<h4 id="exercicios-12-so-os-k-primeiros-da-mistura">12. Só os k primeiros da mistura</h4>
+<p><strong>Enunciado.</strong> De 52 cartas, você precisa de 5. Precisa embaralhar todas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[6] = {1, 2, 3, 4, 5, 6};
+int s[2] = {4, 0};
+for (int i = 0; i &lt; 2; i++) {
+    int j = i + s[i];
+    int g = v[i];
+    v[i] = v[j];
+    v[j] = g;
+}
+printf(&quot;%d %d\n&quot;, v[0], v[1]);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>5 2</samp></pre>
+<p><strong>Resolução.</strong> Não. Comece pela frente e pare na quinta carta. A posição i sorteia entre ela mesma e as que vêm depois: são n − i números possíveis. No exemplo, são 2 cartas de 6: o primeiro sorteio vai de 0 a 5, e o segundo, de 0 a 4.</p>
+<p><strong>Resposta:</strong> 5 sorteios bastam, e não 51.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-primeira-pagina-de-uma-busca">1. A primeira página de uma busca</h3>
+<p>Uma loja mostra os 10 produtos mais vendidos, entre milhares. No banco de dados, isso é um pedido em ordem com um limite: <code>ORDER BY</code> com <code>LIMIT</code>. O manual do PostgreSQL explica que, sem um índice, ele precisa passar por todos os dados para saber quais são os primeiros. Com um índice na mesma ordem, busca só esses e nem olha o resto.</p>
+<p>O Python tem a função pronta: <code>heapq.nlargest</code>. A documentação dá o mesmo conselho deste capítulo. Ela serve para poucos. Para muitos, é melhor ordenar. Para um só, use <code>max</code>.</p>
+<p><strong>Fontes:</strong> manual do PostgreSQL, <a href="https://www.postgresql.org/docs/current/indexes-ordering.html" target="_blank" rel="noopener noreferrer">Indexes and ORDER BY<span class="sr-only"> (abre em nova aba)</span></a>; documentação do Python, <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener noreferrer">heapq<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-tela-que-deveria-ser-sorteada">2. A tela que deveria ser sorteada</h3>
+<p>Em 2010, a Microsoft passou a mostrar na Europa uma tela para escolher o navegador, com a ordem sorteada. Rob Weir repetiu o sorteio 10.000 vezes no Internet Explorer. Eram 5 lugares, e cada navegador deveria aparecer em cada um perto de 2.000 vezes. O próprio Internet Explorer caiu no último lugar 5.034 vezes.</p>
+<p>O programa ordenava a lista com uma comparação sorteada, o terceiro erro da tabela do resumo. Trocado pelo Fisher-Yates, o desvio sumiu. Segundo o texto, o site foi corrigido em 6 de março de 2010.</p>
+<p><strong>Fonte:</strong> Rob Weir, <a href="https://www.robweir.com/blog/2010/02/microsoft-random-browser-ballot.html" target="_blank" rel="noopener noreferrer">Doing the Microsoft Shuffle<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-embaralhar-sem-fazer-a-conta">3. Embaralhar sem fazer a conta</h3>
+<p>O <code>random.shuffle</code> do Python embaralha uma lista, e o <code>random.sample</code> tira k valores sem repetir. A documentação traz dois avisos que valem para qualquer linguagem:</p>
+<ul>
+<li>esses geradores não servem para segurança. Para isso, há o módulo <code>secrets</code>;</li>
+<li>numa lista comprida, há mais ordens do que o gerador consegue produzir. A maioria delas nunca sai.</li>
+</ul>
+<p>No C++, o <code>std::nth_element</code> acha o k-ésimo sem ordenar tudo, com custo médio proporcional a n. E o gerador deste capítulo está na biblioteca, com o nome <code>std::minstd_rand0</code>.</p>
+<p><strong>Fontes:</strong> documentação do Python, <a href="https://docs.python.org/3/library/random.html" target="_blank" rel="noopener noreferrer">random<span class="sr-only"> (abre em nova aba)</span></a>; cppreference, <a href="https://en.cppreference.com/w/cpp/algorithm/nth_element" target="_blank" rel="noopener noreferrer">nth_element<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://en.cppreference.com/w/cpp/numeric/random/linear_congruential_engine" target="_blank" rel="noopener noreferrer">linear_congruential_engine<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do material da disciplina de Laboratório de Programação I (DCC120) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-1/tentar-e-voltar-atras"><span>Anterior:</span> Tentar e voltar atrás</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-1/contagem-e-radix"><span>Próximo:</span> Contagem e radix</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

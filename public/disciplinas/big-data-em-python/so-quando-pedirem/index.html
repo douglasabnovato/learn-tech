@@ -1,0 +1,308 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Só quando pedirem | Tópicos de Big Data em Python | learnTECH</title>
+    <meta name="description" content="O Spark por dentro: o plano que não faz nada até a ação, e roda de novo a cada uma." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/so-quando-pedirem" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Só quando pedirem | Tópicos de Big Data em Python | learnTECH" />
+    <meta property="og:description" content="O Spark por dentro: o plano que não faz nada até a ação, e roda de novo a cada uma." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/so-quando-pedirem" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/big-data-em-python">Tópicos de Big Data em Python</a></li>
+            <li><span aria-current="page">Só quando pedirem</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Tópicos de Big Data em Python: capítulo 5 de 9</p>
+        <h1>Só quando pedirem</h1>
+        <p class="faixa__resumo">O Spark por dentro: o plano que não faz nada até a ação, e roda de novo a cada uma.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/so-quando-pedirem">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-primeiro-o-plano-depois-o-trabalho">A ideia central: primeiro o plano, depois o trabalho</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-um-spark-de-brinquedo">Exemplo completo: um Spark de brinquedo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-primeiro-programa-em-spark">Passo a passo: um primeiro programa em Spark</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-plano-e-acao">Plano e ação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quais-sao-acoes">1. Quais são ações?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-segundo-e-nada-gravado">2. Um segundo, e nada gravado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-erro-longe-da-causa">3. O erro longe da causa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-guardar-ou-ler-de-novo">Guardar ou ler de novo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quatro-acoes-uma-leitura">4. Quatro ações, uma leitura</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-guardar-tudo">5. Guardar tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-menos-viagem">Menos viagem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-filtrar-antes-ou-depois">6. Filtrar antes ou depois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-cadastro-pequeno">7. O cadastro pequeno</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-trazer-um-bilhao-de-linhas">8. Trazer um bilhão de linhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-duzentas-mil-linhas">9. Duzentas mil linhas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-contador-que-terminou-em-zero">1. O contador que terminou em zero</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-que-sai-da-memoria-primeiro">2. O que sai da memória primeiro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-lista-de-compras">3. A lista de compras</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p class="guia-aviso">Este capítulo cita um programa pelo nome, como <code>spark.sql</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<p>O Davi estreou um programa novo no conjunto de máquinas da companhia. Mandou ler o ano inteiro, ficar só com a madrugada, juntar com o cadastro e calcular a média. Cada ordem voltou na mesma hora.</p>
+<p>— Um ano de leituras em meio segundo! — comemorou ele.</p>
+<p>Aí pediu para mostrar as dez primeiras linhas. O programa pensou por vários minutos.</p>
+<p>— Ele não tinha feito nada — disse a Rute. — Só anotou o seu pedido.</p>
+<p><strong>Para quem é.</strong> Para quem vai ler ou escrever um primeiro programa em Spark.</p>
+<h3 id="a-ideia-central-primeiro-o-plano-depois-o-trabalho">A ideia central: primeiro o plano, depois o trabalho</h3>
+<p>O <a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html" target="_blank" rel="noopener noreferrer">Spark<span class="sr-only"> (abre em nova aba)</span></a> divide um cálculo entre várias máquinas e pode manter os dados na memória entre uma etapa e outra. Em Python, ele se chama <strong>PySpark</strong>. As operações são de dois tipos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: primeiro o plano, depois o trabalho: Tipo, Exemplos, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Exemplos</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td><strong>transformação</strong></td><td>filtrar, escolher colunas, agrupar, juntar</td><td>anota no plano e devolve outro conjunto</td></tr>
+<tr><td><strong>ação</strong></td><td>contar tudo, mostrar, gravar</td><td>executa o plano</td></tr>
+</tbody></table></div>
+<p>Contar <strong>por grupo</strong> é transformação, porque devolve outra tabela. O nome disso é <strong>avaliação preguiçosa</strong>. A preguiça tem motivo: com o plano todo na mão, o programa pode reorganizar. Se você só quer a madrugada, dá para filtrar <strong>antes</strong> de juntar, e muito menos dado viaja.</p>
+<p>Há ainda uma diferença entre as transformações. Filtrar e escolher colunas são <strong>estreitas</strong>: cada máquina resolve com o que tem. Agrupar e juntar tabelas costumam ser <strong>largas</strong>: pedem o embaralhamento do <a href="/disciplinas/big-data-em-python/dividir-a-conta-entre-muitos">capítulo 2</a>, pela rede.</p>
+<h3 id="exemplo-completo-um-spark-de-brinquedo">Exemplo completo: um Spark de brinquedo</h3>
+<p>Vinte linhas bastam para ver a preguiça. O contador <code>lidas</code> mostra quando o trabalho acontece de verdade.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>let lidas = 0;
+const arquivo = Array.from({ length: 9600 }, (_, i) =&gt; ({ casa: i % 100, hora: Math.floor(i / 100) % 24, litros: (i * 7) % 40 }));
+
+class Conjunto {
+  constructor(fonte, plano = []) { this.fonte = fonte; this.plano = plano; }
+  com(etapa) { return new Conjunto(this.fonte, [...this.plano, etapa]); }
+  filtrar(f) { return this.com(function* (it) { for (const x of it) if (f(x)) yield x; }); }
+  mudar(f) { return this.com(function* (it) { for (const x of it) yield f(x); }); }
+  *andar() { yield* this.plano.reduce((it, etapa) =&gt; etapa(it), this.fonte()); }
+  contar() { let n = 0; for (const _ of this.andar()) n++; return n; }
+  primeiros(n) { const r = []; for (const x of this.andar()) { r.push(x); if (r.length === n) break; } return r; }
+  guardar() { let copia; const eu = this; return new Conjunto(() =&gt; (copia ??= [...eu.andar()])); }
+}
+const ler = () =&gt; new Conjunto(function* () { for (const l of arquivo) { lidas++; yield l; } });
+
+const madrugada = ler().filtrar((l) =&gt; l.hora &lt; 4).mudar((l) =&gt; ({ casa: l.casa, litros: l.litros }));
+console.log('depois de duas transformações, lidas:', lidas);
+console.log('três primeiras:', madrugada.primeiros(3).map((l) =&gt; `${l.casa}:${l.litros}`).join(' '), '| lidas:', lidas);
+console.log('contar:', madrugada.contar(), '| lidas:', lidas);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>depois de duas transformações, lidas: 0
+três primeiras: 0:0 1:7 2:14 | lidas: 3
+contar: 1600 | lidas: 9603</samp></pre>
+<p>Duas transformações, zero linhas lidas. As três primeiras pararam cedo. Contar precisou ir até o fim. No Spark de verdade, a regra é a mesma, e quanto ele lê para mostrar poucas linhas depende do plano: um agrupamento no meio obriga a ler tudo antes.</p>
+<h4 id="a-armadilha-o-plano-roda-de-novo">A armadilha: o plano roda de novo</h4>
+<p>Cada ação executa o plano desde a leitura. Quem usa o mesmo resultado várias vezes paga várias vezes, a não ser que peça para <strong>guardar</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>lidas = 0;
+madrugada.contar(); madrugada.contar(); madrugada.contar();
+console.log('três ações, sem guardar:', lidas, 'lidas');
+
+lidas = 0;
+const guardada = madrugada.guardar();
+guardada.contar(); guardada.contar(); guardada.contar();
+console.log('três ações, guardando:', lidas, 'lidas');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>três ações, sem guardar: 28800 lidas
+três ações, guardando: 9600 lidas</samp></pre>
+<p>No Spark, isso é <code>cache()</code> ou <code>persist()</code>. Guardar também é preguiçoso: só acontece quando uma ação passa pelos dados. E ocupa memória; use quando for reaproveitar, e solte com <code>unpersist()</code>.</p>
+<h4 id="como-fica-em-pyspark">Como fica em PySpark</h4>
+<blockquote><p>O bloco abaixo <strong>não foi executado aqui</strong>. Ele mostra a forma, conferida com o guia do Spark. Os nomes das pastas e colunas são inventados.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>from pyspark.sql import SparkSession, functions as F
+
+spark = SparkSession.builder.appName(&quot;madrugada&quot;).getOrCreate()
+
+leituras = spark.read.parquet(&quot;limpo/leituras&quot;)
+cadastro = spark.read.parquet(&quot;limpo/casas&quot;)
+
+madrugada = leituras.filter(F.hour(&quot;quando&quot;) &lt; 4).select(&quot;casa&quot;, &quot;litros&quot;)
+por_bairro = (
+    madrugada.join(cadastro, on=&quot;casa&quot;, how=&quot;left&quot;)
+    .groupBy(&quot;bairro&quot;)
+    .agg(F.avg(&quot;litros&quot;).alias(&quot;media&quot;), F.count(&quot;*&quot;).alias(&quot;leituras&quot;))
+)
+
+por_bairro.show()                                # ação: aqui o trabalho começa
+por_bairro.write.parquet(&quot;pronto/madrugada&quot;)      # outra ação: o plano roda de novo</code></pre></div>
+<p>Com <code>how=&quot;left&quot;</code>, a casa sem cadastro fica num grupo de bairro vazio, em vez de sumir. Se a pasta <code>pronto/madrugada</code> já existir, gravar dá erro; <code>mode(&quot;overwrite&quot;)</code> troca o conteúdo. E confira o fuso: se a hora foi gravada em outro, a madrugada sai deslocada.</p>
+<p>Dá para escrever a mesma pergunta em SQL, com <code>createOrReplaceTempView</code> e <code>spark.sql</code>. O plano passa pelo mesmo caminho; use o que a equipe lê melhor.</p>
+<p>Cuidado com <code>collect()</code>: ele traz <strong>tudo</strong> para a memória de um computador só, o que comanda. Num conjunto grande, é o jeito mais rápido de derrubar o programa.</p>
+<h3 id="passo-a-passo-um-primeiro-programa-em-spark">Passo a passo: um primeiro programa em Spark</h3>
+<ol>
+<li>Escreva a pergunta e teste a lógica com mil linhas, numa máquina.</li>
+<li>Leia só as pastas e as colunas necessárias.</li>
+<li>Filtre cedo.</li>
+<li>Conte quantos embaralhamentos há: cada agrupamento e cada junção grande costuma ser um.</li>
+<li>Guarde o que for usado mais de uma vez.</li>
+<li>Termine com uma ação que grava, e não com <code>collect()</code>.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>No Spark de brinquedo, acrescente um <code>console.log</code> dentro do filtro e descubra em que momento ele aparece.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O que só entra no plano, o que faz o trabalho começar e o que roda de novo.</p>
+<h3 id="exercicios-plano-e-acao">Plano e ação</h3>
+<h4 id="exercicios-1-quais-sao-acoes">1. Quais são ações?</h4>
+<p><strong>Enunciado.</strong> Entre <code>filter()</code>, <code>count()</code> da tabela inteira, <code>select()</code> e <code>write.parquet()</code>, quais são ações?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Pergunte de cada uma: ela devolve outro conjunto, ou pede um resultado? <code>filter()</code> e <code>select()</code> devolvem outro conjunto. A contagem pede um número, e a gravação, um arquivo.</p>
+<p><strong>Resposta:</strong> <strong><code>count()</code> e <code>write.parquet()</code></strong>. As outras duas só entram no plano.</p>
+</div></details>
+<h4 id="exercicios-2-um-segundo-e-nada-gravado">2. Um segundo, e nada gravado</h4>
+<p><strong>Enunciado.</strong> O programa terminou em um segundo, sem erro, e não gravou nada. O que provavelmente faltou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Ler, filtrar e juntar só anotam. Sem alguém pedindo um resultado, o plano fica no papel.</p>
+<p><strong>Resposta:</strong> <strong>faltou a ação de gravar</strong>. Contar também faria o plano rodar, mas não deixaria arquivo nenhum.</p>
+</div></details>
+<h4 id="exercicios-3-o-erro-longe-da-causa">3. O erro longe da causa</h4>
+<p><strong>Enunciado.</strong> Um erro na regra do filtro só apareceu no <code>show()</code>, dez linhas depois. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A regra só rodou quando a ação passou pelos dados. Já um nome de coluna errado costuma aparecer na hora, porque o Spark confere as colunas ao montar o plano.</p>
+<p><strong>Resposta:</strong> <strong>porque a regra só rodou no <code>show()</code></strong>. Procure a causa nas linhas de cima.</p>
+</div></details>
+<h3 id="exercicios-guardar-ou-ler-de-novo">Guardar ou ler de novo</h3>
+<h4 id="exercicios-4-quatro-acoes-uma-leitura">4. Quatro ações, uma leitura</h4>
+<p><strong>Enunciado.</strong> Um programa faz quatro ações sobre o mesmo conjunto, sem guardar. Quantas vezes o arquivo é lido no Spark de brinquedo do capítulo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Lá, cada ação executa o plano desde a leitura. O Spark de verdade reaproveita algumas coisas sozinho, e não convém contar com isso.</p>
+<p><strong>Resposta:</strong> <strong>quatro vezes, uma para cada ação</strong>. Guardando, seria uma.</p>
+</div></details>
+<h4 id="exercicios-5-guardar-tudo">5. Guardar tudo</h4>
+<p><strong>Enunciado.</strong> Se guardar evita ler de novo, vale a pena guardar todos os conjuntos na memória?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Guardar ocupa memória. O que é usado uma vez só não volta a ser pedido e pode expulsar o que seria.</p>
+<p><strong>Resposta:</strong> <strong>não vale</strong>. Guarde o que for usado mais de uma vez, e solte ao terminar.</p>
+</div></details>
+<h3 id="exercicios-menos-viagem">Menos viagem</h3>
+<h4 id="exercicios-6-filtrar-antes-ou-depois">6. Filtrar antes ou depois</h4>
+<p><strong>Enunciado.</strong> A madrugada, da meia-noite às quatro, é o que interessa. É melhor filtrar antes ou depois de juntar com o cadastro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> São 4 horas de 24, um sexto das leituras. Filtrando antes, só esse sexto viaja.</p>
+<p><strong>Resposta:</strong> <strong>antes</strong>. O Spark muitas vezes faz essa troca por você, e escrever assim deixa a intenção clara.</p>
+</div></details>
+<h4 id="exercicios-7-o-cadastro-pequeno">7. O cadastro pequeno</h4>
+<p><strong>Enunciado.</strong> O cadastro tem 80 mil linhas, e as leituras, bilhões. Como juntar os dois sem que as leituras viajem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Uma das tabelas tem de ir até a outra. Mande a pequena: uma cópia inteira do cadastro para cada máquina.</p>
+<p><strong>Resposta:</strong> <strong>mandando o cadastro a todas as máquinas</strong>. É a junção por difusão, ou <em>broadcast join</em>.</p>
+</div></details>
+<h4 id="exercicios-8-trazer-um-bilhao-de-linhas">8. Trazer um bilhão de linhas</h4>
+<p><strong>Enunciado.</strong> Qual é o risco de chamar <code>collect()</code> num conjunto de um bilhão de linhas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ele traz tudo para a memória do computador que comanda. Se cada linha tiver 60 caracteres, são 60 GB.</p>
+<p><strong>Resposta:</strong> <strong>falta de memória em quem comanda</strong>. Peça as primeiras linhas, ou grave em arquivo.</p>
+</div></details>
+<h4 id="exercicios-9-duzentas-mil-linhas">9. Duzentas mil linhas</h4>
+<p><strong>Enunciado.</strong> São 200 mil linhas, e tudo cabe na memória de um computador. Vale usar o Spark?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Preparar e coordenar várias máquinas tem um custo fixo. Com pouco dado, esse custo passa o da conta.</p>
+<p><strong>Resposta:</strong> <strong>não precisa</strong>. Uma biblioteca de tabelas resolve, como em <a href="/disciplinas/big-data-em-python/a-tabela-na-mao">A tabela na mão</a>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-contador-que-terminou-em-zero">1. O contador que terminou em zero</h3>
+<p>O guia do Spark mostra uma armadilha: criar um contador no programa que comanda e somar nele dentro de um <code>foreach</code>. Cada máquina recebe uma <strong>cópia</strong> do contador e soma na dela. No fim, o contador original pode continuar em zero.</p>
+<p>Num computador só, às vezes funciona, e aí o erro só aparece com o conjunto de máquinas.</p>
+<p><strong>O que fazer:</strong> nunca conte coisas mudando uma variável de fora. Use uma ação, como <code>count()</code>, ou o acumulador que o Spark oferece para isso.</p>
+<p><strong>Fonte:</strong> <a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html" target="_blank" rel="noopener noreferrer">Spark, guia de programação<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-que-sai-da-memoria-primeiro">2. O que sai da memória primeiro</h3>
+<p>A memória do conjunto de máquinas tem fim. O guia conta que o Spark acompanha o que está guardado e, quando falta espaço, joga fora o que não é usado há mais tempo. Se aquilo for pedido de novo, o plano roda outra vez. Quem não quer esperar pode soltar um conjunto na hora, com <code>unpersist()</code>.</p>
+<p><strong>O que fazer:</strong> ao lado de cada <code>cache()</code> do programa, escreva quantas vezes o conjunto é usado e em que linha pode ser solto. Se for usado uma vez só, tire o <code>cache()</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html" target="_blank" rel="noopener noreferrer">Spark, guia de programação<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-lista-de-compras">3. A lista de compras</h3>
+<p><strong>Exemplo nosso:</strong> antes de sair de casa, você anota o que falta. Ao ver a lista completa, risca o que se repete e junta os itens da mesma loja. Quem sai a cada item lembrado faz cinco viagens.</p>
+<p><strong>O que fazer:</strong> quando um programa fizer várias consultas pequenas seguidas, junte os pedidos e veja se um só resolve. É a mesma vantagem de ter o plano todo na mão.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Tópicos de Big Data em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/big-data-em-python/o-lago-e-o-deposito"><span>Anterior:</span> O lago e o depósito</a>
+          <a class="passar__depois" href="/disciplinas/big-data-em-python/a-tabela-na-mao"><span>Próximo:</span> A tabela na mão</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

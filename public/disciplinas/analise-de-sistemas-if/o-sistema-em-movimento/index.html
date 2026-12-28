@@ -1,0 +1,281 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O sistema em movimento | Análise de Sistemas (IF) | learnTECH</title>
+    <meta name="description" content="Sequência, estados e atividades: quem fala com quem, o que pode mudar e o que anda junto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/analise-de-sistemas-if/o-sistema-em-movimento" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O sistema em movimento | Análise de Sistemas (IF) | learnTECH" />
+    <meta property="og:description" content="Sequência, estados e atividades: quem fala com quem, o que pode mudar e o que anda junto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/analise-de-sistemas-if/o-sistema-em-movimento" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/analise-de-sistemas-if">Análise de Sistemas (IF)</a></li>
+            <li><span aria-current="page">O sistema em movimento</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Análise de Sistemas (IF): capítulo 4 de 4</p>
+        <h1>O sistema em movimento</h1>
+        <p class="faixa__resumo">Sequência, estados e atividades: quem fala com quem, o que pode mudar e o que anda junto.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-sistema-em-movimento">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-cada-desenho-responde-a-uma-pergunta">A ideia central: cada desenho responde a uma pergunta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-confirmar-mensagem-por-mensagem">Exemplo completo: confirmar, mensagem por mensagem</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-estados-de-uma-encomenda">Os estados de uma encomenda</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-caixinhas-de-sim-ou-nao">Três caixinhas de sim ou não</a></li>
+                  <li class="guia-sumario__n3"><a href="#atividades-o-que-pode-andar-junto">Atividades: o que pode andar junto</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-pode-e-o-que-nao-pode">O que pode e o que não pode</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-concluir-o-que-so-foi-orcado">1. Concluir o que só foi orçado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-sequencia-do-cancelamento">2. A sequência do cancelamento</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-cancelar-duas-vezes">3. Cancelar duas vezes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-novos-estados">Novos estados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-atrasada-e-um-estado">4. &quot;Atrasada&quot; é um estado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-pausar-a-placa">5. Pausar a placa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tempo-e-testes">Tempo e testes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-corte-arte-e-pintura">6. Corte, arte e pintura</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-pessoa-so">7. Uma pessoa só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-um-teste-por-casa">8. Um teste por casa</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-pagamento-tambem-tem-estados">1. Um pagamento também tem estados</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-codigo-que-ninguem-junta-por-engano">2. O código que ninguém junta por engano</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-matricula-com-tres-caixinhas">3. A matrícula com três caixinhas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O desenho de classes mostra as peças paradas. Faltam duas perguntas: <strong>quem fala com quem, e em que ordem?</strong> E <strong>o que ainda pode acontecer com esta encomenda?</strong> A segunda evita um erro caro: entregar o que foi cancelado.</p>
+<p><strong>Antes de começar:</strong> use as classes do <a href="/disciplinas/analise-de-sistemas-if/classes-quem-sabe-e-quem-faz">capítulo 3</a>.</p>
+<h3 id="a-ideia-central-cada-desenho-responde-a-uma-pergunta">A ideia central: cada desenho responde a uma pergunta</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cada desenho responde a uma pergunta: Pergunta, Desenho" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Desenho</th></tr></thead>
+<tbody>
+<tr><td>quem chama quem, em que ordem?</td><td>sequência</td></tr>
+<tr><td>em que situação está, e para onde pode ir?</td><td>estados</td></tr>
+<tr><td>quais passos, e quais podem ser ao mesmo tempo?</td><td>atividades</td></tr>
+</tbody></table></div>
+<p>Se você não sabe qual pergunta está respondendo, ainda não é hora de desenhar.</p>
+<h3 id="exemplo-completo-confirmar-mensagem-por-mensagem">Exemplo completo: confirmar, mensagem por mensagem</h3>
+<p>No desenho de sequência, cada participante é uma coluna: aqui, quem atende, a Encomenda e a Agenda. As setas vão de uma coluna para a outra. Em tabela, de cima para baixo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: confirmar, mensagem por mensagem: Quando, De, Para, Mensagem" tabindex="0"><table>
+<thead><tr><th scope="col">Quando</th><th scope="col">De</th><th scope="col">Para</th><th scope="col">Mensagem</th></tr></thead>
+<tbody>
+<tr><td>sempre</td><td>quem atende</td><td>Encomenda</td><td>pede: <code>confirmar(sinal)</code></td></tr>
+<tr><td>sinal menor que a metade</td><td>Encomenda</td><td>quem atende</td><td>responde: recusa e diz o mínimo</td></tr>
+<tr><td>sinal suficiente</td><td>Encomenda</td><td>Agenda</td><td>pede: <code>reservar(hoje)</code></td></tr>
+<tr><td>sinal suficiente</td><td>Agenda</td><td>Encomenda</td><td>responde: primeiro dia livre</td></tr>
+<tr><td>sinal suficiente</td><td>Encomenda</td><td>quem atende</td><td>responde: confirmada, com a data</td></tr>
+</tbody></table></div>
+<p>O tempo desce. No desenho, a seta cheia pede, e a tracejada responde. As duas saídas ficam num quadro chamado <code>alt</code>, de alternativa. A primeira é o desvio 5a do <a href="/disciplinas/analise-de-sistemas-if/casos-de-uso-a-historia-de-cada-objetivo">capítulo 2</a>.</p>
+<p>O desenho mostra uma decisão que o texto escondia: a Agenda só é chamada <strong>depois</strong> de o sinal ser aceito. Na ordem contrária, cada sinal recusado deixaria uma vaga presa na fila. O código segue a mesma ordem:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>    if (sinal &lt; this.sinalMinimo) throw new Error('O sinal é menor que a metade.');
+    if (sinal &gt; this.preco) throw new Error('O sinal é maior que o preço.');
+    this.#mudar(['orçada'], 'confirmada');
+    this.#pago = sinal;
+    this.entrega = agenda.reservar(hoje);</code></pre></div>
+<h3 id="os-estados-de-uma-encomenda">Os estados de uma encomenda</h3>
+<p>No desenho de estados, cada situação é uma caixa, e cada seta diz o que faz passar de uma para a outra. São estas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os estados de uma encomenda: De, O que acontece, Para" tabindex="0"><table>
+<thead><tr><th scope="col">De</th><th scope="col">O que acontece</th><th scope="col">Para</th></tr></thead>
+<tbody>
+<tr><td>começo</td><td>a encomenda nasce</td><td>orçada</td></tr>
+<tr><td>orçada</td><td>sinal aceito</td><td>confirmada</td></tr>
+<tr><td>confirmada</td><td>placa concluída</td><td>pronta</td></tr>
+<tr><td>pronta</td><td>saldo pago</td><td>entregue</td></tr>
+<tr><td>orçada</td><td>desistência</td><td>cancelada</td></tr>
+<tr><td>confirmada</td><td>desistência, e a vaga volta</td><td>cancelada</td></tr>
+</tbody></table></div>
+<p>Entregue e cancelada são o fim: delas não sai nenhuma seta.</p>
+<p>O valor deste desenho está nas setas que <strong>não existem</strong>. Agora a tabela completa:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os estados de uma encomenda: De \ para, confirmada, pronta, entregue, cancelada" tabindex="0"><table>
+<thead><tr><th scope="col">De \ para</th><th scope="col">confirmada</th><th scope="col">pronta</th><th scope="col">entregue</th><th scope="col">cancelada</th></tr></thead>
+<tbody>
+<tr><th scope="row">orçada</th><td>sim</td><td>não</td><td>não</td><td>sim</td></tr>
+<tr><th scope="row">confirmada</th><td>não</td><td>sim</td><td>não</td><td>sim</td></tr>
+<tr><th scope="row">pronta</th><td>não</td><td>não</td><td>sim</td><td><strong>não</strong></td></tr>
+<tr><th scope="row">entregue</th><td>não</td><td>não</td><td>não</td><td>não</td></tr>
+<tr><th scope="row">cancelada</th><td>não</td><td>não</td><td>não</td><td>não</td></tr>
+</tbody></table></div>
+<p>O &quot;não&quot; em negrito, na linha &quot;pronta&quot; e na coluna &quot;cancelada&quot;, é uma decisão da oficina: placa pronta, com o nome do cliente, não se desfaz. Quem desenha descobre a pergunta, e quem é dono responde.</p>
+<p>No código, um lugar só cuida disso:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>  #mudar(de, para) {
+    if (!de.includes(this.#estado)) throw new Error(`Encomenda ${this.#estado} não pode ficar ${para}.`);
+    this.#estado = para;
+  }</code></pre></div>
+<h3 id="tres-caixinhas-de-sim-ou-nao">Três caixinhas de sim ou não</h3>
+<p>Muita gente guarda a situação em três campos: <code>paga</code>, <code>pronta</code> e <code>cancelada</code>. Três campos de sim ou não formam <strong>oito</strong> combinações. Algumas são absurdas, como pronta e cancelada ao mesmo tempo, e um dia elas aparecem no banco. Um campo só, com cinco valores, não tem como guardar o absurdo.</p>
+<h3 id="atividades-o-que-pode-andar-junto">Atividades: o que pode andar junto</h3>
+<p>Com a encomenda confirmada, cortar a chapa e preparar a arte da frase não dependem uma da outra. Pintar depende das duas. O desenho de atividades mostra isso com uma barra que divide o caminho e outra que espera os dois. A regra para ler: <strong>depois da segunda barra, só se passa quando todos chegaram</strong>. O tempo até pintar é o do caminho mais demorado, e não a soma.</p>
+<p>Quando importa <strong>quem</strong> faz cada passo, divida o desenho em <strong>raias</strong>, como numa piscina: uma faixa para o balcão, outra para a oficina. Cada passo fica na faixa de quem o faz, e a seta que troca de faixa é uma entrega. É ali que as coisas se perdem. Na oficina, &quot;placa pronta&quot; troca de faixa: se ninguém avisa o balcão, o cliente não é chamado.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escolha o caso de uso com mais desvios.</li>
+<li>Escreva as mensagens em ordem. Para cada uma: quem recebe tem os dados para responder?</li>
+<li>Escolha o objeto que mais muda e liste as situações dele, com nomes que o dono usaria.</li>
+<li>Monte a tabela completa, com os &quot;não&quot;.</li>
+<li>Leve os &quot;não&quot; duvidosos para quem conhece o trabalho.</li>
+<li>Faça um teste para cada casa da tabela.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha algo com etapas: um pedido de entrega, uma matrícula. Monte a tabela completa e circule o &quot;não&quot; em que você tem mais dúvida.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Deixe a tabela de estados do capítulo à vista: quase todas as respostas estão nela.</p>
+<h3 id="exercicios-o-que-pode-e-o-que-nao-pode">O que pode e o que não pode</h3>
+<h4 id="exercicios-1-concluir-o-que-so-foi-orcado">1. Concluir o que só foi orçado</h4>
+<p><strong>Enunciado.</strong> Alguém chama <code>concluir()</code> numa encomenda que está só orçada. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Erro: &quot;Encomenda orçada não pode ficar pronta.&quot; Sem sinal, ninguém começa a placa.</p>
+</div></details>
+<h4 id="exercicios-2-a-sequencia-do-cancelamento">2. A sequência do cancelamento</h4>
+<p><strong>Enunciado.</strong> Escreva as mensagens de &quot;cancelar&quot; numa encomenda confirmada, na ordem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Quem atende chama <code>cancelar</code> na Encomenda; ela muda para cancelada e chama <code>liberar(dia)</code> na Agenda. Se estava só orçada, a segunda mensagem não existe.</p>
+</div></details>
+<h4 id="exercicios-3-cancelar-duas-vezes">3. Cancelar duas vezes</h4>
+<p><strong>Enunciado.</strong> Quantas vagas voltam para a fila se alguém cancelar a mesma encomenda duas vezes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Uma. Na segunda vez, &quot;cancelada&quot; não está entre os estados de saída, e o erro vem antes de liberar. Sem a tabela, a oficina ganharia uma vaga que não existe.</p>
+</div></details>
+<h3 id="exercicios-novos-estados">Novos estados</h3>
+<h4 id="exercicios-4-atrasada-e-um-estado">4. &quot;Atrasada&quot; é um estado?</h4>
+<p><strong>Enunciado.</strong> A oficina quer ver as encomendas atrasadas. &quot;Atrasada&quot; precisa ser um estado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não precisa ser. É confirmada, com a data já passada: dá para calcular. Guardada, alguém teria de atualizá-la toda meia-noite.</p>
+</div></details>
+<h4 id="exercicios-5-pausar-a-placa">5. Pausar a placa</h4>
+<p><strong>Enunciado.</strong> A oficina quer pausar uma placa por falta de material. O que muda na tabela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Entra o estado &quot;pausada&quot;, com ida e volta para confirmada. E surgem perguntas: a data de entrega muda? Pausada pode ser cancelada?</p>
+</div></details>
+<h3 id="exercicios-tempo-e-testes">Tempo e testes</h3>
+<h4 id="exercicios-6-corte-arte-e-pintura">6. Corte, arte e pintura</h4>
+<p><strong>Enunciado.</strong> Cortar leva 30 minutos, a arte leva 50 e a pintura, 40. Corte e arte podem andar juntos. Em quanto tempo a placa fica pronta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Em 90 minutos. Corte e arte andam juntos e terminam em 50; a pintura soma 40. Em fila, seriam 120.</p>
+</div></details>
+<h4 id="exercicios-7-uma-pessoa-so">7. Uma pessoa só</h4>
+<p><strong>Enunciado.</strong> E se há uma pessoa só na oficina, para as mesmas três tarefas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 120 minutos. O desenho mostra o que <strong>pode</strong> ser junto. Para ser, precisa de gente.</p>
+</div></details>
+<h4 id="exercicios-8-um-teste-por-casa">8. Um teste por casa</h4>
+<p><strong>Enunciado.</strong> Quantos testes a tabela de estados pede, com um para cada casa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> São cinco linhas e quatro colunas: 20 casas. Cinco são &quot;sim&quot; e 15 são &quot;não&quot;. Os 15 são os que mais se esquece de testar, e são eles que seguram o erro caro.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-um-pagamento-tambem-tem-estados">1. Um pagamento também tem estados</h3>
+<p>A Stripe, uma empresa de pagamentos, publica a lista dos estados por que um pagamento passa. É a tabela deste capítulo, aplicada a dinheiro.</p>
+<p>Um detalhe importa para quem programa: o cancelamento não pode ser desfeito. Um botão &quot;Descancelar&quot; na tela prometeria uma seta que não existe.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.stripe.com/payments/paymentintents/lifecycle" target="_blank" rel="noopener noreferrer">Stripe, o ciclo de vida de um pagamento, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-codigo-que-ninguem-junta-por-engano">2. O código que ninguém junta por engano</h3>
+<p>No GitHub, um pull request é um pedido para juntar o seu código ao da equipe. Quem ainda está trabalhando pode abri-lo no estado <code>draft</code>, que quer dizer &quot;ainda em preparo&quot;. Nesse estado, ele não pode ser juntado.</p>
+<p>É uma seta que falta de propósito. Em vez de pedir &quot;por favor, não juntem ainda&quot; e torcer, a equipe usa um estado em que o erro é impossível.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.github.com/en/pull-requests/reference/pull-requests" target="_blank" rel="noopener noreferrer">GitHub, pull requests, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-matricula-com-tres-caixinhas">3. A matrícula com três caixinhas</h3>
+<p><strong>Exemplo nosso.</strong> Uma escola guarda cada matrícula com três campos de sim ou não: ativa, trancada e concluída. Um dia, o relatório mostra alunos com a matrícula trancada <strong>e</strong> concluída.</p>
+<p>Ninguém fez nada de errado: uma tela marcou um campo, e outra tela marcou o outro. Com um campo só, &quot;situação&quot;, a segunda tela teria de trocar o valor, e a dúvida apareceria na hora, para quem pode responder.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Análise de Sistemas do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/analise-de-sistemas-if/classes-quem-sabe-e-quem-faz"><span>Anterior:</span> Classes: quem sabe e quem faz</a>
+          <a class="passar__depois" href="/disciplinas/analise-de-sistemas-if"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

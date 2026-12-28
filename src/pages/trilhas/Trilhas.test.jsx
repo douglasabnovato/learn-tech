@@ -8,12 +8,16 @@ import { Trilhas } from "./Trilhas";
 import { TrilhasHome } from "../home/trilhas/TrilhasHome";
 import trilhas from "../../constants/trilhasData";
 import trilhaWeb from "../../constants/trilhaWebData";
+import disciplinas from "../../constants/disciplinasData";
 import blog from "../../constants/blogData";
 import { CATALOGO_LOCAL } from "../../services/conteudo";
 import navbar from "../../constants/navbarData";
 import { formatarTempo, minutosDoArtigo, minutosDoPrograma, montarTrilha } from "../../services/trilhas";
 
 const pagina = (no) => renderToStaticMarkup(<MemoryRouter>{no}</MemoryRouter>);
+
+/* Um nome como "Algoritmos (IF)" tem sinais que a expressão regular leria de outro jeito. */
+const literal = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 describe("tempo", () => {
   it("lê as durações usadas nos programas e artigos", () => {
@@ -84,10 +88,20 @@ describe("página /trilhas", () => {
     expect(html.indexOf(trilhaWeb.titulo)).toBeLessThan(html.indexOf(trilhas.itens[0].titulo));
     expect(trilhaWeb.aulas).toHaveLength(15);
     for (const { nome, caminho } of trilhaWeb.aulas) {
-      expect(html).toMatch(new RegExp(`<a href="${caminho}"[^>]*>.*?${nome}</a>`));
+      expect(html).toMatch(new RegExp(`<a href="${caminho}"[^>]*>.*?${literal(nome)}</a>`));
       expect(existsSync(`public${caminho}/index.html`), caminho).toBe(true);
     }
     expect(html).toContain(`href="${trilhaWeb.caminho}"`);
+  });
+
+  it("as disciplinas vêm depois da trilha de aulas, em links comuns para páginas que existem", () => {
+    expect(html.indexOf('<section id="disciplinas"')).toBeGreaterThan(html.indexOf('<section id="fundamentos-da-web"'));
+    expect(html).toContain('href="#disciplinas"');
+    expect(disciplinas.disciplinas.length).toBeGreaterThan(0);
+    for (const { nome, caminho } of [{ nome: "Ver as disciplinas", caminho: disciplinas.caminho }, ...disciplinas.disciplinas]) {
+      expect(html).toMatch(new RegExp(`<a href="${caminho}"[^>]*>${literal(nome)}`));
+      expect(existsSync(`public${caminho}/index.html`), caminho).toBe(true);
+    }
   });
 
   it("as páginas prontas usam a mesma fonte e o mesmo desenho do site", () => {

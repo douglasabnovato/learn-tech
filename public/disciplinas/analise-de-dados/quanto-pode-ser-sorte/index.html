@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quanto pode ser sorte | Análise de Dados | learnTECH</title>
+    <meta name="description" content="Erro padrão e intervalo de confiança: dizer a média com a margem dela." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/quanto-pode-ser-sorte" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quanto pode ser sorte | Análise de Dados | learnTECH" />
+    <meta property="og:description" content="Erro padrão e intervalo de confiança: dizer a média com a margem dela." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/quanto-pode-ser-sorte" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/analise-de-dados">Análise de Dados</a></li>
+            <li><span aria-current="page">Quanto pode ser sorte</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Análise de Dados: capítulo 6 de 9</p>
+        <h1>Quanto pode ser sorte</h1>
+        <p class="faixa__resumo">Erro padrão e intervalo de confiança: dizer a média com a margem dela.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quanto-pode-ser-sorte">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-outra-semana-daria-outro-numero">A ideia central: outra semana daria outro número</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-doze-vendas">Exemplo completo: doze vendas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-95-quer-dizer">O que &quot;95%&quot; quer dizer</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-nao-ha-formula-sortear-de-novo">Quando não há fórmula: sortear de novo</a></li>
+                  <li class="guia-sumario__n3"><a href="#porcentagem-tambem-tem-margem">Porcentagem também tem margem</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-dizer-a-incerteza">Passo a passo: dizer a incerteza</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-calcular-a-margem">Calcular a margem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-erro-padrao">1. O erro padrão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-metade-do-erro">2. Metade do erro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-intervalo-de-95">3. O intervalo de 95%</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quatrocentas-pessoas">4. Quatrocentas pessoas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-sem-exagerar">Ler sem exagerar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-as-vendas-ou-a-media">5. As vendas ou a média</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-zero-devolucoes">6. Zero devoluções</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-margem-da-pagina">7. A margem da página</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-e-decidir">Escolher e decidir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-de-95-para-99">8. De 95% para 99%</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-preciso-de-mais-vendas">9. Preciso de mais vendas?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-quem-esta-na-frente-na-pesquisa">1. Quem está na frente na pesquisa?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-cinco-estrelas-de-tres-pessoas">2. Cinco estrelas de três pessoas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-duas-casas-depois-da-virgula">3. Duas casas depois da vírgula</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;A venda média é de 23 reais e 40 centavos&quot;, disse o Caio. &quot;Em quantas vendas?&quot;, perguntou a Selma. &quot;Doze.&quot; &quot;Então&quot;, disse ela, &quot;você não sabe os centavos. Talvez nem saiba os reais.&quot;</p>
+<p><strong>Para quem é.</strong> Quem já calcula médias e quer saber quanto confiar nelas.</p>
+<h3 id="a-ideia-central-outra-semana-daria-outro-numero">A ideia central: outra semana daria outro número</h3>
+<p>Se você repetisse a coleta, a média mudaria um pouco. Quanto? Esse balanço tem nome: <strong>erro padrão</strong>. Para a média:</p>
+<blockquote><p>erro padrão = desvio padrão ÷ raiz de n</p></blockquote>
+<p>O <strong>desvio</strong> diz quanto as vendas diferem entre si. O <strong>erro padrão</strong> diz quanto a <strong>média</strong> balançaria de uma amostra para outra. O primeiro não some com mais dados. O segundo diminui.</p>
+<p>Em volta da média, põe-se um <strong>intervalo de confiança</strong>. Com 95%, para amostras não muito pequenas, são cerca de 2 erros padrão para cada lado.</p>
+<h3 id="exemplo-completo-doze-vendas">Exemplo completo: doze vendas</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const vendas = [18, 25, 12, 40, 22, 15, 31, 9, 27, 35, 20, 26.8];
+const media = (v) =&gt; v.reduce((s, x) =&gt; s + x, 0) / v.length;
+const desvio = (v) =&gt; { const m = media(v); return Math.sqrt(v.reduce((s, x) =&gt; s + (x - m) ** 2, 0) / (v.length - 1)); };
+const T = { 11: 2.201, 23: 2.069, 47: 2.012 };   // da tabela t, para 95%: n - 1 → fator
+function intervalo(v) {
+  const f = T[v.length - 1], ep = desvio(v) / Math.sqrt(v.length);
+  if (!f) throw new Error(`ponha na tabela T o fator para ${v.length - 1}`);
+  return { media: +media(v).toFixed(1), erro: +ep.toFixed(2), de: +(media(v) - f * ep).toFixed(1), ate: +(media(v) + f * ep).toFixed(1) };
+}
+console.log(intervalo(vendas));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ media: 23.4, erro: 2.68, de: 17.5, ate: 29.3 }</samp></pre>
+<p>Com doze vendas, o fator não é 2: é 2,2. Com poucos dados, o próprio desvio é incerto, e a <strong>tabela t</strong> alarga o intervalo para compensar.</p>
+<p>A frase honesta é: &quot;a venda média fica por volta de 23 reais; com estes dados, algo entre 17 e 29&quot;.</p>
+<h3 id="o-que-95-quer-dizer">O que &quot;95%&quot; quer dizer</h3>
+<p>Não é &quot;há 95% de chance de a média verdadeira estar aqui&quot;. O <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm" target="_blank" rel="noopener noreferrer">manual do NIST<span class="sr-only"> (abre em nova aba)</span></a> explica: este intervalo contém ou não contém. Os 95% são do <strong>método</strong>: repetindo a coleta muitas vezes, cerca de 95% dos intervalos acertariam. Dá para ver, criando uma loja em que sabemos a resposta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function sorteador(semente) {
+  return () =&gt; {
+    semente = (semente + 0x6D2B79F5) | 0;
+    let t = Math.imul(semente ^ (semente &gt;&gt;&gt; 15), 1 | semente);
+    t = (t + Math.imul(t ^ (t &gt;&gt;&gt; 7), 61 | t)) ^ t;
+    return ((t ^ (t &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;
+  };
+}
+const acaso = sorteador(6);
+const sino = () =&gt; Math.sqrt(-2 * Math.log(1 - acaso())) * Math.cos(2 * Math.PI * acaso());
+const verdade = 25;
+let acertos = 0;
+for (let i = 0; i &lt; 5000; i++) {
+  const semana = Array.from({ length: 12 }, () =&gt; verdade + 9 * sino());
+  const { de, ate } = intervalo(semana);
+  if (de &lt;= verdade &amp;&amp; verdade &lt;= ate) acertos++;
+}
+console.log(`${acertos} de 5000 intervalos contêm a média verdadeira: ${(acertos / 50).toFixed(1)}%`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4778 de 5000 intervalos contêm a média verdadeira: 95.6%</samp></pre>
+<p>Um em cada vinte erra. Você não sabe se o seu é esse.</p>
+<h3 id="quando-nao-ha-formula-sortear-de-novo">Quando não há fórmula: sortear de novo</h3>
+<p>E para a mediana? Há um truque geral, o <a href="https://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29" target="_blank" rel="noopener noreferrer"><em>bootstrap</em><span class="sr-only"> (abre em nova aba)</span></a>: use a sua amostra como se fosse a loja, sorteie dela, <strong>com repetição</strong>, outra amostra do mesmo tamanho. Faça isso muitas vezes e veja quanto o resultado balança.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const mediana = (v) =&gt; { const f = [...v].sort((a, b) =&gt; a - b), m = f.length / 2; return f.length % 2 ? f[Math.floor(m)] : (f[m - 1] + f[m]) / 2; };
+function balanco(v, conta, vezes = 5000) {
+  const r = Array.from({ length: vezes }, () =&gt; conta(v.map(() =&gt; v[Math.floor(acaso() * v.length)]))).sort((a, b) =&gt; a - b);
+  return [r[Math.floor(vezes * 0.025)], r[Math.floor(vezes * 0.975)]].map((x) =&gt; +x.toFixed(1));
+}
+console.log('mediana', mediana(vendas), '→', balanco(vendas, mediana));
+console.log('média  ', media(vendas).toFixed(1), '→', balanco(vendas, media));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>mediana 23.5 → [ 16.5, 29 ]
+média   23.4 → [ 18.3, 28.5 ]</samp></pre>
+<p>Ele não cria informação. Se a amostra é torta, o <em>bootstrap</em> repete a torteza. E, com poucos dados, costuma dar intervalos um pouco estreitos demais.</p>
+<h3 id="porcentagem-tambem-tem-margem">Porcentagem também tem margem</h3>
+<p>A conta da margem de uma pesquisa está em Somando muitos. Aqui fica o que ajuda no balcão. No pior caso, perto de 50%, há um atalho: a margem de 95% é mais ou menos <strong>1 ÷ raiz de n</strong>. Com 100 pessoas, 10 pontos; com 1.000, 3 pontos.</p>
+<p>O atalho falha perto de 0% e de 100%. Ninguém reclamou em 30 vendas? A margem não é zero. Uma regra prática diz que a taxa real pode chegar a uns <strong>3 ÷ n</strong>: aqui, 10%.</p>
+<h3 id="passo-a-passo-dizer-a-incerteza">Passo a passo: dizer a incerteza</h3>
+<ol>
+<li>Pergunte antes: a amostra foi sorteada? O intervalo só mede o <strong>acaso</strong>, e não o viés.</li>
+<li>Escreva n junto da média.</li>
+<li>Calcule desvio e erro padrão. Não troque um pelo outro.</li>
+<li>Com menos de umas 30 observações, use a tabela t.</li>
+<li>Arredonde pelo erro.</li>
+<li>Escreva em palavras: &quot;por volta de, algo entre&quot;.</li>
+<li>A decisão muda dentro do intervalo? Se não muda, já basta.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Pegue uma média que você usa e escreva em quantos valores ela se apoia.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As doze vendas anotadas têm média de 23,40 reais, e o intervalo de 95% vai de 17,5 a 29,3.</p>
+<h3 id="exercicios-calcular-a-margem">Calcular a margem</h3>
+<h4 id="exercicios-1-o-erro-padrao">1. O erro padrão</h4>
+<p><strong>Enunciado.</strong> As vendas têm desvio de 12 reais, e foram anotadas 36. Qual é o erro padrão da média?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O erro padrão é o desvio dividido pela raiz da quantidade. A raiz de 36 é 6, e 12 ÷ 6 = 2.</p>
+<p><strong>Resposta:</strong> o erro padrão é de <strong>2 reais</strong>, bem menor que o desvio.</p>
+</div></details>
+<h4 id="exercicios-2-metade-do-erro">2. Metade do erro</h4>
+<p><strong>Enunciado.</strong> Com desvio de 12 reais, 36 vendas dão erro padrão de 2. Quantas são precisas para ele cair a 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> É preciso que 12 dividido pela raiz dê 1. A raiz tem de ser 12, e 12 × 12 = 144.</p>
+<p><strong>Resposta:</strong> são <strong>144 vendas</strong>, quatro vezes mais, para cortar o erro pela metade.</p>
+</div></details>
+<h4 id="exercicios-3-o-intervalo-de-95">3. O intervalo de 95%</h4>
+<p><strong>Enunciado.</strong> A média é 40, e o erro padrão é 2, com muitas vendas. Dê o intervalo de 95%.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Com muitas vendas, a margem é cerca de 2 vezes o erro padrão: 2 × 2 = 4. Tire e some: 40 − 4 e 40 + 4.</p>
+<p><strong>Resposta:</strong> vai de <strong>cerca de 36 a 44</strong> reais.</p>
+</div></details>
+<h4 id="exercicios-4-quatrocentas-pessoas">4. Quatrocentas pessoas</h4>
+<p><strong>Enunciado.</strong> Numa pesquisa sorteada com 400 pessoas, 50% disseram sim. Qual é a margem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Há um atalho para porcentagens perto de 50%: 1 dividido pela raiz da quantidade. A raiz de 400 é 20, e 1 ÷ 20 = 0,05.</p>
+<p><strong>Resposta:</strong> a margem é de <strong>5 pontos</strong> para cada lado: de 45% a 55%.</p>
+</div></details>
+<h3 id="exercicios-ler-sem-exagerar">Ler sem exagerar</h3>
+<h4 id="exercicios-5-as-vendas-ou-a-media">5. As vendas ou a média</h4>
+<p><strong>Enunciado.</strong> As doze vendas vão de 9 a 40 reais. Alguém escreveu: &quot;95% das vendas estão entre 17 e 29 reais.&quot; Está certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O intervalo fala de onde a média deve estar. As vendas, uma a uma, se espalham bem mais: só 6 das 12 caem dentro dele.</p>
+<p><strong>Resposta:</strong> <strong>não está certo</strong>. O intervalo é da média, e não das vendas.</p>
+</div></details>
+<h4 id="exercicios-6-zero-devolucoes">6. Zero devoluções</h4>
+<p><strong>Enunciado.</strong> Ninguém devolveu produto em 60 vendas. A taxa de devolução da loja é zero?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Quando nada aconteceu em n casos, a taxa ainda pode chegar perto de 3 ÷ n. Aqui, 3 ÷ 60 = 0,05.</p>
+<p><strong>Resposta:</strong> não dá para afirmar. Ela <strong>pode chegar a uns 5%</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-a-margem-da-pagina">7. A margem da página</h4>
+<p><strong>Enunciado.</strong> Uma pesquisa na página da internet teve mil respostas e &quot;margem de 3 pontos&quot;. Dá para confiar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A margem supõe que as pessoas foram sorteadas. Ela só mede o acaso, e não quem ficou de fora.</p>
+<p><strong>Resposta:</strong> <strong>na margem, não</strong>. O erro de escolha pode ser muito maior, e ela não o mostra.</p>
+</div></details>
+<h3 id="exercicios-escolher-e-decidir">Escolher e decidir</h3>
+<h4 id="exercicios-8-de-95-para-99">8. De 95% para 99%</h4>
+<p><strong>Enunciado.</strong> O intervalo de 99% é mais largo ou mais estreito que o de 95%?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Um intervalo de 99% deve errar menos vezes. Com os mesmos dados, só há um jeito de errar menos: abrir mais.</p>
+<p><strong>Resposta:</strong> é <strong>mais largo</strong>. Para errar menos vezes, é preciso prometer menos.</p>
+</div></details>
+<h4 id="exercicios-9-preciso-de-mais-vendas">9. Preciso de mais vendas?</h4>
+<p><strong>Enunciado.</strong> A loja precisa que a venda média passe de 15 reais, para pagar a entrega. O intervalo deu de 17 a 29. Vale coletar mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Olhe a ponta de baixo: 17 já é mais que 15. Mais vendas estreitariam o intervalo, e a decisão seria a mesma.</p>
+<p><strong>Resposta:</strong> <strong>não precisa</strong>. O intervalo inteiro está acima de 15.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-quem-esta-na-frente-na-pesquisa">1. Quem está na frente na pesquisa?</h3>
+<p>Uma pesquisa eleitoral tem margem de 3 pontos, e um candidato está 5 pontos à frente do outro. Está decidido? Não.</p>
+<p>O Pew Research Center explica: a margem anunciada vale para cada candidato. Para a <strong>diferença</strong> entre os dois, ela é quase o dobro, uns 6 pontos neste caso. Os 5 de vantagem cabem dentro dela.</p>
+<p><strong>O que fazer:</strong> ao ler &quot;fora da margem de erro&quot;, confira se usaram a margem da diferença. A regra prática é dobrar a margem anunciada.</p>
+<p><strong>Fonte:</strong> <a href="https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error-in-election-polls/" target="_blank" rel="noopener noreferrer">Pew Research Center, 5 key things to know about the margin of error in election polls<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-cinco-estrelas-de-tres-pessoas">2. Cinco estrelas de três pessoas</h3>
+<p><strong>Exemplo nosso:</strong> um produto tem nota 5,0 em 3 avaliações, e outro tem 4,7 em 900. O primeiro aparece no topo da lista. Se a próxima pessoa der nota 1, ele cai para 4,0. O segundo quase não se mexe.</p>
+<p><strong>O que fazer:</strong> mostre sempre a quantidade ao lado da nota. Numa lista em ordem de nota, exija um mínimo de avaliações para entrar.</p>
+<h3 id="usos-praticos-3-duas-casas-depois-da-virgula">3. Duas casas depois da vírgula</h3>
+<p><strong>Exemplo nosso:</strong> um relatório diz que &quot;23,33% dos 60 clientes&quot; preferem a entrega em casa. São 14 pessoas. Cada uma vale 1,7 ponto: com mais uma, seriam 25%.</p>
+<p>As duas casas depois da vírgula fazem parecer que a medida é fina, e ela não é.</p>
+<p><strong>O que fazer:</strong> escreva &quot;23%, ou 14 de 60&quot;. Quem lê vê o tamanho da amostra e julga sozinho.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Análise de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/analise-de-dados/perguntar-a-poucos"><span>Anterior:</span> Perguntar a poucos</a>
+          <a class="passar__depois" href="/disciplinas/analise-de-dados/a-promocao-funcionou"><span>Próximo:</span> A promoção funcionou?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

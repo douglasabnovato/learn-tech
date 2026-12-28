@@ -6,6 +6,13 @@ import { usePagina } from "../../services/api";
 import LearnTechTitle from "../logo/LearnTechTitle";
 import { deveRecolher, LIMIAR_PX } from "./recolher";
 
+/* O mesmo logo no cabeçalho e no topo do menu do celular. */
+const logo = (
+  <Link to="/" className="text-lg font-semibold text-sky-700 flex items-center gap-x-2">
+    <LearnTechTitle size="text-3xl" color="text-purple-700" />
+  </Link>
+);
+
 const Navbar = () => {
   const { itens: navItems } = usePagina("navegacao", { itens: navLocal });
   const [isOpen, setIsOpen] = useState(false);
@@ -47,12 +54,8 @@ const Navbar = () => {
 
   // Function to handle scroll event
   const handleScroll = () => {
-    if (window.scrollY > 100) {
-      setIsScrolled(true);
-    } else {
-      setIsScrolled(false);
-    }
     const y = window.scrollY;
+    setIsScrolled(y > 100);
     setRecolhido((antes) =>
       deveRecolher({
         alturaCabecalho: cabecalho.current?.offsetHeight ?? 0,
@@ -87,11 +90,7 @@ const Navbar = () => {
       } ${recolhido ? "-translate-y-full" : ""}`}
     >
       {/* Logo */}
-      <div className="flex items-center gap-2 md:pr-16 pr-0">
-        <Link to="/" className="text-lg font-semibold text-sky-700 flex items-center gap-x-2">
-          <LearnTechTitle size="text-3xl" color="text-purple-700" />
-        </Link>
-      </div>
+      <div className="flex items-center gap-2 md:pr-16 pr-0">{logo}</div>
 
       {/* Hamburger Menu for Mobile */}
 
@@ -122,9 +121,7 @@ const Navbar = () => {
         {/* Logo and close icon Inside Toggle Menu */}
         <div className="w-full md:hidden flex items-center justify-between px-4">
           {/* Logo */}
-          <Link to="/" className="text-lg font-semibold text-sky-700 flex items-center gap-x-2">
-            <LearnTechTitle size="text-3xl" color="text-purple-700" />
-          </Link>
+          {logo}
 
           {/* Close Icon */}
           <div className="md:hidden flex justify-end py-6">

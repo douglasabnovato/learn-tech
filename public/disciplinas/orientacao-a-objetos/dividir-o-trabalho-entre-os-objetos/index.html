@@ -1,0 +1,358 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dividir o trabalho entre os objetos | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Quem deve fazer o quê: delegação, coesão e acoplamento." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/dividir-o-trabalho-entre-os-objetos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Dividir o trabalho entre os objetos | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Quem deve fazer o quê: delegação, coesão e acoplamento." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/dividir-o-trabalho-entre-os-objetos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Dividir o trabalho entre os objetos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 11 de 11</p>
+        <h1>Dividir o trabalho entre os objetos</h1>
+        <p class="faixa__resumo">Quem deve fazer o quê: delegação, coesão e acoplamento.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/dividir-o-trabalho-entre-os-objetos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#delegacao">Delegação</a></li>
+                  <li class="guia-sumario__n3"><a href="#coesao">Coesão</a></li>
+                  <li class="guia-sumario__n3"><a href="#acoplamento">Acoplamento</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-cuidado-nao-divida-demais">Um cuidado: não divida demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-delegacao">Delegação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-faz-a-conta">1. Quem faz a conta?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-teto-por-cima">2. Um teto por cima</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-conta-dobrada">3. A conta dobrada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-consertar-sem-conhecer-a-mae">4. Consertar sem conhecer a mãe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-peca-que-nao-chama-de-volta">5. A peça que não chama de volta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-coesao">Coesão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-achar-os-grupos">6. Achar os grupos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-um-grupo-que-parece-dois">7. Um grupo que parece dois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-nome-entrega">8. O nome entrega</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-acoplamento">Acoplamento</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-new-escondido">9. O new escondido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-a-corrente-de-pontos">10. A corrente de pontos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-herdar-ou-delegar">11. Herdar ou delegar?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-que-so-repassa">12. O que só repassa</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-ler-um-arquivo-grande-sem-ir-ao-disco-a-cada-letra">1. Ler um arquivo grande sem ir ao disco a cada letra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-uma-linguagem-que-delega-com-uma-palavra">2. Uma linguagem que delega com uma palavra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-um-aviso-automatico-de-dependencia-demais">3. Um aviso automático de dependência demais</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li><strong>Delegar</strong> é pedir a outro objeto a parte do trabalho que é dele.</li>
+<li><strong>Coesão</strong> mede o quanto as partes de uma classe servem para a mesma coisa. Queremos muita.</li>
+<li><strong>Acoplamento</strong> mede o quanto uma classe depende das outras. Queremos pouco.</li>
+<li>As três ideias respondem à mesma pergunta: <strong>quem deve fazer isto?</strong></li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>Uma loja aluga bicicletas. A primeira versão tem uma classe só, a <code>Loja</code>. Ela calcula o preço, guarda o dinheiro, escreve o aviso e envia a mensagem.</p>
+<p>Funciona. Mas mudar o preço, trocar o jeito de avisar ou acertar o caixa são mudanças na mesma classe. E ninguém consegue testar o preço sem mandar mensagem para um cliente.</p>
+<h3 id="delegacao">Delegação</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class Aluguel {
+    private final int horas;
+    private Tarifa tarifa;
+
+    public int valor() {
+        return tarifa.valor(horas);
+    }
+}</code></pre></div>
+<p>O aluguel recebe o pedido e <strong>passa adiante</strong> a parte que não é dele. Quem pediu não fica sabendo.</p>
+<p>São duas coisas juntas: o aluguel <strong>tem</strong> uma tarifa num campo, como no <a href="/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos">capítulo 2</a>, e pede a ela pelo contrato, como no <a href="/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces">capítulo 4</a>.</p>
+<h4 id="trocar-a-peca">Trocar a peça</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>Tarifa c = new ComTeto(new PorHora(8), 40);
+a.trocar(c);</code></pre></div>
+<p>O aluguel é o mesmo objeto, e passou a cobrar de outro jeito. Com herança isso não dá: a classe de um objeto é escolhida no <code>new</code> e não muda mais.</p>
+<p>A <code>ComTeto</code> também delega. Ela pede a conta à tarifa de dentro e só cuida do limite. Assim, regras pequenas se juntam sem uma classe para cada combinação.</p>
+<h4 id="delegar-ou-herdar">Delegar ou herdar?</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Delegar ou herdar?: Herdar, Delegar" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Herdar</th><th scope="col">Delegar</th></tr></thead>
+<tbody>
+<tr><th scope="row">A frase</th><td>a filha <strong>é um</strong> tipo da mãe</td><td>o objeto <strong>tem</strong> alguém que faz</td></tr>
+<tr><th scope="row">Quem usa enxerga</th><td>todos os métodos públicos da mãe</td><td>só o que você escolher</td></tr>
+<tr><th scope="row">Trocar com o programa rodando</th><td>não</td><td>sim</td></tr>
+<tr><th scope="row">Quanto escrever</th><td>pouco</td><td>um método para cada pedido repassado</td></tr>
+<tr><th scope="row">Depende de como o outro é por dentro</th><td>sim, muitas vezes</td><td>não</td></tr>
+</tbody></table></div>
+<p>A última linha engana muita gente. Um caderno tem <code>anotar</code> e <code>anotarTodas</code>. Uma filha quer contar as anotações e soma nos dois métodos. O resultado sai dobrado, porque o <code>anotarTodas</code> da mãe chama <code>anotar</code>, e quem roda é o da filha. O código dela só fica certo para quem leu a mãe por dentro.</p>
+<p>Com delegação, o caderno de dentro usa os métodos dele, e a conta sai certa.</p>
+<p><strong>O outro lado:</strong> a peça não chama de volta. Se o objeto de fora muda um método, os outros métodos da peça continuam usando o original. A demonstração mostra os dois casos.</p>
+<h3 id="coesao">Coesão</h3>
+<p>Uma classe é <strong>coesa</strong> quando tudo nela trata do mesmo assunto. Três perguntas ajudam:</p>
+<ol>
+<li><strong>O nome diz tudo?</strong> Se só dá para explicar com &quot;e também&quot;, são duas.</li>
+<li><strong>Por que ela mudaria?</strong> Um motivo é bom. Preço, dinheiro e mensagem são três.</li>
+<li><strong>Quem usa quais campos?</strong> Ligue cada método aos campos que ele usa. Se sobram grupos que não se falam, há duas classes numa só.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: Coesão: Método, Campos que usa" tabindex="0"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">Campos que usa</th></tr></thead>
+<tbody>
+<tr><td><code>receber</code></td><td><code>gaveta</code>, <code>entradas</code></td></tr>
+<tr><td><code>avisar</code></td><td><code>remetente</code>, <code>senha</code></td></tr>
+</tbody></table></div>
+<p>São dois grupos. Daí saem <code>Caixa</code> e <code>Avisador</code>.</p>
+<p>A terceira pergunta é uma pista, e não uma sentença. Uma classe que só guarda dados, com um método para cada campo, dá vários grupos e pode estar certa.</p>
+<h3 id="acoplamento">Acoplamento</h3>
+<p>Uma classe depende de outra quando usa o nome dela. Alguma dependência sempre existe: objetos que não se falam não fazem nada juntos. O que importa é <strong>de quem</strong> e <strong>de quanto</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Acoplamento: Como a Loja usa o aviso, O que a obriga a mudar" tabindex="0"><table>
+<thead><tr><th scope="col">Como a <code>Loja</code> usa o aviso</th><th scope="col">O que a obriga a mudar</th></tr></thead>
+<tbody>
+<tr><td>mexe nos campos do objeto</td><td>qualquer mudança por dentro dele</td></tr>
+<tr><td>cria com <code>new AvisoNaTela()</code></td><td>trocar o jeito de avisar</td></tr>
+<tr><td>recebe um <code>Avisador</code> no construtor</td><td>só a mudança do contrato</td></tr>
+</tbody></table></div>
+<p>A tabela vai do pior para o melhor. No último jeito, a loja <strong>recebe</strong> a peça pronta, e quem monta o programa escolhe qual. Isso se chama <strong>injeção de dependência</strong>. No teste, entra um avisador que só guarda os textos.</p>
+<h4 id="fale-com-o-vizinho">Fale com o vizinho</h4>
+<p>Imagine um caixa que guarda o dinheiro num objeto <code>Gaveta</code> e entrega a gaveta a quem pedir.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>caixa.getGaveta().tirar(5);   // ruim
+caixa.pagar(5);               // melhor</code></pre></div>
+<p>Na primeira linha, quem chama precisa saber que o caixa tem uma gaveta, e que ela tem um <code>tirar</code>. Pior: o registro de saídas do caixa não muda, e as contas deixam de bater. Na segunda, o caixa acerta os dois lados.</p>
+<p>A regra tem nome: <strong>lei de Demeter</strong>. Peça ao objeto que você conhece, e não ao que está dentro dele. Ela não proíbe todo ponto seguido de ponto: em <code>texto.trim().toLowerCase()</code>, cada resposta é um texto novo, e ninguém mexe por dentro de ninguém.</p>
+<h4 id="dois-que-dependem-um-do-outro">Dois que dependem um do outro</h4>
+<p>Se <code>Aluguel</code> conhece <code>Loja</code> e <code>Loja</code> conhece <code>Aluguel</code>, não dá para usar, testar ou mudar uma sem a outra. Quase sempre basta um dos lados: a loja recebe o aluguel, e o aluguel nem sabe que existe loja.</p>
+<h3 id="um-cuidado-nao-divida-demais">Um cuidado: não divida demais</h3>
+<p>Cada classe nova é mais um nome para aprender e mais um arquivo para abrir. Uma classe que só repassa todos os pedidos, sem acrescentar nada, pode sair.</p>
+<p>Divida quando há um motivo: duas partes que mudam por razões diferentes, uma peça que você quer trocar ou algo que você quer testar sozinho.</p>
+<p>A <a href="/laboratorio/dividir-o-trabalho-entre-os-objetos">demonstração</a> mostra os pedidos passando de um objeto para outro, e os três erros deste capítulo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Em <code>return tarifa.valor(horas);</code>, quem delega e quem faz a conta?</li>
+<li>Uma classe com muita coesão pode ter muito acoplamento?</li>
+<li>Por que receber o <code>Avisador</code> no construtor ajuda a testar?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O aluguel delega. A tarifa faz a conta.</li>
+<li>Pode. Ela trata de um assunto só, mas cria e conhece muitas classes para isso. São duas medidas diferentes.</li>
+<li>Porque o teste entrega um avisador que guarda o texto, e nada é enviado.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-delegacao">Delegação</h3>
+<h4 id="exercicios-1-quem-faz-a-conta">1. Quem faz a conta?</h4>
+<p><strong>Enunciado.</strong> Um aluguel de 4 horas tem uma tarifa <code>PorHora(9)</code>. Quanto vale? Diga também que objeto recebe cada pedido.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O pedido <code>valor()</code> chega ao aluguel. Ele chama <code>tarifa.valor(4)</code>. A tarifa faz 9 · 4.</p>
+<p><strong>Resposta:</strong> 36 reais. O aluguel recebe o pedido, e a tarifa faz a conta.</p>
+</div></details>
+<h4 id="exercicios-2-um-teto-por-cima">2. Um teto por cima</h4>
+<p><strong>Enunciado.</strong> A tarifa é <code>new ComTeto(new PorHora(9), 50)</code>. Quanto custam 4, 5, 6 e 10 horas? E se essa tarifa entrar em outra, com teto 30, quanto custam 4 horas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Sem o teto, seriam 36, 45, 54 e 90. O que passa de 50 vira 50. No segundo caso, a de dentro responde 36, e a de fora corta em 30.</p>
+<p><strong>Resposta:</strong> 36, 45, 50 e 50. Com o segundo teto, 30.</p>
+</div></details>
+<h4 id="exercicios-3-a-conta-dobrada">3. A conta dobrada</h4>
+<p><strong>Enunciado.</strong> Num <code>CadernoHerdado</code> vazio, rodam <code>anotar(&quot;a&quot;)</code> e depois <code>anotarTodas(List.of(&quot;b&quot;, &quot;c&quot;, &quot;d&quot;))</code>. Quantas linhas ele tem, e quanto diz <code>getAnotadas()</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O <code>anotar</code> soma 1. O <code>anotarTodas</code> soma 3 e chama o da mãe, que chama <code>anotar</code> 3 vezes. Como o objeto é da filha, cada chamada soma mais 1. Dá 1 + 3 + 3.</p>
+<p><strong>Resposta:</strong> 4 linhas, e a conta diz 7.</p>
+</div></details>
+<h4 id="exercicios-4-consertar-sem-conhecer-a-mae">4. Consertar sem conhecer a mãe</h4>
+<p><strong>Enunciado.</strong> Alguém consertou o exercício 3 tirando a soma do <code>anotarTodas</code> da filha. Agora a conta dá certo. O que ainda pode dar errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O conserto conta com um detalhe: o <code>anotarTodas</code> da mãe chama <code>anotar</code>. Se um dia a mãe puser as linhas direto na lista, por ser mais rápido, a filha deixa de contar, e ninguém mexeu nela.</p>
+<p><strong>Resposta.</strong> Continua preso ao que a mãe faz por dentro. Com delegação, como no <code>CadernoContado</code>, isso não importa.</p>
+</div></details>
+<h4 id="exercicios-5-a-peca-que-nao-chama-de-volta">5. A peça que não chama de volta</h4>
+<p><strong>Enunciado.</strong> Um <code>Gritado</code> guarda um <code>Caderno</code> e escreve tudo em maiúsculas. O <code>anotar</code> está certo, mas o que chega por <code>anotarTodas</code> sai em minúsculas. Conserte.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void anotar(String s) { caderno.anotar(s.toUpperCase()); }
+void anotarTodas(List&lt;String&gt; n) { caderno.anotarTodas(n); }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O caderno de dentro usa o <code>anotar</code> dele, e não conhece o <code>Gritado</code>. Quem precisa trocar as letras é o objeto de fora:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void anotarTodas(List&lt;String&gt; n) {
+    for (String s : n) {
+        anotar(s);
+    }
+}</code></pre></div>
+<p><strong>Resposta.</strong> O <code>anotarTodas</code> passa cada linha pelo <code>anotar</code> do próprio <code>Gritado</code>.</p>
+</div></details>
+<h3 id="exercicios-coesao">Coesão</h3>
+<h4 id="exercicios-6-achar-os-grupos">6. Achar os grupos</h4>
+<p><strong>Enunciado.</strong> Uma classe <code>Boletim</code> tem quatro métodos. <code>somar</code> e <code>media</code> usam o campo <code>notas</code>. <code>imprimir</code> usa <code>fonte</code> e <code>margem</code>. <code>ajustar</code> usa <code>margem</code>. Quantas classes há aqui?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <code>somar</code> e <code>media</code> se ligam por <code>notas</code>. <code>imprimir</code> e <code>ajustar</code> se ligam por <code>margem</code>. Entre os dois grupos não há nada em comum.</p>
+<p><strong>Resposta:</strong> duas. Uma cuida das notas, e a outra, da impressão.</p>
+</div></details>
+<h4 id="exercicios-7-um-grupo-que-parece-dois">7. Um grupo que parece dois</h4>
+<p><strong>Enunciado.</strong> Numa classe <code>Painel</code>, <code>entrar</code> usa o campo <code>fila</code>, <code>chamar</code> usa <code>fila</code> e chama o método <code>tocar</code>, e <code>tocar</code> usa <code>volume</code>. São dois grupos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Os campos sozinhos dariam dois grupos: <code>fila</code> e <code>volume</code>. Mas <code>chamar</code> chama <code>tocar</code>, e isso também liga os dois.</p>
+<p><strong>Resposta:</strong> um grupo só. Mesmo assim, vale a segunda pergunta: a fila e o som mudam por motivos diferentes? Se sim, <code>chamar</code> pode delegar o som a outro objeto.</p>
+</div></details>
+<h4 id="exercicios-8-o-nome-entrega">8. O nome entrega</h4>
+<p><strong>Enunciado.</strong> Que problema os nomes <code>Utilidades</code>, <code>GerenteGeral</code> e <code>ClienteEImpressao</code> sugerem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong> Nenhum diz um assunto só. <code>Utilidades</code> vira gaveta de tudo. <code>GerenteGeral</code> tende a fazer o trabalho dos outros. <code>ClienteEImpressao</code> já confessa que são duas classes. O nome não prova nada, mas é o primeiro lugar para olhar.</p>
+</div></details>
+<h3 id="exercicios-acoplamento">Acoplamento</h3>
+<h4 id="exercicios-9-o-new-escondido">9. O new escondido</h4>
+<p><strong>Enunciado.</strong> Esta loja sempre manda mensagem, até no teste. Conserte.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Loja {
+    private final Avisador avisador = new AvisoPorCelular();
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A loja pede um <code>Avisador</code>, mas escolhe a classe sozinha. A escolha tem de vir de fora:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Loja {
+    private final Avisador avisador;
+
+    Loja(Avisador avisador) {
+        this.avisador = avisador;
+    }
+}</code></pre></div>
+<p><strong>Resposta.</strong> O programa cria <code>new Loja(new AvisoPorCelular())</code>, e o teste cria <code>new Loja(new AvisoGuardado())</code>.</p>
+</div></details>
+<h4 id="exercicios-10-a-corrente-de-pontos">10. A corrente de pontos</h4>
+<p><strong>Enunciado.</strong> O que há de ruim nesta linha, e como fica melhor?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>aluguel.getCliente().getCarteira().tirar(aluguel.valor());</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Quem escreveu conhece três classes e mexe na carteira de outra pessoa. Se o cliente passar a pagar com cartão, esta linha quebra. O cliente é quem sabe como paga.</p>
+<p><strong>Resposta.</strong> <code>aluguel.getCliente().pagar(aluguel.valor());</code>, ou um método <code>cobrar()</code> no aluguel, que faz esse pedido ao cliente.</p>
+</div></details>
+<h4 id="exercicios-11-herdar-ou-delegar">11. Herdar ou delegar?</h4>
+<p><strong>Enunciado.</strong> Escolha para cada caso: (a) uma <code>BicicletaEletrica</code> e a <code>Bicicleta</code>; (b) um <code>Aluguel</code> que precisa somar horas e a classe <code>Calculadora</code>; (c) uma <code>FilaDeEspera</code> e o <code>ArrayList</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Faça a frase do capítulo 3: um é um tipo do outro?</p>
+<p><strong>Resposta.</strong> (a) Herdar pode servir: ela é uma bicicleta em qualquer situação. (b) Delegar: um aluguel não é uma calculadora. (c) Delegar: numa fila ninguém entra no meio, e o <code>ArrayList</code> deixa.</p>
+</div></details>
+<h4 id="exercicios-12-o-que-so-repassa">12. O que só repassa</h4>
+<p><strong>Enunciado.</strong> Esta classe deve ficar?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class GerenteDeTarifa {
+    private final Tarifa tarifa;
+    GerenteDeTarifa(Tarifa tarifa) { this.tarifa = tarifa; }
+    int valor(int horas) { return tarifa.valor(horas); }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Ela repassa o único pedido e não acrescenta nada. Quem tem o gerente podia ter a tarifa.</p>
+<p><strong>Resposta.</strong> Não. A <code>ComTeto</code> tem a mesma forma, mas acrescenta o limite, e por isso se paga.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-ler-um-arquivo-grande-sem-ir-ao-disco-a-cada-letra">1. Ler um arquivo grande sem ir ao disco a cada letra</h3>
+<p>Em Java, o <code>BufferedReader</code> não sabe abrir arquivo. Ele recebe outro leitor no construtor, pede a ele um bloco de letras por vez e guarda o que sobrou:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>BufferedReader r = new BufferedReader(new FileReader(&quot;lista.txt&quot;));</code></pre></div>
+<p>É a forma da <code>ComTeto</code>: pede ao de dentro e acrescenta uma coisa só. Serve para qualquer leitor, seja de arquivo ou de rede. A documentação recomenda pôr o <code>BufferedReader</code> por fora dos leitores em que cada leitura custa caro.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html" target="_blank" rel="noopener noreferrer">BufferedReader<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-uma-linguagem-que-delega-com-uma-palavra">2. Uma linguagem que delega com uma palavra</h3>
+<p>Repassar dez pedidos em Java são dez métodos escritos à mão. Em Kotlin, a palavra <code>by</code> faz isso:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Derivada(b: Base) : Base by b</code></pre></div>
+<p>O compilador cria todos os métodos do contrato <code>Base</code>, e cada um repassa o pedido a <code>b</code>. Você escreve só os que quer mudar. A documentação avisa do mesmo cuidado deste capítulo: o objeto de dentro não enxerga os métodos que você trocou.</p>
+<p><strong>Fonte:</strong> documentação do Kotlin, <a href="https://kotlinlang.org/docs/delegation.html" target="_blank" rel="noopener noreferrer">Delegation<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-um-aviso-automatico-de-dependencia-demais">3. Um aviso automático de dependência demais</h3>
+<p>O PMD lê código Java e aponta problemas. Uma das regras dele, <code>CouplingBetweenObjects</code>, conta quantos tipos diferentes uma classe usa em campos, variáveis e retornos. O limite que vem pronto é 20.</p>
+<p>O número não diz que a classe está errada. Diz onde olhar primeiro num programa grande.</p>
+<p><strong>Fonte:</strong> documentação do PMD, <a href="https://docs.pmd-code.org/latest/pmd_rules_java_design.html" target="_blank" rel="noopener noreferrer">regras de projeto para Java<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/objetos-no-banco-de-dados"><span>Anterior:</span> Objetos no banco de dados</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

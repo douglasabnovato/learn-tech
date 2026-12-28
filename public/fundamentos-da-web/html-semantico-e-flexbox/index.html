@@ -155,7 +155,7 @@
 <tr><td><code>&lt;nav&gt;</code></td><td>se houver mais de um, dê nome: <code>aria-label=&quot;Principal&quot;</code></td></tr>
 <tr><td><code>&lt;main&gt;</code></td><td>só um visível por página, e fora de <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code> e <code>&lt;nav&gt;</code></td></tr>
 <tr><td><code>&lt;article&gt;</code></td><td>um dentro do outro quer dizer que têm relação, como a notícia e os comentários</td></tr>
-<tr><td><code>&lt;section&gt;</code></td><td>vira região só quando tem nome, com <code>aria-labelledby</code> apontando para o título</td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>vira região só quando tem nome, com <code><span class="guia-inteiro">aria-labelledby</span></code> apontando para o título</td></tr>
 <tr><td><code>&lt;aside&gt;</code></td><td>glossário, anúncio, links relacionados</td></tr>
 </tbody></table></div>
 <h4 id="prontos-para-usar">Prontos para usar</h4>
@@ -176,11 +176,11 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Quem é quem: No contêiner, No item" tabindex="0"><table>
 <thead><tr><th scope="col">No contêiner</th><th scope="col">No item</th></tr></thead>
 <tbody>
-<tr><td><code>flex-direction</code>, <code>flex-wrap</code>, <code>justify-content</code>, <code>align-items</code>, <code>align-content</code>, <code>gap</code></td><td><code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>, <code>flex</code>, <code>align-self</code>, <code>order</code></td></tr>
+<tr><td><code><span class="guia-inteiro">flex-direction</span></code>, <code><span class="guia-inteiro">flex-wrap</span></code>, <code><span class="guia-inteiro">justify-content</span></code>, <code><span class="guia-inteiro">align-items</span></code>, <code><span class="guia-inteiro">align-content</span></code>, <code>gap</code></td><td><code><span class="guia-inteiro">flex-grow</span></code>, <code><span class="guia-inteiro">flex-shrink</span></code>, <code><span class="guia-inteiro">flex-basis</span></code>, <code>flex</code>, <code><span class="guia-inteiro">align-self</span></code>, <code>order</code></td></tr>
 </tbody></table></div>
 <h4 id="os-dois-eixos">Os dois eixos</h4>
 <div class="guia-tabela" role="region" aria-label="Tabela: Os dois eixos: flex-direction, Eixo principal, Eixo cruzado" tabindex="0"><table>
-<thead><tr><th scope="col"><code>flex-direction</code></th><th scope="col">Eixo principal</th><th scope="col">Eixo cruzado</th></tr></thead>
+<thead><tr><th scope="col"><code><span class="guia-inteiro">flex-direction</span></code></th><th scope="col">Eixo principal</th><th scope="col">Eixo cruzado</th></tr></thead>
 <tbody>
 <tr><td><code>row</code> (padrão)</td><td>horizontal</td><td>vertical</td></tr>
 <tr><td><code>column</code></td><td>vertical</td><td>horizontal</td></tr>
@@ -195,14 +195,14 @@
 <h4 id="onde-vai-a-sobra">Onde vai a sobra</h4>
 <p>Caixa de 600, três itens de 100. Sobram 300.</p>
 <div class="guia-tabela" role="region" aria-label="Tabela: Onde vai a sobra: justify-content, Espaços: antes, entre, entre, depois" tabindex="0"><table>
-<thead><tr><th scope="col"><code>justify-content</code></th><th scope="col">Espaços: antes, entre, entre, depois</th></tr></thead>
+<thead><tr><th scope="col"><code><span class="guia-inteiro">justify-content</span></code></th><th scope="col">Espaços: antes, entre, entre, depois</th></tr></thead>
 <tbody>
-<tr><td><code>flex-start</code></td><td>0, 0, 0, 300</td></tr>
+<tr><td><code><span class="guia-inteiro">flex-start</span></code></td><td>0, 0, 0, 300</td></tr>
 <tr><td><code>center</code></td><td>150, 0, 0, 150</td></tr>
-<tr><td><code>flex-end</code></td><td>300, 0, 0, 0</td></tr>
-<tr><td><code>space-between</code></td><td>0, 150, 150, 0</td></tr>
-<tr><td><code>space-around</code></td><td>50, 100, 100, 50</td></tr>
-<tr><td><code>space-evenly</code></td><td>75, 75, 75, 75</td></tr>
+<tr><td><code><span class="guia-inteiro">flex-end</span></code></td><td>300, 0, 0, 0</td></tr>
+<tr><td><code><span class="guia-inteiro">space-between</span></code></td><td>0, 150, 150, 0</td></tr>
+<tr><td><code><span class="guia-inteiro">space-around</span></code></td><td>50, 100, 100, 50</td></tr>
+<tr><td><code><span class="guia-inteiro">space-evenly</span></code></td><td>75, 75, 75, 75</td></tr>
 </tbody></table></div>
 <p>Sem sobra, o <code>justify-content</code> não tem o que repartir. Por isso ele some quando algum item cresce e ocupa tudo.</p>
 <h4 id="centralizar">Centralizar</h4>
@@ -221,9 +221,9 @@
 <thead><tr><th scope="col">Atalho</th><th scope="col">Vale</th><th scope="col">Quando usar</th></tr></thead>
 <tbody>
 <tr><td><code>flex: 0 1 auto</code></td><td>o padrão</td><td>não cresce, e encolhe se faltar</td></tr>
-<tr><td><code>flex: 1</code></td><td><code>1 1 0%</code></td><td>dividir por igual</td></tr>
-<tr><td><code>flex: auto</code></td><td><code>1 1 auto</code></td><td>crescer a partir do conteúdo</td></tr>
-<tr><td><code>flex: none</code></td><td><code>0 0 auto</code></td><td>tamanho fixo</td></tr>
+<tr><td><code><span class="guia-inteiro">flex: 1</span></code></td><td><code><span class="guia-inteiro">1 1 0%</span></code></td><td>dividir por igual</td></tr>
+<tr><td><code>flex: auto</code></td><td><code><span class="guia-inteiro">1 1 auto</span></code></td><td>crescer a partir do conteúdo</td></tr>
+<tr><td><code>flex: none</code></td><td><code><span class="guia-inteiro">0 0 auto</span></code></td><td>tamanho fixo</td></tr>
 </tbody></table></div>
 <h4 id="o-limite-escondido">O limite escondido</h4>
 <p>Um item não encolhe abaixo da sua <strong>maior palavra</strong>: o <code>min-width</code> padrão dele é <code>auto</code>, e não zero. Um endereço comprido empurra a página para o lado. O conserto:</p>
@@ -271,9 +271,9 @@
 <tbody>
 <tr><td>a busca usa as tags semânticas para dar posição</td><td>o guia do Google não promete isso. O que pesa é o conteúdo</td></tr>
 <tr><td>a data do <code>&lt;article&gt;</code> vai no atributo <code>pubdate</code></td><td>ele saiu do HTML. Use <code>&lt;time datetime&gt;</code></td></tr>
-<tr><td><code>flex-grow</code> não funciona com <code>justify-content</code></td><td>é o contrário: quando os itens crescem, não sobra espaço para o <code>justify-content</code></td></tr>
-<tr><td><code>flex-grow</code> respeita o tamanho do conteúdo</td><td>ele reparte a sobra a partir da <strong>base</strong>, que nem sempre é o conteúdo</td></tr>
-<tr><td><code>align-items</code> centraliza no eixo vertical</td><td>só em <code>row</code>. Em <code>column</code>, ele age na horizontal</td></tr>
+<tr><td><code><span class="guia-inteiro">flex-grow</span></code> não funciona com <code><span class="guia-inteiro">justify-content</span></code></td><td>é o contrário: quando os itens crescem, não sobra espaço para o <code><span class="guia-inteiro">justify-content</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">flex-grow</span></code> respeita o tamanho do conteúdo</td><td>ele reparte a sobra a partir da <strong>base</strong>, que nem sempre é o conteúdo</td></tr>
+<tr><td><code><span class="guia-inteiro">align-items</span></code> centraliza no eixo vertical</td><td>só em <code>row</code>. Em <code>column</code>, ele age na horizontal</td></tr>
 </tbody></table></div>
 <p>As fontes estão em <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>.</p>
 <h4 id="para-conferir-se-entendeu">Para conferir se entendeu</h4>
@@ -312,7 +312,7 @@
 <tr><td>Semântica e busca</td><td>Google, <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">SEO Starter Guide<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Conceitos do flexbox</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts" target="_blank" rel="noopener noreferrer">Basic concepts of flexbox<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td><code>flex</code> e a menor palavra</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex" target="_blank" rel="noopener noreferrer">flex<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
-<tr><td><code>flex-grow</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-grow" target="_blank" rel="noopener noreferrer">flex-grow<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code><span class="guia-inteiro">flex-grow</span></code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-grow" target="_blank" rel="noopener noreferrer">flex-grow<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td><code>order</code> e o teclado</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/order" target="_blank" rel="noopener noreferrer">order<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Grid</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts" target="_blank" rel="noopener noreferrer">Basic concepts of grid layout<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_template_areas" target="_blank" rel="noopener noreferrer">Grid template areas<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 </tbody></table></div>

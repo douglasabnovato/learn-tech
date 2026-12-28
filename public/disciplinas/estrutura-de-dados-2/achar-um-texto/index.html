@@ -1,0 +1,446 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Achar um texto | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Procurar uma palavra num texto grande, com seis buscas que evitam trabalho repetido." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/achar-um-texto" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Achar um texto | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Procurar uma palavra num texto grande, com seis buscas que evitam trabalho repetido." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/achar-um-texto" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Achar um texto</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 9 de 10</p>
+        <h1>Achar um texto</h1>
+        <p class="faixa__resumo">Procurar uma palavra num texto grande, com seis buscas que evitam trabalho repetido.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>14 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/achar-um-texto">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#forca-bruta">Força bruta</a></li>
+                  <li class="guia-sumario__n3"><a href="#kmp">KMP</a></li>
+                  <li class="guia-sumario__n3"><a href="#horspool">Horspool</a></li>
+                  <li class="guia-sumario__n3"><a href="#sunday">Sunday</a></li>
+                  <li class="guia-sumario__n3"><a href="#shift-and">Shift-And</a></li>
+                  <li class="guia-sumario__n3"><a href="#rabin-karp">Rabin-Karp</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparando">Comparando</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-forca-bruta">Força bruta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-contar-comparacoes">1. Contar comparações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-pior-caso">2. O pior caso</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-kmp">KMP</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-montar-a-tabela">3. Montar a tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-usar-a-tabela">4. Usar a tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-ocorrencias-que-se-cruzam">5. Ocorrências que se cruzam</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-horspool">Horspool</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-montar-a-tabela">6. Montar a tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-buscar">7. Buscar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quando-ele-perde">8. Quando ele perde</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-shift-and-e-rabin-karp">Shift-And e Rabin-Karp</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-os-bits">9. Os bits</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-coincidencia">10. Coincidência</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-a-janela-anda">11. A janela anda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-achar-o-erro">12. Achar o erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-sunday">Sunday</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-montar-a-tabela">13. Montar a tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-buscar">14. Buscar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-python-escolhe-a-busca-pelo-tamanho">1. O Python escolhe a busca pelo tamanho</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-grep-e-rapido-porque-nao-le-tudo">2. O grep é rápido porque não lê tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-c-ja-traz-o-horspool">3. O C++ já traz o Horspool</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Procurar uma palavra num texto é pôr o <strong>padrão</strong> embaixo do <strong>texto</strong> e fazer ele andar até casar.</li>
+<li>A força bruta anda sempre uma casa e esquece tudo o que já leu.</li>
+<li>As outras buscas estudam o padrão antes de começar. Assim, andam mais casas ou leem menos letras.</li>
+<li>Não há uma melhor para tudo. Depende do tamanho do padrão e de quantas letras diferentes existem.</li>
+</ul>
+<p>Neste capítulo, <code>n</code> é o tamanho do texto, <code>m</code> é o do padrão, e as posições são contadas do zero.</p>
+<h3 id="forca-bruta">Força bruta</h3>
+<p>Ponha o padrão na posição 0 e compare letra por letra. Se falhar, ande uma casa e recomece.</p>
+<p>Em textos comuns, ela vai bem: quase sempre falha logo na primeira letra. No pior caso, com letras muito repetidas, faz perto de <code>n · m</code> comparações.</p>
+<h3 id="kmp">KMP</h3>
+<p>O nome vem de Knuth, Morris e Pratt.</p>
+<h4 id="a-ideia">A ideia</h4>
+<p>Quando a falha acontece, as letras que já casaram são conhecidas: são o começo do padrão. Não é preciso ler de novo. Basta saber <strong>quanto delas ainda serve</strong>.</p>
+<h4 id="a-tabela-de-prefixos">A tabela de prefixos</h4>
+<p>Para cada trecho inicial do padrão, ela guarda o tamanho do maior começo que também é o fim do trecho, sem contar o trecho inteiro.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A tabela de prefixos: Letra, A, N, A, N, A, S" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">A</th><th scope="col">N</th><th scope="col">A</th><th scope="col">N</th><th scope="col">A</th><th scope="col">S</th></tr></thead>
+<tbody>
+<tr><td>Prefixo</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>0</td></tr>
+</tbody></table></div>
+<p>Em <code>ANANA</code>, o começo <code>ANA</code> também é o fim. O valor é 3.</p>
+<h4 id="a-busca">A busca</h4>
+<p>Se 5 letras casaram e a sexta falhou, a tabela diz 3. O padrão anda 2 casas, e 3 letras já estão certas. O <code>i</code> do texto <strong>nunca volta</strong>.</p>
+<p>São no máximo <code>2n</code> comparações na busca, mais as da tabela. Como o texto só anda para a frente, o KMP serve também para dados que chegam aos poucos.</p>
+<h3 id="horspool">Horspool</h3>
+<p>É uma versão simples do algoritmo de Boyer e Moore. Muita gente chama de BMH.</p>
+<h4 id="a-ideia-2">A ideia</h4>
+<p>Compare o padrão <strong>de trás para a frente</strong>. Depois, olhe a letra do texto que está embaixo da última do padrão, e só ela decide o salto:</p>
+<ul>
+<li>se ela não aparece no padrão, ele pula inteiro: <code>m</code> casas;</li>
+<li>se aparece, ele anda até pôr essa letra embaixo dela.</li>
+</ul>
+<h4 id="a-tabela-de-saltos">A tabela de saltos</h4>
+<p>Para <code>MALA</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A tabela de saltos: Letra, M, A, L, outras" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">M</th><th scope="col">A</th><th scope="col">L</th><th scope="col">outras</th></tr></thead>
+<tbody>
+<tr><td>Salto</td><td>3</td><td>2</td><td>1</td><td>4</td></tr>
+</tbody></table></div>
+<p>O salto é a distância da letra até o fim do padrão. Se ela se repete, vale a mais perto do fim. A <strong>última letra não conta</strong>: a distância dela é 0, e o padrão não andaria.</p>
+<p>Na prática, muitas letras do texto nem são lidas. No pior caso, ele é tão lento quanto a força bruta.</p>
+<h3 id="sunday">Sunday</h3>
+<p>É de Daniel Sunday, de 1990. Também aparece com os nomes BMHS e <em>Quick Search</em>.</p>
+<h4 id="a-ideia-3">A ideia</h4>
+<p>O Horspool decide o salto pela letra embaixo da última do padrão. O Sunday olha uma casa adiante: a letra <strong>logo depois</strong> da janela.</p>
+<p>O padrão vai andar pelo menos uma casa. Então essa letra estará embaixo dele na próxima tentativa, de qualquer jeito:</p>
+<ul>
+<li>se ela não aparece no padrão, ele pula por cima dela: <code>m + 1</code> casas;</li>
+<li>se aparece, ele anda até pôr essa letra embaixo dela.</li>
+</ul>
+<h4 id="a-tabela">A tabela</h4>
+<p>Para <code>MALA</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A tabela: Letra, M, A, L, outras" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">M</th><th scope="col">A</th><th scope="col">L</th><th scope="col">outras</th></tr></thead>
+<tbody>
+<tr><td>Horspool</td><td>3</td><td>2</td><td>1</td><td>4</td></tr>
+<tr><td>Sunday</td><td>4</td><td>1</td><td>2</td><td>5</td></tr>
+</tbody></table></div>
+<p>Aqui a <strong>última letra conta</strong>. O A do fim está a uma casa da letra seguinte, e o salto é 1, nunca 0. No Horspool, quem vale para o A é o do meio.</p>
+<h4 id="a-busca-2">A busca</h4>
+<p>Procurando <code>MALA</code> em <code>VI UMA MALA</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A busca: O padrão começa em, Letra depois da janela, Salto" tabindex="0"><table>
+<thead><tr><th scope="col">O padrão começa em</th><th scope="col">Letra depois da janela</th><th scope="col">Salto</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>M</td><td>4</td></tr>
+<tr><td>4</td><td>A</td><td>1</td></tr>
+<tr><td>5</td><td>L</td><td>2</td></tr>
+<tr><td>7</td><td>não há: achou, e o texto acabou</td><td></td></tr>
+</tbody></table></div>
+<p>O fim pede cuidado: na última janela <strong>não há letra seguinte</strong>. Um programa que lê mesmo assim passa do fim do texto.</p>
+<h4 id="ele-salta-mais-e-sempre-melhor">Ele salta mais. É sempre melhor?</h4>
+<p>Não. Média de comparações, em milhares, num texto sorteado de 100 mil letras, com padrão de 8 letras:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ele salta mais. É sempre melhor?: Letras diferentes, Horspool, Sunday" tabindex="0"><table>
+<thead><tr><th scope="col">Letras diferentes</th><th scope="col">Horspool</th><th scope="col">Sunday</th></tr></thead>
+<tbody>
+<tr><td>26</td><td>15</td><td>14</td></tr>
+<tr><td>4</td><td>perto de 40</td><td>perto de 45</td></tr>
+<tr><td>2</td><td>perto de 127</td><td>perto de 140</td></tr>
+</tbody></table></div>
+<p>Com muitas letras, o salto maior ajuda um pouco. Com poucas, ele fez mais comparações nesta medida. No pior caso, os dois são tão lentos quanto a força bruta.</p>
+<blockquote><p><strong>Fonte:</strong> Christian Charras e Thierry Lecroq, <a href="https://monge.univ-eiffel.fr/~lecroq/string/node19.html" target="_blank" rel="noopener noreferrer">Quick Search algorithm<span class="sr-only"> (abre em nova aba)</span></a>. As medidas são nossas.</p></blockquote>
+<h3 id="shift-and">Shift-And</h3>
+<p>Guarda, num número inteiro, um bit para cada letra do padrão. O bit <code>j</code> ligado quer dizer: as <code>j + 1</code> primeiras letras do padrão terminam aqui.</p>
+<p>A cada letra do texto:</p>
+<ol>
+<li>desloque os bits uma casa e ligue o primeiro;</li>
+<li>faça um &quot;e&quot; com a <strong>máscara</strong> da letra, que diz em que posições do padrão ela aparece.</li>
+</ol>
+<p>Se o último bit ligou, achou. São sempre as mesmas poucas contas por letra. O limite é o tamanho do número: 64 letras, no código daqui. A mesma ideia foi adaptada para aceitar erros de digitação, no programa <code>agrep</code> (<a href="https://en.wikipedia.org/wiki/Bitap_algorithm" target="_blank" rel="noopener noreferrer">Wikipedia, Bitap algorithm<span class="sr-only"> (abre em nova aba)</span></a>).</p>
+<h3 id="rabin-karp">Rabin-Karp</h3>
+<p>Transforma o padrão e cada janela do texto em <strong>números</strong>, e compara os restos da divisão por um primo.</p>
+<p>Quando a janela anda, o número novo sai do anterior: tire a letra que saiu, multiplique e some a que entrou. É uma conta só, seja qual for o tamanho do padrão.</p>
+<p>Restos diferentes: não é ali, com certeza. Restos iguais: <strong>pode</strong> ser. É preciso conferir as letras.</p>
+<h3 id="comparando">Comparando</h3>
+<p>Comparações de letras, em média, num texto sorteado de 100 mil letras, com padrão de 8 letras:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparando: Letras diferentes, Força bruta, KMP, Horspool" tabindex="0"><table>
+<thead><tr><th scope="col">Letras diferentes</th><th scope="col">Força bruta</th><th scope="col">KMP</th><th scope="col">Horspool</th></tr></thead>
+<tbody>
+<tr><td>26</td><td>104 mil</td><td>104 mil</td><td>15 mil</td></tr>
+<tr><td>4</td><td>perto de 133 mil</td><td>perto de 125 mil</td><td>perto de 40 mil</td></tr>
+<tr><td>2</td><td>perto de 199 mil</td><td>perto de 142 mil</td><td>perto de 127 mil</td></tr>
+</tbody></table></div>
+<p>E no pior caso de cada um, com o mesmo tamanho:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparando: Busca, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Busca</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>Força bruta</td><td>quase 800 mil</td></tr>
+<tr><td>KMP</td><td>quase 200 mil</td></tr>
+<tr><td>Horspool</td><td>quase 800 mil</td></tr>
+</tbody></table></div>
+<p>O Shift-And não compara letras. O Rabin-Karp só compara quando os restos são iguais. Os dois gastam em contas: esta tabela não mostra o tempo deles.</p>
+<p>A <a href="/laboratorio/achar-um-texto">demonstração</a> mostra cinco dessas buscas, passo a passo. A do Sunday não está nela.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>O que o KMP sabe, e a força bruta não?</li>
+<li>Por que o Horspool pula mais quando o padrão é longo?</li>
+<li>No Rabin-Karp, restos iguais bastam?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Quanto do que já casou ainda serve depois de uma falha. Por isso, não volta no texto.</li>
+<li>Porque uma letra que não está no padrão permite pular <code>m</code> casas.</li>
+<li>Não. Dois textos diferentes podem ter o mesmo resto. É preciso conferir as letras.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As posições são contadas do zero.</p>
+<h3 id="exercicios-forca-bruta">Força bruta</h3>
+<h4 id="exercicios-1-contar-comparacoes">1. Contar comparações</h4>
+<p><strong>Enunciado.</strong> Procure <code>PAGA</code> em <code>PAPAGAIO</code>, até o fim do texto. Quantas comparações são feitas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O padrão cabe nas posições de 0 a 4.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Contar comparações: Posição, Letras do texto, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Posição</th><th scope="col">Letras do texto</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>PAPA</td><td>3: falha no P, que deveria ser G</td></tr>
+<tr><td>1</td><td>APAG</td><td>1</td></tr>
+<tr><td>2</td><td>PAGA</td><td>4: achou</td></tr>
+<tr><td>3</td><td>AGAI</td><td>1</td></tr>
+<tr><td>4</td><td>GAIO</td><td>1</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 10 comparações. O padrão está na posição 2.</p>
+</div></details>
+<h4 id="exercicios-2-o-pior-caso">2. O pior caso</h4>
+<p><strong>Enunciado.</strong> O texto tem 1.000 letras A, e o padrão tem 9 letras A e um B. Quantas comparações são feitas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O padrão cabe em 1.000 − 10 + 1 = 991 posições. Em todas, a falha só aparece na décima letra.</p>
+<p><strong>Resposta:</strong> 991 · 10 = 9.910.</p>
+</div></details>
+<h3 id="exercicios-kmp">KMP</h3>
+<h4 id="exercicios-3-montar-a-tabela">3. Montar a tabela</h4>
+<p><strong>Enunciado.</strong> Monte a tabela de prefixos do KMP para o padrão <code>AABAAAB</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Montar a tabela: Trecho, Maior começo que é fim, Valor" tabindex="0"><table>
+<thead><tr><th scope="col">Trecho</th><th scope="col">Maior começo que é fim</th><th scope="col">Valor</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>nenhum</td><td>0</td></tr>
+<tr><td>AA</td><td>A</td><td>1</td></tr>
+<tr><td>AAB</td><td>nenhum</td><td>0</td></tr>
+<tr><td>AABA</td><td>A</td><td>1</td></tr>
+<tr><td>AABAA</td><td>AA</td><td>2</td></tr>
+<tr><td>AABAAA</td><td>AA</td><td>2</td></tr>
+<tr><td>AABAAAB</td><td>AAB</td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 0, 1, 0, 1, 2, 2, 3. No sexto, o programa tenta 3, falha, cai para 1 e chega a 2.</p>
+</div></details>
+<h4 id="exercicios-4-usar-a-tabela">4. Usar a tabela</h4>
+<p><strong>Enunciado.</strong> Procure <code>COCADA</code> em <code>COCO COCADA</code>. Quantas casas o padrão anda na primeira falha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A tabela é 0, 0, 1, 0, 0, 0. <code>COC</code> casa, e o quarto falha: O não é A. Casaram 3 letras, e a tabela diz 1. O padrão anda 3 − 1 = 2 casas, e o O é comparado de novo, agora com o O do padrão.</p>
+<p><strong>Resposta:</strong> 2 casas. No fim, o padrão é achado na posição 5, com 13 comparações.</p>
+</div></details>
+<h4 id="exercicios-5-ocorrencias-que-se-cruzam">5. Ocorrências que se cruzam</h4>
+<p><strong>Enunciado.</strong> Onde está <code>ARA</code> em <code>ARARAQUARA</code>? O que o KMP faz depois de achar a primeira?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Depois de achar, ele usa a última casa da tabela, que é 1: o último A já serve de começo da próxima.</p>
+<p><strong>Resposta:</strong> nas posições 0, 2 e 7.</p>
+</div></details>
+<h3 id="exercicios-horspool">Horspool</h3>
+<h4 id="exercicios-6-montar-a-tabela">6. Montar a tabela</h4>
+<p><strong>Enunciado.</strong> Monte a tabela de saltos do Horspool para o padrão <code>CASACO</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> As posições são de 0 a 5, e a última não conta. O salto é 5 menos a última posição em que a letra aparece. O C aparece na 0 e na 4: vale a 4. O A aparece na 1 e na 3: vale a 3. O S está na 2.</p>
+<p><strong>Resposta:</strong> C = 1, A = 2, S = 3 e todas as outras = 6, até o O.</p>
+</div></details>
+<h4 id="exercicios-7-buscar">7. Buscar</h4>
+<p><strong>Enunciado.</strong> Com o Horspool, procure <code>TARU</code> em <code>TARTARUGA</code>. Quantas comparações ele faz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Os saltos são T = 3, A = 2, R = 1 e outras = 4.</p>
+<ol>
+<li>Na posição 0, a última letra da janela é T, e o padrão termina em U. O salto do T é 3.</li>
+<li>Na posição 3, a janela é TARU. As 4 letras são iguais.</li>
+<li>O U só aparece no fim do padrão, e o salto dele é 4. O padrão não cabe mais.</li>
+</ol>
+<p><strong>Resposta:</strong> posição 3, com 5 comparações.</p>
+</div></details>
+<h4 id="exercicios-8-quando-ele-perde">8. Quando ele perde</h4>
+<p><strong>Enunciado.</strong> O texto tem 10 letras A, e o padrão é <code>BAAA</code>. Quantas comparações o Horspool faz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ele compara de trás para a frente: três A iguais e, por último, o B, que falha. O salto do A é 1. São 7 posições, com 4 comparações em cada uma.</p>
+<p><strong>Resposta:</strong> 28, o mesmo que o pior caso da força bruta.</p>
+</div></details>
+<h3 id="exercicios-shift-and-e-rabin-karp">Shift-And e Rabin-Karp</h3>
+<h4 id="exercicios-9-os-bits">9. Os bits</h4>
+<p><strong>Enunciado.</strong> Procure <code>OCO</code> em <code>COCO</code> com o Shift-And. Escreva o estado depois de cada letra, da primeira casa para a última.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A máscara do O é 1 0 1, e a do C é 0 1 0.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Os bits: Letra, Depois de deslocar e ligar o primeiro, Estado" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">Depois de deslocar e ligar o primeiro</th><th scope="col">Estado</th></tr></thead>
+<tbody>
+<tr><td>C</td><td>1 0 0</td><td>0 0 0</td></tr>
+<tr><td>O</td><td>1 0 0</td><td>1 0 0</td></tr>
+<tr><td>C</td><td>1 1 0</td><td>0 1 0</td></tr>
+<tr><td>O</td><td>1 0 1</td><td>1 0 1</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> a última casa liga na posição 3 do texto. O padrão começa na 3 − 3 + 1 = 1.</p>
+</div></details>
+<h4 id="exercicios-10-coincidencia">10. Coincidência</h4>
+<p><strong>Enunciado.</strong> Procure 25 em 1825, com restos da divisão por 7. Em que janelas é preciso conferir os algarismos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O resto de 25 é 4. As janelas são 18, com resto 4; 82, com resto 5; e 25, com resto 4.</p>
+<p><strong>Resposta:</strong> em duas. Na primeira, é coincidência. Na terceira, achou.</p>
+</div></details>
+<h4 id="exercicios-11-a-janela-anda">11. A janela anda</h4>
+<p><strong>Enunciado.</strong> No exercício 10, calcule o resto do 82 a partir do resto do 18, sem usar o número 82.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Sai o 1, que vale 10, e entra o 2: (4 − 10) · 10 + 2 = −58. Somando 9 · 7 = 63, dá 5.</p>
+<p><strong>Resposta:</strong> 5. Em C++, o resto de um número negativo é negativo ou zero. Por isso, o código soma antes de tirar.</p>
+</div></details>
+<h4 id="exercicios-12-achar-o-erro">12. Achar o erro</h4>
+<p><strong>Enunciado.</strong> Este trecho funciona com textos sem acento e pode falhar com acento. Por quê?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>inicio += salto[texto[inicio + m - 1]];</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> Em muitos computadores, <code>char</code> vai de −128 a 127. Uma letra com acento usa valores acima de 127, que viram negativos, e o índice sai do vetor. O certo é converter antes: <code>salto[static_cast&lt;unsigned char&gt;(texto[inicio + m - 1])]</code>.</p>
+</div></details>
+<h3 id="exercicios-sunday">Sunday</h3>
+<h4 id="exercicios-13-montar-a-tabela">13. Montar a tabela</h4>
+<p><strong>Enunciado.</strong> Monte a tabela de saltos do Sunday para <code>BACON</code>. Compare com a do Horspool.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> No Sunday, o salto é a distância da letra até a casa <strong>depois</strong> do fim. No Horspool, até a última letra, que fica de fora.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 13. Montar a tabela: Letra, B, A, C, O, N, outras" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">B</th><th scope="col">A</th><th scope="col">C</th><th scope="col">O</th><th scope="col">N</th><th scope="col">outras</th></tr></thead>
+<tbody>
+<tr><td>Sunday</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>6</td></tr>
+<tr><td>Horspool</td><td>4</td><td>3</td><td>2</td><td>1</td><td>5</td><td>5</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> sem letras repetidas, cada salto do Sunday é um a mais, menos o da última letra. O N vale 1 no Sunday e 5 no Horspool.</p>
+</div></details>
+<h4 id="exercicios-14-buscar">14. Buscar</h4>
+<p><strong>Enunciado.</strong> Procure <code>BACON</code> em <code>BANANA COM BACON</code> com o Sunday. Em que posições o padrão para?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> As posições contam do zero, e a janela tem 5 letras.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 14. Buscar: Começo, Janela, Letra seguinte, Salto" tabindex="0"><table>
+<thead><tr><th scope="col">Começo</th><th scope="col">Janela</th><th scope="col">Letra seguinte</th><th scope="col">Salto</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><code>BANAN</code></td><td>A</td><td>4</td></tr>
+<tr><td>4</td><td><code><span class="guia-inteiro">NA CO</span></code></td><td>M</td><td>6</td></tr>
+<tr><td>10</td><td><code>BACO</code></td><td>N</td><td>1</td></tr>
+<tr><td>11</td><td><code>BACON</code></td><td>não há</td><td></td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 0, 4, 10 e 11, onde achou. São 4 paradas. A força bruta passaria por 12.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-python-escolhe-a-busca-pelo-tamanho">1. O Python escolhe a busca pelo tamanho</h3>
+<p>Quando você escreve <code>&quot;ANA&quot; in texto</code>, o Python não usa sempre o mesmo algoritmo. O código dele, em C, olha os dois tamanhos:</p>
+<ul>
+<li>se o padrão tem uma letra só, usa uma busca de uma letra;</li>
+<li>se o texto ou o padrão são curtos, usa uma mistura de Boyer-Moore com Horspool, como a deste capítulo;</li>
+<li>se os dois são longos, pode usar outro algoritmo, o Two-Way, que não tem o pior caso ruim do Horspool.</li>
+</ul>
+<p>Há ainda um caminho do meio: começa com os saltos e troca de algoritmo se aparecerem muitas coincidências parciais.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/python/cpython/blob/main/Objects/stringlib/fastsearch.h" target="_blank" rel="noopener noreferrer">fastsearch.h<span class="sr-only"> (abre em nova aba)</span></a>, no código do Python</p>
+<h3 id="usos-praticos-2-o-grep-e-rapido-porque-nao-le-tudo">2. O grep é rápido porque não lê tudo</h3>
+<p>O <code>grep</code> procura um texto dentro de arquivos. O primeiro autor da versão do GNU contou por que ela é rápida, e resumiu em duas ideias: <strong>não olhar todas as letras</strong> e fazer pouca coisa com as que olha.</p>
+<p>Para isso, usa Boyer-Moore: procura primeiro a última letra do padrão e usa uma tabela para saltar. Ele também não separa o arquivo em linhas antes de procurar. Só acha o começo e o fim da linha depois de uma ocorrência.</p>
+<p><strong>Fonte:</strong> Mike Haertel, <a href="https://lists.freebsd.org/pipermail/freebsd-current/2010-August/019310.html" target="_blank" rel="noopener noreferrer">why GNU grep is fast<span class="sr-only"> (abre em nova aba)</span></a>, de 2010</p>
+<h3 id="usos-praticos-3-o-c-ja-traz-o-horspool">3. O C++ já traz o Horspool</h3>
+<p>Desde o C++17, a biblioteca padrão tem o <code>std::boyer_moore_horspool_searcher</code>, em <code>&lt;functional&gt;</code>. Ele prepara a tabela uma vez, e o <code>std::search</code> faz a busca:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>auto lugar = std::search(texto.begin(), texto.end(),
+    std::boyer_moore_horspool_searcher(padrao.begin(), padrao.end()));</code></pre></div>
+<p>Se não achar, <code>lugar</code> é igual a <code>texto.end()</code>. Num programa de verdade, prefira o da biblioteca. O código deste capítulo é para entender como ele funciona.</p>
+<p><strong>Fonte:</strong> cppreference, <a href="https://en.cppreference.com/w/cpp/utility/functional/boyer_moore_horspool_searcher" target="_blank" rel="noopener noreferrer">std::boyer_moore_horspool_searcher<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/tries"><span>Anterior:</span> Tries</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/comprimir-e-indexar"><span>Próximo:</span> Comprimir e indexar</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

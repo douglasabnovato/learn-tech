@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O que há dentro da caixa | Arquitetura de Computadores | learnTECH</title>
+    <meta name="description" content="Cinco papéis em qualquer computador, e como escolher a caixa pelo que ela precisa fazer." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/o-que-ha-dentro-da-caixa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O que há dentro da caixa | Arquitetura de Computadores | learnTECH" />
+    <meta property="og:description" content="Cinco papéis em qualquer computador, e como escolher a caixa pelo que ela precisa fazer." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/o-que-ha-dentro-da-caixa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/arquitetura-de-computadores">Arquitetura de Computadores</a></li>
+            <li><span aria-current="page">O que há dentro da caixa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Arquitetura de Computadores: capítulo 1 de 7</p>
+        <h1>O que há dentro da caixa</h1>
+        <p class="faixa__resumo">Cinco papéis em qualquer computador, e como escolher a caixa pelo que ela precisa fazer.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-que-ha-dentro-da-caixa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-cinco-papeis-em-qualquer-tamanho">A ideia central: cinco papéis, em qualquer tamanho</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-escolher-a-caixa-do-placar">Exemplo completo: escolher a caixa do placar</a></li>
+                  <li class="guia-sumario__n3"><a href="#quantos-enderecos-cabem">Quantos endereços cabem?</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-uma-sala-a-uma-unha">De uma sala a uma unha</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-acorda-a-caixa">Quem acorda a caixa</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-comprar-ou-aproveitar">Passo a passo: comprar ou aproveitar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-faz-cada-papel">Quem faz cada papel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quatro-pecas">1. Quatro peças</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-placa-de-rede">2. A placa de rede</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-anuncio-com-tres-numeros">3. Um anúncio com três números</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-fica-e-o-que-some">O que fica e o que some</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-faltou-luz">4. Faltou luz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-sem-disco-sem-ram">5. Sem disco, sem RAM</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-cerebro">6. O cérebro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-a-conta">Fazer a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-fios-para-65-536-casas">7. Fios para 65.536 casas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-as-fotos-que-ainda-cabem">8. As fotos que ainda cabem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-sem-pressa-para-ligar">9. Sem pressa para ligar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-uma-placa-para-um-servico-so">1. Uma placa para um serviço só</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-meu-computador-roda">2. &quot;Meu computador roda?&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-orcamento-da-escola">3. O orçamento da escola</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A quadra do bairro vai ganhar um placar eletrônico. Lia e Davi receberam três ofertas: uma plaquinha de 40 reais, um computador do tamanho de um livro e um notebook usado. &quot;Qual é o melhor?&quot; é a pergunta errada. A certa é: <strong>melhor para fazer o quê?</strong></p>
+<p><strong>Para quem é.</strong> Primeira leitura: não precisa saber nada de circuito.</p>
+<h3 id="a-ideia-central-cinco-papeis-em-qualquer-tamanho">A ideia central: cinco papéis, em qualquer tamanho</h3>
+<p>Do placar ao celular, todo computador tem alguém para cada papel:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cinco papéis, em qualquer tamanho: Papel, Quem faz, No placar" tabindex="0"><table>
+<thead><tr><th scope="col">Papel</th><th scope="col">Quem faz</th><th scope="col">No placar</th></tr></thead>
+<tbody>
+<tr><td>Receber</td><td>entrada: botões, teclado, câmera, rede</td><td>o botão &quot;+1&quot; da mesa</td></tr>
+<tr><td>Fazer</td><td>processador</td><td>somar, contar o tempo</td></tr>
+<tr><td>Lembrar agora</td><td>memória principal (RAM); some sem energia</td><td>os pontos desta partida</td></tr>
+<tr><td>Guardar</td><td>disco, cartão, memória flash; fica sem energia</td><td>o programa e o resultado final</td></tr>
+<tr><td>Mostrar</td><td>saída: tela, som, rede</td><td>os números acesos</td></tr>
+</tbody></table></div>
+<p>Os papéis conversam por fios compartilhados, o <strong>barramento</strong>. Por ele passam três coisas: <strong>onde</strong> (o endereço), <strong>o quê</strong> (o dado) e <strong>a ordem</strong> (ler ou escrever).</p>
+<p>E há o <strong>programa</strong>. Ele fica na mesma memória que os dados. Por isso a caixa que hoje é placar amanhã vira relógio: troca-se o programa, e não a caixa. Essa ideia, de guardar o programa como se fosse dado, é da década de 1940 e leva o nome de John von Neumann.</p>
+<h3 id="exemplo-completo-escolher-a-caixa-do-placar">Exemplo completo: escolher a caixa do placar</h3>
+<p>Primeiro escreva o que o placar <strong>precisa</strong>. Só depois olhe as ofertas. Os números abaixo são inventados para o exemplo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const precisa = { ram: 0.001, guarda: 0.02, rede: false, ligaEm: 5 };
+const ofertas = [
+  { nome: 'plaquinha', preco: 40, ram: 0.002, guarda: 0.032, rede: false, ligaEm: 1, watts: 0.5 },
+  { nome: 'mini', preco: 450, ram: 2000, guarda: 32000, rede: true, ligaEm: 40, watts: 5 },
+  { nome: 'notebook', preco: 700, ram: 4000, guarda: 120000, rede: true, ligaEm: 70, watts: 30 },
+];
+function escolher(precisa) {
+  for (const o of ofertas) {
+    const falta = [];
+    if (o.ram &lt; precisa.ram) falta.push('memória');
+    if (o.guarda &lt; precisa.guarda) falta.push('espaço');
+    if (precisa.rede &amp;&amp; !o.rede) falta.push('rede');
+    if (o.ligaEm &gt; precisa.ligaEm) falta.push('ligar a tempo');
+    console.log(`${o.nome}: ${falta.length ? 'falta ' + falta.join(' e ') : 'serve, R$ ' + o.preco}`);
+  }
+}
+escolher(precisa);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>plaquinha: serve, R$ 40
+mini: falta ligar a tempo
+notebook: falta ligar a tempo</samp></pre>
+<p>As medidas estão em MB e em segundos. A mais fraca ganhou: ela liga em um segundo, e o placar só soma.</p>
+<p>Aí o time pede: &quot;mostra também o vídeo do gol, que vem pela rede&quot;. A pergunta mudou:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>escolher({ ram: 500, guarda: 8000, rede: true, ligaEm: 60 });</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>plaquinha: falta memória e espaço e rede
+mini: serve, R$ 450
+notebook: falta ligar a tempo</samp></pre>
+<p>Agora a plaquinha não serve, e o mini passa. <strong>Nenhuma caixa é melhor. A lista do que você precisa é que decide.</strong></p>
+<h3 id="quantos-enderecos-cabem">Quantos endereços cabem?</h3>
+<p>Cada casinha da memória guarda um byte e tem um endereço. Com 1 fio de endereço dá para chamar 2 casas. Cada fio a mais <strong>dobra</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (const fios of [10, 16, 22, 32]) console.log(`${fios} fios: ${(2 ** fios).toLocaleString('pt-BR')} endereços`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>10 fios: 1.024 endereços
+16 fios: 65.536 endereços
+22 fios: 4.194.304 endereços
+32 fios: 4.294.967.296 endereços</samp></pre>
+<p>Com 32 fios, são uns 4 bilhões de bytes. Foi um dos motivos da passagem para 64 bits: a memória disponível já não cabia na conta.</p>
+<h3 id="de-uma-sala-a-uma-unha">De uma sala a uma unha</h3>
+<p>O <strong>ENIAC</strong>, terminado em 1945, tinha <a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78" target="_blank" rel="noopener noreferrer">quase 18 mil válvulas<span class="sr-only"> (abre em nova aba)</span></a>, e uma queimava a cada um ou dois dias. Preparar uma conta nova levava dias, trocando fios e chaves. O que mudou depois foi, sobretudo, a peça que liga e desliga:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: De uma sala a uma unha: Peça, O que trouxe" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">O que trouxe</th></tr></thead>
+<tbody>
+<tr><td>válvula</td><td>ligar e desligar sem parte móvel; quente e frágil</td></tr>
+<tr><td>transistor</td><td>o mesmo, menor, mais frio e mais durável</td></tr>
+<tr><td>circuito integrado</td><td>muitos transistores na mesma pastilha</td></tr>
+<tr><td>microprocessador</td><td>o processador inteiro numa pastilha</td></tr>
+</tbody></table></div>
+<p>Os papéis da primeira tabela continuam os mesmos.</p>
+<h3 id="quem-acorda-a-caixa">Quem acorda a caixa</h3>
+<p>Ao ligar, a RAM está vazia. Um programa pequeno, gravado numa memória que não apaga, acorda primeiro: confere as peças e traz o resto. Na plaquinha, ele já entrega o comando ao placar. Num computador maior, ele chama o <strong>sistema operacional</strong>, que é assunto para uma disciplina inteira.</p>
+<h3 id="passo-a-passo-comprar-ou-aproveitar">Passo a passo: comprar ou aproveitar</h3>
+<ol>
+<li>Escreva o que a máquina vai fazer, em verbos.</li>
+<li>Para cada papel, anote o mínimo. Procure nos requisitos do programa.</li>
+<li>Risque as ofertas em que <strong>um</strong> papel falta. Sobra num não compensa falta no outro.</li>
+<li>Entre as que ficaram, compare preço, energia, barulho e conserto.</li>
+<li>Pergunte o que pode mudar em dois anos. Só então some uma folga.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escolha um aparelho da casa que não pareça computador, como o micro-ondas. Escreva quem faz cada um dos cinco papéis.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Todo computador tem alguém para cinco papéis: receber, fazer, lembrar agora, guardar e mostrar. O placar da quadra também.</p>
+<h3 id="exercicios-quem-faz-cada-papel">Quem faz cada papel</h3>
+<h4 id="exercicios-1-quatro-pecas">1. Quatro peças</h4>
+<p><strong>Enunciado.</strong> Que papel faz cada peça: microfone, alto-falante, cartão de memória e tela de toque?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Pergunte para onde o dado vai. O som entra pelo microfone e sai pelo alto-falante. O cartão fica com o dado sem energia. A tela de toque mostra a imagem e também sente o dedo.</p>
+<p><strong>Resposta:</strong> entrada; saída; guardar; e a tela de toque é <strong>entrada e saída</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-a-placa-de-rede">2. A placa de rede</h4>
+<p><strong>Enunciado.</strong> A placa de rede liga o computador aos outros. Ela é uma peça de entrada ou de saída?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Uma página que chega entra por ela. Uma mensagem enviada sai por ela. O caminho é o mesmo, nos dois sentidos.</p>
+<p><strong>Resposta:</strong> <strong>as duas</strong>: ela recebe dados e também envia.</p>
+</div></details>
+<h4 id="exercicios-3-um-anuncio-com-tres-numeros">3. Um anúncio com três números</h4>
+<p><strong>Enunciado.</strong> Um anúncio diz &quot;8 GB, 512 GB, 3 GHz&quot;. Que papel tem cada um desses números?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro é o da memória que some sem energia. O segundo é o do disco. O terceiro é o ritmo do processador, em bilhões de batidas por segundo.</p>
+<p><strong>Resposta:</strong> <strong>lembrar agora, guardar e o ritmo de fazer</strong>. O ritmo, sozinho, diz pouco sobre a velocidade.</p>
+</div></details>
+<h3 id="exercicios-o-que-fica-e-o-que-some">O que fica e o que some</h3>
+<h4 id="exercicios-4-faltou-luz">4. Faltou luz</h4>
+<p><strong>Enunciado.</strong> Faltou luz no meio da partida, e o placar apagou. O que ele perde, e o que continua lá?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Os pontos desta partida estavam na RAM, que some sem energia. O programa fica numa memória que não apaga.</p>
+<p><strong>Resposta:</strong> perde <strong>os pontos</strong>. O programa continua. Para não perder, grave os pontos a cada gol.</p>
+</div></details>
+<h4 id="exercicios-5-sem-disco-sem-ram">5. Sem disco, sem RAM</h4>
+<p><strong>Enunciado.</strong> Dá para ter um computador sem disco? E sem nenhuma memória para lembrar enquanto trabalha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O programa pode chegar pela rede ou estar gravado numa pastilha: o disco é um dos jeitos de guardar. Já uma soma de dois números precisa lembrar pelo menos os dois.</p>
+<p><strong>Resposta:</strong> <strong>sem disco, sim</strong>. Sem lugar para lembrar enquanto trabalha, não.</p>
+</div></details>
+<h4 id="exercicios-6-o-cerebro">6. O cérebro</h4>
+<p><strong>Enunciado.</strong> Muita gente diz que &quot;o processador é o cérebro do computador&quot;. O que essa comparação esconde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O processador busca uma ordem simples, faz e busca a próxima. Dentro dele cabem poucos valores de cada vez.</p>
+<p><strong>Resposta:</strong> que ele <strong>não escolhe o objetivo e lembra muito pouco</strong>. Quem decidiu foi o programa, escrito por alguém.</p>
+</div></details>
+<h3 id="exercicios-fazer-a-conta">Fazer a conta</h3>
+<h4 id="exercicios-7-fios-para-65-536-casas">7. Fios para 65.536 casas</h4>
+<p><strong>Enunciado.</strong> Quantos fios de endereço são precisos para chamar 65.536 casas de memória, uma por uma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cada fio dobra a quantidade. Com 10 fios são 1.024. Mais 6 dobras: 1.024 × 64 = 65.536.</p>
+<p><strong>Resposta:</strong> são <strong>16 fios</strong>, porque 2 elevado a 16 dá 65.536.</p>
+</div></details>
+<h4 id="exercicios-8-as-fotos-que-ainda-cabem">8. As fotos que ainda cabem</h4>
+<p><strong>Enunciado.</strong> A câmera do ginásio usa um cartão de 32 GB, e 7 GB já estão ocupados. Cada foto tem 5 MB. Quantas ainda cabem, contando 1 GB como 1.000 MB?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Sobram 32 − 7 = 25 GB, que são 25.000 MB. Divida pelo tamanho de cada foto: 25.000 ÷ 5.</p>
+<p><strong>Resposta:</strong> <strong>5.000 fotos</strong>. Primeiro tire o que já está ocupado, e só depois divida.</p>
+</div></details>
+<h4 id="exercicios-9-sem-pressa-para-ligar">9. Sem pressa para ligar</h4>
+<p><strong>Enunciado.</strong> A plaquinha custa 40 reais, o mini, 450, e o notebook, 700. Os dois últimos só perdiam por demorar a ligar. Sem essa exigência, a plaquinha ainda ganha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O mini e o notebook passam a servir. As três cumprem a lista, e então vale o critério seguinte: o preço e o gasto de energia.</p>
+<p><strong>Resposta:</strong> <strong>a plaquinha ainda ganha</strong>, por ser a mais barata. Exigência a menos nunca diminui as opções.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-uma-placa-para-um-servico-so">1. Uma placa para um serviço só</h3>
+<p>O Arduino UNO é uma plaquinha usada em projetos de escola, em sensores e em placares como o da quadra. A folha de dados mostra 2 kB de memória para trabalhar e 32 kB para guardar o programa.</p>
+<p>Perto de um celular, parece nada. Para ler dois botões e acender luzes, sobra. E ela não carrega um sistema operacional antes de começar.</p>
+<p><strong>O que fazer:</strong> antes de escolher a placa, some o que o programa precisa lembrar <strong>ao mesmo tempo</strong>. Guardar um texto longo ou uma imagem costuma ser o que estoura primeiro.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf" target="_blank" rel="noopener noreferrer">Arduino, folha de dados do UNO R3<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-meu-computador-roda">2. &quot;Meu computador roda?&quot;</h3>
+<p>A página de requisitos do Windows 11 pede um processador compatível, com dois núcleos de 1 GHz ou mais, 4 GB de memória e 64 GB de espaço, além de peças de segurança. É a lista de papéis do capítulo, com um mínimo para cada um.</p>
+<p>Basta faltar um. Um computador com muito disco e pouca memória continua fora da lista.</p>
+<p><strong>O que fazer:</strong> compare papel por papel, e não a soma. Lembre que esse é o mínimo para <strong>instalar</strong> o sistema, sem contar os programas que você vai abrir.</p>
+<p><strong>Fonte:</strong> <a href="https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements" target="_blank" rel="noopener noreferrer">Microsoft, requisitos do Windows 11<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-orcamento-da-escola">3. O orçamento da escola</h3>
+<p><strong>Exemplo nosso:</strong> uma escola pediu preço de &quot;20 computadores bons&quot;. Vieram três orçamentos que ninguém conseguia comparar: um tinha mais memória, outro, mais disco, e o terceiro era mais novo.</p>
+<p>A conversa andou quando o pedido virou lista: que programas vão abrir, quantos juntos e por quantos anos. Dois orçamentos caíram na hora, cada um por <strong>um</strong> papel que faltava.</p>
+<p><strong>O que fazer:</strong> escreva o pedido em verbos, como &quot;abrir 15 abas e uma chamada de vídeo&quot;. Só depois peça preço.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Arquitetura de Computadores do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/arquitetura-de-computadores/contar-com-dois-dedos"><span>Próximo:</span> Contar com dois dedos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

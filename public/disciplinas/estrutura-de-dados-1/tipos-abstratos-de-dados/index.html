@@ -1,0 +1,556 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tipos abstratos de dados | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Juntar dados e operações numa classe, e proteger o que fica por dentro." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/tipos-abstratos-de-dados" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Tipos abstratos de dados | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Juntar dados e operações numa classe, e proteger o que fica por dentro." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/tipos-abstratos-de-dados" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Tipos abstratos de dados</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 4 de 11</p>
+        <h1>Tipos abstratos de dados</h1>
+        <p class="faixa__resumo">Juntar dados e operações numa classe, e proteger o que fica por dentro.</p>
+        <p class="faixa__meta"><span>20 min de leitura</span> <span>17 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/tipos-abstratos-de-dados">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#introducao">Introdução</a></li>
+                  <li class="guia-sumario__n3"><a href="#dominio-de-dados">Domínio de Dados</a></li>
+                  <li class="guia-sumario__n3"><a href="#invisibilidade-encapsulamento-e-protecao">Invisibilidade, Encapsulamento e Proteção</a></li>
+                  <li class="guia-sumario__n3"><a href="#tad">TAD</a></li>
+                  <li class="guia-sumario__n3"><a href="#classes">Classes</a></li>
+                  <li class="guia-sumario__n3"><a href="#tads-com-outros-tads">TADs com outros TADs</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplos">Exemplos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-parte-1-dominios">Parte 1 · Domínios</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-dominio-ou-tad">1. Domínio ou TAD?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dias-e-etapas">2. Dias e etapas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-escolher-as-partes">3. Escolher as partes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-posicao-ja-diz-a-hora">4. A posição já diz a hora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-so-os-termos-que-existem">5. Só os termos que existem</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-parte-2-construir-tads">Parte 2 · Construir TADs</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-tad-relogio">6. TAD Relógio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-tad-termometro">7. TAD Termômetro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-qual-operacao-quebra-a-regra">8. Qual operação quebra a regra?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-tad-semaforo">9. TAD Semáforo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-recusar-avisar-ou-corrigir">10. Recusar, avisar ou corrigir?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-quantidade-decidida-na-hora">11. Quantidade decidida na hora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-tad-placar">12. TAD Placar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-dez-vezes-um-decimo">13. Dez vezes um décimo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-qual-fracao-e-maior">14. Qual fração é maior?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-multiplicar-polinomios">15. Multiplicar polinômios</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-tad-conjunto-de-letras">16. TAD Conjunto de letras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-17-que-teste-pega-cada-erro">17. Que teste pega cada erro?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-os-textos-do-python-mudaram-por-dentro">1. Os textos do Python mudaram por dentro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-colisao-em-jogos">2. Colisão em jogos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-sonda-que-misturou-unidades">3. A sonda que misturou unidades</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um tipo de dados junta valores possíveis e operações sobre eles.</li>
+<li>Num TAD, quem usa conhece <strong>o que</strong> cada operação faz, mas não <strong>como</strong>.</li>
+<li>Os dados ficam privados. Só as operações mexem neles, e por isso eles nunca ficam num estado impossível.</li>
+<li>O que está por dentro pode mudar sem quebrar quem usa.</li>
+</ul>
+<h3 id="introducao">Introdução</h3>
+<p>Você usa TADs todo dia sem notar. O tipo <code>int</code> é um bom exemplo: dá para somar e comparar sem saber como os bits estão arrumados. O capítulo mostra como criar tipos seus com essa mesma qualidade: um ponto, um círculo, uma fração.</p>
+<h4 id="abstracao">Abstração</h4>
+<p>Abstrair é deixar detalhes de lado para pensar numa coisa de cada vez.</p>
+<p>Uma forma prática é o <strong>refinamento sucessivo</strong>: escrever primeiro o plano em português e depois detalhar cada parte. Para saber quanta tinta comprar, por exemplo:</p>
+<ol>
+<li>medir a parede, descontar as janelas, calcular os litros;</li>
+<li>&quot;descontar as janelas&quot; vira: para cada janela, subtrair largura × altura;</li>
+<li>só então vem o código.</li>
+</ol>
+<p>O TAD aplica essa ideia aos <strong>dados</strong>. O programa fala em paredes e janelas, e não em vetores de números.</p>
+<h3 id="dominio-de-dados">Domínio de Dados</h3>
+<p>Domínio é o conjunto de valores que um tipo aceita. Ele diz <strong>quais</strong> valores existem, mas não o que fazer com eles.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Domínio de Dados: Domínio, Como se cria em C++, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Domínio</th><th scope="col">Como se cria em C++</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>simples, já pronto</td><td>tipo da linguagem</td><td><code>int</code>, <code>char</code>, <code>bool</code>, <code>double</code></td></tr>
+<tr><td>simples, definido por você</td><td><code>enum class</code></td><td>os meses do ano</td></tr>
+<tr><td>estruturado, com partes iguais</td><td>vetor</td><td>as 12 médias mensais de chuva</td></tr>
+<tr><td>estruturado, com partes diferentes</td><td><code>struct</code></td><td>um endereço, com rua e número</td></tr>
+</tbody></table></div>
+<p>O <code>enum class</code> evita números soltos no código. <code>Mes::Marco</code> diz mais que <code>3</code>, e o compilador recusa um mês numa função que espera uma estação.</p>
+<p>O C++ não tem uma forma direta de restringir um domínio, como &quot;números maiores que zero&quot;. É um dos trabalhos que o TAD faz.</p>
+<h3 id="invisibilidade-encapsulamento-e-protecao">Invisibilidade, Encapsulamento e Proteção</h3>
+<p>São as três qualidades de um TAD:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Invisibilidade, Encapsulamento e Proteção: Qualidade, O que garante, Em C++" tabindex="0"><table>
+<thead><tr><th scope="col">Qualidade</th><th scope="col">O que garante</th><th scope="col">Em C++</th></tr></thead>
+<tbody>
+<tr><td><strong>invisibilidade</strong></td><td>quem usa não vê como os dados estão guardados</td><td><code>private:</code></td></tr>
+<tr><td><strong>proteção</strong></td><td>só as operações do tipo mudam os dados</td><td><code>private:</code> e operações que conferem o pedido</td></tr>
+<tr><td><strong>encapsulamento</strong></td><td>dados e operações ficam na mesma unidade</td><td><code>class</code></td></tr>
+</tbody></table></div>
+<p>Veja a diferença num círculo com o raio aberto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>circulo.raio = -5;        // struct aberta: aceita
+circulo.mudarRaio(-5);    // TAD: recusa</code></pre></div>
+<p>Com a struct, a área ainda parece certa, porque o quadrado esconde o sinal. O perímetro sai negativo. O defeito aparece longe da linha que o causou, e é isso que o torna caro de achar.</p>
+<p>A <a href="/laboratorio/tipos-abstratos-de-dados">demonstração</a> mostra os dois casos lado a lado com os dados guardados.</p>
+<h3 id="tad">TAD</h3>
+<p><strong>TAD = domínio + operações</strong>, com as três qualidades acima.</p>
+<p>O programa fica dividido em duas partes:</p>
+<ul>
+<li>o <strong>programa abstrato</strong>, que usa o tipo. É quem chama <code>c.area()</code>;</li>
+<li>o <strong>módulo de implementação</strong>, que sabe como os dados estão guardados.</li>
+</ul>
+<p>Em C++, isso costuma virar três arquivos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: TAD: Arquivo, O que tem, Quem precisa ler" tabindex="0"><table>
+<thead><tr><th scope="col">Arquivo</th><th scope="col">O que tem</th><th scope="col">Quem precisa ler</th></tr></thead>
+<tbody>
+<tr><td><code>Circulo.h</code></td><td>a classe, com as operações públicas</td><td>quem usa e quem implementa</td></tr>
+<tr><td><code>Circulo.cpp</code></td><td>o corpo das operações</td><td>quem implementa</td></tr>
+<tr><td><code>main.cpp</code></td><td>o programa que usa o tipo</td><td>quem usa</td></tr>
+</tbody></table></div>
+<p>Um detalhe honesto: os campos privados aparecem no <code>.h</code>. Quem usa consegue lê-los com os olhos, mas o compilador não deixa o programa usá-los.</p>
+<h4 id="a-regra-que-nunca-quebra">A regra que nunca quebra</h4>
+<p>Todo TAD bem feito tem uma frase que é verdadeira depois de cada operação. O nome técnico é <strong>invariante</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A regra que nunca quebra: TAD, Invariante" tabindex="0"><table>
+<thead><tr><th scope="col">TAD</th><th scope="col">Invariante</th></tr></thead>
+<tbody>
+<tr><td>Círculo</td><td>o raio é maior que zero</td></tr>
+<tr><td>Triângulo</td><td>os três pontos não estão na mesma reta</td></tr>
+<tr><td>Racional</td><td>a fração está reduzida, com denominador positivo</td></tr>
+<tr><td>Matriz esparsa (capítulo 5)</td><td>as triplas estão em ordem, e nenhuma guarda zero</td></tr>
+</tbody></table></div>
+<p>Escrever essa frase antes do código ajuda a decidir o que o construtor confere e o que cada operação precisa manter.</p>
+<h3 id="classes">Classes</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Circulo {
+public:
+    Circulo(const Ponto2D&amp; centro, double raio);
+    double area() const;
+    void mudarRaio(double raio);
+private:
+    Ponto2D pontoCentral;
+    double medidaRaio;
+};</code></pre></div>
+<ul>
+<li><code>public:</code> é o que o programa pode chamar.</li>
+<li><code>private:</code> é o que só a própria classe toca.</li>
+<li><code>const</code> depois da operação promete que ela não muda o objeto.</li>
+<li><code>Circulo::area</code> no <code>.cpp</code> diz a que classe a operação pertence.</li>
+</ul>
+<h4 id="construtor-e-destrutor">Construtor e destrutor</h4>
+<p>O <strong>construtor</strong> tem o nome da classe e roda quando o objeto nasce. Ele entrega um objeto que já respeita o invariante. Se o pedido for impossível, recusa, e o objeto não chega a existir.</p>
+<p>O <strong>destrutor</strong>, <code>~Circulo()</code>, roda quando o objeto acaba. Ele só tem trabalho quando a classe guarda algo que precisa ser devolvido, como um bloco criado com <code>new</code>.</p>
+<p>Uma classe pode ter vários construtores, com parâmetros diferentes.</p>
+<h4 id="consultar-e-alterar">Consultar e alterar</h4>
+<p>É comum dar nomes como <code>getRaio</code> e <code>setRaio</code>. O nome é estilo. O que importa é o que a operação confere.</p>
+<p>Criar um par desses para cada campo, sem pensar, desfaz a proteção. Pergunte antes: quem usa o tipo precisa mesmo mudar isso?</p>
+<h3 id="tads-com-outros-tads">TADs com outros TADs</h3>
+<p>Um círculo tem um centro, e o centro é um ponto. O TAD Círculo usa o TAD Ponto como peça e não repete a conta da distância.</p>
+<p>Há duas formas de guardar a peça:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: TADs com outros TADs: Forma, Ao copiar o círculo, Destrutor" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">Ao copiar o círculo</th><th scope="col">Destrutor</th></tr></thead>
+<tbody>
+<tr><td>o ponto dentro do círculo</td><td>copia o ponto</td><td>não precisa</td></tr>
+<tr><td>um ponteiro para um ponto criado com <code>new</code></td><td>copia <strong>só o endereço</strong></td><td>precisa de <code>delete</code></td></tr>
+</tbody></table></div>
+<p>A segunda forma tem uma armadilha. Depois de <code>Circulo b = a;</code>, os dois dividem o mesmo centro: mover <code>b</code> move <code>a</code>. No fim, os dois destrutores devolvem o mesmo ponto, que é o erro da dupla devolução do <a href="/disciplinas/estrutura-de-dados-1/ponteiros">capítulo 3</a>.</p>
+<p><strong>A regra dos três:</strong> se a classe precisa de um destrutor próprio, provavelmente também precisa definir a cópia e a atribuição. A saída mais simples é a primeira forma, que não precisa de nenhum dos três.</p>
+<h3 id="exemplos">Exemplos</h3>
+<h4 id="tad-ponto">TAD Ponto</h4>
+<p>Duas coordenadas e a distância até outro ponto, pelo teorema de Pitágoras. Do ponto (1, 4) ao ponto (7, 4), a distância é 6.</p>
+<h4 id="tad-racional">TAD Racional</h4>
+<p>Frações iguais podem ser escritas de muitas formas: 1/2, 2/4, −3/−6. Se o TAD guardar sempre a forma reduzida, com denominador positivo, cada número tem <strong>uma</strong> representação. Comparar duas frações vira comparar dois pares de inteiros.</p>
+<h4 id="tad-vetor">TAD Vetor</h4>
+<p>Um vetor com limites escolhidos por quem usa, como de −10 a 45, está no <a href="/disciplinas/estrutura-de-dados-1/matriz-esparsa">capítulo 5</a>.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre domínio e TAD?</li>
+<li>O TAD Círculo trocou o raio pelo diâmetro nos campos privados. O que muda no programa que usa o círculo?</li>
+<li>Uma classe guarda um ponteiro criado com <code>new</code> e tem destrutor. O que falta conferir?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O domínio são só os valores. O TAD junta os valores e as operações e protege os dados.</li>
+<li>Nada no código dele. Em C++, é preciso compilar de novo, porque os campos ficam no <code>.h</code>.</li>
+<li>A cópia e a atribuição. Sem elas, dois objetos dividem o mesmo bloco, e ele é devolvido duas vezes.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-parte-1-dominios">Parte 1 · Domínios</h3>
+<h4 id="exercicios-1-dominio-ou-tad">1. Domínio ou TAD?</h4>
+<p><strong>Enunciado.</strong> Diga se cada item é só um domínio ou já é um TAD: a) as notas de 0 a 10, de meio em meio ponto; b) a senha de um balcão, com as operações &quot;chamar a próxima&quot; e &quot;ver a atual&quot;; c) os tamanhos P, M e G.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta: domínio, TAD, domínio.</strong> O domínio é o conjunto de valores. O TAD é o domínio <strong>mais</strong> as operações, com os dados protegidos. A senha do balcão só muda pela operação, e ninguém consegue pular um número.</p>
+</div></details>
+<h4 id="exercicios-2-dias-e-etapas">2. Dias e etapas</h4>
+<p><strong>Enunciado.</strong> Defina, por enumeração, os domínios dos dias da semana e das etapas de uma entrega.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta em C++:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>enum class Dia { Domingo = 1, Segunda, Terca, Quarta, Quinta, Sexta, Sabado };
+enum class Etapa { Recebida, EmPreparo, ACaminho, Entregue };</code></pre></div>
+<p><strong>Por que <code>= 1</code>.</strong> Sem ele, domingo valeria 0. Com ele, segunda vale 2 e terça vale 3, como no nome.</p>
+<p><strong>Por que <code>enum class</code>, e não só <code>enum</code>.</strong> Com <code>enum</code>, um dia vira inteiro sem aviso, e daria para somar sábado com uma etapa.</p>
+</div></details>
+<h4 id="exercicios-3-escolher-as-partes">3. Escolher as partes</h4>
+<p><strong>Enunciado.</strong> Defina domínios para um retângulo, um livro, um produto à venda, um remédio, uma música e um ingresso de cinema.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta em C++:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>struct Retangulo { Ponto2D canto; double largura, altura; };
+struct Livro     { std::string isbn, titulo; int paginas; };
+struct Produto   { std::string codigoDeBarras; long long precoCentavos; };
+struct Remedio   { std::string nome; double doseMg; int intervaloHoras; };
+struct Musica    { std::string titulo; int duracaoSegundos; };
+struct Ingresso  { std::string sessao; char fila; int poltrona; bool meia; };</code></pre></div>
+<p><strong>O raciocínio por trás das escolhas.</strong></p>
+<ul>
+<li>O código de barras é <strong>texto</strong>: ninguém soma códigos, e um zero à esquerda importa.</li>
+<li>O preço está em <strong>centavos</strong>, num inteiro. Em <code>float</code>, 0,10 não tem representação exata, e os erros se acumulam.</li>
+<li>A unidade faz parte do domínio. Por isso ela aparece no nome: <code>doseMg</code>.</li>
+</ul>
+<p><strong>O que uma struct não faz.</strong> Ela aceita um retângulo de largura −2 e uma música de 0 segundo. Para recusar, é preciso um TAD.</p>
+</div></details>
+<h4 id="exercicios-4-a-posicao-ja-diz-a-hora">4. A posição já diz a hora</h4>
+<p><strong>Enunciado.</strong> Um posto de saúde quer saber quantas pessoas atendeu em cada hora do dia, das 0h às 23h. Defina um domínio que guarde isso sem anotar a hora. Num dia com 3 pessoas às 8h e 5 às 9h, quantas posições têm valor diferente de zero?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta em C++:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>using AtendimentosPorHora = std::array&lt;int, 24&gt;;  // a posição é a hora</code></pre></div>
+<p><strong>Resolução.</strong> A posição guarda o significado: a 8 vale 3, e a 9 vale 5. São <strong>2</strong> posições com valor, e as outras 22 são zero. Os zeros precisam estar lá. Sem eles, o 3 mudaria de lugar e passaria a ser de outra hora.</p>
+<p><strong>A mesma ideia num polinômio.</strong> A posição pode ser o expoente: x⁴ − 3x² + 6 vira {6, 0, −3, 0, 1}.</p>
+<p><strong>Custo.</strong> Para x¹⁰⁰⁰ + 1, seriam 1.001 posições com 2 valores úteis. O próximo exercício resolve isso.</p>
+</div></details>
+<h4 id="exercicios-5-so-os-termos-que-existem">5. Só os termos que existem</h4>
+<p><strong>Enunciado.</strong> Defina um domínio que guarde x¹⁰⁰⁰ + 1 sem reservar lugar para os zeros. A partir de quantos termos ele deixa de valer a pena?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta em C++:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>struct Termo { double coeficiente; int expoente; };
+using PolinomioCurto = std::vector&lt;Termo&gt;;   // em ordem decrescente de expoente</code></pre></div>
+<p><strong>Resolução.</strong> O expoente deixa de ser a posição e passa a ser um campo. O exemplo vira {1, 1000} e {1, 0}.</p>
+<p><strong>Quanto ocupa.</strong> Um <code>double</code> tem 8 bytes, e um <code>int</code>, 4. O compilador costuma completar o <code>Termo</code> até 16.</p>
+<ul>
+<li><strong>Vetor com uma posição por expoente:</strong> 1.001 · 8 = 8.008 bytes.</li>
+<li><strong>Só os termos:</strong> 2 · 16 = <strong>32</strong> bytes.</li>
+</ul>
+<p><strong>O limite.</strong> Cada termo custa o dobro de uma posição. Num polinômio de grau 10, o vetor tem 11 posições e ocupa 88 bytes. Com 5 termos, a forma curta ocupa 80 e ainda ganha. Com 6, ocupa 96 e perde.</p>
+<p><strong>O que o domínio não garante.</strong> Nada impede dois termos com o mesmo expoente, ou um coeficiente zero. Isso é trabalho para um TAD.</p>
+</div></details>
+<h3 id="exercicios-parte-2-construir-tads">Parte 2 · Construir TADs</h3>
+<h4 id="exercicios-6-tad-relogio">6. TAD Relógio</h4>
+<p><strong>Enunciado.</strong> Crie um TAD para a hora do dia, que saiba avançar e voltar alguns minutos. Às 23:50, avançar 25 minutos dá 00:15.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Dado privado:</strong> um número só, os minutos desde a meia-noite.</li>
+<li><strong>Invariante:</strong> ele vai de 0 a 1.439. Um dia tem 24 · 60 = 1.440 minutos.</li>
+<li><strong>Consultas:</strong> a hora é a divisão inteira por 60, e o minuto é o resto.</li>
+<li><strong>Avançar:</strong> some e traga o resultado de volta para o intervalo.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>void Relogio::avancar(int minutos) {
+    total = ((total + minutos) % 1440 + 1440) % 1440;
+}</code></pre></div>
+<p><strong>Por que dois restos?</strong> Em C++, o <code>%</code> mantém o sinal do primeiro número. De 00:10, voltar 30 minutos dá −20, e −20 % 1440 continua −20. Somar 1.440 leva a 1.420, que é <strong>23:40</strong>. O segundo resto cuida dos casos em que a conta já era positiva.</p>
+<p><strong>Por que não guardar hora e minuto?</strong> Funciona, mas cada operação teria de cuidar do &quot;vai um&quot; entre os dois campos.</p>
+</div></details>
+<h4 id="exercicios-7-tad-termometro">7. TAD Termômetro</h4>
+<p><strong>Enunciado.</strong> Um aparelho mede a temperatura o dia todo. Crie um TAD que informe a menor, a maior e a média, <strong>sem guardar</strong> as medidas.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Dados privados:</strong> a quantidade, a soma, a menor e a maior.</li>
+<li><strong>Registrar:</strong> some 1 à quantidade e o valor à soma. Atualize a menor e a maior, se for o caso.</li>
+<li><strong>A primeira medida</strong> é a menor e a maior ao mesmo tempo. Começar a maior em 0 daria erro num dia em que só faz frio abaixo de zero.</li>
+<li><strong>Sem nenhuma medida,</strong> as três consultas recusam. Não existe média de nada.</li>
+</ol>
+<p><strong>Exemplo.</strong> Com 21, 18,5, 24 e 19,5: menor 18,5, maior 24 e média 83 / 4 = <strong>20,75</strong>.</p>
+<p><strong>Invariante:</strong> menor ≤ média ≤ maior.</p>
+<p><strong>O preço.</strong> A memória é a mesma para 4 ou 4 milhões de medidas. Em troca, há perguntas sem resposta: qual foi a medida das 15 h, qual é a do meio, como desfazer a última. A escolha dos dados decide quais operações são possíveis.</p>
+</div></details>
+<h4 id="exercicios-8-qual-operacao-quebra-a-regra">8. Qual operação quebra a regra?</h4>
+<p><strong>Enunciado.</strong> O TAD Intervalo guarda <code>inicio</code> e <code>fim</code>, e a regra é <code>inicio ≤ fim</code>. O construtor confere isso. Quais destas operações podem quebrar a regra?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void deslocar(int d)    { inicio += d; fim += d; }
+void encolher(int d)    { inicio += d; fim -= d; }
+void mudarInicio(int x) { inicio = x; }
+int  tamanho() const    { return fim - inicio; }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Tente quebrar cada uma, a partir de [2, 8]:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Qual operação quebra a regra?: Operação, Resultado, A regra vale?" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Resultado</th><th scope="col">A regra vale?</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">deslocar(-10)</span></code></td><td>[−8, −2]</td><td>sempre: a distância não muda</td></tr>
+<tr><td><code>encolher(3)</code></td><td>[5, 5]</td><td>sim</td></tr>
+<tr><td><code>encolher(4)</code></td><td>[6, 4]</td><td><strong>não</strong></td></tr>
+<tr><td><code>mudarInicio(9)</code></td><td>[9, 8]</td><td><strong>não</strong></td></tr>
+<tr><td><code>tamanho()</code></td><td>6</td><td>sempre: não muda nada</td></tr>
+</tbody></table></div>
+<p><strong>Conserto.</strong> <code>encolher</code> deve recusar quando 2d passa do tamanho. <code>mudarInicio</code> deve recusar um valor maior que o fim.</p>
+<p><strong>E um d negativo em <code>encolher</code>?</strong> O intervalo cresce, e a regra continua valendo. Se isso não fizer sentido para quem usa, a operação também pode recusar.</p>
+<p><strong>Resposta:</strong> <code>encolher</code> e <code>mudarInicio</code>. Conferir só no construtor não basta.</p>
+</div></details>
+<h4 id="exercicios-9-tad-semaforo">9. TAD Semáforo</h4>
+<p><strong>Enunciado.</strong> Um semáforo passa por verde, amarelo e vermelho, e volta ao verde. Crie um TAD em que não seja possível pular uma cor.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Domínio:</strong> <code>enum class Cor { Verde, Amarelo, Vermelho };</code></li>
+<li><strong>Dado privado:</strong> a cor atual. O construtor começa no vermelho, por segurança.</li>
+<li><strong>Operações:</strong> <code>cor()</code>, que consulta, e <code>avancar()</code>, que vai para a próxima. <strong>Não</strong> há <code>mudarCor(cor)</code>.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>void Semaforo::avancar() {
+    switch (atual) {
+        case Cor::Verde:    atual = Cor::Amarelo;  break;
+        case Cor::Amarelo:  atual = Cor::Vermelho; break;
+        case Cor::Vermelho: atual = Cor::Verde;    break;
+    }
+}</code></pre></div>
+<p><strong>Exemplo.</strong> Do vermelho, 100 avanços dão 33 voltas completas e mais 1: <strong>verde</strong>.</p>
+<p><strong>Uma consulta a mais.</strong> O verde dura 30 s, o amarelo 5 e o vermelho 25: uma volta de 60 s. Se o verde começou no segundo 0, que cor está acesa no segundo 1.000? O resto de 1.000 por 60 é 40, e o vermelho vai do 35 ao 59: <strong>vermelho</strong>.</p>
+<p><strong>A lição.</strong> O que protege o semáforo é a operação que <strong>não</strong> existe.</p>
+</div></details>
+<h4 id="exercicios-10-recusar-avisar-ou-corrigir">10. Recusar, avisar ou corrigir?</h4>
+<p><strong>Enunciado.</strong> Quem usa um TAD faz um pedido impossível. Escolha uma resposta para cada caso: (a) pôr o volume em 15, numa escala de 0 a 10; (b) incluir uma música numa lista de reprodução cheia; (c) criar uma data com o mês 13.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Há três respostas comuns:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Recusar, avisar ou corrigir?: Caso, Resposta, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Caso</th><th scope="col">Resposta</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td>(a) volume 15</td><td><strong>corrigir</strong> para 10</td><td>quem girou o botão até o fim queria o máximo</td></tr>
+<tr><td>(b) lista cheia</td><td><strong>avisar</strong>, devolvendo <code>false</code></td><td>é uma situação esperada, e o programa decide o que mostrar</td></tr>
+<tr><td>(c) mês 13</td><td><strong>recusar</strong>, com uma exceção</td><td>não há data parecida que sirva, e o objeto não pode nascer errado</td></tr>
+</tbody></table></div>
+<p><strong>Exemplo do volume.</strong> Começando em 7: +5 vai para 10, e −20 vai para 0. Mais 3 dá <strong>3</strong>, e não −5: o TAD não lembra o quanto passou do limite.</p>
+<p><strong>Corrigir tem um risco.</strong> Trocar o mês 13 por 12 esconderia um erro de quem chamou, e ele apareceria longe dali.</p>
+<p><strong>Regra comum às três:</strong> o estado continua válido depois do pedido, e a escolha está escrita no <code>.h</code>.</p>
+</div></details>
+<h4 id="exercicios-11-quantidade-decidida-na-hora">11. Quantidade decidida na hora</h4>
+<p><strong>Enunciado.</strong> Num jardim, cada regador molha um círculo. O programa pergunta quantos regadores haverá, reserva o espaço e só depois lê cada círculo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta em C++:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int n = 0;
+if (!(std::cin &gt;&gt; n) || n &lt; 0) return 1;
+std::vector&lt;Circulo&gt; regadores;
+regadores.reserve(n);                     // reserva o espaço sem criar círculos
+// a cada leitura: regadores.emplace_back(Ponto2D(x, y), raio);</code></pre></div>
+<p><strong>Resolução.</strong> Com <code>new Circulo[n]</code>, o C++ exigiria um construtor sem parâmetros, e seria preciso inventar um círculo padrão. O <code>reserve</code> separa <strong>reservar</strong> de <strong>criar</strong>.</p>
+</div></details>
+<h4 id="exercicios-12-tad-placar">12. TAD Placar</h4>
+<p><strong>Enunciado.</strong> Num set de vôlei, ganha quem chega a pelo menos 25 pontos com 2 de vantagem. Crie um TAD que conte os pontos e saiba quando o set acabou.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Dados privados:</strong> os pontos dos dois times.</li>
+<li><strong><code>acabou()</code>:</strong> o maior é pelo menos 25 <strong>e</strong> a diferença é pelo menos 2.</li>
+<li><strong><code>ponto(time)</code>:</strong> se o set acabou, recusa. Se não, soma 1.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 12. TAD Placar: Placar, Acabou?" tabindex="0"><table>
+<thead><tr><th scope="col">Placar</th><th scope="col">Acabou?</th></tr></thead>
+<tbody>
+<tr><td>25 a 23</td><td>sim</td></tr>
+<tr><td>25 a 24</td><td>não: falta a vantagem</td></tr>
+<tr><td>26 a 24</td><td>sim</td></tr>
+<tr><td>24 a 10</td><td>não: falta chegar a 25</td></tr>
+</tbody></table></div>
+<p><strong>Por que não guardar um campo <code>acabou</code>?</strong> Ele pode ser calculado a partir dos pontos. Guardado, seria mais uma coisa para manter certa em toda operação.</p>
+<p><strong>Invariante.</strong> Depois de 25 a 24, só há dois próximos placares: 26 a 24, que acaba, e 25 a 25. Por isso, quando um time passa de 25, a diferença nunca é maior que 2. Um 30 a 12 é impossível neste TAD.</p>
+</div></details>
+<h4 id="exercicios-13-dez-vezes-um-decimo">13. Dez vezes um décimo</h4>
+<p><strong>Enunciado.</strong> Some 1/10 dez vezes, uma vez com <code>double</code> e outra com a classe <code>Racional</code>. Os dois resultados são iguais a 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>Com <code>double</code>:</strong> 0,1 não tem forma exata em binário. A soma dá 0,9999999999999999, e <code>soma == 1.0</code> responde <strong>não</strong>.</li>
+<li><strong>Com <code>Racional</code>:</strong> cada soma é exata, e o construtor reduz a fração:</li>
+</ul>
+<p>1/10, 1/5, 3/10, 2/5, 1/2, 3/5, 7/10, 4/5, 9/10, <strong>1</strong></p>
+<p>Comparar com <code>Racional(1, 1)</code> responde <strong>sim</strong>.</p>
+<p><strong>Quando usar cada um?</strong> Uma medida, como a altura de alguém, já tem erro, e o <code>double</code> serve. Uma conta que precisa fechar, como dividir uma herança em terços, pede a fração exata.</p>
+<p><strong>O preço.</strong> Cada soma de frações faz três multiplicações, uma soma e a redução. E os números crescem: somar 1/2, 1/3, 1/5, 1/7 e 1/11 já dá denominador 2.310.</p>
+</div></details>
+<h4 id="exercicios-14-qual-fracao-e-maior">14. Qual fração é maior?</h4>
+<p><strong>Enunciado.</strong> Acrescente ao TAD Racional a operação <code>menor</code>, sem usar divisão.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Para comparar a/b com c/d, multiplique os dois lados por b · d:</p>
+<p>a/b &lt; c/d quando <strong>a · d &lt; c · b</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>bool Racional::menor(const Racional&amp; r) const { return num * r.den &lt; r.num * den; }</code></pre></div>
+<p><strong>Exemplo.</strong> 3/7 e 2/5: 3 · 5 = 15, e 2 · 7 = 14. Como 15 não é menor que 14, 3/7 é a maior.</p>
+<p><strong>Onde o invariante trabalha.</strong> Multiplicar por um número negativo inverte a comparação. Sem a regra do denominador positivo, compare 1/−2 com 1/3: 1 · 3 &lt; 1 · (−2) é falso, e a função diria que −1/2 não é menor que 1/3. Com a regra, a fração vira −1/2, e −3 &lt; 2 é verdadeiro.</p>
+<p><strong>Resposta:</strong> uma linha, sem nenhum <code>if</code>. Quem garante isso é o construtor.</p>
+</div></details>
+<h4 id="exercicios-15-multiplicar-polinomios">15. Multiplicar polinômios</h4>
+<p><strong>Enunciado.</strong> O TAD Polinômio soma e subtrai. Acrescente a multiplicação, usando só o que ele já tem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> Cada termo de um multiplica cada termo do outro. O monômio já sabe multiplicar, e <code>somar</code> já junta os termos iguais:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Polinomio vezes(const Polinomio&amp; p, const Polinomio&amp; q) {
+    Polinomio r;
+    for (const Monomio&amp; a : p.termos())
+        for (const Monomio&amp; b : q.termos())
+            r.somar(a.vezes(b));
+    return r;
+}</code></pre></div>
+<p><strong>Exemplo.</strong> (x + 2) · (x − 2):</p>
+<ul>
+<li>os quatro produtos são x², −2x, 2x e −4;</li>
+<li>−2x e 2x se cancelam, e <code>somar</code> tira o termo;</li>
+<li>resultado: <strong>x² − 4</strong>.</li>
+</ul>
+<p><strong>Outro.</strong> (x + y) · (x + y) = x² + xy + yx + y² = <strong>x² + 2xy + y²</strong>. Os termos xy e yx têm os mesmos expoentes e se juntam.</p>
+<p><strong>Quantos termos?</strong> No máximo n · m. Pode haver menos, como nos dois exemplos.</p>
+<p><strong>A lição.</strong> A função fica <strong>fora</strong> da classe e só usa operações públicas. Ela não tem como quebrar o invariante.</p>
+</div></details>
+<h4 id="exercicios-16-tad-conjunto-de-letras">16. TAD Conjunto de letras</h4>
+<p><strong>Enunciado.</strong> Crie um TAD para um conjunto de letras minúsculas, sem acento, com inserir, consultar, contar e unir. &quot;banana&quot; tem o conjunto {a, b, n}.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resolução.</strong> Um conjunto não tem ordem nem repetição. Basta saber, de cada letra, se ela está ou não.</p>
+<ol>
+<li><strong>Dado privado:</strong> 26 respostas &quot;sim&quot; ou &quot;não&quot;. Elas cabem nos bits de um inteiro de 32: o bit 0 é o a, o bit 1 é o b, e assim até o z.</li>
+<li><strong>Inserir:</strong> ligue o bit da letra. Se já estava ligado, nada muda, e a repetição se resolve sozinha.</li>
+<li><strong>Consultar:</strong> olhe o bit.</li>
+<li><strong>Unir:</strong> junte os bits dos dois, com <code>|</code>.</li>
+<li><strong>Recusar</strong> o que não for de a até z.</li>
+</ol>
+<p><strong>Exemplo.</strong> Em &quot;banana&quot;, os bits são 0, 1 e 13: 1 + 2 + 8.192 = <strong>8.195</strong>. &quot;cabana&quot; tem {a, b, c, n}. A união das duas tem 4 letras, as mesmas de &quot;cabana&quot;.</p>
+<p><strong>Quem usa não vê os bits.</strong> Trocar o inteiro por um vetor de 26 <code>bool</code> não mudaria nenhum programa. Se um dia entrarem letras com acento, essa troca será necessária, e só o TAD muda.</p>
+</div></details>
+<h4 id="exercicios-17-que-teste-pega-cada-erro">17. Que teste pega cada erro?</h4>
+<p><strong>Enunciado.</strong> Três pessoas escreveram a operação <code>avancar</code> do TAD Relógio (exercício 6), e as três erraram. Quais destes testes mostram cada erro?</p>
+<ul>
+<li><strong>Versão 1:</strong> <code>total = total + minutos;</code></li>
+<li><strong>Versão 2:</strong> <code>total = (total + minutos) % 1440;</code></li>
+<li><strong>Versão 3:</strong> soma e, se passou de 1.439, tira 1.440 <strong>uma vez</strong>. Se ficou negativo, soma 1.440 uma vez.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 17</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 17. Que teste pega cada erro?: Teste, Certo, Versão 1, Versão 2, Versão 3" tabindex="0"><table>
+<thead><tr><th scope="col">Teste</th><th scope="col">Certo</th><th scope="col">Versão 1</th><th scope="col">Versão 2</th><th scope="col">Versão 3</th></tr></thead>
+<tbody>
+<tr><td>10:00 mais 30 minutos</td><td>10:30</td><td>passa</td><td>passa</td><td>passa</td></tr>
+<tr><td>23:50 mais 25 minutos</td><td>00:15</td><td><strong>falha</strong></td><td>passa</td><td>passa</td></tr>
+<tr><td>00:10 menos 30 minutos</td><td>23:40</td><td><strong>falha</strong></td><td><strong>falha</strong></td><td>passa</td></tr>
+<tr><td>12:00 mais 3.000 minutos</td><td>14:00</td><td><strong>falha</strong></td><td>passa</td><td><strong>falha</strong></td></tr>
+</tbody></table></div>
+<p>O último: 720 + 3.000 = 3.720. Tirando 1.440 duas vezes, sobram 840 minutos, que são 14 horas. A versão 3 tira uma vez só e fica com 2.280, fora do dia.</p>
+<p><strong>A lição.</strong> O primeiro teste não pega nenhum erro. Os bons testes ficam nas <strong>bordas</strong> do invariante: passar do fim, passar do começo e dar mais de uma volta.</p>
+<p><strong>Resposta:</strong> o segundo pega a 1, o terceiro pega a 1 e a 2, e o quarto pega a 1 e a 3. É preciso ter o terceiro e o quarto.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-os-textos-do-python-mudaram-por-dentro">1. Os textos do Python mudaram por dentro</h3>
+<p>Na versão 3.3, o Python trocou a forma de guardar textos. Antes, cada caractere ocupava sempre o mesmo espaço. Depois, passou a ocupar <strong>1, 2 ou 4 bytes</strong>, conforme o maior código de caractere que aparece no texto. Um texto só com letras sem acento usa 1 byte por letra.</p>
+<p>Um dos motivos foi a memória. O outro foi tratar melhor os caracteres raros, como os emojis, em alguns sistemas. Num teste com o Django citado na proposta, o espaço dos textos caiu de 6,4 milhões para 2,2 milhões de bytes, em comparação com a configuração mais larga.</p>
+<p>É a cena &quot;Trocar o que há dentro sem mexer fora&quot; da <a href="/laboratorio/tipos-abstratos-de-dados">demonstração</a>. As regras de adaptação da proposta falam só de extensões escritas em C, que olhavam a parte de dentro. É esse o custo de furar a invisibilidade.</p>
+<p><strong>Fonte:</strong> <a href="https://peps.python.org/pep-0393/" target="_blank" rel="noopener noreferrer">PEP 393, Flexible String Representation<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-colisao-em-jogos">2. Colisão em jogos</h3>
+<p>Muitos jogos cercam os personagens com um círculo invisível. Para saber se dois se tocaram, o teste mede a distância entre os centros e compara com a <strong>soma dos raios</strong>. Se for menor, houve colisão.</p>
+<p>São as peças deste capítulo: o TAD Ponto calcula a distância, e o TAD Círculo guarda o centro e o raio.</p>
+<p>A documentação da MDN traz um cuidado parecido com o do nosso invariante. No exemplo dela, a posição guardada é a do canto de cima à esquerda, e é preciso somar o raio para achar o centro. Num TAD, essa conta ficaria num lugar só.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection" target="_blank" rel="noopener noreferrer">MDN, 2D collision detection<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-sonda-que-misturou-unidades">3. A sonda que misturou unidades</h3>
+<p>Em setembro de 1999, a NASA perdeu a sonda Mars Climate Orbiter quando ela chegava a Marte. O programa em terra usava unidades inglesas, e o da sonda, o sistema métrico. Sem a conversão, os cálculos de trajetória saíram errados, e a sonda passou perto demais do planeta.</p>
+<p>O número estava lá, mas o <strong>significado</strong> dele, não. Um <code>double</code> aceita qualquer medida. A ligação com o capítulo é nossa: um TAD para a grandeza, que só se cria informando a unidade, faria a conversão num lugar só e recusaria a mistura.</p>
+<p><strong>Fonte:</strong> <a href="https://science.nasa.gov/mission/mars-climate-orbiter/" target="_blank" rel="noopener noreferrer">NASA, Mars Climate Orbiter<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/ponteiros"><span>Anterior:</span> Ponteiros e alocação dinâmica</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/matriz-esparsa"><span>Próximo:</span> Matrizes e matriz esparsa</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

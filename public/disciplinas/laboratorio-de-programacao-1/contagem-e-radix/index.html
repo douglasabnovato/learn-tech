@@ -1,0 +1,410 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contagem e radix | Laboratório de Programação I | learnTECH</title>
+    <meta name="description" content="Ordenar sem comparar um valor com o outro, e testar um programa com outro programa." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/contagem-e-radix" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Contagem e radix | Laboratório de Programação I | learnTECH" />
+    <meta property="og:description" content="Ordenar sem comparar um valor com o outro, e testar um programa com outro programa." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/contagem-e-radix" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-1">Laboratório de Programação I</a></li>
+            <li><span aria-current="page">Contagem e radix</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação I: capítulo 4 de 7</p>
+        <h1>Contagem e radix</h1>
+        <p class="faixa__resumo">Ordenar sem comparar um valor com o outro, e testar um programa com outro programa.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/contagem-e-radix">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#ordenar-contando">Ordenar contando</a></li>
+                  <li class="guia-sumario__n3"><a href="#radix-um-algarismo-de-cada-vez">Radix: um algarismo de cada vez</a></li>
+                  <li class="guia-sumario__n3"><a href="#na-pratica-testar-e-achar-defeitos">Na prática: testar e achar defeitos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-contar-no-papel">1. Contar no papel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-onde-cada-um-comeca">2. Onde cada um começa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-radix-no-papel">3. Radix no papel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-vale-a-pena">4. Vale a pena?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar">Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-uma-nota-some">5. Uma nota some</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quem-chegou-antes">6. Quem chegou antes?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-radix-que-nao-termina">7. O radix que não termina</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-teste-que-nao-testa">8. O teste que não testa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar">Usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-letra-mais-comum">9. A letra mais comum</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-anagramas">10. Anagramas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-datas-em-ordem">11. Datas em ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-diminuir-o-caso">12. Diminuir o caso</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-censo-de-1890">1. O censo de 1890</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-ordenacao-que-escolhe-sozinha">2. A ordenação que escolhe sozinha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-muito-mais-teste-do-que-programa">3. Muito mais teste do que programa</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Antes deste capítulo, leia <a href="/disciplinas/algoritmos/vetores">vetores</a> e <a href="/disciplinas/laboratorio-de-programacao-1/so-os-k-primeiros-e-o-sorteio-justo">Só os k primeiros e o sorteio justo</a>. A última parte trata de testar e achar defeitos, e vale para qualquer programa.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Se os valores são inteiros numa faixa pequena, dá para ordenar sem comparar um com o outro.</li>
+<li>O valor vira <strong>posição</strong> de um vetor de contadores.</li>
+<li>Para números grandes, ordene por um algarismo de cada vez, da unidade para a frente.</li>
+<li>Um programa só está pronto depois de testado, e o teste bom é o que consegue falhar.</li>
+</ul>
+<h3 id="ordenar-contando">Ordenar contando</h3>
+<h4 id="so-os-valores">Só os valores</h4>
+<p>São 200 notas de 0 a 100. Crie 101 contadores, conte e depois escreva cada nota quantas vezes ela apareceu:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>quantas[nota]++;</code></pre></div>
+<p>São duas passadas: uma pelas notas e outra pelos contadores. O custo é proporcional a n + k, com n valores e k contadores. Comparando um valor com o outro, nenhum método garante menos do que cerca de n × log₂ n comparações.</p>
+<p><strong>O que o método pede:</strong></p>
+<ul>
+<li>valores inteiros, ou que virem inteiros, como as letras;</li>
+<li>uma faixa conhecida e pequena. Para ordenar 10 valores de até 1 bilhão, seriam 1 bilhão de contadores;</li>
+<li>conferir a faixa <strong>antes</strong> de usar o valor como posição. Uma nota 101 escreveria fora do vetor.</li>
+</ul>
+<p>Para valores negativos, some uma folga: de −5 a 5, use a posição <code>valor + 5</code>.</p>
+<p>O programa <code>contagem.c</code> faz isso.</p>
+<h4 id="fichas-inteiras">Fichas inteiras</h4>
+<p>Escrever a nota outra vez serve para números soltos. Se cada nota tem um nome, é preciso levar a ficha. Descubra onde cada nota <strong>começa</strong>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fichas inteiras: Nota, 0, 1, 2, 3" tabindex="0"><table>
+<thead><tr><th scope="col">Nota</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+<tbody>
+<tr><td>Quantas</td><td>1</td><td>3</td><td>0</td><td>2</td></tr>
+<tr><td>Começa em</td><td>0</td><td>1</td><td>4</td><td>4</td></tr>
+</tbody></table></div>
+<p>Cada uma começa onde a anterior começa, mais a quantidade da anterior. Depois, passe pelas fichas na ordem em que chegaram:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>para[posicao[x]] = de[i];
+posicao[x]++;</code></pre></div>
+<p>Sem a segunda linha, uma ficha cai por cima da outra.</p>
+<p>Quem empata sai na ordem em que chegou: o método é <strong>estável</strong>. O programa <code>turma.c</code> mostra isso com nomes. O preço é um segundo vetor.</p>
+<h3 id="radix-um-algarismo-de-cada-vez">Radix: um algarismo de cada vez</h3>
+<p>Para números de 0 a 999.999.999, a contagem direta pede contadores demais. Mas cada <strong>algarismo</strong> vai só de 0 a 9.</p>
+<p>Faça uma passada de contagem para cada casa, da unidade para a frente:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Radix: um algarismo de cada vez: Começo, Pela unidade, Pela dezena" tabindex="0"><table>
+<thead><tr><th scope="col">Começo</th><th scope="col">Pela unidade</th><th scope="col">Pela dezena</th></tr></thead>
+<tbody>
+<tr><td>21</td><td>21</td><td>11</td></tr>
+<tr><td>12</td><td>11</td><td>12</td></tr>
+<tr><td>11</td><td>12</td><td>21</td></tr>
+</tbody></table></div>
+<p>Na última passada, 11 e 12 empatam na dezena. Eles ficam certos porque a passada anterior já os pôs em ordem, e a contagem não troca os empatados. <strong>Se a passada não fosse estável, o radix não funcionaria.</strong></p>
+<p>A última passada manda mais que as outras. Por isso, ela precisa ser a da casa que vale mais.</p>
+<h4 id="quanto-custa">Quanto custa</h4>
+<p>São d passadas, uma para cada algarismo do <strong>maior</strong> número. Cada uma passa pelos n valores e pelos 10 contadores: o custo é proporcional a d × (n + 10).</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa: Situação, O que usar" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">O que usar</th></tr></thead>
+<tbody>
+<tr><td>muitas notas, idades ou letras</td><td>contagem</td></tr>
+<tr><td>muitos inteiros de poucos algarismos</td><td>radix</td></tr>
+<tr><td>poucos valores, ou de tamanhos muito diferentes</td><td>uma ordenação por comparação</td></tr>
+<tr><td>números com vírgula, textos longos, regras de comparação</td><td>uma ordenação por comparação</td></tr>
+</tbody></table></div>
+<p>Os programas de verdade costumam usar 256 contadores no lugar de 10. Assim, um inteiro de 32 bits pede só 4 passadas.</p>
+<p>O programa <code>radix.c</code> mostra o vetor depois de cada casa. Ele para quando acabam os algarismos do maior número.</p>
+<h3 id="na-pratica-testar-e-achar-defeitos">Na prática: testar e achar defeitos</h3>
+<h4 id="escolher-os-casos">Escolher os casos</h4>
+<p>Um caso comum quase sempre passa. Os defeitos moram nas pontas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Escolher os casos: Caso, Na ordenação por contagem" tabindex="0"><table>
+<thead><tr><th scope="col">Caso</th><th scope="col">Na ordenação por contagem</th></tr></thead>
+<tbody>
+<tr><td>nenhum valor, ou um só</td><td>o programa aguenta?</td></tr>
+<tr><td>todos iguais</td><td>um contador recebe tudo</td></tr>
+<tr><td>os extremos da faixa</td><td>0 e 100</td></tr>
+<tr><td>logo depois dos extremos</td><td>−1 e 101 devem ser recusados</td></tr>
+<tr><td>entrada que não é número</td><td>recusar, sem travar</td></tr>
+</tbody></table></div>
+<p>Escreva a resposta esperada <strong>antes</strong> de rodar. Senão, é fácil achar que a tela está certa.</p>
+<h4 id="um-programa-que-testa-outro">Um programa que testa outro</h4>
+<p>Com poucas linhas, o computador confere centenas de casos. O programa <code>provas.c</code> sorteia vetores e compara duas respostas: a da função rápida e a de uma lenta, tão simples que dá para conferir lendo. Se uma difere da outra, ele mostra o teste, a posição e os dois valores.</p>
+<p>A semente fixa faz o mesmo erro aparecer de novo. E prove que o teste funciona: estrague a função de propósito e veja se ele reclama. Um teste que nunca falhou ainda não mostrou que serve.</p>
+<h4 id="achar-o-defeito">Achar o defeito</h4>
+<ol>
+<li><strong>Repita.</strong> Ache uma entrada que sempre dá errado.</li>
+<li><strong>Diminua.</strong> Tire valores enquanto o erro continuar. Com 3 números, dá para fazer no papel.</li>
+<li><strong>Olhe por dentro.</strong> Escreva as variáveis na tela a cada volta do laço. O defeito está antes do primeiro valor estranho.</li>
+<li><strong>Mude uma coisa só.</strong> Com duas mudanças, não se sabe qual resolveu.</li>
+<li><strong>Guarde o caso.</strong> Ele entra na lista de testes, para o defeito não voltar.</li>
+</ol>
+<p>O compilador ajuda de graça. Com <code>-Wall -Wextra</code>, ele avisa sobre linhas suspeitas. Com <code>-fsanitize=address,undefined</code>, o programa para no momento em que usa uma posição que não existe.</p>
+<p>A <a href="/laboratorio/contagem-e-radix">demonstração</a> mostra as contagens, as passadas, um defeito achado com um <code>printf</code> e três erros.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que não ordenar CPFs com um contador para cada um?</li>
+<li>Quantas passadas o radix faz com os números 7, 81 e 1.204?</li>
+<li>Você corrigiu o defeito. O que falta fazer?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>São 11 algarismos. Seriam 100 bilhões de contadores.</li>
+<li>Quatro, por causa do 1.204. O 7 é tratado como 0007.</li>
+<li>Rodar todos os testes outra vez e guardar o caso que falhava.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>radix.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam um programa pelo nome. O código inteiro dele entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As linhas soltas ficam dentro do <code>main</code>. As posições contam a partir de 0.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-contar-no-papel">1. Contar no papel</h4>
+<p><strong>Enunciado.</strong> Ordene 3, 1, 4, 1, 5, 3 e 1 por contagem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Contar no papel: Valor, 1, 2, 3, 4, 5" tabindex="0"><table>
+<thead><tr><th scope="col">Valor</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody>
+<tr><td>Quantos</td><td>3</td><td>0</td><td>2</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 1 1 1 3 3 4 5. A soma dos contadores é 7, a quantidade de valores. Essa conta é um bom teste.</p>
+</div></details>
+<h4 id="exercicios-2-onde-cada-um-comeca">2. Onde cada um começa</h4>
+<p><strong>Enunciado.</strong> Com as mesmas quantidades, em que posição começa cada valor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Some as quantidades de quem vem antes.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Onde cada um começa: Valor, 1, 2, 3, 4, 5" tabindex="0"><table>
+<thead><tr><th scope="col">Valor</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody>
+<tr><td>Começa em</td><td>0</td><td>3</td><td>3</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 0, 3, 3, 5 e 6. O 2 e o 3 têm o mesmo começo, porque não há nenhum 2.</p>
+</div></details>
+<h4 id="exercicios-3-radix-no-papel">3. Radix no papel</h4>
+<p><strong>Enunciado.</strong> Ordene 63, 308, 5, 250, 418 e 91 com o radix. Mostre cada passada.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Radix no papel: Passada, Vetor" tabindex="0"><table>
+<thead><tr><th scope="col">Passada</th><th scope="col">Vetor</th></tr></thead>
+<tbody>
+<tr><td>unidades</td><td>250 91 63 5 308 418</td></tr>
+<tr><td>dezenas</td><td>5 308 418 250 63 91</td></tr>
+<tr><td>centenas</td><td>5 63 91 250 308 418</td></tr>
+</tbody></table></div>
+<p>Na passada das unidades, o 308 e o 418 têm algarismo 8, e ficam na ordem em que vieram. Na das dezenas, o 5 e o 308 têm 0: falta de algarismo conta como zero.</p>
+</div></details>
+<h4 id="exercicios-4-vale-a-pena">4. Vale a pena?</h4>
+<p><strong>Enunciado.</strong> Em qual caso a contagem é melhor: 1.000.000 de idades, de 0 a 120, ou 100 números de 0 a 1.000.000.000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> No primeiro, são 121 contadores e um milhão de valores: perto de 1.000.121 passos. Por comparação, seriam perto de 20 milhões, porque log₂ de 1 milhão é quase 20.</p>
+<p>No segundo, seria preciso percorrer 1 bilhão de contadores para achar 100 valores.</p>
+<p><strong>Resposta:</strong> no primeiro. No segundo, compare: 100 × 7 = 700 comparações, mais ou menos.</p>
+</div></details>
+<h3 id="exercicios-consertar">Consertar</h3>
+<h4 id="exercicios-5-uma-nota-some">5. Uma nota some</h4>
+<p><strong>Enunciado.</strong> As notas vão de 0 a 10. Por que o 10 não apareceu?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int notas[4] = {10, 7, 0, 7};
+int quantas[11] = {0};
+for (int i = 0; i &lt; 4; i++) {
+    quantas[notas[i]]++;
+}
+for (int x = 0; x &lt; 10; x++) {
+    for (int k = 0; k &lt; quantas[x]; k++) {
+        printf(&quot;%d &quot;, x);
+    }
+}
+printf(&quot;\n&quot;);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>0 7 7 </samp></pre>
+<p><strong>Resolução.</strong> De 0 a 10 são 11 notas. O vetor tem 11 lugares, mas o laço da escrita para no 9.</p>
+<p><strong>Resposta:</strong> use <code>x &lt; 11</code>. Melhor ainda: dê um nome a esse número com <code>#define</code> e use o nome nos dois lugares.</p>
+</div></details>
+<h4 id="exercicios-6-quem-chegou-antes">6. Quem chegou antes?</h4>
+<p><strong>Enunciado.</strong> O colega passou pelas fichas de trás para a frente. A ordem das notas está certa. O que mudou?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char nome[3] = {'A', 'B', 'C'};
+int nota[3] = {7, 3, 7};
+int posicao[11] = {0};
+char pronta[3] = {0};
+posicao[7] = 1;
+for (int i = 2; i &gt;= 0; i--) {
+    pronta[posicao[nota[i]]] = nome[i];
+    posicao[nota[i]]++;
+}
+printf(&quot;%c %c %c\n&quot;, pronta[0], pronta[1], pronta[2]);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>B C A</samp></pre>
+<p><strong>Resolução.</strong> O C e o A têm a mesma nota, e o A chegou antes. De trás para a frente, o C é visto primeiro e pega o primeiro lugar.</p>
+<p><strong>Resposta:</strong> a ordenação deixou de ser estável. Passe do começo para o fim. Outra saída, que aparece em muitos livros, é guardar onde cada nota <strong>termina</strong> e andar de trás para a frente nos dois.</p>
+</div></details>
+<h4 id="exercicios-7-o-radix-que-nao-termina">7. O radix que não termina</h4>
+<p><strong>Enunciado.</strong> Um colega escreveu <code>while (maior / casa &gt; 0)</code> e, dentro, <code>casa *= 10</code>. O maior número é 2.000.000.000. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A casa chega a 1.000.000.000, e a divisão ainda dá 2. A próxima casa seria 10.000.000.000, que não cabe num <code>int</code> comum, de até 2.147.483.647. Em C, passar desse limite é um erro sem resultado definido.</p>
+<p><strong>Resposta:</strong> o programa pode dar qualquer resultado, ou não terminar. Em <code>radix.c</code>, o maior é dividido por 10 a cada passada, e a casa só cresce se ainda houver algarismo.</p>
+</div></details>
+<h4 id="exercicios-8-o-teste-que-nao-testa">8. O teste que não testa</h4>
+<p><strong>Enunciado.</strong> Para testar uma ordenação, um colega confere só se cada valor é menor ou igual ao seguinte. A função abaixo passa no teste. Ela está certa?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[3] = {5, 2, 9};
+for (int i = 0; i &lt; 3; i++) {
+    v[i] = 0;
+}
+int certo = 1;
+for (int i = 1; i &lt; 3; i++) {
+    if (v[i - 1] &gt; v[i]) {
+        certo = 0;
+    }
+}
+printf(&quot;%d: %d %d %d\n&quot;, certo, v[0], v[1], v[2]);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>1: 0 0 0</samp></pre>
+<p><strong>Resolução.</strong> Três zeros estão em ordem, mas não são os valores de antes.</p>
+<p><strong>Resposta:</strong> não. Falta conferir se os valores são os mesmos, por exemplo comparando com outra ordenação, como em <code>provas.c</code>.</p>
+</div></details>
+<h3 id="exercicios-usar">Usar</h3>
+<h4 id="exercicios-9-a-letra-mais-comum">9. A letra mais comum</h4>
+<p><strong>Enunciado.</strong> Ache a letra que mais aparece numa palavra minúscula, sem acento.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char palavra[8] = &quot;arara&quot;;
+int quantas[26] = {0};
+for (int i = 0; palavra[i] != '\0'; i++) {
+    quantas[palavra[i] - 'a']++;
+}
+int melhor = 0;
+for (int k = 1; k &lt; 26; k++) {
+    if (quantas[k] &gt; quantas[melhor]) {
+        melhor = k;
+    }
+}
+printf(&quot;%c: %d\n&quot;, 'a' + melhor, quantas[melhor]);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>a: 3</samp></pre>
+<p><strong>Resolução.</strong> <code>palavra[i] - 'a'</code> leva o <code>a</code> para 0 e o <code>z</code> para 25. No empate, fica a que vem antes no alfabeto.</p>
+</div></details>
+<h4 id="exercicios-10-anagramas">10. Anagramas</h4>
+<p><strong>Enunciado.</strong> Como saber se &quot;roma&quot; e &quot;amor&quot; têm as mesmas letras, sem ordenar nenhuma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong> Conte as letras da primeira somando 1 e as da segunda tirando 1. Se todos os contadores terminam em 0, são anagramas. É o que faz <code>anagrama.c</code>, com um vetor só.</p>
+</div></details>
+<h4 id="exercicios-11-datas-em-ordem">11. Datas em ordem</h4>
+<p><strong>Enunciado.</strong> Como ordenar datas com o radix?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Da parte que vale menos para a que vale mais: primeiro o dia, depois o mês, depois o ano. Cada passada é uma contagem estável: 31 contadores, depois 12, depois os anos da faixa.</p>
+<p><strong>Resposta:</strong> três passadas. Outra saída é transformar a data num número só, como 20261226, e ordenar esse número.</p>
+</div></details>
+<h4 id="exercicios-12-diminuir-o-caso">12. Diminuir o caso</h4>
+<p><strong>Enunciado.</strong> Uma ordenação falha com 8 5 3 8 1, e só quando há valores repetidos. Qual é o menor caso que você guardaria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Tire um valor de cada vez. Sem o 5, ainda falha? Sem o 3? Sem o 1? Se o defeito depende só da repetição, sobra 8 8.</p>
+<p><strong>Resposta:</strong> 8 8, com dois valores. Com ele, dá para acompanhar o programa linha a linha no papel.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-censo-de-1890">1. O censo de 1890</h3>
+<p>Para contar a população dos Estados Unidos, os dados de cada pessoa viraram furos num cartão. A máquina de Herman Hollerith lia os furos e somava em 40 mostradores. Uma segunda máquina separava os cartões em até 24 grupos, de acordo com o lugar do furo, até 80 cartões por minuto.</p>
+<p>Ninguém comparava um cartão com outro: o furo dizia o grupo. É a ideia da contagem, em que o valor já é o lugar.</p>
+<p><strong>Fonte:</strong> IBM, <a href="https://www.ibm.com/history/punched-card-tabulator" target="_blank" rel="noopener noreferrer">The punched card tabulator<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-ordenacao-que-escolhe-sozinha">2. A ordenação que escolhe sozinha</h3>
+<p>A biblioteca NumPy, do Python, tem uma ordenação estável, com <code>kind='stable'</code>. O manual diz que ela escolhe o método pelo tipo do dado: radix para inteiros e Timsort para o resto.</p>
+<p>É a mesma pergunta deste capítulo: os valores são inteiros? Então dá para não comparar.</p>
+<p><strong>Fonte:</strong> manual do NumPy, <a href="https://numpy.org/doc/stable/reference/generated/numpy.sort.html" target="_blank" rel="noopener noreferrer">numpy.sort<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-muito-mais-teste-do-que-programa">3. Muito mais teste do que programa</h3>
+<p>O SQLite é um banco de dados. Segundo a página do projeto, há cerca de 590 linhas de teste para cada linha do programa. Um defeito relatado só é considerado resolvido depois que entram testes que o mostrariam.</p>
+<p>Para testes dentro do próprio programa, o C tem o <code>assert</code>: se a condição for falsa, ele escreve o arquivo e a linha e encerra. Com <code>NDEBUG</code> definido, ele é desligado, e por isso não serve para conferir o que a pessoa digita. Para olhar um programa parado no meio, existe o GDB.</p>
+<p><strong>Fontes:</strong> SQLite, <a href="https://www.sqlite.org/testing.html" target="_blank" rel="noopener noreferrer">How SQLite Is Tested<span class="sr-only"> (abre em nova aba)</span></a>; Microsoft, <a href="https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/assert-macro-assert-wassert" target="_blank" rel="noopener noreferrer">assert<span class="sr-only"> (abre em nova aba)</span></a>; manual do GDB, <a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Summary.html" target="_blank" rel="noopener noreferrer">Summary<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do material da disciplina de Laboratório de Programação I (DCC120) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-1/so-os-k-primeiros-e-o-sorteio-justo"><span>Anterior:</span> Só os k primeiros e o sorteio justo</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-1/hash-perfeito"><span>Próximo:</span> Hash perfeito</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

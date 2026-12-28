@@ -1,0 +1,275 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O programa rodou. Está certo? | Algoritmos (IF) | learnTECH</title>
+    <meta name="description" content="Como escolher o teste antes de rodar, e uma coleção de erros reais que não davam nenhuma mensagem." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-if/o-programa-rodou-esta-certo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O programa rodou. Está certo? | Algoritmos (IF) | learnTECH" />
+    <meta property="og:description" content="Como escolher o teste antes de rodar, e uma coleção de erros reais que não davam nenhuma mensagem." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-if/o-programa-rodou-esta-certo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos-if">Algoritmos (IF)</a></li>
+            <li><span aria-current="page">O programa rodou. Está certo?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos (IF): capítulo 1 de 3</p>
+        <h1>O programa rodou. Está certo?</h1>
+        <p class="faixa__resumo">Como escolher o teste antes de rodar, e uma coleção de erros reais que não davam nenhuma mensagem.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-programa-rodou-esta-certo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-escolha-o-teste-antes-de-rodar">A ideia central: escolha o teste antes de rodar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-as-raizes">Exemplo completo: as raízes</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-colecao-de-erros-reais">Uma coleção de erros reais</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-cacar-um-erro">Passo a passo: caçar um erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-teste">Escolher o teste</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-maior-de-dois">1. O maior de dois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-escolha-os-testes">2. Escolha os testes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-por-que-o-ultimo">3. Por que o último?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-achar-a-linha">Achar a linha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-ache-a-linha">4. Ache a linha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-casos-que-enganam">Casos que enganam</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-uma-nota-so">5. Uma nota só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-teste-que-nao-testa">6. O teste que não testa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantos-casos">7. Quantos casos?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-fim-que-e-valor">8. O fim que é valor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-par-impar-e-o-resto">9. Par, ímpar e o resto</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-planilha-que-esqueceu-paises">1. A planilha que esqueceu países</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-pergunta-da-revisao-de-codigo">2. A pergunta da revisão de código</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-chamado-que-diz-nao-funciona">3. O chamado que diz &quot;não funciona&quot;</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Um programa da época calculava as raízes de uma equação. Com x² − 1 = 0, respondia 1 e −1. Certo. Com x² − 5x + 6 = 0, respondia 4 e 0. O certo é 2 e 3. O programa tinha <strong>dois</strong> erros, e no primeiro teste um escondeu o outro.</p>
+<p>Este capítulo usa programas de verdade, escritos por quem estava aprendendo, para ensinar o que quase nunca se ensina no começo: <strong>desconfiar da resposta</strong>.</p>
+<p><strong>Antes de começar:</strong> condição e repetição estão em <a href="/disciplinas/algoritmos/decidir-e-repetir">Decidir e repetir</a>. Aqui, erro é o programa que roda até o fim, sem nenhuma mensagem, e dá a resposta errada.</p>
+<h3 id="a-ideia-central-escolha-o-teste-antes-de-rodar">A ideia central: escolha o teste antes de rodar</h3>
+<p>Um teste tem três partes, escritas <strong>antes</strong>: o que entra, o que tem de sair e por que este caso.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: escolha o teste antes de rodar: Entra, Tem de sair, Por que este caso" tabindex="0"><table>
+<thead><tr><th scope="col">Entra</th><th scope="col">Tem de sair</th><th scope="col">Por que este caso</th></tr></thead>
+<tbody>
+<tr><td>1, 0, −1</td><td>1 e −1</td><td>fácil de conferir na mão</td></tr>
+<tr><td>1, −5, 6</td><td>2 e 3</td><td><code>b</code> diferente de zero</td></tr>
+<tr><td>1, 2, 5</td><td>sem raízes</td><td>o caminho do &quot;não existe&quot;</td></tr>
+<tr><td>1, −4, 4</td><td>só 2</td><td>as duas são iguais</td></tr>
+<tr><td>2, −3, 1</td><td>0,5 e 1</td><td>resposta com casa decimal</td></tr>
+</tbody></table></div>
+<p>No programa da época, só o primeiro e o terceiro passam. Quem testou o fácil e o &quot;não existe&quot; acha que terminou, e as três contas erradas ficam lá.</p>
+<h3 id="exemplo-completo-as-raizes">Exemplo completo: as raízes</h3>
+<p><strong>1. O programa.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>var delta = parseInt(b ^ 2 + (-4)*a*c);
+var rqd = Math.sqrt(delta);
+var x1 = parseInt(((-b) + rqd)/(2*a));</code></pre></div>
+<p><strong>2. Olhe um valor do meio.</strong> O programa mostrava o delta. Com 1, −5 e 6, ele disse <strong>17</strong>. Na mão: (−5)² − 4 × 1 × 6 = 25 − 24 = <strong>1</strong>. O erro está na primeira linha. As outras nem precisam ser lidas ainda.</p>
+<p><strong>3. O primeiro erro.</strong> Em JavaScript, <code>^</code> <strong>não é potência</strong>. Ele compara os números bit a bit. Potência é <code>**</code>, ou <code>b * b</code>.</p>
+<p><strong>4. O segundo.</strong> <code>parseInt</code> corta as casas decimais das raízes. 0,5 viraria 0.</p>
+<p><strong>5. Por que o primeiro teste passou?</strong> Com 1, 0 e −1, o delta certo é 4, e o programa achou 6. A raiz de 6 é 2,449. Dividida por 2, dá 1,22. E o <code>parseInt</code> cortou para 1. <strong>Um erro consertou o outro.</strong></p>
+<p><strong>6. O conserto:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const delta = b ** 2 - 4 * a * c;</code></pre></div>
+<p>E as raízes ficam sem <code>parseInt</code>. Arredonde só na hora de mostrar.</p>
+<h3 id="uma-colecao-de-erros-reais">Uma coleção de erros reais</h3>
+<p>Todos rodavam sem nenhuma mensagem.</p>
+<h4 id="o-sinal-de-fim-que-virou-nota">O sinal de fim que virou nota</h4>
+<p>&quot;Digite 999 para sair.&quot; Com as notas 70, 40 e 999, o programa disse: 3 notas, e a maior é <strong>999</strong>. Ele usava o valor antes de perguntar se era o fim.</p>
+<p><strong>A cura é a ordem:</strong> leia, pergunte se acabou, e só depois use.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (const nota of entradas) {
+  if (nota === fim) break; // confere antes de usar
+  quantas++;</code></pre></div>
+<h4 id="o-primeiro-que-ninguem-somou">O primeiro que ninguém somou</h4>
+<p>Notas dos juízes: 9, 8 e 9. Total: <strong>17</strong>. A primeira foi lida fora da repetição, para começar o &quot;maior até agora&quot;, e a soma só acontecia dentro.</p>
+<p><strong>O teste que acha:</strong> todos os valores iguais a 1. Três juízes têm de dar 3.</p>
+<h4 id="a-menor-distancia-que-e-a-maior">A menor distância que é a maior</h4>
+<p>O programa dizia &quot;A&quot; se <code>A &lt; B</code> e <code>B &lt; C</code>, dizia &quot;B&quot; se <code>B &lt; C</code> e <code>C &lt; A</code>, e no resto dizia &quot;C&quot;. Com 2, 1 e 3, ele respondeu C, o <strong>mais longe</strong>. A pergunta certa para A é &quot;A é menor que B <strong>e</strong> menor que C?&quot;. Ele perguntava outra coisa: &quot;estão em ordem?&quot;.</p>
+<p>Rodei todas as combinações de 1 a 5: 125 casos, e ele erra <strong>50</strong>.</p>
+<p><strong>A cura cresce sem <code>if</code>:</strong> guarde o menor até agora e passe por todos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (const [destino, km] of Object.entries(distancias)) if (km &lt; menor) [nome, menor] = [destino, km];</code></pre></div>
+<h4 id="o-bloco-copiado">O bloco copiado</h4>
+<p>Três blocos iguais: triângulo, quadrado e pentágono. No terceiro, ficou <code>numLados == 3</code>. O triângulo aparece como triângulo <strong>e</strong> pentágono, e o pentágono não aparece.</p>
+<p><strong>O teste que acha:</strong> passe por <strong>todos</strong> os caminhos, e não só pelo primeiro.</p>
+<h4 id="a-coincidencia">A coincidência</h4>
+<p>A área do quadrado saía de <code>lado * 4</code>, que é o perímetro. Com lado 4, dá 16. A área de verdade também é 16.</p>
+<p><strong>O teste que acha:</strong> evite 0, 1, 2 e valores repetidos. Com lado 3, sai 12 onde devia sair 9.</p>
+<h4 id="a-operacao-trocada">A operação trocada</h4>
+<p>Uma gráfica tem dois planos. O A cobra R$ 0,20 por cópia mais R$ 12,00 fixos. O B cobra R$ 0,60 por cópia mais R$ 4,00. No plano A, o programa <strong>multiplicava</strong> pelos 12,00, em vez de somar. Com 10 cópias, dava 24,00 no lugar de 14,00. Aí o plano B, de 10,00, parecia certo. A partir de 3 cópias, ele ganhava <strong>sempre</strong>.</p>
+<p><strong>O teste que acha:</strong> muitas cópias. Com 100, o plano A tem de ganhar: 32,00 contra 64,00.</p>
+<h3 id="passo-a-passo-cacar-um-erro">Passo a passo: caçar um erro</h3>
+<ol>
+<li>Ache o <strong>menor</strong> caso que falha.</li>
+<li>Faça a conta na mão, anotando cada valor do meio.</li>
+<li>Mostre os valores do meio no programa e compare. O erro está entre o último certo e o primeiro errado.</li>
+<li>Diga em voz alta o que a linha faz, e não o que ela devia fazer.</li>
+<li>Mude <strong>uma</strong> coisa. Rode <strong>todos</strong> os testes de novo.</li>
+<li>Guarde o caso que falhou: ele agora faz parte dos testes.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pegue um programa seu que &quot;funciona&quot;. Escreva cinco testes antes de rodar, e um deles com valores repetidos.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Em cada um, pense no caso que faria o programa errar. Só depois abra a resposta.</p>
+<h3 id="exercicios-escolher-o-teste">Escolher o teste</h3>
+<h4 id="exercicios-1-o-maior-de-dois">1. O maior de dois</h4>
+<p><strong>Enunciado.</strong> Um programa diz que o maior entre 7 e 7 é &quot;nenhum&quot;. Que teste acharia isso, e qual a causa provável?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O caso dos iguais. A causa é usar <code>a &gt; b</code> e <code>b &gt; a</code>, sem dizer o que fazer no empate.</p>
+</div></details>
+<h4 id="exercicios-2-escolha-os-testes">2. Escolha os testes</h4>
+<p><strong>Enunciado.</strong> Uma função recebe três lados e diz se formam um triângulo, e de que tipo. Escreva cinco casos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 3, 3, 3 (equilátero); 5, 5, 3 (isósceles); 3, 4, 5 (escaleno); 1, 2, 3 (não forma: 1 + 2 não passa de 3); 3, 5, 5 (isósceles, com os iguais em outra posição).</p>
+</div></details>
+<h4 id="exercicios-3-por-que-o-ultimo">3. Por que o último?</h4>
+<p><strong>Enunciado.</strong> O programa compara só o primeiro com o segundo. O que ele diz de 3, 5, 5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Diz &quot;escaleno&quot;. Por isso o par igual tem de aparecer nas três posições.</p>
+</div></details>
+<h3 id="exercicios-achar-a-linha">Achar a linha</h3>
+<h4 id="exercicios-4-ache-a-linha">4. Ache a linha</h4>
+<p><strong>Enunciado.</strong> Média de 6, 8 e 10 deu 11. Os valores do meio: soma 24, quantidade 3, média 11.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const media = quantidade + soma / quantidade;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A soma e a quantidade estão certas, e a média, errada: o erro está nessa linha. 24 ÷ 3 = 8, e o &quot;3 +&quot; sobrou.</p>
+</div></details>
+<h3 id="exercicios-casos-que-enganam">Casos que enganam</h3>
+<h4 id="exercicios-5-uma-nota-so">5. Uma nota só</h4>
+<p><strong>Enunciado.</strong> O que o programa das notas deve responder se a primeira coisa digitada já for 999?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Zero notas, e <strong>não há</strong> maior nem menor. Escrever &quot;maior: 0&quot; seria inventar uma nota.</p>
+</div></details>
+<h4 id="exercicios-6-o-teste-que-nao-testa">6. O teste que não testa</h4>
+<p><strong>Enunciado.</strong> Um programa calcula o dobro. O teste usa 2 e espera 4. Que programas errados passam nele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <code>n * n</code> e <code>n + 2</code> também dão 4. Com 5, só o certo dá 10.</p>
+</div></details>
+<h4 id="exercicios-7-quantos-casos">7. Quantos casos?</h4>
+<p><strong>Enunciado.</strong> Uma função recebe um dia da semana, de 1 a 7. Quantos testes ela pede, contando os valores de fora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Nove: os 7 dias, o 0 e o 8. É pouco: teste tudo.</p>
+</div></details>
+<h4 id="exercicios-8-o-fim-que-e-valor">8. O fim que é valor</h4>
+<p><strong>Enunciado.</strong> Num programa de temperaturas, 999 também marca o fim. E se o sinal fosse 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Zero grau é uma temperatura possível, e o programa pararia no meio. O sinal de fim tem de ser um valor que <strong>nunca</strong> é dado. Melhor ainda: pergunte antes quantos são, ou aceite a resposta vazia.</p>
+</div></details>
+<h4 id="exercicios-9-par-impar-e-o-resto">9. Par, ímpar e o resto</h4>
+<p><strong>Enunciado.</strong> Um programa da época fazia: &quot;se <code>numero % 2</code> é 0, par; senão, ímpar&quot;. O que ele diz de 2,5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Ímpar, e está errado: 2,5 não é nem par nem ímpar. O &quot;senão&quot; recebeu tudo o que sobrou, até um texto que não é número. Primeiro pergunte se o número é inteiro, com <code>Number.isInteger(numero)</code>, e só depois se é par.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-planilha-que-esqueceu-paises">1. A planilha que esqueceu países</h3>
+<p>Em 2010, dois economistas publicaram um estudo sobre dívida e crescimento. Para os países com dívida acima de 90% do que produzem em um ano, a média de crescimento publicada era de −0,1%.</p>
+<p>Em 2013, outros três pesquisadores refizeram a conta e chegaram a 2,2%. A fórmula da planilha deixava países de fora da média, e os autores reconheceram esse erro. Não era a única diferença: a crítica também apontou dados que não entraram e o jeito de fazer a média.</p>
+<p>É parente do erro dos juízes, que não somava a primeira nota. A planilha não avisa. O teste que acha é pequeno: conte quantas linhas entraram na conta e compare com quantas existem.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Growth_in_a_Time_of_Debt" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, Growth in a Time of Debt<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-pergunta-da-revisao-de-codigo">2. A pergunta da revisão de código</h3>
+<p><strong>Exemplo nosso.</strong> Uma pessoa da equipe manda uma função que calcula o desconto e escreve: &quot;testei, funciona&quot;. Quem revisa pergunta: &quot;com que caso você testou?&quot;.</p>
+<p>A resposta era uma compra de R$ 100 com 10%. Faltava a compra sem desconto, a de um centavo e a de 100%. Os três casos cabem em três linhas, e ficam guardados junto com a função.</p>
+<h3 id="usos-praticos-3-o-chamado-que-diz-nao-funciona">3. O chamado que diz &quot;não funciona&quot;</h3>
+<p><strong>Exemplo nosso.</strong> Um cliente escreve: &quot;o relatório não funciona&quot;. Quem atende não abre o código ainda. Procura o <strong>menor</strong> caso que falha: qual cliente, qual mês, qual botão?</p>
+<p>O relatório de janeiro sai, e o de fevereiro, não. Com um cliente só, falha também. Agora o chamado cabe numa frase, e quem for consertar já começa perto do erro.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos e Estruturas de Dados do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016 e 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/algoritmos-if/o-dado-viciado"><span>Próximo:</span> O dado viciado</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

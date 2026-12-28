@@ -193,9 +193,9 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Bloco e em linha: Bloco, Em linha" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">Bloco</th><th scope="col">Em linha</th></tr></thead>
 <tbody>
-<tr><td>Começa linha nova</td><td>sim</td><td>não</td></tr>
-<tr><td>Largura</td><td>toda a disponível</td><td>só a do conteúdo</td></tr>
-<tr><td>Exemplos</td><td><code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;div&gt;</code></td><td><code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code></td></tr>
+<tr><th scope="row">Começa linha nova</th><td>sim</td><td>não</td></tr>
+<tr><th scope="row">Largura</th><td>toda a disponível</td><td>só a do conteúdo</td></tr>
+<tr><th scope="row">Exemplos</th><td><code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;div&gt;</code></td><td><code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code></td></tr>
 </tbody></table></div>
 <p>Isso é a <strong>aparência inicial</strong>, e o CSS pode mudar. As regras de quem pode ficar dentro de quem são outra coisa. Um <code>&lt;p&gt;</code>, por exemplo, não aceita outro <code>&lt;p&gt;</code>, uma lista nem um <code>&lt;div&gt;</code>: o navegador fecha o parágrafo antes.</p>
 <h3 id="o-texto-da-pagina">O texto da página</h3>
@@ -223,9 +223,9 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Links e caminhos: Escreva, Vai para" tabindex="0"><table>
 <thead><tr><th scope="col">Escreva</th><th scope="col">Vai para</th></tr></thead>
 <tbody>
-<tr><td><code>torta.html</code></td><td><code>/receitas/doces/torta.html</code></td></tr>
-<tr><td><code>fotos/bolo.jpg</code></td><td><code>/receitas/doces/fotos/bolo.jpg</code></td></tr>
-<tr><td><code>../index.html</code></td><td><code>/receitas/index.html</code></td></tr>
+<tr><td><code>torta.html</code></td><td><code>/<wbr />receitas/<wbr />doces/<wbr />torta.html</code></td></tr>
+<tr><td><code>fotos/bolo.jpg</code></td><td><code>/<wbr />receitas/<wbr />doces/<wbr />fotos/<wbr />bolo.jpg</code></td></tr>
+<tr><td><code>../index.html</code></td><td><code>/<wbr />receitas/<wbr />index.html</code></td></tr>
 <tr><td><code>/contato.html</code></td><td><code>/contato.html</code></td></tr>
 <tr><td><code>#preparo</code></td><td>a mesma página, no elemento com <code>id=&quot;preparo&quot;</code></td></tr>
 </tbody></table></div>
@@ -293,7 +293,7 @@
 <thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
 <tbody>
 <tr><td><code>alt</code> é um atributo global</td><td>ele só vale em <code>&lt;img&gt;</code>, <code>&lt;area&gt;</code> e <code>&lt;input type=&quot;image&quot;&gt;</code></td></tr>
-<tr><td>elementos sem fechamento se escrevem <code>&lt;tag /&gt;</code></td><td>em HTML a barra não faz nada. O que vale é o elemento ser vazio</td></tr>
+<tr><td>elementos sem fechamento se escrevem <code><span class="guia-inteiro">&lt;tag /&gt;</span></code></td><td>em HTML a barra não faz nada. O que vale é o elemento ser vazio</td></tr>
 <tr><td>as etiquetas <code>twitter:</code> usam <code>property</code></td><td><code>property</code> é do Open Graph. As do X seguem o <code>name</code>, que é o atributo do HTML para isso</td></tr>
 <tr><td><code>noarchive</code> esconde a cópia guardada do Google</td><td>o Google não usa mais essa regra, porque a cópia não existe mais</td></tr>
 <tr><td>tabela só com <code>&lt;td&gt;</code></td><td>o título da coluna e o da linha são <code>&lt;th&gt;</code></td></tr>

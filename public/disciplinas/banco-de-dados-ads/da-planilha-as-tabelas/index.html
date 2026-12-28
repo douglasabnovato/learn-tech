@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Da planilha confusa às tabelas | Banco de Dados (ADS) | learnTECH</title>
+    <meta name="description" content="Um banco pequeno do começo ao fim, com a oficina de bicicletas: separar, perguntar e gravar sem deixar pela metade." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/da-planilha-as-tabelas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Da planilha confusa às tabelas | Banco de Dados (ADS) | learnTECH" />
+    <meta property="og:description" content="Um banco pequeno do começo ao fim, com a oficina de bicicletas: separar, perguntar e gravar sem deixar pela metade." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/da-planilha-as-tabelas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/banco-de-dados-ads">Banco de Dados (ADS)</a></li>
+            <li><span aria-current="page">Da planilha confusa às tabelas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Banco de Dados (ADS): capítulo 1 de 8</p>
+        <h1>Da planilha confusa às tabelas</h1>
+        <p class="faixa__resumo">Um banco pequeno do começo ao fim, com a oficina de bicicletas: separar, perguntar e gravar sem deixar pela metade.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/da-planilha-as-tabelas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-cada-fato-mora-num-lugar-so">A ideia central: cada fato mora num lugar só</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-oficina-de-bicicletas">Exemplo completo: a oficina de bicicletas</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-muda-de-um-sistema-para-outro">O que muda de um sistema para outro</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-olhar-a-planilha">Olhar a planilha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tres-problemas">1. Três problemas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-chave-e-as-formas-normais">2. A chave e as formas normais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-preco-repetido">3. O preço repetido</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-perguntar-as-tabelas">Perguntar às tabelas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-contar-linhas-ou-consertos">4. Contar linhas ou consertos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-cliente-que-some">5. O cliente que some</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quem-nao-informou-o-bairro">6. Quem não informou o bairro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-mais-de-um-conserto">7. Mais de um conserto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-gravar-sem-estragar">Gravar sem estragar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-corrente-acabou">8. A corrente acabou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-juncao-sem-condicao">9. A junção sem condição</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-album-que-tem-as-suas-proprias-ligacoes">1. O álbum que tem as suas próprias ligações</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-vender-sem-ter">2. Vender sem ter</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-conta-da-alice">3. A conta da Alice</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>O que é.</strong> O caminho de um banco de dados pequeno, do começo ao fim: entender, separar em tabelas, perguntar e gravar sem deixar nada pela metade.
+<strong>Para quem.</strong> Quem já usa planilha e quer entender por que um sistema guarda os mesmos dados em várias tabelas.
+<strong>O que foi lido para esta página.</strong> Partes de cinco temas da disciplina: modelagem conceitual, modelagem lógica, transações, consultas em uma tabela e consultas com várias tabelas. O exemplo e os exercícios são nossos.</p>
+<h3 id="a-ideia-central-cada-fato-mora-num-lugar-so">A ideia central: cada fato mora num lugar só</h3>
+<p>Se o preço da corrente está escrito em trinta linhas, um dia ele vai estar certo em vinte e nove. Projetar um banco é achar o lugar único de cada fato.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cada fato mora num lugar só: Etapa, Pergunta, O que sai" tabindex="0"><table>
+<thead><tr><th scope="col">Etapa</th><th scope="col">Pergunta</th><th scope="col">O que sai</th></tr></thead>
+<tbody>
+<tr><td>requisitos</td><td>O que as pessoas anotam e consultam?</td><td>frases simples</td></tr>
+<tr><td>conceitual</td><td>Que coisas existem e como se ligam?</td><td>diagrama de entidades e relacionamentos</td></tr>
+<tr><td>lógica</td><td>Que tabela guarda cada fato?</td><td>tabelas, chaves e normalização</td></tr>
+<tr><td>física</td><td>Que tipo, que regra, em qual sistema?</td><td>o <code>CREATE TABLE</code></td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-a-oficina-de-bicicletas">Exemplo completo: a oficina de bicicletas</h3>
+<p>A oficina usa uma planilha assim:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a oficina de bicicletas: conserto, dia, cliente, bairro, peça, preço, qtd" tabindex="0"><table>
+<thead><tr><th scope="col">conserto</th><th scope="col">dia</th><th scope="col">cliente</th><th scope="col">bairro</th><th scope="col">peça</th><th scope="col">preço</th><th scope="col">qtd</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>02/03</td><td>Ana</td><td>Centro</td><td>câmara</td><td>25,00</td><td>1</td></tr>
+<tr><td>1</td><td>02/03</td><td>Ana</td><td>Centro</td><td>pastilha</td><td>18,00</td><td>2</td></tr>
+<tr><td>2</td><td>20/03</td><td>Ana</td><td>Centro</td><td>corrente</td><td>60,00</td><td>1</td></tr>
+<tr><td>3</td><td>21/03</td><td>Beto</td><td>Vila Nova</td><td>câmara</td><td>25,00</td><td>2</td></tr>
+</tbody></table></div>
+<p><strong>Entender.</strong> Um cliente faz vários consertos, e cada conserto é de um cliente (1 para N). Um conserto usa várias peças, e uma peça serve a vários consertos (N para N).</p>
+<p><strong>Separar.</strong> O 1 para N vira uma chave estrangeira no lado N. O N para N vira uma tabela própria.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE cliente (
+  id INTEGER PRIMARY KEY,
+  nome VARCHAR(80) NOT NULL,
+  bairro VARCHAR(80)
+);
+CREATE TABLE peca (
+  id INTEGER PRIMARY KEY,
+  nome VARCHAR(80) NOT NULL UNIQUE,
+  preco INTEGER NOT NULL CHECK (preco &gt; 0),
+  estoque INTEGER NOT NULL CHECK (estoque &gt;= 0)
+);
+CREATE TABLE conserto (
+  id INTEGER PRIMARY KEY,
+  cliente_id INTEGER NOT NULL REFERENCES cliente (id),
+  dia DATE NOT NULL
+);
+CREATE TABLE conserto_peca (
+  conserto_id INTEGER NOT NULL REFERENCES conserto (id),
+  peca_id INTEGER NOT NULL REFERENCES peca (id),
+  quantidade INTEGER NOT NULL CHECK (quantidade &gt; 0),
+  preco_cobrado INTEGER NOT NULL,
+  PRIMARY KEY (conserto_id, peca_id)
+);</code></pre></div>
+<p>Os preços estão em centavos, para a soma ser exata. Caio se cadastrou, mas ainda não trouxe a bicicleta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>INSERT INTO cliente VALUES (1, 'Ana', 'Centro'), (2, 'Beto', 'Vila Nova'), (3, 'Caio', NULL);
+INSERT INTO peca VALUES (1, 'câmara', 2500, 4), (2, 'pastilha', 1800, 6), (3, 'corrente', 6000, 1);
+INSERT INTO conserto VALUES (1, 1, '2026-03-02'), (2, 1, '2026-03-20'), (3, 2, '2026-03-21');
+INSERT INTO conserto_peca VALUES (1, 1, 1, 2500), (1, 2, 2, 1800), (2, 3, 1, 6000), (3, 1, 2, 2500);</code></pre></div>
+<p><strong>Perguntar.</strong> Quanto cada cliente já gastou, incluindo quem não gastou nada?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, COALESCE(SUM(i.quantidade * i.preco_cobrado), 0) AS total
+FROM cliente c
+LEFT JOIN conserto s ON s.cliente_id = c.id
+LEFT JOIN conserto_peca i ON i.conserto_id = s.id
+GROUP BY c.id, c.nome
+ORDER BY total DESC;</code></pre></div>
+<p>Resposta: Ana 12.100, Beto 5.000 e Caio 0, em centavos. O <code>LEFT JOIN</code> mantém o Caio. O <code>COALESCE</code> troca o vazio por zero.</p>
+<p><strong>Gravar sem deixar pela metade.</strong> Usar a última corrente mexe em três tabelas. Ou tudo vale, ou nada vale:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>BEGIN;
+INSERT INTO conserto VALUES (4, 2, '2026-04-01');
+INSERT INTO conserto_peca VALUES (4, 3, 1, 6000);
+UPDATE peca SET estoque = estoque - 1 WHERE id = 3;
+COMMIT;</code></pre></div>
+<p>Se algo falhar no meio, <code>ROLLBACK</code> desfaz desde o <code>BEGIN</code>.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva em frases o que se anota e as cinco perguntas que o banco precisa responder.</li>
+<li>Sublinhe os substantivos: são candidatos a tabela. Diga como se ligam: 1 para N ou N para N.</li>
+<li>Dê uma chave a cada tabela. Ponha a chave estrangeira no lado N e crie uma tabela para cada N para N.</li>
+<li>Passe o pente das formas normais: uma célula, um valor (1ª); nada que dependa só de parte da chave (2ª); nada que dependa de coluna que não é chave (3ª).</li>
+<li>Escreva as regras no banco: <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>REFERENCES</code>.</li>
+<li>Ponha dez linhas de teste e responda às cinco perguntas. Se uma não sai, volte ao passo 2.</li>
+</ol>
+<h3 id="o-que-muda-de-um-sistema-para-outro">O que muda de um sistema para outro</h3>
+<p>A disciplina usa o PostgreSQL. Testamos tudo no SQLite, com comandos escritos para servir aos dois. Três diferenças: no SQLite, <code>DATE</code> é só um nome e aceita qualquer texto; também nele, a chave estrangeira só é conferida <a href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener noreferrer">depois de <code>PRAGMA foreign_keys = ON;</code><span class="sr-only"> (abre em nova aba)</span></a>, que alguns programas já ligam sozinhos; e, no PostgreSQL, depois de um erro, a transação recusa tudo, menos <code>ROLLBACK</code> e <code>COMMIT</code>, e os dois desfazem (<a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">documentação<span class="sr-only"> (abre em nova aba)</span></a>).</p>
+<p>O próximo capítulo é <a href="/disciplinas/banco-de-dados-ads/do-pedido-ao-diagrama">Do pedido ao diagrama</a>. Os comandos um a um, com um banco para testar no navegador, estão em <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a>. Quantas linhas esperar de uma junção é o assunto de <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">Juntar pela chave inteira</a>.</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024.</p>
+<p><strong>Para ler mais.</strong> O material indica Ramez Elmasri e Shamkant Navathe, <em>Sistemas de Banco de Dados</em>, 7ª ed., Pearson, 2019. O livro não foi lido para esta página. A <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">documentação do PostgreSQL<span class="sr-only"> (abre em nova aba)</span></a> é aberta.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Peguei uma planilha minha e marquei cada informação que aparece em mais de uma linha.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Cada fato mora num lugar só. Os exercícios usam as tabelas da oficina de bicicletas, antes de a última corrente ser vendida.</p>
+<h3 id="exercicios-olhar-a-planilha">Olhar a planilha</h3>
+<h4 id="exercicios-1-tres-problemas">1. Três problemas</h4>
+<p><strong>Enunciado.</strong> Na planilha da oficina, cada linha repete cliente, bairro, peça e preço. Que três problemas isso traz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Pense em mudar, em cadastrar e em apagar. A Ana está em três linhas. Uma peça só aparece se foi usada. O conserto 2 é o único com corrente.</p>
+<p><strong>Resposta:</strong> <strong>mudar</strong> o bairro da Ana exige três linhas; não dá para <strong>cadastrar</strong> uma peça nunca usada; e <strong>apagar</strong> o conserto 2 leva junto o preço da corrente.</p>
+</div></details>
+<h4 id="exercicios-2-a-chave-e-as-formas-normais">2. A chave e as formas normais</h4>
+<p><strong>Enunciado.</strong> Na planilha, a chave é o par (conserto, peça). Que formas normais ela fere?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Procure o que depende só de uma parte da chave: cliente, bairro e dia dependem do conserto, e o preço, da peça. Depois, o que depende de outra coluna que não é chave: o bairro depende do cliente.</p>
+<p><strong>Resposta:</strong> <strong>a 2ª e a 3ª</strong>. A 2ª, porque cliente, bairro, dia e preço dependem de meia chave. A 3ª, porque o bairro depende do cliente.</p>
+</div></details>
+<h4 id="exercicios-3-o-preco-repetido">3. O preço repetido</h4>
+<p><strong>Enunciado.</strong> A coluna <code>preco_cobrado</code> repete o preço que já está em <code>peca</code>. É um erro de projeto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> São dois fatos diferentes: quanto a peça custa hoje e quanto foi cobrado naquele dia. Se o preço subir, a conta antiga não pode mudar.</p>
+<p><strong>Resposta:</strong> <strong>não é erro</strong>. Sem essa coluna, um reajuste mudaria as contas antigas.</p>
+</div></details>
+<h3 id="exercicios-perguntar-as-tabelas">Perguntar às tabelas</h3>
+<h4 id="exercicios-4-contar-linhas-ou-consertos">4. Contar linhas ou consertos</h4>
+<p><strong>Enunciado.</strong> Quantos consertos cada cliente fez? Compare <code>COUNT(*)</code> com <code>COUNT(s.id)</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O <code>LEFT JOIN</code> guarda a linha do Caio, com o conserto vazio.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, COUNT(*), COUNT(s.id)
+FROM cliente c LEFT JOIN conserto s ON s.cliente_id = c.id
+GROUP BY c.id, c.nome ORDER BY c.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana | 2 | 2
+Beto | 1 | 1
+Caio | 1 | 0</samp></pre>
+<p><strong>Resposta:</strong> o certo é <strong><code>COUNT(s.id)</code></strong>. O <code>COUNT(*)</code> conta a linha do Caio, mesmo com o conserto vazio.</p>
+</div></details>
+<h4 id="exercicios-5-o-cliente-que-some">5. O cliente que some</h4>
+<p><strong>Enunciado.</strong> A consulta deveria listar todos os clientes, com os consertos desde 20 de março. Por que o Caio não aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, s.dia
+FROM cliente c LEFT JOIN conserto s ON s.cliente_id = c.id
+WHERE s.dia &gt;= '2026-03-20' ORDER BY c.id;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O <code>WHERE</code> roda depois da junção, e a data do Caio é vazia. Ponha a condição na junção:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, s.dia
+FROM cliente c LEFT JOIN conserto s ON s.cliente_id = c.id AND s.dia &gt;= '2026-03-20'
+ORDER BY c.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana | 2026-03-20
+Beto | 2026-03-21
+Caio | NULL</samp></pre>
+<p><strong>Resposta:</strong> porque o <code>WHERE</code> tira a linha com data vazia. A condição vai <strong>no <code>ON</code></strong>.</p>
+</div></details>
+<h4 id="exercicios-6-quem-nao-informou-o-bairro">6. Quem não informou o bairro</h4>
+<p><strong>Enunciado.</strong> A consulta com <code>WHERE bairro = NULL</code> não traz ninguém. Como achar quem ainda não informou o bairro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <code>NULL</code> quer dizer &quot;não sei&quot;. Comparar com &quot;não sei&quot; nunca dá verdadeiro, nem com outro <code>NULL</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM cliente WHERE bairro IS NULL;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Caio</samp></pre>
+<p><strong>Resposta:</strong> use <strong><code>IS NULL</code></strong>. A consulta certa traz o Caio.</p>
+</div></details>
+<h4 id="exercicios-7-mais-de-um-conserto">7. Mais de um conserto</h4>
+<p><strong>Enunciado.</strong> Quais clientes já fizeram mais de um conserto? Onde vai a condição?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>WHERE</code> filtra linhas, antes de agrupar. Aqui a condição é sobre o grupo já contado.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome FROM cliente c JOIN conserto s ON s.cliente_id = c.id
+GROUP BY c.id, c.nome HAVING COUNT(*) &gt; 1;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana</samp></pre>
+<p><strong>Resposta:</strong> a condição vai no <strong><code>HAVING</code></strong>, que filtra grupos. Só a Ana aparece.</p>
+</div></details>
+<h3 id="exercicios-gravar-sem-estragar">Gravar sem estragar</h3>
+<h4 id="exercicios-8-a-corrente-acabou">8. A corrente acabou</h4>
+<p><strong>Enunciado.</strong> O estoque da corrente está em 0. Alguém grava um conserto com corrente, numa transação que também baixa o estoque. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O <code>UPDATE</code> levaria o estoque a −1, e o <code>CHECK (estoque &gt;= 0)</code> recusa. O programa faz <code>ROLLBACK</code>, e o conserto que já tinha entrado sai junto.</p>
+<p><strong>Resposta:</strong> <strong>nada fica gravado</strong>. Sem a transação, sobraria um conserto com uma peça que a oficina não tem.</p>
+</div></details>
+<h4 id="exercicios-9-a-juncao-sem-condicao">9. A junção sem condição</h4>
+<p><strong>Enunciado.</strong> Alguém escreve <code>SELECT * FROM cliente, conserto</code>, sem dizer como as tabelas se ligam. Com 3 clientes e 3 consertos, quantas linhas saem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Cada cliente aparece com cada conserto: 3 × 3 = 9. Só 3 delas são verdadeiras.</p>
+<p><strong>Resposta:</strong> saem <strong>9 linhas</strong>. Com mil clientes e dez mil consertos, seriam dez milhões.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-album-que-tem-as-suas-proprias-ligacoes">1. O álbum que tem as suas próprias ligações</h3>
+<p>O MusicBrainz é um banco aberto sobre música, e publica o desenho das suas tabelas. Artista, gravação e álbum são tabelas próprias. Para ligar uma coisa a outra, há tabelas que só servem para isso, com o nome começado em <code>l_</code>.</p>
+<p>É o N para N da oficina: a peça e o conserto também precisaram de uma tabela no meio.</p>
+<p><strong>O que fazer:</strong> abra o desenho e procure três coisas que você já conhece: uma chave, uma chave estrangeira e uma tabela só de ligação.</p>
+<p><strong>Fonte:</strong> <a href="https://musicbrainz.org/doc/MusicBrainz_Database/Schema" target="_blank" rel="noopener noreferrer">MusicBrainz, o desenho do banco<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-vender-sem-ter">2. Vender sem ter</h3>
+<p><strong>Exemplo nosso:</strong> uma loja grava a venda e, depois, baixa o estoque. Um dia, o programa cai entre os dois passos. A venda ficou, o estoque não mudou, e a loja oferece um produto que já saiu.</p>
+<p><strong>O que fazer:</strong> junte numa transação tudo o que só faz sentido junto. Depois, teste do jeito difícil: provoque um erro no meio e veja se não sobrou nada gravado.</p>
+<h3 id="usos-praticos-3-a-conta-da-alice">3. A conta da Alice</h3>
+<p>O manual do PostgreSQL explica a transação com uma transferência entre contas. Se, no meio, alguém percebe que o saldo da Alice ficou negativo, dá para usar <code>ROLLBACK</code> no lugar de <code>COMMIT</code>, e tudo o que mudou até ali é cancelado.</p>
+<p>O mesmo texto conta que um comando sozinho já roda dentro de uma transação, mesmo sem <code>BEGIN</code>.</p>
+<p><strong>O que fazer:</strong> liste as tarefas do seu sistema que mexem em mais de uma tabela. Cada uma delas pede um <code>BEGIN</code> e um <code>COMMIT</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">PostgreSQL, transações<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/banco-de-dados-ads/do-pedido-ao-diagrama"><span>Próximo:</span> Do pedido ao diagrama</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

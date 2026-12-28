@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pontos e ligações | Algoritmos e Complexidade | learnTECH</title>
+    <meta name="description" content="Grafos: quem está ligado a quem, busca em largura, busca em profundidade e graus." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/pontos-e-ligacoes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Pontos e ligações | Algoritmos e Complexidade | learnTECH" />
+    <meta property="og:description" content="Grafos: quem está ligado a quem, busca em largura, busca em profundidade e graus." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/pontos-e-ligacoes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos-e-complexidade">Algoritmos e Complexidade</a></li>
+            <li><span aria-current="page">Pontos e ligações</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos e Complexidade: capítulo 9 de 10</p>
+        <h1>Pontos e ligações</h1>
+        <p class="faixa__resumo">Grafos: quem está ligado a quem, busca em largura, busca em profundidade e graus.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/pontos-e-ligacoes">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-esqueca-o-desenho">A ideia central: esqueça o desenho</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quem-ficou-isolado">Exemplo completo: quem ficou isolado</a></li>
+                  <li class="guia-sumario__n3"><a href="#largura-ou-profundidade">Largura ou profundidade</a></li>
+                  <li class="guia-sumario__n3"><a href="#tabela-ou-lista">Tabela ou lista?</a></li>
+                  <li class="guia-sumario__n3"><a href="#conte-as-pontas">Conte as pontas</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-do-problema-ao-grafo">Passo a passo: do problema ao grafo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-as-pontas">Contar as pontas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-os-graus-do-mapa">1. Os graus do mapa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-soma-quinze">2. A soma quinze</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-todos-contra-todos">3. Todos contra todos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-os-jogos-que-faltam">4. Os jogos que faltam</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-todas-as-ruas-uma-vez-cada">5. Todas as ruas, uma vez cada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fechar-ruas-e-visitar">Fechar ruas e visitar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-rua-do-posto">6. A rua do Posto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-rua-entre-a-praca-e-a-escola">7. A rua entre a Praça e a Escola</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ha-uma-volta">8. Há uma volta?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-duas-ordens-de-visita">9. Duas ordens de visita</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-arquivo-que-precisa-do-outro-que-precisa-do-primeiro">1. O arquivo que precisa do outro, que precisa do primeiro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-pessoas-que-talvez-voce-conheca">2. &quot;Pessoas que talvez você conheça&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-desligar-um-servidor">3. Desligar um servidor</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A ponte da rua de baixo caiu. Dalva abre o mapa: &quot;Dá para chegar a todos os pontos de entrega? Quem ficou isolado?&quot; As distâncias não importam agora. Só importa <strong>quem está ligado a quem</strong>.</p>
+<p><strong>Para quem é.</strong> Quem quer representar mapas, amizades ou dependências num programa. <strong>Para ir mais fundo:</strong> as matrizes, os tipos de grafo e os dois percursos em C++, em <a href="/disciplinas/estrutura-de-dados-1/grafos">Grafos</a>.</p>
+<h3 id="a-ideia-central-esqueca-o-desenho">A ideia central: esqueça o desenho</h3>
+<p>Um <strong>grafo</strong> são pontos (<strong>vértices</strong>) e ligações (<strong>arestas</strong>). O desenho pode mudar inteiro, e o grafo continua o mesmo. O que o define é a lista de ligações.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: esqueça o desenho: Situação, Pontos, Ligações" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Pontos</th><th scope="col">Ligações</th></tr></thead>
+<tbody>
+<tr><td>entregas</td><td>lugares</td><td>ruas</td></tr>
+<tr><td>amizades</td><td>pessoas</td><td>&quot;são amigos&quot;</td></tr>
+<tr><td>um programa</td><td>arquivos</td><td>&quot;precisa de&quot;</td></tr>
+</tbody></table></div>
+<p>Na última, a ligação tem <strong>sentido</strong>: A precisa de B, e B pode não precisar de A. É um grafo <strong>dirigido</strong>.</p>
+<h3 id="exemplo-completo-quem-ficou-isolado">Exemplo completo: quem ficou isolado</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const ruas = [['Depósito', 'Praça'], ['Depósito', 'Escola'], ['Praça', 'Escola'], ['Escola', 'Posto'], ['Feira', 'Creche']];
+function montar(ligacoes) {
+  const mapa = new Map();
+  for (const [a, b] of ligacoes) {
+    if (!mapa.has(a)) mapa.set(a, []);
+    if (!mapa.has(b)) mapa.set(b, []);
+    mapa.get(a).push(b);
+    mapa.get(b).push(a);
+  }
+  return mapa;
+}
+const mapa = montar(ruas);
+for (const [lugar, vizinhos] of mapa) console.log(`${lugar}: ${vizinhos.join(', ')}`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Depósito: Praça, Escola
+Praça: Depósito, Escola
+Escola: Depósito, Praça, Posto
+Posto: Escola
+Feira: Creche
+Creche: Feira</samp></pre>
+<p>Cada rua aparece duas vezes, uma em cada ponta. Isto é a <strong>lista de adjacência</strong>. Agora, a visita:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function alcanca(mapa, inicio) {
+  const vistos = new Set([inicio]);
+  const fila = [inicio];
+  for (const lugar of fila) {
+    for (const v of mapa.get(lugar)) {
+      if (!vistos.has(v)) { vistos.add(v); fila.push(v); }
+    }
+  }
+  return [...vistos];
+}
+const chego = alcanca(mapa, 'Depósito');
+console.log('chego:', chego.join(', '));
+console.log('isolados:', [...mapa.keys()].filter((l) =&gt; !chego.includes(l)).join(', '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>chego: Depósito, Praça, Escola, Posto
+isolados: Feira, Creche</samp></pre>
+<p>A Feira e a Creche ainda se falam, mas estão num pedaço separado. O conjunto <code>vistos</code> é o coração do programa. Sem ele, Depósito → Praça → Depósito → Praça… não acabaria nunca.</p>
+<h3 id="largura-ou-profundidade">Largura ou profundidade</h3>
+<p>A visita acima usa uma <strong>fila</strong>, em que sai primeiro quem chegou primeiro: primeiro os vizinhos, depois os vizinhos deles. É a busca em <strong>largura</strong>. Troque a fila por uma <strong>pilha</strong>, em que sai primeiro quem chegou por último, ou por recursão, e a visita vai até o fim de um caminho antes de voltar. É a busca em <strong>profundidade</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function fundo(mapa, lugar, vistos = new Set()) {
+  vistos.add(lugar);
+  for (const v of mapa.get(lugar)) if (!vistos.has(v)) fundo(mapa, v, vistos);
+  return vistos;
+}
+const quadra = montar([['A', 'B'], ['A', 'C'], ['B', 'D'], ['C', 'E'], ['D', 'F']]);
+console.log('largura:', alcanca(quadra, 'A').join(' '));
+console.log('profundidade:', [...fundo(quadra, 'A')].join(' '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>largura: A B C D E F
+profundidade: A B D F C E</samp></pre>
+<div class="guia-tabela" role="region" aria-label="Tabela: Largura ou profundidade: Largura, Profundidade" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Largura</th><th scope="col">Profundidade</th></tr></thead>
+<tbody>
+<tr><th scope="row">guarda</th><td>uma fila</td><td>uma pilha</td></tr>
+<tr><th scope="row">boa para</th><td>menos trechos até um lugar</td><td>achar voltas, pôr tarefas em ordem</td></tr>
+<tr><th scope="row">memória</th><td>cresce com os pontos à espera</td><td>cresce com o caminho mais comprido</td></tr>
+</tbody></table></div>
+<p>As duas passam uma vez por ponto e por ligação: custo da ordem de <strong>pontos + ligações</strong>. Isso vale porque <code>vistos</code> é um conjunto, que responde de imediato. Com uma lista e <code>includes</code>, cada pergunta percorreria a lista inteira. E as duas, no pior caso, guardam no máximo todos os pontos.</p>
+<h3 id="tabela-ou-lista">Tabela ou lista?</h3>
+<p>A outra forma de guardar é uma tabela com uma linha e uma coluna por ponto: 1 se há ligação, 0 se não. É a <strong>matriz de adjacência</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const pontos = [...mapa.keys()];
+for (const a of pontos) console.log(pontos.map((b) =&gt; (mapa.get(a).includes(b) ? 1 : 0)).join(' '), a);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>0 1 1 0 0 0 Depósito
+1 0 1 0 0 0 Praça
+1 1 0 1 0 0 Escola
+0 0 1 0 0 0 Posto
+0 0 0 0 0 1 Feira
+0 0 0 0 1 0 Creche</samp></pre>
+<p>Ela responde &quot;A liga a B?&quot; numa olhada. Mas ocupa n² casas, quase todas com 0. Uma cidade de 10 mil esquinas, com quatro ruas cada, gastaria 100 milhões de casas para guardar 20 mil ruas. Por isso, no mapa, usa-se a lista.</p>
+<h3 id="conte-as-pontas">Conte as pontas</h3>
+<p>O <strong>grau</strong> de um ponto é quantas ligações ele tem. Somando todos, dá sempre o <strong>dobro</strong> das ligações, porque cada uma tem duas pontas. É uma conferência de graça.</p>
+<p>E há uma pergunta antiga. Em 1736, Euler estudou as sete pontes de Königsberg: dá para passar por todas, uma vez cada, e voltar ao começo? <strong>Não dá.</strong> Para voltar, cada ponto precisa de uma entrada e uma saída, e outra, e outra: grau <strong>par</strong>. Lá, os quatro pontos tinham grau ímpar.</p>
+<h3 id="passo-a-passo-do-problema-ao-grafo">Passo a passo: do problema ao grafo</h3>
+<ol>
+<li>O que é ponto? O que é ligação?</li>
+<li>A ligação tem sentido? Tem peso?</li>
+<li>Quantos pontos e quantas ligações? Escolha lista ou tabela.</li>
+<li>Confira: soma dos graus = 2 × ligações.</li>
+<li>Marque quem já foi visto <strong>ao entrar</strong> na fila.</li>
+<li>Teste com um ponto isolado e com uma volta.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Desenhe os cômodos da sua casa como pontos e as portas como ligações. Alguma porta é ponte?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O mapa das entregas tem cinco ruas: Depósito–Praça, Depósito–Escola, Praça–Escola, Escola–Posto e Feira–Creche.</p>
+<h3 id="exercicios-contar-as-pontas">Contar as pontas</h3>
+<h4 id="exercicios-1-os-graus-do-mapa">1. Os graus do mapa</h4>
+<p><strong>Enunciado.</strong> O grau é quantas ruas saem de um lugar. Quais são os graus dos seis lugares do mapa? Confira pela soma.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Conte as ruas em que cada nome aparece. A soma tem de ser o dobro das ruas: 2 × 5 = 10.</p>
+<p><strong>Resposta:</strong> Depósito 2, Praça 2, Escola 3, Posto 1, Feira 1 e Creche 1. Somam <strong>10</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-a-soma-quinze">2. A soma quinze</h4>
+<p><strong>Enunciado.</strong> Um colega somou os graus de outro mapa e achou 15. O que se conclui, sem ver o mapa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Cada ligação tem duas pontas e entra duas vezes na soma. Por isso, a soma é sempre par.</p>
+<p><strong>Resposta:</strong> ele <strong>errou a conta</strong>, porque 15 é ímpar.</p>
+</div></details>
+<h4 id="exercicios-3-todos-contra-todos">3. Todos contra todos</h4>
+<p><strong>Enunciado.</strong> Seis times jogam todos contra todos, uma vez só. Quantos jogos são?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Cada um dos 6 times joga com os outros 5. Isso conta cada jogo duas vezes: 6 × 5 ÷ 2.</p>
+<p><strong>Resposta:</strong> são <strong>15 jogos</strong>. Um grafo assim, com todas as ligações, se chama completo.</p>
+</div></details>
+<h4 id="exercicios-4-os-jogos-que-faltam">4. Os jogos que faltam</h4>
+<p><strong>Enunciado.</strong> Dos 15 jogos entre os seis times, 9 já aconteceram. Que grafo mostra os que faltam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Ligue os pares de times que ainda não jogaram. São as ligações que não existem no grafo dos jogos feitos: 15 − 9.</p>
+<p><strong>Resposta:</strong> o grafo <strong>complementar</strong>, com 6 ligações.</p>
+</div></details>
+<h4 id="exercicios-5-todas-as-ruas-uma-vez-cada">5. Todas as ruas, uma vez cada</h4>
+<p><strong>Enunciado.</strong> Saindo de um lugar, dá para passar por todas as ruas do pedaço do Depósito, uma vez cada, e voltar ao começo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Para voltar, todo lugar precisa de grau par: uma entrada para cada saída. A Escola tem grau 3, e o Posto, 1.</p>
+<p><strong>Resposta:</strong> <strong>não</strong>. Com exatamente dois ímpares, dá para sair de um e terminar no outro: do Posto à Escola.</p>
+</div></details>
+<h3 id="exercicios-fechar-ruas-e-visitar">Fechar ruas e visitar</h3>
+<h4 id="exercicios-6-a-rua-do-posto">6. A rua do Posto</h4>
+<p><strong>Enunciado.</strong> Que rua, se fechar, deixa o Posto isolado do resto do mapa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O Posto só tem uma rua, a que vai para a Escola. Não há outro caminho até ele.</p>
+<p><strong>Resposta:</strong> a <strong>Escola–Posto</strong>. Uma ligação assim se chama ponte.</p>
+</div></details>
+<h4 id="exercicios-7-a-rua-entre-a-praca-e-a-escola">7. A rua entre a Praça e a Escola</h4>
+<p><strong>Enunciado.</strong> E se fechar a rua entre a Praça e a Escola, alguém fica isolado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Da Praça ainda se vai ao Depósito, e do Depósito, à Escola. O caminho ficou mais comprido, mas existe.</p>
+<p><strong>Resposta:</strong> <strong>não, ninguém fica</strong> isolado por causa disso.</p>
+</div></details>
+<h4 id="exercicios-8-ha-uma-volta">8. Há uma volta?</h4>
+<p><strong>Enunciado.</strong> Existe no mapa uma volta, isto é, um caminho que sai de um lugar e retorna a ele sem repetir rua?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Do Depósito se vai à Praça, da Praça à Escola, e da Escola de volta ao Depósito, por três ruas diferentes.</p>
+<p><strong>Resposta:</strong> <strong>sim</strong>: Depósito, Praça, Escola e Depósito.</p>
+</div></details>
+<h4 id="exercicios-9-duas-ordens-de-visita">9. Duas ordens de visita</h4>
+<p><strong>Enunciado.</strong> Outro mapa tem as ligações A–B, A–C, B–D, C–E e D–F. Saindo do A, a busca em largura visitou A, B, C, D, E, F, e a busca em profundidade, A, B, D, F, C, E. Qual está errada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Cada uma escolhe o próximo lugar por uma regra. E, se os vizinhos forem escritos em outra ordem, a visita também muda.</p>
+<p><strong>Resposta:</strong> <strong>nenhuma</strong>. O teste deve conferir quem foi visitado, e não a ordem.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-arquivo-que-precisa-do-outro-que-precisa-do-primeiro">1. O arquivo que precisa do outro, que precisa do primeiro</h3>
+<p>Num programa, cada arquivo é um ponto, e &quot;precisa de&quot; é uma ligação com sentido. Se o arquivo A precisa do B, e o B precisa do A, há uma <strong>volta</strong>.</p>
+<p>O Node.js explica o que faz quando os arquivos são ligados com <code>require</code>: para não rodar para sempre, um dos dois recebe o outro <strong>ainda pela metade</strong>. O sintoma é uma função que &quot;não existe&quot;, embora esteja escrita no arquivo.</p>
+<p><strong>O nosso conselho:</strong> leve para um terceiro arquivo a parte de que os dois precisam. A volta some.</p>
+<p><strong>Fonte:</strong> <a href="https://nodejs.org/api/modules.html" target="_blank" rel="noopener noreferrer">Node.js, módulos, seção Cycles<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-pessoas-que-talvez-voce-conheca">2. &quot;Pessoas que talvez você conheça&quot;</h3>
+<p><strong>Exemplo nosso.</strong> Uma rede de amizades é um grafo. Quem sugerir? Os vizinhos dos seus vizinhos que ainda não são seus vizinhos.</p>
+<p>É a busca em largura, parada no <strong>segundo</strong> passo:</p>
+<ol>
+<li>no primeiro, chegam os seus amigos;</li>
+<li>no segundo, os amigos deles;</li>
+<li>tire você e quem já é seu amigo.</li>
+</ol>
+<p>Para pôr em ordem, conte por quantos amigos cada pessoa foi alcançada. Com três amigos em comum, ela vem antes de quem tem um.</p>
+<h3 id="usos-praticos-3-desligar-um-servidor">3. Desligar um servidor</h3>
+<p><strong>Exemplo nosso.</strong> Uma empresa ia desligar uma máquina antiga, e ninguém sabia quem ainda a usava. Montaram a lista de &quot;quem chama quem&quot;, com as ligações tiradas dos registros de acesso.</p>
+<p>A pergunta não era &quot;quem ela chama?&quot;, e sim &quot;quem chega até ela?&quot;. Por isso, a visita seguiu as setas <strong>ao contrário</strong>, a partir da máquina. Apareceram três sistemas de que ninguém tinha se lembrado: dois chamavam direto, e o terceiro, por meio de um deles.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Algoritmos e Complexidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos-e-complexidade/a-arvore-que-nao-entorta"><span>Anterior:</span> A árvore que não entorta</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos-e-complexidade/o-caminho-mais-barato-e-a-volta-completa"><span>Próximo:</span> O caminho mais barato e a volta completa</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

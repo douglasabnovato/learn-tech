@@ -139,10 +139,10 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Front-end e back-end: Front-end, Back-end" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">Front-end</th><th scope="col">Back-end</th></tr></thead>
 <tbody>
-<tr><td>Roda</td><td>no navegador de cada pessoa</td><td>no servidor</td></tr>
-<tr><td>Cuida de</td><td>mostrar e reagir</td><td>regras, dados, permissões</td></tr>
-<tr><td>Linguagens</td><td>HTML, CSS, JavaScript</td><td>JavaScript, Java, C#, PHP, Python, Ruby e outras</td></tr>
-<tr><td>Quem vê o código</td><td>qualquer pessoa</td><td>só quem tem acesso ao servidor</td></tr>
+<tr><th scope="row">Roda</th><td>no navegador de cada pessoa</td><td>no servidor</td></tr>
+<tr><th scope="row">Cuida de</th><td>mostrar e reagir</td><td>regras, dados, permissões</td></tr>
+<tr><th scope="row">Linguagens</th><td>HTML, CSS, JavaScript</td><td>JavaScript, Java, C#, PHP, Python, Ruby e outras</td></tr>
+<tr><th scope="row">Quem vê o código</th><td>qualquer pessoa</td><td>só quem tem acesso ao servidor</td></tr>
 </tbody></table></div>
 <p>Quem trabalha nos dois é <strong>full stack</strong>. Senhas e chaves ficam só no back-end.</p>
 <h4 id="o-que-e-o-node-js">O que é o Node.js</h4>
@@ -163,7 +163,7 @@ npm run dev            # roda um atalho do package.json</code></pre></div>
 <thead><tr><th scope="col">Arquivo</th><th scope="col">Para que serve</th><th scope="col">Vai para o Git?</th></tr></thead>
 <tbody>
 <tr><td><code>package.json</code></td><td>nome, atalhos e dependências</td><td>sim</td></tr>
-<tr><td><code>package-lock.json</code></td><td>a versão exata de cada pacote</td><td>sim</td></tr>
+<tr><td><code><span class="guia-inteiro">package-lock.json</span></code></td><td>a versão exata de cada pacote</td><td>sim</td></tr>
 <tr><td><code>node_modules/</code></td><td>os pacotes baixados</td><td><strong>não</strong></td></tr>
 </tbody></table></div>
 <p>Ao copiar um projeto, <code>npm ci</code> instala o que está no lock, sem mudar nada.</p>
@@ -261,10 +261,10 @@ npm run dev            # roda um atalho do package.json</code></pre></div>
 <div class="guia-tabela" role="region" aria-label="Tabela: Onde vão os dados: Lugar, Exemplo, Para" tabindex="0"><table>
 <thead><tr><th scope="col">Lugar</th><th scope="col">Exemplo</th><th scope="col">Para</th></tr></thead>
 <tbody>
-<tr><td>caminho</td><td><code>/livros/7</code></td><td>dizer qual</td></tr>
+<tr><td>caminho</td><td><code>/<wbr />livros/<wbr />7</code></td><td>dizer qual</td></tr>
 <tr><td>consulta</td><td><code>/livros?busca=mar&amp;pagina=2</code></td><td>filtrar e ordenar</td></tr>
 <tr><td>corpo</td><td><code>{ &quot;titulo&quot;: &quot;Poemas&quot; }</code></td><td>criar e mudar</td></tr>
-<tr><td>cabeçalho</td><td><code>content-type: application/json</code></td><td>falar do próprio pedido</td></tr>
+<tr><td>cabeçalho</td><td><code><span class="guia-inteiro">content-type:</span> application/json</code></td><td>falar do próprio pedido</td></tr>
 </tbody></table></div>
 <p>Não ponha senha na consulta: ela fica em históricos e registros.</p>
 <h4 id="um-servidor-sem-pacotes">Um servidor sem pacotes</h4>
@@ -394,7 +394,7 @@ console.log(name, films.length);</code></pre></div>
 <tr><td>Laço de eventos</td><td><a href="https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener noreferrer">The Node.js Event Loop<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Não travar a linha</td><td><a href="https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop" target="_blank" rel="noopener noreferrer">Don't Block the Event Loop<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td><code>node:http</code> e <code>promisify</code></td><td><a href="https://nodejs.org/api/http.html" target="_blank" rel="noopener noreferrer">HTTP<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://nodejs.org/api/util.html" target="_blank" rel="noopener noreferrer">Util<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
-<tr><td><code>package.json</code> e <code>npm ci</code></td><td>npm, <a href="https://docs.npmjs.com/cli/v11/configuring-npm/package-json" target="_blank" rel="noopener noreferrer">package.json<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener noreferrer">npm ci<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>package.json</code> e <code><span class="guia-inteiro">npm ci</span></code></td><td>npm, <a href="https://docs.npmjs.com/cli/v11/configuring-npm/package-json" target="_blank" rel="noopener noreferrer">package.json<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener noreferrer">npm ci<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Callback</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Glossary/Callback_function" target="_blank" rel="noopener noreferrer">Callback function<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Promessas</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" target="_blank" rel="noopener noreferrer">Using promises<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all" target="_blank" rel="noopener noreferrer">Promise.all<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Laços</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of" target="_blank" rel="noopener noreferrer">for...of<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in" target="_blank" rel="noopener noreferrer">for...in<span class="sr-only"> (abre em nova aba)</span></a></td></tr>

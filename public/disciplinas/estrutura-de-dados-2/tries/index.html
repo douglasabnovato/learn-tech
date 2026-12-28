@@ -1,0 +1,345 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tries | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Guardar palavras letra por letra, para completar o que a pessoa começou a digitar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/tries" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Tries | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Guardar palavras letra por letra, para completar o que a pessoa começou a digitar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/tries" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Tries</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 8 de 10</p>
+        <h1>Tries</h1>
+        <p class="faixa__resumo">Guardar palavras letra por letra, para completar o que a pessoa começou a digitar.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/tries">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#trie">Trie</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-ternaria">Árvore ternária</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparando-as-duas">Comparando as duas</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-patricia">Árvore Patricia</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-usar">Quando usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-trie">Trie</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-contar-os-nos">1. Contar os nós</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-palavra-que-nao-esta">2. A palavra que não está</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-remover-com-nos-a-apagar">3. Remover com nós a apagar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-remover-sem-nos-a-apagar">4. Remover sem nós a apagar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-completar">5. Completar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-maior-prefixo">6. O maior prefixo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-ternaria">Árvore ternária</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-montar">7. Montar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-ordem-de-chegada">8. A ordem de chegada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-os-ponteiros">9. Os ponteiros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-patricia">Árvore Patricia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-montar">10. Montar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-uma-chave-que-nao-esta">11. Uma chave que não está</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-contar-os-nos">12. Contar os nós</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-linux-escolhe-a-rota-pelo-maior-prefixo">1. O Linux escolhe a rota pelo maior prefixo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-trie-com-caminhos-juntos-feita-para-o-redis">2. A trie com caminhos juntos, feita para o Redis</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-sugestoes-com-uma-arvore-ternaria">3. Sugestões com uma árvore ternária</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Nas outras árvores, a chave é comparada inteira. Aqui, ela é lida <strong>letra por letra</strong>, e cada letra escolhe um caminho.</li>
+<li>Palavras que começam igual dividem o mesmo caminho.</li>
+<li>O custo depende do tamanho da palavra, e não de quantas palavras existem.</li>
+<li>O preço é a memória. A árvore ternária e a Patricia são formas de gastar menos.</li>
+</ul>
+<h3 id="trie">Trie</h3>
+<p>O nome vem de <em>retrieval</em>, recuperação.</p>
+<h4 id="a-estrutura">A estrutura</h4>
+<p>Cada nó é uma letra. O caminho da raiz até ele é um <strong>prefixo</strong>: o começo de uma ou mais palavras. A raiz é o texto vazio.</p>
+<p>Cada nó tem também uma <strong>marca de fim</strong>. Sem ela, quem guardou <code>solar</code> acharia também <code>sol</code>, que nunca foi inserida.</p>
+<h4 id="as-operacoes">As operações</h4>
+<ul>
+<li><strong>Inserir:</strong> desça pelas letras, crie os nós que faltam e marque o último.</li>
+<li><strong>Buscar:</strong> desça pelas letras. Se faltar um nó, não está. Se chegar ao fim, olhe a marca.</li>
+<li><strong>Completar um prefixo:</strong> desça até ele e visite tudo o que está embaixo. Se os filhos estão em ordem, as palavras saem em ordem alfabética.</li>
+<li><strong>Remover:</strong> apague a marca. Depois, suba apagando os nós que ficaram <strong>sem marca e sem filhos</strong>. Pare no primeiro que ainda serve a outra palavra.</li>
+</ul>
+<h4 id="o-custo">O custo</h4>
+<p>Com uma palavra de <code>m</code> letras, são <code>m</code> passos, tenha a trie dez palavras ou dez milhões.</p>
+<p>Falta contar o preço de escolher o filho em cada passo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O custo: Os filhos ficam em, Escolher, Memória" tabindex="0"><table>
+<thead><tr><th scope="col">Os filhos ficam em</th><th scope="col">Escolher</th><th scope="col">Memória</th></tr></thead>
+<tbody>
+<tr><td>um vetor com uma casa por letra</td><td>direto</td><td>26 ponteiros por nó, quase todos vazios</td></tr>
+<tr><td>um <code>std::map</code>, como no código daqui</td><td>uma busca pequena</td><td>só os filhos que existem</td></tr>
+</tbody></table></div>
+<h3 id="arvore-ternaria">Árvore ternária</h3>
+<p>Em inglês, <em>ternary search tree</em>, ou TST.</p>
+<h4 id="a-ideia">A ideia</h4>
+<p>Cada nó tem uma letra e <strong>três</strong> saídas:</p>
+<ul>
+<li><code>&lt;</code>: a letra procurada é menor. Continua na mesma letra da palavra;</li>
+<li><code>=</code>: é igual. Passa para a próxima letra;</li>
+<li><code>&gt;</code>: é maior. Continua na mesma letra.</li>
+</ul>
+<p>É uma árvore binária de busca para cada posição da palavra, ligadas pela saída do meio.</p>
+<h4 id="o-cuidado">O cuidado</h4>
+<p>Como numa árvore de busca comum, <strong>a ordem de chegada importa</strong>. Se as palavras chegam em ordem alfabética, as primeiras letras viram uma lista. Embaralhar antes de inserir ajuda.</p>
+<h3 id="comparando-as-duas">Comparando as duas</h3>
+<p>Com 10 mil palavras sorteadas, de 4 a 8 letras, e perto de 60 mil letras ao todo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparando as duas: Trie, Ternária" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Trie</th><th scope="col">Ternária</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nós</th><td>perto de 38 mil</td><td>um a menos, porque não tem raiz vazia</td></tr>
+<tr><th scope="row">Ponteiros por nó</th><td>26, com vetor</td><td>3</td></tr>
+<tr><th scope="row">Nós visitados numa busca, em média</th><td>6</td><td>perto de 17</td></tr>
+<tr><th scope="row">Se inseridas em ordem alfabética</th><td>6</td><td>perto de 37</td></tr>
+</tbody></table></div>
+<p>São palavras sorteadas. Num idioma de verdade, os começos se repetem mais, e os nós são ainda menos.</p>
+<h3 id="arvore-patricia">Árvore Patricia</h3>
+<h4 id="o-problema">O problema</h4>
+<p>Se poucas chaves são longas, a trie fica cheia de nós com <strong>um filho só</strong>. Eles não decidem nada: só há um caminho.</p>
+<h4 id="a-ideia-2">A ideia</h4>
+<p>Guarde só os nós em que as chaves se separam. Cada nó de dentro diz <strong>qual bit olhar</strong>, e a chave inteira fica na folha.</p>
+<p>Aqui, as chaves são de zeros e uns. Para <code>0010</code>, <code>0110</code>, <code>1001</code> e <code>1011</code>:</p>
+<ul>
+<li>a raiz olha o bit 0;</li>
+<li>à esquerda, um nó olha o bit 1 e separa <code>0010</code> de <code>0110</code>;</li>
+<li>à direita, um nó olha o bit 2 e separa <code>1001</code> de <code>1011</code>. O bit 1 das duas é igual, e foi pulado.</li>
+</ul>
+<p>São 7 nós. Com um nó para cada bit, seriam 14. Com <code>n</code> chaves, são sempre <code>2n − 1</code>.</p>
+<h4 id="os-cuidados">Os cuidados</h4>
+<ul>
+<li><strong>Confira a folha.</strong> A busca pula bits. A chave <code>1111</code> chega à folha de <code>1011</code>, e só a comparação final mostra que ela não está guardada.</li>
+<li><strong>Nenhuma chave pode ser o começo de outra.</strong> Se <code>10</code> e <code>101</code> entrassem, <code>10</code> acabaria no meio do caminho. Chaves de mesmo tamanho não têm esse problema. O código daqui recusa as outras.</li>
+</ul>
+<h3 id="quando-usar">Quando usar</h3>
+<ul>
+<li><strong>Só saber se a palavra está lá:</strong> uma tabela hash é mais simples.</li>
+<li><strong>Completar o que foi digitado, listar em ordem ou achar o maior prefixo:</strong> a tabela hash não ajuda. A trie faz isso bem.</li>
+<li><strong>Memória apertada:</strong> a ternária, ou uma trie com os caminhos únicos juntos.</li>
+</ul>
+<p>A <a href="/laboratorio/tries">demonstração</a> mostra as três árvores, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Para que serve a marca de fim?</li>
+<li>Na árvore ternária, por que as saídas <code>&lt;</code> e <code>&gt;</code> não passam para a próxima letra?</li>
+<li>Por que a Patricia precisa guardar a chave inteira na folha?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Para separar uma palavra guardada de um simples começo de outra.</li>
+<li>Porque a letra ainda não foi achada. Só a saída do meio diz que ela é igual.</li>
+<li>Porque os nós pulam bits. Sem a chave, não daria para saber se os bits pulados são iguais.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-trie">Trie</h3>
+<h4 id="exercicios-1-contar-os-nos">1. Contar os nós</h4>
+<p><strong>Enunciado.</strong> Quantos nós tem a trie de <code>casa</code>, <code>casaco</code> e <code>caso</code>, sem contar a raiz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> <code>casa</code> cria 4 nós. <code>casaco</code> aproveita os 4 e cria 2. <code>caso</code> aproveita <code>cas</code> e cria 1.</p>
+<p><strong>Resposta:</strong> 7 nós, para 14 letras.</p>
+</div></details>
+<h4 id="exercicios-2-a-palavra-que-nao-esta">2. A palavra que não está</h4>
+<p><strong>Enunciado.</strong> Nessa trie, o que responde a busca por <code>cas</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Os três nós existem, porque <code>cas</code> é o começo das três palavras. Mas o nó do <code>s</code> não tem a marca de fim.</p>
+<p><strong>Resposta:</strong> não está. Chegar a um nó não basta.</p>
+</div></details>
+<h4 id="exercicios-3-remover-com-nos-a-apagar">3. Remover com nós a apagar</h4>
+<p><strong>Enunciado.</strong> Da trie do exercício 1, tire <code>casaco</code>. Que nós são apagados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O último <code>o</code> perde a marca. Ele não tem filhos: sai. O <code>c</code> acima dele ficou sem filhos e não tem marca: sai. O <code>a</code> de <code>casa</code> tem a marca, e a subida para.</p>
+<p><strong>Resposta:</strong> 2 nós, o <code>c</code> e o <code>o</code>. Sobram 5.</p>
+</div></details>
+<h4 id="exercicios-4-remover-sem-nos-a-apagar">4. Remover sem nós a apagar</h4>
+<p><strong>Enunciado.</strong> Volte às três palavras e tire <code>casa</code>. Que nós são apagados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O <code>a</code> perde a marca, mas ainda tem um filho, o <code>c</code> de <code>casaco</code>.</p>
+<p><strong>Resposta:</strong> nenhum. Continuam 7 nós, e só a marca mudou.</p>
+</div></details>
+<h4 id="exercicios-5-completar">5. Completar</h4>
+<p><strong>Enunciado.</strong> Com as três palavras, o que aparece para quem digita <code>cas</code>, e em que ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Embaixo do <code>s</code> há o <code>a</code> e o <code>o</code>. O <code>a</code> vem primeiro. Nele termina <code>casa</code>, e embaixo dele está <code>casaco</code>. Depois vem o <code>o</code>, de <code>caso</code>.</p>
+<p><strong>Resposta:</strong> <code>casa</code>, <code>casaco</code>, <code>caso</code>. Um nó é visitado antes dos filhos, e por isso a palavra mais curta sai primeiro.</p>
+</div></details>
+<h4 id="exercicios-6-o-maior-prefixo">6. O maior prefixo</h4>
+<p><strong>Enunciado.</strong> A trie guarda <code>10</code>, <code>1011</code> e <code>110</code>. Qual é a maior chave que é o começo de <code>1010</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Desça: <code>1</code>, <code>0</code>. Aqui há uma marca: anote <code>10</code>. O próximo é <code>1</code>, sem marca. Depois, <code>0</code>, mas esse nó só tem o filho <code>1</code>. A busca para e devolve o que foi anotado.</p>
+<p><strong>Resposta:</strong> <code>10</code>.</p>
+</div></details>
+<h3 id="exercicios-arvore-ternaria">Árvore ternária</h3>
+<h4 id="exercicios-7-montar">7. Montar</h4>
+<p><strong>Enunciado.</strong> Insira <code>gato</code>, <code>galo</code>, <code>rato</code> e <code>foca</code>, nessa ordem. Onde fica o <code>l</code> de <code>galo</code>? Quantos nós há?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <code>gato</code> cria 4 nós. Em <code>galo</code>, o <code>g</code> e o <code>a</code> são iguais. O <code>l</code> é menor que o <code>t</code> e sai pela esquerda dele: são 2 nós novos. O <code>r</code> é maior que o <code>g</code>, e o <code>f</code> é menor: cada palavra cria 4 nós, dos dois lados da raiz.</p>
+<p><strong>Resposta:</strong> à esquerda do <code>t</code>. São 4 + 2 + 4 + 4 = 14 nós. A busca por <code>galo</code> visita 5: <code>g</code>, <code>a</code>, <code>t</code>, <code>l</code>, <code>o</code>.</p>
+</div></details>
+<h4 id="exercicios-8-a-ordem-de-chegada">8. A ordem de chegada</h4>
+<p><strong>Enunciado.</strong> Compare os nós visitados na busca por <code>eco</code>: primeiro com a entrada <code>ano, boi, cor, dia, eco</code>; depois com <code>cor, ano, boi, dia, eco</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Na primeira, as letras iniciais formam uma lista: <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>, <code>e</code>. Depois vêm o <code>c</code> e o <code>o</code> de <code>eco</code>. Na segunda, a raiz é o <code>c</code>, e o caminho é <code>c</code>, <code>d</code>, <code>e</code>, <code>c</code>, <code>o</code>.</p>
+<p><strong>Resposta:</strong> 7 e 5.</p>
+</div></details>
+<h4 id="exercicios-9-os-ponteiros">9. Os ponteiros</h4>
+<p><strong>Enunciado.</strong> Uma árvore tem 1.000 nós. Quantos ponteiros há se cada nó tem um vetor de 26? E na ternária? Quantos não são nulos, sem contar o que aponta para a raiz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> São 1.000 · 26 e 1.000 · 3. Cada nó, menos a raiz, é apontado por um só ponteiro.</p>
+<p><strong>Resposta:</strong> 26.000 e 3.000. Nos dois casos, 999 não são nulos.</p>
+</div></details>
+<h3 id="exercicios-arvore-patricia">Árvore Patricia</h3>
+<h4 id="exercicios-10-montar">10. Montar</h4>
+<p><strong>Enunciado.</strong> Insira <code>00110</code>, <code>01011</code>, <code>10100</code> e <code>00101</code>, nessa ordem. Conte os bits do zero.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Montar: Chave, Chega à folha, Primeiro bit diferente, Onde entra" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Chega à folha</th><th scope="col">Primeiro bit diferente</th><th scope="col">Onde entra</th></tr></thead>
+<tbody>
+<tr><td><code>00110</code></td><td>nenhuma</td><td></td><td>é a raiz</td></tr>
+<tr><td><code>01011</code></td><td><code>00110</code></td><td>1</td><td>vira a raiz, com as duas chaves embaixo</td></tr>
+<tr><td><code>10100</code></td><td><code>00110</code></td><td>0</td><td>acima do nó do bit 1, porque 0 é menor que 1</td></tr>
+<tr><td><code>00101</code></td><td><code>00110</code></td><td>3</td><td>abaixo do nó do bit 1, do lado do 0</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> a raiz olha o bit 0. À direita está <code>10100</code>. À esquerda, um nó olha o bit 1: à direita dele está <code>01011</code>, e à esquerda, um nó olha o bit 3 e separa <code>00101</code> de <code>00110</code>.</p>
+</div></details>
+<h4 id="exercicios-11-uma-chave-que-nao-esta">11. Uma chave que não está</h4>
+<p><strong>Enunciado.</strong> Nessa árvore, procure <code>00001</code>. A que folha a busca chega? O que ela responde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> O bit 0 é 0: esquerda. O bit 1 é 0: esquerda. O bit 3 é 0: esquerda. A folha é <code>00101</code>. O bit 2 é diferente, e nenhum nó olhou para ele.</p>
+<p><strong>Resposta:</strong> chega a <code>00101</code>, compara a chave inteira e responde que não está.</p>
+</div></details>
+<h4 id="exercicios-12-contar-os-nos">12. Contar os nós</h4>
+<p><strong>Enunciado.</strong> Quantos nós tem uma Patricia com 4 chaves? E com 1.000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> A primeira chave cria uma folha. Cada chave nova cria duas coisas: a folha dela e um nó que olha um bit.</p>
+<p><strong>Resposta:</strong> 1 + 2 · 3 = 7, e 1 + 2 · 999 = 1.999. O tamanho das chaves não muda a conta.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-linux-escolhe-a-rota-pelo-maior-prefixo">1. O Linux escolhe a rota pelo maior prefixo</h3>
+<p>Um endereço de rede é uma sequência de bits, e uma rota vale para todos os endereços que <strong>começam</strong> de um certo jeito. Quando mais de uma serve, vale a de maior prefixo.</p>
+<p>O Linux guarda as rotas numa trie de bits com duas economias:</p>
+<ul>
+<li><strong>caminhos pulados</strong>, como na Patricia: os nós saltam os bits em que não há escolha. Por isso, a folha guarda a chave inteira, e ela é conferida no fim;</li>
+<li><strong>níveis juntos</strong>: um nó cheio pode olhar vários bits de uma vez, e a árvore fica mais baixa.</li>
+</ul>
+<p>O método <code>maiorPrefixo</code> do capítulo faz a mesma pergunta, de um jeito bem mais simples.</p>
+<p><strong>Fonte:</strong> documentação do Linux, <a href="https://www.kernel.org/doc/html/latest/networking/fib_trie.html" target="_blank" rel="noopener noreferrer">fib_trie<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-trie-com-caminhos-juntos-feita-para-o-redis">2. A trie com caminhos juntos, feita para o Redis</h3>
+<p>O Rax é uma biblioteca em C, escrita para uso no Redis, um banco de dados em memória. Ele é uma <em>radix tree</em>: uma trie em que uma sequência de nós com um filho só vira <strong>um nó com várias letras</strong>.</p>
+<p>É a mesma ideia da Patricia, de outro jeito: em vez de pular as letras, ele as guarda juntas no nó. As chaves ficam em ordem alfabética, e dá para andar por elas. Quando uma chave sai, os nós podem ser juntados de novo.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/antirez/rax" target="_blank" rel="noopener noreferrer">README do Rax<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-sugestoes-com-uma-arvore-ternaria">3. Sugestões com uma árvore ternária</h3>
+<p>O Lucene é uma biblioteca de busca em textos. No módulo de sugestões, há uma classe feita com uma árvore ternária, a <code>TSTLookup</code>. O programa monta a árvore com as palavras e depois pede as sugestões para o que foi digitado.</p>
+<p>A documentação avisa que a montagem pode <strong>reordenar</strong> as palavras. É um aviso geral, que vale para todas as formas de sugestão do Lucene. Numa árvore ternária, o capítulo mostra por que a ordem importa: em ordem alfabética, ela fica torta.</p>
+<p><strong>Fonte:</strong> Lucene, <a href="https://lucene.apache.org/core/9_11_0/suggest/org/apache/lucene/search/suggest/tst/TSTLookup.html" target="_blank" rel="noopener noreferrer">TSTLookup<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/quadtree-de-pontos-e-arvore-r"><span>Anterior:</span> Quadtree de pontos e árvore R</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/achar-um-texto"><span>Próximo:</span> Achar um texto</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

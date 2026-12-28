@@ -1,0 +1,519 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heaps | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Deixar o maior sempre à mão, com uma árvore guardada num vetor." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/heaps" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Heaps | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Deixar o maior sempre à mão, com uma árvore guardada num vetor." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/heaps" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Heaps</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 9 de 11</p>
+        <h1>Heaps</h1>
+        <p class="faixa__resumo">Deixar o maior sempre à mão, com uma árvore guardada num vetor.</p>
+        <p class="faixa__meta"><span>15 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/heaps">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#definicao">Definição</a></li>
+                  <li class="guia-sumario__n3"><a href="#representacao">Representação</a></li>
+                  <li class="guia-sumario__n3"><a href="#insercao">Inserção</a></li>
+                  <li class="guia-sumario__n3"><a href="#remocao">Remoção</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanto-custa">Quanto custa</a></li>
+                  <li class="guia-sumario__n3"><a href="#construir-a-partir-de-um-vetor">Construir a partir de um vetor</a></li>
+                  <li class="guia-sumario__n3"><a href="#aplicacoes">Aplicações</a></li>
+                  <li class="guia-sumario__n3"><a href="#na-biblioteca-do-c">Na biblioteca do C++</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-seguir-a-heap">Seguir a heap</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-subir-sem-desenhar">1. Subir sem desenhar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-numero-apagado">2. O número apagado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ate-onde-o-novo-sobe">3. Até onde o novo sobe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quando-sai-o-60">4. Quando sai o 60?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-leitura-fora-do-vetor">5. A leitura fora do vetor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-trocar-os-iguais-tambem">6. Trocar os iguais também?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-construir-e-ordenar">Construir e ordenar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-dois-jeitos-o-mesmo-resultado">7. Dois jeitos, o mesmo resultado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-empates-na-ordenacao">8. Empates na ordenação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-emendar-as-cordas">9. Emendar as cordas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar">Usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-quem-nunca-e-chamado">10. Quem nunca é chamado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-os-proximos-compromissos-de-varias-agendas">11. Os próximos compromissos de várias agendas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-tirar-alguem-do-meio">12. Tirar alguém do meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-o-valor-do-meio-a-cada-chegada">13. O valor do meio, a cada chegada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pensar-sobre-a-heap">Pensar sobre a heap</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-onde-esta-o-terceiro-maior">14. Onde está o terceiro maior?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-a-estrutura-certa-para-cada-pergunta">15. A estrutura certa para cada pergunta</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-despertador-da-libuv">1. O despertador da libuv</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-juntar-registros-de-varios-servidores-em-python">2. Juntar registros de vários servidores, em Python</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-fila-de-prioridade-do-java">3. A fila de prioridade do Java</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Às vezes só interessa saber <strong>quem é o próximo</strong>: o maior, o mais urgente, o mais barato.</li>
+<li>A heap deixa esse valor sempre na raiz. O resto fica só <strong>meio</strong> arrumado, e isso sai barato.</li>
+<li>Ela é uma árvore completa guardada num <strong>vetor</strong>, sem nenhum ponteiro.</li>
+<li>Inserir e remover custam O(log n). Olhar o primeiro custa O(1).</li>
+</ul>
+<h3 id="definicao">Definição</h3>
+<p>Uma <strong>heap binária</strong> segue duas regras:</p>
+<ol>
+<li><strong>Forma:</strong> é uma árvore binária completa. Só o último nível pode ter lugares vagos, e eles ficam à direita.</li>
+<li><strong>Ordem:</strong> na <strong>heap de máximo</strong>, nenhum filho é maior que o pai. Na <strong>heap de mínimo</strong>, nenhum filho é menor.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>          88
+        /    \
+      64      71
+     /  \    /
+   30   52  45</code></pre></div>
+<p>A raiz é o maior valor de todos. Entre <strong>irmãos</strong>, não há regra: o 64 pode ficar à esquerda do 71.</p>
+<h4 id="heap-nao-e-arvore-de-busca">Heap não é árvore de busca</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Heap não é árvore de busca: Árvore de busca, Heap de máximo" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Árvore de busca</th><th scope="col">Heap de máximo</th></tr></thead>
+<tbody>
+<tr><th scope="row">À esquerda do nó</th><td>só menores</td><td>só menores ou iguais</td></tr>
+<tr><th scope="row">À direita do nó</th><td>só maiores</td><td>só menores ou iguais</td></tr>
+<tr><th scope="row">Onde está o maior</th><td>descendo à direita</td><td>na raiz</td></tr>
+<tr><th scope="row">Procurar um valor qualquer</th><td>O(altura)</td><td>O(n)</td></tr>
+<tr><th scope="row">Altura</th><td>depende da ordem de inserção</td><td>sempre a menor possível</td></tr>
+</tbody></table></div>
+<blockquote><p>A palavra <em>heap</em> também dá nome à região de memória usada pelo <code>new</code>. São coisas diferentes, com o mesmo nome.</p></blockquote>
+<h3 id="representacao">Representação</h3>
+<p>Numa árvore completa não há buracos. Por isso, basta escrever os níveis em sequência num vetor:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Representação: Casa, 0, 1, 2, 3, 4, 5" tabindex="0"><table>
+<thead><tr><th scope="col">Casa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody>
+<tr><td>Valor</td><td>88</td><td>64</td><td>71</td><td>30</td><td>52</td><td>45</td></tr>
+</tbody></table></div>
+<p>As contas substituem os ponteiros. Para o nó da casa i:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Representação: Quem, Casa, Para i = 1" tabindex="0"><table>
+<thead><tr><th scope="col">Quem</th><th scope="col">Casa</th><th scope="col">Para i = 1</th></tr></thead>
+<tbody>
+<tr><td>Filho à esquerda</td><td>2i + 1</td><td>3 (o 30)</td></tr>
+<tr><td>Filho à direita</td><td>2i + 2</td><td>4 (o 52)</td></tr>
+<tr><td>Pai</td><td>(i − 1) / 2, sem a parte quebrada</td><td>0 (o 88)</td></tr>
+</tbody></table></div>
+<p>Se a conta do filho passar do fim do vetor, o filho não existe.</p>
+<h3 id="insercao">Inserção</h3>
+<ol>
+<li>Coloque o valor na primeira casa livre. A forma continua certa.</li>
+<li><strong>Suba:</strong> enquanto ele for maior que o pai, troque os dois.</li>
+</ol>
+<p><strong>Exemplo.</strong> Inserir o 75 na heap acima. Ele entra na casa 6, e o pai é o 71: trocam. O novo pai é o 88: para.</p>
+<h3 id="remocao">Remoção</h3>
+<p>Só se remove a <strong>raiz</strong>.</p>
+<ol>
+<li>Leve o último valor para a raiz e diminua o vetor. A forma continua certa.</li>
+<li><strong>Desça:</strong> enquanto algum filho for maior, troque com o <strong>maior dos dois</strong>.</li>
+</ol>
+<p><strong>Por que o maior?</strong> Quem sobe vira pai do irmão. Se subisse o menor, a regra quebraria ali mesmo. É a cena &quot;Erro: trocar com o filho menor&quot;, da <a href="/laboratorio/heaps">demonstração</a>.</p>
+<p><strong>Três cuidados ao descer:</strong> o nó pode não ter filhos, pode ter só o da esquerda, e a conta 2i + 2 pode cair fora do vetor.</p>
+<h3 id="quanto-custa">Quanto custa</h3>
+<p>Subir e descer percorrem no máximo a altura. Como a árvore é completa, a altura é a parte inteira de log₂ n.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa: Estrutura, Ver o maior, Inserir, Remover o maior" tabindex="0"><table>
+<thead><tr><th scope="col">Estrutura</th><th scope="col">Ver o maior</th><th scope="col">Inserir</th><th scope="col">Remover o maior</th></tr></thead>
+<tbody>
+<tr><td>Vetor fora de ordem</td><td>O(n)</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Vetor em ordem crescente</td><td>O(1)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td><strong>Heap</strong></td><td><strong>O(1)</strong></td><td><strong>O(log n)</strong></td><td><strong>O(log n)</strong></td></tr>
+</tbody></table></div>
+<p>Os vetores são ótimos numa operação e ruins em outra. A heap é boa em todas.</p>
+<p>(No C++, inserir no fim de um <code>std::vector</code> às vezes exige copiar tudo para um espaço maior. Na média de muitas inserções, isso não muda a conta.)</p>
+<h3 id="construir-a-partir-de-um-vetor">Construir a partir de um vetor</h3>
+<p>Dá para inserir os valores um por um, em O(n log n). Mas há um jeito melhor:</p>
+<ul>
+<li>as folhas não têm para onde descer: já estão certas;</li>
+<li>comece no <strong>último pai</strong>, a casa n/2 − 1, e volte até a raiz, descendo cada valor.</li>
+</ul>
+<p>O custo é <strong>O(n)</strong>. O motivo: metade dos nós não desce, um quarto desce no máximo um nível, um oitavo desce dois. Só a raiz pode descer tudo.</p>
+<h3 id="aplicacoes">Aplicações</h3>
+<h4 id="lista-de-prioridades">Lista de prioridades</h4>
+<p>Cada item tem um valor e uma prioridade. Sai sempre o de maior prioridade.</p>
+<p><strong>E no empate?</strong> A heap <strong>não</strong> respeita a ordem de chegada por conta própria: veja a cena &quot;Erro: empate fora da ordem de chegada&quot;, da <a href="/laboratorio/heaps">demonstração</a>. A saída é guardar também um número de chegada e comparar por ele quando a prioridade empatar.</p>
+<p>A pilha e a fila são casos particulares: numa, tem prioridade quem chegou por último; na outra, quem chegou primeiro.</p>
+<h4 id="ordenacao-heapsort">Ordenação (Heapsort)</h4>
+<ol>
+<li>Transforme o vetor numa heap de <strong>máximo</strong>.</li>
+<li>Troque a raiz com a última casa. O maior está no lugar definitivo.</li>
+<li>Diminua a heap em 1, desça a nova raiz e repita.</li>
+</ol>
+<p>Custa O(n log n) em <strong>qualquer</strong> caso e não precisa de outro vetor.</p>
+<h4 id="os-k-maiores">Os k maiores</h4>
+<p>Para achar os 10 maiores entre um milhão, não é preciso ordenar tudo. Use uma heap de <strong>mínimo</strong> com 10 lugares. A raiz é o pior dos melhores: quem for maior que ela toma o lugar.</p>
+<h3 id="na-biblioteca-do-c">Na biblioteca do C++</h3>
+<p><code>std::priority_queue</code> é uma heap de <strong>máximo</strong>. Para sair o menor, use <code>std::greater</code> como comparação. Cuidado: na nossa <code>Heap</code>, é o contrário, porque a pergunta dela é &quot;quem sai antes?&quot;.</p>
+<p><code>std::make_heap</code>, <code>std::push_heap</code> e <code>std::pop_heap</code> fazem o mesmo trabalho direto num vetor.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>O vetor 50, 20, 40, 25 é uma heap de máximo?</li>
+<li>Um vetor em ordem decrescente é sempre uma heap de máximo?</li>
+<li>Numa heap de máximo com 1.000 valores diferentes, em que casas pode estar o segundo maior?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Não. O 25, na casa 3, é filho do 20, na casa 1.</li>
+<li>Sim. O pai vem sempre antes do filho no vetor e, portanto, não é menor.</li>
+<li>Só na 1 ou na 2. Em qualquer outra, ele teria acima dele dois valores maiores.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>A <strong>heap B</strong> aparece em vários exercícios. É uma heap de máximo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Heaps: exercícios resolvidos: Casa, 0, 1, 2, 3, 4, 5, 6" tabindex="0"><table>
+<thead><tr><th scope="col">Casa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+<tbody>
+<tr><td>Valor</td><td>95</td><td>80</td><td>60</td><td>35</td><td>75</td><td>10</td><td>50</td></tr>
+</tbody></table></div>
+<h3 id="exercicios-seguir-a-heap">Seguir a heap</h3>
+<h4 id="exercicios-1-subir-sem-desenhar">1. Subir sem desenhar</h4>
+<p><strong>Enunciado.</strong> Uma heap tem 40 casas. Por quais casas passa um valor que sobe da casa 22 até a raiz? A casa 22 tem filhos? Qual é a primeira folha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>Caminho.</strong> O pai de i é (i − 1) / 2, sem a parte quebrada: 22 → <strong>10</strong> → <strong>4</strong> → <strong>1</strong> → <strong>0</strong>. São 4 trocas.</li>
+<li><strong>Filhos.</strong> Estariam em 2 × 22 + 1 = 45 e 46. As casas vão até 39: a 22 é <strong>folha</strong>.</li>
+<li><strong>Primeira folha.</strong> O último pai é o da casa 39: (39 − 1) / 2 = 19. A primeira folha é a casa <strong>20</strong>.</li>
+</ul>
+<p><strong>Resposta:</strong> 22, 10, 4, 1 e 0; não tem filhos; casa 20.</p>
+</div></details>
+<h4 id="exercicios-2-o-numero-apagado">2. O número apagado</h4>
+<p><strong>Enunciado.</strong> Este vetor é uma heap de máximo, mas um valor inteiro se apagou. Que valores podem estar na casa 1?</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. O número apagado: Casa, 0, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><th scope="col">Casa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><td>Valor</td><td>70</td><td>?</td><td>40</td><td>25</td><td>30</td></tr>
+</tbody></table></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Só o pai e os filhos dela dão limites:</p>
+<ul>
+<li>o pai é o 70, na casa 0: o valor é no máximo 70;</li>
+<li>os filhos são o 25 e o 30, nas casas 3 e 4: o valor é no mínimo 30.</li>
+</ul>
+<p>São os inteiros de <strong>30 a 70</strong>: 41 possibilidades.</p>
+<p><strong>E o 40, da casa 2?</strong> Não limita nada. Os dois são irmãos, e entre irmãos não há regra.</p>
+<p><strong>Resposta:</strong> de 30 a 70. A função <code>ehHeapDeMaximo</code> confirma as pontas.</p>
+</div></details>
+<h4 id="exercicios-3-ate-onde-o-novo-sobe">3. Até onde o novo sobe</h4>
+<p><strong>Enunciado.</strong> Um valor inteiro novo entra na heap B. Que valores não sobem nada? Quais chegam à raiz? O que acontece com o 85?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Ele entra na casa 7. O caminho até a raiz passa pelas casas 3, 1 e 0, com os valores 35, 80 e 95.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Até onde o novo sobe: Valor novo, Trocas, Para na casa" tabindex="0"><table>
+<thead><tr><th scope="col">Valor novo</th><th scope="col">Trocas</th><th scope="col">Para na casa</th></tr></thead>
+<tbody>
+<tr><td>até 35</td><td>0</td><td>7</td></tr>
+<tr><td>de 36 a 80</td><td>1</td><td>3</td></tr>
+<tr><td>de 81 a 95</td><td>2</td><td>1</td></tr>
+<tr><td>96 ou mais</td><td>3</td><td>0</td></tr>
+</tbody></table></div>
+<p>O 85 troca com o 35 e com o 80 e para abaixo do 95: 95, <strong>85</strong>, 60, 80, 75, 10, 50, 35.</p>
+<p><strong>Repare nas pontas.</strong> Um valor igual ao pai não sobe: a troca só acontece se ele for <strong>maior</strong>.</p>
+<p><strong>Resposta:</strong> operação <code>inserir</code>.</p>
+</div></details>
+<h4 id="exercicios-4-quando-sai-o-60">4. Quando sai o 60?</h4>
+<p><strong>Enunciado.</strong> Da heap B, quantas remoções são necessárias até sair o 60? Mostre o vetor depois da primeira.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A heap entrega os valores do maior para o menor: 95, 80, 75 e <strong>60</strong>. O 60 é o quarto a sair, embora esteja na casa 2, antes do 75.</p>
+<p>A primeira remoção:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Quando sai o 60?: Passo, Vetor" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">Vetor</th></tr></thead>
+<tbody>
+<tr><td>sai o 95, e o 50 vai para a raiz</td><td><strong>50</strong>, 80, 60, 35, 75, 10</td></tr>
+<tr><td>troca com o 80, o maior filho</td><td>80, <strong>50</strong>, 60, 35, 75, 10</td></tr>
+<tr><td>troca com o 75, o maior filho</td><td>80, 75, 60, 35, <strong>50</strong>, 10</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 4 remoções. Operação <code>remover</code>.</p>
+</div></details>
+<h4 id="exercicios-5-a-leitura-fora-do-vetor">5. A leitura fora do vetor</h4>
+<p><strong>Enunciado.</strong> Esta função de descer funciona em quase todos os testes. Em que caso ela lê uma casa que não existe?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>while (2 * i + 1 &lt; n) {
+    int filho = 2 * i + 1;
+    if (v[filho + 1] &gt; v[filho]) filho++;
+    if (v[filho] &lt;= v[i]) return;
+    std::swap(v[i], v[filho]);
+    i = filho;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O laço garante o filho da esquerda, e mais nada. Se o nó só tem esse filho, a casa <code>filho + 1</code> é igual a n: está <strong>fora</strong> da heap.</p>
+<p><strong>O menor exemplo:</strong> n = 2 e i = 0. O filho está na casa 1, e a função lê a casa 2.</p>
+<p><strong>Por que passa nos testes?</strong> Isso só acontece quando n é <strong>par</strong>, e só no último pai. E o valor lido pode ser pequeno, sem mudar o resultado. Quando for grande, um valor estranho entra na heap.</p>
+<p><strong>O conserto:</strong> <code>if (filho + 1 &lt; n &amp;&amp; v[filho + 1] &gt; v[filho]) filho++;</code>. É assim na função <code>descer</code>.</p>
+</div></details>
+<h4 id="exercicios-6-trocar-os-iguais-tambem">6. Trocar os iguais também?</h4>
+<p><strong>Enunciado.</strong> Na operação de subir, alguém usou <code>&gt;=</code> no lugar de <code>&gt;</code>. A heap continua correta? O que se perde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Continua correta: trocar dois valores iguais não muda o vetor. Mas o trabalho aumenta. Numa heap com 7 valores iguais a 5, insira mais um 5:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Trocar os iguais também?: Comparação, Trocas" tabindex="0"><table>
+<thead><tr><th scope="col">Comparação</th><th scope="col">Trocas</th></tr></thead>
+<tbody>
+<tr><td><code>&gt;</code></td><td>0</td></tr>
+<tr><td><code>&gt;=</code></td><td>3: das casas 7, 3 e 1 até a 0</td></tr>
+</tbody></table></div>
+<p><strong>E se os itens tiverem nome?</strong> Aí a diferença aparece: com <code>&gt;=</code>, o último a chegar passa à frente de quem tem a mesma prioridade.</p>
+<p><strong>Resposta:</strong> use <code>&gt;</code>. Na função <code>subir</code>, é a comparação <code>antes</code>, que responde não para valores iguais.</p>
+</div></details>
+<h3 id="exercicios-construir-e-ordenar">Construir e ordenar</h3>
+<h4 id="exercicios-7-dois-jeitos-o-mesmo-resultado">7. Dois jeitos, o mesmo resultado?</h4>
+<p><strong>Enunciado.</strong> Monte uma heap de máximo com 1, 2 e 3, nessa ordem: (a) inserindo um por um; (b) arrumando o vetor de uma vez. As duas ficam iguais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Dois jeitos, o mesmo resultado?: (a) Um por um, (b) De uma vez" tabindex="0"><table>
+<thead><tr><th scope="col">(a) Um por um</th><th scope="col">(b) De uma vez</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1, 2, 3</td></tr>
+<tr><td>2 sobe: 2, 1</td><td>o único pai é a raiz</td></tr>
+<tr><td>3 sobe: 3, 1, 2</td><td>ela troca com o 3: 3, 2, 1</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> não. (a) dá 3, 1, 2, e (b) dá 3, 2, 1. As duas são heaps corretas: os mesmos valores podem formar várias.</p>
+<p><strong>A consequência para os testes.</strong> Não compare o vetor com um resultado fixo sem saber como ele foi montado. Confira a <strong>regra</strong>, com <code>ehHeapDeMaximo</code>, e a ordem em que os valores saem.</p>
+</div></details>
+<h4 id="exercicios-8-empates-na-ordenacao">8. Empates na ordenação</h4>
+<p><strong>Enunciado.</strong> Uma lista está em ordem de nome: Ana com nota 8 e Bia com nota 8. Ela vai ser ordenada pela nota, com a heap. A Ana continua antes da Bia?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Siga os passos da cena &quot;Ordenar com a heap&quot;, da <a href="/laboratorio/heaps">demonstração</a>, com dois itens:</p>
+<ol>
+<li>construir: as notas são iguais, e nada muda: Ana, Bia;</li>
+<li>trocar a raiz com a última casa: <strong>Bia, Ana</strong>;</li>
+<li>sobrou um item, e acabou.</li>
+</ol>
+<p><strong>Resposta:</strong> não. A ordenação com heap não respeita a ordem de quem empatou. Diz-se que ela <strong>não é estável</strong>.</p>
+<p><strong>A saída:</strong> compare a nota e, no empate, o nome. Assim não há mais empates.</p>
+</div></details>
+<h4 id="exercicios-9-emendar-as-cordas">9. Emendar as cordas</h4>
+<p><strong>Enunciado.</strong> Emendar duas cordas custa a soma dos comprimentos delas. Há cordas de 4, 3, 2 e 6 metros. Qual é o menor custo para fazer uma corda só?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Cada corda entra na conta de novo a cada emenda de que participa. As curtas devem participar mais vezes: emende sempre as <strong>duas menores</strong>. Uma heap de mínimo as entrega.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Emendar as cordas: Emenda, Custo, Cordas depois" tabindex="0"><table>
+<thead><tr><th scope="col">Emenda</th><th scope="col">Custo</th><th scope="col">Cordas depois</th></tr></thead>
+<tbody>
+<tr><td>2 e 3</td><td>5</td><td>4, 5, 6</td></tr>
+<tr><td>4 e 5</td><td>9</td><td>6, 9</td></tr>
+<tr><td>6 e 9</td><td>15</td><td>15</td></tr>
+</tbody></table></div>
+<p><strong>Custo total:</strong> 5 + 9 + 15 = <strong>29</strong>. Emendar na ordem dada custaria 7 + 9 + 15 = 31.</p>
+<p><strong>Custo do programa:</strong> O(n log n). São n − 1 emendas, cada uma com duas remoções e uma inserção.</p>
+<p><strong>Resposta:</strong> função <code>custoDeJuntar</code>. Com uma corda só, ou nenhuma, o custo é 0.</p>
+</div></details>
+<h3 id="exercicios-usar">Usar</h3>
+<h4 id="exercicios-10-quem-nunca-e-chamado">10. Quem nunca é chamado</h4>
+<p><strong>Enunciado.</strong> Numa oficina, sai primeiro o conserto de maior prioridade. Acontece isto: entra Nina (1), entra Otto (3), <strong>sai um</strong>, entra Pia (1), entra Raul (3), e <strong>saem três</strong>. Em que ordem eles saem? Que problema a Nina tem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Quem nunca é chamado: Acontece, Esperando, Sai" tabindex="0"><table>
+<thead><tr><th scope="col">Acontece</th><th scope="col">Esperando</th><th scope="col">Sai</th></tr></thead>
+<tbody>
+<tr><td>Nina e Otto entram</td><td>Nina (1), Otto (3)</td><td>Otto</td></tr>
+<tr><td>Pia e Raul entram</td><td>Nina (1), Pia (1), Raul (3)</td><td>Raul</td></tr>
+<tr><td></td><td>Nina (1), Pia (1)</td><td>Nina, que chegou antes</td></tr>
+<tr><td></td><td>Pia (1)</td><td>Pia</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> Otto, Raul, Nina e Pia. Classe <code>FilaPrioridade</code>.</p>
+<p><strong>O problema.</strong> Enquanto chegar alguém com prioridade 3, a Nina espera, sem limite. Uma saída é <strong>aumentar a prioridade</strong> de quem espera há muito tempo, com a operação <code>mudar</code>, da heap.</p>
+</div></details>
+<h4 id="exercicios-11-os-proximos-compromissos-de-varias-agendas">11. Os próximos compromissos de várias agendas</h4>
+<p><strong>Enunciado.</strong> Há várias agendas, cada uma em ordem de horário. Mostre só os k próximos compromissos, sem juntar tudo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> O próximo é sempre o primeiro de alguma agenda. Ponha o primeiro de cada uma numa heap de mínimo. Quando um sai, entra o seguinte <strong>da mesma agenda</strong>. Pare no k-ésimo.</p>
+<p><strong>Exemplo.</strong> Com {9, 14, 18}, {10, 11} e {8, 20} e k = 4:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. Os próximos compromissos de várias agendas: Sai, Entra, Na heap" tabindex="0"><table>
+<thead><tr><th scope="col">Sai</th><th scope="col">Entra</th><th scope="col">Na heap</th></tr></thead>
+<tbody>
+<tr><td>8</td><td>20</td><td>9, 10, 20</td></tr>
+<tr><td>9</td><td>14</td><td>10, 14, 20</td></tr>
+<tr><td>10</td><td>11</td><td>11, 14, 20</td></tr>
+<tr><td>11</td><td>ninguém</td><td>14, 20</td></tr>
+</tbody></table></div>
+<p><strong>Custo:</strong> O(m + k log m) com a heap montada de uma vez, para m agendas. O tamanho delas não aparece na conta.</p>
+<p><strong>E para juntar tudo?</strong> Use k igual ao total de compromissos.</p>
+<p><strong>Resposta:</strong> 8, 9, 10 e 11. Funções <code>proximos</code> e <code>juntarOrdenadas</code>.</p>
+</div></details>
+<h4 id="exercicios-12-tirar-alguem-do-meio">12. Tirar alguém do meio</h4>
+<p><strong>Enunciado.</strong> A heap só remove a raiz. Tire o 80 da heap B, que está na casa 1, usando as operações que já existem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Faça com que ele vire a raiz:</p>
+<ol>
+<li><strong>mude</strong> a casa 1 para um valor maior que todos, como 96. Ele sobe: 96, 95, 60, 35, 75, 10, 50;</li>
+<li><strong>remova</strong> a raiz. Sai o 96, e o 50 desce: 95, 75, 60, 35, 50, 10.</li>
+</ol>
+<p>Os outros seis continuam lá, e a regra vale.</p>
+<p><strong>E se já houver o maior número possível na heap?</strong> Não há um valor maior para usar. Nesse caso, escreva a operação direto: leve o último valor para a casa vaga e deixe-o subir ou descer.</p>
+<p><strong>O que falta:</strong> saber que o 80 está na casa 1. Procurar custa O(n).</p>
+<p><strong>Resposta:</strong> operações <code>mudar</code> e <code>remover</code>.</p>
+</div></details>
+<h4 id="exercicios-13-o-valor-do-meio-a-cada-chegada">13. O valor do meio, a cada chegada</h4>
+<p><strong>Enunciado.</strong> Chegam números, um a um. Depois de cada chegada, diga qual é o do <strong>meio</strong> na ordem crescente. Com uma quantidade par, use o menor dos dois do meio.</p>
+<p><strong>Exemplo.</strong> Chegam 5, 1, 8 e 3. As respostas são <strong>5, 1, 5 e 3</strong>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> Divida os números em duas heaps:</p>
+<ul>
+<li>a metade de baixo, numa heap de <strong>máximo</strong>;</li>
+<li>a metade de cima, numa heap de <strong>mínimo</strong>.</li>
+</ul>
+<p>As raízes são os dois vizinhos do meio. A de baixo pode ter no máximo um a mais. Se desequilibrar, a raiz de uma passa para a outra.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 13. O valor do meio, a cada chegada: Chega, Metade de baixo, Metade de cima, Meio" tabindex="0"><table>
+<thead><tr><th scope="col">Chega</th><th scope="col">Metade de baixo</th><th scope="col">Metade de cima</th><th scope="col">Meio</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>5</td><td></td><td>5</td></tr>
+<tr><td>1</td><td>1</td><td>5</td><td>1</td></tr>
+<tr><td>8</td><td>1, 5</td><td>8</td><td>5</td></tr>
+<tr><td>3</td><td>1, 3</td><td>5, 8</td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>Custo:</strong> O(log n) por chegada e O(1) para ver o meio. Ordenar tudo a cada vez custaria O(n log n).</p>
+<p><strong>Resposta:</strong> classe <code>Meio</code>.</p>
+</div></details>
+<h3 id="exercicios-pensar-sobre-a-heap">Pensar sobre a heap</h3>
+<h4 id="exercicios-14-onde-esta-o-terceiro-maior">14. Onde está o terceiro maior?</h4>
+<p><strong>Enunciado.</strong> Numa heap de máximo com 1.000 valores diferentes, em que casas pode estar o terceiro maior?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Todos os que estão no caminho dele até a raiz são maiores que ele. Só existem dois maiores: ele tem no máximo <strong>dois</strong> nós acima.</p>
+<p>Isso dá os níveis 1 e 2, ou seja, as casas de <strong>1 a 6</strong>. A raiz fica fora, porque é do maior.</p>
+<p><strong>As seis são mesmo possíveis?</strong> São. Na casa 1 ou na 2, quando o segundo maior é o irmão. Nas casas 3 a 6, quando o segundo maior é o pai.</p>
+<p><strong>Resposta:</strong> nas casas 1 a 6. Para achá-lo, basta olhar 6 valores, qualquer que seja o tamanho da heap.</p>
+</div></details>
+<h4 id="exercicios-15-a-estrutura-certa-para-cada-pergunta">15. A estrutura certa para cada pergunta</h4>
+<p><strong>Enunciado.</strong> Escolha entre pilha, heap e árvore de busca equilibrada: (a) mostrar os 10 produtos mais caros de um arquivo enorme; (b) desfazer a última ação de um editor; (c) um leilão que mostra o maior lance, mas em que qualquer lance pode ser retirado pelo valor.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a) Heap</strong> de mínimo com 10 lugares. A raiz é o mais barato dos dez, e quem for mais caro toma o lugar dele. O arquivo é lido uma vez, sem guardar tudo.</li>
+<li><strong>(b) Pilha.</strong> Só interessa a ação mais recente, e todas as operações custam O(1).</li>
+<li><strong>(c) Árvore de busca.</strong> O maior está descendo à direita, em O(log n), e retirar um lance pelo valor também. Na heap, seria preciso <strong>procurar</strong> o lance, em O(n).</li>
+</ul>
+<p><strong>A pergunta que decide:</strong> você só quer o primeiro, ou também precisa achar os outros?</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-despertador-da-libuv">1. O despertador da libuv</h3>
+<p>Quando um programa pede &quot;faça isto daqui a 5 segundos&quot;, alguém precisa guardar o pedido. A <strong>libuv</strong>, a biblioteca de eventos usada pelo Node.js, guarda os temporizadores dela numa heap de <strong>mínimo</strong>: na raiz está o que vence primeiro.</p>
+<p>Assim, para saber quanto tempo pode esperar, basta olhar a raiz.</p>
+<p>Quando dois vencem no mesmo instante, a libuv compara um <strong>número de ordem</strong>, dado quando cada um começou. É a solução da cena &quot;Empate resolvido&quot;, na <a href="/laboratorio/heaps">demonstração</a>.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/libuv/libuv/blob/v1.x/src/timer.c" target="_blank" rel="noopener noreferrer">libuv, código dos temporizadores<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-juntar-registros-de-varios-servidores-em-python">2. Juntar registros de vários servidores, em Python</h3>
+<p>O módulo <code>heapq</code> do Python traz uma heap de <strong>mínimo</strong> que usa uma lista comum, com as mesmas contas do resumo: os filhos da casa k são 2k + 1 e 2k + 2. Transformar uma lista em heap custa tempo linear, O(n).</p>
+<p>A função <code>merge</code> junta várias sequências que já estão em ordem numa só. O exemplo da documentação é juntar arquivos de registro, cada um já em ordem de horário. É o nosso exercício 11.</p>
+<p>A documentação também trata do empate de prioridades e sugere a mesma saída: um contador de chegada.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener noreferrer">Python, heapq<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-fila-de-prioridade-do-java">3. A fila de prioridade do Java</h3>
+<p>A classe <code>PriorityQueue</code> do Java também é uma heap, com o <strong>menor</strong> na frente. Os custos são os do resumo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. A fila de prioridade do Java: Operação, Custo" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Custo</th></tr></thead>
+<tbody>
+<tr><td>Entrar e sair</td><td>O(log n)</td></tr>
+<tr><td>Ver o primeiro</td><td>O(1)</td></tr>
+<tr><td>Procurar um valor qualquer</td><td>O(n)</td></tr>
+</tbody></table></div>
+<p>Há dois avisos na documentação que agora fazem sentido:</p>
+<ul>
+<li>percorrer a fila <strong>não</strong> mostra os valores em ordem. A heap é só meio arrumada;</li>
+<li>no empate, a escolha é arbitrária.</li>
+</ul>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html" target="_blank" rel="noopener noreferrer">Oracle, PriorityQueue, Java 21<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/arvores"><span>Anterior:</span> Árvores</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/grafos"><span>Próximo:</span> Grafos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

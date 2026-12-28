@@ -1,0 +1,323 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buscar sem recarregar | Desenvolvimento Web (ADS) | learnTECH</title>
+    <meta name="description" content="Pedir só os dados: espera, vazio, falha e a chave que não vai na página." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-web-ads/buscar-sem-recarregar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Buscar sem recarregar | Desenvolvimento Web (ADS) | learnTECH" />
+    <meta property="og:description" content="Pedir só os dados: espera, vazio, falha e a chave que não vai na página." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-web-ads/buscar-sem-recarregar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-web-ads">Desenvolvimento Web (ADS)</a></li>
+            <li><span aria-current="page">Buscar sem recarregar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento Web (ADS): capítulo 4 de 9</p>
+        <h1>Buscar sem recarregar</h1>
+        <p class="faixa__resumo">Pedir só os dados: espera, vazio, falha e a chave que não vai na página.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/buscar-sem-recarregar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-rede-tem-quatro-respostas">A ideia central: a rede tem quatro respostas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-busca-do-mural">Exemplo completo: a busca do mural</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-resposta-que-chega-atrasada">A resposta que chega atrasada</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-chave-nao-vai-na-pagina">A chave não vai na página</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-jeito-antigo">O jeito antigo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-os-dados-que-viajam">Os dados que viajam</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-que-some-no-json">1. O que some no JSON?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-veio-html">2. Veio HTML</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-chave-por-uma-semana">3. A chave por uma semana</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-tempo">O tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-uma-letra-um-pedido">4. Uma letra, um pedido?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-relogio">5. O relógio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-lista-de-antes">6. A lista de antes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-para-todo-mundo">Para todo mundo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-link-do-resultado">7. O link do resultado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-pedido-bloqueado">8. O pedido bloqueado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quem-ouve-a-pagina">9. Quem ouve a página</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-404-que-parece-sucesso">1. O 404 que parece sucesso</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-erro-para-o-resto">2. Um erro para o resto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-balcao-da-farmacia">3. O balcão da farmácia</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O mural ficou grande, e a busca passou para o servidor. Mas ninguém quer ver a página piscar a cada letra. A saída é pedir <strong>só os dados</strong> e redesenhar só a lista. Essa ideia ganhou o nome de <strong>Ajax</strong>.</p>
+<h3 id="a-ideia-central-a-rede-tem-quatro-respostas">A ideia central: a rede tem quatro respostas</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a rede tem quatro respostas: Situação, Mostre" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Mostre</th></tr></thead>
+<tbody>
+<tr><td>esperando</td><td>&quot;Procurando…&quot;</td></tr>
+<tr><td>chegou, com itens</td><td>a lista</td></tr>
+<tr><td>chegou, vazia</td><td>&quot;Nada com 'bola'.&quot;</td></tr>
+<tr><td>falhou</td><td>&quot;Não consegui procurar. Tentar de novo?&quot;</td></tr>
+</tbody></table></div>
+<p>Quem programa só a segunda tem uma página que funciona na própria mesa.</p>
+<p>Os dados viajam em <strong>JSON</strong>, que é texto. O <code>X</code> de Ajax vinha de XML, o formato da época.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a rede tem quatro respostas: Em JSON, Escreve-se" tabindex="0"><table>
+<thead><tr><th scope="col">Em JSON</th><th scope="col">Escreve-se</th></tr></thead>
+<tbody>
+<tr><td>um aviso, com nome e valor</td><td><code>{ &quot;nome&quot;: &quot;Chaves&quot; }</code></td></tr>
+<tr><td>uma lista</td><td><code><span class="guia-inteiro">[ … ]</span></code></td></tr>
+<tr><td>texto e nome de campo</td><td>sempre com aspas <strong>duplas</strong></td></tr>
+<tr><td>os outros valores</td><td>número, <code>true</code>, <code>false</code> e <code>null</code></td></tr>
+</tbody></table></div>
+<p>Não cabem comentário nem vírgula sobrando no fim.</p>
+<h3 id="exemplo-completo-a-busca-do-mural">Exemplo completo: a busca do mural</h3>
+<p>A função recebe o <code>buscar</code> de fora. Na página, é o <code>fetch</code>. No teste, um de mentira.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function pedirAvisos(texto, buscar) {
+  const resposta = await buscar('/api/avisos?' + new URLSearchParams({ q: texto }));
+  if (!resposta.ok) throw new Error(`O servidor respondeu ${resposta.status}`);
+  return resposta.json();
+}
+
+const certo = async (endereco) =&gt; ({ ok: true, status: 200, json: async () =&gt; [{ nome: 'Chaves', endereco }] });
+const caido = async () =&gt; ({ ok: false, status: 500 });
+
+(async () =&gt; {
+  console.log(await pedirAvisos('pão &amp; leite', certo));
+  await pedirAvisos('x', caido).catch((erro) =&gt; console.log(erro.message));
+})();</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ { nome: 'Chaves', endereco: '/api/avisos?q=p%C3%A3o+%26+leite' } ]
+O servidor respondeu 500</samp></pre>
+<p><strong>A linha do <code>ok</code> é a que mais se esquece.</strong> Para o <code>fetch</code>, uma resposta 500 é uma resposta: ele só falha sozinho quando a resposta não chega ao programa, como na queda da rede ou no bloqueio por CORS. O <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer">MDN<span class="sr-only"> (abre em nova aba)</span></a> avisa disso e confere o <code>ok</code> já no primeiro exemplo.</p>
+<h3 id="a-resposta-que-chega-atrasada">A resposta que chega atrasada</h3>
+<p>A pessoa digita &quot;ch&quot; e depois &quot;chave&quot;. O pedido de &quot;ch&quot; demora, chega <strong>por último</strong> e cobre o certo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const esperar = (ms, valor) =&gt; new Promise((r) =&gt; setTimeout(r, ms, valor));
+const lento = (texto) =&gt; esperar(texto === 'ch' ? 40 : 5, `lista de &quot;${texto}&quot;`);
+
+let tela = '';
+let ultimo = 0;
+async function procurarNaRede(texto) {
+  const meu = ++ultimo;
+  const lista = await lento(texto);
+  if (meu === ultimo) tela = lista;
+}
+
+(async () =&gt; {
+  await Promise.all([procurarNaRede('ch'), procurarNaRede('chave')]);
+  console.log(tela);
+})();</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>lista de &quot;chave&quot;</samp></pre>
+<p>Cada pedido tem um número, e só o último pode desenhar.</p>
+<h3 id="a-chave-nao-vai-na-pagina">A chave não vai na página</h3>
+<p>O mural quer mostrar fotos de um serviço de imagens, que pede uma chave. O primeiro impulso:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const chave = 'chave-inventada-123';
+fetch('https://fotos.exemplo/busca?q=guarda-chuva&amp;chave=' + chave);</code></pre></div>
+<p>Tudo o que a página tem, o visitante também tem. Ele abre a aba Rede e copia a chave. Trocar as letras de lugar ou esconder em outro arquivo não muda nada: o navegador precisa dela inteira para fazer o pedido. Quem copiar gasta o seu limite, ou a sua conta.</p>
+<p>O caminho certo passa pelo <strong>seu</strong> servidor. A página pede <code>/api/fotos?q=guarda-chuva</code>. O servidor põe a chave e devolve só o que a página usa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function fotos(texto, chave, buscar) {
+  const resposta = await buscar('https://fotos.exemplo/busca?' + new URLSearchParams({ q: texto }), {
+    headers: { Authorization: `Bearer ${chave}` },
+  });
+  if (!resposta.ok) throw new Error('O serviço de fotos não respondeu.');
+  return (await resposta.json()).map(({ titulo, endereco }) =&gt; ({ titulo, endereco }));
+}
+const servicoDeMentira = async (_, { headers }) =&gt; ({
+  ok: headers.Authorization === 'Bearer chave-inventada-123',
+  json: async () =&gt; [{ titulo: 'Azul', endereco: '/azul.jpg', conta: 'interna' }],
+});
+(async () =&gt; console.log(await fotos('guarda-chuva', 'chave-inventada-123', servicoDeMentira)))();</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ { titulo: 'Azul', endereco: '/azul.jpg' } ]</samp></pre>
+<p>Aqui a chave está escrita porque é inventada. A de verdade vem do ambiente, com <code>process.env.CHAVE_DAS_FOTOS</code>: é o assunto do <a href="/disciplinas/desenvolvimento-web-ads/o-mural-inteiro">capítulo 9</a>. Limite também quantos pedidos cada visitante faz, ou o seu servidor vira a porta aberta.</p>
+<p>Há chaves feitas para ficar na página, como as de alguns mapas. Elas só são seguras com o limite por endereço de site ligado no painel do serviço. A documentação dele diz qual é o caso.</p>
+<h3 id="o-jeito-antigo">O jeito antigo</h3>
+<p>Antes do <code>fetch</code>, usava-se o <code>XMLHttpRequest</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O jeito antigo: XMLHttpRequest, fetch" tabindex="0"><table>
+<thead><tr><td></td><th scope="col"><code>XMLHttpRequest</code></th><th scope="col"><code>fetch</code></th></tr></thead>
+<tbody>
+<tr><th scope="row">Avisa que chegou</th><td>um evento, com <code>readyState</code> igual a 4</td><td>uma promessa</td></tr>
+<tr><th scope="row">Precisa conferir o número</th><td>sim, <code>status</code></td><td>sim, <code>ok</code></td></tr>
+<tr><th scope="row">Modo que trava a página</th><td>existe, e está <a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Synchronous_and_Asynchronous_Requests" target="_blank" rel="noopener noreferrer">em desuso<span class="sr-only"> (abre em nova aba)</span></a></td><td>não existe</td></tr>
+</tbody></table></div>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Faça a busca funcionar com o formulário comum.</li>
+<li>Crie, no servidor, um endereço que devolve JSON.</li>
+<li>Escreva a função que pede, com a conferência do <code>ok</code>.</li>
+<li>Desenhe as quatro situações.</li>
+<li>Numere os pedidos.</li>
+<li>Na aba Rede, escolha uma conexão lenta e depois &quot;offline&quot;.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Desliguei a rede com a página aberta e vi o que ela diz a quem usa.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A página pede só os dados e redesenha só a lista. A rede pode demorar, voltar vazia ou falhar.</p>
+<h3 id="exercicios-os-dados-que-viajam">Os dados que viajam</h3>
+<h4 id="exercicios-1-o-que-some-no-json">1. O que some no JSON?</h4>
+<p><strong>Enunciado.</strong> Um objeto tem uma data, um campo <code>undefined</code> e uma função. O que sobra depois do <code>JSON.stringify</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O JSON só conhece texto, número, verdadeiro, falso, nulo, lista e objeto.</p>
+<p><strong>Resposta:</strong> <strong>só a data, e como texto</strong>. O campo <code>undefined</code> e a função somem.</p>
+</div></details>
+<h4 id="exercicios-2-veio-html">2. Veio HTML</h4>
+<p><strong>Enunciado.</strong> O programa esperava JSON, e o servidor mandou uma página de erro em HTML. O que acontece no <code>JSON.parse</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro sinal é <code>&lt;</code>, que não começa nenhum JSON.</p>
+<p><strong>Resposta:</strong> <strong>dá <code>SyntaxError</code></strong>. Confira o <code>ok</code> antes de ler e trate também esse erro.</p>
+</div></details>
+<h4 id="exercicios-3-a-chave-por-uma-semana">3. A chave por uma semana</h4>
+<p><strong>Enunciado.</strong> Uma chave de serviço ficou uma semana na página. Você a tirou do arquivo. Resolveu?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Quem copiou ainda a tem, e ela ainda vale.</p>
+<p><strong>Resposta:</strong> <strong>não resolveu</strong>. Cancele a chave no serviço, crie outra e veja se houve uso que não é seu.</p>
+</div></details>
+<h3 id="exercicios-o-tempo">O tempo</h3>
+<h4 id="exercicios-4-uma-letra-um-pedido">4. Uma letra, um pedido?</h4>
+<p><strong>Enunciado.</strong> É bom mandar um pedido a cada letra que a pessoa digita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> “guarda” são seis letras: seis pedidos, e só o último interessa.</p>
+<p><strong>Resposta:</strong> <strong>melhor esperar ela parar, por uns 300 milésimos de segundo</strong>: seis pedidos viram um.</p>
+</div></details>
+<h4 id="exercicios-5-o-relogio">5. O relógio</h4>
+<p><strong>Enunciado.</strong> Para esperar a pessoa parar de digitar, o que o programa faz a cada letra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Se o relógio não for zerado, cada letra gera o seu pedido, só que atrasado.</p>
+<p><strong>Resposta:</strong> <strong>cancela o relógio anterior e começa outro</strong>, com <code>clearTimeout</code> e <code>setTimeout</code>.</p>
+</div></details>
+<h4 id="exercicios-6-a-lista-de-antes">6. A lista de antes</h4>
+<p><strong>Enunciado.</strong> A rede caiu, e a lista da busca anterior continua na tela. O que dizer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Apagar tiraria da pessoa o que ela lia. Calar faria parecer que a lista é da busca nova.</p>
+<p><strong>Resposta:</strong> <strong>por exemplo: “Não consegui procurar. A lista abaixo é da busca anterior.”</strong></p>
+</div></details>
+<h3 id="exercicios-para-todo-mundo">Para todo mundo</h3>
+<h4 id="exercicios-7-o-link-do-resultado">7. O link do resultado</h4>
+<p><strong>Enunciado.</strong> A busca sem recarregar funciona, mas não dá para mandar o link do resultado. Como consertar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O endereço não mudou, e por isso o link abre a página sem a busca.</p>
+<p><strong>Resposta:</strong> <strong>escreva a busca no endereço, com <code>history.replaceState</code>, e leia o endereço ao abrir</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-o-pedido-bloqueado">8. O pedido bloqueado</h4>
+<p><strong>Enunciado.</strong> O navegador diz que o pedido a outro site foi bloqueado por “CORS”. É defeito do seu código?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O outro site não autorizou páginas de fora a lerem a resposta.</p>
+<p><strong>Resposta:</strong> <strong>quase sempre, não</strong>. Peça a autorização a ele, ou faça o pedido pelo seu servidor.</p>
+</div></details>
+<h4 id="exercicios-9-quem-ouve-a-pagina">9. Quem ouve a página</h4>
+<p><strong>Enunciado.</strong> A lista mudou, e o leitor de tela não disse nada. O que falta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Ele só anuncia sozinho as áreas marcadas para isso.</p>
+<p><strong>Resposta:</strong> <strong>um texto com <code>role=&quot;status&quot;</code>, como “2 avisos com ‘praça’”</strong>. Mude só esse texto, sem levar o foco embora.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-404-que-parece-sucesso">1. O 404 que parece sucesso</h3>
+<p>O MDN explica que, com uma resposta de erro como a 404, o <code>fetch</code> entrega a resposta do mesmo jeito. Quem precisa conferir o número é o seu programa. O <code>ok</code> só é verdadeiro na faixa dos 200.</p>
+<p><strong>O que fazer:</strong> procure cada <code>fetch</code> do projeto e veja se há um <code>if (!resposta.ok)</code> antes de ler o conteúdo.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer">MDN, como usar o Fetch<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-erro-para-o-resto">2. Um erro para o resto</h3>
+<p>O manual britânico lembra: se o navegador não conhece um comando usado no JavaScript, dá erro, e o resto daquele código não roda.</p>
+<p><strong>O que fazer:</strong> deixe a busca funcionar com o formulário comum. O pedido sem recarregar é um conforto a mais, por cima.</p>
+<p><strong>Fonte:</strong> <a href="https://www.gov.uk/service-manual/technology/using-progressive-enhancement" target="_blank" rel="noopener noreferrer">GOV.UK, melhoria progressiva<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-balcao-da-farmacia">3. O balcão da farmácia</h3>
+<p><strong>Exemplo nosso:</strong> a atendente digita o remédio, e a lista pisca com resultados de buscas antigas. Ela já entregou o preço errado uma vez. Dois consertos resolvem: esperar a pessoa parar e numerar os pedidos.</p>
+<p><strong>O que fazer:</strong> na aba Rede, escolha uma conexão lenta e digite depressa. Veja se a lista é a do que está escrito na caixa.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Desenvolvimento Web em HTML5, CSS, JavaScript e PHP do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/desenvolvimento-web-ads/a-lista-que-responde"><span>Anterior:</span> A lista que responde</a>
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-web-ads/a-pagina-montada-no-servidor"><span>Próximo:</span> A página montada no servidor</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

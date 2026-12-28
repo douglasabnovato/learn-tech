@@ -1,0 +1,480 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Introdução à ordenação | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Bolha, seleção, inserção e Shell: como cada um põe em ordem e quanto trabalha." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Introdução à ordenação | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Bolha, seleção, inserção e Shell: como cada um põe em ordem e quanto trabalha." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Introdução à ordenação</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 11 de 11</p>
+        <h1>Introdução à ordenação</h1>
+        <p class="faixa__resumo">Bolha, seleção, inserção e Shell: como cada um põe em ordem e quanto trabalha.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>17 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/introducao-a-ordenacao">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#introducao">Introdução</a></li>
+                  <li class="guia-sumario__n3"><a href="#metodo-bubblesort-bolha">Método BubbleSort (bolha)</a></li>
+                  <li class="guia-sumario__n3"><a href="#metodo-selectionsort-selecao">Método SelectionSort (seleção)</a></li>
+                  <li class="guia-sumario__n3"><a href="#metodo-insertionsort-insercao">Método InsertionSort (inserção)</a></li>
+                  <li class="guia-sumario__n3"><a href="#metodo-shellsort">Método ShellSort</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparacao">Comparação</a></li>
+                  <li class="guia-sumario__n3"><a href="#qual-escolher">Qual escolher</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-seguir-os-metodos">Seguir os métodos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-bolha">1. Bolha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-selecao">2. Seleção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-insercao">3. Inserção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-shell">4. Shell</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-os-passos-do-shell">5. Os passos do Shell</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-que-metodo-e-este">6. Que método é este?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar">Contar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-comparacoes-da-selecao">7. Comparações da seleção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-melhor-e-o-pior-vetor">8. O melhor e o pior vetor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quantas-trocas-a-bolha-faz">9. Quantas trocas a bolha faz?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mudar-os-metodos">Mudar os métodos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-do-maior-para-o-menor">10. Do maior para o menor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-duas-chaves">11. Duas chaves</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-selecao-estavel">12. Seleção estável</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar-a-ordem">Usar a ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-ha-repetidos">13. Há repetidos?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-contar-e-tirar-repetidos">14. Contar e tirar repetidos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-o-k-esimo-menor">15. O k-ésimo menor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-vale-a-pena-ordenar">16. Vale a pena ordenar?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-17-escolher-o-metodo">17. Escolher o método</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-ordenar-por-duas-chaves-em-python">1. Ordenar por duas chaves, em Python</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-insercao-dentro-do-std-sort">2. A inserção dentro do std::sort</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-quando-nao-cabe-na-memoria-postgresql">3. Quando não cabe na memória: PostgreSQL</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li><strong>Bolha:</strong> troca vizinhos fora de ordem até não haver mais trocas.</li>
+<li><strong>Seleção:</strong> procura o menor e o põe na frente. Depois repete com o resto.</li>
+<li><strong>Inserção:</strong> pega um valor por vez e o encaixa na parte que já está em ordem.</li>
+<li><strong>Shell:</strong> é a inserção, mas primeiro com saltos grandes. É o único dos quatro que serve para milhares de valores.</li>
+</ul>
+<h3 id="introducao">Introdução</h3>
+<p><strong>Ordenar</strong> é rearrumar os valores em ordem crescente ou decrescente.</p>
+<p>O maior motivo é <strong>buscar depois</strong>. Num vetor em ordem, a busca binária descarta metade a cada comparação. A ordem também deixa os iguais lado a lado, o que ajuda a achar repetidos e a contar.</p>
+<h4 id="alguns-conceitos">Alguns conceitos</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Alguns conceitos: Palavra, Significado" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">Significado</th></tr></thead>
+<tbody>
+<tr><td><strong>Registro</strong></td><td>um item da tabela, como um aluno</td></tr>
+<tr><td><strong>Chave</strong></td><td>o campo usado para comparar, como a nota</td></tr>
+<tr><td><strong>Ordenação interna</strong></td><td>tudo cabe na memória principal</td></tr>
+<tr><td><strong>Ordenação externa</strong></td><td>os dados não cabem, e parte fica no disco</td></tr>
+<tr><td><strong>Estável</strong></td><td>registros com chaves iguais mantêm a ordem em que estavam</td></tr>
+</tbody></table></div>
+<p>Neste capítulo, toda ordenação é interna.</p>
+<h4 id="vale-a-pena-ordenar">Vale a pena ordenar?</h4>
+<p>Depende de quantas buscas vêm depois. Para uma busca só, percorrer o vetor é mais barato do que ordenar. O exercício 16 faz a conta.</p>
+<h4 id="como-medir">Como medir</h4>
+<p>Contamos <strong>comparações</strong> e <strong>gravações</strong> no vetor. Uma troca são duas gravações. Olhamos três situações: o melhor caso, o pior e o médio.</p>
+<h3 id="metodo-bubblesort-bolha">Método BubbleSort (bolha)</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int fim = n - 1; fim &gt; 0; fim--) {
+    bool trocou = false;
+    for (int i = 0; i &lt; fim; i++) {
+        if (v[i + 1] &lt; v[i]) { std::swap(v[i], v[i + 1]);  trocou = true; }
+    }
+    if (!trocou) break;
+}</code></pre></div>
+<p>A cada passada, o maior da parte que falta chega ao fim. Por isso, a passada seguinte pode ser mais curta.</p>
+<p>A variável <code>trocou</code> é uma melhoria: sem nenhuma troca, o vetor está pronto. Sem ela, um vetor já em ordem custaria O(n²) comparações.</p>
+<h3 id="metodo-selectionsort-selecao">Método SelectionSort (seleção)</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 0; i &lt; n - 1; i++) {
+    int m = i;
+    for (int j = i + 1; j &lt; n; j++) {
+        if (v[j] &lt; v[m]) m = j;
+    }
+    if (m != i) std::swap(v[i], v[m]);
+}</code></pre></div>
+<p>São sempre n(n − 1)/2 comparações, em qualquer ordem inicial. Em troca, ele faz no máximo n − 1 trocas: o menor número entre os três métodos simples, no pior caso.</p>
+<p><strong>Não é estável:</strong> a troca pode jogar um valor por cima de um igual. É a cena &quot;Erro: a seleção embaralha os iguais&quot;, da <a href="/laboratorio/introducao-a-ordenacao">demonstração</a>.</p>
+<h3 id="metodo-insertionsort-insercao">Método InsertionSort (inserção)</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 1; i &lt; n; i++) {
+    int pivo = v[i], j = i;
+    while (j &gt; 0 &amp;&amp; pivo &lt; v[j - 1]) {
+        v[j] = v[j - 1];  j--;
+    }
+    v[j] = pivo;
+}</code></pre></div>
+<p>É como arrumar cartas na mão. A parte da esquerda está sempre em ordem, e o <strong>pivô</strong> entra nela.</p>
+<p>Num vetor quase em ordem, cada pivô anda pouco, e o custo fica perto de O(n).</p>
+<p><strong>O detalhe do <code>&lt;</code>:</strong> com <code>&lt;=</code>, o pivô passaria na frente dos iguais, e o método deixaria de ser estável.</p>
+<h3 id="metodo-shellsort">Método ShellSort</h3>
+<p>O ponto fraco da inserção é andar <strong>uma casa por vez</strong>. Um valor pequeno no fim do vetor precisa de muitos passos para chegar ao começo.</p>
+<p>O Shell, criado por Donald Shell em 1959, compara cada valor com quem está <strong>h casas antes</strong>. Com h grande, os valores dão saltos longos. Depois, h diminui. No fim, com h = 1, ele é a inserção comum, mas num vetor quase pronto.</p>
+<p><strong>Quais passos usar?</strong> Um conjunto conhecido, atribuído a Knuth, começa em 1 e segue a conta h = 3h + 1: 1, 4, 13, 40, 121, 364... Comece pelo maior que servir e volte. No nosso código, para 1.000 valores: 364, 121, 40, 13, 4, 1.</p>
+<p>O último passo <strong>tem</strong> de ser 1. Sem ele, o vetor pode terminar fora de ordem.</p>
+<p><strong>Não é estável:</strong> um salto pode passar por cima de um igual.</p>
+<h3 id="comparacao">Comparação</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparação: Método, Melhor caso, Caso médio, Pior caso, Estável?" tabindex="0"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">Melhor caso</th><th scope="col">Caso médio</th><th scope="col">Pior caso</th><th scope="col">Estável?</th></tr></thead>
+<tbody>
+<tr><td>Bolha, com <code>trocou</code></td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>sim</td></tr>
+<tr><td>Seleção</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>não</td></tr>
+<tr><td>Inserção</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>sim</td></tr>
+<tr><td>Shell, passos 3h + 1</td><td>O(n log n)</td><td>sem fórmula exata conhecida</td><td>O(n^1,5)</td><td>não</td></tr>
+</tbody></table></div>
+<p>Os quatro usam só O(1) de memória a mais.</p>
+<p><strong>Na prática.</strong> Comparações contadas por um programa nosso em JavaScript, num vetor sorteado de cada tamanho:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparação: Método, 1.000 valores, 10.000 valores" tabindex="0"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">1.000 valores</th><th scope="col">10.000 valores</th></tr></thead>
+<tbody>
+<tr><td>Bolha</td><td>499 mil</td><td>50 milhões</td></tr>
+<tr><td>Seleção</td><td>500 mil</td><td>50 milhões</td></tr>
+<tr><td>Inserção</td><td>255 mil</td><td>25 milhões</td></tr>
+<tr><td>Shell</td><td>14 mil</td><td>242 mil</td></tr>
+</tbody></table></div>
+<p>Com 10 vezes mais valores, os três primeiros fazem perto de 100 vezes mais comparações. O Shell faz cerca de 17 vezes mais.</p>
+<h3 id="qual-escolher">Qual escolher</h3>
+<ul>
+<li><strong>Poucos valores, ou quase em ordem:</strong> inserção.</li>
+<li><strong>Gravar é caro e comparar é barato:</strong> seleção.</li>
+<li><strong>Alguns milhares, com código curto:</strong> Shell.</li>
+<li><strong>No dia a dia:</strong> a ordenação da linguagem, como <code>std::sort</code> ou <code>std::stable_sort</code>.</li>
+</ul>
+<p>A bolha serve mais para aprender.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>O vetor já está em ordem, e a bolha usa a variável <code>trocou</code>. Qual dos quatro faz mais comparações?</li>
+<li>Por que a inserção com h = 4 sozinha não basta?</li>
+<li>Você quer ordenar por nome e, depois, por cidade, sem perder a ordem dos nomes. O que o segundo método precisa ter?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>A seleção: sempre n(n − 1)/2.</li>
+<li>Ela só põe em ordem os valores que estão a 4 casas um do outro. Os vizinhos nunca são comparados.</li>
+<li>Ser estável.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Nos exercícios 1 a 3, o vetor é <strong>7 3 9 1 5</strong>.</p>
+<h3 id="exercicios-seguir-os-metodos">Seguir os métodos</h3>
+<h4 id="exercicios-1-bolha">1. Bolha</h4>
+<p><strong>Enunciado.</strong> Mostre o vetor depois de cada passada. Conte comparações e trocas.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Bolha: Passada, Vetor no fim, Comparações, Trocas" tabindex="0"><table>
+<thead><tr><th scope="col">Passada</th><th scope="col">Vetor no fim</th><th scope="col">Comparações</th><th scope="col">Trocas</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3 7 1 5 <strong>9</strong></td><td>4</td><td>3</td></tr>
+<tr><td>2</td><td>3 1 5 <strong>7 9</strong></td><td>3</td><td>2</td></tr>
+<tr><td>3</td><td>1 3 <strong>5 7 9</strong></td><td>2</td><td>1</td></tr>
+<tr><td>4</td><td><strong>1 3 5 7 9</strong></td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<p><strong>Total:</strong> 10 comparações e 6 trocas. Em negrito, os valores no lugar final.</p>
+<p><strong>Resposta:</strong> função <code>bolha</code>.</p>
+</div></details>
+<h4 id="exercicios-2-selecao">2. Seleção</h4>
+<p><strong>Enunciado.</strong> Faça o mesmo com a seleção.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Seleção: Passada, Menor, Vetor no fim, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Passada</th><th scope="col">Menor</th><th scope="col">Vetor no fim</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1, troca com o 7</td><td><strong>1</strong> 3 9 7 5</td><td>4</td></tr>
+<tr><td>2</td><td>3, já no lugar</td><td><strong>1 3</strong> 9 7 5</td><td>3</td></tr>
+<tr><td>3</td><td>5, troca com o 9</td><td><strong>1 3 5</strong> 7 9</td><td>2</td></tr>
+<tr><td>4</td><td>7, já no lugar</td><td><strong>1 3 5 7 9</strong></td><td>1</td></tr>
+</tbody></table></div>
+<p><strong>Total:</strong> 10 comparações e só 2 trocas.</p>
+<p><strong>Resposta:</strong> função <code>selecao</code>.</p>
+</div></details>
+<h4 id="exercicios-3-insercao">3. Inserção</h4>
+<p><strong>Enunciado.</strong> Faça o mesmo com a inserção.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Inserção: Pivô, Quem anda, Vetor, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Pivô</th><th scope="col">Quem anda</th><th scope="col">Vetor</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>7</td><td><strong>3 7</strong> 9 1 5</td><td>1</td></tr>
+<tr><td>9</td><td>ninguém</td><td><strong>3 7 9</strong> 1 5</td><td>1</td></tr>
+<tr><td>1</td><td>9, 7, 3</td><td><strong>1 3 7 9</strong> 5</td><td>3</td></tr>
+<tr><td>5</td><td>9, 7</td><td><strong>1 3 5 7 9</strong></td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>Total:</strong> 8 comparações. Aqui o negrito é a parte em ordem, que ainda pode mudar.</p>
+<p><strong>Resposta:</strong> função <code>insercao</code>.</p>
+</div></details>
+<h4 id="exercicios-4-shell">4. Shell</h4>
+<p><strong>Enunciado.</strong> Ordene 12 5 9 1 7 3 8 2 com os passos 4 e 1. Valeu a pena?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com h = 4, há quatro pares: (12, 7), (5, 3), (9, 8) e (1, 2). Os três primeiros trocam de lado:</p>
+<p>12 5 9 1 7 3 8 2 → <strong>7 3 8 1 12 5 9 2</strong></p>
+<p>Com h = 1, a inserção comum termina: 1 2 3 5 7 8 9 12.</p>
+<p><strong>Valeu a pena?</strong> Conte quantas vezes um valor maior anda para dar lugar ao pivô:</p>
+<ul>
+<li>só com a inserção: <strong>19</strong>;</li>
+<li>com o Shell: 3 no passo 4 e 14 no passo 1, <strong>17</strong> ao todo.</li>
+</ul>
+<p>Os 3 saltos pouparam 5 andadas. Com 8 valores, o ganho é pequeno, e a passada a mais tem o seu custo. A diferença aparece com muitos valores: veja a tabela do resumo.</p>
+<p><strong>Resposta:</strong> função <code>shell</code>.</p>
+</div></details>
+<h4 id="exercicios-5-os-passos-do-shell">5. Os passos do Shell</h4>
+<p><strong>Enunciado.</strong> Com a regra h = 3h + 1, quais passos o nosso código usa para 100 e para 500 valores?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O laço cresce enquanto h é menor que n/3, com divisão inteira.</p>
+<ul>
+<li><strong>100:</strong> n/3 = 33. 1, 4, 13, 40, e para. Passos: 40, 13, 4, 1.</li>
+<li><strong>500:</strong> n/3 = 166. 1, 4, 13, 40, 121, 364, e para. Passos: 364, 121, 40, 13, 4, 1.</li>
+</ul>
+<p>Para voltar, basta h / 3 com divisão inteira: 364 / 3 = 121, 121 / 3 = 40.</p>
+<p><strong>Resposta:</strong> dentro da função <code>shell</code>.</p>
+</div></details>
+<h4 id="exercicios-6-que-metodo-e-este">6. Que método é este?</h4>
+<p><strong>Enunciado.</strong> O vetor era 6 2 8 4 1 7. Depois de duas passadas, ficou de três formas, uma para cada método simples. Qual é qual?</p>
+<ul>
+<li>(a) 1 2 8 4 6 7</li>
+<li>(b) 2 4 1 6 7 8</li>
+<li>(c) 2 6 8 4 1 7</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a) Seleção:</strong> os dois menores estão no começo, já no lugar final.</li>
+<li><strong>(b) Bolha:</strong> os dois maiores estão no fim, já no lugar final.</li>
+<li><strong>(c) Inserção:</strong> os três primeiros são os mesmos de antes, agora em ordem, e o resto não foi tocado.</li>
+</ul>
+</div></details>
+<h3 id="exercicios-contar">Contar</h3>
+<h4 id="exercicios-7-comparacoes-da-selecao">7. Comparações da seleção</h4>
+<p><strong>Enunciado.</strong> Quantas comparações a seleção faz com n valores? E com 2.000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A primeira passada faz n − 1, a segunda n − 2, e assim até 1. A soma é <strong>n(n − 1)/2</strong>.</p>
+<p>Com 2.000: 2.000 · 1.999 / 2 = <strong>1.999.000</strong>. A ordem inicial não muda nada.</p>
+</div></details>
+<h4 id="exercicios-8-o-melhor-e-o-pior-vetor">8. O melhor e o pior vetor</h4>
+<p><strong>Enunciado.</strong> Conte as comparações de cada método com 8 valores já em ordem e com 8 valores em ordem inversa.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. O melhor e o pior vetor: Em ordem, Inversa" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Em ordem</th><th scope="col">Inversa</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bolha</th><td>7</td><td>28</td></tr>
+<tr><th scope="row">Seleção</th><td>28</td><td>28</td></tr>
+<tr><th scope="row">Inserção</th><td>7</td><td>28</td></tr>
+<tr><th scope="row">Shell</th><td>11</td><td>20</td></tr>
+</tbody></table></div>
+<p>No vetor em ordem, a bolha para na primeira passada, e na inserção nenhum pivô anda. O Shell faz um pouco mais, porque passa duas vezes: com h = 4 e com h = 1.</p>
+<p><strong>Resposta:</strong> as contas foram conferidas com um programa em JavaScript.</p>
+</div></details>
+<h4 id="exercicios-9-quantas-trocas-a-bolha-faz">9. Quantas trocas a bolha faz?</h4>
+<p><strong>Enunciado.</strong> Sem rodar o método, diga quantas trocas a bolha faz em 7 3 9 1 5.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Conte os pares em que o maior vem <strong>antes</strong> do menor, as <strong>inversões</strong>: (7, 3), (7, 1), (7, 5), (3, 1), (9, 1) e (9, 5). São <strong>6</strong>.</p>
+<p>Cada troca de vizinhos desfaz exatamente uma inversão. Por isso, o número de trocas é sempre o de inversões. É também o total de casas andadas na inserção.</p>
+</div></details>
+<h3 id="exercicios-mudar-os-metodos">Mudar os métodos</h3>
+<h4 id="exercicios-10-do-maior-para-o-menor">10. Do maior para o menor</h4>
+<p><strong>Enunciado.</strong> Faça os métodos ordenarem em ordem decrescente, sem reescrevê-los.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Eles recebem uma função <code>menor(a, b)</code>, que diz se <code>a</code> vem antes de <code>b</code>. Basta passar a comparação contrária:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>selecao(v, std::greater&lt;int&gt;());</code></pre></div>
+<p><strong>Cuidado.</strong> Para valores iguais, a função precisa responder <strong>false</strong>. Com <code>&gt;=</code>, a bolha e a inserção deixam de ser estáveis.</p>
+<p><strong>Resposta:</strong> qualquer método deste capítulo.</p>
+</div></details>
+<h4 id="exercicios-11-duas-chaves">11. Duas chaves</h4>
+<p><strong>Enunciado.</strong> Ordene os alunos por turma. Dentro da turma, da maior nota para a menor.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Ordene duas vezes com um método <strong>estável</strong>: primeiro pela nota, depois pela turma.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. Duas chaves: Ordem" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Ordem</th></tr></thead>
+<tbody>
+<tr><th scope="row">Início</th><td>Ana (2, nota 9), Bia (1, nota 8), Caio (2, nota 10), Davi (1, nota 8), Eva (1, nota 9)</td></tr>
+<tr><th scope="row">Por nota</th><td>Caio, Ana, Eva, Bia, Davi</td></tr>
+<tr><th scope="row">Por turma</th><td>Eva, Bia, Davi, Caio, Ana</td></tr>
+</tbody></table></div>
+<p>No início, cada par de parênteses traz a turma e a nota. A segunda ordenação juntou as turmas sem mexer na ordem das notas. Bia e Davi empatam nas duas chaves e ficam na ordem de chegada.</p>
+<p><strong>A armadilha.</strong> Começar pela turma, a chave mais importante, estraga tudo: a ordenação por nota mistura as turmas.</p>
+<p><strong>Outra saída:</strong> uma ordenação só, com uma comparação que olha a turma e, no empate, a nota.</p>
+<p><strong>Resposta:</strong> função <code>porTurmaENota</code>.</p>
+</div></details>
+<h4 id="exercicios-12-selecao-estavel">12. Seleção estável</h4>
+<p><strong>Enunciado.</strong> Mude a seleção para ela manter a ordem dos iguais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> O problema é a <strong>troca</strong>, que joga um valor para longe. Em vez dela, guarde o menor, empurre os outros uma casa para a direita e ponha o menor no espaço.</p>
+<p><strong>Exemplo:</strong> 2a 2b 1 → 1 2a 2b.</p>
+<p><strong>O preço:</strong> perde-se a vantagem da seleção. As gravações passam de O(n) para O(n²).</p>
+<p><strong>Resposta:</strong> função <code>selecaoEstavel</code>.</p>
+</div></details>
+<h3 id="exercicios-usar-a-ordem">Usar a ordem</h3>
+<h4 id="exercicios-13-ha-repetidos">13. Há repetidos?</h4>
+<p><strong>Enunciado.</strong> Descubra se um vetor tem valores repetidos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> Comparar todos com todos custa O(n²). Com o vetor em ordem, os iguais ficam <strong>lado a lado</strong>, e basta uma passada comparando vizinhos.</p>
+<p><strong>Custo:</strong> o da ordenação, mais O(n). Só há ganho com um método melhor que O(n²).</p>
+<p><strong>Resposta:</strong> função <code>temRepetidos</code>.</p>
+</div></details>
+<h4 id="exercicios-14-contar-e-tirar-repetidos">14. Contar e tirar repetidos</h4>
+<p><strong>Enunciado.</strong> Dado 4 1 4 2 4, diga quantas vezes cada valor aparece e devolva a lista sem repetidos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Ordenado: 1 2 4 4 4. Percorra o vetor: se o valor é igual ao último da saída, some 1. Se não, comece um novo.</p>
+<p><strong>Resultado:</strong> 1 aparece 1 vez, 2 aparece 1 vez, 4 aparece 3 vezes. Sem repetidos: 1 2 4.</p>
+<p><strong>Resposta:</strong> funções <code>frequencias</code> e <code>semRepetidos</code>.</p>
+</div></details>
+<h4 id="exercicios-15-o-k-esimo-menor">15. O k-ésimo menor</h4>
+<p><strong>Enunciado.</strong> Ache o segundo menor valor de 7 3 9 1 5, sem ordenar tudo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> Use a seleção e pare na passada k. Depois de duas passadas, as duas primeiras casas são 1 e 3. Resposta: <strong>3</strong>.</p>
+<p><strong>Custo:</strong> O(k · n). Com k pequeno, é bem menos que ordenar. Para k grande, a heap do <a href="/disciplinas/estrutura-de-dados-1/heaps">capítulo 9</a> é melhor.</p>
+<p><strong>Resposta:</strong> função <code>kesimoMenor</code>.</p>
+</div></details>
+<h4 id="exercicios-16-vale-a-pena-ordenar">16. Vale a pena ordenar?</h4>
+<p><strong>Enunciado.</strong> Um vetor tem 1.000 valores fora de ordem. Com quantas buscas compensa ordenar por inserção antes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resolução.</strong> Contas aproximadas, supondo que o valor procurado está no vetor:</p>
+<ul>
+<li>busca sequencial: 500 comparações, em média;</li>
+<li>busca binária: até 10;</li>
+<li>ordenar por inserção: perto de 250.000.</li>
+</ul>
+<p>Cada busca economiza cerca de 490. Então, 250.000 / 490 ≈ <strong>510 buscas</strong>.</p>
+<p>Com o Shell, que fez 14 mil comparações no nosso teste, bastam cerca de 30.</p>
+</div></details>
+<h4 id="exercicios-17-escolher-o-metodo">17. Escolher o método</h4>
+<p><strong>Enunciado.</strong> Escolha um dos quatro métodos para cada caso: (a) uma lista em ordem recebe 2 valores novos no fim; (b) 5.000 valores sorteados; (c) 20 registros enormes, em que gravar é caro; (d) 30 pedidos por prioridade, e quem chegou antes passa na frente no empate.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 17</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a) Inserção:</strong> só os 2 novos andam. Custo O(n).</li>
+<li><strong>(b) Shell:</strong> os outros fariam milhões de comparações.</li>
+<li><strong>(c) Seleção:</strong> no máximo 19 trocas.</li>
+<li><strong>(d) Inserção:</strong> é estável, e 30 valores são poucos.</li>
+</ul>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-ordenar-por-duas-chaves-em-python">1. Ordenar por duas chaves, em Python</h3>
+<p>A ordenação do Python é estável, e a documentação garante isso. Assim, dá para ordenar por partes: primeiro pela chave <strong>menos</strong> importante e, depois, pela mais importante. Quem empata na segunda continua na ordem da primeira.</p>
+<p>É o que o exercício 11 faz com turma e nota.</p>
+<p>O algoritmo se chama <strong>Timsort</strong> e aproveita os trechos que já estão em ordem, uma vantagem que também vimos na inserção.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/howto/sorting.html" target="_blank" rel="noopener noreferrer">Python, técnicas de ordenação<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-insercao-dentro-do-std-sort">2. A inserção dentro do <code>std::sort</code></h3>
+<p>No compilador GCC, o <code>std::sort</code> não usa um método só:</p>
+<ol>
+<li>divide o vetor em partes, como o Quicksort;</li>
+<li>se a divisão for ruim por muito tempo, muda para uma <strong>heap</strong>, como a do <a href="/disciplinas/estrutura-de-dados-1/heaps">capítulo 9</a>;</li>
+<li><strong>para de dividir</strong> quando a parte tem 16 valores ou menos, e termina com a <strong>inserção</strong>.</li>
+</ol>
+<p>O método &quot;lento&quot; ganha nos pedaços pequenos porque é simples e porque, ali, cada valor já está perto do lugar final. Essa explicação é nossa: o código não traz o motivo.</p>
+<p>O padrão do C++ não obriga ninguém a fazer assim. Outro compilador pode usar outra receita.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/gcc-mirror/gcc/blob/master/libstdc%2B%2B-v3/include/bits/stl_algo.h" target="_blank" rel="noopener noreferrer">GCC, <code>stl_algo.h</code><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-quando-nao-cabe-na-memoria-postgresql">3. Quando não cabe na memória: PostgreSQL</h3>
+<p>Um banco de dados ordena para responder a um <code>ORDER BY</code>. No PostgreSQL, a opção <code>work_mem</code> limita a memória de cada ordenação. O valor padrão é 4 MB. Se os dados passam do limite, ele usa <strong>arquivos temporários no disco</strong>: é a ordenação externa.</p>
+<p>O comando <code>EXPLAIN ANALYZE</code> mostra o método usado e se ele coube na memória.</p>
+<p><strong>Fontes:</strong> <a href="https://www.postgresql.org/docs/current/runtime-config-resource.html" target="_blank" rel="noopener noreferrer">PostgreSQL, consumo de recursos<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener noreferrer">PostgreSQL, como usar o EXPLAIN<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/grafos"><span>Anterior:</span> Grafos</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

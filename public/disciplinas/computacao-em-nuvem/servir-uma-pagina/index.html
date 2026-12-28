@@ -1,0 +1,313 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Servir uma página | Computação em Nuvem | learnTECH</title>
+    <meta name="description" content="Do endereço ao arquivo: usuários, permissões, o servidor Apache e a diferença entre 403 e 404." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/computacao-em-nuvem/servir-uma-pagina" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Servir uma página | Computação em Nuvem | learnTECH" />
+    <meta property="og:description" content="Do endereço ao arquivo: usuários, permissões, o servidor Apache e a diferença entre 403 e 404." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/computacao-em-nuvem/servir-uma-pagina" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/computacao-em-nuvem">Computação em Nuvem</a></li>
+            <li><span aria-current="page">Servir uma página</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Computação em Nuvem: capítulo 9 de 9</p>
+        <h1>Servir uma página</h1>
+        <p class="faixa__resumo">Do endereço ao arquivo: usuários, permissões, o servidor Apache e a diferença entre 403 e 404.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/servir-uma-pagina">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-do-endereco-ao-arquivo">A ideia central: do endereço ao arquivo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-seguir-um-pedido">Exemplo completo: seguir um pedido</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-proibido-ou-nao-achei">Passo a passo: &quot;proibido&quot; ou &quot;não achei&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-achar-o-arquivo">Achar o arquivo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-do-pedido-ao-caminho">1. Do pedido ao caminho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-sites-um-endereco">2. Dois sites, um endereço</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-permissoes">Permissões</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-pasta-das-fotos">3. A pasta das fotos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-pagina-com-600">4. A página com 600</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-tudo-certo-e-proibido">5. Tudo certo e proibido</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-com-seguranca">Com segurança</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-recarregar-sem-testar">6. Recarregar sem testar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-servidor-sem-poderes">7. O servidor sem poderes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-pasta-dos-envios">8. A pasta dos envios</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-de-fora-nao-abre">9. De fora não abre</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-primeiro-site-da-lista">1. O primeiro site da lista</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-ler-o-registro-antes-do-problema">2. Ler o registro antes do problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-encomenda-no-condominio">3. A encomenda no condomínio</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>— Chega de serviço pronto — disse a Luzia. — Quero ver a página saindo da máquina, uma vez na vida.</p>
+<p>Ligou uma máquina Linux pequena, entrou pelo terminal e instalou o Apache. Pôs a página no lugar. No navegador, apareceu: <em>Forbidden</em>, proibido.</p>
+<p>O Biribinha espiou por cima do ombro.</p>
+<p>— A porta do camarim está aberta. Mas a do corredor, você trancou.</p>
+<p><strong>Para quem é.</strong> Para quem já usou o terminal e quer entender o que um servidor web faz. <strong>Para ir mais fundo:</strong> <a href="/disciplinas/sistemas-operacionais-if/quem-pode-o-que">Quem pode o quê</a>, com as permissões do Linux; <a href="/disciplinas/desenvolvimento-web-ads/do-clique-a-resposta">Do clique à resposta</a>, sobre o pedido que chega; e o programa <a href="https://learn-tech-pied.vercel.app/program/backend/301" target="_blank" rel="noopener noreferrer">Fundamentos de Back-end<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="a-ideia-central-do-endereco-ao-arquivo">A ideia central: do endereço ao arquivo</h3>
+<p>Um <strong>servidor web</strong> é um programa que fica esperando pedidos, acha o que foi pedido e devolve. Para uma página parada, são três perguntas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: do endereço ao arquivo: Pergunta, Quem responde, Se der errado" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Quem responde</th><th scope="col">Se der errado</th></tr></thead>
+<tbody>
+<tr><td>de qual site é este pedido?</td><td>o nome que veio no pedido</td><td>mostra o site errado</td></tr>
+<tr><td>que arquivo é?</td><td>a pasta do site + o caminho</td><td><strong>404</strong>, não achei</td></tr>
+<tr><td>o programa pode ler?</td><td>as permissões, na pasta e em <strong>todo o caminho</strong></td><td><strong>403</strong>, proibido</td></tr>
+</tbody></table></div>
+<p>No Apache, a pasta do site se chama <a href="https://httpd.apache.org/docs/2.4/getting-started.html" target="_blank" rel="noopener noreferrer"><code>DocumentRoot</code><span class="sr-only"> (abre em nova aba)</span></a>. E uma máquina só pode servir vários sites: ele escolhe pelo <a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html" target="_blank" rel="noopener noreferrer">nome no pedido<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="exemplo-completo-seguir-um-pedido">Exemplo completo: seguir um pedido</h3>
+<p>Aqui está um servidor de brinquedo, com as três perguntas. O programa do servidor roda com uma conta própria, sem poderes, que não é a da Luzia nem do grupo dela. Vale para ele a <strong>última</strong> trinca de cada permissão.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const sites = { 'circo.test': '/srv/circo', 'escola.test': '/srv/escola' };
+const disco = {                              // permissões em octal
+  '/srv': 0o755, '/srv/circo': 0o755, '/srv/circo/index.html': 0o644,
+  '/srv/circo/fotos': 0o750, '/srv/circo/fotos/leao.jpg': 0o644,
+  '/srv/escola': 0o755, '/srv/escola/index.html': 0o600,
+};
+const LER = 4, ENTRAR = 1;
+function atender(site, caminho) {
+  const pasta = sites[site] ?? sites['circo.test'];           // nome desconhecido: o primeiro
+  const arquivo = pasta + (caminho === '/' ? '/index.html' : caminho);
+  const partes = arquivo.split('/').slice(1);
+  let aqui = '';
+  for (const [i, parte] of partes.entries()) {
+    aqui += '/' + parte;
+    if (!(aqui in disco)) return `404: não existe ${aqui}`;
+    const falta = i &lt; partes.length - 1 ? ENTRAR : LER;
+    if (!(disco[aqui] &amp; falta)) return `403: falta ${falta === LER ? 'ler' : 'entrar em'} ${aqui}`;
+  }
+  return `200: ${arquivo}`;
+}
+console.log(atender('circo.test', '/'));
+console.log(atender('circo.test', '/fotos/leao.jpg'));
+console.log(atender('circo.test', '/preco.html'));
+console.log(atender('escola.test', '/'));
+console.log(atender('outro.test', '/'));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>200: /srv/circo/index.html
+403: falta entrar em /srv/circo/fotos
+404: não existe /srv/circo/preco.html
+403: falta ler /srv/escola/index.html
+200: /srv/circo/index.html</samp></pre>
+<p>A foto do leão pode ser lida por todos. A <strong>pasta</strong> das fotos, não deixa entrar. É a porta do corredor. O conserto é dar a passagem na pasta, e não abrir tudo com <code>777</code>.</p>
+<h4 id="no-servidor-de-verdade">No servidor de verdade</h4>
+<p>Os blocos abaixo <strong>não foram executados aqui</strong>: pedem uma máquina Linux com permissão de administrador. Os nomes são os do Debian e do Ubuntu; em outras distribuições, mudam.</p>
+<blockquote><p>Primeiro, instalar, criar a pasta e um grupo para quem edita. Os editores gravam; o servidor só lê.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>sudo apt update
+sudo apt install apache2
+sudo groupadd editores
+sudo usermod -aG editores luzia
+sudo mkdir -p /srv/circo
+sudo chown luzia:editores /srv/circo
+sudo chmod 2775 /srv/circo
+echo '&lt;h1&gt;Circo Estrela&lt;/h1&gt;' | sudo -u luzia tee /srv/circo/index.html</code></pre></div>
+<p>O 775 deixa o grupo gravar, e o servidor continua só lendo. O 2 na frente faz os arquivos novos nascerem com o grupo <code>editores</code>. Para um editor mudar o arquivo de outro, o <strong>arquivo</strong> também precisa de gravação para o grupo (664).</p>
+<p>O <code>-a</code> de <code>usermod -aG</code> quer dizer <strong>acrescentar</strong>. Sem ele, a Luzia sai de todos os outros grupos, e pode perder o direito de administrar a máquina. A troca de grupo vale a partir da próxima entrada.</p>
+<blockquote><p>Depois, a configuração do site, em <code>/etc/apache2/sites-available/circo.conf</code>.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;VirtualHost *:80&gt;
+    ServerName circo.test
+    DocumentRoot /srv/circo
+    &lt;Directory /srv/circo&gt;
+        Options -Indexes
+        Require all granted
+    &lt;/Directory&gt;
+    ErrorLog ${APACHE_LOG_DIR}/circo-erros.log
+&lt;/VirtualHost&gt;</code></pre></div>
+<p><code>Options -Indexes</code> impede que uma pasta sem página mostre a lista dos arquivos. <code>Require all granted</code> libera a pasta <strong>no Apache</strong>. As permissões do Linux são outra conferência, e as duas precisam dizer sim.</p>
+<blockquote><p>Por fim, ligar o site, <strong>testar a configuração</strong> e recarregar.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>sudo a2ensite circo
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+curl -I -H &quot;Host: circo.test&quot; http://localhost/</code></pre></div>
+<p>O <code>curl</code> pede só o cabeçalho e diz o nome do site, sem depender do endereço na internet. Um <code>200</code> fecha o teste.</p>
+<p>O brinquedo mostra o circo quando não conhece o nome. No Debian, o primeiro site costuma ser o de exemplo, que já vem ligado (<code>000-default</code>).</p>
+<p>Alugou a máquina só para este teste? Apague a máquina <strong>e o disco</strong> no fim (<a href="/disciplinas/computacao-em-nuvem/a-conta-do-fim-do-mes">capítulo 6</a>).</p>
+<h3 id="passo-a-passo-proibido-ou-nao-achei">Passo a passo: &quot;proibido&quot; ou &quot;não achei&quot;</h3>
+<ol>
+<li>Leia o número: 404 é caminho; 403 é permissão ou regra.</li>
+<li>No 403, abra as últimas linhas do registro de erros. O 404 costuma ficar só no registro de <strong>acessos</strong>.</li>
+<li>404: junte <code>DocumentRoot</code> e o caminho. O arquivo existe, com as mesmas maiúsculas?</li>
+<li>403: confira cada pasta desde a raiz. <code>namei -l /srv/circo/fotos/leao.jpg</code> mostra todas de uma vez.</li>
+<li>Permissões certas? Veja se a pasta tem <code>index.html</code> e, depois, a regra <code>Require</code>.</li>
+<li>Mude <strong>uma</strong> coisa, teste a configuração e recarregue.</li>
+<li>Antes de abrir ao público, ponha <strong>HTTPS</strong> e feche as portas que não usa.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Abra as ferramentas do navegador num site qualquer, na aba de rede, e ache um número 200 e um 404.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Do endereço ao arquivo, com as permissões de todo o caminho. Os números de permissão são os do Linux.</p>
+<h3 id="exercicios-achar-o-arquivo">Achar o arquivo</h3>
+<h4 id="exercicios-1-do-pedido-ao-caminho">1. Do pedido ao caminho</h4>
+<p><strong>Enunciado.</strong> A pasta do site é <code>/srv/circo</code>. Chega um pedido de <code>circo.test/fotos/leao.jpg</code>. Que arquivo o servidor procura?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Junte a pasta do site e o caminho do pedido, nessa ordem.</p>
+<p><strong>Resposta:</strong> <strong><code>/srv/circo/fotos/leao.jpg</code></strong>, com as mesmas maiúsculas e minúsculas.</p>
+</div></details>
+<h4 id="exercicios-2-dois-sites-um-endereco">2. Dois sites, um endereço</h4>
+<p><strong>Enunciado.</strong> Dois sites moram na mesma máquina, com o mesmo endereço IP. Como o servidor sabe qual mostrar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O endereço é igual para os dois. O que muda é o nome que a pessoa digitou, e o navegador manda esse nome.</p>
+<p><strong>Resposta:</strong> <strong>pelo nome que vem no pedido</strong>. Sem nome conhecido, ele mostra o primeiro.</p>
+</div></details>
+<h3 id="exercicios-permissoes">Permissões</h3>
+<h4 id="exercicios-3-a-pasta-das-fotos">3. A pasta das fotos</h4>
+<p><strong>Enunciado.</strong> A pasta das fotos está em 750, e o servidor não é dono nem do grupo. Que permissão deixa a foto sair, sem abrir demais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Para passar por uma pasta, o servidor precisa do “entrar”, que vale 1. Para mostrar a lista, precisaria também do “ler”, que vale 4.</p>
+<p><strong>Resposta:</strong> <strong>751 basta para a foto sair</strong>, se o arquivo puder ser lido. Com 755, as contas da máquina também veem a lista. No site, ela só aparece se o Apache deixar.</p>
+</div></details>
+<h4 id="exercicios-4-a-pagina-com-600">4. A página com 600</h4>
+<p><strong>Enunciado.</strong> A página da escola tem permissão 600. Quem consegue ler, e o que o servidor responde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O 6 é do dono: ler e gravar. Os dois zeros são do grupo e dos demais. O servidor está entre os demais.</p>
+<p><strong>Resposta:</strong> <strong>só o dono lê, e o servidor responde 403</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-tudo-certo-e-proibido">5. Tudo certo e proibido</h4>
+<p><strong>Enunciado.</strong> O navegador mostra <code>Forbidden</code>, com todas as pastas em 755 e o arquivo em 644. O que olhar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Se o endereço é o de uma pasta, veja se há <code>index.html</code> nela. Sem a página, e com a lista desligada, a resposta é 403.</p>
+<p><strong>Resposta:</strong> <strong>a página da pasta, a regra <code>Require</code> e o registro de erros</strong>. Em algumas distribuições, também o SELinux.</p>
+</div></details>
+<h3 id="exercicios-com-seguranca">Com segurança</h3>
+<h4 id="exercicios-6-recarregar-sem-testar">6. Recarregar sem testar</h4>
+<p><strong>Enunciado.</strong> Mudei a configuração do Apache e recarreguei sem testar. Qual é o risco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Um erro de digitação impede a configuração nova de entrar. Se a máquina reiniciar, o servidor pode nem subir.</p>
+<p><strong>Resposta:</strong> <strong>um erro pode parar todos os sites</strong>, e não só o que você mexeu.</p>
+</div></details>
+<h4 id="exercicios-7-o-servidor-sem-poderes">7. O servidor sem poderes</h4>
+<p><strong>Enunciado.</strong> Por que o servidor web não atende os pedidos com a conta do administrador?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Se alguém tomar o servidor por uma falha, terá os poderes da conta que ele usa. O Apache começa como administrador e atende com outra.</p>
+<p><strong>Resposta:</strong> <strong>para limitar o estrago de uma invasão</strong>. O invasor fica com uma conta fraca.</p>
+</div></details>
+<h4 id="exercicios-8-a-pasta-dos-envios">8. A pasta dos envios</h4>
+<p><strong>Enunciado.</strong> O site recebe fotos enviadas pelo público. Em que pasta o servidor pode gravar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Quem grava na pasta das páginas pode trocar as páginas. E um arquivo enviado pode ser um programa disfarçado.</p>
+<p><strong>Resposta:</strong> <strong>só na dos envios, separada</strong>. E nada ali deve ser executado.</p>
+</div></details>
+<h4 id="exercicios-9-de-fora-nao-abre">9. De fora não abre</h4>
+<p><strong>Enunciado.</strong> A página funciona com <code>curl</code> dentro da máquina e não abre no celular. Onde está o problema?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O servidor respondeu, então a página e as permissões estão boas. Falta o que há entre o celular e a máquina.</p>
+<p><strong>Resposta:</strong> <strong>no caminho até ela</strong>: a barreira de rede do fornecedor, a da máquina ou o nome do site.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-primeiro-site-da-lista">1. O primeiro site da lista</h3>
+<p>O guia do Apache explica como vários sites dividem o mesmo endereço IP: o navegador diz o nome no pedido. Se nenhum nome serve, responde o primeiro da configuração.</p>
+<p><strong>O que fazer:</strong> decida qual é o seu primeiro site. Uma página neutra é melhor do que mostrar, por engano, o site de outro cliente.</p>
+<p><strong>Fonte:</strong> <a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html" target="_blank" rel="noopener noreferrer">Apache, sites por nome<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-ler-o-registro-antes-do-problema">2. Ler o registro antes do problema</h3>
+<p>As dicas de segurança do Apache recomendam olhar os registros com regularidade. Eles só contam o que já passou, mas mostram que ataques foram tentados e se a configuração segurou.</p>
+<p><strong>O que fazer:</strong> abra o registro num dia calmo. Só reconhece o estranho quem já viu o normal.</p>
+<p><strong>Fonte:</strong> <a href="https://httpd.apache.org/docs/2.4/misc/security_tips.html" target="_blank" rel="noopener noreferrer">Apache, dicas de segurança<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-encomenda-no-condominio">3. A encomenda no condomínio</h3>
+<p><strong>Exemplo nosso:</strong> o entregador tem o número do apartamento, e a portaria não o deixa subir. O endereço está certo, e falta passagem. Noutro dia, ele passa pela portaria e o apartamento não existe.</p>
+<p><strong>O que fazer:</strong> diante do erro, separe as duas perguntas: o lugar existe? Posso chegar até ele? É a diferença entre o 404 e o 403.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Computação em Nuvem do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/computacao-em-nuvem/tres-lojas-as-mesmas-prateleiras"><span>Anterior:</span> Três lojas, as mesmas prateleiras</a>
+          <a class="passar__depois" href="/disciplinas/computacao-em-nuvem"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

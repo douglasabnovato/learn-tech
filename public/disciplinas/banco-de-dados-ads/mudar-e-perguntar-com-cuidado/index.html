@@ -1,0 +1,367 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mudar e perguntar com cuidado | Banco de Dados (ADS) | learnTECH</title>
+    <meta name="description" content="Mudar um banco que já tem gente dentro e perguntar sem perder as linhas com vazio." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Mudar e perguntar com cuidado | Banco de Dados (ADS) | learnTECH" />
+    <meta property="og:description" content="Mudar um banco que já tem gente dentro e perguntar sem perder as linhas com vazio." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/banco-de-dados-ads">Banco de Dados (ADS)</a></li>
+            <li><span aria-current="page">Mudar e perguntar com cuidado</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Banco de Dados (ADS): capítulo 5 de 8</p>
+        <h1>Mudar e perguntar com cuidado</h1>
+        <p class="faixa__resumo">Mudar um banco que já tem gente dentro e perguntar sem perder as linhas com vazio.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/mudar-e-perguntar-com-cuidado">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-olhar-mudar-conferir">A ideia central: olhar, mudar, conferir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-escola-de-musica">Exemplo completo: a escola de música</a></li>
+                  <li class="guia-sumario__n3"><a href="#like-e-between-sem-susto">LIKE e BETWEEN, sem susto</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-mudar-dados-de-verdade">Passo a passo: mudar dados de verdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-vazio-na-pergunta">O vazio na pergunta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-nao-esta-ativo">1. Quem não está ativo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-alunos-e-telefones">2. Alunos e telefones</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-duas-contas-na-mesma-linha">3. Duas contas na mesma linha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-juntar-sem-perder-ninguem">Juntar sem perder ninguém</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-todos-os-alunos">4. Todos os alunos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-sinal-de-porcento">5. O sinal de porcento</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-do-maior-para-o-menor">6. Do maior para o menor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mudar-com-o-banco-cheio">Mudar com o banco cheio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-trocar-dois-valores">7. Trocar dois valores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-curso-que-nao-sai">8. O curso que não sai</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-trocar-o-nome-de-uma-coluna">9. Trocar o nome de uma coluna</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-coluna-nova-em-tres-passos">1. A coluna nova, em três passos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-trocar-o-nome-sem-parar-o-sistema">2. Trocar o nome sem parar o sistema</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-mudar-uma-tabela-enorme">3. Mudar uma tabela enorme</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Nos exemplos, a tabela nasce vazia e certa. No trabalho, ela já tem dez mil linhas, e alguém pede mais uma coluna. Este capítulo trata do que se faz com um banco <strong>que já tem gente dentro</strong>: mudar sem estragar e perguntar sem perder linhas. O que o vazio faz com médias e totais está em <a href="/disciplinas/banco-de-dados-if/contas-vazios-e-datas">Contas, vazios e datas</a>.</p>
+<h3 id="a-ideia-central-olhar-mudar-conferir">A ideia central: olhar, mudar, conferir</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: olhar, mudar, conferir: Vou…, Antes, Depois" tabindex="0"><table>
+<thead><tr><th scope="col">Vou…</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
+<tbody>
+<tr><td>alterar ou apagar linhas</td><td>um <code>SELECT</code> com o mesmo <code>WHERE</code></td><td>conferir quantas linhas mudaram, e só então confirmar</td></tr>
+<tr><td>acrescentar uma coluna obrigatória</td><td>criar a coluna vazia e preencher</td><td>exigir</td></tr>
+<tr><td>comparar com algo que pode faltar</td><td>perguntar: e se for <code>NULL</code>?</td><td>contar as linhas que ficaram de fora</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-a-escola-de-musica">Exemplo completo: a escola de música</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE aluno (id INTEGER PRIMARY KEY, nome VARCHAR(40) NOT NULL, telefone VARCHAR(20));
+CREATE TABLE curso (id INTEGER PRIMARY KEY, nome VARCHAR(40) NOT NULL, mensalidade INTEGER NOT NULL);
+CREATE TABLE turma (id INTEGER PRIMARY KEY, curso_id INTEGER NOT NULL REFERENCES curso (id), dia VARCHAR(10));
+CREATE TABLE matricula (
+  aluno_id INTEGER REFERENCES aluno (id),
+  turma_id INTEGER REFERENCES turma (id),
+  situacao VARCHAR(10),
+  PRIMARY KEY (aluno_id, turma_id)
+);
+INSERT INTO aluno VALUES (1, 'Ana Lima', '1111'), (2, 'Beto Reis', NULL), (3, 'Caio Lima', '3333'), (4, 'Dora Luz', NULL);
+INSERT INTO curso VALUES (1, 'Violão', 12000), (2, 'Canto', 9000), (3, 'Piano 100% prático', 20000);
+INSERT INTO turma VALUES (1, 1, 'sábado'), (2, 2, 'terça'), (3, 3, NULL);
+INSERT INTO matricula VALUES (1, 1, 'ativa'), (1, 2, 'trancada'), (2, 1, 'ativa'), (3, 2, NULL);</code></pre></div>
+<p><strong>1. Uma coluna obrigatória, com a tabela cheia.</strong> &quot;Todo curso precisa ter um nível.&quot; O caminho direto falha: que nível teriam os cursos que já existem?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>ALTER TABLE curso ADD COLUMN nivel VARCHAR(10) NOT NULL;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>ERRO: Cannot add a NOT NULL column with default value NULL</samp></pre>
+<p>O caminho é em três passos: criar aceitando vazio, preencher e conferir que não sobrou nenhum.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>ALTER TABLE curso ADD COLUMN nivel VARCHAR(10);
+UPDATE curso SET nivel = 'iniciante' WHERE id IN (1, 2);
+UPDATE curso SET nivel = 'avançado' WHERE id = 3;
+SELECT COUNT(*) FROM curso WHERE nivel IS NULL;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>linhas alteradas: 2
+linhas alteradas: 1
+0</samp></pre>
+<p>Com zero vazios, já dá para exigir. No PostgreSQL:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>ALTER TABLE curso ALTER COLUMN nivel SET NOT NULL;</code></pre></div>
+<p>Um <code>DEFAULT 'iniciante'</code> resolveria num passo só. Mas marcaria o piano como iniciante, sem aviso. O valor padrão serve quando ele é <strong>verdade</strong> para as linhas antigas.</p>
+<p><strong>2. Alterar com rede de segurança.</strong> &quot;Reajuste o violão em 10%.&quot;</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT id, nome, mensalidade FROM curso WHERE nome = 'Violão';
+BEGIN;
+UPDATE curso SET mensalidade = mensalidade * 110 / 100 WHERE nome = 'Violão';
+SELECT nome, mensalidade FROM curso ORDER BY id;
+COMMIT;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | Violão | 12000
+linhas alteradas: 1
+Violão | 13200
+Canto | 9000
+Piano 100% prático | 20000</samp></pre>
+<p>Uma linha na consulta, uma linha alterada. Se os números não batem, o fim é <code>ROLLBACK</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>BEGIN;
+UPDATE curso SET mensalidade = 0;
+ROLLBACK;
+SELECT MIN(mensalidade) FROM curso;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>linhas alteradas: 3
+9000</samp></pre>
+<p>Faltou o <code>WHERE</code>, e os três cursos ficaram de graça. O número 3 denunciou, e nada se perdeu.</p>
+<p><strong>3. Quatro tabelas numa pergunta.</strong> &quot;Quem faz o quê, em que dia?&quot; Siga as chaves, uma ligação por linha:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT a.nome, c.nome, COALESCE(t.dia, 'a combinar')
+FROM matricula m
+JOIN aluno a ON a.id = m.aluno_id
+JOIN turma t ON t.id = m.turma_id
+JOIN curso c ON c.id = t.curso_id
+WHERE m.situacao = 'ativa'
+ORDER BY a.nome;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana Lima | Violão | sábado
+Beto Reis | Violão | sábado</samp></pre>
+<p>O <code>COALESCE</code> devolve o primeiro valor que não é vazio. Comece pela tabela que é o <strong>assunto</strong> da pergunta: aqui, a matrícula.</p>
+<p><strong>4. <code>CASE</code>: escolher dentro da consulta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome,
+  CASE
+    WHEN mensalidade &lt; 10000 THEN 'até 100'
+    WHEN mensalidade &lt; 15000 THEN 'até 150'
+    ELSE 'acima de 150'
+  END
+FROM curso ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Violão | até 150
+Canto | até 100
+Piano 100% prático | acima de 150</samp></pre>
+<p>Vale a <strong>primeira</strong> condição verdadeira. Sem <code>ELSE</code>, o que sobra vira <code>NULL</code>.</p>
+<h3 id="like-e-between-sem-susto"><code>LIKE</code> e <code>BETWEEN</code>, sem susto</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: LIKE e BETWEEN, sem susto: Escrevo, Quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Escrevo</th><th scope="col">Quer dizer</th></tr></thead>
+<tbody>
+<tr><td><code>LIKE 'Ana%'</code></td><td>começa com Ana</td></tr>
+<tr><td><code>LIKE '%Lima'</code></td><td>termina com Lima</td></tr>
+<tr><td><code>LIKE '_a%'</code></td><td>a segunda letra é &quot;a&quot;</td></tr>
+<tr><td><code>BETWEEN 9000 AND 13200</code></td><td>de 9.000 a 13.200, <strong>com as pontas</strong></td></tr>
+</tbody></table></div>
+<p>O <code>LIKE</code> muda de um banco para outro. No PostgreSQL, ele separa maiúsculas de minúsculas, e o <a href="https://www.postgresql.org/docs/current/functions-matching.html" target="_blank" rel="noopener noreferrer"><code>ILIKE</code><span class="sr-only"> (abre em nova aba)</span></a> não separa. No <a href="https://www.sqlite.org/lang_expr.html" target="_blank" rel="noopener noreferrer">SQLite<span class="sr-only"> (abre em nova aba)</span></a>, o <code>LIKE</code> já ignora essa diferença, mas só nas letras sem acento.</p>
+<h3 id="passo-a-passo-mudar-dados-de-verdade">Passo a passo: mudar dados de verdade</h3>
+<ol>
+<li>Tenha uma cópia de segurança <strong>que você já testou restaurar</strong>.</li>
+<li>Escreva o <code>SELECT</code> e olhe as linhas. Anote quantas são.</li>
+<li>Abra a transação. Sem isso, muitos programas confirmam cada comando sozinhos, e não há <code>ROLLBACK</code> que ajude.</li>
+<li>Troque o <code>SELECT</code> por <code>UPDATE</code> ou <code>DELETE</code>, com o mesmo <code>WHERE</code>.</li>
+<li>O número bateu? Olhe o resultado e dê <code>COMMIT</code>. Não bateu? <code>ROLLBACK</code>.</li>
+<li>Guarde o comando num arquivo, com a data e o motivo.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Antes de um <code>UPDATE</code>, rodei o <code>SELECT</code> com o mesmo <code>WHERE</code> e anotei quantas linhas vieram.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Olhar, mudar, conferir. Os exercícios usam as tabelas da escola de música, antes de qualquer mudança.</p>
+<h3 id="exercicios-o-vazio-na-pergunta">O vazio na pergunta</h3>
+<h4 id="exercicios-1-quem-nao-esta-ativo">1. Quem não está ativo</h4>
+<p><strong>Enunciado.</strong> A consulta procura matrículas com situação diferente de &quot;ativa&quot; e traz só a Ana, a aluna 1. O Caio, aluno 3, também não está ativo. Por que ele falta?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT aluno_id FROM matricula WHERE situacao &lt;&gt; 'ativa';</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A situação do Caio é vazia. &quot;Vazio é diferente de ativa?&quot; O banco responde &quot;não sei&quot;, e a linha não entra.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT aluno_id FROM matricula WHERE situacao &lt;&gt; 'ativa' OR situacao IS NULL ORDER BY aluno_id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1
+3</samp></pre>
+<p><strong>Resposta:</strong> porque <strong>a situação dele é vazia</strong>. Acrescente <code>OR situacao IS NULL</code>.</p>
+</div></details>
+<h4 id="exercicios-2-alunos-e-telefones">2. Alunos e telefones</h4>
+<p><strong>Enunciado.</strong> Num comando só, conte quantos alunos há e quantos informaram o telefone.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <code>COUNT(*)</code> conta linhas. <code>COUNT</code> de uma coluna pula os vazios.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) AS alunos, COUNT(telefone) AS com_telefone FROM aluno;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4 | 2</samp></pre>
+<p><strong>Resposta:</strong> com <strong><code>COUNT(*)</code> e <code>COUNT(telefone)</code></strong>: são 4 alunos, e 2 informaram.</p>
+</div></details>
+<h4 id="exercicios-3-duas-contas-na-mesma-linha">3. Duas contas na mesma linha</h4>
+<p><strong>Enunciado.</strong> Conte as matrículas ativas e todas as outras, numa linha só. Como saber se nada ficou de fora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O <code>CASE</code> vira 1 ou 0, e a soma conta. O vazio cai no <code>ELSE</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(CASE WHEN situacao = 'ativa' THEN 1 ELSE 0 END) AS ativas,
+       SUM(CASE WHEN situacao = 'ativa' THEN 0 ELSE 1 END) AS outras
+FROM matricula;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2 | 2</samp></pre>
+<p><strong>Resposta:</strong> são <strong>2 ativas e 2 outras</strong>. As duas partes somam 4, o total de matrículas: confira sempre essa soma.</p>
+</div></details>
+<h3 id="exercicios-juntar-sem-perder-ninguem">Juntar sem perder ninguém</h3>
+<h4 id="exercicios-4-todos-os-alunos">4. Todos os alunos</h4>
+<p><strong>Enunciado.</strong> Liste todos os alunos com o curso ativo, inclusive quem não tem nenhum. Que cuidado tomar na segunda e na terceira junção?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Depois do primeiro <code>LEFT JOIN</code>, um <code>JOIN</code> comum tiraria de novo quem ficou com vazio.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT a.nome AS aluno, c.nome AS curso
+FROM aluno a
+LEFT JOIN matricula m ON m.aluno_id = a.id AND m.situacao = 'ativa'
+LEFT JOIN turma t ON t.id = m.turma_id
+LEFT JOIN curso c ON c.id = t.curso_id
+ORDER BY a.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana Lima | Violão
+Beto Reis | Violão
+Caio Lima | NULL
+Dora Luz | NULL</samp></pre>
+<p><strong>Resposta:</strong> todas precisam ser <strong><code>LEFT JOIN</code></strong>, até o fim da corrente.</p>
+</div></details>
+<h4 id="exercicios-5-o-sinal-de-porcento">5. O sinal de porcento</h4>
+<p><strong>Enunciado.</strong> Procure os cursos que têm o sinal &quot;%&quot; no nome. Por que <code>LIKE '%%%'</code> traz todos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O <code>%</code> é curinga: casa com qualquer texto. O <code>ESCAPE</code> escolhe um sinal que tira esse poder.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM curso WHERE nome LIKE '%\%%' ESCAPE '\';</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Piano 100% prático</samp></pre>
+<p><strong>Resposta:</strong> porque <strong>o <code>%</code> sozinho casa com tudo</strong>. Com <code>ESCAPE</code>, <code>\%</code> quer dizer o sinal de verdade.</p>
+</div></details>
+<h4 id="exercicios-6-do-maior-para-o-menor">6. Do maior para o menor</h4>
+<p><strong>Enunciado.</strong> Alguém procura cursos com <code>BETWEEN 13200 AND 9000</code> e não acha nenhum. O que houve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro número tem de ser o menor. Ao contrário, nenhuma linha serve, e o banco não avisa.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM curso WHERE mensalidade BETWEEN 13200 AND 9000;
+SELECT COUNT(*) FROM curso WHERE mensalidade BETWEEN 9000 AND 13200;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>0
+2</samp></pre>
+<p><strong>Resposta:</strong> <strong>os limites estão trocados</strong>. Na ordem certa, aparecem 2 cursos.</p>
+</div></details>
+<h3 id="exercicios-mudar-com-o-banco-cheio">Mudar com o banco cheio</h3>
+<h4 id="exercicios-7-trocar-dois-valores">7. Trocar dois valores</h4>
+<p><strong>Enunciado.</strong> Troque &quot;ativa&quot; por &quot;trancada&quot; e &quot;trancada&quot; por &quot;ativa&quot;. Dois comandos <code>UPDATE</code> seguidos servem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro deixaria todas iguais, e o segundo levaria todas para o outro valor. O <code>CASE</code> olha o valor antigo de cada linha.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>UPDATE matricula
+SET situacao = CASE situacao WHEN 'ativa' THEN 'trancada' ELSE 'ativa' END
+WHERE situacao IN ('ativa', 'trancada');
+SELECT aluno_id, turma_id, situacao FROM matricula ORDER BY aluno_id, turma_id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 1 | trancada
+1 | 2 | ativa
+2 | 1 | trancada
+3 | 2 | NULL</samp></pre>
+<p><strong>Resposta:</strong> <strong>não servem</strong>. Faça tudo num <code>UPDATE</code> só, com <code>CASE</code>.</p>
+</div></details>
+<h4 id="exercicios-8-o-curso-que-nao-sai">8. O curso que não sai</h4>
+<p><strong>Enunciado.</strong> O curso de piano não tem matrícula, e mesmo assim o banco recusa apagá-lo. Por quê, e em que ordem apagar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Existe uma turma que aponta para o curso. No SQLite, a conferência precisa estar ligada, com <code>PRAGMA foreign_keys = ON;</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>DELETE FROM curso WHERE id = 3;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>ERRO: FOREIGN KEY constraint failed</samp></pre>
+<p>Apague primeiro quem aponta, dentro de uma transação:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>BEGIN;
+DELETE FROM turma WHERE id = 3;
+DELETE FROM curso WHERE id = 3;
+COMMIT;
+SELECT COUNT(*) FROM curso;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2</samp></pre>
+<p><strong>Resposta:</strong> porque <strong>uma turma ainda aponta para ele</strong>. Primeiro a turma, depois o curso.</p>
+</div></details>
+<h4 id="exercicios-9-trocar-o-nome-de-uma-coluna">9. Trocar o nome de uma coluna</h4>
+<p><strong>Enunciado.</strong> O sistema está no ar, e alguém quer trocar o nome da coluna <code>telefone</code> para <code>celular</code>. O que pode quebrar, e como evitar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O programa que está rodando ainda pede <code>telefone</code>. Crie <code>celular</code>, grave nas duas, copie o que já existe, passe a ler da nova e só então retire a velha.</p>
+<p><strong>Resposta:</strong> <strong>quebra o programa que usa o nome antigo</strong>. Faça em etapas, com as duas colunas vivas por um tempo.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-coluna-nova-em-tres-passos">1. A coluna nova, em três passos</h3>
+<p>O guia do Django avisa que criar um campo único e obrigatório numa tabela que já tem linhas dá erro. O caminho é dividir em três mudanças: criar aceitando vazio, preencher as linhas antigas e só então exigir.</p>
+<p>Lá, o erro acontece porque todas as linhas antigas receberiam o mesmo valor, e ele deveria ser único. O caminho é parecido com o do nível dos cursos.</p>
+<p><strong>O que fazer:</strong> guarde os três passos em arquivos separados. Se o segundo falhar, o primeiro não precisa ser refeito.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.djangoproject.com/en/stable/howto/writing-migrations/" target="_blank" rel="noopener noreferrer">Django, mudanças com campos únicos<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-trocar-o-nome-sem-parar-o-sistema">2. Trocar o nome sem parar o sistema</h3>
+<p>O GitLab explica que trocar o nome de uma coluna do jeito direto exige parar o sistema, porque o programa pode continuar usando o nome antigo durante a mudança. Para não parar, a troca é feita em duas etapas, uma antes e outra depois de entrar no ar a versão nova.</p>
+<p><strong>O que fazer:</strong> antes de mudar um nome, procure todos os lugares que o usam: o programa, os relatórios e as planilhas que leem do banco.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/" target="_blank" rel="noopener noreferrer">GitLab, mudar o banco sem parar<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-mudar-uma-tabela-enorme">3. Mudar uma tabela enorme</h3>
+<p>O GitHub criou o gh-ost para alterar tabelas de MySQL com o sistema no ar. Ele monta uma tabela nova ao lado, chamada fantasma, e vai levando para ela as mudanças que chegam na original. Dá para pausar no meio.</p>
+<p><strong>O que fazer:</strong> antes de alterar uma tabela grande, meça quanto a mudança leva numa cópia do mesmo tamanho. Dez segundos no seu computador podem ser uma hora no banco de verdade.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/github/gh-ost" target="_blank" rel="noopener noreferrer">GitHub, gh-ost<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/banco-de-dados-ads/normalizar-e-saber-parar"><span>Anterior:</span> Normalizar, e saber parar</a>
+          <a class="passar__depois" href="/disciplinas/banco-de-dados-ads/perguntas-dentro-de-perguntas"><span>Próximo:</span> Perguntas dentro de perguntas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do dado ao aviso | Tópicos de Big Data em Python | learnTECH</title>
+    <meta name="description" content="De uma regra simples a um aviso que vale: precisão, cobertura e o custo de cada erro." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/do-dado-ao-aviso" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Do dado ao aviso | Tópicos de Big Data em Python | learnTECH" />
+    <meta property="og:description" content="De uma regra simples a um aviso que vale: precisão, cobertura e o custo de cada erro." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/do-dado-ao-aviso" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/big-data-em-python">Tópicos de Big Data em Python</a></li>
+            <li><span aria-current="page">Do dado ao aviso</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Tópicos de Big Data em Python: capítulo 8 de 9</p>
+        <h1>Do dado ao aviso</h1>
+        <p class="faixa__resumo">De uma regra simples a um aviso que vale: precisão, cobertura e o custo de cada erro.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/do-dado-ao-aviso">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-algoritmo-e-so-uma-das-etapas">A ideia central: o algoritmo é só uma das etapas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-regra-do-davi">Exemplo completo: a regra do Davi</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-do-dado-ao-aviso">Passo a passo: do dado ao aviso</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-as-contas">Fazer as contas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-cinquenta-avisos">1. Cinquenta avisos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-noventa-e-cinco-por-cento">2. Noventa e cinco por cento</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-subir-o-corte">3. Subir o corte</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-vazamento-de-mil-reais">4. O vazamento de mil reais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-testar-sem-se-enganar">Testar sem se enganar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-as-mesmas-casas">5. As mesmas casas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-so-visitamos-os-avisados">6. Só visitamos os avisados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-bom-no-inverno-ruim-no-verao">7. Bom no inverno, ruim no verão</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-melhorar-a-regra">Melhorar a regra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-padaria-de-sempre">8. A padaria de sempre</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-medidor-parado">9. O medidor parado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-perdeu-para-a-semana-passada">1. Perdeu para a semana passada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-acertar-76-do-puro-acaso">2. Acertar 76% do puro acaso</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-e-mail-que-sumiu">3. O e-mail que sumiu</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O Seu Olavo recebeu uma conta três vezes maior que a de sempre. Descobriu um cano rachado debaixo do piso. Na companhia, a Iolanda olhou as leituras dele: a água corria a noite inteira havia dezenove dias.</p>
+<p>— Estava aqui o tempo todo — disse ela. — Por que ninguém avisou?
+— Porque ninguém perguntou aos dados — respondeu o Davi.</p>
+<p>Ele passou a tarde numa regra: quem gasta água de madrugada, sem parar, recebe uma ligação. No primeiro teste, a lista tinha a padaria, o hospital e o Seu Olavo.</p>
+<p><strong>Para quem é.</strong> Para quem quer sair do relatório e chegar a uma ação.</p>
+<h3 id="a-ideia-central-o-algoritmo-e-so-uma-das-etapas">A ideia central: o algoritmo é só uma das etapas</h3>
+<p>O caminho do dado bruto até algo útil tem um nome antigo: <strong>descoberta de conhecimento em bases de dados</strong>, ou KDD. A mineração, a parte com algoritmo, é <a href="https://en.wikipedia.org/wiki/Data_mining" target="_blank" rel="noopener noreferrer">uma das etapas<span class="sr-only"> (abre em nova aba)</span></a>, e o resto pertence ao processo do mesmo jeito.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o algoritmo é só uma das etapas: Etapa, A pergunta, Com os vazamentos" tabindex="0"><table>
+<thead><tr><th scope="col">Etapa</th><th scope="col">A pergunta</th><th scope="col">Com os vazamentos</th></tr></thead>
+<tbody>
+<tr><td><strong>selecionar</strong></td><td>que dados servem?</td><td>leituras da madrugada, casas</td></tr>
+<tr><td><strong>limpar</strong></td><td>o que está errado ou falta?</td><td>repetidas, medidor parado</td></tr>
+<tr><td><strong>transformar</strong></td><td>que número resume o que importa?</td><td>menor vazão entre 2h e 4h</td></tr>
+<tr><td><strong>minerar</strong></td><td>que padrão separa os casos?</td><td>um corte, ou um modelo</td></tr>
+<tr><td><strong>avaliar</strong></td><td>funciona em casos novos?</td><td>conferir com visitas</td></tr>
+</tbody></table></div>
+<p>E então o caminho volta. A padaria na lista mostra que faltou olhar o tipo de imóvel.</p>
+<p>O número escolhido na transformação costuma valer mais que o algoritmo. Quem dorme não gasta água. Se o <strong>menor</strong> consumo da madrugada não chega a zero, algo está correndo.</p>
+<h3 id="exemplo-completo-a-regra-do-davi">Exemplo completo: a regra do Davi</h3>
+<p>Seiscentas casas inventadas. Uma em cada vinte, mais ou menos, tem vazamento, e as visitas confirmaram quais. O corte é escolhido em metade delas e testado na <strong>outra metade</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>let semente = 11;
+const sorteio = () =&gt; (semente = (semente * 1103515245 + 12345) % 2147483648) / 2147483648;
+const casas = Array.from({ length: 600 }, () =&gt; {
+  const vaza = sorteio() &lt; 0.05;
+  const base = sorteio() &lt; 0.15 ? sorteio() * 12 : sorteio() * 3;
+  return { vaza, minimo: +(base + (vaza ? 4 + sorteio() * 14 : 0)).toFixed(1) };
+});
+const treino = casas.slice(0, 300), teste = casas.slice(300);
+
+const medir = (grupo, corte) =&gt; {
+  let certos = 0, falsos = 0, perdidos = 0;
+  for (const c of grupo) {
+    const avisa = c.minimo &gt;= corte;
+    if (avisa &amp;&amp; c.vaza) certos++; else if (avisa) falsos++; else if (c.vaza) perdidos++;
+  }
+  return { avisos: certos + falsos, certos, falsos, perdidos,
+    precisao: Math.round(100 * certos / (certos + falsos || 1)), cobertura: Math.round(100 * certos / (certos + perdidos || 1)) };
+};
+for (const corte of [2, 5, 8, 12]) {
+  const m = medir(treino, corte);
+  console.log(`corte ${corte}: ${m.avisos} avisos, ${m.falsos} falsos, ${m.perdidos} perdidos | precisão ${m.precisao}% cobertura ${m.cobertura}%`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>corte 2: 152 avisos, 136 falsos, 0 perdidos | precisão 11% cobertura 100%
+corte 5: 44 avisos, 28 falsos, 0 perdidos | precisão 36% cobertura 100%
+corte 8: 28 avisos, 17 falsos, 5 perdidos | precisão 39% cobertura 69%
+corte 12: 8 avisos, 1 falsos, 9 perdidos | precisão 88% cobertura 44%</samp></pre>
+<p>Duas perguntas diferentes, e elas brigam:</p>
+<ul>
+<li><strong>Precisão:</strong> dos que avisei, quantos tinham vazamento?</li>
+<li><strong>Cobertura</strong> (<em>recall</em>): dos que tinham vazamento, quantos avisei?</li>
+</ul>
+<p>Corte baixo avisa metade das casas e não perde ninguém. Corte alto quase não erra e deixa gente sem aviso. Quem decide o ponto é o <strong>custo</strong> de cada erro. Suponha 20 reais para uma visita à toa e 150 para um vazamento que passa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const custo = (m) =&gt; m.falsos * 20 + m.perdidos * 150;
+let melhor = { corte: 0, valor: Infinity };
+for (let corte = 1; corte &lt;= 15; corte += 0.5) {
+  const valor = custo(medir(treino, corte));
+  if (valor &lt; melhor.valor) melhor = { corte, valor };
+}
+console.log('melhor corte no treino:', melhor);
+const novo = medir(teste, melhor.corte);
+console.log(`nas casas novas: ${novo.certos} certos, ${novo.falsos} falsos, ${novo.perdidos} perdidos, custo ${custo(novo)}`);
+console.log('sem avisar ninguém:', custo(medir(teste, 999)));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>melhor corte no treino: { corte: 6, valor: 480 }
+nas casas novas: 9 certos, 19 falsos, 0 perdidos, custo 380
+sem avisar ninguém: 1350</samp></pre>
+<p>Dois em cada três avisos seriam visitas à toa, e ainda assim a regra sai mais barata que não avisar ninguém.</p>
+<p>O número que vale para prometer algo é o das <strong>casas novas</strong>. O corte foi escolhido por ir bem no treino, e por isso o treino não serve de prova. Com só nove vazamentos no teste, a cobertura de 100% também pode ser sorte.</p>
+<p>E desconfie do <strong>acerto geral</strong>. Nas casas novas, só 9 das 300 têm vazamento. O programa que nunca avisa ninguém acerta 97% das vezes, e não serve para nada.</p>
+<h4 id="regra-scikit-learn-ou-tensorflow">Regra, scikit-learn ou TensorFlow?</h4>
+<p>Comece pela regra, que todo mundo entende e que serve de comparação. Se ela não bastar, há bibliotecas em Python:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Regra, scikit-learn ou TensorFlow?: Biblioteca, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Biblioteca</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td><strong>scikit-learn</strong></td><td>tabelas: árvores, regressões, agrupamentos e as medidas deste capítulo</td></tr>
+<tr><td><strong>TensorFlow</strong></td><td>redes neurais, sobretudo de imagem, som e texto</td></tr>
+</tbody></table></div>
+<p>O próprio <a href="https://scikit-learn.org/stable/faq.html" target="_blank" rel="noopener noreferrer">scikit-learn<span class="sr-only"> (abre em nova aba)</span></a> diz que aprendizado profundo está fora do seu escopo. Ele só tem uma rede simples, e indica TensorFlow, Keras ou PyTorch para o resto.</p>
+<blockquote><p>O bloco abaixo <strong>não foi executado aqui</strong>. Ele mostra a forma do mesmo teste com um modelo. O arquivo é inventado; nele, <code>comercio</code> e <code>vaza</code> são 0 ou 1.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>import pandas as pd
+from sklearn.metrics import precision_score, recall_score
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+casas = pd.read_csv(&quot;casas_visitadas.csv&quot;)
+x = casas[[&quot;minimo_madrugada&quot;, &quot;moradores&quot;, &quot;comercio&quot;]]
+y = casas[&quot;vaza&quot;]
+x_treino, x_teste, y_treino, y_teste = train_test_split(x, y, test_size=0.5, stratify=y, random_state=1)
+
+modelo = DecisionTreeClassifier(max_depth=3, class_weight=&quot;balanced&quot;, random_state=1)
+modelo.fit(x_treino, y_treino)
+previsto = modelo.predict(x_teste)
+print(&quot;precisão&quot;, precision_score(y_teste, previsto))
+print(&quot;cobertura&quot;, recall_score(y_teste, previsto))</code></pre></div>
+<h3 id="passo-a-passo-do-dado-ao-aviso">Passo a passo: do dado ao aviso</h3>
+<ol>
+<li>Escreva a ação: quem faz o quê quando o aviso chegar?</li>
+<li>Junte casos já confirmados, dos dois tipos.</li>
+<li>Separe casos para o teste e não olhe para eles.</li>
+<li>Nos que sobraram, escolha um número que resuma o problema e desenhe os dois grupos.</li>
+<li>Comece com uma regra simples; escolha o corte pelo custo dos erros.</li>
+<li>Meça precisão e cobertura nos casos novos.</li>
+<li>Registre o resultado de cada aviso e refaça a conta de tempos em tempos.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Pense num alerta que você recebe sempre e ignora. Ele tem baixa precisão ou não há nada a fazer quando ele chega?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Dois erros diferentes, e o custo de cada um. Tenha a precisão e a cobertura à mão.</p>
+<h3 id="exercicios-fazer-as-contas">Fazer as contas</h3>
+<h4 id="exercicios-1-cinquenta-avisos">1. Cinquenta avisos</h4>
+<p><strong>Enunciado.</strong> De 50 avisos, 40 eram vazamento. Na cidade, havia 80 vazamentos. Quais são a precisão e a cobertura?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Precisão é a parte certa dos avisos: 40 ÷ 50. Cobertura é a parte dos vazamentos que foi avisada: 40 ÷ 80.</p>
+<p><strong>Resposta:</strong> <strong>precisão de 80% e cobertura de 50%</strong>. Metade dos vazamentos passou sem aviso.</p>
+</div></details>
+<h4 id="exercicios-2-noventa-e-cinco-por-cento">2. Noventa e cinco por cento</h4>
+<p><strong>Enunciado.</strong> Alguém anuncia: &quot;Meu modelo acerta 95%&quot;. O que perguntar antes de se animar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Se só 5% das casas têm vazamento, um programa que nunca avisa ninguém também acerta 95%.</p>
+<p><strong>Resposta:</strong> <strong>quantos casos têm vazamento</strong>. Depois, peça a precisão e a cobertura.</p>
+</div></details>
+<h4 id="exercicios-3-subir-o-corte">3. Subir o corte</h4>
+<p><strong>Enunciado.</strong> Se a companhia subir o corte, a cobertura pode aumentar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Quem passa do corte alto já passava do baixo. Subir só tira avisos, e nunca acrescenta.</p>
+<p><strong>Resposta:</strong> <strong>não pode</strong>. A cobertura cai ou fica igual; a precisão costuma subir.</p>
+</div></details>
+<h4 id="exercicios-4-o-vazamento-de-mil-reais">4. O vazamento de mil reais</h4>
+<p><strong>Enunciado.</strong> Perder um vazamento custava 150 reais e passou a custar 1.000. O melhor corte sobe ou desce?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Agora vale pagar mais visitas à toa para deixar passar menos. Isso pede avisar mais gente, se ainda houver quem fique de fora. No treino, com o corte em 6, nenhum vazamento passava sem aviso.</p>
+<p><strong>Resposta:</strong> <strong>desce, ou fica onde está</strong>. No treino, fica em 6: encarecer um erro que não acontece não muda a conta.</p>
+</div></details>
+<h3 id="exercicios-testar-sem-se-enganar">Testar sem se enganar</h3>
+<h4 id="exercicios-5-as-mesmas-casas">5. As mesmas casas</h4>
+<p><strong>Enunciado.</strong> O teste foi feito com as mesmas casas usadas para escolher o corte, e deu ótimo. O resultado vale?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O corte foi escolhido por ir bem naquelas casas. É a prova feita com as questões já resolvidas.</p>
+<p><strong>Resposta:</strong> <strong>não vale como prova</strong>. Use casas que não entraram na escolha.</p>
+</div></details>
+<h4 id="exercicios-6-so-visitamos-os-avisados">6. Só visitamos os avisados</h4>
+<p><strong>Enunciado.</strong> A companhia só visitou as casas avisadas. Dá para calcular a cobertura?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A cobertura pede o total de vazamentos, e ninguém procurou nas outras casas. Os perdidos são desconhecidos.</p>
+<p><strong>Resposta:</strong> <strong>não dá</strong>. Visite também algumas casas sorteadas entre as sem aviso.</p>
+</div></details>
+<h4 id="exercicios-7-bom-no-inverno-ruim-no-verao">7. Bom no inverno, ruim no verão</h4>
+<p><strong>Enunciado.</strong> A regra funcionou no inverno e piorou no verão. O que pode ter acontecido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O programa é o mesmo. Mudou a cidade: as pessoas regam plantas, enchem piscina e dormem mais tarde.</p>
+<p><strong>Resposta:</strong> <strong>o hábito das pessoas mudou</strong>. O corte foi escolhido em outra época e precisa ser refeito.</p>
+</div></details>
+<h3 id="exercicios-melhorar-a-regra">Melhorar a regra</h3>
+<h4 id="exercicios-8-a-padaria-de-sempre">8. A padaria de sempre</h4>
+<p><strong>Enunciado.</strong> A padaria aparece na lista toda semana, e nunca há vazamento. O que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ela trabalha de madrugada, e a regra supõe que todos dormem. Falta à regra saber o tipo de imóvel.</p>
+<p><strong>Resposta:</strong> <strong>separar comércio de residência</strong>, ou comparar cada imóvel com o próprio passado.</p>
+</div></details>
+<h4 id="exercicios-9-o-medidor-parado">9. O medidor parado</h4>
+<p><strong>Enunciado.</strong> Um medidor quebrou e marca sempre zero. A regra do consumo da madrugada percebe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Ela avisa quando o menor consumo é alto. Zero é justamente o que ela considera normal.</p>
+<p><strong>Resposta:</strong> <strong>não percebe</strong>. Medidor parado pede outra regra, na etapa de limpeza.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-perdeu-para-a-semana-passada">1. Perdeu para a semana passada</h3>
+<p>O Google Flu Trends estimava a gripe pelas buscas. Um estudo de 2022 comparou as previsões dele com um palpite sem graça: repetir o último número conhecido. O palpite errou em média 0,20 ponto, e o sistema, 0,38.</p>
+<p><strong>O que fazer:</strong> antes de mostrar um modelo, mostre o palpite mais simples: igual a ontem, igual à média, ninguém tem. Se o modelo não ganhar dele, não use o modelo.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Google_Flu_Trends" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Google Flu Trends</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-acertar-76-do-puro-acaso">2. Acertar 76% do puro acaso</h3>
+<p>O manual do scikit-learn fez um teste com respostas sorteadas, em que o certo seria acertar perto de metade. Mesmo assim, o modelo acertou 76%. O erro foi escolher as colunas olhando todos os dados, inclusive os do teste, antes de separar. Separando primeiro, o acerto caiu para 50%.</p>
+<p>É a mesma regra da companhia: a casa que ajudou a escolher não serve de prova.</p>
+<p><strong>O que fazer:</strong> separe os dados do teste antes de qualquer escolha, até a das colunas. Se um resultado parecer bom demais, sorteie as respostas e rode de novo: se ele continuar bom, há vazamento de informação.</p>
+<p><strong>Fonte:</strong> <a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">scikit-learn, enganos comuns<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-e-mail-que-sumiu">3. O e-mail que sumiu</h3>
+<p><strong>Exemplo nosso:</strong> o filtro de uma empresa dá a cada mensagem uma nota de suspeita e barra a partir de um corte. Num dia, prendeu o pedido de um cliente grande. Um spam que passa incomoda alguns segundos; um pedido preso custa uma venda.</p>
+<p><strong>O que fazer:</strong> escreva os dois erros e ponha um valor em cada um. Se o caro for barrar o que é bom, suba o corte e deixe passar mais spam. E olhe a pasta dos barrados todo dia.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Tópicos de Big Data em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/big-data-em-python/um-numero-por-segundo"><span>Anterior:</span> Um número por segundo</a>
+          <a class="passar__depois" href="/disciplinas/big-data-em-python/quanto-custa-e-quem-cuida"><span>Próximo:</span> Quanto custa e quem cuida</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

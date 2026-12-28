@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sete andares para um recado | Comunicação entre Aplicações | learnTECH</title>
+    <meta name="description" content="OSI e TCP/IP sem decoreba, e um jeito de achar o defeito andar por andar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/comunicacao-entre-aplicacoes/sete-andares-para-um-recado" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Sete andares para um recado | Comunicação entre Aplicações | learnTECH" />
+    <meta property="og:description" content="OSI e TCP/IP sem decoreba, e um jeito de achar o defeito andar por andar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/comunicacao-entre-aplicacoes/sete-andares-para-um-recado" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/comunicacao-entre-aplicacoes">Comunicação entre Aplicações</a></li>
+            <li><span aria-current="page">Sete andares para um recado</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Comunicação entre Aplicações: capítulo 2 de 5</p>
+        <h1>Sete andares para um recado</h1>
+        <p class="faixa__resumo">OSI e TCP/IP sem decoreba, e um jeito de achar o defeito andar por andar.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/sete-andares-para-um-recado">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-cada-andar-faz-uma-coisa-e-confia-no-de-baixo">A ideia central: cada andar faz uma coisa e confia no de baixo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-subir-a-escada">Exemplo completo: subir a escada</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-dizer-onde-esta-o-defeito">Passo a passo: dizer onde está o defeito</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-que-andar-e">Que andar é?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-luz-apagada">1. A luz apagada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-nome-que-nao-vira-numero">2. O nome que não vira número</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-as-letras-trocadas">3. As letras trocadas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-camada-4-ou-7">4. Camada 4 ou 7?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pensar-em-camadas">Pensar em camadas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-roteador-e-a-porta">5. O roteador e a porta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-do-cabo-para-o-wi-fi">6. Do cabo para o Wi-Fi</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-promessa-e-conversa">7. Promessa e conversa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-camada-so">8. Uma camada só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-ping-falhou-e-dai">9. O ping falhou, e daí?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-modelo-que-ficou-com-protocolos-que-nao">1. Um modelo que ficou, com protocolos que não</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-aceite-com-folga-mande-com-cuidado">2. Aceite com folga, mande com cuidado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-pedido-que-nao-chega-a-cozinha">3. O pedido que não chega à cozinha</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>— O sistema de reservas não funciona — disse a cozinheira.</p>
+<p>— É a internet — disse o Seu Anselmo.</p>
+<p>— É o computador — disse o hóspede do chalé 3, que entende de tudo.</p>
+<p>A Tainá não discutiu. Pegou um papel, escreveu sete linhas e começou a perguntar de baixo para cima. Na quarta, achou.</p>
+<p><strong>Para quem é.</strong> Para quem ouve &quot;problema na camada 3&quot; e quer saber de que lado subir. O envelope dentro do envelope, com as contas, está em <a href="/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote">O caminho de um pacote</a>; leia-o antes. <strong>Para ir mais fundo:</strong> a camada de transporte por dentro, em <a href="/disciplinas/redes-de-computadores/onde-termina-a-mensagem">Onde termina a mensagem?</a>.</p>
+<h3 id="a-ideia-central-cada-andar-faz-uma-coisa-e-confia-no-de-baixo">A ideia central: cada andar faz uma coisa e confia no de baixo</h3>
+<p>Mandar um recado entre dois programas é um problema grande demais. Cortado em camadas, cada uma resolve um pedaço, usa o serviço da de baixo e não precisa saber como ele é feito. É por isso que o mesmo navegador funciona no cabo e no Wi-Fi.</p>
+<p>Existem dois desenhos famosos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cada andar faz uma coisa e confia no de baixo: OSI, Pergunta do andar, TCP/IP, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">OSI</th><th scope="col">Pergunta do andar</th><th scope="col">TCP/IP</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>7 · aplicação</td><td>o que se quer?</td><td>aplicação</td><td>HTTP, DNS</td></tr>
+<tr><td>6 · apresentação</td><td>em que formato?</td><td>aplicação</td><td>UTF-8, JSON</td></tr>
+<tr><td>5 · sessão</td><td>é a mesma conversa?</td><td>aplicação</td><td>entrar e retomar</td></tr>
+<tr><td>4 · transporte</td><td>para que programa? chegou tudo?</td><td>transporte</td><td>TCP, UDP</td></tr>
+<tr><td>3 · rede</td><td>para que computador, e por onde?</td><td>internet</td><td>IP</td></tr>
+<tr><td>2 · enlace</td><td>para que aparelho vizinho?</td><td>enlace</td><td>Ethernet, Wi-Fi</td></tr>
+<tr><td>1 · física</td><td>que sinal é um 1?</td><td>enlace</td><td>cabo, rádio</td></tr>
+</tbody></table></div>
+<p>O <a href="https://en.wikipedia.org/wiki/OSI_model" target="_blank" rel="noopener noreferrer">OSI<span class="sr-only"> (abre em nova aba)</span></a> foi publicado em 1984 como modelo de referência. Os protocolos feitos para ele não pegaram. O que roda na internet é o <a href="https://www.rfc-editor.org/rfc/rfc1122.html" target="_blank" rel="noopener noreferrer">TCP/IP<span class="sr-only"> (abre em nova aba)</span></a>, com quatro camadas. Do OSI ficaram a numeração, usada todo dia, e um bom jeito de pensar.</p>
+<p>As camadas 5 e 6 são as mais discutidas: nos programas reais, elas vivem <strong>dentro</strong> da aplicação. E há coisas que não cabem em um andar só. A cifra do <code>https</code>, por exemplo, fica entre o transporte e a aplicação, e cada livro a põe num lugar.</p>
+<h4 id="tres-palavras">Três palavras</h4>
+<ul>
+<li><strong>Serviço</strong> é o que a camada oferece à de cima: &quot;entrego em ordem&quot;.</li>
+<li><strong>Interface</strong> é como se pede: as funções que o programa chama.</li>
+<li><strong>Protocolo</strong> é a conversa com a camada <strong>igual</strong>, do outro lado: que campos, em que ordem.</li>
+</ul>
+<p>Trocar o protocolo sem mudar o serviço não quebra quem está em cima. É a mesma ideia de esconder os detalhes de uma peça de programa.</p>
+<h4 id="quem-abre-qual-envelope">Quem abre qual envelope</h4>
+<p>Nem todo aparelho sobe os sete andares:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem abre qual envelope: Aparelho, Vai até, Olha" tabindex="0"><table>
+<thead><tr><th scope="col">Aparelho</th><th scope="col">Vai até</th><th scope="col">Olha</th></tr></thead>
+<tbody>
+<tr><td>repetidor</td><td>1</td><td>o sinal</td></tr>
+<tr><td>comutador comum</td><td>2</td><td>o endereço da placa (MAC)</td></tr>
+<tr><td>roteador</td><td>3</td><td>o endereço IP</td></tr>
+<tr><td>barreira de rede simples</td><td>4</td><td>também as portas</td></tr>
+<tr><td>intermediário de aplicação (<a href="/disciplinas/comunicacao-entre-aplicacoes/quem-fala-no-lugar-do-outro">capítulo 5</a>)</td><td>7</td><td>o pedido inteiro</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-subir-a-escada">Exemplo completo: subir a escada</h3>
+<p>A Tainá transformou as perguntas em testes, e parou no <strong>primeiro</strong> que falhou.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const escada = [
+  ['1 física', 'a luz da placa acende?', (e) =&gt; e.cabo],
+  ['2 enlace', 'a placa está na rede virtual certa?', (e) =&gt; e.cabo &amp;&amp; e.vlanCerta],
+  ['3 rede', 'o outro computador responde?', (e) =&gt; e.cabo &amp;&amp; e.vlanCerta &amp;&amp; e.rota],
+  ['4 transporte', 'a porta 443 aceita ligação?', (e) =&gt; e.cabo &amp;&amp; e.vlanCerta &amp;&amp; e.rota &amp;&amp; e.portaAberta],
+  ['7 aplicação', 'o pedido recebe um 200?', (e) =&gt; e.cabo &amp;&amp; e.vlanCerta &amp;&amp; e.rota &amp;&amp; e.portaAberta &amp;&amp; e.programa],
+];
+const tudoBem = { cabo: true, vlanCerta: true, rota: true, portaAberta: true, programa: true };
+for (const defeito of ['portaAberta', 'cabo', 'programa']) {
+  const estado = { ...tudoBem, [defeito]: false };
+  const falhas = escada.filter(([, , teste]) =&gt; !teste(estado));
+  console.log(`defeito em ${defeito}: ${falhas.length} teste(s) falham; o primeiro é ${falhas[0][0]} (${falhas[0][1]})`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>defeito em portaAberta: 2 teste(s) falham; o primeiro é 4 transporte (a porta 443 aceita ligação?)
+defeito em cabo: 5 teste(s) falham; o primeiro é 1 física (a luz da placa acende?)
+defeito em programa: 1 teste(s) falham; o primeiro é 7 aplicação (o pedido recebe um 200?)</samp></pre>
+<p>Com o cabo solto, <strong>cinco</strong> testes falham. Quem começa por cima vê o pedido sem resposta e vai mexer no programa. O primeiro que falha, de baixo para cima, aponta o lugar.</p>
+<p>Na pousada, o servidor respondia e a porta não. Uma atualização tinha ligado uma barreira de rede que barrava a 443.</p>
+<h4 id="comecar-por-cima-por-baixo-ou-no-meio">Começar por cima, por baixo ou no meio?</h4>
+<p>Subir desde o cabo é seguro e lento. Na prática, comece pelo <strong>meio</strong>: o outro computador responde? Se sim, os andares 1 a 3 estão bem, e você sobe. Se não, desce. Um teste corta a escada em dois. Um cuidado: há computadores que ignoram o <code>ping</code> de propósito. Sem resposta, confirme com outro teste antes de descer.</p>
+<h3 id="passo-a-passo-dizer-onde-esta-o-defeito">Passo a passo: dizer onde está o defeito</h3>
+<ol>
+<li>Escreva o que falha, de onde para onde, e desde quando.</li>
+<li>Teste o meio: o destino responde pelo <strong>número</strong>?</li>
+<li>Não? Confirme com outro teste, porque há quem ignore o <code>ping</code>. Se nada responder, desça: roteador, comutador, cabo.</li>
+<li>Sim? Suba: o nome vira número? A porta aceita? O programa responde?</li>
+<li>Pare no primeiro andar que falhar.</li>
+<li>Mude <strong>uma</strong> coisa e repita <strong>o mesmo</strong> teste.</li>
+<li>Escreva o que era. A próxima vez será em outro feriado.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escreva os cinco testes da escada num papel e deixe-o perto do computador.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Para cada defeito, diga primeiro o andar. Só depois pense no conserto.</p>
+<h3 id="exercicios-que-andar-e">Que andar é?</h3>
+<h4 id="exercicios-1-a-luz-apagada">1. A luz apagada</h4>
+<p><strong>Enunciado.</strong> A luz da placa de rede não acende, com o computador ligado. Em que andar está o defeito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A luz mostra se há sinal no cabo. Nada acima dela pode funcionar.</p>
+<p><strong>Resposta:</strong> <strong>no andar 1, o físico</strong>. Olhe o cabo, o conector e a tomada.</p>
+</div></details>
+<h4 id="exercicios-2-o-nome-que-nao-vira-numero">2. O nome que não vira número</h4>
+<p><strong>Enunciado.</strong> O servidor responde pelo número, mas o nome do site não vira número. Que andar investigar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Se o número responde, os andares de baixo estão bem. Quem troca nome por número é o DNS.</p>
+<p><strong>Resposta:</strong> <strong>o da aplicação</strong>: o DNS é um protocolo dela.</p>
+</div></details>
+<h4 id="exercicios-3-as-letras-trocadas">3. As letras trocadas</h4>
+<p><strong>Enunciado.</strong> Um texto chega com <code>Ã©</code> no lugar de <code>é</code>. Que camada do OSI trata disso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O recado chegou inteiro. Os dois lados é que usam formatos diferentes para a mesma letra.</p>
+<p><strong>Resposta:</strong> <strong>a 6, apresentação</strong>. No TCP/IP, é assunto da aplicação.</p>
+</div></details>
+<h4 id="exercicios-4-camada-4-ou-7">4. Camada 4 ou 7?</h4>
+<p><strong>Enunciado.</strong> Um balanceador manda os pedidos de <code>/api</code> para um grupo de máquinas e o resto para outro. Ele é de camada 4 ou 7?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Endereço e porta são iguais para todos os pedidos. O <code>/api</code> está escrito dentro do pedido.</p>
+<p><strong>Resposta:</strong> <strong>de camada 7</strong>: ele precisa ler o caminho do pedido.</p>
+</div></details>
+<h3 id="exercicios-pensar-em-camadas">Pensar em camadas</h3>
+<h4 id="exercicios-5-o-roteador-e-a-porta">5. O roteador e a porta</h4>
+<p><strong>Enunciado.</strong> O roteador olha a porta do programa para escolher o caminho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O caminho depende do computador de destino, e isso está no endereço IP. O roteador de casa também olha a porta, para saber a que aparelho da casa entregar a resposta.</p>
+<p><strong>Resposta:</strong> <strong>em geral, não olha</strong>. Ele escolhe pelo endereço IP.</p>
+</div></details>
+<h4 id="exercicios-6-do-cabo-para-o-wi-fi">6. Do cabo para o Wi-Fi</h4>
+<p><strong>Enunciado.</strong> Troquei o cabo pelo Wi-Fi. Preciso trocar o navegador, ou mudar alguma coisa nele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A troca acontece nos andares de baixo. O serviço que eles entregam para cima continua o mesmo.</p>
+<p><strong>Resposta:</strong> <strong>não muda nada no programa</strong>. É para isso que servem as camadas.</p>
+</div></details>
+<h4 id="exercicios-7-promessa-e-conversa">7. Promessa e conversa</h4>
+<p><strong>Enunciado.</strong> Qual é a diferença entre serviço e protocolo, no modelo em camadas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Um é o que o andar promete ao de cima, como “entrego em ordem”. O outro é o que ele combina com o andar igual, do outro lado.</p>
+<p><strong>Resposta:</strong> <strong>serviço é a promessa, e protocolo é a conversa</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-uma-camada-so">8. Uma camada só</h4>
+<p><strong>Enunciado.</strong> Por que não usar uma camada só, que faça tudo de uma vez?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Imagine que surja um rádio novo. Com uma camada só, todo programa teria de ser refeito para usá-lo.</p>
+<p><strong>Resposta:</strong> <strong>porque cada novidade obrigaria a refazer tudo</strong>. O preço das camadas é pequeno: alguns bytes de etiqueta.</p>
+</div></details>
+<h4 id="exercicios-9-o-ping-falhou-e-dai">9. O ping falhou, e daí?</h4>
+<p><strong>Enunciado.</strong> O <code>ping</code> falha, e o site abre normalmente. Há defeito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Muitos servidores e barreiras ignoram o <code>ping</code> de propósito. O pedido de verdade foi atendido.</p>
+<p><strong>Resposta:</strong> <strong>não há defeito</strong>. O teste que vale é o da aplicação.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-um-modelo-que-ficou-com-protocolos-que-nao">1. Um modelo que ficou, com protocolos que não</h3>
+<p>O OSI virou norma internacional em 1984, com sete camadas. Os protocolos criados junto com ele não ganharam popularidade. A internet cresceu sobre outro conjunto, feito na mesma época.</p>
+<p><strong>O que fazer:</strong> use os números do OSI para conversar com a equipe, e os protocolos do TCP/IP para trabalhar. “Camada 3” é um bom jeito de dizer onde olhar.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/OSI_model" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>OSI model</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-aceite-com-folga-mande-com-cuidado">2. Aceite com folga, mande com cuidado</h3>
+<p>A norma de 1989 para os computadores da internet traz um conselho para todas as camadas: ser tolerante com o que se recebe e rigoroso com o que se envia. E avisa: por mais improvável que seja um erro, um dia chega um pacote com ele.</p>
+<p><strong>O que fazer:</strong> no seu programa, trate a mensagem torta sem travar. Tolerar não é obedecer: o que não faz sentido se recusa, com um registro do motivo.</p>
+<p><strong>Fonte:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1122.html" target="_blank" rel="noopener noreferrer">RFC 1122, requisitos para computadores da internet<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-pedido-que-nao-chega-a-cozinha">3. O pedido que não chega à cozinha</h3>
+<p><strong>Exemplo nosso:</strong> o prato não veio. Pode ser o garçom que não ouviu, o papel que caiu ou o fogão apagado. O dono grita com quem cozinha, que talvez nunca tenha visto o pedido.</p>
+<p><strong>O que fazer:</strong> siga o pedido desde a mesa e pare no primeiro lugar em que ele sumiu. Só então chame alguém.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Comunicação entre Aplicações do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/comunicacao-entre-aplicacoes/quando-cai-um-fio"><span>Anterior:</span> Quando cai um fio</a>
+          <a class="passar__depois" href="/disciplinas/comunicacao-entre-aplicacoes/quanto-cabe-no-fio"><span>Próximo:</span> Quanto cabe no fio</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

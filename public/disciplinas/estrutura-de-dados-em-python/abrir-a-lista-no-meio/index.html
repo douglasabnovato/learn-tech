@@ -1,0 +1,335 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abrir a lista no meio | Estrutura de Dados em Python | learnTECH</title>
+    <meta name="description" content="Busca em lista ordenada, tabelas de faixas e o custo de inserir." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-em-python/abrir-a-lista-no-meio" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Abrir a lista no meio | Estrutura de Dados em Python | learnTECH" />
+    <meta property="og:description" content="Busca em lista ordenada, tabelas de faixas e o custo de inserir." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-em-python/abrir-a-lista-no-meio" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-em-python">Estrutura de Dados em Python</a></li>
+            <li><span aria-current="page">Abrir a lista no meio</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados em Python: capítulo 6 de 7</p>
+        <h1>Abrir a lista no meio</h1>
+        <p class="faixa__resumo">Busca em lista ordenada, tabelas de faixas e o custo de inserir.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/abrir-a-lista-no-meio">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-ordem-responde-onde-caberia">A ideia central: a ordem responde &quot;onde caberia?&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-tabela-de-precos">Exemplo completo: a tabela de preços</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-tabela-de-faixas-sem-erro-de-borda">Passo a passo: uma tabela de faixas sem erro de borda</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-em-que-posicao">Em que posição?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-vinte-e-cinco">1. Vinte e cinco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-esta-ou-caberia">2. Está ou caberia?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantos-entre-os-dois">3. Quantos entre os dois?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-borda-da-tabela">A borda da tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quatro-horas-em-ponto">4. Quatro horas em ponto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-testes-que-passam">5. Testes que passam</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-fora-de-ordem">6. Fora de ordem</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher">Escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-por-que-vinte">7. Por que vinte?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-mil-de-uma-vez">8. Mil de uma vez</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-so-saber-se-existe">9. Só saber se existe</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-nota-que-vira-letra">1. A nota que vira letra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-indice-que-entende-faixas">2. O índice que entende faixas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-cinco-minutos-em-dois-milhoes">3. Cinco minutos em dois milhões</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>— Quanto é por cinco horas? — perguntou o rapaz da mochila.</p>
+<p>A tabela na parede tinha faixas: até 1 hora, até 4, até 12, até 24. O Nando correu o dedo desde cima. A Zuleide olhou o meio, desceu um e respondeu.</p>
+<p>— Doze reais? — arriscou o Nando.</p>
+<p>— Vinte. Cinco já passou de quatro.</p>
+<p><strong>Para quem é.</strong> Para quem tem dados em ordem e quer achar depressa, sem errar a borda. <strong>Para ir mais fundo:</strong> <a href="/disciplinas/algoritmos-e-complexidade/jogar-metade-fora">Jogar metade fora</a> escreve essa busca à mão; <a href="/disciplinas/estrutura-de-dados-1/arvores">Árvores</a> mostra a árvore de busca em C++.</p>
+<h3 id="a-ideia-central-a-ordem-responde-onde-caberia">A ideia central: a ordem responde &quot;onde caberia?&quot;</h3>
+<p>O dicionário responde &quot;tem ou não tem&quot;. A lista em ordem responde mais: quem vem antes, quem vem depois, quantos ficam entre dois valores. O módulo <a href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener noreferrer"><code>bisect</code><span class="sr-only"> (abre em nova aba)</span></a> abre a lista no meio, joga metade fora e repete. Em um milhão de itens, bastam cerca de 20 olhadas.</p>
+<p>Ele não diz se achou. Diz <strong>em que posição o valor caberia</strong>. E, se o valor já está lá, há duas respostas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a ordem responde &quot;onde caberia?&quot;: Função, Onde põe o repetido, Em [1, 4, 4, 12], para o 4" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Onde põe o repetido</th><th scope="col">Em <code><span class="guia-inteiro">[1,</span> 4, 4, 12]</code>, para o 4</th></tr></thead>
+<tbody>
+<tr><td><code>bisect_left</code></td><td>antes dos iguais</td><td>1</td></tr>
+<tr><td><code>bisect_right</code></td><td>depois dos iguais</td><td>3</td></tr>
+</tbody></table></div>
+<p>A diferença entre as duas é a quantidade de iguais: 3 − 1 = 2. Escolher a errada é cobrar a faixa errada de quem chegou bem na hora.</p>
+<h3 id="exemplo-completo-a-tabela-de-precos">Exemplo completo: a tabela de preços</h3>
+<p>&quot;Até 4 horas&quot; <strong>inclui</strong> as 4 horas. Logo, 4 cabe na faixa do próprio 4: é <code>bisect_left</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>from bisect import bisect_left
+
+limites = [1, 4, 12, 24]
+precos = [5, 12, 20, 30]
+
+def preco(horas):
+    faixa = bisect_left(limites, horas)
+    if faixa == len(limites):
+        return 'falar no balcão'
+    return precos[faixa]
+
+for horas in (0.5, 1, 4, 5, 12, 24, 25):
+    print(horas, 'h:', preco(horas))</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>0.5 h: 5
+1 h: 5
+4 h: 12
+5 h: 20
+12 h: 20
+24 h: 30
+25 h: falar no balcão</samp></pre>
+<p>Teste sempre <strong>a borda</strong>: 1, 4, 12 e 24. Um valor no meio da faixa passa até com a função errada. E teste depois da última faixa. Sem o <code>if</code>, o 25 daria erro de posição. E uma hora negativa ainda passaria como 5 reais: recuse antes de procurar.</p>
+<h4 id="perguntas-de-faixa">Perguntas de faixa</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>from bisect import bisect_left, bisect_right, insort
+
+chegadas = [605, 610, 642, 700, 700, 731, 815]   # 6h05, 6h10, …
+entre = chegadas[bisect_left(chegadas, 610):bisect_right(chegadas, 700)]
+print('das 6h10 às 7h:', entre)
+
+insort(chegadas, 655)
+print('com a nova:', chegadas)
+
+i = bisect_left(chegadas, 720)
+print('a primeira a partir das 7h20:', chegadas[i] if i &lt; len(chegadas) else 'nenhuma')</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>das 6h10 às 7h: [610, 642, 700, 700]
+com a nova: [605, 610, 642, 655, 700, 700, 731, 815]
+a primeira a partir das 7h20: 731</samp></pre>
+<p><code>insort</code> acha o lugar em poucas olhadas, mas depois <strong>empurra</strong> os de trás. A documentação avisa: a procura é rápida, e <a href="https://docs.python.org/3/library/bisect.html#bisect.insort_right" target="_blank" rel="noopener noreferrer">a entrada é que pesa<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h4 id="e-quando-a-lista-nao-para-de-mudar">E quando a lista não para de mudar?</h4>
+<p>Vamos contar os empurrões do <code>insort</code> e, ao lado, as descidas numa árvore de busca simples. As etiquetas chegam embaralhadas e sem repetir.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>from bisect import bisect_left, insort
+
+def chegadas(n):
+    valor = 0
+    for _ in range(n):
+        valor = (valor * 1229 + 351) % n    # passa por todos, fora de ordem
+        yield valor
+
+def empurroes(n):
+    ordem, total = [], 0
+    for valor in chegadas(n):
+        total += len(ordem) - bisect_left(ordem, valor)
+        insort(ordem, valor)
+    return total
+
+def descidas(n):
+    raiz, total = None, 0
+    for valor in chegadas(n):
+        novo = [valor, None, None]          # valor, menores, maiores
+        if raiz is None:
+            raiz = novo
+            continue
+        no = raiz
+        while True:
+            total += 1
+            lado = 1 if valor &lt; no[0] else 2
+            if no[lado] is None:
+                no[lado] = novo
+                break
+            no = no[lado]
+    return total
+
+for n in (1024, 2048, 4096):
+    print(n, 'etiquetas:', empurroes(n), 'empurrões,', descidas(n), 'descidas')</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1024 etiquetas: 270404 empurrões, 11107 descidas
+2048 etiquetas: 1060420 empurrões, 25855 descidas
+4096 etiquetas: 4196932 empurrões, 59207 descidas</samp></pre>
+<p>A quantidade dobra, os empurrões quadruplicam, e as descidas crescem pouco mais que o dobro. Mas um empurrão é muito mais barato que uma descida: o Python move o bloco inteiro de uma vez. Por isso a lista em ordem ainda ganha por bastante tempo, e a hora de trocar se descobre <strong>medindo</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: E quando a lista não para de mudar?: Como os dados mudam, Boa escolha" tabindex="0"><table>
+<thead><tr><th scope="col">Como os dados mudam</th><th scope="col">Boa escolha</th></tr></thead>
+<tbody>
+<tr><td>chegam todos, depois só perguntas</td><td>ordenar uma vez e usar <code>bisect</code></td></tr>
+<tr><td>chega um, pergunta-se, chega outro, às centenas</td><td><code>insort</code>, sem culpa</td></tr>
+<tr><td>o mesmo, aos milhões</td><td>uma árvore que se equilibra, ou um banco com índice</td></tr>
+<tr><td>só interessa o <strong>menor</strong> a cada vez</td><td><code>heapq</code>, no <a href="/disciplinas/estrutura-de-dados-em-python/que-caixa-usar">capítulo 7</a></td></tr>
+</tbody></table></div>
+<p>A árvore de busca aceita entradas sem empurrar ninguém. Mas precisa se manter equilibrada, senão vira uma fila: é a história de <a href="/disciplinas/algoritmos-e-complexidade/a-arvore-que-nao-entorta">A árvore que não entorta</a>. O Python não traz uma pronta na biblioteca padrão. Quando os dados moram em disco, a dona do assunto é a <a href="/disciplinas/estrutura-de-dados-2/arvore-b-e-intercalacao-de-arquivos">árvore B</a>.</p>
+<h3 id="passo-a-passo-uma-tabela-de-faixas-sem-erro-de-borda">Passo a passo: uma tabela de faixas sem erro de borda</h3>
+<ol>
+<li>Escreva cada faixa com palavras: &quot;até 4, <strong>incluindo</strong> o 4&quot;.</li>
+<li>Inclui o limite de cima? <code>bisect_left</code>. Não inclui? <code>bisect_right</code>.</li>
+<li>Ponha os limites em ordem crescente e confira com <code>limites == sorted(limites)</code>.</li>
+<li>Decida o que há depois da última faixa.</li>
+<li>Teste cada limite, um pouco abaixo e um pouco acima.</li>
+<li>Mostre a tabela de testes a quem criou a regra.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache uma corrente de <code>if</code>, <code>elif</code>, <code>elif</code> com faixas de números. Troque por duas listas e um <code>bisect</code>: <code>bisect_left</code> se os testes usam <code>&lt;=</code>, <code>bisect_right</code> se usam <code>&lt;</code>. Numa corrente ao contrário, do maior para o menor, <code>&gt;=</code> pede <code>bisect_right</code>, e <code>&gt;</code> pede <code>bisect_left</code>. Teste as bordas.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O <code>bisect</code> diz em que posição o valor caberia. Os exemplos usam listas em ordem crescente.</p>
+<h3 id="exercicios-em-que-posicao">Em que posição?</h3>
+<h4 id="exercicios-1-vinte-e-cinco">1. Vinte e cinco</h4>
+<p><strong>Enunciado.</strong> Em <code>[10, 20, 30]</code>, que posição <code>bisect_left</code> e <code>bisect_right</code> dão para o 25? E para o 20?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> As duas só discordam quando há um igual.</p>
+<p><strong>Resposta:</strong> <strong>para o 25, 2 nas duas. Para o 20, 1 na esquerda e 2 na direita</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-esta-ou-caberia">2. Está ou caberia?</h4>
+<p><strong>Enunciado.</strong> <code>i = bisect_left(a, 25)</code> deu 2. Isso prova que o 25 está na lista <code>a</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Ele só diz onde o 25 caberia.</p>
+<p><strong>Resposta:</strong> <strong>não: confira <code>i &lt; len(a) and a[i] == 25</code></strong>. Sem a primeira parte, um valor maior que todos dá erro.</p>
+</div></details>
+<h4 id="exercicios-3-quantos-entre-os-dois">3. Quantos entre os dois?</h4>
+<p><strong>Enunciado.</strong> Numa lista de chegadas em ordem, <code>c</code>, como contar as que estão entre <code>a</code> e <code>b</code>, incluindo as pontas, sem percorrer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Uma busca acha onde a faixa começa. A outra, onde ela termina.</p>
+<p><strong>Resposta:</strong> <strong><code>bisect_right(c, b) - bisect_left(c, a)</code></strong>: duas buscas e uma conta de menos.</p>
+</div></details>
+<h3 id="exercicios-a-borda-da-tabela">A borda da tabela</h3>
+<h4 id="exercicios-4-quatro-horas-em-ponto">4. Quatro horas em ponto</h4>
+<p><strong>Enunciado.</strong> As faixas são até 1 hora, até 4, até 12 e até 24, por 5, 12, 20 e 30 reais. Com <code>bisect_right</code> no lugar de <code>bisect_left</code>, quanto pagaria quem ficou 4 horas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O <code>bisect_right</code> põe o 4 depois do 4: posição 2.</p>
+<p><strong>Resposta:</strong> <strong>20 reais, em vez de 12</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-testes-que-passam">5. Testes que passam</h4>
+<p><strong>Enunciado.</strong> Para testar essa tabela, alguém usou 2, 7 e 15 horas, e tudo passou. O teste é bom?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Longe da borda, as duas funções dão a mesma resposta.</p>
+<p><strong>Resposta:</strong> <strong>não: faltam 1, 4, 12 e 24</strong>, e um valor acima de 24. É na borda que o erro mora.</p>
+</div></details>
+<h4 id="exercicios-6-fora-de-ordem">6. Fora de ordem</h4>
+<p><strong>Enunciado.</strong> A lista de limites ficou fora de ordem depois de uma mudança. O <code>bisect</code> avisa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Ele confia na ordem, e não a confere.</p>
+<p><strong>Resposta:</strong> <strong>não: responde uma posição errada, sem erro nenhum</strong>. Confira antes com <code>limites == sorted(limites)</code>.</p>
+</div></details>
+<h3 id="exercicios-escolher">Escolher</h3>
+<h4 id="exercicios-7-por-que-vinte">7. Por que vinte?</h4>
+<p><strong>Enunciado.</strong> Por que bastam cerca de 20 olhadas para achar um valor entre um milhão, em ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cada olhada elimina metade. Conte quantas vezes 2 se multiplica até passar de um milhão.</p>
+<p><strong>Resposta:</strong> <strong>porque 2²⁰ é 1.048.576</strong>: vinte metades levam de um milhão a um.</p>
+</div></details>
+<h4 id="exercicios-8-mil-de-uma-vez">8. Mil de uma vez</h4>
+<p><strong>Enunciado.</strong> Chegaram mil itens novos para uma lista em ordem com um milhão. É melhor usar <code>insort</code> mil vezes ou outra saída?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Cada <code>insort</code> pode empurrar centenas de milhares de itens.</p>
+<p><strong>Resposta:</strong> <strong>juntar tudo e ordenar uma vez</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-so-saber-se-existe">9. Só saber se existe</h4>
+<p><strong>Enunciado.</strong> Você só quer saber se a etiqueta existe. Lista em ordem ou conjunto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A ordem não ajuda nessa pergunta.</p>
+<p><strong>Resposta:</strong> <strong>conjunto</strong>. A lista em ordem vale quando a pergunta é de faixa ou de vizinho.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-nota-que-vira-letra">1. A nota que vira letra</h3>
+<p>A documentação do <code>bisect</code> traz uma tabela de notas: de 90 em diante é A, de 80 a 89 é B, e assim por diante. Duas listas e uma linha de código fazem o trabalho de uma corrente de <code>if</code>.</p>
+<p><strong>O que fazer:</strong> ache no seu código uma corrente de <code>if</code> com faixas de números. Troque por limites em ordem. Aqui o 90 já é da faixa de cima, e por isso a função é <code>bisect_right</code>. Teste cada limite.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/bisect.html#examples" target="_blank" rel="noopener noreferrer">Python, exemplos do bisect<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-indice-que-entende-faixas">2. O índice que entende faixas</h3>
+<p>No PostgreSQL, o índice criado por padrão é a árvore B. Segundo o manual, ela serve para igualdade e para faixas, em dados que podem ser postos em ordem: maior, menor, entre dois valores.</p>
+<p><strong>O que fazer:</strong> se uma busca por período está lenta, veja se a coluna da data tem índice. Meça a consulta com <code>EXPLAIN ANALYZE</code>, antes e depois: ele a executa de verdade, então use só com <code>SELECT</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/indexes-types.html" target="_blank" rel="noopener noreferrer">PostgreSQL, tipos de índice<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-cinco-minutos-em-dois-milhoes">3. Cinco minutos em dois milhões</h3>
+<p><strong>Exemplo nosso:</strong> um registro com 2 milhões de linhas estava numa lista, em ordem de hora. Para ver das 14h às 14h05, o programa lia tudo. Com duas buscas, uma para cada ponta, leu só o pedaço certo.</p>
+<p><strong>O que fazer:</strong> se os dados já chegam em ordem, aproveite: ache as pontas da faixa e pegue o que está entre elas. Se cada linha tem mais que a hora, diga ao <code>bisect</code> onde ela está, com <code>key=</code>.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Estrutura de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-em-python/o-bilhete-que-aponta-o-proximo"><span>Anterior:</span> O bilhete que aponta o próximo</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-em-python/que-caixa-usar"><span>Próximo:</span> Que caixa usar?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

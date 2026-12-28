@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O mesmo banco em três casas | Banco de Dados (IF) | learnTECH</title>
+    <meta name="description" content="O que muda de sentido entre Oracle, MySQL, PostgreSQL e SQLite, e como provar que tudo chegou." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-if/o-mesmo-banco-em-tres-casas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O mesmo banco em três casas | Banco de Dados (IF) | learnTECH" />
+    <meta property="og:description" content="O que muda de sentido entre Oracle, MySQL, PostgreSQL e SQLite, e como provar que tudo chegou." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-if/o-mesmo-banco-em-tres-casas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/banco-de-dados-if">Banco de Dados (IF)</a></li>
+            <li><span aria-current="page">O mesmo banco em três casas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Banco de Dados (IF): capítulo 4 de 4</p>
+        <h1>O mesmo banco em três casas</h1>
+        <p class="faixa__resumo">O que muda de sentido entre Oracle, MySQL, PostgreSQL e SQLite, e como provar que tudo chegou.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-mesmo-banco-em-tres-casas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-mesmo-texto-pode-mudar-de-sentido">A ideia central: o mesmo texto pode mudar de sentido</a></li>
+                  <li class="guia-sumario__n3"><a href="#ler-o-que-a-epoca-escrevia">Ler o que a época escrevia</a></li>
+                  <li class="guia-sumario__n3"><a href="#ler-o-registro-da-importacao">Ler o registro da importação</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-levar-a-tabela-de-aeroportos-em-csv">Exemplo completo: levar a tabela de aeroportos em CSV</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-mudar-de-casa">Passo a passo: mudar de casa</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-traduzir-e-carregar">Traduzir e carregar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-traduza">1. Traduza</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-em-que-ordem-carregar">2. Em que ordem carregar?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-passageiro-que-aponta-para-outro">3. O passageiro que aponta para outro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-vazio-na-viagem">O vazio na viagem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-escreva-a-linha-do-csv">4. Escreva a linha do CSV</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-cadastro-que-mudou">5. O cadastro que mudou</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-provar-que-chegou">Provar que chegou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-zero-erros">6. Zero erros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantas-linhas">7. Quantas linhas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-prova-curta">8. Prova curta</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-arquivo-csv-que-perdeu-os-vazios">1. O arquivo CSV que perdeu os vazios</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-qual-banco-para-este-projeto">2. Qual banco para este projeto?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-teste-passou-e-o-cliente-reclamou">3. O teste passou, e o cliente reclamou</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O banco da aula vinha em duas versões, uma para o Oracle e outra para o MySQL, e um arquivo de importação. Mudar um banco de casa parece copiar e colar. Este capítulo mostra o que muda no caminho e como provar que chegou inteiro.</p>
+<p><strong>Antes de começar:</strong> o <a href="/disciplinas/banco-de-dados-if/a-chave-que-deixou-81-voos-de-fora">capítulo 1</a>, para as chaves, e o banco de estudo, no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo 2</a>. Para ver um desses bancos por dentro, há <a href="/disciplinas/banco-de-dados-ads/o-postgresql-de-perto">O PostgreSQL de perto</a> e <a href="/disciplinas/banco-de-dados-ads/dois-usuarios-ao-mesmo-tempo">Dois usuários ao mesmo tempo</a>.</p>
+<blockquote><p><strong>O que foi testado.</strong> Os blocos com a tela embaixo rodaram no SQLite. O que é do Oracle e do MySQL vem da documentação, em inglês: <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html" target="_blank" rel="noopener noreferrer">vazios<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Joins.html" target="_blank" rel="noopener noreferrer">junções<span class="sr-only"> (abre em nova aba)</span></a> no Oracle 19c, <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/logical-operators.html" target="_blank" rel="noopener noreferrer">operadores<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/myisam-storage-engine.html" target="_blank" rel="noopener noreferrer">MyISAM<span class="sr-only"> (abre em nova aba)</span></a> no MySQL 8.0. Isso <strong>não foi executado por nós</strong>.</p></blockquote>
+<p>O programa que faz tudo isso, e que recebe os comandos de várias pessoas ao mesmo tempo, chama-se <strong>SGBD</strong>, sistema gerenciador de banco de dados. Oracle, MySQL, PostgreSQL e SQLite são SGBDs. O <a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noopener noreferrer">SQLite é um caso à parte<span class="sr-only"> (abre em nova aba)</span></a>: não é um servidor, mora <strong>dentro</strong> do seu programa, e deixa só um escrever de cada vez. O banco são os dados. O SGBD cuida deles de um jeito que uma planilha não cuida: recusa o que quebra uma promessa, como a chave repetida, e põe ordem quando duas pessoas mexem na mesma linha.</p>
+<h3 id="a-ideia-central-o-mesmo-texto-pode-mudar-de-sentido">A ideia central: o mesmo texto pode mudar de sentido</h3>
+<p>Um comando que dá erro é o melhor caso: você vê. O perigo é o que roda e responde outra coisa.</p>
+<p><em>Oracle e MySQL nesta tabela: pela documentação do 19c e do 8.0, não executado.</em></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o mesmo texto pode mudar de sentido: Escrito, Num lugar, Em outro" tabindex="0"><table>
+<thead><tr><th scope="col">Escrito</th><th scope="col">Num lugar</th><th scope="col">Em outro</th></tr></thead>
+<tbody>
+<tr><td>tipo <code>DATE</code></td><td>Oracle: dia e hora</td><td>MySQL: só o dia</td></tr>
+<tr><td>texto vazio <code>''</code></td><td>Oracle: é tratado como <code>NULL</code></td><td>MySQL, PostgreSQL e SQLite: é um texto, só que vazio</td></tr>
+<tr><td><code><span class="guia-inteiro">a || b</span></code></td><td>Oracle, PostgreSQL e SQLite: junta textos</td><td>MySQL: &quot;ou&quot;, se a opção de juntar não estiver ligada. Esse uso está obsoleto desde a 8.0.17: escreva <code>OR</code></td></tr>
+<tr><td>chave estrangeira</td><td>na maioria: recusa quem aponta para o nada</td><td>MySQL com tabelas MyISAM: não protege</td></tr>
+</tbody></table></div>
+<p>A última linha explica os arquivos da aula. As tabelas estavam em arquivos <code>.MYD</code> e <code>.MYI</code>, que são do MyISAM. As chaves estrangeiras estavam escritas na criação e <strong>não protegiam nada</strong>.</p>
+<p>No SQLite há um cuidado parecido. As chaves estrangeiras vêm desligadas, e cada conexão precisa ligá-las:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>PRAGMA foreign_keys = OFF;
+CREATE TABLE teste (rota INTEGER REFERENCES rota (id));
+INSERT INTO teste VALUES (999);
+SELECT COUNT(*) FROM teste;
+PRAGMA foreign_keys = ON;
+INSERT INTO teste VALUES (999);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1
+ERRO: FOREIGN KEY constraint failed</samp></pre>
+<p>A mesma linha entrou e, em seguida, foi recusada. A que entrou continua lá: ligar a proteção não confere o passado. Para isso, peça:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>PRAGMA foreign_key_check;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>teste | 1 | rota | 0</samp></pre>
+<h3 id="ler-o-que-a-epoca-escrevia">Ler o que a época escrevia</h3>
+<p><em>Oracle nesta tabela: pela documentação do 19c, não executado.</em></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ler o que a época escrevia: No material da época, O que faz, Hoje, em qualquer banco" tabindex="0"><table>
+<thead><tr><th scope="col">No material da época</th><th scope="col">O que faz</th><th scope="col">Hoje, em qualquer banco</th></tr></thead>
+<tbody>
+<tr><td><code>FROM a, b WHERE a.x = b.x</code></td><td>junta</td><td><code>FROM a JOIN b ON a.x = b.x</code></td></tr>
+<tr><td><code>WHERE b.x (+) = a.x</code></td><td>mantém todos de <code>a</code>, só no Oracle</td><td><code>FROM a LEFT JOIN b ON b.x = a.x</code></td></tr>
+<tr><td><code>SELECT 1 + 1 FROM DUAL</code></td><td>conta sem tabela, no Oracle</td><td>nos outros, <code>SELECT 1 + 1</code></td></tr>
+<tr><td><code>/</code> numa linha sozinha</td><td>manda o SQL*Plus executar</td><td><code>;</code></td></tr>
+</tbody></table></div>
+<p>O jeito antigo de juntar ainda funciona. O risco é esquecer a condição: a vírgula sozinha combina <strong>tudo com tudo</strong>, sem erro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM passageiro, reserva;
+SELECT COUNT(*) FROM passageiro p JOIN reserva r ON r.passageiro = p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>70
+10</samp></pre>
+<h3 id="ler-o-registro-da-importacao">Ler o registro da importação</h3>
+<p>O arquivo da aula terminava com &quot;importação encerrada com êxito, <strong>com advertências</strong>&quot;. Dentro dele, 40 linhas de <code>GRANT</code> recusadas com o erro ORA-01917: o usuário ou papel não existe.</p>
+<p><code>GRANT</code> é o comando que dá permissão. O banco de origem tinha um papel chamado <code>R_ITR</code>, e no de destino ninguém o criou. As tabelas entraram, e as permissões, não.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ler o registro da importação: Pergunta, Onde olhar no registro" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Onde olhar no registro</th></tr></thead>
+<tbody>
+<tr><td>Entrou tudo?</td><td>o número de linhas de cada tabela, comparado com a origem</td></tr>
+<tr><td>O que foi recusado?</td><td>cada erro <strong>diferente</strong>, e não a quantidade</td></tr>
+<tr><td>Isso importa?</td><td>depende: numa sala de aula, não. Num sistema, ninguém conseguiria entrar</td></tr>
+</tbody></table></div>
+<p>&quot;Êxito com advertências&quot; é uma pergunta a responder.</p>
+<h3 id="exemplo-completo-levar-a-tabela-de-aeroportos-em-csv">Exemplo completo: levar a tabela de aeroportos em CSV</h3>
+<p>CSV é texto com vírgulas, e todo banco lê. Mas ele não sabe a diferença entre &quot;vazio&quot; e &quot;não sei&quot;. O PostgreSQL resolve com uma regra: <strong>nada entre as vírgulas é <code>NULL</code>, e duas aspas são um texto vazio</strong>.</p>
+<p>Cinco casos, seguindo essa regra:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: levar a tabela de aeroportos em CSV: Valor, No arquivo" tabindex="0"><table>
+<thead><tr><th scope="col">Valor</th><th scope="col">No arquivo</th></tr></thead>
+<tbody>
+<tr><td><code>Juiz de Fora</code></td><td><code>Juiz de Fora</code></td></tr>
+<tr><td><code>São Paulo, centro</code></td><td><code>&quot;São Paulo, centro&quot;</code></td></tr>
+<tr><td><code>Bar do &quot;Zé&quot;</code></td><td><code>&quot;Bar do &quot;&quot;Zé&quot;&quot;&quot;</code></td></tr>
+<tr><td>vazio (<code>NULL</code>)</td><td><em>(nada)</em></td></tr>
+<tr><td>texto vazio</td><td><code>&quot;&quot;</code></td></tr>
+</tbody></table></div>
+<p><strong>Como provar que chegou inteiro:</strong></p>
+<ol>
+<li>Conte as linhas na origem e no destino.</li>
+<li>Some uma coluna de números nos dois lados.</li>
+<li>Conte os vazios de cada coluna nos dois lados. É aqui que o CSV costuma falhar.</li>
+<li>Compare algumas linhas difíceis: acento, aspas, vírgula, quebra de linha.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*), COUNT(uf), COUNT(*) - COUNT(uf) FROM aeroporto;
+SELECT COUNT(*), SUM(preco), COUNT(*) - COUNT(preco) FROM rota;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>7 | 5 | 2
+6 | 4520 | 1</samp></pre>
+<p>Se os números baterem dos dois lados, a chance de perda é pequena. Se o último mudar para 0, os vazios viraram texto.</p>
+<p><strong>Os acentos.</strong> Os arquivos de 2017 estavam em Latin-1, e hoje quase tudo é UTF-8. Aberto no formato errado, &quot;não&quot; vira &quot;n�o&quot;. Converta uma vez, na entrada, e guarde o original.</p>
+<h3 id="passo-a-passo-mudar-de-casa">Passo a passo: mudar de casa</h3>
+<ol>
+<li>Liste os tipos de cada coluna e procure o que muda de sentido. Comece pelas datas.</li>
+<li>Crie as tabelas no destino, com as chaves <strong>conferidas</strong>, e não só copiadas.</li>
+<li>Carregue na ordem: primeiro quem é apontado, depois quem aponta.</li>
+<li>Leia cada recusa.</li>
+<li>Compare os números dos dois lados.</li>
+<li>Crie as permissões.</li>
+<li>Só então desligue o antigo. E guarde uma cópia.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Exporte uma planilha para CSV, abra num editor de texto e procure três coisas: um acento, uma vírgula dentro de um campo e uma célula vazia.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O que é do Oracle, do MySQL e do PostgreSQL vem da documentação, e não foi executado por nós.</p>
+<h3 id="exercicios-traduzir-e-carregar">Traduzir e carregar</h3>
+<h4 id="exercicios-1-traduza">1. Traduza</h4>
+<p><strong>Enunciado.</strong> Escreva com <code>LEFT JOIN</code>, para qualquer banco: <code>SELECT p.nome, r.nome FROM passageiro p, passageiro r WHERE r.id (+) = p.responsavel</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O <code>(+)</code> fica do lado que pode faltar, o responsável:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, r.nome FROM passageiro p LEFT JOIN passageiro r ON r.id = p.responsavel WHERE p.id &gt; 5 ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Eva Lima | Ana Lima
+Fábio Nunes | NULL</samp></pre>
+<p>(O <code>WHERE</code> só encurtou a lista.)</p>
+</div></details>
+<h4 id="exercicios-2-em-que-ordem-carregar">2. Em que ordem carregar?</h4>
+<p><strong>Enunciado.</strong> Reserva, passageiro, voo, rota, aeroporto, companhia, aeronave.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Aeroporto e companhia; aeronave e rota; voo e passageiro; reserva. Quem é apontado vem antes.</p>
+</div></details>
+<h4 id="exercicios-3-o-passageiro-que-aponta-para-outro">3. O passageiro que aponta para outro</h4>
+<p><strong>Enunciado.</strong> <code>responsavel</code> aponta para a própria tabela, e o filho pode vir antes do pai no arquivo. O que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Três caminhos: ordenar o arquivo com os responsáveis primeiro; criar a chave estrangeira depois da carga, como o material da aula fazia, com um <code>ALTER TABLE</code>; ou carregar sem responsável e preencher depois.</p>
+</div></details>
+<h3 id="exercicios-o-vazio-na-viagem">O vazio na viagem</h3>
+<h4 id="exercicios-4-escreva-a-linha-do-csv">4. Escreva a linha do CSV</h4>
+<p><strong>Enunciado.</strong> Código <code>X1</code>, nome <code>Loja &quot;A, B&quot;</code>, cidade sem informação.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> <code>X1,&quot;Loja &quot;&quot;A, B&quot;&quot;&quot;,</code>. A linha termina na vírgula: depois dela não há nada, e isso é o vazio.</p>
+</div></details>
+<h4 id="exercicios-5-o-cadastro-que-mudou">5. O cadastro que mudou</h4>
+<p><strong>Enunciado.</strong> Num sistema em Oracle, &quot;sem apelido&quot; foi gravado como <code>''</code>. Depois de migrar para o PostgreSQL, <code>WHERE apelido IS NULL</code> acha essas pessoas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Sim. O Oracle já guardou <code>NULL</code>. O problema aparece com os cadastros <strong>novos</strong>: se o programa continuar gravando <code>''</code>, eles ficam como texto vazio, e a consulta não os acha. Mude o programa junto.</p>
+</div></details>
+<h3 id="exercicios-provar-que-chegou">Provar que chegou</h3>
+<h4 id="exercicios-6-zero-erros">6. Zero erros</h4>
+<p><strong>Enunciado.</strong> A importação não deu nenhum erro, e o destino usa MyISAM. Isso prova que não há órfãos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não. Ele não confere. Procure com uma consulta, como no <a href="/disciplinas/banco-de-dados-if/a-chave-que-deixou-81-voos-de-fora">capítulo 1</a>.</p>
+</div></details>
+<h4 id="exercicios-7-quantas-linhas">7. Quantas linhas?</h4>
+<p><strong>Enunciado.</strong> Alguém esqueceu a condição e juntou 1.500 passageiros com 4.000 reservas. Quantas linhas saem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 1.500 × 4.000 = <strong>6.000.000</strong>. A demora é o primeiro aviso.</p>
+</div></details>
+<h4 id="exercicios-8-prova-curta">8. Prova curta</h4>
+<p><strong>Enunciado.</strong> Você só pode comparar três números entre a origem e o destino da tabela de rotas. Quais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Linhas, soma dos preços e preços vazios. O primeiro pega linha perdida, o segundo pega valor trocado, e o terceiro, o vazio que virou zero ou texto.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-arquivo-csv-que-perdeu-os-vazios">1. O arquivo CSV que perdeu os vazios</h3>
+<p>O manual do PostgreSQL avisa que o CSV não tem um jeito padrão de separar o vazio do texto vazio. O <code>COPY</code> usa as aspas: sem nada é <code>NULL</code>, e <code>&quot;&quot;</code> é um texto vazio.</p>
+<p>Se o arquivo for aberto e salvo num editor de planilhas no meio do caminho, essa diferença pode sumir. Depois da carga, conte os vazios de cada coluna nos dois lados. Se a origem tinha 40 e o destino tem 0, você já sabe onde procurar.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/sql-copy.html" target="_blank" rel="noopener noreferrer">PostgreSQL, COPY, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-qual-banco-para-este-projeto">2. Qual banco para este projeto?</h3>
+<p>Uma turma faz um aplicativo que guarda receitas no próprio celular. Outra faz o sistema de pedidos de um restaurante, com quatro garçons anotando ao mesmo tempo.</p>
+<p>A página do SQLite ajuda a separar os dois casos. Ele foi feito para guardar dados de um programa ou de um aparelho, aceita muita gente lendo e só um escritor de cada vez, em fila. Para as receitas, é uma boa escolha. No restaurante, a fila costuma ser curta, mas os quatro aparelhos precisam chegar ao mesmo banco, e isso pede um servidor.</p>
+<p><strong>Fonte:</strong> <a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noopener noreferrer">SQLite, quando usar, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-teste-passou-e-o-cliente-reclamou">3. O teste passou, e o cliente reclamou</h3>
+<p><strong>Exemplo nosso.</strong> Os testes rodam em SQLite, e o sistema de verdade, em MySQL. Um relatório monta o nome completo com <code>nome || ' ' || sobrenome</code>. Nos testes, aparece &quot;Ana Lima&quot;. No MySQL, com a configuração comum, <code>||</code> quer dizer &quot;ou&quot;, e a coluna mostra números.</p>
+<p>Rode ao menos uma parte dos testes no mesmo banco que o cliente usa. E prefira o que tem um só sentido nos dois: para juntar textos no MySQL, existe a função <code>CONCAT</code>.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016 e 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/banco-de-dados-if/contas-vazios-e-datas"><span>Anterior:</span> Contas, vazios e datas</a>
+          <a class="passar__depois" href="/disciplinas/banco-de-dados-if"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

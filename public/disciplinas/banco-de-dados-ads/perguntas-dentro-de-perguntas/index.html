@@ -1,0 +1,325 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perguntas dentro de perguntas | Banco de Dados (ADS) | learnTECH</title>
+    <meta name="description" content="Subconsultas, conjuntos e o engano do NOT IN, com os livros de um sebo." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/perguntas-dentro-de-perguntas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Perguntas dentro de perguntas | Banco de Dados (ADS) | learnTECH" />
+    <meta property="og:description" content="Subconsultas, conjuntos e o engano do NOT IN, com os livros de um sebo." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/perguntas-dentro-de-perguntas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/banco-de-dados-ads">Banco de Dados (ADS)</a></li>
+            <li><span aria-current="page">Perguntas dentro de perguntas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Banco de Dados (ADS): capítulo 6 de 8</p>
+        <h1>Perguntas dentro de perguntas</h1>
+        <p class="faixa__resumo">Subconsultas, conjuntos e o engano do NOT IN, com os livros de um sebo.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/perguntas-dentro-de-perguntas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-que-a-pergunta-de-dentro-devolve">A ideia central: o que a pergunta de dentro devolve?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-sebo">Exemplo completo: o sebo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-um-valor-de-dentro">Um valor de dentro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-livro-mais-caro">1. O livro mais caro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-mais-caro-de-cada-estante">2. O mais caro de cada estante</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-media-dos-meses">3. A média dos meses</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-existe-ou-nao-existe">Existe ou não existe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-lista-com-um-vazio">4. A lista com um vazio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-uma-vez-cada-um">5. Uma vez cada um</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-juntar-respostas">Juntar respostas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-viagem-e-tambem-cozinha">6. Viagem e também cozinha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-duas-lojas">7. Duas lojas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-dar-nome-aos-passos">8. Dar nome aos passos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-desconto-nos-encalhados">9. Desconto nos encalhados</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-uma-armadilha-com-pagina-propria">1. Uma armadilha com página própria</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-as-fotos-sem-dono">2. As fotos sem dono</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-teste-pequeno-que-nao-quer-dizer-nada">3. O teste pequeno que não quer dizer nada</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Quais livros custam mais que a média?&quot; Antes de responder, é preciso saber a média. Quando uma pergunta depende da resposta de outra, entra a <strong>subconsulta</strong>. As junções estão em <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a>; aqui, o que vem depois delas.</p>
+<h3 id="a-ideia-central-o-que-a-pergunta-de-dentro-devolve">A ideia central: o que a pergunta de dentro devolve?</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que a pergunta de dentro devolve?: Devolve, Usa-se com, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Devolve</th><th scope="col">Usa-se com</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>um valor</td><td><code>=</code>, <code>&gt;</code>, <code>&lt;</code></td><td>mais caro que a média</td></tr>
+<tr><td>uma lista</td><td><code>IN</code></td><td>livros dos autores da cidade</td></tr>
+<tr><td>existe ou não</td><td><code>EXISTS</code>, <code>NOT EXISTS</code></td><td>clientes sem nenhuma compra</td></tr>
+<tr><td>uma tabela</td><td><code>FROM (...) AS t</code></td><td>total por mês, e depois a média dos meses</td></tr>
+</tbody></table></div>
+<p>Se a pergunta de dentro usa uma coluna da de fora, ela é <strong>correlata</strong>: a resposta muda a cada linha.</p>
+<h3 id="exemplo-completo-o-sebo">Exemplo completo: o sebo</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE livro (id INTEGER PRIMARY KEY, titulo VARCHAR(40), estante VARCHAR(20), preco INTEGER);
+CREATE TABLE cliente (id INTEGER PRIMARY KEY, nome VARCHAR(40), indicado_por INTEGER);
+CREATE TABLE venda (livro_id INTEGER REFERENCES livro (id), cliente_id INTEGER REFERENCES cliente (id), dia DATE);
+INSERT INTO livro VALUES
+  (1, 'Mapas', 'viagem', 3000), (2, 'Trilhas', 'viagem', 5000),
+  (3, 'Sopas', 'cozinha', 1000), (4, 'Pães', 'cozinha', 2000), (5, 'Doces', 'cozinha', 1500);
+INSERT INTO cliente VALUES (1, 'Ana', NULL), (2, 'Beto', 1), (3, 'Caio', 1);
+INSERT INTO venda VALUES (1, 1, '2026-01-10'), (3, 1, '2026-01-10'), (4, 2, '2026-02-03');</code></pre></div>
+<p><strong>Mais caros que a média de todos.</strong> A de dentro roda uma vez e devolve 2.500:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT titulo, preco FROM livro WHERE preco &gt; (SELECT AVG(preco) FROM livro) ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Mapas | 3000
+Trilhas | 5000</samp></pre>
+<p><strong>Mais caros que a média da própria estante.</strong> Agora a de dentro depende da linha de fora:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT titulo, estante, preco
+FROM livro AS l
+WHERE preco &gt; (SELECT AVG(preco) FROM livro WHERE estante = l.estante)
+ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Trilhas | viagem | 5000
+Pães | cozinha | 2000</samp></pre>
+<p>&quot;Pães&quot; apareceu, e &quot;Mapas&quot; saiu. As duas perguntas parecem iguais em português, e não são.</p>
+<p><strong>Quem nunca comprou:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM cliente AS c
+WHERE NOT EXISTS (SELECT 1 FROM venda WHERE cliente_id = c.id);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Caio</samp></pre>
+<p>O <code>EXISTS</code> não quer saber <strong>o que</strong> a de dentro devolve, só <strong>se</strong> devolve. Por isso basta <code>SELECT 1</code>.</p>
+<p><strong>Conjuntos.</strong> Quando duas perguntas devolvem colunas do mesmo tipo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o sebo: Operação, Traz" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Traz</th></tr></thead>
+<tbody>
+<tr><td><code>UNION</code></td><td>o que está em uma ou na outra, sem repetir</td></tr>
+<tr><td><code>INTERSECT</code></td><td>o que está nas duas</td></tr>
+<tr><td><code>EXCEPT</code></td><td>o que está na primeira e não na segunda</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT id FROM livro EXCEPT SELECT livro_id FROM venda ORDER BY 1;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2
+5</samp></pre>
+<p>São os livros nunca vendidos.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva a pergunta em português e sublinhe a parte que depende de outra resposta.</li>
+<li>Resolva a de dentro sozinha e olhe o que ela devolve: um valor, uma lista ou nada?</li>
+<li>Escolha o encaixe pela primeira tabela.</li>
+<li>Trate o caso em que a de dentro não devolve nada.</li>
+<li>Confira à mão com cinco linhas.</li>
+<li>Está lenta? Tente escrever como junção e compare o plano (<a href="/disciplinas/banco-de-dados-ads/o-postgresql-de-perto">capítulo 8</a>).</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Achei um <code>NOT IN</code> com subconsulta e troquei por <code>NOT EXISTS</code>.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Quando uma resposta depende de outra, entra a subconsulta. Os exercícios usam os livros, os clientes e as vendas do sebo.</p>
+<h3 id="exercicios-um-valor-de-dentro">Um valor de dentro</h3>
+<h4 id="exercicios-1-o-livro-mais-caro">1. O livro mais caro</h4>
+<p><strong>Enunciado.</strong> Para achar o livro mais caro, há quem ordene pelo preço e fique com a primeira linha. O que essa forma esconde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Com um livro só no topo, as duas formas dão o mesmo. Se dois empatam, a primeira linha mostra um e cala sobre o outro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT titulo FROM livro WHERE preco = (SELECT MAX(preco) FROM livro);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Trilhas</samp></pre>
+<p><strong>Resposta:</strong> <strong>esconde os empates</strong>. Comparar com o maior preço traz todos os que empatam.</p>
+</div></details>
+<h4 id="exercicios-2-o-mais-caro-de-cada-estante">2. O mais caro de cada estante</h4>
+<p><strong>Enunciado.</strong> Mostre o livro mais caro de cada estante. O que a pergunta de dentro precisa saber?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Ela depende da estante da linha de fora, e por isso muda a cada livro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT estante, titulo FROM livro AS l
+WHERE preco = (SELECT MAX(preco) FROM livro WHERE estante = l.estante)
+ORDER BY estante;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>cozinha | Pães
+viagem | Trilhas</samp></pre>
+<p><strong>Resposta:</strong> precisa saber <strong>a estante do livro que está sendo olhado</strong>. Isso é uma subconsulta correlata.</p>
+</div></details>
+<h4 id="exercicios-3-a-media-dos-meses">3. A média dos meses</h4>
+<p><strong>Enunciado.</strong> Em janeiro houve 2 vendas, em fevereiro, 1, e em março, nenhuma. A consulta conta por mês e depois tira a média. Ela dá 1 ou 1,5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Março não tem linha em <code>venda</code>, e por isso não aparece na conta de dentro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT AVG(total) FROM (
+  SELECT COUNT(*) AS total FROM venda GROUP BY SUBSTR(CAST(dia AS TEXT), 1, 7)
+) AS por_mes;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1.5</samp></pre>
+<p><strong>Resposta:</strong> dá <strong>1,5</strong>, a média só dos meses com venda. Para contar março, é preciso uma lista de meses.</p>
+</div></details>
+<h3 id="exercicios-existe-ou-nao-existe">Existe ou não existe</h3>
+<h4 id="exercicios-4-a-lista-com-um-vazio">4. A lista com um vazio</h4>
+<p><strong>Enunciado.</strong> Quem nunca indicou ninguém? A consulta com <code>NOT IN</code> não traz nenhuma linha. Por quê?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM cliente WHERE id NOT IN (SELECT indicado_por FROM cliente);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A Ana não foi indicada, e por isso a lista de dentro tem um vazio. &quot;2 é diferente do vazio?&quot; O banco não sabe, e a linha não passa.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM cliente AS c
+WHERE NOT EXISTS (SELECT 1 FROM cliente WHERE indicado_por = c.id)
+ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Beto
+Caio</samp></pre>
+<p><strong>Resposta:</strong> porque <strong>há um vazio na lista</strong>. Use <code>NOT EXISTS</code>, que não tropeça nele.</p>
+</div></details>
+<h4 id="exercicios-5-uma-vez-cada-um">5. Uma vez cada um</h4>
+<p><strong>Enunciado.</strong> Quem já comprou? Com a junção, a Ana aparece duas vezes. Como listar cada pessoa uma vez só?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A junção devolve uma linha por venda, e a Ana tem duas. O <code>EXISTS</code> devolve uma linha por cliente.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM cliente AS c
+WHERE EXISTS (SELECT 1 FROM venda WHERE cliente_id = c.id)
+ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana
+Beto</samp></pre>
+<p><strong>Resposta:</strong> com <strong><code>EXISTS</code></strong>, que pergunta só se há venda, e não quantas.</p>
+</div></details>
+<h3 id="exercicios-juntar-respostas">Juntar respostas</h3>
+<h4 id="exercicios-6-viagem-e-tambem-cozinha">6. Viagem e também cozinha</h4>
+<p><strong>Enunciado.</strong> Quem comprou livro de viagem e também de cozinha? Por que <code>estante = 'viagem' AND estante = 'cozinha'</code> não acha ninguém?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O <code>WHERE</code> olha uma linha por vez, e a mesma linha não tem duas estantes. São duas perguntas, e vale quem está nas duas respostas.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT v.cliente_id FROM venda v JOIN livro l ON l.id = v.livro_id WHERE l.estante = 'viagem'
+INTERSECT
+SELECT v.cliente_id FROM venda v JOIN livro l ON l.id = v.livro_id WHERE l.estante = 'cozinha';</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1</samp></pre>
+<p><strong>Resposta:</strong> só a cliente 1, a Ana. Use <strong><code>INTERSECT</code></strong>, que fica com quem está nas duas.</p>
+</div></details>
+<h4 id="exercicios-7-duas-lojas">7. Duas lojas</h4>
+<p><strong>Enunciado.</strong> Você vai juntar as vendas de duas lojas para somar o total do dia. É <code>UNION</code> ou <code>UNION ALL</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>UNION</code> tira linhas repetidas. Duas vendas iguais, no mesmo dia, são duas vendas de verdade.</p>
+<p><strong>Resposta:</strong> <strong><code>UNION ALL</code></strong>. O <code>UNION</code> ficaria com uma só, e o total sairia menor.</p>
+</div></details>
+<h4 id="exercicios-8-dar-nome-aos-passos">8. Dar nome aos passos</h4>
+<p><strong>Enunciado.</strong> Em que mês houve mais vendas? Escreva a consulta com <code>WITH</code>, sem repetir a contagem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O <code>WITH</code> dá um nome à primeira conta. Esse nome vale só nesta consulta e pode ser usado mais de uma vez.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>WITH por_mes AS (
+  SELECT SUBSTR(CAST(dia AS TEXT), 1, 7) AS mes, COUNT(*) AS total FROM venda GROUP BY SUBSTR(CAST(dia AS TEXT), 1, 7)
+)
+SELECT mes, total FROM por_mes WHERE total = (SELECT MAX(total) FROM por_mes);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2026-01 | 2</samp></pre>
+<p><strong>Resposta:</strong> <strong>janeiro de 2026, com 2 vendas</strong>. Lê-se de cima para baixo, como uma receita.</p>
+</div></details>
+<h4 id="exercicios-9-desconto-nos-encalhados">9. Desconto nos encalhados</h4>
+<p><strong>Enunciado.</strong> Baixe em 10% o preço dos livros nunca vendidos. Que cuidado tomar antes e depois?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Primeiro, a consulta com a mesma condição, para ver as linhas. Só depois, a mudança, dentro de uma transação.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT id, preco, preco * 90 / 100 AS novo FROM livro AS l
+WHERE NOT EXISTS (SELECT 1 FROM venda WHERE livro_id = l.id) ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2 | 5000 | 4500
+5 | 1500 | 1350</samp></pre>
+<p>São 2 linhas. A mudança tem de alterar as mesmas 2:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>BEGIN;
+UPDATE livro SET preco = preco * 90 / 100
+WHERE NOT EXISTS (SELECT 1 FROM venda WHERE livro_id = livro.id);
+SELECT id, preco FROM livro WHERE id IN (2, 5) ORDER BY id;
+COMMIT;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2 | 4500
+5 | 1350</samp></pre>
+<p><strong>Resposta:</strong> <strong>olhe as 2 linhas antes e confira os preços depois</strong>, ainda antes do <code>COMMIT</code>. E não rode a mudança duas vezes: o segundo desconto seria sobre o preço já baixado.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-uma-armadilha-com-pagina-propria">1. Uma armadilha com página própria</h3>
+<p>A comunidade do PostgreSQL mantém uma lista de enganos comuns, e o <code>NOT IN</code> está nela. Se a subconsulta traz um vazio, a resposta vem sem nenhuma linha, mesmo quando deveria ter várias.</p>
+<p><strong>O que fazer:</strong> procure <code>NOT IN (SELECT</code> nos relatórios que já existem. Em cada um, veja se a coluna de dentro aceita vazio. Se aceita, troque por <code>NOT EXISTS</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://wiki.postgresql.org/wiki/Don%27t_Do_This" target="_blank" rel="noopener noreferrer">PostgreSQL, &quot;não faça isso&quot;<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-as-fotos-sem-dono">2. As fotos sem dono</h3>
+<p><strong>Exemplo nosso:</strong> um site tinha uma pasta cheia de fotos, e muitas eram de contas já encerradas. A equipe pôs os nomes dos arquivos numa tabela e perguntou quais não existiam na tabela de contas.</p>
+<p>A primeira lista trouxe também as fotos do próprio site, como o logotipo, que nunca tiveram dono.</p>
+<p><strong>O que fazer:</strong> rode como consulta, leia a lista com calma e só depois pense em apagar. Guarde uma cópia antes.</p>
+<h3 id="usos-praticos-3-o-teste-pequeno-que-nao-quer-dizer-nada">3. O teste pequeno que não quer dizer nada</h3>
+<p>A pergunta de dentro que muda a cada linha pode pesar numa tabela grande. Para saber, é preciso medir, e o manual do PostgreSQL avisa que tabelas de teste muito pequenas enganam: nelas, o banco escolhe outro caminho.</p>
+<p><strong>O que fazer:</strong> compare a forma com subconsulta e a forma com junção numa tabela do tamanho da real. Se der no mesmo, fique com a mais fácil de ler.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/indexes-examine.html" target="_blank" rel="noopener noreferrer">PostgreSQL, examinar o uso de índices<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado"><span>Anterior:</span> Mudar e perguntar com cuidado</a>
+          <a class="passar__depois" href="/disciplinas/banco-de-dados-ads/dois-usuarios-ao-mesmo-tempo"><span>Próximo:</span> Dois usuários ao mesmo tempo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

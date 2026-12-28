@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Procurar descendo | Algoritmos e Complexidade | learnTECH</title>
+    <meta name="description" content="A árvore de busca, os três percursos e a ordem de chegada que faz dela uma fila." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/procurar-descendo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Procurar descendo | Algoritmos e Complexidade | learnTECH" />
+    <meta property="og:description" content="A árvore de busca, os três percursos e a ordem de chegada que faz dela uma fila." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/procurar-descendo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos-e-complexidade">Algoritmos e Complexidade</a></li>
+            <li><span aria-current="page">Procurar descendo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos e Complexidade: capítulo 7 de 10</p>
+        <h1>Procurar descendo</h1>
+        <p class="faixa__resumo">A árvore de busca, os três percursos e a ordem de chegada que faz dela uma fila.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/procurar-descendo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-guardar-a-pergunta-do-meio">A ideia central: guardar a pergunta do meio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-codigo-das-caixas">Exemplo completo: o código das caixas</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-jeitos-de-passar-por-todos">Três jeitos de passar por todos</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-mesma-lista-outra-arvore">A mesma lista, outra árvore</a></li>
+                  <li class="guia-sumario__n3"><a href="#tirar-uma-caixa">Tirar uma caixa</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher-onde-guardar">Passo a passo: escolher onde guardar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-descer-pela-arvore">Descer pela árvore</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-caminho-do-35">1. O caminho do 35</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-onde-entra-o-15">2. Onde entra o 15</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-menor-e-a-maior">3. A menor e a maior</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quem-ocupa-o-lugar-do-50">4. Quem ocupa o lugar do 50</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-codigo-repetido">5. O código repetido</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-regra-e-a-altura">A regra e a altura</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-45-embaixo-do-70">6. O 45 embaixo do 70</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-mil-caixas">7. Mil caixas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-lista-fora-de-ordem">8. A lista fora de ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-os-quilos-de-cada-ramo">9. Os quilos de cada ramo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-indice-do-banco-de-dados">1. O índice do banco de dados</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-comentarios-com-respostas">2. Comentários com respostas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-cadastro-importado">3. O cadastro importado</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A lista em ordem é ótima para procurar. Mas, toda vez que chega uma caixa nova, é preciso empurrar as outras para abrir lugar. Com cem mil caixas, uma no começo empurra cem mil. Renan pergunta: dá para ter a busca rápida <strong>e</strong> a entrada rápida?</p>
+<p><strong>Para quem é.</strong> Quem entendeu a <a href="/disciplinas/algoritmos-e-complexidade/jogar-metade-fora">busca que joga metade fora</a>. <strong>Para ir mais fundo:</strong> a remoção passo a passo e a versão em C++, em <a href="/disciplinas/estrutura-de-dados-1/arvores">Árvores</a>.</p>
+<h3 id="a-ideia-central-guardar-a-pergunta-do-meio">A ideia central: guardar a pergunta do meio</h3>
+<p>Na busca do capítulo 4, cada olhada decide: esquerda ou direita. E se essas decisões ficarem <strong>gravadas</strong>? A caixa do meio aponta para a do meio da esquerda e para a do meio da direita, e assim por diante. Isso é uma <strong>árvore binária de busca</strong>:</p>
+<blockquote><p>Em todo nó, o que está à esquerda é menor, e o que está à direita é maior. Vale para <strong>todos</strong> os de cada lado, e não só para os filhos.</p></blockquote>
+<p>Para pôr uma caixa nova, basta descer até um lugar vazio. Ninguém é empurrado.</p>
+<h3 id="exemplo-completo-o-codigo-das-caixas">Exemplo completo: o código das caixas</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>function inserir(no, codigo) {
+  if (no === null) return { codigo, esq: null, dir: null };
+  if (codigo &lt; no.codigo) no.esq = inserir(no.esq, codigo);
+  else if (codigo &gt; no.codigo) no.dir = inserir(no.dir, codigo);
+  return no;
+}
+function procurar(no, codigo) {
+  const caminho = [];
+  while (no !== null) {
+    caminho.push(no.codigo);
+    if (codigo === no.codigo) return { achou: true, caminho };
+    no = codigo &lt; no.codigo ? no.esq : no.dir;
+  }
+  return { achou: false, caminho };
+}
+let raiz = null;
+for (const c of [50, 20, 70, 10, 35, 60, 90, 40]) raiz = inserir(raiz, c);
+console.log(procurar(raiz, 40));
+console.log(procurar(raiz, 65));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ achou: true, caminho: [ 50, 20, 35, 40 ] }
+{ achou: false, caminho: [ 50, 70, 60 ] }</samp></pre>
+<p>O desenho desta árvore:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>            50
+        /        \
+      20          70
+     /  \        /  \
+   10    35    60    90
+           \
+            40</code></pre></div>
+<p>A busca do 65 parou no 60, à direita, onde não há nada. É exatamente o lugar em que o 65 entraria. <strong>Procurar e inserir são a mesma descida.</strong></p>
+<h3 id="tres-jeitos-de-passar-por-todos">Três jeitos de passar por todos</h3>
+<p>Passar por todos os nós é um <strong>percurso</strong>. O que muda é <em>quando</em> se cuida do nó: antes dos filhos, entre eles ou depois.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function percorrer(no, quando, saida = []) {
+  if (no === null) return saida;
+  if (quando === 'antes') saida.push(no.codigo);
+  percorrer(no.esq, quando, saida);
+  if (quando === 'entre') saida.push(no.codigo);
+  percorrer(no.dir, quando, saida);
+  if (quando === 'depois') saida.push(no.codigo);
+  return saida;
+}
+for (const quando of ['antes', 'entre', 'depois']) console.log(quando, percorrer(raiz, quando).join(' '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>antes 50 20 10 35 40 70 60 90
+entre 10 20 35 40 50 60 70 90
+depois 10 40 35 20 60 90 70 50</samp></pre>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três jeitos de passar por todos: Percurso, Nome, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Percurso</th><th scope="col">Nome</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td>antes</td><td>pré-ordem</td><td>copiar: quem lê e insere nessa ordem refaz a mesma árvore</td></tr>
+<tr><td>entre</td><td>ordem simétrica</td><td>listar <strong>em ordem</strong></td></tr>
+<tr><td>depois</td><td>pós-ordem</td><td>somar pesos, apagar: os filhos antes do pai</td></tr>
+</tbody></table></div>
+<p>Todos passam uma vez por nó: são da ordem de n.</p>
+<h3 id="a-mesma-lista-outra-arvore">A mesma lista, outra árvore</h3>
+<p>O custo da busca é a <strong>altura</strong>: quantos nós há no caminho mais comprido. E a altura depende da ordem de chegada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const altura = (no) =&gt; (no === null ? 0 : 1 + Math.max(altura(no.esq), altura(no.dir)));
+const montar = (codigos) =&gt; codigos.reduce(inserir, null);
+console.log(altura(montar([50, 20, 70, 10, 35, 60, 90, 40])));
+console.log(altura(montar([10, 20, 35, 40, 50, 60, 70, 90])));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4
+8</samp></pre>
+<p>As mesmas oito caixas. Quando chegam já em ordem, cada uma entra à direita da anterior, e a árvore vira uma <strong>fila</strong>. Procurar volta a custar n.</p>
+<blockquote><p>Isso não quer dizer que a árvore &quot;não é melhor que uma lista bagunçada&quot;. Quer dizer que, no <strong>pior caso</strong>, ela não promete mais do que isso. Com códigos em ordem sorteada, a altura costuma ficar na casa de log n. Para prometer sempre, é preciso <a href="/disciplinas/algoritmos-e-complexidade/a-arvore-que-nao-entorta">impedir que ela entorte</a>.</p></blockquote>
+<h3 id="tirar-uma-caixa">Tirar uma caixa</h3>
+<p>Três situações:</p>
+<ol>
+<li><strong>Sem filhos:</strong> tira, e pronto.</li>
+<li><strong>Um filho:</strong> ele sobe para o lugar do pai.</li>
+<li><strong>Dois filhos:</strong> no lugar dela entra a <strong>menor da direita</strong>. É a próxima em ordem, e por isso a regra continua valendo. Essa menor não tem filho à esquerda, e tirá-la de onde estava cai num dos dois casos fáceis.</li>
+</ol>
+<p>Se sair o 20, quem ocupa o lugar é o 35, e o 40 sobe.</p>
+<h3 id="passo-a-passo-escolher-onde-guardar">Passo a passo: escolher onde guardar</h3>
+<ol>
+<li>Só procura pelo valor exato? Um <code>Map</code> resolve.</li>
+<li>Precisa de &quot;o próximo&quot;, &quot;entre tal e tal&quot; ou &quot;em ordem&quot;? Pense em lista ordenada ou árvore.</li>
+<li>Os dados quase não mudam? Lista ordenada, com busca pela metade.</li>
+<li>Entra e sai o tempo todo? Árvore que se equilibra, de uma biblioteca.</li>
+<li>Já está num banco? Peça um índice a ele.</li>
+<li>Teste com os dados chegando <strong>em ordem</strong>.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Desenhe a árvore das idades da sua família, na ordem em que você lembrar das pessoas. Que altura deu?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A árvore do capítulo tem o 50 no topo, o 20 e o 70 abaixo dele, o 10 e o 35 abaixo do 20, o 60 e o 90 abaixo do 70, e o 40 à direita do 35. A altura é quantos nós há no caminho mais comprido, do topo até embaixo.</p>
+<h3 id="exercicios-descer-pela-arvore">Descer pela árvore</h3>
+<h4 id="exercicios-1-o-caminho-do-35">1. O caminho do 35</h4>
+<p><strong>Enunciado.</strong> Que nós a busca do 35 visita, a partir do topo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 35 é menor que 50: vai para a esquerda. É maior que 20: vai para a direita. Ali está ele.</p>
+<p><strong>Resposta:</strong> visita <strong>50, 20 e 35</strong>: três olhadas.</p>
+</div></details>
+<h4 id="exercicios-2-onde-entra-o-15">2. Onde entra o 15</h4>
+<p><strong>Enunciado.</strong> Se chegar uma caixa com o código 15, em que lugar da árvore ela entra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 15 é menor que 50 e menor que 20: desce até o 10. É maior que 10, e à direita do 10 não há ninguém.</p>
+<p><strong>Resposta:</strong> entra <strong>à direita do 10</strong>, sem empurrar nenhuma outra.</p>
+</div></details>
+<h4 id="exercicios-3-a-menor-e-a-maior">3. A menor e a maior</h4>
+<p><strong>Enunciado.</strong> Sem percorrer a árvore toda, como achar a menor caixa? E a maior?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Tudo o que está à esquerda é menor. Então, desça sempre à esquerda até não haver mais. Para a maior, sempre à direita.</p>
+<p><strong>Resposta:</strong> a menor é o <strong>10</strong>, e a maior, o <strong>90</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-quem-ocupa-o-lugar-do-50">4. Quem ocupa o lugar do 50</h4>
+<p><strong>Enunciado.</strong> Se a caixa 50 sair do topo, quem ocupa o lugar dela sem quebrar a regra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Quando há dois filhos, sobe a menor caixa do lado direito, que é a próxima em ordem. Do lado direito estão 60, 70 e 90.</p>
+<p><strong>Resposta:</strong> sobe o <strong>60</strong>, e o 70 fica só com o 90.</p>
+</div></details>
+<h4 id="exercicios-5-o-codigo-repetido">5. O código repetido</h4>
+<p><strong>Enunciado.</strong> Chegou um código que já está na árvore. O que faz a função de inserir do capítulo, que só trata &quot;menor&quot; e &quot;maior&quot;?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O código não é menor nem maior que o do nó. Nenhum dos dois desvios acontece, e ela devolve o nó como estava.</p>
+<p><strong>Resposta:</strong> <strong>não faz nada</strong>. Se a repetição importa, guarde uma quantidade no nó.</p>
+</div></details>
+<h3 id="exercicios-a-regra-e-a-altura">A regra e a altura</h3>
+<h4 id="exercicios-6-o-45-embaixo-do-70">6. O 45 embaixo do 70</h4>
+<p><strong>Enunciado.</strong> O filho esquerdo do 70 poderia ser o 45, já que 45 é menor que 70?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A regra vale para todos os de cima, e não só para o pai. O 70 está do lado direito do 50, onde tudo é maior que 50.</p>
+<p><strong>Resposta:</strong> <strong>não</strong>. Olhar só o pai engana.</p>
+</div></details>
+<h4 id="exercicios-7-mil-caixas">7. Mil caixas</h4>
+<p><strong>Enunciado.</strong> Com mil caixas numa árvore de busca, qual é a menor altura possível? E a maior?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Com altura 9 cabem 2⁹ − 1 = 511 caixas. Com altura 10, cabem 1.023. No outro extremo, elas chegam em ordem e viram uma fila.</p>
+<p><strong>Resposta:</strong> a menor é <strong>10</strong>, e a maior, <strong>1.000</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-a-lista-fora-de-ordem">8. A lista fora de ordem</h4>
+<p><strong>Enunciado.</strong> O percurso &quot;entre&quot; mostra o lado esquerdo, o nó e o lado direito. Numa árvore, ele saiu fora de ordem. O que isso prova?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Numa árvore de busca, esse percurso sempre sai em ordem crescente. Se não saiu, algum nó está do lado errado.</p>
+<p><strong>Resposta:</strong> que ela <strong>não é uma árvore de busca</strong>. É um ótimo teste.</p>
+</div></details>
+<h4 id="exercicios-9-os-quilos-de-cada-ramo">9. Os quilos de cada ramo</h4>
+<p><strong>Enunciado.</strong> Cada nó guarda os quilos de uma caixa. Que percurso serve para somar os quilos de cada ramo: antes, entre ou depois?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Para fechar a soma do pai, é preciso já ter a soma dos dois lados.</p>
+<p><strong>Resposta:</strong> o percurso <strong>&quot;depois&quot;</strong>, que cuida dos filhos antes do pai.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-indice-do-banco-de-dados">1. O índice do banco de dados</h3>
+<p>Achar um cliente entre milhões sem ler a tabela toda é descer por uma árvore. No banco de dados, cada nó guarda <strong>muitas</strong> chaves, e não uma só. Assim, a árvore fica baixa, e o disco é lido poucas vezes.</p>
+<p>A documentação do PostgreSQL descreve a árvore dele: equilibrada e com vários filhos por nó.</p>
+<p><strong>A conta que mostra por quê:</strong> com 2 filhos por nó, 20 níveis cobrem 1 milhão de chaves. Com 100 filhos por nó, bastam 3, porque 100 × 100 × 100 = 1 milhão.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/btree.html" target="_blank" rel="noopener noreferrer">PostgreSQL, índices B-tree<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-comentarios-com-respostas">2. Comentários com respostas</h3>
+<p><strong>Exemplo nosso.</strong> Uma conversa em que cada comentário pode ter respostas é uma árvore. Mas não é uma árvore <strong>de busca</strong>: nenhum lado é o dos menores.</p>
+<p>Os percursos servem do mesmo jeito:</p>
+<ul>
+<li><strong>antes</strong>, para mostrar a conversa na tela: o comentário e, abaixo dele, as respostas;</li>
+<li><strong>depois</strong>, para contar as respostas de cada um: primeiro as de dentro.</li>
+</ul>
+<p>O que não funciona é procurar descartando um lado. Sem a regra da ordem, a busca visita todos.</p>
+<h3 id="usos-praticos-3-o-cadastro-importado">3. O cadastro importado</h3>
+<p><strong>Exemplo nosso</strong>, com números inventados. Um programa guardava os clientes numa árvore simples e ia bem. Numa loja nova, com o cadastro ainda vazio, importaram uma planilha com mil nomes <strong>em ordem alfabética</strong>. Cada busca passou a olhar até mil nomes, em vez de uns poucos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. O cadastro importado: Ordem de chegada, Altura com mil nomes" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem de chegada</th><th scope="col">Altura com mil nomes</th></tr></thead>
+<tbody>
+<tr><td>a melhor possível</td><td>10</td></tr>
+<tr><td>alfabética</td><td>1.000</td></tr>
+</tbody></table></div>
+<p>O código era o mesmo. A ordem de chegada, não. O conserto está no capítulo seguinte, <a href="/disciplinas/algoritmos-e-complexidade/a-arvore-que-nao-entorta">A árvore que não entorta</a>.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Algoritmos e Complexidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos-e-complexidade/por-em-ordem-em-pedacos"><span>Anterior:</span> Pôr em ordem, em pedaços</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos-e-complexidade/a-arvore-que-nao-entorta"><span>Próximo:</span> A árvore que não entorta</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

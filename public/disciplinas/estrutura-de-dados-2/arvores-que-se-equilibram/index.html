@@ -1,0 +1,415 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Árvores que se equilibram | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="AVL, rubro-negra e splay: três jeitos de girar os nós para a árvore não virar uma fila." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/arvores-que-se-equilibram" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Árvores que se equilibram | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="AVL, rubro-negra e splay: três jeitos de girar os nós para a árvore não virar uma fila." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/arvores-que-se-equilibram" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Árvores que se equilibram</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 5 de 10</p>
+        <h1>Árvores que se equilibram</h1>
+        <p class="faixa__resumo">AVL, rubro-negra e splay: três jeitos de girar os nós para a árvore não virar uma fila.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/arvores-que-se-equilibram">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-giro">O giro</a></li>
+                  <li class="guia-sumario__n3"><a href="#avl">AVL</a></li>
+                  <li class="guia-sumario__n3"><a href="#rubro-negra">Rubro-negra</a></li>
+                  <li class="guia-sumario__n3"><a href="#splay">Splay</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparar">Comparar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-giros-e-avl">Giros e AVL</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-girar">1. Girar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-e-avl">2. É AVL?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-inserir">3. Inserir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-remover">4. Remover</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-remover-com-dois-filhos">5. Remover com dois filhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-avl-com-menos-nos">6. A AVL com menos nós</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-rubro-negra">Rubro-negra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-qual-regra-falha">7. Qual regra falha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-inserir">8. Inserir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-splay">Splay</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-inserir">9. Inserir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-buscar">10. Buscar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-buscar-o-que-nao-existe-e-remover">11. Buscar o que não existe, e remover</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher">Escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-qual-arvore">12. Qual árvore</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-zfs-usa-uma-avl">1. O ZFS usa uma AVL</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-linux-usa-rubro-negras">2. O Linux usa rubro-negras</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-gcc-e-o-squid-tem-uma-splay">3. O GCC e o Squid têm uma splay</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> a árvore binária de busca está no <a href="/disciplinas/estrutura-de-dados-1/arvores">capítulo 8 de Estrutura de Dados I</a>. Aqui, a altura de uma folha é 0, e a de um lado vazio, −1.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma árvore de busca que recebe as chaves em ordem vira uma fila. O <strong>giro</strong> conserta a forma sem mudar a ordem.</li>
+<li>A <strong>AVL</strong> compara alturas e gira quando a diferença chega a 2.</li>
+<li>A <strong>rubro-negra</strong> usa duas cores. É menos rígida, e o conserto é barato.</li>
+<li>A <strong>splay</strong> não mede nada: ela leva para a raiz a última chave usada.</li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>Insira 1, 2, 3, 4 e 5 numa árvore de busca comum. Cada chave vai para a direita da anterior. Com mil chaves assim, a última fica a 999 passos da raiz.</p>
+<p>Se a árvore estivesse equilibrada, seriam no máximo 9 passos.</p>
+<h3 id="o-giro">O giro</h3>
+<p>O giro troca um nó com o pai. Um sobe, e o outro desce:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>      40              20
+     /  \            /  \
+   20    50   →    10    40
+  /  \                  /  \
+10    30              30    50</code></pre></div>
+<p>Só o 30 troca de pai. Ele está entre o 20 e o 40, e continua entre os dois. Por isso, a ordem não muda: 10, 20, 30, 40, 50.</p>
+<p>São três ponteiros mudados, qualquer que seja o tamanho da árvore.</p>
+<h3 id="avl">AVL</h3>
+<h4 id="a-regra">A regra</h4>
+<p>Em todo nó, as alturas dos dois lados diferem no máximo em 1. Neste capítulo, a <strong>diferença</strong> é a altura da esquerda menos a da direita: pode ser −1, 0 ou 1.</p>
+<p>Cada nó guarda a própria altura, para não ser preciso medir de novo.</p>
+<h4 id="o-conserto">O conserto</h4>
+<p>Depois de inserir ou remover, o programa volta pelo caminho até a raiz. Onde a diferença chegar a 2 ou −2, ele gira:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O conserto: Os três nós estão, Conserto" tabindex="0"><table>
+<thead><tr><th scope="col">Os três nós estão</th><th scope="col">Conserto</th></tr></thead>
+<tbody>
+<tr><td>em linha</td><td>um giro: o do meio sobe</td></tr>
+<tr><td>em <strong>joelho</strong> (vai para um lado e volta)</td><td>dois giros: o de baixo sobe duas vezes</td></tr>
+</tbody></table></div>
+<p>Um giro só não resolve o joelho: ele muda de lado, e a diferença continua grande.</p>
+<ul>
+<li><strong>Inserir</strong> precisa de um conserto só: a parte girada volta à altura que tinha.</li>
+<li><strong>Remover</strong> pode precisar de vários, porque a parte girada pode ficar mais baixa e desequilibrar o nó de cima.</li>
+</ul>
+<h3 id="rubro-negra">Rubro-negra</h3>
+<h4 id="as-regras">As regras</h4>
+<p>Cada nó é preto ou vermelho.</p>
+<ol>
+<li>A raiz é preta.</li>
+<li>Um nó vermelho não tem filho vermelho.</li>
+<li>Todo caminho da raiz até um lugar vazio passa pelo mesmo número de pretos.</li>
+</ol>
+<p>Juntas, elas limitam a altura: no caminho mais curto, só há pretos; no mais comprido, os vermelhos entram <strong>entre</strong> os pretos. Um tem no máximo o dobro do outro.</p>
+<h4 id="inserir">Inserir</h4>
+<p>O nó novo nasce <strong>vermelho</strong>. Se nascesse preto, a regra 3 cairia na hora. Vermelho, ele só dá problema se o pai também for. Aí, olhe o <strong>tio</strong>, que é o irmão do pai:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Inserir: O tio é, Conserto" tabindex="0"><table>
+<thead><tr><th scope="col">O tio é</th><th scope="col">Conserto</th></tr></thead>
+<tbody>
+<tr><td>vermelho</td><td>pintar: pai e tio ficam pretos, e o avô, vermelho. O problema pode subir para o avô</td></tr>
+<tr><td>preto, ou não existe</td><td>girar, como na AVL: um giro em linha, dois no joelho. Quem subiu fica preto, e o avô, vermelho. Acabou</td></tr>
+</tbody></table></div>
+<p>No fim, a raiz é pintada de preto.</p>
+<h4 id="remover">Remover</h4>
+<p>Tirar um vermelho não estraga nada. Tirar um preto deixa um caminho com um preto a menos, e o conserto olha o <strong>irmão</strong>. São mais casos, e o nosso código não os faz.</p>
+<h3 id="splay">Splay</h3>
+<h4 id="a-ideia">A ideia</h4>
+<p>Quem foi usado há pouco costuma ser usado de novo. Depois de cada operação, a chave <strong>sobe até a raiz</strong>. O nó não guarda altura nem cor.</p>
+<h4 id="como-subir">Como subir</h4>
+<p>Olhe o nó, o pai e o avô:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Como subir: Os três estão, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">Os três estão</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>em linha</td><td>sobe o <strong>pai</strong>, e depois o nó</td></tr>
+<tr><td>em joelho (<em>zig-zag</em>)</td><td>sobe o nó, duas vezes</td></tr>
+<tr><td>sem avô</td><td>sobe o nó, uma vez</td></tr>
+</tbody></table></div>
+<p>O caso em linha é o segredo. Subir sempre só o nó também o leva à raiz, mas deixa os outros em fila. Subindo o pai antes, o caminho encurta para todos.</p>
+<p>Numa fila de mil chaves, buscar 1, depois 2 e depois 3 leva a altura de 999 para 501, 252 e 128.</p>
+<h4 id="as-operacoes">As operações</h4>
+<ul>
+<li><strong>Buscar</strong> muda a árvore. Se a chave não existe, sobe o último nó visitado.</li>
+<li><strong>Inserir:</strong> suba a chave. A raiz passa a ser uma vizinha dela. Abra a árvore ali, e o nó novo vira a raiz.</li>
+<li><strong>Remover:</strong> suba a chave e tire a raiz. Sobram dois lados. Suba a maior chave da esquerda: ela não tem filho à direita, e o lado direito entra ali.</li>
+</ul>
+<h4 id="o-custo">O custo</h4>
+<p>Uma operação sozinha pode passar por todos os nós. Mas uma sequência comprida, no total, custa como se cada uma levasse perto de log₂ n passos. É o custo <strong>amortizado</strong>.</p>
+<h3 id="comparar">Comparar</h3>
+<p>A maior altura possível com um milhão de chaves:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparar: Árvore, Altura" tabindex="0"><table>
+<thead><tr><th scope="col">Árvore</th><th scope="col">Altura</th></tr></thead>
+<tbody>
+<tr><td>cheia até o penúltimo nível, a menor possível</td><td>19</td></tr>
+<tr><td>AVL</td><td>27</td></tr>
+<tr><td>rubro-negra</td><td>36</td></tr>
+<tr><td>splay, ou uma árvore de busca comum</td><td>999.999</td></tr>
+</tbody></table></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparar: AVL, Rubro-negra, Splay" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">AVL</th><th scope="col">Rubro-negra</th><th scope="col">Splay</th></tr></thead>
+<tbody>
+<tr><th scope="row">guarda em cada nó</th><td>a altura</td><td>a cor</td><td>nada</td></tr>
+<tr><th scope="row">giros ao inserir</th><td>até 2</td><td>até 2</td><td>muitos</td></tr>
+<tr><th scope="row">buscar muda a árvore</th><td>não</td><td>não</td><td><strong>sim</strong></td></tr>
+<tr><th scope="row">vai bem quando</th><td>há muita busca</td><td>há muita mudança</td><td>poucas chaves são muito usadas</td></tr>
+</tbody></table></div>
+<p>Com as chaves de 1 a 1.000 em ordem, a AVL ficou com altura 9, e a rubro-negra, com 16.</p>
+<p>Como a busca muda a splay, dois programas não podem buscar nela ao mesmo tempo sem combinar a vez.</p>
+<p>A <a href="/laboratorio/arvores-que-se-equilibram">demonstração</a> mostra os giros, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que o giro não muda a ordem das chaves?</li>
+<li>Por que o nó novo da rubro-negra nasce vermelho?</li>
+<li>Numa splay, onde está a chave que você acabou de buscar?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque só a parte que está entre os dois nós troca de pai, e ela continua entre eles.</li>
+<li>Para não mudar o número de pretos do caminho. Se nascesse preto, só um caminho teria um preto a mais.</li>
+<li>Na raiz. Se ela não existe, na raiz está o último nó visitado.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Uma árvore é escrita assim: a raiz e, entre parênteses, a esquerda e a direita. <code>20(10 30)</code> tem o 20 na raiz, o 10 à esquerda e o 30 à direita. Um lado vazio é <code>-</code>. Na rubro-negra, o <code>v</code> marca os vermelhos.</p>
+<h3 id="exercicios-giros-e-avl">Giros e AVL</h3>
+<h4 id="exercicios-1-girar">1. Girar</h4>
+<p><strong>Enunciado.</strong> Em <code>40(20(10 30) 50)</code>, faça o 20 subir.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O 40 desce para a direita do 20. O 30, que estava lá, vai para a esquerda do 40.</p>
+<p><strong>Resposta:</strong> <code>20(10 40(30 50))</code>.</p>
+</div></details>
+<h4 id="exercicios-2-e-avl">2. É AVL?</h4>
+<p><strong>Enunciado.</strong> Quais são AVL: <code>20(10 30(- 40))</code>, <code>20(- 30(- 40))</code> e <code>30(10(- 20) -)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Olhe a raiz de cada uma. As alturas dos lados são 0 e 1 na primeira, −1 e 1 na segunda e 1 e −1 na terceira.</p>
+<p><strong>Resposta:</strong> só a primeira. Nas outras, a diferença é −2 e 2.</p>
+</div></details>
+<h4 id="exercicios-3-inserir">3. Inserir</h4>
+<p><strong>Enunciado.</strong> Insira 60, 20, 80, 10, 40 e 30 numa AVL vazia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Até o 40, nada gira: <code>60(20(10 40) 80)</code>. O 30 entra à esquerda do 40, e a diferença no 60 vira 2. O caminho do 60 até lá vai para a esquerda, no 20, e depois para a direita, no 40: é um joelho.</p>
+<ol>
+<li>O 40 sobe no lugar do 20: <code>60(40(20(10 30) -) 80)</code>.</li>
+<li>O 40 sobe no lugar do 60, que fica com o lado esquerdo vazio.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>40(20(10 30) 60(- 80))</code>.</p>
+</div></details>
+<h4 id="exercicios-4-remover">4. Remover</h4>
+<p><strong>Enunciado.</strong> Remova o 20 de <code>50(30(20 -) 70(60 80(- 90)))</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Sem o 20, o 30 vira folha. No 50, os lados têm altura 0 e 2: diferença −2. No 70, a diferença é −1: não há joelho. Um giro, e o 70 sobe. O 60 passa para o 50.</p>
+<p><strong>Resposta:</strong> <code>70(50(30 60) 80(- 90))</code>.</p>
+</div></details>
+<h4 id="exercicios-5-remover-com-dois-filhos">5. Remover com dois filhos</h4>
+<p><strong>Enunciado.</strong> Do resultado do exercício 4, remova o 70.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O 70 tem dois filhos. Entra no lugar dele a menor chave da direita, o 80. O 90 sobe para onde o 80 estava. A diferença na raiz é 1 − 0 = 1: pode.</p>
+<p><strong>Resposta:</strong> <code>80(50(30 60) 90)</code>.</p>
+</div></details>
+<h4 id="exercicios-6-a-avl-com-menos-nos">6. A AVL com menos nós</h4>
+<p><strong>Enunciado.</strong> Qual é o menor número de nós de uma AVL de altura 4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Para ter altura h com poucos nós, um lado tem altura h − 1, e o outro, h − 2. O total é 1 mais os dois.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. A AVL com menos nós: Altura, Menor número de nós" tabindex="0"><table>
+<thead><tr><th scope="col">Altura</th><th scope="col">Menor número de nós</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>1 + 2 + 1 = 4</td></tr>
+<tr><td>3</td><td>1 + 4 + 2 = 7</td></tr>
+<tr><td>4</td><td>1 + 7 + 4 = 12</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 12 nós.</p>
+</div></details>
+<h3 id="exercicios-rubro-negra">Rubro-negra</h3>
+<h4 id="exercicios-7-qual-regra-falha">7. Qual regra falha</h4>
+<p><strong>Enunciado.</strong> O que há de errado em cada uma: <code>20(10 30v)</code>, <code>20(10v(5v -) 30v)</code> e <code>20v(10 30)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><code>20(10 30v)</code>: pelo 10 há 2 pretos, e pelo 30, 1. Falha a regra 3.</li>
+<li><code>20(10v(5v -) 30v)</code>: o 10 e o 5 são vermelhos, e um é filho do outro. Falha a regra 2.</li>
+<li><code>20v(10 30)</code>: a raiz é vermelha. Falha a regra 1. Basta pintá-la de preto.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-8-inserir">8. Inserir</h4>
+<p><strong>Enunciado.</strong> Insira 10, 20, 30, 40, 50 e 60 numa rubro-negra vazia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Inserir: Chave, O que acontece, Árvore" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">O que acontece</th><th scope="col">Árvore</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>é a raiz: fica preta</td><td><code>10</code></td></tr>
+<tr><td>20</td><td>o pai é preto: nada a fazer</td><td><code><span class="guia-inteiro">10(- 20v)</span></code></td></tr>
+<tr><td>30</td><td>pai vermelho, sem tio: um giro</td><td><code>20(10v 30v)</code></td></tr>
+<tr><td>40</td><td>pai e tio vermelhos: pintar</td><td><code>20(10 <span class="guia-inteiro">30(-</span> 40v))</code></td></tr>
+<tr><td>50</td><td>pai vermelho, sem tio: um giro</td><td><code>20(10 40(30v 50v))</code></td></tr>
+<tr><td>60</td><td>pai e tio vermelhos: pintar. O 40 fica vermelho, e o pai dele é preto</td><td><code>20(10 40v(30 <span class="guia-inteiro">50(-</span> 60v)))</code></td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <code>20(10 40v(30 50(- 60v)))</code>.</p>
+</div></details>
+<h3 id="exercicios-splay">Splay</h3>
+<h4 id="exercicios-9-inserir">9. Inserir</h4>
+<p><strong>Enunciado.</strong> Insira 30, 10, 20 e 40 numa splay vazia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Inserir: Chave, O que acontece, Árvore" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">O que acontece</th><th scope="col">Árvore</th></tr></thead>
+<tbody>
+<tr><td>30</td><td>é a raiz</td><td><code>30</code></td></tr>
+<tr><td>10</td><td>o 30 é a raiz e é maior: vai para a direita do 10</td><td><code><span class="guia-inteiro">10(- 30)</span></code></td></tr>
+<tr><td>20</td><td>a busca para no 30, que sobe. O 20 entra em cima</td><td><code><span class="guia-inteiro">20(10 30)</span></code></td></tr>
+<tr><td>40</td><td>a busca para no 30, que sobe. O 40 entra em cima</td><td><code>40(30(20(10 -) -) -)</code></td></tr>
+</tbody></table></div>
+</div></details>
+<h4 id="exercicios-10-buscar">10. Buscar</h4>
+<p><strong>Enunciado.</strong> Na árvore do exercício 9, busque o 10.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O 10, o 20 e o 30 estão em linha. Sobe o 20, e depois o 10: <code>40(10(- 20(- 30)) -)</code>. Agora o pai é o 40, e não há avô: o 10 sobe mais uma vez.</p>
+<p><strong>Resposta:</strong> <code>10(- 40(20(- 30) -))</code>.</p>
+</div></details>
+<h4 id="exercicios-11-buscar-o-que-nao-existe-e-remover">11. Buscar o que não existe, e remover</h4>
+<p><strong>Enunciado.</strong> Na árvore do exercício 10, busque o 25. Depois, remova o 30.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> A busca do 25 passa por 10, 40, 20 e 30, e para ali. O 30 sobe.</p>
+<ol>
+<li>O 30, o 20 e o 40 fazem um joelho: o 30 sobe duas vezes. Fica <code>10(- 30(20 40))</code>.</li>
+<li>O pai é o 10, sem avô: sobe mais uma vez. Fica <code>30(10(- 20) 40)</code>.</li>
+</ol>
+<p>Para remover o 30, que já está na raiz, sobram <code>10(- 20)</code> e o 40. A maior da esquerda, o 20, sobe: <code>20(10 -)</code>. O 40 entra à direita.</p>
+<p><strong>Resposta:</strong> <code>20(10 40)</code>.</p>
+</div></details>
+<h3 id="exercicios-escolher">Escolher</h3>
+<h4 id="exercicios-12-qual-arvore">12. Qual árvore</h4>
+<p><strong>Enunciado.</strong> Que árvore serve melhor em cada caso?</p>
+<ul>
+<li>a) um dicionário montado uma vez e consultado o dia todo;</li>
+<li>b) uma lista de tarefas que entram e saem o tempo todo;</li>
+<li>c) um cadastro em que poucos clientes fazem quase todas as consultas.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> AVL: é a mais baixa das três, e as mudanças são raras.</li>
+<li><strong>b)</strong> Rubro-negra: cada mudança pede pouco conserto.</li>
+<li><strong>c)</strong> Splay: os clientes mais ativos ficam perto da raiz.</li>
+</ul>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026. A <code>TreeMap</code> do Java, que também é uma rubro-negra, está nos <a href="/disciplinas/estrutura-de-dados-1/arvores#usos-praticos-e-fontes">usos do capítulo 8 de Estrutura de Dados I</a>.</p>
+<h3 id="usos-praticos-1-o-zfs-usa-uma-avl">1. O ZFS usa uma AVL</h3>
+<p>O ZFS é um sistema de arquivos: ele cuida de como os dados ficam no disco. O código dele tem uma biblioteca de AVL, e os comentários explicam a mesma regra deste capítulo: em cada nó, os dois lados diferem no máximo em um nível.</p>
+<p>Duas escolhas são diferentes das nossas:</p>
+<ul>
+<li>o nó guarda só a diferença, −1, 0 ou 1, em vez da altura;</li>
+<li>a volta até a raiz é feita com um laço, e não com recursão.</li>
+</ul>
+<p>Eles também dizem que inserir pede no máximo um conserto e que remover pode pedir mais de um.</p>
+<p><strong>Fontes:</strong> OpenZFS, <a href="https://github.com/openzfs/zfs/blob/master/module/avl/avl.c" target="_blank" rel="noopener noreferrer">avl.c<span class="sr-only"> (abre em nova aba)</span></a> e, para o que o nó guarda, <a href="https://github.com/openzfs/zfs/blob/master/include/sys/avl_impl.h" target="_blank" rel="noopener noreferrer">avl_impl.h<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-linux-usa-rubro-negras">2. O Linux usa rubro-negras</h3>
+<p>O núcleo do Linux tem uma rubro-negra pronta. A documentação dá exemplos de uso, como os temporizadores e as áreas de memória de cada programa. O texto é de 2007, e parte da lista pode ter mudado.</p>
+<p>Ela compara com a AVL: a rubro-negra garante menos giros nas mudanças, <strong>no máximo 2 ao inserir e 3 ao remover</strong>, e a busca é um pouco mais lenta.</p>
+<p>Quem usa escreve a própria busca e a própria inserção. A biblioteca faz o conserto.</p>
+<p><strong>Fonte:</strong> Linux, <a href="https://docs.kernel.org/core-api/rbtree.html" target="_blank" rel="noopener noreferrer">Red-black Trees (rbtree) in Linux<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-gcc-e-o-squid-tem-uma-splay">3. O GCC e o Squid têm uma splay</h3>
+<p>O GCC, um compilador de C++, traz uma splay entre as suas bibliotecas. O comentário do código avisa que o custo de log n é <strong>amortizado</strong>. Outro lembra que a altura pode chegar ao número de nós: por isso, a função que visita todos os nós não usa recursão. O destrutor daqui tem o mesmo cuidado.</p>
+<p>O Squid, um programa que guarda cópias de páginas da internet, também tem uma classe de splay no código.</p>
+<p><strong>Fontes:</strong> GCC, <a href="https://github.com/gcc-mirror/gcc/blob/master/include/splay-tree.h" target="_blank" rel="noopener noreferrer">splay-tree.h<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://github.com/gcc-mirror/gcc/blob/master/libiberty/splay-tree.c" target="_blank" rel="noopener noreferrer">splay-tree.c<span class="sr-only"> (abre em nova aba)</span></a>; Squid, <a href="https://github.com/squid-cache/squid/blob/master/include/splay.h" target="_blank" rel="noopener noreferrer">splay.h<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/heaps-que-se-juntam"><span>Anterior:</span> Heaps que se juntam</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/arvore-b-e-intercalacao-de-arquivos"><span>Próximo:</span> Árvore B e intercalação de arquivos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

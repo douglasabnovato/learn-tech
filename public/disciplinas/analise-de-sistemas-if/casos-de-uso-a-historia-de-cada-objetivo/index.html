@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Casos de uso: a história de cada objetivo | Análise de Sistemas (IF) | learnTECH</title>
+    <meta name="description" content="O objetivo contado do começo ao fim, com os desvios: o que acontece quando dá errado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/analise-de-sistemas-if/casos-de-uso-a-historia-de-cada-objetivo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Casos de uso: a história de cada objetivo | Análise de Sistemas (IF) | learnTECH" />
+    <meta property="og:description" content="O objetivo contado do começo ao fim, com os desvios: o que acontece quando dá errado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/analise-de-sistemas-if/casos-de-uso-a-historia-de-cada-objetivo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/analise-de-sistemas-if">Análise de Sistemas (IF)</a></li>
+            <li><span aria-current="page">Casos de uso: a história de cada objetivo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Análise de Sistemas (IF): capítulo 2 de 4</p>
+        <h1>Casos de uso: a história de cada objetivo</h1>
+        <p class="faixa__resumo">O objetivo contado do começo ao fim, com os desvios: o que acontece quando dá errado.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/casos-de-uso-a-historia-de-cada-objetivo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-um-objetivo-contado-do-comeco-ao-fim">A ideia central: um objetivo, contado do começo ao fim</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-registrar-encomenda">Exemplo completo: registrar encomenda</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-passo-que-diz-o-que-e-nao-onde-clicar">O passo que diz &quot;o quê&quot;, e não &quot;onde clicar&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#cadastrar-consultar-alterar-excluir-sao-quatro-casos">&quot;Cadastrar, consultar, alterar, excluir&quot; são quatro casos?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-e-o-ator">Quem é o ator?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-e-o-ator">1. Quem é o ator?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-relogio-pode-ser-ator">2. O relógio pode ser ator?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escrever-e-consertar">Escrever e consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-conserte-o-passo">3. Conserte o passo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-desvio-que-falta">4. O desvio que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-entregar-encomenda">5. Entregar encomenda</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-organizar-os-casos">Organizar os casos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-incluir-ou-estender">6. Incluir ou estender?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-um-caso-com-24-passos">7. Um caso com 24 passos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-pre-condicao-errada">8. A pré-condição errada</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-gastar-o-tempo-no-texto-e-nao-no-boneco">1. Gastar o tempo no texto, e não no boneco</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-cada-desvio-vira-teste-e-mensagem">2. Cada desvio vira teste e mensagem</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-quanto-tempo-vai-levar">3. Quanto tempo vai levar?</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>As regras da oficina estão claras. Agora falta contar quem faz o quê, e o que acontece quando dá errado. É na segunda metade que mora o trabalho.</p>
+<p><strong>Antes de começar:</strong> use as seis respostas do <a href="/disciplinas/analise-de-sistemas-if/a-pergunta-que-faltou">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-um-objetivo-contado-do-comeco-ao-fim">A ideia central: um objetivo, contado do começo ao fim</h3>
+<p>Um <strong>caso de uso</strong> é um objetivo que alguém alcança com o sistema. Quem está do lado de fora se chama <strong>ator</strong>: uma pessoa num papel, ou outro sistema.</p>
+<p>Um teste simples: <strong>a pessoa pararia para tomar um café depois disso?</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: um objetivo, contado do começo ao fim: Frase, É caso de uso?, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Frase</th><th scope="col">É caso de uso?</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td>Registrar encomenda</td><td>sim</td><td>o cliente vai embora satisfeito</td></tr>
+<tr><td>Digitar o telefone</td><td>não</td><td>é um passo de outro</td></tr>
+<tr><td>Calcular o preço</td><td>depende</td><td>sozinho, se alguém só quer um orçamento</td></tr>
+<tr><td>Usar o sistema</td><td>não</td><td>grande demais para ter fim</td></tr>
+</tbody></table></div>
+<p>O desenho com bonecos e elipses é só o índice. Martin Fowler, que escreve sobre projeto de software, diz que <a href="https://martinfowler.com/bliki/UseCase.html" target="_blank" rel="noopener noreferrer">o valor está no texto<span class="sr-only"> (abre em nova aba)</span></a>, e pouco no diagrama.</p>
+<h3 id="exemplo-completo-registrar-encomenda">Exemplo completo: registrar encomenda</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: registrar encomenda" tabindex="0"><table>
+<thead><tr><td></td><td></td></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Ator</strong></th><td>quem atende no balcão</td></tr>
+<tr><th scope="row"><strong>Objetivo</strong></th><td>deixar uma placa encomendada, com preço, sinal e data</td></tr>
+<tr><th scope="row"><strong>Antes</strong></th><td>a tabela de preços está preenchida</td></tr>
+<tr><th scope="row"><strong>Depois</strong></th><td>a encomenda está confirmada, a vaga na fila está reservada e o cliente leva o recibo</td></tr>
+</tbody></table></div>
+<p><strong>Caminho principal</strong></p>
+<ol>
+<li>Quem atende procura o cliente pelo telefone.</li>
+<li>O sistema mostra o cliente.</li>
+<li>Quem atende informa altura, largura, frase e cores.</li>
+<li>O sistema mostra o preço e o sinal mínimo.</li>
+<li>Quem atende informa o sinal recebido.</li>
+<li>O sistema confirma a encomenda, reserva a vaga e mostra a data de entrega.</li>
+<li>O sistema emite o recibo.</li>
+</ol>
+<p><strong>Outros caminhos</strong></p>
+<ul>
+<li><strong>2a. O telefone não existe no cadastro.</strong> O sistema pede o nome, cadastra e volta ao passo 3.</li>
+<li><strong>3a. Altura ou largura zerada.</strong> O sistema aponta o campo e continua no passo 3, <strong>sem apagar</strong> o que já foi digitado.</li>
+<li><strong>4a. O cliente só queria saber o preço.</strong> A encomenda fica como orçada, sem vaga na fila. Fim.</li>
+<li><strong>5a. O sinal é menor que a metade.</strong> O sistema diz o mínimo e volta ao passo 5.</li>
+</ul>
+<p>Leia o número antes da letra: &quot;5a&quot; é o que pode acontecer no lugar do passo 5. Assim, nenhum desvio fica solto.</p>
+<h3 id="o-passo-que-diz-o-que-e-nao-onde-clicar">O passo que diz &quot;o quê&quot;, e não &quot;onde clicar&quot;</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: O passo que diz &quot;o quê&quot;, e não &quot;onde clicar&quot;: Preso à tela, Livre" tabindex="0"><table>
+<thead><tr><th scope="col">Preso à tela</th><th scope="col">Livre</th></tr></thead>
+<tbody>
+<tr><td>clica no botão verde &quot;Salvar&quot;</td><td>confirma a encomenda</td></tr>
+<tr><td>escolhe a cor na lista suspensa</td><td>informa a cor</td></tr>
+<tr><td>o sistema abre a tela 4</td><td>o sistema mostra o preço</td></tr>
+</tbody></table></div>
+<p>A coluna da direita continua certa quando a tela mudar, ou quando o pedido chegar por mensagem.</p>
+<h3 id="cadastrar-consultar-alterar-excluir-sao-quatro-casos">&quot;Cadastrar, consultar, alterar, excluir&quot; são quatro casos?</h3>
+<p>Quase nunca. Para um cadastro simples, um caso só, &quot;manter clientes&quot;, resolve. Vale separar quando a regra muda. <strong>Excluir</strong> costuma merecer atenção: um cliente com encomenda em aberto não pode sumir.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Liste os atores. Pergunte também quem é avisado e quem confere.</li>
+<li>Para cada um, liste os objetivos, começando com verbo.</li>
+<li>Escolha o mais importante e escreva o caminho em que tudo dá certo. De cinco a nove passos.</li>
+<li>Volte ao passo 1 e pergunte, em cada linha: <strong>&quot;e se não?&quot;</strong></li>
+<li>Para cada desvio, diga para onde ele volta, ou onde termina.</li>
+<li>Leia em voz alta para quem trabalha lá.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escreva o caso de uso de &quot;devolver um livro à biblioteca&quot;. Só vale parar quando houver mais desvios do que você esperava.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Use o caso &quot;registrar encomenda&quot; do capítulo como modelo.</p>
+<h3 id="exercicios-quem-e-o-ator">Quem é o ator?</h3>
+<h4 id="exercicios-1-quem-e-o-ator">1. Quem é o ator?</h4>
+<p><strong>Enunciado.</strong> No balcão, o cliente fala, e quem atende digita. Quem é o ator?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Quem atende, porque é quem usa o sistema. Se um dia o cliente pedir pelo site, ele passa a ser ator também.</p>
+</div></details>
+<h4 id="exercicios-2-o-relogio-pode-ser-ator">2. O relógio pode ser ator?</h4>
+<p><strong>Enunciado.</strong> Todo dia às 18h, o sistema lista as placas de amanhã, sem ninguém pedir. Quem é o ator?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Sim. Ninguém pediu na hora: quem dispara é o tempo. Muitos desenhos mostram um ator chamado Tempo.</p>
+</div></details>
+<h3 id="exercicios-escrever-e-consertar">Escrever e consertar</h3>
+<h4 id="exercicios-3-conserte-o-passo">3. Conserte o passo</h4>
+<p><strong>Enunciado.</strong> &quot;O sistema valida os dados.&quot; Reescreva este passo de um jeito que dê para testar.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Diga quais e o que acontece: &quot;O sistema confere se altura e largura são maiores que zero&quot; e, no desvio, o que a pessoa vê.</p>
+</div></details>
+<h4 id="exercicios-4-o-desvio-que-falta">4. O desvio que falta</h4>
+<p><strong>Enunciado.</strong> No passo 6 de &quot;registrar encomenda&quot;, a semana está cheia. Escreva o desvio que falta.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> &quot;6a. Não há vaga nos próximos cinco dias úteis: o sistema mostra a primeira data livre, e quem atende confirma com o cliente ou deixa como orçada.&quot;</p>
+</div></details>
+<h4 id="exercicios-5-entregar-encomenda">5. Entregar encomenda</h4>
+<p><strong>Enunciado.</strong> Escreva o caso de uso &quot;entregar encomenda&quot; em quatro passos, com um desvio.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> 1. Quem atende localiza a encomenda pronta. 2. O sistema mostra quanto falta pagar. 3. Quem atende informa o pagamento. 4. O sistema registra a entrega e emite o recibo final. Desvio 3a: o valor não quita; a placa fica.</p>
+</div></details>
+<h3 id="exercicios-organizar-os-casos">Organizar os casos</h3>
+<h4 id="exercicios-6-incluir-ou-estender">6. Incluir ou estender?</h4>
+<p><strong>Enunciado.</strong> Registrar e entregar emitem recibo. Um cupom de desconto pode aparecer, ou não, no registro. Qual dos dois é incluído, e qual estende?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O recibo é <strong>incluído</strong> pelos dois: acontece sempre. O cupom <strong>estende</strong> o registro: só às vezes, e o registro vive sem ele.</p>
+</div></details>
+<h4 id="exercicios-7-um-caso-com-24-passos">7. Um caso com 24 passos</h4>
+<p><strong>Enunciado.</strong> Um caso de uso ficou com 24 passos. O que deve ter acontecido, e o que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ou desceu ao nível dos cliques, ou juntou dois objetivos. Suba o nível das frases e procure o ponto do café.</p>
+</div></details>
+<h4 id="exercicios-8-a-pre-condicao-errada">8. A pré-condição errada</h4>
+<p><strong>Enunciado.</strong> O que está errado em &quot;Pré-condição: o cliente quer uma placa&quot;?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O sistema não tem como conferir um desejo. Pré-condição é algo que já é verdade <strong>dentro</strong> do sistema, como a tabela de preços preenchida.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-gastar-o-tempo-no-texto-e-nao-no-boneco">1. Gastar o tempo no texto, e não no boneco</h3>
+<p>Martin Fowler, que escreve sobre projeto de software, diz que os diagramas de caso de uso têm pouco valor: o que importa está no texto. E que os melhores casos são curtos e fáceis de ler.</p>
+<p>Ele também avisa que ninguém deveria passar semanas gerando esses documentos antes de começar a programar. Uma página com o caminho principal e os desvios já rende uma boa conversa com quem vai usar o sistema.</p>
+<p><strong>Fonte:</strong> <a href="https://martinfowler.com/bliki/UseCase.html" target="_blank" rel="noopener noreferrer">Martin Fowler, casos de uso, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-cada-desvio-vira-teste-e-mensagem">2. Cada desvio vira teste e mensagem</h3>
+<p><strong>Exemplo nosso.</strong> O desvio 5a diz que o sinal não pode ser menor que a metade. Para uma placa de R$ 41,20, saem três testes: R$ 20,59 é recusado, R$ 20,60 passa e R$ 41,20 passa.</p>
+<p>A mensagem de erro também já está no texto: &quot;O sinal mínimo é R$ 20,60&quot;. Quem escreve o desvio com cuidado poupa trabalho de quem testa e de quem escreve a tela.</p>
+<h3 id="usos-praticos-3-quanto-tempo-vai-levar">3. Quanto tempo vai levar?</h3>
+<p><strong>Exemplo nosso.</strong> Alguém pede o prazo para &quot;registrar encomenda&quot;. O caminho principal tem sete passos e parece um dia de trabalho.</p>
+<p>Os quatro desvios contam outra história: cadastrar cliente no meio do caminho, corrigir sem apagar o que foi digitado, guardar um orçamento, recusar o sinal. Antes de responder, conte os desvios. São eles que costumam estourar o prazo.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Análise de Sistemas do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/analise-de-sistemas-if/a-pergunta-que-faltou"><span>Anterior:</span> A pergunta que faltou</a>
+          <a class="passar__depois" href="/disciplinas/analise-de-sistemas-if/classes-quem-sabe-e-quem-faz"><span>Próximo:</span> Classes: quem sabe e quem faz</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -162,7 +162,7 @@ git clone &lt;endereço&gt;      # copia um que já existe, com a história</cod
 <thead><tr><th scope="col">Lugar</th><th scope="col">O que tem</th><th scope="col">Entra com</th></tr></thead>
 <tbody>
 <tr><td>pasta de trabalho</td><td>os arquivos que você edita</td><td>o editor</td></tr>
-<tr><td>área de preparo (<em>staging</em>)</td><td>o que vai no próximo commit</td><td><code>git add</code></td></tr>
+<tr><td>área de preparo (<em>staging</em>)</td><td>o que vai no próximo commit</td><td><code><span class="guia-inteiro">git add</span></code></td></tr>
 <tr><td>repositório</td><td>os commits</td><td><code>git commit</code></td></tr>
 </tbody></table></div>
 <h4 id="quatro-estados-de-um-arquivo">Quatro estados de um arquivo</h4>
@@ -208,9 +208,9 @@ git rebase main</code></pre></div>
 <div class="guia-tabela" role="region" aria-label="Tabela: Juntar com rebase: merge, rebase" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">merge</th><th scope="col">rebase</th></tr></thead>
 <tbody>
-<tr><td>Commits antigos</td><td>ficam como estão</td><td>são trocados por novos</td></tr>
-<tr><td>História</td><td>mostra as duas linhas</td><td>uma linha só</td></tr>
-<tr><td>Quando evitar</td><td>se a história ficar difícil de ler</td><td><strong>no que outras pessoas já baixaram</strong></td></tr>
+<tr><th scope="row">Commits antigos</th><td>ficam como estão</td><td>são trocados por novos</td></tr>
+<tr><th scope="row">História</th><td>mostra as duas linhas</td><td>uma linha só</td></tr>
+<tr><th scope="row">Quando evitar</th><td>se a história ficar difícil de ler</td><td><strong>no que outras pessoas já baixaram</strong></td></tr>
 </tbody></table></div>
 <p>O rebase não junta nada em <code>main</code>: ele prepara <code>menu</code>. Depois, um merge avança <code>main</code>.</p>
 <h4 id="conflitos">Conflitos</h4>
@@ -231,12 +231,12 @@ Feliz ano novo
 <div class="guia-tabela" role="region" aria-label="Tabela: Desfazer: Quero, Comando, Perde algo?" tabindex="0"><table>
 <thead><tr><th scope="col">Quero</th><th scope="col">Comando</th><th scope="col">Perde algo?</th></tr></thead>
 <tbody>
-<tr><td>tirar do preparo</td><td><code>git restore --staged arquivo</code></td><td>não</td></tr>
+<tr><td>tirar do preparo</td><td><code>git restore <span class="guia-inteiro">--staged</span> arquivo</code></td><td>não</td></tr>
 <tr><td>jogar fora a mudança da pasta</td><td><code>git restore arquivo</code></td><td><strong>sim</strong></td></tr>
-<tr><td>refazer o último commit</td><td><code>git commit --amend</code></td><td>troca o commit</td></tr>
-<tr><td>voltar um commit e manter tudo preparado</td><td><code>git reset --soft HEAD~1</code></td><td>não</td></tr>
+<tr><td>refazer o último commit</td><td><code>git commit <span class="guia-inteiro">--amend</span></code></td><td>troca o commit</td></tr>
+<tr><td>voltar um commit e manter tudo preparado</td><td><code>git reset <span class="guia-inteiro">--soft</span> HEAD~1</code></td><td>não</td></tr>
 <tr><td>voltar um commit e manter só na pasta</td><td><code>git reset HEAD~1</code></td><td>não</td></tr>
-<tr><td>voltar tudo</td><td><code>git reset --hard HEAD~1</code></td><td><strong>sim</strong>, o que não tem commit</td></tr>
+<tr><td>voltar tudo</td><td><code>git reset <span class="guia-inteiro">--hard</span> HEAD~1</code></td><td><strong>sim</strong>, o que não tem commit</td></tr>
 <tr><td>desfazer um commit já enviado</td><td><code>git revert &lt;código&gt;</code></td><td>não: cria outro commit</td></tr>
 </tbody></table></div>
 <p>Regra prática: <strong><code>reset</code> no que é só seu, <code>revert</code> no que já foi enviado.</strong></p>
@@ -285,7 +285,7 @@ git pull --rebase         # traz e refaz os seus commits em cima</code></pre></d
 <div class="guia-tabela" role="region" aria-label="Tabela: Enganos comuns: Costuma-se ler, O certo" tabindex="0"><table>
 <thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
 <tbody>
-<tr><td><code>git config -global</code></td><td><code>--global</code>, com dois traços</td></tr>
+<tr><td><code>git config <span class="guia-inteiro">-global</span></code></td><td><code><span class="guia-inteiro">--global</span></code>, com dois traços</td></tr>
 <tr><td>branches reduzem a quantidade de conflitos</td><td>elas só adiam o encontro. O que reduz conflitos é juntar cedo e em partes pequenas</td></tr>
 <tr><td>merge e rebase servem para unir branches</td><td>o rebase refaz commits. Quem une é o merge que vem depois</td></tr>
 <tr><td><code>git stash clear</code> limpa <strong>uma</strong> alteração</td><td>limpa todas. Para uma, <code>git stash drop</code></td></tr>

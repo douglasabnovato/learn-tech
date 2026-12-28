@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um processador e vinte programas | Sistemas Operacionais (IF) | learnTECH</title>
+    <meta name="description" content="Quem decide a vez de cada programa, e por que o computador parece fazer tudo junto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-if/um-processador-e-vinte-programas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um processador e vinte programas | Sistemas Operacionais (IF) | learnTECH" />
+    <meta property="og:description" content="Quem decide a vez de cada programa, e por que o computador parece fazer tudo junto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-if/um-processador-e-vinte-programas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-operacionais-if">Sistemas Operacionais (IF)</a></li>
+            <li><span aria-current="page">Um processador e vinte programas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Operacionais (IF): capítulo 1 de 4</p>
+        <h1>Um processador e vinte programas</h1>
+        <p class="faixa__resumo">Quem decide a vez de cada programa, e por que o computador parece fazer tudo junto.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-processador-e-vinte-programas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-dono-da-fila">A ideia central: o dono da fila</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-tres-programas-um-processador">Exemplo completo: três programas, um processador</a></li>
+                  <li class="guia-sumario__n3"><a href="#tipos-de-sistema">Tipos de sistema</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-o-computador-esta-lento">Passo a passo: &quot;o computador está lento&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-vez-de-cada-um">A vez de cada um</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-cuida">1. Quem cuida?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-reveze">2. Reveze</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-fatia-grande">3. Fatia grande</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-que-sistema-serve">Que sistema serve?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-que-tipo">4. Que tipo?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quase-sempre">5. Quase sempre</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-olhe-o-que-falta">Olhe o que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-vinte-abas">6. Vinte abas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-dois-nucleos">7. Dois núcleos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-curto-primeiro">8. O curto primeiro</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-pagina-que-nao-responde-ao-clique">1. A página que não responde ao clique</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-limite-para-cada-conteiner">2. Um limite para cada contêiner</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-relatorio-das-onze-da-manha">3. O relatório das onze da manhã</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Você escuta música, conversa e baixa um arquivo. Um processador de um núcleo faz <strong>uma coisa por vez</strong>. Como parece tudo junto? Alguém reveza os programas centenas de vezes por segundo. Esse alguém é o sistema operacional.</p>
+<p><strong>Antes de começar:</strong> nada. Este é o começo.</p>
+<h3 id="a-ideia-central-o-dono-da-fila">A ideia central: o dono da fila</h3>
+<p>Os programas não mexem no disco, na memória nem na tela por conta própria. Eles <strong>pedem</strong>. O sistema decide quem vai, quando e por quanto tempo.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o dono da fila: Ele cuida de, A pergunta que responde, Quando falta" tabindex="0"><table>
+<thead><tr><th scope="col">Ele cuida de</th><th scope="col">A pergunta que responde</th><th scope="col">Quando falta</th></tr></thead>
+<tbody>
+<tr><td>processador</td><td>de quem é a vez?</td><td>um programa trava os outros</td></tr>
+<tr><td>memória</td><td>este pedaço é de quem?</td><td>um lê a senha do outro</td></tr>
+<tr><td>arquivos</td><td>onde está, e quem pode?</td><td>tudo é uma sequência de números no disco</td></tr>
+<tr><td>aparelhos</td><td>quem fala com a impressora?</td><td>cada programa teria de conhecer cada modelo</td></tr>
+</tbody></table></div>
+<p>O miolo que faz isso chama-se <strong>núcleo</strong> (<em>kernel</em>). As janelas e os ícones são programas em volta dele.</p>
+<h3 id="exemplo-completo-tres-programas-um-processador">Exemplo completo: três programas, um processador</h3>
+<p>A precisa de 5 instantes, B de 2 e C de 3. Chegam juntos.</p>
+<p><strong>1. Um de cada vez, até o fim.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: três programas, um processador: Sem revezar, A, B, C" tabindex="0"><table>
+<thead><tr><th scope="col">Sem revezar</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+<tbody>
+<tr><td>Começa em</td><td>0</td><td>5</td><td>7</td></tr>
+<tr><td>Termina em</td><td>5</td><td>7</td><td>10</td></tr>
+</tbody></table></div>
+<p>C espera <strong>7</strong> instantes sem dar sinal de vida. Se C é o clique do seu mouse, o computador &quot;travou&quot;.</p>
+<p><strong>2. Revezando, com fatias de 2.</strong> A ordem fica A2, B2, C2, A2, C1, A1.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: três programas, um processador: Revezando, A, B, C" tabindex="0"><table>
+<thead><tr><th scope="col">Revezando</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+<tbody>
+<tr><td>Começa em</td><td>0</td><td>2</td><td>4</td></tr>
+<tr><td>Termina em</td><td>10</td><td>4</td><td>9</td></tr>
+</tbody></table></div>
+<p><strong>3. Compare com calma.</strong> O trabalho total é o mesmo: 10. Na média, revezar terminou até <strong>mais tarde</strong>: 7,67 contra 7,33. O ganho é outro: ninguém espera mais de 4 para <strong>começar</strong>. Para quem está na frente da tela, responder logo vale mais.</p>
+<p><strong>4. Fatia menor é sempre melhor?</strong> Não. Cada troca custa um pouco: guardar onde um parou e lembrar onde o outro estava. Com fatias minúsculas, o processador passa o tempo trocando.</p>
+<h3 id="tipos-de-sistema">Tipos de sistema</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Tipos de sistema: Tipo, Promessa, Onde" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Promessa</th><th scope="col">Onde</th></tr></thead>
+<tbody>
+<tr><td>Uma pessoa, uma tarefa</td><td>faz só isto</td><td>o DOS dos anos 80</td></tr>
+<tr><td>Várias tarefas</td><td>responde logo a todos</td><td>computador, celular</td></tr>
+<tr><td>Várias pessoas</td><td>uma não atrapalha a outra</td><td>servidor</td></tr>
+<tr><td>Tempo real</td><td>responde <strong>dentro do prazo</strong>, sempre</td><td>freio, marca-passo, robô</td></tr>
+<tr><td>Em lote</td><td>faz a fila inteira, sem ninguém olhando</td><td>folha de pagamento à noite</td></tr>
+</tbody></table></div>
+<p>&quot;Tempo real&quot; não quer dizer rápido. Quer dizer <strong>previsível</strong>. Um freio que responde quase sempre em 1 milésimo e, às vezes, em 1 segundo não serve.</p>
+<p>Hoje os tipos se misturam: o Linux e o Windows servem a várias pessoas e várias tarefas.</p>
+<h3 id="passo-a-passo-o-computador-esta-lento">Passo a passo: &quot;o computador está lento&quot;</h3>
+<ol>
+<li>Abra o gerenciador de tarefas (no Linux, <code>top</code>).</li>
+<li><strong>Processador</strong> perto de 100%? Veja de quem é. Um programa em laço infinito gasta tudo.</li>
+<li><strong>Memória</strong> cheia? O sistema passa a usar o disco no lugar dela, e tudo fica muito mais lento.</li>
+<li><strong>Disco</strong> em 100%? Pode ser atualização, cópia ou antivírus. Espere e olhe de novo.</li>
+<li>Nada disso? Talvez o lento seja a rede. Abra um site conhecido em outro aparelho: se lá também demora, o problema não está neste computador. O caminho está em <a href="/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote">O caminho de um pacote</a>.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Abra o gerenciador de tarefas, ordene por memória e descubra o que é o segundo da lista.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nos exercícios de fila, todos os programas chegam juntos, na ordem em que aparecem.</p>
+<h3 id="exercicios-a-vez-de-cada-um">A vez de cada um</h3>
+<h4 id="exercicios-1-quem-cuida">1. Quem cuida?</h4>
+<p><strong>Enunciado.</strong> Dois programas tentam gravar no mesmo pedaço de memória. Que parte do sistema evita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A que cuida da <strong>memória</strong>. Cada programa só enxerga a sua.</p>
+</div></details>
+<h4 id="exercicios-2-reveze">2. Reveze</h4>
+<p><strong>Enunciado.</strong> X precisa de 3 e Y de 1, com fatia de 1. Em que ordem rodam, e quando Y termina?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> X, Y, X, X. Y termina em <strong>2</strong>. Sem revezar, terminaria em 4.</p>
+</div></details>
+<h4 id="exercicios-3-fatia-grande">3. Fatia grande</h4>
+<p><strong>Enunciado.</strong> No exemplo, com fatias de 5, o que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O mesmo que um de cada vez: todos cabem na primeira fatia.</p>
+</div></details>
+<h3 id="exercicios-que-sistema-serve">Que sistema serve?</h3>
+<h4 id="exercicios-4-que-tipo">4. Que tipo?</h4>
+<p><strong>Enunciado.</strong> (a) o airbag do carro; (b) o servidor da escola; (c) o cálculo mensal de contas de luz.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> (a) tempo real; (b) várias pessoas; (c) em lote.</p>
+</div></details>
+<h4 id="exercicios-5-quase-sempre">5. Quase sempre</h4>
+<p><strong>Enunciado.</strong> Um sistema responde em 2 ms em 99% das vezes e em 900 ms no resto. Serve para o airbag?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Não. O que importa é o <strong>pior</strong> caso.</p>
+</div></details>
+<h3 id="exercicios-olhe-o-que-falta">Olhe o que falta</h3>
+<h4 id="exercicios-6-vinte-abas">6. Vinte abas</h4>
+<p><strong>Enunciado.</strong> O processador está em 5% e a memória em 98%. Trocar o processador resolve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não. O que falta é memória. Feche abas ou aumente a memória.</p>
+</div></details>
+<h4 id="exercicios-7-dois-nucleos">7. Dois núcleos</h4>
+<p><strong>Enunciado.</strong> Com dois processadores, A (5), B (2) e C (3) podem terminar em quanto tempo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Em <strong>5</strong>: A num, B e C no outro. Menos que isso não dá, porque A sozinho leva 5.</p>
+</div></details>
+<h4 id="exercicios-8-o-curto-primeiro">8. O curto primeiro</h4>
+<p><strong>Enunciado.</strong> Sem revezar, em que ordem a média de término fica menor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Do mais curto para o mais longo: B em 2, C em 5, A em 10. Média de <strong>5,67</strong>. O defeito: se chegam curtos sem parar, o longo nunca roda.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-pagina-que-nao-responde-ao-clique">1. A página que não responde ao clique</h3>
+<p>Um site filtra dez mil produtos quando a pessoa digita. Entre uma letra e outra, a página parece morta.</p>
+<p>Numa página, quase todo o JavaScript corre numa fila só, e a tela usa a mesma fila. A documentação do Chrome chama de tarefa longa a que passa de <strong>50 milissegundos</strong>: enquanto ela roda, o navegador não atende o clique. A saída é a mesma do capítulo, revezar. O programa filtra um pedaço, devolve a vez e continua depois. O filtro inteiro pode até demorar um pouco mais, mas a página responde.</p>
+<p><strong>Fonte:</strong> <a href="https://web.dev/articles/optimize-long-tasks" target="_blank" rel="noopener noreferrer">web.dev, dividir tarefas longas, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-limite-para-cada-conteiner">2. Um limite para cada contêiner</h3>
+<p>Dois serviços moram no mesmo servidor. Um deles tem um defeito, gasta todo o processador, e o outro para junto.</p>
+<p>O Docker deixa dizer quanto cada um pode usar. Num servidor com dois processadores, <code>--cpus=&quot;1.5&quot;</code> dá ao contêiner no máximo um e meio. Para a memória existe um limite também, e ele importa mais: quando a memória do servidor acaba, o Linux começa a encerrar programas, e pode escolher o errado.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.docker.com/engine/containers/resource_constraints/" target="_blank" rel="noopener noreferrer">Docker, limites de processador e de memória, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-relatorio-das-onze-da-manha">3. O relatório das onze da manhã</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja de material de construção fecha o relatório do mês às onze, com o balcão cheio. O caixa demora a abrir cada venda.</p>
+<p>O relatório é trabalho em lote: ninguém espera por ele na frente da tela. A loja passou a rodá-lo às três da manhã, e o gerente o encontra pronto ao chegar. Nenhuma máquina nova foi comprada. A pergunta que resolveu foi: quem está esperando por isto agora?</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Introdução a Sistemas Operacionais do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/sistemas-operacionais-if/onde-eu-estou"><span>Próximo:</span> Onde eu estou?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

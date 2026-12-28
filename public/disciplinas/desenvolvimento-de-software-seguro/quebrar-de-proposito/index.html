@@ -1,0 +1,317 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quebrar de propósito | Desenvolvimento de Software Seguro | learnTECH</title>
+    <meta name="description" content="Entradas ao acaso e todas as ordens possíveis, em busca do que nunca pode acontecer." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-de-software-seguro/quebrar-de-proposito" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quebrar de propósito | Desenvolvimento de Software Seguro | learnTECH" />
+    <meta property="og:description" content="Entradas ao acaso e todas as ordens possíveis, em busca do que nunca pode acontecer." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-de-software-seguro/quebrar-de-proposito" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-de-software-seguro">Desenvolvimento de Software Seguro</a></li>
+            <li><span aria-current="page">Quebrar de propósito</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento de Software Seguro: capítulo 8 de 10</p>
+        <h1>Quebrar de propósito</h1>
+        <p class="faixa__resumo">Entradas ao acaso e todas as ordens possíveis, em busca do que nunca pode acontecer.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quebrar-de-proposito">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-teste-o-que-nunca-pode-acontecer">A ideia central: teste o que nunca pode acontecer</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-sobrinha-em-forma-de-programa">Exemplo completo: a sobrinha em forma de programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-a-ordem-e-o-problema">Quando a ordem é o problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#com-licenca">Com licença</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-teste-que-tenta-quebrar">Passo a passo: um teste que tenta quebrar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-os-jeitos-de-testar">Os jeitos de testar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-rodando-ou-lendo">1. Rodando ou lendo?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-regra-de-ordenar">2. A regra de ordenar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-duas-mil-vezes">3. Duas mil vezes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-corte-e-o-sorteio">O corte e o sorteio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-nota-musical">4. A nota musical</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-sem-o-e-comercial">5. Sem o e comercial</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-ordem-e-o-resto">A ordem e o resto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-segunda-regra">6. A segunda regra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-trezentos-avisos">7. Trezentos avisos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-noventa-e-cinco-por-cento">8. Noventa e cinco por cento</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-clientes-dentro">9. Clientes dentro</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-uma-regra-de-uma-linha">1. Uma regra de uma linha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-quando-desfazer-tambem-demora">2. Quando desfazer também demora</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-trava-do-portao">3. A trava do portão</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O Rui testou o resumo dos recados com &quot;oi&quot;, &quot;bom dia&quot; e &quot;parabéns, mãe&quot;. Tudo certo. A sobrinha da Dalva, de seis anos, sentou no teclado e bateu com as duas mãos. A página quebrou em quatro segundos. Ela não sabia o que o programa esperava. Era essa a vantagem dela.</p>
+<p><strong>Para quem é.</strong> Quem já escreve testes do caminho feliz.</p>
+<h3 id="a-ideia-central-teste-o-que-nunca-pode-acontecer">A ideia central: teste o que nunca pode acontecer</h3>
+<p>O teste comum pergunta: &quot;com esta entrada, sai aquela resposta?&quot;. O teste de segurança pergunta: &quot;<strong>existe</strong> alguma entrada que faz acontecer o proibido?&quot;. Muda o que se escreve: em vez da resposta certa, uma <strong>regra que vale sempre</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: teste o que nunca pode acontecer: Jeito, O que faz, Acha bem, Não vê" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">O que faz</th><th scope="col">Acha bem</th><th scope="col">Não vê</th></tr></thead>
+<tbody>
+<tr><td>ler o código (<strong>estático</strong>)</td><td>um programa procura formas suspeitas sem rodar</td><td>SQL colado, chave esquecida</td><td>regra de negócio errada</td></tr>
+<tr><td>rodar e cutucar (<strong>dinâmico</strong>)</td><td>manda pedidos ao sistema no ar</td><td>configuração, cabeçalho, rota aberta</td><td>o que não alcançou</td></tr>
+<tr><td>entrada ao acaso (<strong><em>fuzzing</strong></em>)</td><td>milhares de entradas tortas</td><td>travamento, corte no lugar errado</td><td>erro que não quebra regra nenhuma</td></tr>
+<tr><td>pessoa contratada (<strong>invasão autorizada</strong>)</td><td>junta pequenas falhas num caminho</td><td>o que nenhuma ferramenta imagina</td><td>o que não coube no prazo</td></tr>
+<tr><td>esgotar as possibilidades</td><td>visita <strong>todos</strong> os estados de um modelo</td><td>ordem estranha de acontecimentos</td><td>o que ficou fora do modelo</td></tr>
+</tbody></table></div>
+<p>Nenhum substitui os outros. E &quot;não achamos nada&quot; quer dizer isso mesmo: não achamos.</p>
+<h3 id="exemplo-completo-a-sobrinha-em-forma-de-programa">Exemplo completo: a sobrinha em forma de programa</h3>
+<p>O site mostra os vinte primeiros caracteres do recado, já escapados. A regra que vale sempre: <strong>todo <code>&amp;</code> começa um código inteiro, e não sobra <code>&lt;</code> nem <code>&gt;</code></strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const TROCAS = { '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '&quot;': '&amp;quot;', &quot;'&quot;: '&amp;#39;' };
+const escapar = (t) =&gt; t.replace(/[&amp;&lt;&gt;&quot;']/g, (c) =&gt; TROCAS[c]);
+const resumo = (t) =&gt; escapar(t).slice(0, 20);
+const vale = (html) =&gt; /^(?:[^&amp;&lt;&gt;]|&amp;(?:amp|lt|gt|quot|#39);)*$/.test(html);
+
+let semente = 7;
+const sorteia = (n) =&gt; { semente = (Math.imul(semente, 1103515245) + 12345) &amp; 0x7fffffff; return Math.floor((semente / 2147483648) * n); };
+const LETRAS = [...'ab &amp;&lt;&gt;&quot;\'é'];
+const torto = () =&gt; Array.from({ length: sorteia(25) }, () =&gt; LETRAS[sorteia(LETRAS.length)]).join('');
+
+function cutucar(funcao, vezes) {
+  let falhas = 0, menor = null;
+  for (let i = 0; i &lt; vezes; i++) {
+    const t = torto();
+    if (!vale(funcao(t))) { falhas++; if (menor === null || t.length &lt; menor.length) menor = t; }
+  }
+  return { falhas, menor };
+}
+for (const t of ['oi', 'bom dia', 'parabéns, mãe']) console.log(t, '-&gt;', vale(resumo(t)));
+const achado = cutucar(resumo, 2000);
+console.log('falhas em 2000:', achado.falhas);
+console.log('a menor:', achado.menor, '-&gt;', resumo(achado.menor));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>oi -&gt; true
+bom dia -&gt; true
+parabéns, mãe -&gt; true
+falhas em 2000: 986
+a menor: '&amp;&quot;&quot; -&gt; &amp;#39;&amp;amp;&amp;quot;&amp;quo</samp></pre>
+<p>Os três testes educados passam. Os tortos mostram o defeito: o corte cai no <strong>meio</strong> de um código. O conserto é trocar a ordem, cortar primeiro e escapar depois:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const resumoCerto = (t) =&gt; escapar([...t].slice(0, 20).join(''));
+console.log('falhas em 2000:', cutucar(resumoCerto, 2000).falhas);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>falhas em 2000: 0</samp></pre>
+<p>Quatro detalhes fazem isso funcionar:</p>
+<ul>
+<li>a <strong>semente</strong> é fixa: a falha de hoje se repete amanhã. Se sortear a semente, anote-a no relatório;</li>
+<li>as <strong>letras</strong> foram escolhidas para incomodar. Sorteio puro quase nunca acertaria um <code>&amp;</code>;</li>
+<li>o <strong>sorteio</strong> foi conferido. Com <code>*</code> no lugar de <code>Math.imul</code>, a conta passa do que o JavaScript guarda com exatidão, e a sequência começa a se repetir cedo;</li>
+<li>guardar a <strong>menor</strong> falha poupa horas. Ela vira um teste comum, para sempre.</li>
+</ul>
+<h3 id="quando-a-ordem-e-o-problema">Quando a ordem é o problema</h3>
+<p>Há uma regra na rádio: <strong>só vai ao ar o texto que a Dalva leu</strong>. O ouvinte pode corrigir o recado enquanto espera. São quatro ações, e elas podem acontecer em qualquer ordem. Em vez de imaginar ordens, visitamos todas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const acoes = (regra) =&gt; ({
+  'Dalva abre': (e) =&gt; ({ ...e, visto: e.texto, lidos: e.lidos.includes(e.texto) ? e.lidos : e.lidos + e.texto }),
+  'Dalva aprova': (e) =&gt; (e.visto ? { ...e, ok: regra === 'versão' ? e.visto : 'sim' } : null),
+  'ouvinte corrige': (e) =&gt; (e.texto === 'A' ? { ...e, texto: 'B', ok: regra === 'nada' ? e.ok : '' } : null),
+  'vai ao ar': (e) =&gt; ((regra === 'versão' ? e.ok === e.texto : e.ok) ? { ...e, noAr: e.texto } : null),
+});
+function procurar(regra) {
+  const inicio = { texto: 'A', visto: '', lidos: '', ok: '', noAr: '' };
+  const vistos = new Set([JSON.stringify(inicio)]), fila = [[inicio, []]];
+  while (fila.length) {
+    const [estado, passos] = fila.shift();
+    if (estado.noAr &amp;&amp; !estado.lidos.includes(estado.noAr)) return 'QUEBRA: ' + passos.join(' &gt; ');
+    for (const [nome, acao] of Object.entries(acoes(regra))) {
+      const novo = acao(estado);
+      if (novo &amp;&amp; !vistos.has(JSON.stringify(novo))) { vistos.add(JSON.stringify(novo)); fila.push([novo, [...passos, nome]]); }
+    }
+  }
+  return `vale sempre (${vistos.size} estados)`;
+}
+for (const regra of ['nada', 'limpar', 'versão']) console.log(`${regra}: ${procurar(regra)}`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>nada: QUEBRA: Dalva abre &gt; Dalva aprova &gt; ouvinte corrige &gt; vai ao ar
+limpar: QUEBRA: Dalva abre &gt; ouvinte corrige &gt; Dalva aprova &gt; vai ao ar
+versão: vale sempre (19 estados)</samp></pre>
+<p>A primeira versão deixava corrigir <strong>depois</strong> da aprovação. O conserto óbvio, limpar a aprovação a cada correção, ainda falha: a Dalva abre, o ouvinte corrige, e ela aprova o que <strong>já não está lá</strong>. Só a terceira vale sempre, neste modelo com uma correção: ela aprova uma <strong>versão</strong>, e só essa versão vai ao ar.</p>
+<p>Quase ninguém escreveria um teste para o segundo caso. O programa o achou porque não escolhe ordens &quot;prováveis&quot;. Essa família de técnicas chama-se <strong>verificação de modelos</strong>, e faz parte dos métodos formais. Ela garante o <strong>modelo</strong>. Se o código fizer outra coisa, a garantia não vai junto.</p>
+<h3 id="com-licenca">Com licença</h3>
+<p>Cutucar sistema dos outros sem autorização pode ser crime, mesmo com boa intenção. Autorização boa é escrita: o quê, quando, por quem, até onde, e a quem avisar se algo cair. Nos seus, use uma cópia, sem dados de gente.</p>
+<h3 id="passo-a-passo-um-teste-que-tenta-quebrar">Passo a passo: um teste que tenta quebrar</h3>
+<ol>
+<li>Escolha uma função que recebe texto de fora.</li>
+<li>Escreva a regra que vale sempre, em uma frase. &quot;Nunca trava&quot; já é uma.</li>
+<li>Monte um sorteio com as letras que incomodam.</li>
+<li>Fixe a semente. Rode milhares de vezes.</li>
+<li>Achou? Guarde a menor entrada como teste comum. Conserte e rode tudo de novo.</li>
+<li>Para regras de <strong>ordem</strong>, liste estados e ações numa folha. Se couberem em dez linhas, visite todos.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escolha uma função sua e escreva a frase &quot;não importa a entrada, nunca acontece…&quot;. Depois, tente desmentir com mil entradas.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A pergunta muda: existe alguma entrada, ou alguma ordem, que faz acontecer o proibido?</p>
+<h3 id="exercicios-os-jeitos-de-testar">Os jeitos de testar</h3>
+<h4 id="exercicios-1-rodando-ou-lendo">1. Rodando ou lendo?</h4>
+<p><strong>Enunciado.</strong> Estático lê o código, e dinâmico roda. Classifique: (a) procurar <code>eval</code> no código; (b) pedir a página do painel sem entrar; (c) avisar que uma variável nunca é usada.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Pergunte se o programa precisou rodar. Só em (b) ele precisou.</p>
+<p><strong>Resposta:</strong> <strong>(a) estático; (b) dinâmico; (c) estático</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-a-regra-de-ordenar">2. A regra de ordenar</h4>
+<p><strong>Enunciado.</strong> Escreva uma regra que vale sempre para uma função que põe uma lista em ordem crescente.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Não basta estar em ordem: uma lista vazia também está. É preciso não perder nem inventar itens.</p>
+<p><strong>Resposta:</strong> <strong>os mesmos itens, na mesma quantidade, e cada um maior ou igual ao anterior</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-duas-mil-vezes">3. Duas mil vezes</h4>
+<p><strong>Enunciado.</strong> O sorteio rodou 2.000 vezes sem falha. Isso provou que a função está certa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Provou que aquelas 2.000 entradas passam. A visita a todos os estados prova mais, e só dentro do modelo.</p>
+<p><strong>Resposta:</strong> <strong>não provou</strong>. “Não achamos nada” quer dizer só isso.</p>
+</div></details>
+<h3 id="exercicios-o-corte-e-o-sorteio">O corte e o sorteio</h3>
+<h4 id="exercicios-4-a-nota-musical">4. A nota musical</h4>
+<p><strong>Enunciado.</strong> Para cortar um texto em 20, por que <code>[...t].slice(0, 20)</code> é melhor do que <code>t.slice(0, 20)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Alguns símbolos, como 🎵, ocupam duas posições no texto do JavaScript.</p>
+<p><strong>Resposta:</strong> <strong>porque o segundo jeito pode cortar um símbolo ao meio</strong>. Para bandeiras e famílias, feitas de várias peças, use o <code>Intl.Segmenter</code>.</p>
+</div></details>
+<h4 id="exercicios-5-sem-o-e-comercial">5. Sem o e comercial</h4>
+<p><strong>Enunciado.</strong> O programa escapa o texto e depois corta em 20: pode partir ao meio um código como <code>&amp;lt;</code>. O sorteio usa letras, espaço e os cinco sinais. O defeito ainda aparece se você tirar só o <code>&amp;</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O <code>&lt;</code>, o <code>&gt;</code> e as aspas também viram códigos, e todo código começa com <code>&amp;</code>.</p>
+<p><strong>Resposta:</strong> <strong>ainda aparece</strong>. Só com letras e espaços o defeito sumiria do teste, e continuaria no programa.</p>
+</div></details>
+<h3 id="exercicios-a-ordem-e-o-resto">A ordem e o resto</h3>
+<h4 id="exercicios-6-a-segunda-regra">6. A segunda regra</h4>
+<p><strong>Enunciado.</strong> Só pode ir ao ar o que a Dalva leu. A regra é: cada correção do ouvinte apaga a aprovação. Como ainda falha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Siga os passos: a Dalva abre o A. O ouvinte troca por B. Só depois ela aprova.</p>
+<p><strong>Resposta:</strong> <strong>ela aprova pensando em A, e vai ao ar o B</strong>, que ela nunca leu.</p>
+</div></details>
+<h4 id="exercicios-7-trezentos-avisos">7. Trezentos avisos</h4>
+<p><strong>Enunciado.</strong> Uma ferramenta apontou 300 avisos no código. Por onde começar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Nem todos pesam igual. O pior é o dado de fora que chega ao banco, ao comando ou à página.</p>
+<p><strong>Resposta:</strong> <strong>por esses, que ligam a entrada a um lugar perigoso</strong>. E combine: nenhum aviso novo.</p>
+</div></details>
+<h4 id="exercicios-8-noventa-e-cinco-por-cento">8. Noventa e cinco por cento</h4>
+<p><strong>Enunciado.</strong> A cobertura dos testes é de 95%. O site está seguro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Cobertura conta as linhas que rodaram. Não conta o que foi perguntado a elas.</p>
+<p><strong>Resposta:</strong> <strong>a cobertura não responde isso</strong>. Uma função que confia no tamanho que a pessoa diz pode ter 100%, só com pedidos honestos.</p>
+</div></details>
+<h4 id="exercicios-9-clientes-dentro">9. Clientes dentro</h4>
+<p><strong>Enunciado.</strong> Uma empresa quer testar a invasão no sistema real, com clientes usando. O que pedir antes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Sem autorização, pode ser crime. Com ela, ainda pode cair. Pergunte se uma cópia não serve.</p>
+<p><strong>Resposta:</strong> <strong>autorização escrita, horário, o que não se toca, contato de plantão e cópia recente dos dados</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-uma-regra-de-uma-linha">1. Uma regra de uma linha</h3>
+<p>No trabalho de Wisconsin, a regra para saber se um programa passou era simples: se travou ou não voltou, falhou; senão, passou. O programa nem precisava responder algo que fizesse sentido.</p>
+<p><strong>O que fazer:</strong> comece por essa regra. Ela serve para qualquer função e não exige saber a resposta certa.</p>
+<p><strong>Fonte:</strong> <a href="https://pages.cs.wisc.edu/~bart/fuzz/" target="_blank" rel="noopener noreferrer">Universidade de Wisconsin, o projeto <em>fuzz</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-quando-desfazer-tambem-demora">2. Quando desfazer também demora</h3>
+<p>Em 2019, uma regra nova derrubou o serviço da Cloudflare. No relato, a empresa conta que voltar atrás exigia montar duas vezes o sistema de regras de proteção, e isso demorava demais.</p>
+<p><strong>O que fazer:</strong> teste a volta como quem testa a ida. Publique numa cópia, desfaça e marque os minutos.</p>
+<p><strong>Fonte:</strong> <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" target="_blank" rel="noopener noreferrer">Cloudflare, a queda de 2 de julho de 2019<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-trava-do-portao">3. A trava do portão</h3>
+<p><strong>Exemplo nosso:</strong> o portão novo foi testado: abre, fecha, abre. Na primeira semana, alguém apertou o botão no meio do caminho, e ele parou meio aberto. Ninguém tinha testado essa ordem.</p>
+<p><strong>O que fazer:</strong> escreva os botões de uma tela sua e aperte-os fora de ordem, duas vezes seguidas e no meio da espera.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Desenvolvimento de Software Seguro do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/desenvolvimento-de-software-seguro/o-codigo-dos-outros"><span>Anterior:</span> O código dos outros</a>
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-de-software-seguro/a-esteira-que-sabe-dizer-nao"><span>Próximo:</span> A esteira que sabe dizer não</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

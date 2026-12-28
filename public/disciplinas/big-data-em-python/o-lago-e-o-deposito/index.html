@@ -1,0 +1,307 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O lago e o depósito | Tópicos de Big Data em Python | learnTECH</title>
+    <meta name="description" content="Guardar cru, limpo e pronto; linha ou coluna; e contar o que foi recusado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/o-lago-e-o-deposito" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O lago e o depósito | Tópicos de Big Data em Python | learnTECH" />
+    <meta property="og:description" content="Guardar cru, limpo e pronto; linha ou coluna; e contar o que foi recusado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/o-lago-e-o-deposito" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/big-data-em-python">Tópicos de Big Data em Python</a></li>
+            <li><span aria-current="page">O lago e o depósito</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Tópicos de Big Data em Python: capítulo 4 de 9</p>
+        <h1>O lago e o depósito</h1>
+        <p class="faixa__resumo">Guardar cru, limpo e pronto; linha ou coluna; e contar o que foi recusado.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-lago-e-o-deposito">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-guardar-cru-e-facil-achar-depois-e-o-trabalho">A ideia central: guardar cru é fácil, achar depois é o trabalho</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-linha-ou-coluna">Exemplo completo: linha ou coluna</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-por-ordem-na-area-compartilhada">Passo a passo: pôr ordem na área compartilhada</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lago-ou-deposito">Lago ou depósito</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-relatorio-de-todo-mes">1. O relatório de todo mês</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-os-audios-das-ligacoes">2. Os áudios das ligações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-limpeza-com-erro">3. A limpeza com erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-linha-coluna-e-pasta">Linha, coluna e pasta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-somar-uma-coluna-de-trinta">4. Somar uma coluna de trinta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-gravar-assim-que-chega">5. Gravar assim que chega</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-data-no-nome-da-pasta">6. A data no nome da pasta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-so-ok-e-falha">7. Só ok e falha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-conferir-ao-ler">Conferir ao ler</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quarenta-por-cento-de-recusados">8. Quarenta por cento de recusados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-oitenta-de-que">9. Oitenta de quê?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-agua-engarrafada">1. Água engarrafada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-arquivo-por-vez-ate-caber">2. Um arquivo por vez, até caber</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-cadastro-da-associacao">3. O cadastro da associação</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Depois do susto do disco, a companhia passou a guardar tudo. Leituras, fotos de vazamento, áudios das ligações, planilhas antigas. Cada um punha o seu arquivo numa grande área compartilhada, do jeito que vinha.</p>
+<p>Seis meses depois, a Iolanda precisou das leituras de maio. Achou <code>leituras_maio.csv</code>, <code>leituras_maio_final.csv</code> e <code>maio-corrigido(2).csv</code>. Um deles dizia &quot;consumo&quot; em litros. Outro, em metros cúbicos. O terceiro não dizia.</p>
+<p>— Guardamos tudo — suspirou ela. — E não temos nada.</p>
+<p><strong>Para quem é.</strong> Para quem precisa decidir onde e em que formato guardar dados de muitas origens. <strong>Para ir mais fundo:</strong> <a href="/disciplinas/banco-de-dados-ads">Banco de Dados</a>, que mostra como organizar as tabelas de um sistema.</p>
+<h3 id="a-ideia-central-guardar-cru-e-facil-achar-depois-e-o-trabalho">A ideia central: guardar cru é fácil, achar depois é o trabalho</h3>
+<p>Um <strong>lago de dados</strong> (<em>data lake</em>) é um lugar que guarda os dados <a href="https://en.wikipedia.org/wiki/Data_lake" target="_blank" rel="noopener noreferrer">no formato cru, como chegaram<span class="sr-only"> (abre em nova aba)</span></a>. Muitos guardam também versões já tratadas. Um <strong>depósito de dados</strong> (<em>data warehouse</em>) guarda tabelas já limpas, prontas para um tipo de pergunta.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: guardar cru é fácil, achar depois é o trabalho: Lago, Depósito" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Lago</th><th scope="col">Depósito</th></tr></thead>
+<tbody>
+<tr><th scope="row">guarda</th><td>o que chegou, como chegou</td><td>o que foi limpo e combinado</td></tr>
+<tr><th scope="row">formato conferido</th><td><strong>ao ler</strong></td><td><strong>ao gravar</strong></td></tr>
+<tr><th scope="row">bom para</th><td>pergunta que ainda não existe</td><td>relatório de todo mês</td></tr>
+<tr><th scope="row">risco</th><td>ninguém sabe o que há lá</td><td>faltar o detalhe que foi jogado fora</td></tr>
+</tbody></table></div>
+<p>O lago sem cuidado ganhou um apelido, <a href="https://en.wikipedia.org/wiki/Data_lake" target="_blank" rel="noopener noreferrer">pântano de dados<span class="sr-only"> (abre em nova aba)</span></a>. O que separa um do outro são três coisas sem graça: <strong>nome combinado</strong>, <strong>dono</strong> e uma <strong>ficha</strong> que diz o que há dentro.</p>
+<p>Uma divisão simples ajuda, em três áreas: <strong>cru</strong> (nunca se muda), <strong>limpo</strong> (conferido, com unidade única) e <strong>pronto</strong> (as tabelas que as pessoas usam). Se a limpeza tiver um erro, refaz-se a partir do cru.</p>
+<h3 id="exemplo-completo-linha-ou-coluna">Exemplo completo: linha ou coluna</h3>
+<p>O formato do arquivo muda o quanto se lê. O CSV guarda <strong>linha por linha</strong>: para somar os litros, passa-se por tudo. Formatos como o <a href="https://parquet.apache.org/docs/overview/" target="_blank" rel="noopener noreferrer">Parquet<span class="sr-only"> (abre em nova aba)</span></a> guardam <strong>coluna por coluna</strong>: lê-se só a que interessa. E valores parecidos, lado a lado, comprimem melhor.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const linhas = [];
+for (let casa = 1; casa &lt;= 50; casa++) for (let q = 0; q &lt; 96; q++) {
+  const hora = String(Math.floor(q / 4)).padStart(2, '0') + ':' + String(q % 4 * 15).padStart(2, '0');
+  linhas.push({ casa: 1000 + casa, quando: '2025-05-04 ' + hora, litros: (casa * q) % 13, estado: 'ok' });
+}
+const emLinhas = linhas.map((l) =&gt; Object.values(l).join(';')).join('\n');
+const colunas = Object.fromEntries(Object.keys(linhas[0]).map((k) =&gt; [k, linhas.map((l) =&gt; l[k]).join(';')]));
+
+console.log('para somar os litros, por linha:', emLinhas.length, 'caracteres');
+console.log('por coluna:', colunas.litros.length);
+
+const repetidos = (texto) =&gt; {
+  const partes = [];
+  for (const v of texto.split(';')) {
+    const ultima = partes.at(-1);
+    if (ultima?.v === v) ultima.n++; else partes.push({ v, n: 1 });
+  }
+  return partes.map((p) =&gt; `${p.n}x${p.v}`).join(';');
+};
+for (const k of ['casa', 'estado', 'litros']) {
+  console.log(`${k}: ${colunas[k].length} -&gt; ${repetidos(colunas[k]).length}`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>para somar os litros, por linha: 130631 caracteres
+por coluna: 10631
+casa: 23999 -&gt; 399
+estado: 14399 -&gt; 7
+litros: 10631 -&gt; 19082</samp></pre>
+<p>&quot;Quatro mil e oitocentas vezes <em>ok</em>&quot; cabe em sete caracteres. Já os litros mudam a cada leitura, e esse truque <strong>piora</strong> o tamanho: cada formato escolhe o truque por coluna. O preço da coluna aparece no outro lado. Para ver <strong>uma</strong> casa inteira, é preciso buscar um pedacinho em cada coluna.</p>
+<h4 id="pastas-que-evitam-leitura">Pastas que evitam leitura</h4>
+<p>A segunda economia é o nome da pasta. Com <code>leituras/dia=2025-05-04/</code>, quem quer o domingo abre uma pasta só. Isso se chama <strong>particionar</strong>. Escolha a partição pela pergunta mais comum, e não exagere: uma pasta por casa e por dia criaria 80 mil arquivinhos por dia.</p>
+<h4 id="conferir-ao-ler">Conferir ao ler</h4>
+<p>No cru, chegam dados de dois fabricantes. Um manda litros; o outro, metros cúbicos, com outros nomes. Quem lê decide o que aceita e <strong>conta o que recusou</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const cru = [
+  '{&quot;casa&quot;:1001,&quot;litros&quot;:120}',
+  '{&quot;id&quot;:&quot;1002&quot;,&quot;m3&quot;:0.35}',
+  '{&quot;casa&quot;:1003,&quot;litros&quot;:-5}',
+  '{&quot;casa&quot;:1004,&quot;litros&quot;:',
+  '{&quot;casa&quot;:1005,&quot;consumo&quot;:80}',
+];
+const ler = (texto) =&gt; {
+  let d;
+  try { d = JSON.parse(texto); } catch { return { erro: 'arquivo cortado' }; }
+  const casa = Number(d.casa ?? d.id);
+  const litros = typeof d.litros === 'number' ? d.litros
+    : typeof d.m3 === 'number' ? Math.round(d.m3 * 1000) : undefined;
+  if (!Number.isInteger(casa)) return { erro: 'sem casa' };
+  if (litros === undefined) return { erro: 'sem unidade conhecida' };
+  if (litros &lt; 0) return { erro: 'consumo negativo' };
+  return { casa, litros };
+};
+const lidos = cru.map(ler);
+console.log('limpos:', lidos.filter((l) =&gt; !l.erro).map((l) =&gt; `${l.casa}=${l.litros} L`).join(', '));
+console.log('recusados:', lidos.filter((l) =&gt; l.erro).map((l) =&gt; l.erro).join(', '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>limpos: 1001=120 L, 1002=350 L
+recusados: consumo negativo, arquivo cortado, sem unidade conhecida</samp></pre>
+<p>O registro com &quot;consumo&quot; ficou de fora de propósito. Pode ser litro ou metro cúbico, e chutar aqui erra por mil. Ele vai para uma pasta de recusados, com o motivo, até alguém perguntar ao fabricante.</p>
+<h3 id="passo-a-passo-por-ordem-na-area-compartilhada">Passo a passo: pôr ordem na área compartilhada</h3>
+<ol>
+<li>Crie as três áreas: cru, limpo e pronto.</li>
+<li>Combine o nome: assunto, data no formato ano-mês-dia e origem.</li>
+<li>Escreva a ficha de cada conjunto: o que é, unidade, dono, de onde vem, até quando guardar.</li>
+<li>Proíba mudar o cru. Correção gera um arquivo novo no limpo.</li>
+<li>Particione pela pergunta mais comum, quase sempre a data.</li>
+<li>Conte o que entrou, o que passou e o que foi recusado, todo dia.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Abra uma pasta compartilhada sua e escreva a ficha de um arquivo: o que é, unidade, dono e data.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Onde guardar, em que formato e o que fazer com o que não se entende.</p>
+<h3 id="exercicios-lago-ou-deposito">Lago ou depósito</h3>
+<h4 id="exercicios-1-o-relatorio-de-todo-mes">1. O relatório de todo mês</h4>
+<p><strong>Enunciado.</strong> O relatório mensal de cobrança deve sair do lago ou do depósito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Ele faz a mesma pergunta todo mês, com a mesma regra. Precisa de tabela limpa, com formato conferido ao gravar.</p>
+<p><strong>Resposta:</strong> <strong>do depósito</strong>, ou da área &quot;pronto&quot;. Assim o número de um mês se compara com o do outro.</p>
+</div></details>
+<h4 id="exercicios-2-os-audios-das-ligacoes">2. Os áudios das ligações</h4>
+<p><strong>Enunciado.</strong> Um pesquisador quer ouvir os áudios das reclamações de 2025. Onde ele deve procurar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O áudio cru não cabe numa tabela, e ninguém previu essa pergunta quando os dados chegaram.</p>
+<p><strong>Resposta:</strong> <strong>no lago</strong>, que guarda o que chegou, como chegou.</p>
+</div></details>
+<h4 id="exercicios-3-a-limpeza-com-erro">3. A limpeza com erro</h4>
+<p><strong>Enunciado.</strong> Descobriu-se um erro na limpeza dos dados de março. O que fazer com a área limpa e com a área crua?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Corrija o programa e rode a limpeza de março outra vez, a partir do cru. Ele não foi mudado, e por isso serve de recomeço.</p>
+<p><strong>Resposta:</strong> <strong>refazer o limpo a partir do cru</strong>, sem mexer no cru.</p>
+</div></details>
+<h3 id="exercicios-linha-coluna-e-pasta">Linha, coluna e pasta</h3>
+<h4 id="exercicios-4-somar-uma-coluna-de-trinta">4. Somar uma coluna de trinta</h4>
+<p><strong>Enunciado.</strong> Para somar uma coluna de um arquivo com 30, que formato lê menos: por linha ou por coluna?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Por linha, os 30 valores de cada registro passam pelo caminho. Por coluna, o programa pula 29.</p>
+<p><strong>Resposta:</strong> <strong>por coluna</strong>, porque lê só a que interessa.</p>
+</div></details>
+<h4 id="exercicios-5-gravar-assim-que-chega">5. Gravar assim que chega</h4>
+<p><strong>Enunciado.</strong> As leituras chegam uma por vez, e cada uma deve ser gravada na hora. Linha ou coluna?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Por linha, basta acrescentar no fim. Por coluna, seria preciso mexer em um pedaço de cada coluna.</p>
+<p><strong>Resposta:</strong> <strong>por linha</strong>. Muita gente recebe em linha e converte para coluna uma vez por dia.</p>
+</div></details>
+<h4 id="exercicios-6-a-data-no-nome-da-pasta">6. A data no nome da pasta</h4>
+<p><strong>Enunciado.</strong> Por que chamar a pasta de <code>2025-05-04</code>, e não de <code>04-05-2025</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O computador ordena os nomes letra por letra. Com o ano na frente, a ordem do nome é a ordem do tempo.</p>
+<p><strong>Resposta:</strong> <strong>porque a ordem alfabética vira ordem de data</strong>. E ninguém confunde 4 de maio com 5 de abril.</p>
+</div></details>
+<h4 id="exercicios-7-so-ok-e-falha">7. Só ok e falha</h4>
+<p><strong>Enunciado.</strong> A coluna &quot;estado&quot; só tem os valores &quot;ok&quot; e &quot;falha&quot;. Ela comprime bem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Se os iguais vêm em sequência, basta contar quantos são. Se vêm misturados, dois códigos curtos substituem as palavras.</p>
+<p><strong>Resposta:</strong> <strong>comprime bem nos dois casos</strong>, e melhor ainda com os iguais em sequência.</p>
+</div></details>
+<h3 id="exercicios-conferir-ao-ler">Conferir ao ler</h3>
+<h4 id="exercicios-8-quarenta-por-cento-de-recusados">8. Quarenta por cento de recusados</h4>
+<p><strong>Enunciado.</strong> Ontem, 1% das leituras foi recusado. Hoje, foram 40%. Qual é a primeira suspeita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Quarenta em cada cem medidores não quebram na mesma noite. Alguma coisa mudou para todos eles de uma vez.</p>
+<p><strong>Resposta:</strong> <strong>o formato de quem envia mudou</strong>. Olhe o motivo das recusas antes de mandar alguém à rua.</p>
+</div></details>
+<h4 id="exercicios-9-oitenta-de-que">9. Oitenta de quê?</h4>
+<p><strong>Enunciado.</strong> Um registro traz &quot;consumo: 80&quot;, sem dizer a unidade. Quem resolve a dúvida, e o que se faz até lá?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Oitenta metros cúbicos são 80 mil litros: trocar um pelo outro erra por mil. A média da casa dá uma pista, e não uma prova.</p>
+<p><strong>Resposta:</strong> <strong>quem envia o dado</strong>. Até a resposta, o registro fica entre os recusados, com o motivo.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-agua-engarrafada">1. Água engarrafada</h3>
+<p>James Dixon, que criou o nome &quot;lago de dados&quot;, explicou a ideia com água. A tabela pronta para um setor é como água engarrafada: limpa, embalada e fácil de beber. O lago é a água em estado mais natural, onde cada um vai mergulhar ou tirar uma amostra.</p>
+<p>A imagem ajuda a combinar o serviço: há quem precise da garrafa, e há quem precise do lago.</p>
+<p><strong>O que fazer:</strong> pergunte a cada pessoa que usa os dados qual das duas ela quer. Quem faz o relatório do mês quer a garrafa; não a mande ao lago.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Data_lake" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Data lake</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-arquivo-por-vez-ate-caber">2. Um arquivo por vez, até caber</h3>
+<p>O manual do pandas sugere um jeito de lidar com uma pasta grande demais: converter cada CSV em Parquet, um por vez. Se cada pedaço couber na memória, o total pode ser muito maior que ela. Funciona bem quando os pedaços não precisam conversar entre si.</p>
+<p><strong>O que fazer:</strong> pegue uma pasta de arquivos CSV e converta um deles. Compare o tamanho e o tempo de ler uma coluna só. Se valer a pena, repita para os outros, sem apagar os originais.</p>
+<p><strong>Fonte:</strong> <a href="https://pandas.pydata.org/docs/user_guide/scale.html" target="_blank" rel="noopener noreferrer">pandas, trabalhar com muitos dados<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-cadastro-da-associacao">3. O cadastro da associação</h3>
+<p><strong>Exemplo nosso:</strong> cada tesoureiro de uma associação deixou uma planilha com um formato. &quot;Pago&quot; aparece como <code>sim</code>, <code>S</code>, <code>x</code> e uma célula verde. Ninguém sabe quantos sócios estão em dia.</p>
+<p><strong>O que fazer:</strong> guarde as planilhas antigas como vieram, numa pasta que ninguém altera. Faça uma tabela nova, com uma coluna <code>pago</code> que só aceita sim ou não. Liste à parte o que não deu para entender, e pergunte.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Tópicos de Big Data em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/big-data-em-python/um-arquivo-em-pedacos"><span>Anterior:</span> Um arquivo em pedaços</a>
+          <a class="passar__depois" href="/disciplinas/big-data-em-python/so-quando-pedirem"><span>Próximo:</span> Só quando pedirem</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

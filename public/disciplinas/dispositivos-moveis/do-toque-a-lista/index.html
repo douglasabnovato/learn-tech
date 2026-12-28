@@ -1,0 +1,315 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do toque à lista | Programação para Dispositivos Móveis em Android | learnTECH</title>
+    <meta name="description" content="Listas compridas, telas empilhadas e um formulário que pede pouco." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/do-toque-a-lista" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Do toque à lista | Programação para Dispositivos Móveis em Android | learnTECH" />
+    <meta property="og:description" content="Listas compridas, telas empilhadas e um formulário que pede pouco." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/do-toque-a-lista" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/dispositivos-moveis">Programação para Dispositivos Móveis em Android</a></li>
+            <li><span aria-current="page">Do toque à lista</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação para Dispositivos Móveis em Android: capítulo 3 de 10</p>
+        <h1>Do toque à lista</h1>
+        <p class="faixa__resumo">Listas compridas, telas empilhadas e um formulário que pede pouco.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/do-toque-a-lista">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-so-o-que-esta-a-vista">A ideia central: só o que está à vista</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-janela-da-lista">Exemplo completo: a janela da lista</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-chave-de-cada-linha">A chave de cada linha</a></li>
+                  <li class="guia-sumario__n3"><a href="#telas-empilhadas">Telas empilhadas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-formulario-no-celular">O formulário no celular</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-da-lista-ao-detalhe">Passo a passo: da lista ao detalhe</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-janela-da-lista">A janela da lista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-no-topo">1. No topo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-rolou-6-430">2. Rolou 6.430</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-alturas-diferentes">3. Alturas diferentes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-chaves-e-telas">Chaves e telas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-posicao-como-chave">4. A posição como chave</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-depois-de-salvar">5. Depois de salvar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-iara-saiu-do-app">6. A Iara saiu do app</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-formulario">O formulário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-dois-passaros-e-meio">7. Dois pássaros e meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-sete-campos">8. Sete campos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-app-ja-conferiu">9. O app já conferiu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-branco-na-rolagem">1. O branco na rolagem</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-marca-que-some">2. A marca que some</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-trinta-itens-de-teste">3. Trinta itens de teste</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Trinta anos de cadernos da Dona Lina viraram 9.000 anotações. A lista do Téo desenhou todas de uma vez, e o celular levou onze segundos para abrir. Depois, a Iara, que organiza o grupo, tocou numa anotação, viu os detalhes, apertou &quot;voltar&quot; e saiu do aplicativo.</p>
+<p><strong>Para quem é.</strong> Quem já tem uma tela e agora precisa de formulário, várias telas e listas compridas. <strong>Para ir mais fundo:</strong> as listas e os campos no navegador, em <a href="/fundamentos-da-web/react-e-redux">React e Redux</a>; a conferência de um formulário, em <a href="/disciplinas/desenvolvimento-web-if/um-formulario-que-reage">Um formulário que reage</a>. Aqui fica o que muda no aparelho.</p>
+<h3 id="a-ideia-central-so-o-que-esta-a-vista">A ideia central: só o que está à vista</h3>
+<p>Uma tela de celular mostra uns dez itens. Desenhar 9.000 é trabalho jogado fora. A lista desenha uma <strong>janela</strong>: o que se vê, mais um pouco acima e abaixo. As telas também são assim: ficam <strong>empilhadas</strong>, e só a de cima aparece.</p>
+<h3 id="exemplo-completo-a-janela-da-lista">Exemplo completo: a janela da lista</h3>
+<p>Com linhas de altura fixa, saber o que está à vista é uma divisão:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function janela({ total, altura, tela, rolagem, folga = 3 }) {
+  const primeiro = Math.floor(rolagem / altura);
+  const ultimo = Math.ceil((rolagem + tela) / altura) - 1;
+  const de = Math.max(0, primeiro - folga), ate = Math.min(total - 1, ultimo + folga);
+  return { de, ate, desenha: Math.max(0, ate - de + 1) };
+}
+const lista = { total: 9000, altura: 64, tela: 640 };
+console.log('no topo :', janela({ ...lista, rolagem: 0 }));
+console.log('no meio :', janela({ ...lista, rolagem: 6400 }));
+console.log('no fim  :', janela({ ...lista, rolagem: 9000 * 64 - 640 }));
+console.log('vazia   :', janela({ ...lista, total: 0, rolagem: 0 }));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>no topo : { de: 0, ate: 12, desenha: 13 }
+no meio : { de: 97, ate: 112, desenha: 16 }
+no fim  : { de: 8987, ate: 8999, desenha: 13 }
+vazia   : { de: 0, ate: -1, desenha: 0 }</samp></pre>
+<p>Em vez de 9.000 linhas, 17 no máximo: 16 quando a rolagem cai no começo de uma linha, e 17 quando há uma cortada em cada ponta. No React Native, quem cuida da janela é a <code>FlatList</code>. A folga dela é bem maior que a nossa: por padrão, <a href="https://reactnative.dev/docs/virtualizedlist" target="_blank" rel="noopener noreferrer">até dez telas para cada lado<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<blockquote><p><strong>React Native não executado aqui.</strong> Faltam os <code>import</code>, como nos próximos capítulos.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;FlatList
+  data={anotacoes}
+  keyExtractor={(a) =&gt; a.id}
+  renderItem={({ item }) =&gt; &lt;Linha anotacao={item} /&gt;}
+  getItemLayout={(_, i) =&gt; ({ length: 64, offset: 64 * i, index: i })}
+  ListEmptyComponent={&lt;Text&gt;Nenhuma anotação ainda.&lt;/Text&gt;}
+/&gt;</code></pre></div>
+<p>O <a href="https://reactnative.dev/docs/flatlist" target="_blank" rel="noopener noreferrer">manual avisa<span class="sr-only"> (abre em nova aba)</span></a> de três efeitos. Rolando depressa, pode aparecer um pedaço em branco por um instante. O que uma linha guardava <strong>dentro dela</strong> se perde quando ela sai da janela; por isso o &quot;marcado&quot; de cada item mora nos dados. Se ele morar fora da lista, passe-o também em <code>extraData</code>, ou a linha pode não se redesenhar. E o <code>getItemLayout</code> é opcional: serve quando a altura é fixa e poupa a medição.</p>
+<h3 id="a-chave-de-cada-linha">A chave de cada linha</h3>
+<p>O <code>keyExtractor</code> diz quem é quem. Use um código que pertença ao item, e não a posição na lista. Se a chave é a posição, uma anotação nova no topo empurra todas, e a marca da linha 0 passa para outra:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const marcadas = { porPosicao: new Set([0]), porId: new Set(['a7']) };
+let anotacoes = [{ id: 'a7', ave: 'tucano' }, { id: 'a3', ave: 'sabiá' }];
+const ver = () =&gt; ({
+  posicao: anotacoes.filter((_, i) =&gt; marcadas.porPosicao.has(i)).map((a) =&gt; a.ave),
+  id: anotacoes.filter((a) =&gt; marcadas.porId.has(a.id)).map((a) =&gt; a.ave),
+});
+console.log('antes :', ver());
+anotacoes = [{ id: 'a9', ave: 'garça' }, ...anotacoes];
+console.log('depois:', ver());</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>antes : { posicao: [ 'tucano' ], id: [ 'tucano' ] }
+depois: { posicao: [ 'garça' ], id: [ 'tucano' ] }</samp></pre>
+<p>Quem marcou o tucano passou a ver a garça marcada.</p>
+<h3 id="telas-empilhadas">Telas empilhadas</h3>
+<p>Abrir os detalhes <strong>põe</strong> uma tela em cima. Voltar <strong>tira</strong>. O botão de voltar do Android tira a de cima; se só resta uma, sai do aplicativo. O defeito da Iara era este: o Téo <strong>trocava</strong> a tela, em vez de empilhar, e não havia nada embaixo.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Telas empilhadas: Ação, Pilha" tabindex="0"><table>
+<thead><tr><th scope="col">Ação</th><th scope="col">Pilha</th></tr></thead>
+<tbody>
+<tr><td>abre o app</td><td>lista</td></tr>
+<tr><td>toca numa anotação</td><td>lista, detalhe</td></tr>
+<tr><td>toca em &quot;editar&quot;</td><td>lista, detalhe, edição</td></tr>
+<tr><td>salva</td><td>lista, detalhe</td></tr>
+</tbody></table></div>
+<p>Uma exceção: depois de <strong>entrar com a senha</strong>, troque a tela. Ninguém quer voltar para a senha.</p>
+<p>Há também as <strong>abas</strong>, para lugares do mesmo nível. Cada aba tem a sua pilha. E toda tela que faz sentido sozinha merece um endereço, para que um aviso ou um link possa abri-la direto.</p>
+<h3 id="o-formulario-no-celular">O formulário no celular</h3>
+<p>Digitar no celular custa caro. Quatro cuidados:</p>
+<ul>
+<li><strong>Peça menos.</strong> A data e a hora já se sabem. A espécie se escolhe numa lista com as mais vistas em cima.</li>
+<li><strong>Teclado certo.</strong> Para número, abra o de números.</li>
+<li><strong>O teclado cobre metade da tela.</strong> O campo e o botão precisam continuar à vista.</li>
+<li><strong>Erro ao lado do campo</strong>, em palavras, e sem apagar o que foi digitado.</li>
+</ul>
+<p>Conferir na tela ajuda a pessoa. Não protege o servidor, que confere tudo de novo: <a href="/disciplinas/desenvolvimento-de-software-seguro/tudo-que-entra-passa-pela-mesa">Tudo que entra passa pela mesa</a>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function conferir({ especie, quantos }) {
+  const erros = {};
+  if (!especie?.trim()) erros.especie = 'escolha a espécie';
+  const n = Number(quantos);
+  if (!/^\d+$/.test(String(quantos).trim())) erros.quantos = 'use só números, como 3';
+  else if (n &lt; 1 || n &gt; 500) erros.quantos = 'entre 1 e 500';
+  return erros;
+}
+for (const f of [{ especie: 'sabiá', quantos: '3' }, { especie: ' ', quantos: 'três' }, { especie: 'garça', quantos: '0' }])
+  console.log(f, '→', conferir(f));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ especie: 'sabiá', quantos: '3' } → {}
+{ especie: ' ', quantos: 'três' } → { especie: 'escolha a espécie', quantos: 'use só números, como 3' }
+{ especie: 'garça', quantos: '0' } → { quantos: 'entre 1 e 500' }</samp></pre>
+<h3 id="passo-a-passo-da-lista-ao-detalhe">Passo a passo: da lista ao detalhe</h3>
+<ol>
+<li>Gere dados falsos na quantidade verdadeira.</li>
+<li>Use a lista que desenha por janela.</li>
+<li>Dê a cada item um código próprio.</li>
+<li>Guarde marcações nos dados, e não na linha.</li>
+<li>Desenhe a pilha no papel. O que acontece ao voltar de cada tela?</li>
+<li>Corte campos do formulário até doer.</li>
+<li>Teste com o teclado aberto.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Abra um app, entre três telas para dentro e volte. Desenhe a pilha que você acha que ele usa.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Desenhar só o que está à vista, empilhar telas e pedir pouco no formulário.</p>
+<h3 id="exercicios-a-janela-da-lista">A janela da lista</h3>
+<h4 id="exercicios-1-no-topo">1. No topo</h4>
+<p><strong>Enunciado.</strong> As linhas têm 64 de altura, e a tela, 640. No topo da lista, quantas linhas são desenhadas com folga de 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Cabem 640 ÷ 64 = 10. A folga só existe para baixo, porque não há nada acima.</p>
+<p><strong>Resposta:</strong> <strong>13 linhas</strong>: as 10 à vista e as 3 de baixo.</p>
+</div></details>
+<h4 id="exercicios-2-rolou-6-430">2. Rolou 6.430</h4>
+<p><strong>Enunciado.</strong> Com linhas de 64 e tela de 640, a lista rolou 6.430. Quantas linhas aparecem, sem contar a folga?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 6.430 ÷ 64 dá 100 e sobra um pedaço. A linha de cima está cortada, e a de baixo também.</p>
+<p><strong>Resposta:</strong> <strong>11 linhas</strong>, e não 10. São duas cortadas e nove inteiras.</p>
+</div></details>
+<h4 id="exercicios-3-alturas-diferentes">3. Alturas diferentes</h4>
+<p><strong>Enunciado.</strong> Algumas anotações têm uma linha de texto, e outras, cinco. A divisão pela altura ainda serve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A conta supõe que todas as linhas têm a mesma altura.</p>
+<p><strong>Resposta:</strong> <strong>não serve</strong>. É preciso medir cada uma. A <code>FlatList</code> faz isso quando você não passa o <code>getItemLayout</code>.</p>
+</div></details>
+<h3 id="exercicios-chaves-e-telas">Chaves e telas</h3>
+<h4 id="exercicios-4-a-posicao-como-chave">4. A posição como chave</h4>
+<p><strong>Enunciado.</strong> Usar a posição do item como chave é sempre um erro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O defeito aparece quando algo entra, sai ou troca de lugar: a marca passa para outro item.</p>
+<p><strong>Resposta:</strong> <strong>numa lista que nunca muda, não dá defeito</strong>. Como as listas costumam mudar, use um código do próprio item.</p>
+</div></details>
+<h4 id="exercicios-5-depois-de-salvar">5. Depois de salvar</h4>
+<p><strong>Enunciado.</strong> A pilha de telas é lista, detalhe, edição. A pessoa salva. Para que tela ela volta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Ela acabou de mudar um dado e quer ver se ficou certo.</p>
+<p><strong>Resposta:</strong> <strong>para o detalhe, com o dado novo</strong>. Ir direto para a lista esconde o que ela fez.</p>
+</div></details>
+<h4 id="exercicios-6-a-iara-saiu-do-app">6. A Iara saiu do app</h4>
+<p><strong>Enunciado.</strong> A Iara abre uma anotação, aperta “voltar” e sai do aplicativo. O que o programa fez de errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O “voltar” tira a tela de cima. Se não havia nada embaixo, o app fecha.</p>
+<p><strong>Resposta:</strong> <strong>trocou a tela em vez de empilhar</strong>. A lista precisava continuar embaixo do detalhe.</p>
+</div></details>
+<h3 id="exercicios-o-formulario">O formulário</h3>
+<h4 id="exercicios-7-dois-passaros-e-meio">7. Dois pássaros e meio</h4>
+<p><strong>Enunciado.</strong> O campo de quantidade recebe “2.5”. O que o app deve responder?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Só valem números inteiros, e a mensagem precisa ajudar.</p>
+<p><strong>Resposta:</strong> <strong>recusar, com um exemplo</strong>: “use só números, como 3”. E sem apagar o que a pessoa digitou.</p>
+</div></details>
+<h4 id="exercicios-8-sete-campos">8. Sete campos</h4>
+<p><strong>Enunciado.</strong> O formulário pede data, hora, lugar, espécie, quantidade, clima e observação. O que cortar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Veja o que o aparelho já sabe e o que vale para a saída inteira.</p>
+<p><strong>Resposta:</strong> <strong>data e hora saem do aparelho; lugar e clima se dizem uma vez por saída</strong>. Ficam espécie, quantidade e a observação, opcional.</p>
+</div></details>
+<h4 id="exercicios-9-o-app-ja-conferiu">9. O app já conferiu</h4>
+<p><strong>Enunciado.</strong> O app confere todos os campos antes de enviar. O servidor pode confiar e gravar direto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O pedido pode vir de outro programa, ou de uma versão antiga do app.</p>
+<p><strong>Resposta:</strong> <strong>não pode: ele confere tudo de novo</strong>. A conferência da tela serve para ajudar a pessoa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-branco-na-rolagem">1. O branco na rolagem</h3>
+<p>O manual do React Native avisa: a pessoa pode rolar mais depressa do que a lista desenha, e ver um pedaço em branco. Uma folga maior reduz o branco e gasta mais memória. Uma menor faz o contrário.</p>
+<p><strong>O que fazer:</strong> meça no aparelho mais fraco que as pessoas usam, e só então mexa na folga.</p>
+<p><strong>Fonte:</strong> <a href="https://reactnative.dev/docs/optimizing-flatlist-configuration" target="_blank" rel="noopener noreferrer">React Native, ajustes da FlatList<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-marca-que-some">2. A marca que some</h3>
+<p>Segundo o manual, o que a linha guarda dentro dela se perde quando ela sai da área desenhada. Por isso ele pede que o dado more no item ou num lugar fora da lista.</p>
+<p><strong>O que fazer:</strong> marque um item, role até longe e volte. Se a marca sumiu, ela mora no lugar errado. Se mora fora da lista, passe-a também em <code>extraData</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://reactnative.dev/docs/flatlist" target="_blank" rel="noopener noreferrer">React Native, FlatList<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-trinta-itens-de-teste">3. Trinta itens de teste</h3>
+<p><strong>Exemplo nosso:</strong> a tela de clientes voa na mesa da equipe, com 30 nomes inventados. Na distribuidora, com 5.000, ela trava. Ninguém tinha testado com a quantidade de verdade.</p>
+<p><strong>O que fazer:</strong> gere dados falsos na quantidade real antes de mostrar a primeira versão.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Programação para Dispositivos Móveis em Android do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/dispositivos-moveis/a-primeira-tela"><span>Anterior:</span> A primeira tela</a>
+          <a class="passar__depois" href="/disciplinas/dispositivos-moveis/o-telefone-tocou-no-meio"><span>Próximo:</span> O telefone tocou no meio</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { PageTopBanner } from "./../../components/pageTop/PageTopBanner";
 import { PiBookOpenTextFill } from "react-icons/pi";
 import { FiClock } from "react-icons/fi";
@@ -7,9 +8,39 @@ import { usePrograma, API_URL } from "../../services/conteudo";
 import { NotFound } from "./../error/not-found";
 import { ConteudoIndisponivel } from "../../components/common/ConteudoIndisponivel";
 import { Seo } from "../../components/common/Seo";
+import { tirarCasca } from "../../components/common/casca";
 import { JsonLd } from "../../components/common/JsonLd";
 import { programaJsonLd } from "../../services/dadosEstruturados";
 import { GaleriaFotos } from "../../components/common/GaleriaFotos";
+
+/* O título, os dados e a capa: também vão prontos no HTML (casca), por isso são um componente à parte. */
+export const TopoDoPrograma = ({ program }) => (
+  <div className="space-y-8">
+    <div className="space-y-3 md:space-y-2">
+      <h2 className="text-xl md:text-2xl font-bold text-neutral-800">{program.title}</h2>
+      <div className="w-full flex items-center gap-x-5 gap-y-2 px-1 flex-wrap">
+        <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
+          <FiClock size={16} className="text-neutral-500" />
+          {program.duration}
+        </p>
+        <div className="w-1 h-1 rounded-full bg-neutral-400"></div>
+        <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
+          <PiBookOpenTextFill size={16} className="text-neutral-500" />
+          {program.category}
+        </p>
+        <div className="w-1 h-1 rounded-full bg-neutral-400"></div>
+        <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
+          <PiBookOpenTextFill size={16} className="text-neutral-500" />
+          {program.lessons}
+          <span className="ml-2 inline-flex items-center bg-sky-100 text-sky-800 text-xs font-medium px-2 py-0.5 rounded-full">
+            {program.level}
+          </span>
+        </p>
+      </div>
+    </div>
+    <img src={program.image} alt={program.title} className="w-full object-cover aspect-[16/10] rounded-xl" />
+  </div>
+);
 
 export const Detail = () => {
   const { category, id } = useParams();
@@ -17,6 +48,11 @@ export const Detail = () => {
   // Veio de /programs com busca ou filtro: o link "Programas" devolve o mesmo recorte.
   const voltarPara = typeof state?.voltarPara === "string" && state.voltarPara.startsWith("/programs") ? state.voltarPara : "/programs";
   const programId = Number(id);
+
+  /* A casca desta página (scripts/cascas-das-paginas.mjs) sai antes da 1ª pintura do conteúdo de verdade. */
+  useLayoutEffect(() => {
+    tirarCasca();
+  }, []);
 
   const { programa: program, carregando, indisponivel, tentarDeNovo } = usePrograma(programId);
 
@@ -58,32 +94,7 @@ export const Detail = () => {
         <div className="w-full grid md:grid-cols-5 grid-cols-1 md:gap-16 gap-10 grid-flow-row-dense items-start">
           {/* Left (title, image, other) */}
           <div className="w-full md:col-span-3 col-span-5 space-y-12">
-            {/* title, image */}
-            <div className="space-y-8">
-              <div className="space-y-3 md:space-y-2">
-                <h2 className="text-xl md:text-2xl font-bold text-neutral-800">{program.title}</h2>
-                <div className="w-full flex items-center gap-x-5 gap-y-2 px-1 flex-wrap">
-                  <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
-                    <FiClock size={16} className="text-neutral-500" />
-                    {program.duration}
-                  </p>
-                  <div className="w-1 h-1 rounded-full bg-neutral-400"></div>
-                  <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
-                    <PiBookOpenTextFill size={16} className="text-neutral-500" />
-                    {program.category}
-                  </p>
-                  <div className="w-1 h-1 rounded-full bg-neutral-400"></div>
-                  <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
-                    <PiBookOpenTextFill size={16} className="text-neutral-500" />
-                    {program.lessons}
-                    <span className="ml-2 inline-flex items-center bg-sky-100 text-sky-800 text-xs font-medium px-2 py-0.5 rounded-full">
-                      {program.level}
-                    </span>
-                  </p>
-                </div>
-              </div>
-              <img src={program.image} alt={program.title} className="w-full object-cover aspect-[16/10] rounded-xl" />
-            </div>
+            <TopoDoPrograma program={program} />
             <GaleriaFotos fotos={program.galeria} titulo="Bastidores do programa" />
             {/* course overview contents */}
 

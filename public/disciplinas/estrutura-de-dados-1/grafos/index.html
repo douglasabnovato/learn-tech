@@ -1,0 +1,611 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grafos | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Coisas e ligações: guardar em matriz ou em listas, e percorrer sem dar voltas." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/grafos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Grafos | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Coisas e ligações: guardar em matriz ou em listas, e percorrer sem dar voltas." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/grafos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Grafos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 10 de 11</p>
+        <h1>Grafos</h1>
+        <p class="faixa__resumo">Coisas e ligações: guardar em matriz ou em listas, e percorrer sem dar voltas.</p>
+        <p class="faixa__meta"><span>21 min de leitura</span> <span>19 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/grafos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#definicao">Definição</a></li>
+                  <li class="guia-sumario__n3"><a href="#representacao-de-grafos">Representação de grafos</a></li>
+                  <li class="guia-sumario__n3"><a href="#percursos-em-grafos">Percursos em grafos</a></li>
+                  <li class="guia-sumario__n3"><a href="#e-quando-as-arestas-tem-peso">E quando as arestas têm peso?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-representar">Representar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-existe-um-grafo-assim">1. Existe um grafo assim?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quantas-arestas-cabem">2. Quantas arestas cabem?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-virar-as-setas">3. Virar as setas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-partir-de-quantas-arestas-a-matriz-ganha">4. A partir de quantas arestas a matriz ganha?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-de-quantos-jeitos-em-dois-passos">5. De quantos jeitos, em dois passos?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-um-vertice-vai-embora">6. Um vértice vai embora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quem-ainda-nao-se-conhece">7. Quem ainda não se conhece?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-percorrer">Percorrer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-esta-ordem-pode-sair">8. Esta ordem pode sair?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-fila-ou-pilha">9. Fila ou pilha?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-quanta-memoria-a-busca-usa">10. Quanta memória a busca usa?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-melhor-lugar-para-a-farmacia">11. O melhor lugar para a farmácia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-sem-a-marca">12. Sem a marca</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar">Usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-a-ligacao-que-nao-pode-cair">13. A ligação que não pode cair</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-quantas-ruas-faltam">14. Quantas ruas faltam?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-o-prazo-mais-curto">15. O prazo mais curto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-o-quebra-cabeca-sem-saida">16. O quebra-cabeça sem saída</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-17-provas-sem-choque">17. Provas sem choque</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-com-pesos">Com pesos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-18-o-caminho-mais-leve">18. O caminho mais leve</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-19-somar-para-tirar-o-negativo">19. Somar para tirar o negativo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-historico-do-git">1. O histórico do Git</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-em-que-ordem-fazer-em-python">2. Em que ordem fazer, em Python</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-caminho-mais-rapido-no-mapa">3. O caminho mais rápido no mapa</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um grafo guarda <strong>coisas</strong> e as <strong>ligações</strong> entre elas: cidades e estradas, pessoas e amizades.</li>
+<li>Diferente da árvore, ele não tem raiz e pode ter <strong>ciclos</strong>. Por isso, toda busca precisa <strong>marcar</strong> por onde passou.</li>
+<li>Há duas formas principais de guardar: matriz e listas de adjacência.</li>
+<li>Com uma <strong>fila</strong>, a busca vai aos mais próximos primeiro. Com uma <strong>pilha</strong>, vai fundo e volta.</li>
+</ul>
+<h3 id="definicao">Definição</h3>
+<p>Um grafo G = (V, A) tem um conjunto de <strong>vértices</strong> e um de <strong>arestas</strong>. Cada aresta liga dois vértices.</p>
+<p>O <strong>grafo G</strong> será o exemplo do capítulo. Ele tem 7 vértices e 6 arestas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>0 – 1    0 – 2    1 – 3    2 – 3    2 – 4    3 – 5        6 (sozinho)</code></pre></div>
+<p>A cena &quot;Em largura&quot;, da <a href="/laboratorio/grafos">demonstração</a>, mostra o desenho.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Definição: Palavra, Significado, Em G" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">Significado</th><th scope="col">Em G</th></tr></thead>
+<tbody>
+<tr><td><strong>Vizinho</strong> ou adjacente</td><td>ligado por uma aresta</td><td>os vizinhos do 2 são 0, 3 e 4</td></tr>
+<tr><td><strong>Grau</strong></td><td>quantas arestas tocam o vértice</td><td>o 2 tem grau 3</td></tr>
+<tr><td><strong>Isolado</strong></td><td>grau zero</td><td>o 6</td></tr>
+<tr><td><strong>Caminho</strong></td><td>sequência de vértices, cada um vizinho do anterior</td><td>0, 1, 3, 5</td></tr>
+<tr><td><strong>Ciclo</strong></td><td>caminho que volta ao começo sem repetir aresta</td><td>0, 1, 3, 2, 0</td></tr>
+</tbody></table></div>
+<p>O desenho não faz parte do grafo. Mover os vértices no papel não muda nada.</p>
+<h4 id="tipos-de-grafo">Tipos de grafo</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Tipos de grafo: Tipo, Diferença, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Diferença</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Não orientado</strong></td><td>a ligação vale nos dois sentidos</td><td>amizade</td></tr>
+<tr><td><strong>Orientado</strong></td><td>cada aresta é uma seta</td><td>rua de mão única</td></tr>
+<tr><td><strong>Ponderado</strong></td><td>cada aresta tem um peso</td><td>distância entre cidades</td></tr>
+<tr><td><strong>Bipartido</strong></td><td>os vértices se dividem em dois grupos, sem aresta dentro de um grupo</td><td>pessoas e vagas</td></tr>
+</tbody></table></div>
+<p>No grafo orientado há dois graus: o de <strong>saída</strong> e o de <strong>entrada</strong>. O grau é a soma dos dois.</p>
+<h3 id="representacao-de-grafos">Representação de grafos</h3>
+<h4 id="matriz-de-adjacencia">Matriz de adjacência</h4>
+<p>Uma tabela n × n. A casa [u][v] vale 1 se existe a aresta de u para v.</p>
+<ul>
+<li>Sem orientação, a matriz é <strong>simétrica</strong>, e a diagonal é toda 0.</li>
+<li>Com pesos, a casa guarda o peso. Falta escolher um valor que signifique &quot;não há aresta&quot;.</li>
+</ul>
+<h4 id="listas-de-adjacencia">Listas de adjacência</h4>
+<p>Para cada vértice, a lista dos vizinhos. Em G:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Listas de adjacência: Vértice, Lista" tabindex="0"><table>
+<thead><tr><th scope="col">Vértice</th><th scope="col">Lista</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1, 2</td></tr>
+<tr><td>1</td><td>0, 3</td></tr>
+<tr><td>2</td><td>0, 3, 4</td></tr>
+<tr><td>3</td><td>1, 2, 5</td></tr>
+<tr><td>4</td><td>2</td></tr>
+<tr><td>5</td><td>3</td></tr>
+<tr><td>6</td><td>vazia</td></tr>
+</tbody></table></div>
+<p>Sem orientação, cada aresta aparece em duas listas.</p>
+<h4 id="matriz-de-incidencia">Matriz de incidência</h4>
+<p>Uma linha por vértice e uma <strong>coluna por aresta</strong>. A casa vale 1 se o vértice é uma ponta da aresta. Cada coluna tem exatamente dois 1. Ela é menos usada, porque costuma ocupar mais espaço.</p>
+<h4 id="qual-escolher">Qual escolher</h4>
+<p>Com n vértices e m arestas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual escolher: Matriz, Listas" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Matriz</th><th scope="col">Listas</th></tr></thead>
+<tbody>
+<tr><th scope="row">Memória</th><td>O(n²)</td><td>O(n + m)</td></tr>
+<tr><th scope="row">Existe a aresta (u, v)?</th><td>O(1)</td><td>O(grau de u)</td></tr>
+<tr><th scope="row">Percorrer os vizinhos de u</th><td>O(n)</td><td>O(grau de u)</td></tr>
+<tr><th scope="row">Percorrer o grafo inteiro</th><td>O(n²)</td><td>O(n + m)</td></tr>
+</tbody></table></div>
+<p>Se há poucas arestas para tantos vértices, use listas. É o caso mais comum. Se quase todos se ligam a quase todos, ou se a pergunta &quot;existe esta aresta?&quot; se repete muito, use a matriz.</p>
+<h3 id="percursos-em-grafos">Percursos em grafos</h3>
+<h4 id="percurso-em-largura">Percurso em largura</h4>
+<p>Usa uma <strong>fila</strong>, como o percurso em largura das árvores. A novidade é a <strong>marca</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>fila.push(s);  visto[s] = true;
+while (!fila.empty()) {
+    int u = fila.front();  fila.pop();
+    for (int v : g.vizinhos(u)) {
+        if (!visto[v]) { visto[v] = true;  fila.push(v); }
+    }
+}</code></pre></div>
+<p>A partir do 0, em G: 0, 1, 2, 3, 4, 5.</p>
+<p><strong>Quando marcar?</strong> Ao <strong>entrar</strong> na fila. Se a marca só vier na saída, o mesmo vértice entra mais de uma vez: é a cena &quot;Erro: marcar só ao sair da fila&quot;, da <a href="/laboratorio/grafos">demonstração</a>.</p>
+<p><strong>O bônus:</strong> os vértices saem em ordem de distância. Por isso, a busca em largura acha o caminho com o <strong>menor número de arestas</strong>.</p>
+<h4 id="percurso-em-profundidade">Percurso em profundidade</h4>
+<p>Visita um vértice, passa para o primeiro vizinho novo e só volta quando não há mais para onde ir. A recursão faz o papel da <strong>pilha</strong>.</p>
+<p>A partir do 0, em G: 0, 1, 3, 2, 4, 5.</p>
+<p>Ele não serve para o menor caminho, mas é bom para achar ciclos.</p>
+<h4 id="o-que-vale-para-os-dois">O que vale para os dois</h4>
+<ul>
+<li>Custam O(n + m) com listas e O(n²) com matriz.</li>
+<li>Só alcançam quem está ligado ao começo. O 6 fica de fora. Para visitar todos, comece de novo em cada vértice que sobrar.</li>
+<li>A ordem depende da ordem dos vizinhos nas listas. Listas diferentes podem dar percursos diferentes, e todos estão certos.</li>
+</ul>
+<h3 id="e-quando-as-arestas-tem-peso">E quando as arestas têm peso?</h3>
+<p>O caminho com menos arestas pode não ser o mais curto em quilômetros. O <strong>grafo P</strong> tem 5 cidades, e o peso é a distância entre elas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>0 – 1: 4     0 – 2: 1
+1 – 2: 2     1 – 3: 5
+2 – 3: 8     3 – 4: 3</code></pre></div>
+<p>De 0 a 1, o caminho direto tem uma aresta e 4 quilômetros. Passando pelo 2, são duas arestas e só 3 quilômetros. A busca em largura escolheria o primeiro.</p>
+<h4 id="o-algoritmo-de-dijkstra">O algoritmo de Dijkstra</h4>
+<p>Ele serve para pesos que <strong>não são negativos</strong>. Cada vértice guarda a menor distância conhecida até agora. No começo, é 0 para a partida e infinito para os outros. Repita:</p>
+<ol>
+<li>entre os que ainda não estão prontos, tire o de <strong>menor distância</strong>: ele está pronto;</li>
+<li>para cada vizinho dele, veja se passar por aqui encurta o caminho. Se encurtar, anote a distância nova e de onde ela veio.</li>
+</ol>
+<p>A partir do 0, em P:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O algoritmo de Dijkstra: Sai, 0, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><th scope="col">Sai</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><td>começo</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td>0</td><td><strong>0</strong></td><td>4</td><td>1</td><td>∞</td><td>∞</td></tr>
+<tr><td>2</td><td>0</td><td>3</td><td><strong>1</strong></td><td>9</td><td>∞</td></tr>
+<tr><td>1</td><td>0</td><td><strong>3</strong></td><td>1</td><td>8</td><td>∞</td></tr>
+<tr><td>3</td><td>0</td><td>3</td><td>1</td><td><strong>8</strong></td><td>11</td></tr>
+<tr><td>4</td><td>0</td><td>3</td><td>1</td><td>8</td><td><strong>11</strong></td></tr>
+</tbody></table></div>
+<p>O 1 começou com 4 e baixou para 3. O 3 começou com 9 e baixou para 8. Uma distância só é definitiva quando o vértice <strong>sai</strong>.</p>
+<p>Para achar o caminho, volte por quem deu a última melhora: 4 veio do 3, que veio do 1, que veio do 2, que veio do 0. O caminho é 0, 2, 1, 3, 4.</p>
+<h4 id="por-que-quem-sai-esta-pronto">Por que quem sai está pronto?</h4>
+<p>Qualquer outro caminho até ele teria de passar por um vértice que ainda não saiu. Esse vértice já está mais longe, ou à mesma distância, e o resto do caminho só pode <strong>somar</strong>.</p>
+<p>Com um peso negativo, o resto poderia diminuir a conta, e a garantia acaba. Para esse caso há outros algoritmos, como o de Bellman-Ford.</p>
+<h4 id="em-c">Em C++</h4>
+<p>Para tirar sempre o mais próximo, troque a fila da busca em largura por uma <strong>heap</strong> de mínimo, a do <a href="/disciplinas/estrutura-de-dados-1/heaps">capítulo 9</a>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>fila.push({0, s});                              // distância e vértice
+while (!fila.empty()) {
+    auto [d, u] = fila.top();
+    fila.pop();
+    if (d &gt; dist[u]) continue;                  // anotação velha
+    for (const Aresta&amp; a : g.vizinhos(u)) {
+        if (d + a.peso &lt; dist[a.para]) {
+            dist[a.para] = d + a.peso;
+            anterior[a.para] = u;
+            fila.push({dist[a.para], a.para});
+        }
+    }
+}</code></pre></div>
+<p><strong>A anotação velha:</strong> quando a distância melhora, a antiga continua na heap. Em vez de procurá-la, o programa a ignora quando ela sai.</p>
+<p><strong>Quanto custa?</strong> Cada aresta põe no máximo uma anotação na heap por sentido. São O((n + m) log n) passos com listas e heap.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Um grafo não orientado tem 10 arestas. Quanto dá a soma de todos os graus?</li>
+<li>Uma árvore é um grafo? O que ela não pode ter?</li>
+<li>Num grafo orientado, dá para ir de u até v. Dá sempre para voltar?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>20. Cada aresta tem duas pontas e conta 1 para cada uma.</li>
+<li>Sim, sem ciclos e em um pedaço só.</li>
+<li>Não. Basta uma seta de u para v e nenhuma no sentido contrário.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Dois grafos aparecem em vários exercícios:</p>
+<ul>
+<li><strong>G</strong>, não orientado, com vértices de 0 a 6: 0–1, 0–2, 1–3, 2–3, 2–4, 3–5.</li>
+<li><strong>H</strong>, orientado, com vértices de 0 a 4: 0→2, 1→2, 1→3, 2→4, 3→4.</li>
+</ul>
+<h3 id="exercicios-representar">Representar</h3>
+<h4 id="exercicios-1-existe-um-grafo-assim">1. Existe um grafo assim?</h4>
+<p><strong>Enunciado.</strong> Um grafo não orientado tem 4 vértices, sem laço nem aresta repetida. Os graus podem ser estes? (a) 3, 3, 2, 1; (b) 4, 2, 1, 1; (c) 3, 3, 1, 1; (d) 2, 2, 2, 2.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a) Não.</strong> A soma é 9. Cada aresta conta duas vezes, então a soma precisa ser par.</li>
+<li><strong>(b) Não.</strong> A soma é 8, mas um vértice só tem 3 outros para se ligar. O grau 4 não cabe.</li>
+<li><strong>(c) Não.</strong> A soma é 8, e nenhum grau passa de 3. Mas quem tem grau 3 se liga a <strong>todos</strong>. Com dois assim, os outros dois já teriam grau 2.</li>
+<li><strong>(d) Sim.</strong> É o quadrado: 0–1, 1–2, 2–3, 3–0.</li>
+</ul>
+<p><strong>A lição.</strong> Soma par é necessária, e não basta.</p>
+</div></details>
+<h4 id="exercicios-2-quantas-arestas-cabem">2. Quantas arestas cabem?</h4>
+<p><strong>Enunciado.</strong> Um grafo tem 6 vértices, sem aresta repetida. Qual é o maior número de arestas sem orientação? E com orientação, com e sem laços? Quantos grafos não orientados diferentes existem com os vértices 0, 1, 2 e 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Sem orientação:</strong> cada um dos 6 se liga a 5, e cada aresta foi contada duas vezes: 6 · 5 / 2 = <strong>15</strong>.</li>
+<li><strong>Com orientação, sem laços:</strong> a ida e a volta são setas diferentes: 6 · 5 = <strong>30</strong>.</li>
+<li><strong>Com laços:</strong> mais uma seta por vértice: <strong>36</strong>, todas as casas da matriz.</li>
+<li><strong>Quantos grafos?</strong> Com 4 vértices cabem 6 arestas. Cada uma está ou não está: 2⁶ = <strong>64</strong>.</li>
+</ol>
+<p><strong>Cresce depressa.</strong> Com 7 vértices, já são 2²¹, mais de 2 milhões de grafos. Testar todos só serve para grafos muito pequenos.</p>
+</div></details>
+<h4 id="exercicios-3-virar-as-setas">3. Virar as setas</h4>
+<p><strong>Enunciado.</strong> Faça o grafo H ao contrário: cada seta u→v vira v→u. Quanto custa, com listas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Comece com listas vazias. Para cada vizinho v na lista de u, ponha u na lista de v.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Virar as setas: Vértice, Lista em H, Lista no grafo virado" tabindex="0"><table>
+<thead><tr><th scope="col">Vértice</th><th scope="col">Lista em H</th><th scope="col">Lista no grafo virado</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>2</td><td>vazia</td></tr>
+<tr><td>1</td><td>2, 3</td><td>vazia</td></tr>
+<tr><td>2</td><td>4</td><td>0, 1</td></tr>
+<tr><td>3</td><td>4</td><td>1</td></tr>
+<tr><td>4</td><td>vazia</td><td>2, 3</td></tr>
+</tbody></table></div>
+<p><strong>Custo:</strong> O(n + m), uma passada só.</p>
+<p><strong>Para que serve?</strong> Em H, saber quem chega ao 4 exigiria uma busca a partir de cada vértice. No grafo virado, basta <strong>uma</strong>, a partir do 4: ela alcança 2, 3, 0 e 1.</p>
+</div></details>
+<h4 id="exercicios-4-a-partir-de-quantas-arestas-a-matriz-ganha">4. A partir de quantas arestas a matriz ganha?</h4>
+<p><strong>Enunciado.</strong> Um grafo não orientado tem 1.000 vértices. A matriz gasta 1 byte por casa. As listas gastam 24 bytes por vértice, para o começo da lista, e 4 bytes por vizinho guardado. Com quantas arestas as duas ocupam o mesmo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Matriz:</strong> 1.000 · 1.000 = 1.000.000 de bytes, com qualquer número de arestas.</li>
+<li><strong>Listas:</strong> 24.000 dos começos, mais 8 por aresta, porque ela entra em duas listas.</li>
+<li><strong>Igualando:</strong> 24.000 + 8m = 1.000.000, e m = <strong>122.000</strong>.</li>
+</ol>
+<p>Cabem no máximo 499.500 arestas. O empate acontece com cerca de <strong>24%</strong> delas.</p>
+<p><strong>Como ler o resultado.</strong> Uma rede em que cada pessoa tem 50 amigos tem 25.000 arestas, e as listas ocupam 224.000 bytes: menos de um quarto da matriz. Só um grafo bem cheio pede a matriz por economia de memória.</p>
+</div></details>
+<h4 id="exercicios-5-de-quantos-jeitos-em-dois-passos">5. De quantos jeitos, em dois passos?</h4>
+<p><strong>Enunciado.</strong> Em G, de quantas maneiras dá para ir de um vértice a outro com exatamente duas arestas? Use a matriz de adjacência.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Para ir de u a v em dois passos, é preciso um vértice do meio, k, vizinho dos dois. Conte os k em que as casas [u][k] e [k][v] valem 1:</p>
+<p>caminhos(u, v) = soma, para cada k, de [u][k] · [k][v]</p>
+<ul>
+<li><strong>Do 0 ao 3:</strong> pelo 1 e pelo 2. São <strong>2</strong>.</li>
+<li><strong>Do 0 ao 4:</strong> só pelo 2. É <strong>1</strong>.</li>
+<li><strong>Do 0 ao 5:</strong> nenhum vértice é vizinho dos dois. São <strong>0</strong>.</li>
+<li><strong>Do 2 ao 2:</strong> ir a um vizinho e voltar. São <strong>3</strong>, o grau dele.</li>
+</ul>
+<p><strong>Você já conhece essa conta:</strong> é a matriz multiplicada por ela mesma. A diagonal do resultado mostra os graus.</p>
+<p><strong>Custo:</strong> O(n) para um par, e O(n³) para todos.</p>
+</div></details>
+<h4 id="exercicios-6-um-vertice-vai-embora">6. Um vértice vai embora</h4>
+<p><strong>Enunciado.</strong> Tire o vértice 3 de G. Quantas arestas somem? Em quantos pedaços o grafo fica? O que muda na matriz e nas listas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Somem as arestas que tocam o 3: 1–3, 2–3 e 3–5. São <strong>3</strong>, o grau dele.</li>
+<li>Ficam 0–1, 0–2 e 2–4.</li>
+<li>Os pedaços são {0, 1, 2, 4}, {5} e {6}: <strong>3</strong>. O 5 só se ligava ao resto pelo 3.</li>
+</ol>
+<p><strong>Na matriz,</strong> saem uma linha e uma coluna, e tudo o que vem depois anda uma casa: O(n²).</p>
+<p><strong>Nas listas,</strong> sai a lista do 3, e ele precisa ser procurado na lista de cada vizinho.</p>
+<p><strong>O cuidado com os números.</strong> Se o 4 virar 3, o 5 virar 4 e o 6 virar 5, <strong>todas</strong> as listas precisam ser corrigidas. Uma saída comum é manter os números e marcar o 3 como fora de uso.</p>
+</div></details>
+<h4 id="exercicios-7-quem-ainda-nao-se-conhece">7. Quem ainda não se conhece?</h4>
+<p><strong>Enunciado.</strong> G mostra quem se conhece numa turma de 7 pessoas. Monte o grafo de quem <strong>não</strong> se conhece. Quantas arestas ele tem? Qual é o grau de cada pessoa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Uma aresta existe no grafo novo quando não existe em G.</p>
+<ol>
+<li>Com 7 pessoas, cabem 7 · 6 / 2 = 21 pares. G tem 6. Sobram <strong>15</strong>.</li>
+<li>Cada pessoa tem 6 outras. O grau novo é 6 menos o grau em G:</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Quem ainda não se conhece?: Pessoa, 0, 1, 2, 3, 4, 5, 6" tabindex="0"><table>
+<thead><tr><th scope="col">Pessoa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+<tbody>
+<tr><td>Em G</td><td>2</td><td>2</td><td>3</td><td>3</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>No grafo novo</td><td>4</td><td>4</td><td>3</td><td>3</td><td>5</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<p>A soma da última linha é 30, o dobro de 15.</p>
+<p><strong>Na matriz,</strong> troque cada 0 por 1 e cada 1 por 0, <strong>menos na diagonal</strong>: ninguém deixa de conhecer a si mesmo.</p>
+<p><strong>Atenção à representação.</strong> Se G tem poucas arestas, este tem muitas. A melhor forma de guardar pode ser outra.</p>
+</div></details>
+<h3 id="exercicios-percorrer">Percorrer</h3>
+<h4 id="exercicios-8-esta-ordem-pode-sair">8. Esta ordem pode sair?</h4>
+<p><strong>Enunciado.</strong> Uma busca em largura em G começa no 2. A ordem dos vizinhos nas listas pode ser qualquer uma. Quais destas visitas são possíveis? (a) 2, 4, 0, 3, 5, 1; (b) 2, 3, 4, 0, 5, 1; (c) 2, 0, 1, 3, 4, 5.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Separe os vértices pela distância até o 2:</p>
+<ul>
+<li>distância 1: 0, 3 e 4;</li>
+<li>distância 2: 1 e 5.</li>
+</ul>
+<ul>
+<li><strong>(c) Não.</strong> O 1, a distância 2, saiu antes do 3 e do 4, a distância 1.</li>
+<li><strong>(a) Não.</strong> As distâncias estão certas. Mas o 0 saiu antes do 3, e só ele traz o 1 para a fila antes de o 3 trazer o 5. O 1 teria de sair antes do 5.</li>
+<li><strong>(b) Sim.</strong> O 3 sai primeiro e traz o 5 e o 1, nessa ordem, se a lista dele estiver assim. O 0 não traz ninguém novo.</li>
+</ul>
+<p><strong>A lição.</strong> Sair por distância é necessário. Também é preciso respeitar <strong>quem chamou quem</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-fila-ou-pilha">9. Fila ou pilha?</h4>
+<p><strong>Enunciado.</strong> Estas visitas a G começam no 0, com os vizinhos em qualquer ordem. Diga se cada uma é em largura, em profundidade ou nenhuma das duas: (a) 0, 2, 4, 3, 1, 5; (b) 0, 2, 1, 4, 3, 5; (c) 0, 1, 2, 5, 3, 4.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a) Em profundidade.</strong> Do 2, a busca vai ao 4, que não tem saída. Ela volta ao 2, segue para o 3, dele para o 1, volta e vai ao 5. Não é em largura: o 1 é vizinho do 0 e saiu depois do 4.</li>
+<li><strong>(b) Em largura.</strong> Primeiro os vizinhos do 0, que são 2 e 1. Depois os do 2, que são 4 e 3. Por fim, o 5. Não é em profundidade: o 1 não é vizinho do 2, e o 2 ainda tinha para onde ir.</li>
+<li><strong>(c) Nenhuma.</strong> O 5 só se liga ao 3, e o 3 ainda não tinha saído.</li>
+</ul>
+<p><strong>Como começar a análise?</strong> Olhe se cada vértice novo tem algum vizinho já visitado. Se não tem, a visita é impossível.</p>
+</div></details>
+<h4 id="exercicios-10-quanta-memoria-a-busca-usa">10. Quanta memória a busca usa?</h4>
+<p><strong>Enunciado.</strong> Compare dois grafos de 9 vértices. Na <strong>estrela</strong>, o 0 se liga a todos os outros. Na <strong>linha</strong>, cada um se liga ao seguinte: 0–1, 1–2, até 7–8. A partir do 0, quantos vértices a fila chega a ter? E quantas chamadas ficam abertas na busca em profundidade?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Quanta memória a busca usa?: Grafo, Maior fila, em largura, Chamadas abertas, em profundidade" tabindex="0"><table>
+<thead><tr><th scope="col">Grafo</th><th scope="col">Maior fila, em largura</th><th scope="col">Chamadas abertas, em profundidade</th></tr></thead>
+<tbody>
+<tr><td>estrela</td><td>8</td><td>2</td></tr>
+<tr><td>linha</td><td>1</td><td>9</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Na estrela,</strong> o 0 põe os 8 na fila de uma vez. Na profundidade, cada visita vai a uma ponta e volta.</li>
+<li><strong>Na linha,</strong> a fila só tem o próximo. Na profundidade, cada chamada espera a seguinte.</li>
+</ul>
+<p><strong>A lição.</strong> Nenhuma das duas gasta sempre menos. Num mapa comprido, a recursão pode estourar a pilha. Num grafo em que alguém tem milhões de vizinhos, a fila é que cresce.</p>
+</div></details>
+<h4 id="exercicios-11-o-melhor-lugar-para-a-farmacia">11. O melhor lugar para a farmácia</h4>
+<p><strong>Enunciado.</strong> Os vértices de 0 a 5 de G são bairros, e cada aresta é uma viagem de ônibus. Onde pôr uma farmácia para que o bairro mais distante fique o mais perto possível?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Faça uma busca em largura a partir de cada bairro e anote a <strong>maior</strong> distância:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. O melhor lugar para a farmácia: Bairro, Distâncias até 0, 1, 2, 3, 4, 5, Maior" tabindex="0"><table>
+<thead><tr><th scope="col">Bairro</th><th scope="col">Distâncias até 0, 1, 2, 3, 4, 5</th><th scope="col">Maior</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0, 1, 1, 2, 2, 3</td><td>3</td></tr>
+<tr><td>1</td><td>1, 0, 2, 1, 3, 2</td><td>3</td></tr>
+<tr><td>2</td><td>1, 2, 0, 1, 1, 2</td><td><strong>2</strong></td></tr>
+<tr><td>3</td><td>2, 1, 1, 0, 2, 1</td><td><strong>2</strong></td></tr>
+<tr><td>4</td><td>2, 3, 1, 2, 0, 3</td><td>3</td></tr>
+<tr><td>5</td><td>3, 2, 2, 1, 3, 0</td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> no <strong>2</strong> ou no <strong>3</strong>. Ninguém precisa de mais de duas viagens.</p>
+<p><strong>Desempate.</strong> Some as distâncias: as dos dois dão 7. Continua empatado, e a escolha depende de outra coisa, como o número de moradores.</p>
+<p><strong>Custo:</strong> n buscas, O(n(n + m)). A função <code>distancias</code> faz cada uma.</p>
+</div></details>
+<h4 id="exercicios-12-sem-a-marca">12. Sem a marca</h4>
+<p><strong>Enunciado.</strong> Alguém tirou o vetor <code>visto</code> da busca em largura. O que acontece (a) em H, a partir do 1; (b) num grafo não orientado com uma única aresta, 0–1, a partir do 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a)</strong> O 1 põe o 2 e o 3 na fila. O 2 põe o 4, e o 3 põe o 4 <strong>de novo</strong>. A saída é 1, 2, 3, 4, 4: cinco visitas para quatro vértices.</li>
+<li><strong>(b)</strong> O 0 põe o 1. O 1 põe o 0, que é vizinho dele. A busca vai e volta para sempre, sem nenhum ciclo no grafo.</li>
+</ul>
+<p><strong>No caso (a), é só um desperdício?</strong> É, e ele cresce depressa. Emende 10 losangos como esse, um no fim do outro. Em cada um, o número de visitas dobra, e o último vértice é visitado 2¹⁰ = <strong>1.024</strong> vezes.</p>
+<p><strong>A lição.</strong> Um teste numa árvore com setas para baixo passaria sem a marca. O teste bom tem dois caminhos para o mesmo lugar.</p>
+</div></details>
+<h3 id="exercicios-usar">Usar</h3>
+<h4 id="exercicios-13-a-ligacao-que-nao-pode-cair">13. A ligação que não pode cair</h4>
+<p><strong>Enunciado.</strong> Em G, quais arestas, se caírem, deixam alguém sem caminho que antes existia?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> G tem 2 pedaços: os vértices de 0 a 5, e o 6. Tire uma aresta de cada vez, conte os pedaços e ponha a aresta de volta.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 13. A ligação que não pode cair: Aresta, Pedaços sem ela, Faz falta?" tabindex="0"><table>
+<thead><tr><th scope="col">Aresta</th><th scope="col">Pedaços sem ela</th><th scope="col">Faz falta?</th></tr></thead>
+<tbody>
+<tr><td>0–1, 0–2, 1–3 ou 2–3</td><td>2</td><td>não: sobra o outro lado do ciclo 0, 1, 3, 2</td></tr>
+<tr><td>2–4</td><td>3</td><td><strong>sim</strong>: o 4 fica sozinho</td></tr>
+<tr><td>3–5</td><td>3</td><td><strong>sim</strong>: o 5 fica sozinho</td></tr>
+</tbody></table></div>
+<p><strong>O que as duas têm em comum?</strong> Nenhuma está num ciclo. Uma aresta de um ciclo sempre tem um desvio.</p>
+<p><strong>Custo:</strong> uma contagem de pedaços por aresta, O(m(n + m)). Existe um método com uma busca só, que não faz parte deste capítulo.</p>
+<p><strong>Resposta:</strong> 2–4 e 3–5. A função <code>componentes</code> faz cada contagem.</p>
+</div></details>
+<h4 id="exercicios-14-quantas-ruas-faltam">14. Quantas ruas faltam?</h4>
+<p><strong>Enunciado.</strong> Um parque tem 10 pontos e estas trilhas: 0–1, 1–2, 3–4, 5–6, 6–7 e 7–5. Quantas trilhas novas, no mínimo, ligam todos? Dá para aproveitar alguma que já existe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Os pedaços são {0, 1, 2}, {3, 4}, {5, 6, 7}, {8} e {9}. São <strong>5</strong>.</li>
+<li>Cada trilha nova junta no máximo dois pedaços. Para passar de 5 a 1, são <strong>4</strong>.</li>
+<li>O 5, o 6 e o 7 formam um ciclo. Uma dessas três trilhas pode ser fechada e refeita em outro lugar, sem separar ninguém.</li>
+</ol>
+<p><strong>Quantas sobram, em geral?</strong> Um pedaço com k pontos precisa de k − 1 trilhas. Somando todos, são n − p, com p pedaços. Aqui, 10 − 5 = 5. Existem 6 trilhas, e sobra <strong>1</strong>.</p>
+<p><strong>Resposta:</strong> 4 trilhas novas, ou 3 novas e 1 mudada de lugar.</p>
+</div></details>
+<h4 id="exercicios-15-o-prazo-mais-curto">15. O prazo mais curto</h4>
+<p><strong>Enunciado.</strong> Em H, a seta u→v diz que u termina antes de v começar. As tarefas de 0 a 4 levam 2, 3, 1, 4 e 2 dias. Com gente suficiente para fazer várias ao mesmo tempo, em quantos dias tudo fica pronto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> Siga uma ordem em que ninguém passa na frente de quem precisa. Cada tarefa começa quando a <strong>última</strong> das anteriores termina.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 15. O prazo mais curto: Tarefa, Espera por, Começa em, Dura, Termina em" tabindex="0"><table>
+<thead><tr><th scope="col">Tarefa</th><th scope="col">Espera por</th><th scope="col">Começa em</th><th scope="col">Dura</th><th scope="col">Termina em</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>ninguém</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>1</td><td>ninguém</td><td>0</td><td>3</td><td>3</td></tr>
+<tr><td>2</td><td>0 e 1</td><td>3</td><td>1</td><td>4</td></tr>
+<tr><td>3</td><td>1</td><td>3</td><td>4</td><td>7</td></tr>
+<tr><td>4</td><td>2 e 3</td><td>7</td><td>2</td><td><strong>9</strong></td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <strong>9</strong> dias. Uma pessoa sozinha levaria 2 + 3 + 1 + 4 + 2 = 12.</p>
+<p><strong>Onde vale a pena apressar?</strong> O prazo vem do caminho 1, 3, 4. Se a tarefa 2 durasse 4 dias, o prazo seria o mesmo. Se a 3 durasse 2, tudo terminaria em 7.</p>
+<p><strong>Custo:</strong> O(n + m), com a função <code>ordemTopologica</code>.</p>
+</div></details>
+<h4 id="exercicios-16-o-quebra-cabeca-sem-saida">16. O quebra-cabeça sem saída</h4>
+<p><strong>Enunciado.</strong> Três lâmpadas estão apagadas. O botão A muda a primeira e a segunda. O botão B muda a segunda e a terceira. Dá para acender as três?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resolução.</strong> Cada <strong>situação</strong> das lâmpadas é um vértice, e cada botão é uma aresta. Escreva 1 para acesa e 0 para apagada. São 2³ = 8 vértices.</p>
+<p>Busca em largura a partir de 000:</p>
+<ul>
+<li>000: o A leva a 110, e o B leva a 011;</li>
+<li>110: o A volta, e o B leva a 101;</li>
+<li>011: o A leva a 101, que já foi visto, e o B volta;</li>
+<li>101: não há ninguém novo.</li>
+</ul>
+<p>A busca alcança <strong>4</strong> situações: 000, 110, 011 e 101. A 111 não está entre elas.</p>
+<p><strong>Resposta:</strong> não dá.</p>
+<p><strong>Por quê?</strong> Cada botão muda duas lâmpadas de uma vez. O número de acesas começa em 0 e é sempre par, e três é ímpar.</p>
+<p><strong>A ideia que fica.</strong> O grafo não precisa estar desenhado em lugar nenhum. Basta saber, de cada situação, para onde dá para ir.</p>
+</div></details>
+<h4 id="exercicios-17-provas-sem-choque">17. Provas sem choque</h4>
+<p><strong>Enunciado.</strong> Cinco disciplinas, A, B, C, D e E, terão prova. Estes pares têm alunos em comum: A–B, A–C, B–C, C–D e D–E. Quantos horários são necessários, no mínimo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 17</span></summary><div>
+<p><strong>Resolução.</strong> Cada disciplina é um vértice, e cada par em conflito é uma aresta. Dois vizinhos não podem ter o mesmo horário.</p>
+<ol>
+<li>A, B e C são vizinhas entre si. Só elas já pedem <strong>3</strong> horários.</li>
+<li>Três bastam? Dê a cada disciplina o primeiro horário livre: A no 1, B no 2, C no 3. D é vizinha de C, e recebe o 1. E é vizinha de D, e recebe o 2.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 17. Provas sem choque: Horário, Provas" tabindex="0"><table>
+<thead><tr><th scope="col">Horário</th><th scope="col">Provas</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A e D</td></tr>
+<tr><td>2</td><td>B e E</td></tr>
+<tr><td>3</td><td>C</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <strong>3</strong> horários.</p>
+<p><strong>Cuidado.</strong> Dar o primeiro horário livre sempre produz uma tabela sem choque, mas pode gastar mais horários que o mínimo, conforme a ordem das disciplinas. Aqui, o passo 1 garante que 3 é o menor.</p>
+<p><strong>E com 2 horários?</strong> Só quando os vértices se dividem em dois lados, sem aresta dentro de um lado. O triângulo A, B, C impede. A função <code>ehBipartido</code> responde isso.</p>
+</div></details>
+<h3 id="exercicios-com-pesos">Com pesos</h3>
+<h4 id="exercicios-18-o-caminho-mais-leve">18. O caminho mais leve</h4>
+<p><strong>Enunciado.</strong> No grafo P do resumo, ache as distâncias a partir do 4, a ordem em que os vértices saem e o caminho até o 0. As arestas são 0 – 1 (4), 0 – 2 (1), 1 – 2 (2), 1 – 3 (5), 2 – 3 (8) e 3 – 4 (3).</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 18</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 18. O caminho mais leve: Sai, 0, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><th scope="col">Sai</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>∞</td><td>∞</td><td>∞</td><td>3</td><td><strong>0</strong></td></tr>
+<tr><td>3</td><td>∞</td><td>8</td><td>11</td><td><strong>3</strong></td><td>0</td></tr>
+<tr><td>1</td><td>12</td><td><strong>8</strong></td><td>10</td><td>3</td><td>0</td></tr>
+<tr><td>2</td><td>11</td><td>8</td><td><strong>10</strong></td><td>3</td><td>0</td></tr>
+<tr><td>0</td><td><strong>11</strong></td><td>8</td><td>10</td><td>3</td><td>0</td></tr>
+</tbody></table></div>
+<p>A ordem de saída é 4, 3, 1, 2, 0. O caminho é 4, 3, 1, 2, 0, com 3 + 5 + 2 + 1 = 11.</p>
+<p><strong>Confira:</strong> do 0 ao 4, no resumo, também deu 11. Sem orientação, a ida e a volta têm o mesmo peso.</p>
+<p><strong>Resposta:</strong> funções <code>distanciasComPeso</code> e <code>caminhoMaisLeve</code>.</p>
+</div></details>
+<h4 id="exercicios-19-somar-para-tirar-o-negativo">19. Somar para tirar o negativo</h4>
+<p><strong>Enunciado.</strong> Num grafo orientado, as setas são 0 → 1 (2), 0 → 2 (3) e 2 → 1 (−2). Alguém propõe somar 2 a todos os pesos, para não haver negativo, e usar Dijkstra. Funciona?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 19</span></summary><div>
+<p><strong>Resolução.</strong> Não. Compare os dois caminhos de 0 a 1:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 19. Somar para tirar o negativo: Caminho, Peso de verdade, Depois de somar 2" tabindex="0"><table>
+<thead><tr><th scope="col">Caminho</th><th scope="col">Peso de verdade</th><th scope="col">Depois de somar 2</th></tr></thead>
+<tbody>
+<tr><td>0, 1</td><td>2</td><td>4</td></tr>
+<tr><td>0, 2, 1</td><td>3 − 2 = <strong>1</strong></td><td>5 + 0 = 5</td></tr>
+</tbody></table></div>
+<p>O mais leve é o que passa pelo 2. Depois da soma, ganhou o direto.</p>
+<p><strong>Por quê?</strong> A soma entra uma vez <strong>por aresta</strong>. O caminho com mais arestas paga mais, e a comparação muda.</p>
+<p><strong>E usar Dijkstra direto?</strong> No algoritmo do resumo, o 1 sairia primeiro, com 2, e seria dado como pronto antes de o caminho pelo 2 aparecer. Com peso negativo, não conte com ele.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-historico-do-git">1. O histórico do Git</h3>
+<p>No Git, cada <em>commit</em> aponta para o anterior, que ele chama de <strong>pai</strong>. Quando duas linhas de trabalho se juntam, o <em>commit</em> tem dois pais. O resultado é um grafo <strong>orientado e sem ciclos</strong>: nenhum <em>commit</em> é antepassado de si mesmo.</p>
+<p>O glossário também fala em objetos <strong>alcançáveis</strong>: aqueles a que se chega seguindo as setas. É a pergunta que os nossos percursos respondem.</p>
+<p><strong>Fonte:</strong> <a href="https://git-scm.com/docs/gitglossary" target="_blank" rel="noopener noreferrer">Git, glossário<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-em-que-ordem-fazer-em-python">2. Em que ordem fazer, em Python</h3>
+<p>O módulo <code>graphlib</code> do Python recebe tarefas e as dependências de cada uma, e devolve uma ordem em que ninguém passa na frente de quem precisa. É a cena &quot;Em que ordem fazer as tarefas?&quot;, da <a href="/laboratorio/grafos">demonstração</a>.</p>
+<p>Se houver um ciclo, não existe ordem possível: o módulo avisa com um erro, que traz um dos ciclos encontrados.</p>
+<p>Ele também entrega aos poucos as tarefas que já estão <strong>livres</strong>. Assim, várias podem ser feitas ao mesmo tempo.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/graphlib.html" target="_blank" rel="noopener noreferrer">Python, graphlib<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-caminho-mais-rapido-no-mapa">3. O caminho mais rápido no mapa</h3>
+<p>O OSRM é um programa que calcula rotas sobre os dados do OpenStreetMap. Ele trabalha com um grafo de ruas em que cada trecho tem um <strong>peso</strong>, ligado ao tempo para atravessá-lo. A resposta é a rota mais <strong>rápida</strong>, e não a que tem menos trechos.</p>
+<p>Por isso, a nossa busca em largura não bastaria: ela conta arestas e ignora pesos.</p>
+<p><strong>Fontes:</strong> <a href="https://project-osrm.org/docs/v5.24.0/api/" target="_blank" rel="noopener noreferrer">OSRM, documentação da API<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://wiki.openstreetmap.org/wiki/Routing" target="_blank" rel="noopener noreferrer">OpenStreetMap, Routing<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/heaps"><span>Anterior:</span> Heaps</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao"><span>Próximo:</span> Introdução à ordenação</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

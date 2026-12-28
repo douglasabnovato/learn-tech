@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O telefone tocou no meio | Programação para Dispositivos Móveis em Android | learnTECH</title>
+    <meta name="description" content="O ciclo de vida do app, a cópia do texto e o que parar em segundo plano." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/o-telefone-tocou-no-meio" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O telefone tocou no meio | Programação para Dispositivos Móveis em Android | learnTECH" />
+    <meta property="og:description" content="O ciclo de vida do app, a cópia do texto e o que parar em segundo plano." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/o-telefone-tocou-no-meio" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/dispositivos-moveis">Programação para Dispositivos Móveis em Android</a></li>
+            <li><span aria-current="page">O telefone tocou no meio</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação para Dispositivos Móveis em Android: capítulo 4 de 10</p>
+        <h1>O telefone tocou no meio</h1>
+        <p class="faixa__resumo">O ciclo de vida do app, a cópia do texto e o que parar em segundo plano.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-telefone-tocou-no-meio">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-app-nao-decide-quando-termina">A ideia central: o app não decide quando termina</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-descricao-que-sobrevive">Exemplo completo: a descrição que sobrevive</a></li>
+                  <li class="guia-sumario__n3"><a href="#virar-o-celular-tambem-conta">Virar o celular também conta</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-parar-em-segundo-plano">O que parar em segundo plano</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-sobreviver-a-ligacao">Passo a passo: sobreviver à ligação</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-perder-e-guardar">Perder e guardar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-memoria-ou-aparelho">1. Memória ou aparelho?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-guardar-ao-fechar">2. Guardar ao fechar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-senha-na-copia">3. A senha na cópia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-voltar">Voltar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-apagou-antes">4. Apagou antes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-girou-sumiu">5. Girou, sumiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-tres-horas-depois">6. Três horas depois</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-testar-e-parar">Testar e parar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-pedindo-no-escuro">7. Pedindo no escuro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-minimizei-e-voltei">8. Minimizei e voltei</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-codigo-por-mensagem">9. O código por mensagem</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-video-que-espera">1. O vídeo que espera</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-uma-tela-do-sistema-ja-conta">2. Uma tela do sistema já conta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-cadastro-de-cinco-telas">3. O cadastro de cinco telas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A Dona Lina digitou por dez minutos a descrição de uma ave rara. O filho ligou. Ela atendeu, falou, abriu a câmera, voltou. A tela estava vazia. &quot;Ele esqueceu tudo&quot;, disse. O Téo jurou que não havia erro de conta. Não havia mesmo. O programa tinha <strong>morrido</strong>, outro igual nasceu no lugar, e ninguém tinha guardado o texto.</p>
+<p><strong>Para quem é.</strong> Quem faz telas em que alguém digita, grava ou espera. <strong>Para ir mais fundo:</strong> o estado e a sua tabela, em <a href="/disciplinas/dispositivos-moveis/a-primeira-tela">A primeira tela</a>; processos, em Sistemas Operacionais.</p>
+<h3 id="a-ideia-central-o-app-nao-decide-quando-termina">A ideia central: o app não decide quando termina</h3>
+<p>No computador, o programa fica aberto até alguém fechar. No celular, quem manda é o sistema. Ele tira o app da frente para uma ligação, congela para poupar bateria e <strong>encerra</strong> quando falta memória. Muitas vezes, sem avisar no fim.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o app não decide quando termina: Situação, O que está acontecendo, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">O que está acontecendo</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td><strong>ativo</strong></td><td>na frente, a pessoa usa</td><td>trabalhar</td></tr>
+<tr><td><strong>em segundo plano</strong></td><td>há outro app na frente, ou a tela inicial</td><td>guardar o que importa e parar o que gasta</td></tr>
+<tr><td><strong>encerrado</strong></td><td>não existe mais</td><td>nada: já é tarde</td></tr>
+</tbody></table></div>
+<p>A linha do meio é a <strong>última chance segura</strong>. Se você deixar para guardar &quot;ao fechar&quot;, um dia não vai guardar.</p>
+<h3 id="exemplo-completo-a-descricao-que-sobrevive">Exemplo completo: a descrição que sobrevive</h3>
+<p>O aparelho aqui é de mentira: ele muda de situação e, às vezes, mata o app.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const disco = new Map();                     // fica depois que o app morre
+function abrirApp() {
+  let digitado = disco.get('digitado') ?? '';   // memória: some com o app
+  return {
+    digitar(t) { digitado += t; },
+    aoMudar(situacao) { if (situacao !== 'active') disco.set('digitado', digitado); },
+    enviar(servidor) {
+      const texto = digitado;
+      if (!servidor(texto)) return 'sem resposta: a cópia fica';
+      digitado = ''; disco.delete('digitado');      // só depois de confirmado
+      return `enviado: ${texto}`;
+    },
+    ver: () =&gt; digitado || '(vazio)',
+  };
+}
+let app = abrirApp();
+app.digitar('peito laranja');
+app.aoMudar('background');                   // o telefone tocou
+app = abrirApp();                            // o sistema encerrou; a pessoa voltou
+console.log('depois da ligação:', app.ver());
+app.digitar(', bico curto');
+app = abrirApp();                            // morreu sem passar pelo segundo plano
+console.log('depois da queda  :', app.ver());
+app.digitar(', bico curto');
+app.aoMudar('background');
+console.log(app.enviar(() =&gt; false), '| sobrou:', app.ver());
+console.log(app.enviar(() =&gt; true), '| sobrou:', abrirApp().ver());</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>depois da ligação: peito laranja
+depois da queda  : peito laranja
+sem resposta: a cópia fica | sobrou: peito laranja, bico curto
+enviado: peito laranja, bico curto | sobrou: (vazio)</samp></pre>
+<p>Na ligação, nada se perdeu. Na queda, perdeu-se só o que veio <strong>depois</strong> da última gravação. Para diminuir essa perda, grave também enquanto a pessoa digita, com uma pausa curta: alguns instantes depois da última tecla.</p>
+<p>No React Native, quem avisa a mudança é o <a href="https://reactnative.dev/docs/appstate" target="_blank" rel="noopener noreferrer"><code>AppState</code><span class="sr-only"> (abre em nova aba)</span></a>:</p>
+<blockquote><p><strong>React Native não executado aqui.</strong></p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>useEffect(() =&gt; {
+  const escuta = AppState.addEventListener('change', (situacao) =&gt; {
+    if (situacao !== 'active') guardarTexto(texto);
+  });
+  return () =&gt; escuta.remove();
+}, [texto]);</code></pre></div>
+<p>O <code>return</code> importa. O efeito roda de novo a cada mudança do texto. Sem ele, cada letra deixaria mais um ouvinte, e na hora de sair todos gravariam, inclusive os que guardam o texto antigo.</p>
+<p>O iPhone tem ainda o <em>inactive</em>, um meio-termo durante a troca de aplicativos ou uma ligação que chega. No Android, abrir uma tela temporária do sistema já pode contar como segundo plano. Por isso a pergunta segura é &quot;<strong>não</strong> está ativo?&quot;.</p>
+<h3 id="virar-o-celular-tambem-conta">Virar o celular também conta</h3>
+<p>No Android nativo, girar o aparelho costuma <strong>destruir e recriar</strong> a tela, com outro tamanho. Quem guardou dados só na tela os perde. Há recursos próprios para isso, como o <code>ViewModel</code>, que sobrevive ao giro. Ele <strong>não</strong> sobrevive ao encerramento do app: são dois problemas, com duas soluções.</p>
+<h3 id="o-que-parar-em-segundo-plano">O que parar em segundo plano</h3>
+<ul>
+<li><strong>Vídeo e animação.</strong> Ninguém está vendo.</li>
+<li><strong>Pedido repetido ao servidor.</strong> Volte a pedir quando a pessoa voltar.</li>
+<li><strong>Câmera e microfone.</strong> Outro app pode precisar deles, e a pessoa tem o direito de saber que foram soltos.</li>
+<li><strong>GPS</strong>, a não ser que a tarefa seja gravar o caminho. Nesse caso, diga isso à pessoa e use o recurso próprio do sistema.</li>
+</ul>
+<p>E o que fazer <strong>ao voltar</strong>? Conferir se os dados envelheceram. &quot;Atualizado às 6h10&quot; é honesto. Uma lista velha sem data engana.</p>
+<h3 id="passo-a-passo-sobreviver-a-ligacao">Passo a passo: sobreviver à ligação</h3>
+<ol>
+<li>Para cada tela, pergunte: o que a pessoa perderia agora?</li>
+<li>Guarde ao sair da frente e, se for texto, durante a digitação.</li>
+<li>Ao abrir, procure o texto guardado <strong>antes</strong> de mostrar a tela vazia.</li>
+<li>Apague a cópia quando enviar, e só depois de confirmado.</li>
+<li>Liste o que roda sozinho. Pare tudo o que não precisa.</li>
+<li>Teste de propósito: mande o app para trás, encerre pelo sistema, abra.</li>
+<li>Teste também girando o aparelho.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escreva uma mensagem pela metade num app, feche-o pelo sistema e abra de novo. Ele lembrou?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>No celular, quem decide quando o programa termina é o sistema.</p>
+<h3 id="exercicios-perder-e-guardar">Perder e guardar</h3>
+<h4 id="exercicios-1-memoria-ou-aparelho">1. Memória ou aparelho?</h4>
+<p><strong>Enunciado.</strong> O texto digitado está só numa variável do programa. O sistema encerra o app para liberar memória. O que acontece com o texto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A variável mora na memória do app e some com ele.</p>
+<p><strong>Resposta:</strong> <strong>o texto se perde</strong>. Só fica o que foi gravado no aparelho.</p>
+</div></details>
+<h4 id="exercicios-2-guardar-ao-fechar">2. Guardar ao fechar</h4>
+<p><strong>Enunciado.</strong> O Téo guarda o texto só no momento em que o app é encerrado. Quando isso falha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Muitas vezes o encerramento não avisa. É assim quando falta memória, a bateria acaba ou o app quebra.</p>
+<p><strong>Resposta:</strong> <strong>nos piores momentos</strong>. Guarde ao sair da frente e, se for texto, também durante a digitação.</p>
+</div></details>
+<h4 id="exercicios-3-a-senha-na-copia">3. A senha na cópia</h4>
+<p><strong>Enunciado.</strong> A cópia automática de um cadastro guarda todos os campos, inclusive a senha. Está certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A cópia fica gravada no aparelho, e talvez por muito tempo.</p>
+<p><strong>Resposta:</strong> <strong>não: senha e número de cartão ficam de fora</strong>. Guarde o que faz falta e não faz mal.</p>
+</div></details>
+<h3 id="exercicios-voltar">Voltar</h3>
+<h4 id="exercicios-4-apagou-antes">4. Apagou antes</h4>
+<p><strong>Enunciado.</strong> O app envia o texto, apaga a cópia e só depois recebe um erro. Qual é o conserto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Entre apagar e receber a resposta, o texto não está em lugar nenhum.</p>
+<p><strong>Resposta:</strong> <strong>só apague quando o servidor confirmar</strong>. Se falhar, a cópia ainda está ali.</p>
+</div></details>
+<h4 id="exercicios-5-girou-sumiu">5. Girou, sumiu</h4>
+<p><strong>Enunciado.</strong> A pessoa gira o celular e o texto some. Se ela fecha e abre o app, o texto volta. O que falta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A cópia no aparelho funciona. O problema é a tela, que pode ser recriada ao girar.</p>
+<p><strong>Resposta:</strong> <strong>manter o texto quando a tela é recriada</strong>: guarde também nessa hora ou deixe o estado fora da tela.</p>
+</div></details>
+<h4 id="exercicios-6-tres-horas-depois">6. Três horas depois</h4>
+<p><strong>Enunciado.</strong> Ao voltar depois de três horas, o app mostra a lista antiga e, um segundo depois, a nova. É ruim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Mostrar logo é bom. Enganar é que não é.</p>
+<p><strong>Resposta:</strong> <strong>é bom, se disser a hora dos dados</strong>: “atualizado às 6h10”. E não troque o que está sob o dedo da pessoa.</p>
+</div></details>
+<h3 id="exercicios-testar-e-parar">Testar e parar</h3>
+<h4 id="exercicios-7-pedindo-no-escuro">7. Pedindo no escuro</h4>
+<p><strong>Enunciado.</strong> Com a tela apagada, o app continua pedindo novidades a cada 10 segundos. Dê dois prejuízos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ninguém está vendo o resultado. E o sistema pode congelar o app no meio.</p>
+<p><strong>Resposta:</strong> <strong>gasta bateria e dados, e os pedidos falham de um jeito difícil de entender</strong>. Pare ao sair da frente e retome ao voltar.</p>
+</div></details>
+<h4 id="exercicios-8-minimizei-e-voltei">8. Minimizei e voltei</h4>
+<p><strong>Enunciado.</strong> O colega diz: “minimizei, voltei, e estava tudo lá. Está pronto.” O que falta testar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Quem volta depressa quase sempre encontra o app vivo.</p>
+<p><strong>Resposta:</strong> <strong>o encerramento de verdade</strong>: mande para trás, encerre pelo sistema e abra de novo.</p>
+</div></details>
+<h4 id="exercicios-9-o-codigo-por-mensagem">9. O código por mensagem</h4>
+<p><strong>Enunciado.</strong> A tela pede o código que chegou por mensagem. A pessoa sai para ler, volta, e o cadastro recomeça. De quem é a falha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O próprio desenho manda a pessoa sair.</p>
+<p><strong>Resposta:</strong> <strong>do desenho, que não guardou onde ela estava</strong>. Quem obriga a sair precisa esperar a volta.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-video-que-espera">1. O vídeo que espera</h3>
+<p>O guia do Android dá o exemplo de um app de vídeo: quando a pessoa vai para outro app, ele pausa e encerra a conexão. Quando ela volta, ele reconecta e deixa continuar do mesmo ponto.</p>
+<p><strong>O que fazer:</strong> para cada tela, escreva duas listas: o que parar ao sair e o que retomar ao voltar.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.android.com/guide/components/activities/activity-lifecycle" target="_blank" rel="noopener noreferrer">Android, ciclo de vida da tela<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-uma-tela-do-sistema-ja-conta">2. Uma tela do sistema já conta</h3>
+<p>O manual do React Native avisa que, no Android, o app passa a “segundo plano” também quando abre por cima dele outra tela, até uma temporária do próprio sistema, como a que preenche senhas.</p>
+<p><strong>O que fazer:</strong> ao receber o aviso de segundo plano, guarde o texto, mas não apague o formulário nem tire a pessoa da tela.</p>
+<p><strong>Fonte:</strong> <a href="https://reactnative.dev/docs/appstate" target="_blank" rel="noopener noreferrer">React Native, AppState<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-cadastro-de-cinco-telas">3. O cadastro de cinco telas</h3>
+<p><strong>Exemplo nosso:</strong> a clínica tem um cadastro de cinco telas. A recepção percebe que muita gente para na terceira, a que pede o número do cartão do convênio. A pessoa vai buscar o cartão, e o app recomeça do zero.</p>
+<p><strong>O que fazer:</strong> ache a tela em que a pessoa precisa parar para buscar algo. Guarde ali o que já foi preenchido.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Programação para Dispositivos Móveis em Android do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/dispositivos-moveis/do-toque-a-lista"><span>Anterior:</span> Do toque à lista</a>
+          <a class="passar__depois" href="/disciplinas/dispositivos-moveis/sem-sinal-no-meio-da-mata"><span>Próximo:</span> Sem sinal no meio da mata</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

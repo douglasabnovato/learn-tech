@@ -1,0 +1,401 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Objetos no banco de dados | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Do objeto à linha da tabela e de volta, com comandos seguros e transações." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/objetos-no-banco-de-dados" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Objetos no banco de dados | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Do objeto à linha da tabela e de volta, com comandos seguros e transações." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/objetos-no-banco-de-dados" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Objetos no banco de dados</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 10 de 11</p>
+        <h1>Objetos no banco de dados</h1>
+        <p class="faixa__resumo">Do objeto à linha da tabela e de volta, com comandos seguros e transações.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/objetos-no-banco-de-dados">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-quatro-objetos-do-jdbc">Os quatro objetos do JDBC</a></li>
+                  <li class="guia-sumario__n3"><a href="#consultar">Consultar</a></li>
+                  <li class="guia-sumario__n3"><a href="#tudo-ou-nada">Tudo ou nada</a></li>
+                  <li class="guia-sumario__n3"><a href="#dao-o-sql-num-lugar-so">DAO: o SQL num lugar só</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-linha-para-objeto-e-de-volta">De linha para objeto, e de volta</a></li>
+                  <li class="guia-sumario__n3"><a href="#jpa">JPA</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consultar">Consultar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-faz-o-que">1. Quem faz o quê?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-ache-os-tres-erros">2. Ache os três erros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-que-a-consulta-devolve">3. O que a consulta devolve?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-nome-com-aspa">4. O nome com aspa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mudar-e-organizar">Mudar e organizar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quantas-mudaram">5. Quantas mudaram?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-vaga-que-apareceu-do-nada">6. A vaga que apareceu do nada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-onde-vai-cada-coisa">7. Onde vai cada coisa?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-contar-as-viagens">8. Contar as viagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mapear-objetos">Mapear objetos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-que-o-jpa-grava">9. O que o JPA grava?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-ser-o-mapeador">10. Ser o mapeador</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-um-record-como-entidade">11. Um record como entidade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-duas-pessoas-na-mesma-ficha">12. Duas pessoas na mesma ficha</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-campo-de-busca-que-entregava-a-tabela">1. O campo de busca que entregava a tabela</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-banco-que-foi-aposentado">2. O banco que foi aposentado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-segunda-gravacao-que-nao-apaga-a-primeira">3. A segunda gravação que não apaga a primeira</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>O <strong>JDBC</strong> é o contrato do Java para falar com qualquer banco relacional. Cada banco traz o seu <strong>driver</strong>.</li>
+<li>Você manda o SQL com <strong>lugares vazios</strong> e preenche os valores à parte.</li>
+<li>O <strong>DAO</strong> junta todo o SQL sobre um assunto numa classe só.</li>
+<li>O <strong>JPA</strong> escreve quase todo o SQL por você, a partir de marcas na classe. O banco continua lá.</li>
+</ul>
+<h3 id="os-quatro-objetos-do-jdbc">Os quatro objetos do JDBC</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os quatro objetos do JDBC: Objeto, Papel" tabindex="0"><table>
+<thead><tr><th scope="col">Objeto</th><th scope="col">Papel</th></tr></thead>
+<tbody>
+<tr><td><code>Connection</code></td><td>a conversa com o banco, e também a transação</td></tr>
+<tr><td><code>PreparedStatement</code></td><td>um comando SQL com lugares para os valores</td></tr>
+<tr><td><code>ResultSet</code></td><td>a resposta, lida linha por linha</td></tr>
+<tr><td><code>SQLException</code></td><td>o que vem quando algo falha</td></tr>
+</tbody></table></div>
+<p>Repare: os três primeiros são <strong>interfaces</strong>, do <a href="/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces">capítulo 4</a>. O seu programa conhece o contrato. Quem o cumpre é o driver, um <code>.jar</code> do fabricante do banco.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try (Connection conexao = DriverManager.getConnection(endereco, usuario, senha)) {
+    AlunoDao alunos = new AlunoDaoJdbc(conexao);
+    …
+}</code></pre></div>
+<ul>
+<li>O endereço diz qual banco: <code>jdbc:postgresql://localhost/escola</code>, por exemplo.</li>
+<li>O driver precisa estar junto do programa. O Java o acha sozinho. Código antigo tem uma linha <code>Class.forName(&quot;…&quot;)</code> para isso, e hoje ela costuma sobrar.</li>
+<li>A senha não vai no código. Ela vem de uma configuração que não é publicada.</li>
+</ul>
+<h3 id="consultar">Consultar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>try (PreparedStatement comando = conexao.prepareStatement(
+        &quot;SELECT matricula, nome, entrada FROM aluno WHERE matricula = ?&quot;)) {
+    comando.setString(1, matricula);
+    try (ResultSet linhas = comando.executeQuery()) {
+        while (linhas.next()) {
+            String nome = linhas.getString(&quot;nome&quot;);
+        }
+    }
+}</code></pre></div>
+<ul>
+<li>Os lugares são contados a partir de <strong>1</strong>.</li>
+<li>O <code>ResultSet</code> começa <strong>antes</strong> da primeira linha. O <code>next</code> anda e diz se havia mais uma.</li>
+<li>Uma coluna vazia no banco é <code>NULL</code>. O <code>getInt</code> devolve 0 nesse caso. Para separar o zero do vazio, pergunte <code>linhas.wasNull()</code> logo depois.</li>
+</ul>
+<p>Para mudar dados, use <code>executeUpdate</code>. Ele devolve <strong>quantas linhas</strong> mudaram. Zero não é erro: quer dizer que ninguém combinou com o <code>WHERE</code>.</p>
+<h4 id="nunca-cole-o-valor-no-comando">Nunca cole o valor no comando</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>&quot;… WHERE nome = '&quot; + nome + &quot;'&quot;   // errado</code></pre></div>
+<p>Se o nome vier com uma aspa, o texto vira SQL. É a <strong>injeção de SQL</strong>: uma busca por nome pode devolver a tabela inteira. Com <code>?</code>, o valor nunca é lido como comando. E um nome como D'Ávila deixa de quebrar o programa.</p>
+<p>O <code>?</code> só serve para valores. Se quem usa escolhe a coluna da ordenação, compare a escolha com uma lista sua de nomes permitidos.</p>
+<h3 id="tudo-ou-nada">Tudo ou nada</h3>
+<p>Por padrão, cada comando é confirmado sozinho, na hora. Quando duas mudanças só fazem sentido juntas, abra uma <strong>transação</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>conexao.setAutoCommit(false);
+try {
+    // várias mudanças
+    conexao.commit();
+} catch (SQLException | RuntimeException e) {
+    conexao.rollback();
+    throw e;
+}</code></pre></div>
+<ul>
+<li><code>commit</code> confirma todas. <code>rollback</code> desfaz todas.</li>
+<li>Não feche com algo pendente. A documentação avisa que o resultado depende do banco.</li>
+<li>Transação curta: não espere uma resposta de quem usa no meio dela.</li>
+</ul>
+<h3 id="dao-o-sql-num-lugar-so">DAO: o SQL num lugar só</h3>
+<p>DAO quer dizer objeto de acesso a dados. É uma interface com o que o programa pode pedir:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public interface AlunoDao {
+    void incluir(Aluno aluno);
+    Optional&lt;Aluno&gt; buscar(String matricula);
+    List&lt;Aluno&gt; listar();
+    boolean alterar(Aluno aluno);
+    boolean excluir(String matricula);
+}</code></pre></div>
+<p>O que se ganha:</p>
+<ul>
+<li>Mudou uma coluna? Um arquivo para mexer.</li>
+<li>O resto do programa não vê <code>ResultSet</code> nem <code>SQLException</code>. O DAO troca por uma exceção nossa, com a causa dentro.</li>
+<li>Nos testes, dá para usar outro que cumpra a mesma interface.</li>
+</ul>
+<h3 id="de-linha-para-objeto-e-de-volta">De linha para objeto, e de volta</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: De linha para objeto, e de volta: No banco, No programa" tabindex="0"><table>
+<thead><tr><th scope="col">No banco</th><th scope="col">No programa</th></tr></thead>
+<tbody>
+<tr><td>tabela</td><td>classe</td></tr>
+<tr><td>linha</td><td>objeto</td></tr>
+<tr><td>coluna</td><td>campo</td></tr>
+<tr><td>chave primária</td><td>o que diz que dois objetos são o mesmo aluno</td></tr>
+<tr><td>chave estrangeira</td><td>uma referência, ou uma lista</td></tr>
+</tbody></table></div>
+<p>As duas primeiras são fáceis. O resto dá trabalho: uma lista não cabe numa coluna, e herança não existe em tabela. Essa tradução se chama <strong>mapeamento objeto-relacional</strong>.</p>
+<p>O <code>Mapeador</code> do capítulo mostra o começo da ideia. Ele lê as marcas da classe e escreve o comando:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@Tabela(&quot;aluno&quot;)
+public record Aluno(@Chave String matricula, String nome, int entrada) { }
+
+new Mapeador&lt;&gt;(Aluno.class).buscar();
+// SELECT matricula, nome, entrada FROM aluno WHERE matricula = ?</code></pre></div>
+<h3 id="jpa">JPA</h3>
+<p>O JPA, hoje com o nome de Jakarta Persistence, é o contrato do Java para isso. Quem o cumpre é uma biblioteca, como o Hibernate ou o EclipseLink.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@Entity
+@Table(name = &quot;aluno&quot;)
+public class Aluno {
+    @Id
+    private String matricula;
+    private String nome;
+
+    protected Aluno() { }   // o JPA precisa deste
+    …
+}</code></pre></div>
+<p>A classe precisa de um construtor sem parâmetros. Por isso, e porque os campos vão mudar, um <code>record</code> não serve de entidade.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: JPA: Quero, Com o EntityManager" tabindex="0"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Com o <code>EntityManager</code></th></tr></thead>
+<tbody>
+<tr><td>incluir</td><td><code>em.persist(aluno)</code></td></tr>
+<tr><td>buscar pela chave</td><td><code>em.find(Aluno.class, &quot;A1&quot;)</code></td></tr>
+<tr><td>alterar</td><td>mude o objeto dentro da transação</td></tr>
+<tr><td>excluir</td><td><code>em.remove(aluno)</code></td></tr>
+<tr><td>perguntar</td><td><code>em.createQuery(&quot;select a from Aluno a where a.entrada = :ano&quot;, Aluno.class)</code></td></tr>
+</tbody></table></div>
+<p>A linha do <strong>alterar</strong> é a que mais surpreende. O <code>EntityManager</code> acompanha os objetos que entregou. Na confirmação, ele vê o que mudou e escreve o <code>UPDATE</code>.</p>
+<p>A pergunta usa os nomes das <strong>classes</strong> e dos <strong>campos</strong>, e não os da tabela. E <code>:ano</code> é o <code>?</code> com nome: a regra contra a injeção é a mesma.</p>
+<h4 id="o-cuidado-consultas-que-voce-nao-ve">O cuidado: consultas que você não vê</h4>
+<p>Uma turma tem uma lista de alunos. O JPA pode buscá-la só quando você tocar nela. Num laço por 100 turmas, isso vira 101 consultas. No seu computador, passa. Com o banco do outro lado da rede, a tela demora.</p>
+<p>Peça para ver o SQL que ele escreve enquanto desenvolve, e traga junto o que vai usar, com <code>join fetch</code>.</p>
+<h4 id="qual-usar">Qual usar?</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual usar?: Situação, Caminho" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Caminho</th></tr></thead>
+<tbody>
+<tr><td>poucas consultas, ou consultas difíceis</td><td>JDBC com DAO</td></tr>
+<tr><td>muitas telas de cadastro sobre muitas tabelas</td><td>JPA</td></tr>
+<tr><td>um relatório pesado num sistema com JPA</td><td>SQL direto, só nele</td></tr>
+</tbody></table></div>
+<p>Nos três, saber SQL continua sendo preciso.</p>
+<p>A <a href="/laboratorio/objetos-no-banco-de-dados">demonstração</a> mostra a consulta, a transação e os erros mais comuns.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que trocar de banco não obriga a reescrever o programa inteiro?</li>
+<li>O <code>executeUpdate</code> devolveu 0. O que aconteceu?</li>
+<li>Num sistema com JPA, alguém mudou o nome de um aluno e nunca chamou um método de gravar. O nome mudou no banco?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O programa usa as interfaces do JDBC, e o driver novo as cumpre. Ainda assim, confira o SQL: cada banco tem as suas diferenças.</li>
+<li>O comando rodou e nenhuma linha combinou com a condição.</li>
+<li>Mudou, se o objeto veio do <code>EntityManager</code> e a mudança foi dentro de uma transação confirmada.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-consultar">Consultar</h3>
+<h4 id="exercicios-1-quem-faz-o-que">1. Quem faz o quê?</h4>
+<p><strong>Enunciado.</strong> Diga qual objeto do JDBC cuida de cada tarefa: a) confirmar as mudanças b) guardar o valor do primeiro <code>?</code> c) dizer se ainda há linhas</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A transação é da conversa inteira, e não de um comando. O valor é do comando. As linhas são da resposta.</p>
+<p><strong>Resposta.</strong> a) <code>Connection</code>, com <code>commit</code> b) <code>PreparedStatement</code>, com <code>setString</code> ou outro <code>set</code> c) <code>ResultSet</code>, com <code>next</code></p>
+</div></details>
+<h4 id="exercicios-2-ache-os-tres-erros">2. Ache os três erros</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>PreparedStatement c = conexao.prepareStatement(&quot;SELECT nome FROM aluno WHERE entrada = ?&quot;);
+c.setInt(0, 2024);
+ResultSet r = c.executeQuery();
+System.out.println(r.getString(&quot;nome&quot;));</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Leio na ordem. O lugar do parâmetro começa em 1. Falta andar até a primeira linha. E nada é fechado.</p>
+<p><strong>Resposta.</strong> <code>c.setInt(1, 2024)</code>, um <code>while (r.next())</code> em volta da impressão, e os dois objetos num <code>try</code> com recurso.</p>
+</div></details>
+<h4 id="exercicios-3-o-que-a-consulta-devolve">3. O que a consulta devolve?</h4>
+<p><strong>Enunciado.</strong> A tabela tem Ana, Bia e Caio. O programa monta <code>&quot;SELECT matricula FROM aluno WHERE nome = '&quot; + nome + &quot;'&quot;</code>. Quantas linhas voltam com o nome <code>Ana</code>? E com <code>x' OR '1'='1</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Escrevo o comando que o banco recebe. No segundo caso: <code>WHERE nome = 'x' OR '1'='1'</code>. A segunda parte é verdadeira para qualquer linha.</p>
+<p><strong>Resposta.</strong> 1 e 3. Quem digitou não sabia nenhum nome e recebeu todos.</p>
+</div></details>
+<h4 id="exercicios-4-o-nome-com-aspa">4. O nome com aspa</h4>
+<p><strong>Enunciado.</strong> No mesmo programa, uma pessoa procura por D'Ávila. O que acontece? E com <code>WHERE nome = ?</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O banco recebe <code>nome = 'D'Ávila'</code>. O texto acaba no D, e sobra um pedaço que não é SQL.</p>
+<p><strong>Resposta.</strong> Um erro de sintaxe, sem que ninguém tenha tentado nada de errado. Com o parâmetro, a busca funciona: como não há esse nome, devolve zero linhas.</p>
+</div></details>
+<h3 id="exercicios-mudar-e-organizar">Mudar e organizar</h3>
+<h4 id="exercicios-5-quantas-mudaram">5. Quantas mudaram?</h4>
+<p><strong>Enunciado.</strong> Ana entrou em 2023, Bia e Caio em 2024. O que o <code>executeUpdate</code> devolve? a) <code>UPDATE aluno SET entrada = entrada + 1 WHERE entrada = 2024</code> b) depois, <code>DELETE FROM aluno WHERE entrada = 1990</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Ele conta as linhas que combinaram com o <code>WHERE</code>.</p>
+<p><strong>Resposta.</strong> 2 e 0. O segundo não é um erro para o banco. Se para o seu programa for, quem precisa conferir é você.</p>
+</div></details>
+<h4 id="exercicios-6-a-vaga-que-apareceu-do-nada">6. A vaga que apareceu do nada</h4>
+<p><strong>Enunciado.</strong> Um aluno sai da turma B e vai para a A. O programa soma uma vaga na B e tira uma da A. A turma A está com 0 vagas, e o banco recusa número negativo. Como ficam as vagas sem transação e com ela, se a B tinha 4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Sem transação, a primeira mudança já foi confirmada quando a segunda falha. Com ela, o <code>rollback</code> desfaz a primeira.</p>
+<p><strong>Resposta.</strong> Sem: A com 0 e B com 5, uma vaga que não existe. Com: A com 0 e B com 4, como antes.</p>
+</div></details>
+<h4 id="exercicios-7-onde-vai-cada-coisa">7. Onde vai cada coisa?</h4>
+<p><strong>Enunciado.</strong> Um sistema tem <code>TelaDeAlunos</code>, <code>AlunoDao</code> e <code>Aluno</code>. Em qual fica: a) o <code>SELECT</code> b) a regra de que o nome não pode ser vazio c) a mensagem &quot;Matrícula não encontrada&quot;</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Pergunto o que faria cada um mudar. O SQL muda com a tabela. A regra vale para qualquer aluno, venha de onde vier. A mensagem muda com a tela.</p>
+<p><strong>Resposta.</strong> a) em quem cumpre o <code>AlunoDao</code> b) em <code>Aluno</code>, no construtor c) na tela. O DAO devolve um <code>Optional</code> vazio, e a tela decide o que dizer.</p>
+</div></details>
+<h4 id="exercicios-8-contar-as-viagens">8. Contar as viagens</h4>
+<p><strong>Enunciado.</strong> São 100 turmas. O programa lista as turmas e, para cada uma, busca os alunos. Quantas consultas são feitas? Como fazer com uma? O que muda se uma turma não tem alunos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Uma para as turmas e mais uma por turma. Com uma junção, o banco devolve as duas coisas de uma vez. O <code>JOIN</code> comum deixaria de fora a turma vazia. O <code>LEFT JOIN</code> a mantém, com o aluno vazio.</p>
+<p><strong>Resposta.</strong> 101 consultas. Com <code>SELECT … FROM turma t LEFT JOIN aluno a ON a.turma = t.codigo</code>, uma só, e a turma vazia aparece.</p>
+</div></details>
+<h3 id="exercicios-mapear-objetos">Mapear objetos</h3>
+<h4 id="exercicios-9-o-que-o-jpa-grava">9. O que o JPA grava?</h4>
+<p><strong>Enunciado.</strong> O que acontece no banco, depois do <code>commit</code>?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>em.getTransaction().begin();
+Aluno a = em.find(Aluno.class, &quot;A1&quot;);
+Aluno b = new Aluno(&quot;A5&quot;, &quot;Eva&quot;);
+a.setNome(&quot;Ana Lima&quot;);
+b.setNome(&quot;Eva Reis&quot;);
+em.getTransaction().commit();</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O <code>a</code> veio do <code>EntityManager</code>, que o acompanha. O <code>b</code> nasceu de um <code>new</code>, e ninguém contou ao <code>EntityManager</code>.</p>
+<p><strong>Resposta.</strong> O nome de A1 muda. A Eva não entra: faltou <code>em.persist(b)</code>.</p>
+</div></details>
+<h4 id="exercicios-10-ser-o-mapeador">10. Ser o mapeador</h4>
+<p><strong>Enunciado.</strong> Escreva o <code>INSERT</code> e o <code>UPDATE</code> que o <code>Mapeador</code> faria para <code>@Tabela(&quot;livro&quot;) record Livro(@Chave String isbn, String titulo)</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O <code>INSERT</code> tem todos os campos, e um <code>?</code> para cada. O <code>UPDATE</code> troca os que não são chave e procura pela chave.</p>
+<p><strong>Resposta.</strong> <code>INSERT INTO livro (isbn, titulo) VALUES (?, ?)</code> e <code>UPDATE livro SET titulo = ? WHERE isbn = ?</code>.</p>
+</div></details>
+<h4 id="exercicios-11-um-record-como-entidade">11. Um record como entidade</h4>
+<p><strong>Enunciado.</strong> Alguém pôs <code>@Entity</code> num <code>record</code>, e a biblioteca recusou. Por quê? O <code>record</code> ainda serve para algo num sistema com JPA?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> A especificação pede um construtor sem parâmetros e diz que <code>record</code> não pode ser entidade. Os campos dele nunca mudam, e o JPA vive de ver campos mudarem.</p>
+<p><strong>Resposta.</strong> Use uma classe para a entidade. O <code>record</code> serve bem para o resultado de uma consulta que ninguém vai alterar, como uma linha de relatório.</p>
+</div></details>
+<h4 id="exercicios-12-duas-pessoas-na-mesma-ficha">12. Duas pessoas na mesma ficha</h4>
+<p><strong>Enunciado.</strong> Ana e Bia abrem o mesmo curso, com <code>versao</code> 7. Ana grava primeiro. Depois, Bia grava. O comando é <code>UPDATE curso SET nome = ?, versao = versao + 1 WHERE id = ? AND versao = ?</code>. O que o <code>executeUpdate</code> devolve para cada uma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Ana acha a versão 7, grava e deixa a 8. Bia ainda procura a 7, que não existe mais.</p>
+<p><strong>Resposta.</strong> 1 para Ana e 0 para Bia. O zero é o aviso: alguém mexeu antes. O programa mostra os dados novos a Bia, em vez de apagar em silêncio o que Ana fez.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-campo-de-busca-que-entregava-a-tabela">1. O campo de busca que entregava a tabela</h3>
+<p>A OWASP, uma fundação que cuida de segurança de programas, mantém um guia só sobre injeção de SQL. O exemplo errado é em Java e é o da nossa cena: o nome do cliente colado no comando. A primeira defesa da lista é a que você viu, a consulta com parâmetros.</p>
+<p>O guia lembra outro cuidado: a conta que o programa usa para entrar no banco deve poder só o necessário. Uma tela de consulta não precisa de permissão para apagar.</p>
+<p><strong>Fonte:</strong> OWASP, <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">SQL Injection Prevention Cheat Sheet<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-banco-que-foi-aposentado">2. O banco que foi aposentado</h3>
+<p>O Apache Derby é um banco pequeno, escrito em Java, usado em muito curso e em programas que levam o banco dentro. Em 10 de outubro de 2025, quem o mantinha decidiu encerrar o projeto. O site continua no ar, só para leitura, e não haverá versões novas.</p>
+<p>Quem tem um sistema com ele vai precisar trocar um dia. Se o SQL está num DAO, a troca passa por três pontos: o driver, o endereço da conexão e os comandos em que os dois bancos diferem. Se está espalhado pelas telas, passa pelo sistema inteiro.</p>
+<p><strong>Fonte:</strong> <a href="https://db.apache.org/derby/" target="_blank" rel="noopener noreferrer">Apache Derby<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-segunda-gravacao-que-nao-apaga-a-primeira">3. A segunda gravação que não apaga a primeira</h3>
+<p>O exercício 12 fez à mão o que o JPA traz pronto. Você marca um campo com <code>@Version</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@Version
+private int versao;</code></pre></div>
+<p>A biblioteca soma 1 a cada gravação e confere a versão antes. Se outra pessoa gravou no meio, ela lança <code>OptimisticLockException</code>, e a transação não vale. Ninguém fica com a ficha trancada enquanto pensa. Serve bem quando duas pessoas raramente mexem na mesma coisa.</p>
+<p><strong>Fonte:</strong> <a href="https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2" target="_blank" rel="noopener noreferrer">Jakarta Persistence 3.2<span class="sr-only"> (abre em nova aba)</span></a>, seções 3.5.1 e 3.5.2</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/threads"><span>Anterior:</span> Threads</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/dividir-o-trabalho-entre-os-objetos"><span>Próximo:</span> Dividir o trabalho entre os objetos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

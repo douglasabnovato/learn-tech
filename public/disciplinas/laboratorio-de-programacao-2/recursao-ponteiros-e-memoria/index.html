@@ -1,0 +1,448 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recursão, ponteiros e memória | Laboratório de Programação II | learnTECH</title>
+    <meta name="description" content="Recursão sobre um vetor sem copiar nada, três formas de trocar e um vetor que cresce durante a leitura." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/recursao-ponteiros-e-memoria" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Recursão, ponteiros e memória | Laboratório de Programação II | learnTECH" />
+    <meta property="og:description" content="Recursão sobre um vetor sem copiar nada, três formas de trocar e um vetor que cresce durante a leitura." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/recursao-ponteiros-e-memoria" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-2">Laboratório de Programação II</a></li>
+            <li><span aria-current="page">Recursão, ponteiros e memória</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação II: capítulo 2 de 6</p>
+        <h1>Recursão, ponteiros e memória</h1>
+        <p class="faixa__resumo">Recursão sobre um vetor sem copiar nada, três formas de trocar e um vetor que cresce durante a leitura.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>14 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/recursao-ponteiros-e-memoria">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#recursao-no-laboratorio">Recursão no laboratório</a></li>
+                  <li class="guia-sumario__n3"><a href="#ponteiros-no-laboratorio">Ponteiros no laboratório</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-vetor-que-cresce">Um vetor que cresce</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-recursao">Recursão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-de-quanto-em-quanto">1. De quanto em quanto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-seguir-a-soma">2. Seguir a soma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-menor-ao-meio">3. O menor, ao meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-contar-pares-nas-duas-formas">4. Contar pares, nas duas formas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quantas-chamadas-que-altura">5. Quantas chamadas, que altura?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-trocas-e-resultados">Trocas e resultados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-qual-delas-troca">6. Qual delas troca?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-que-aparece">7. O que aparece?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-onde-entra-o-const">8. Onde entra o const</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-produto-escalar">9. Produto escalar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-blocos-que-mudam-de-tamanho">Blocos que mudam de tamanho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-ler-sem-saber-quantos">10. Ler sem saber quantos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-vale-a-pena-dobrar">11. Vale a pena dobrar?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-separar-os-pares">12. Separar os pares</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-ache-o-erro">13. Ache o erro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-o-maior-guardado-por-endereco">14. O maior, guardado por endereço</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-sqlite-limita-a-propria-recursao">1. O SQLite limita a própria recursão</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-std-vector-tambem-muda-de-lugar">2. O std::vector também muda de lugar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-produto-escalar-acha-textos-parecidos">3. O produto escalar acha textos parecidos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> caso base e pilha de execução estão no <a href="/disciplinas/estrutura-de-dados-1/recursividade">capítulo 2 de Estrutura de Dados I</a>. Endereço, <code>new</code> e <code>delete</code> estão no <a href="/disciplinas/estrutura-de-dados-1/ponteiros">capítulo 3</a>. Este capítulo não repete essa parte.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um pedaço de vetor também é um vetor: basta um ponteiro para o começo e um tamanho.</li>
+<li>Isso permite recursão sem copiar nada.</li>
+<li>Trocar valores e trocar ponteiros são operações diferentes.</li>
+<li>Quando o total é desconhecido, o vetor muda de bloco. Os endereços guardados antes deixam de valer.</li>
+</ul>
+<h3 id="recursao-no-laboratorio">Recursão no laboratório</h3>
+<h4 id="um-passo-que-anda">Um passo que anda</h4>
+<p>Para mostrar de <code>a</code> até <code>b</code>, mostramos <code>a</code> e pedimos o resto a partir de <code>a + passo</code>. O caso base é &quot;<code>a</code> passou de <code>b</code>&quot;.</p>
+<p>Ter caso base não basta. É preciso <strong>chegar mais perto dele</strong> a cada chamada:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um passo que anda: Passo, &quot;Passou de b&quot; quer dizer, De 8 a 1" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">&quot;Passou de b&quot; quer dizer</th><th scope="col">De 8 a 1</th></tr></thead>
+<tbody>
+<tr><td>positivo</td><td><code><span class="guia-inteiro">a &gt; b</span></code></td><td>não mostra nada</td></tr>
+<tr><td>negativo</td><td><code><span class="guia-inteiro">a &lt; b</span></code></td><td>com −3: 8 5 2</td></tr>
+<tr><td>zero</td><td>nunca acontece</td><td>não termina</td></tr>
+</tbody></table></div>
+<p>Por isso, a nossa função escolhe o teste pelo sinal do passo e recusa o zero.</p>
+<h4 id="o-resto-do-vetor-tambem-e-um-vetor">O resto do vetor também é um vetor</h4>
+<p>Se <code>v</code> aponta para o primeiro valor, <code>v + 1</code> aponta para o segundo. O par (<code>v + 1</code>, <code>n - 1</code>) descreve o mesmo vetor sem a primeira casa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>long long somar(const int* v, int n) {
+    if (n == 0) return 0;
+    return v[0] + somar(v + 1, n - 1);
+}</code></pre></div>
+<p>Nenhum valor é copiado. Em cada chamada, <code>v[0]</code> é uma casa diferente.</p>
+<p>O <code>const</code> promete que a função só lê. Se alguém escrever <code>v[0] = 9</code> ali dentro, o programa não compila.</p>
+<h4 id="um-por-vez-ou-ao-meio">Um por vez ou ao meio</h4>
+<p>Para achar o menor valor, há dois jeitos de dividir:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um por vez ou ao meio: Tirar um por vez, Dividir ao meio" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Tirar um por vez</th><th scope="col">Dividir ao meio</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chamadas para n valores</th><td>n</td><td>2n − 1</td></tr>
+<tr><th scope="row">Altura da pilha</th><td>n</td><td>cresce com o logaritmo de n</td></tr>
+<tr><th scope="row">Com n = 1.000</th><td>1.000 chamadas, altura 1.000</td><td>1.999 chamadas, <strong>altura 11</strong></td></tr>
+</tbody></table></div>
+<p>Dividir ao meio <strong>não</strong> faz menos comparações: as duas formas olham todos os valores. O ganho está na pilha, que quase não cresce.</p>
+<p>É diferente da busca binária, que joga metade fora. Aqui, as duas metades são visitadas.</p>
+<h4 id="e-o-laco">E o laço?</h4>
+<p>Somar, contar e achar o menor são mais simples com um laço, que usa sempre as mesmas variáveis. Nestes exercícios, a recursão serve de treino. Ela vence em estruturas que se dividem, como as <a href="/disciplinas/estrutura-de-dados-1/arvores">árvores</a>.</p>
+<h3 id="ponteiros-no-laboratorio">Ponteiros no laboratório</h3>
+<h4 id="tres-funcoes-para-trocar">Três funções para trocar</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três funções para trocar: Assinatura, Chamada, Troca x e y?" tabindex="0"><table>
+<thead><tr><th scope="col">Assinatura</th><th scope="col">Chamada</th><th scope="col">Troca x e y?</th></tr></thead>
+<tbody>
+<tr><td><code>trocar(int a, int b)</code></td><td><code>trocar(x, y)</code></td><td><strong>não</strong>: mexe em cópias</td></tr>
+<tr><td><code>trocar(int* a, int* b)</code></td><td><code>trocar(&amp;x, &amp;y)</code></td><td>sim</td></tr>
+<tr><td><code>trocar(int&amp; a, int&amp; b)</code></td><td><code>trocar(x, y)</code></td><td>sim</td></tr>
+</tbody></table></div>
+<p><code>int&amp;</code> é uma <strong>referência</strong>: outro nome para a mesma variável. Ela já nasce ligada a alguém e não muda de alvo. Dentro da função, não é preciso o asterisco.</p>
+<p>A primeira e a terceira têm a mesma chamada. Olhando só para <code>trocar(x, y)</code>, não dá para saber se algo muda. É preciso ler a assinatura.</p>
+<p>A biblioteca já traz a troca pronta: <code>std::swap(x, y)</code>, em <code>&lt;utility&gt;</code>.</p>
+<h4 id="trocar-os-valores-ou-trocar-os-ponteiros">Trocar os valores ou trocar os ponteiros</h4>
+<p>Com <code>p</code> apontando para <code>x</code> e <code>q</code> para <code>y</code>:</p>
+<ul>
+<li><code>trocar(p, q)</code> usa os endereços e muda <strong>x e y</strong>;</li>
+<li><code>trocarPonteiros(p, q)</code> muda <strong>p e q</strong>, e <code>x</code> e <code>y</code> ficam como estavam.</li>
+</ul>
+<p>A segunda recebe <code>int*&amp;</code>, uma referência a um ponteiro. Ela é útil quando cada ponteiro leva a um bloco grande: trocar dois endereços custa o mesmo para 10 ou para 10 milhões de valores.</p>
+<h4 id="mais-de-um-resultado">Mais de um resultado</h4>
+<p>Uma função que filtra um vetor tem duas respostas: <strong>onde</strong> está o bloco novo e <strong>quantos</strong> valores ele tem. Uma sai no <code>return</code>, e a outra, por referência:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int* separarPares(const int* v, int n, int&amp; quantos);</code></pre></div>
+<p>O comentário da função precisa dizer quem faz o <code>delete[]</code>. Aqui, é quem chama.</p>
+<h3 id="um-vetor-que-cresce">Um vetor que cresce</h3>
+<h4 id="quando-nao-sabemos-o-total">Quando não sabemos o total</h4>
+<p><code>new int[n]</code> exige o tamanho antes. Se os números chegam até a entrada acabar, a saída é trocar de bloco quando a casa livre acaba:</p>
+<ol>
+<li>pedir um bloco <strong>maior</strong>;</li>
+<li><strong>copiar</strong> os valores;</li>
+<li><strong>devolver</strong> o bloco antigo;</li>
+<li>guardar o endereço do novo.</li>
+</ol>
+<p>A ordem importa. Devolver antes de copiar perde os valores. Guardar o novo endereço antes de devolver perde o bloco antigo.</p>
+<h4 id="por-que-dobrar">Por que dobrar</h4>
+<p>Aumentar uma casa por vez obriga a copiar tudo a cada número. Dobrar deixa as cópias raras:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Por que dobrar: Para ler 1.000 números, Valores copiados" tabindex="0"><table>
+<thead><tr><th scope="col">Para ler 1.000 números</th><th scope="col">Valores copiados</th></tr></thead>
+<tbody>
+<tr><td>uma casa a mais por vez</td><td>499.500</td></tr>
+<tr><td>o dobro por vez</td><td><strong>1.023</strong></td></tr>
+</tbody></table></div>
+<p>O preço é a sobra: no pior momento, quase metade do bloco está vazia.</p>
+<h4 id="o-endereco-que-ficou-velho">O endereço que ficou velho</h4>
+<p>Depois de crescer, os valores moram em outro lugar. Um ponteiro guardado antes, como <code>int* primeiro = &amp;v[0];</code>, ainda leva ao bloco devolvido. Usá-lo é o <strong>ponteiro solto</strong> do <a href="/disciplinas/estrutura-de-dados-1/ponteiros">capítulo 3 de Estrutura de Dados I</a>, e quase sempre aparece longe da causa.</p>
+<p>A saída é guardar a <strong>posição</strong>, e não o endereço: <code>v[0]</code> vale antes e depois.</p>
+<p>O <code>std::vector</code> faz tudo isto sozinho: pede, copia e devolve. O cuidado com endereços guardados, porém, <strong>continua valendo</strong> para ele.</p>
+<p>A <a href="/laboratorio/recursao-ponteiros-e-memoria">demonstração</a> mostra as somas, as trocas e o vetor que cresce, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Em <code>somar(v + 1, n - 1)</code>, o que acontece se alguém esquecer o <code>- 1</code> do <code>n</code>?</li>
+<li><code>trocar(x, y)</code> não mudou nada. Como a função deve ter sido escrita, e como corrigir sem mexer na chamada?</li>
+<li>Um bloco de 8 casas está cheio, e chega mais um número. Quantos valores são copiados?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O <code>n</code> nunca chega a 0. A função lê depois do fim do vetor, e a pilha não para de crescer.</li>
+<li>Foi escrita como <code>trocar(int a, int b)</code>, que troca só as cópias. A correção é <code>trocar(int&amp; a, int&amp; b)</code>.</li>
+<li>8. O bloco novo tem 16 casas, e o número que chegou entra na nona.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Somar algarismos, inverter um vetor, uma função com dois resultados e um vetor que cresce com <code>new</code> já estão nos exercícios de Estrutura de Dados I, nos capítulos <a href="/disciplinas/estrutura-de-dados-1/recursividade#exercicios-resolvidos">2</a> e <a href="/disciplinas/estrutura-de-dados-1/ponteiros#exercicios-resolvidos">3</a>.</p>
+<h3 id="exercicios-recursao">Recursão</h3>
+<h4 id="exercicios-1-de-quanto-em-quanto">1. De quanto em quanto</h4>
+<p><strong>Enunciado.</strong> Mostre os números de <code>a</code> até <code>b</code>, de passo em passo, sem laço. O passo pode ser negativo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Caso base: <code>a</code> passou de <code>b</code>. Subindo, é <code>a &gt; b</code>. Descendo, é <code>a &lt; b</code>.</li>
+<li>Mostrar <code>a</code> e chamar de novo com <code>a + passo</code>.</li>
+<li>Recusar o passo 0 <strong>antes</strong> da primeira chamada.</li>
+</ol>
+<p><strong>Exemplos.</strong> De 1 a 10, passo 4: <code>1 5 9</code>. De 3 a 0, passo −1: <code>3 2 1 0</code>. De 5 a 1, passo 2: nada.</p>
+<p><strong>Cuidado escondido:</strong> se <code>b</code> for o maior <code>int</code>, a última conta <code>a + passo</code> não cabe num <code>int</code>. A nossa função usa <code>long long</code> por dentro.</p>
+<p><strong>Resposta:</strong> função <code>mostrarIntervalo</code>.</p>
+</div></details>
+<h4 id="exercicios-2-seguir-a-soma">2. Seguir a soma</h4>
+<p><strong>Enunciado.</strong> Siga <code>somar(v, 3)</code> com <code>v = {5, 2, 8}</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Seguir a soma: Chamada, v[0], Espera por, Devolve" tabindex="0"><table>
+<thead><tr><th scope="col">Chamada</th><th scope="col"><code><span class="guia-inteiro">v[0]</span></code></th><th scope="col">Espera por</th><th scope="col">Devolve</th></tr></thead>
+<tbody>
+<tr><td>n = 3</td><td>5</td><td>a soma de {2, 8}</td><td>5 + 10 = <strong>15</strong></td></tr>
+<tr><td>n = 2</td><td>2</td><td>a soma de {8}</td><td>2 + 8 = 10</td></tr>
+<tr><td>n = 1</td><td>8</td><td>a soma de nada</td><td>8 + 0 = 8</td></tr>
+<tr><td>n = 0</td><td>não lê</td><td>ninguém</td><td>0</td></tr>
+</tbody></table></div>
+<p>São <strong>4</strong> chamadas para 3 valores. A tabela se preenche de cima para baixo, e a última coluna, de baixo para cima.</p>
+</div></details>
+<h4 id="exercicios-3-o-menor-ao-meio">3. O menor, ao meio</h4>
+<p><strong>Enunciado.</strong> Ache o menor valor dividindo o vetor em duas partes.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Com 1 valor, ele é o menor.</li>
+<li><code>meio = n / 2</code>. A esquerda tem <code>meio</code> valores, e a direita, <code>n - meio</code>. Escrever <code>n / 2</code> nas duas perde um valor quando <code>n</code> é ímpar.</li>
+<li>A direita começa em <code>v + meio</code>.</li>
+<li>Fica a menor das duas respostas.</li>
+</ol>
+<p><strong>Exemplo.</strong> {7, 3, 9, 4}: a esquerda dá 3, a direita dá 4, e a resposta é 3.</p>
+<p><strong>E um vetor vazio?</strong> Não existe menor valor de nada. A função exige <code>n</code> maior que zero, e isso está no comentário dela.</p>
+<p><strong>Resposta:</strong> função <code>menor</code>.</p>
+</div></details>
+<h4 id="exercicios-4-contar-pares-nas-duas-formas">4. Contar pares, nas duas formas</h4>
+<p><strong>Enunciado.</strong> Conte os pares de um vetor com recursão e com laço. Compare.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Zero e os negativos também contam: <code>-4 % 2</code> é 0.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Contar pares, nas duas formas: Recursão, Laço" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Recursão</th><th scope="col">Laço</th></tr></thead>
+<tbody>
+<tr><th scope="row">Voltas ou chamadas</th><td>n + 1 chamadas</td><td>n voltas</td></tr>
+<tr><th scope="row">Memória extra</th><td>cresce com n</td><td>sempre a mesma</td></tr>
+<tr><th scope="row">O que muda</th><td>o ponteiro anda</td><td>o índice anda</td></tr>
+</tbody></table></div>
+<p><strong>Exemplo.</strong> {7, −4, 9, 0, −3} tem 2 pares: −4 e 0.</p>
+<p><strong>Resposta:</strong> funções <code>contarPares</code> e <code>contarParesComLaco</code>. Nos testes, as duas dão a mesma resposta.</p>
+</div></details>
+<h4 id="exercicios-5-quantas-chamadas-que-altura">5. Quantas chamadas, que altura?</h4>
+<p><strong>Enunciado.</strong> Para 16 valores, quantas chamadas faz e que altura de pilha atinge: a) <code>somar</code>; b) <code>menor</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>a)</strong> Uma chamada por valor e mais uma para o vetor vazio: <strong>17</strong>. Todas ficam abertas ao mesmo tempo, então a altura também é <strong>17</strong>.</li>
+<li><strong>b)</strong> São 2 × 16 − 1 = <strong>31</strong> chamadas. Os tamanhos são 16, 8, 4, 2 e 1, então a altura é <strong>5</strong>.</li>
+</ul>
+</div></details>
+<h3 id="exercicios-trocas-e-resultados">Trocas e resultados</h3>
+<h4 id="exercicios-6-qual-delas-troca">6. Qual delas troca?</h4>
+<p><strong>Enunciado.</strong> Com <code>x = 3</code> e <code>y = 8</code>, diga o que cada versão faz:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void a(int m, int n)   { int t = m;  m = n;    n = t; }
+void b(int* m, int* n) { int* t = m; m = n;    n = t; }
+void c(int* m, int* n) { int t = *m; *m = *n;  *n = t; }
+void d(int&amp; m, int&amp; n) { int t = m;  m = n;    n = t; }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> Não troca: mexe em cópias dos valores.</li>
+<li><strong>b)</strong> Não troca: mexe em cópias dos <strong>endereços</strong>. É a mais enganosa, porque recebe ponteiros.</li>
+<li><strong>c)</strong> Troca.</li>
+<li><strong>d)</strong> Troca.</li>
+</ul>
+<p>As versões corretas são c e d.</p>
+</div></details>
+<h4 id="exercicios-7-o-que-aparece">7. O que aparece?</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int x = 3, y = 8;
+int *p = &amp;x, *q = &amp;y;
+trocarPonteiros(p, q);
+*p = 10;
+std::cout &lt;&lt; x &lt;&lt; ' ' &lt;&lt; y;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Depois da troca, <code>p</code> aponta para <code>y</code>. Então <code>*p = 10</code> muda <code>y</code>.</p>
+<p><strong>Resposta:</strong> <code>3 10</code>.</p>
+</div></details>
+<h4 id="exercicios-8-onde-entra-o-const">8. Onde entra o <code>const</code></h4>
+<p><strong>Enunciado.</strong> Quais linhas não compilam?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int x = 1;
+const int* p = &amp;x;
+*p = 2;        // 1
+p = nullptr;   // 2
+x = 3;         // 3
+int* q = p;    // 4</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> <code>const int* p</code> promete não mudar o valor <strong>por meio de p</strong>.</p>
+<ul>
+<li><strong>1</strong> não compila: tenta mudar por meio de <code>p</code>.</li>
+<li><strong>2</strong> compila: o ponteiro pode mudar de alvo.</li>
+<li><strong>3</strong> compila: <code>x</code> não é <code>const</code>.</li>
+<li><strong>4</strong> não compila: <code>q</code> permitiria furar a promessa.</li>
+</ul>
+<p><strong>Resposta:</strong> 1 e 4.</p>
+</div></details>
+<h4 id="exercicios-9-produto-escalar">9. Produto escalar</h4>
+<p><strong>Enunciado.</strong> Some os produtos das casas de mesma posição de dois vetores: <code>{2, 0, −1}</code> e <code>{5, 7, 4}</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> 2 × 5 + 0 × 7 + (−1) × 4 = 10 + 0 − 4 = <strong>6</strong>.</p>
+<p>A soma começa em 0 antes do laço. Os dois vetores precisam ter <code>n</code> valores, e a função não tem como conferir isso.</p>
+<p><strong>Resposta:</strong> função <code>produtoEscalar</code>.</p>
+</div></details>
+<h3 id="exercicios-blocos-que-mudam-de-tamanho">Blocos que mudam de tamanho</h3>
+<h4 id="exercicios-10-ler-sem-saber-quantos">10. Ler sem saber quantos</h4>
+<p><strong>Enunciado.</strong> Leia inteiros até a entrada acabar e guarde todos. Ninguém diz quantos serão.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Começamos sem bloco. Quando não há casa livre, pedimos o dobro, copiamos, devolvemos o antigo e seguimos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Ler sem saber quantos: Chega, Casas antes, Copia, Casas depois" tabindex="0"><table>
+<thead><tr><th scope="col">Chega</th><th scope="col">Casas antes</th><th scope="col">Copia</th><th scope="col">Casas depois</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>4</td><td>2</td><td>2</td><td>4</td></tr>
+<tr><td>7</td><td>4</td><td>0</td><td>4</td></tr>
+</tbody></table></div>
+<p>O dobro de 0 é 0. Por isso, a primeira vez é um caso à parte.</p>
+<p><strong>Limite desta versão:</strong> se a memória acabar no meio, o <code>new</code> lança uma exceção, a função sai, e o bloco que já existia vaza. Com <code>std::vector</code>, isso não acontece.</p>
+<p><strong>Resposta:</strong> função <code>lerTodos</code>.</p>
+</div></details>
+<h4 id="exercicios-11-vale-a-pena-dobrar">11. Vale a pena dobrar?</h4>
+<p><strong>Enunciado.</strong> Quantos valores são copiados para ler 1.000 números: a) crescendo 1 casa por vez; b) dobrando?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>a)</strong> As cópias são 0 + 1 + 2 + … + 999 = 999 × 1.000 / 2 = <strong>499.500</strong>.</li>
+<li><strong>b)</strong> As trocas acontecem com 1, 2, 4, … e 512 valores: 1 + 2 + 4 + … + 512 = <strong>1.023</strong>.</li>
+</ul>
+<p>Dobrando, cada número custa, em média, cerca de uma cópia.</p>
+</div></details>
+<h4 id="exercicios-12-separar-os-pares">12. Separar os pares</h4>
+<p><strong>Enunciado.</strong> Devolva um vetor novo só com os pares, do tamanho certo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Contar os pares primeiro.</li>
+<li>Se não houver nenhum, devolver <code>nullptr</code>.</li>
+<li>Pedir um bloco com esse total.</li>
+<li>Copiar, com <strong>dois</strong> índices: <code>i</code> anda em todos, e <code>j</code>, só quando um par entra.</li>
+</ol>
+<p>São duas passadas pelo vetor, e nenhuma casa sobra.</p>
+<p><strong>Resposta:</strong> função <code>separarPares</code>.</p>
+</div></details>
+<h4 id="exercicios-13-ache-o-erro">13. Ache o erro</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int* v = new int[2]{6, 1};
+int* maior = new int[4];
+delete[] v;
+for (int i = 0; i &lt; 2; i++) maior[i] = v[i];
+v = maior;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> O <code>delete[]</code> veio antes da cópia. O laço lê um bloco já devolvido. Pode até copiar 6 e 1, porque nada garante que o valor sumiu, e aí o erro passa despercebido.</p>
+<p><strong>Resposta:</strong> mover o <code>delete[] v;</code> para depois do laço.</p>
+</div></details>
+<h4 id="exercicios-14-o-maior-guardado-por-endereco">14. O maior, guardado por endereço</h4>
+<p><strong>Enunciado.</strong> Um programa guarda <code>int* maiorAteAgora = &amp;v[2];</code> e continua lendo números com o vetor que cresce. Por que às vezes funciona e às vezes não?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Enquanto há casa livre, os valores não saem do lugar, e o endereço vale. Na primeira troca de bloco, ele fica velho. O erro só aparece com entradas maiores, e por isso escapa dos testes pequenos.</p>
+<p><strong>Resposta:</strong> guardar a posição, <code>int posicaoDoMaior = 2;</code>, e ler <code>v[posicaoDoMaior]</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-sqlite-limita-a-propria-recursao">1. O SQLite limita a própria recursão</h3>
+<p>O SQLite transforma cada expressão de uma consulta, como <code>a + b * c</code>, numa árvore, e percorre essa árvore com recursão. Uma expressão funda demais gastaria pilha demais.</p>
+<p>Por isso, existe um limite de altura: <strong>1.000</strong> níveis, por padrão. Quem compila o SQLite pode mudar esse número.</p>
+<p>O nosso exercício 1 tem um cuidado parecido: recusar o passo 0 <strong>antes</strong> de começar, porque com ele a recursão não caberia em pilha nenhuma.</p>
+<p><strong>Fonte:</strong> <a href="https://www.sqlite.org/limits.html" target="_blank" rel="noopener noreferrer">SQLite, limites<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-std-vector-tambem-muda-de-lugar">2. O <code>std::vector</code> também muda de lugar</h3>
+<p>O <code>push_back</code> põe um valor no fim do vetor. Se não há mais espaço, o vetor passa para outro bloco. A documentação avisa que, nesse caso, as referências e os iteradores guardados antes <strong>deixam de valer</strong>. É a cena &quot;Erro: endereço velho&quot;, da <a href="/laboratorio/recursao-ponteiros-e-memoria">demonstração</a>, com a biblioteca no lugar do nosso código.</p>
+<p>Ela também diz que o custo é constante <strong>em média</strong>: quase toda inclusão é barata, e poucas pagam a mudança. O quanto o bloco cresce não está nessa página. Dobrar é a nossa escolha.</p>
+<p><strong>Fonte:</strong> <a href="https://en.cppreference.com/w/cpp/container/vector/push_back" target="_blank" rel="noopener noreferrer">cppreference, vector::push_back<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-produto-escalar-acha-textos-parecidos">3. O produto escalar acha textos parecidos</h3>
+<p>Programas de inteligência artificial representam um texto por uma lista de números. Textos de assunto parecido tendem a ficar com listas parecidas, e o produto escalar é uma forma de comparar duas delas.</p>
+<p>O <strong>pgvector</strong> leva isso para o banco de dados PostgreSQL. Ele oferece várias distâncias. Quando as listas têm comprimento 1, a documentação recomenda o produto escalar como a mais rápida na busca exata.</p>
+<p>Um detalhe curioso: o operador dele devolve o resultado com o <strong>sinal trocado</strong>. O índice do PostgreSQL só busca do menor para o maior, e assim o mais parecido vem primeiro.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer">pgvector, documentação do projeto<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Laboratório de Programação II (DCC121) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-2/do-pseudocodigo-ao-cpp"><span>Anterior:</span> Do pseudocódigo ao C++</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-2/tads-que-cuidam-de-memoria"><span>Próximo:</span> TADs que cuidam de memória</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

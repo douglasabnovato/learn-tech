@@ -1,0 +1,411 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do arquivo ao programa | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="O que o Java faz com o seu código: compilar, rodar, converter valores e cuidar de textos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/do-arquivo-ao-programa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Do arquivo ao programa | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="O que o Java faz com o seu código: compilar, rodar, converter valores e cuidar de textos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/do-arquivo-ao-programa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Do arquivo ao programa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 7 de 11</p>
+        <h1>Do arquivo ao programa</h1>
+        <p class="faixa__resumo">O que o Java faz com o seu código: compilar, rodar, converter valores e cuidar de textos.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/do-arquivo-ao-programa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-caminho-do-programa">O caminho do programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#pacotes">Pacotes</a></li>
+                  <li class="guia-sumario__n3"><a href="#guardar-valores">Guardar valores</a></li>
+                  <li class="guia-sumario__n3"><a href="#decidir">Decidir</a></li>
+                  <li class="guia-sumario__n3"><a href="#repetir">Repetir</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-o-objeto-some">Quando o objeto some</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-compilar-e-rodar">Compilar e rodar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tres-comandos-tres-erros">1. Três comandos, três erros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-que-instalar">2. O que instalar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contas-lacos-e-textos">Contas, laços e textos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-conta-muda-com-o-tipo">3. A conta muda com o tipo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-que-o-switch-antigo-mostra">4. O que o switch antigo mostra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quantas-voltas">5. Quantas voltas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-media-das-notas">6. A média das notas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-texto-ao-contrario">7. O texto ao contrário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-forcar-a-conversao">8. Forçar a conversão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-tres-tentativas">9. Três tentativas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cuidados">Cuidados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-quem-enxerga">10. Quem enxerga?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-quantas-filas-de-cadeiras">11. Quantas filas de cadeiras?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-montar-um-texto-grande">12. Montar um texto grande</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-linguagem-mudou-por-causa-de-um-break-esquecido">1. A linguagem mudou por causa de um break esquecido</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-data-que-caiu-no-mes-errado">2. A data que caiu no mês errado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-um-script-em-java-sem-montar-um-projeto">3. Um script em Java, sem montar um projeto</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>O <code>javac</code> transforma o seu texto em <strong>bytecode</strong>, e a <strong>JVM</strong> roda o bytecode.</li>
+<li>Um programa se divide em <strong>pacotes</strong>, e o pacote também decide quem enxerga o quê.</li>
+<li>Decidir é com <code>if</code> e <code>switch</code>. Repetir é com <code>for</code>, <code>while</code> e <code>do</code>.</li>
+<li>O <strong>tipo</strong> muda a conta: <code>45 / 60</code> dá 0, e <code>45.0 / 60</code> dá 0,75.</li>
+</ul>
+<h3 id="o-caminho-do-programa">O caminho do programa</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Ola.java  --javac--&gt;  Ola.class  --java--&gt;  o programa rodando</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: O caminho do programa: Sigla, O que é, Para quem" tabindex="0"><table>
+<thead><tr><th scope="col">Sigla</th><th scope="col">O que é</th><th scope="col">Para quem</th></tr></thead>
+<tbody>
+<tr><td>JVM</td><td>a máquina que roda o bytecode</td><td>todo programa Java precisa dela</td></tr>
+<tr><td>JDK</td><td>a JVM, as classes prontas e as ferramentas, como o <code>javac</code></td><td>quem programa</td></tr>
+</tbody></table></div>
+<p>Há materiais que falam também do JRE, a JVM com as classes prontas e sem as ferramentas. Desde o Java 11, a Oracle não o oferece mais separado: instala-se o JDK.</p>
+<p>O <code>.class</code> é o mesmo em qualquer sistema. O que muda de um para o outro é a JVM.</p>
+<h4 id="rodar-um-arquivo-so">Rodar um arquivo só</h4>
+<p>Para um programa pequeno, um comando basta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>java Ola.java</code></pre></div>
+<p>Ele compila na memória e já roda. Existe desde o Java 11.</p>
+<h4 id="o-main">O main</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class Ola {
+    public static void main(String[] args) {
+        System.out.println(&quot;Olá!&quot;);
+    }
+}</code></pre></div>
+<p>A JVM procura exatamente este método. Em <code>args</code> chega o que foi escrito depois do nome da classe. A partir do Java 25, um programa pequeno pode ter só <code>void main()</code>. A forma de cima continua valendo e é a que você vai encontrar.</p>
+<h3 id="pacotes">Pacotes</h3>
+<p>Pacote é a pasta das classes. A primeira linha do arquivo diz qual é:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>package loja.venda;
+
+import loja.estoque.Produto;</code></pre></div>
+<ul>
+<li>O arquivo fica em <code>loja/venda/</code>. O nome completo da classe é <code>loja.venda.Pedido</code>.</li>
+<li>O <code>import</code> só encurta o nome. Ele não copia nem carrega nada.</li>
+<li>Sem <code>public</code>, a classe só é vista dentro do próprio pacote. Use isso: o que não aparece fora pode mudar sem quebrar ninguém.</li>
+</ul>
+<p>Um detalhe do <code>protected</code>: em outro pacote, a filha alcança o campo do pai <strong>por ela mesma</strong>, e não por um objeto qualquer do tipo do pai.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>// em outro pacote, dentro de class Filha extends Pai
+this.valor = 1;     // pode
+outroPai.valor = 1; // o javac recusa</code></pre></div>
+<p>Para entregar o programa, as classes vão juntas num arquivo <code>.jar</code>, que é um pacote compactado. E o <code>javadoc</code> transforma os comentários <code>/** … */</code> em páginas: é assim que é feita a documentação do próprio Java.</p>
+<h3 id="guardar-valores">Guardar valores</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Guardar valores: Tipo, Guarda, Cuidado" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Guarda</th><th scope="col">Cuidado</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>inteiros até uns 2 bilhões</td><td>passou disso, dá a volta e fica negativo</td></tr>
+<tr><td><code>long</code></td><td>inteiros bem maiores</td><td>o número leva um <code>L</code>: <code>3_000_000_000L</code></td></tr>
+<tr><td><code>double</code></td><td>casas decimais</td><td><code><span class="guia-inteiro">0.1 + 0.2</span></code> não dá exatamente <code>0.3</code></td></tr>
+<tr><td><code>boolean</code></td><td><code>true</code> ou <code>false</code></td><td></td></tr>
+<tr><td><code>char</code></td><td>um caractere</td><td>aspas simples: <code>'a'</code></td></tr>
+</tbody></table></div>
+<p>Dinheiro não combina com <code>double</code>. Guarde centavos num <code>int</code> ou <code>long</code>, como faz a <code>Bilheteria</code>, ou use <code>BigDecimal</code>.</p>
+<p><strong>Conversão.</strong> De menor para maior, o Java faz sozinho. De maior para menor, você precisa pedir, e o que não couber é cortado: <code>(int) 3.99</code> dá 3.</p>
+<p><strong><code>var</code>.</strong> Desde o Java 10, <code>var nome = &quot;Ana&quot;;</code> deixa o Java descobrir o tipo. Continua sendo <code>String</code> para sempre. Use quando o tipo está na cara.</p>
+<h4 id="chamar-um-metodo-passa-uma-copia">Chamar um método passa uma cópia</h4>
+<p>Sempre. O que muda é o que foi copiado:</p>
+<ul>
+<li>de um <code>int</code>, vai a cópia do número;</li>
+<li>de um objeto, vai a cópia da <strong>referência</strong>. Por ela, o método pode mudar o objeto. Mas, se fizer a sua variável apontar para outro, quem chamou não percebe.</li>
+</ul>
+<p>É por isso que não dá para escrever em Java um método que troque duas variáveis de quem chamou.</p>
+<h4 id="texto">Texto</h4>
+<p>Uma <code>String</code> nunca muda. Todo método que parece mudar devolve outra: <code>nome = nome.toUpperCase()</code>. Para montar um texto aos poucos, num laço, use <code>StringBuilder</code>, que é feito para mudar.</p>
+<h3 id="decidir">Decidir</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>return switch (tipo) {
+    case INTEIRA -&gt; CENTAVOS_DA_INTEIRA;
+    case MEIA -&gt; CENTAVOS_DA_INTEIRA / 2;
+    case GRATIS -&gt; 0;
+};</code></pre></div>
+<p>Esta forma, com seta, vale desde o Java 14. Ela devolve um valor e roda um caso só. Com um <code>enum</code>, o Java ainda confere se nenhum tipo ficou de fora.</p>
+<p>Na forma antiga, com dois-pontos, a execução <strong>cai para o caso de baixo</strong> se faltar o <code>break</code>. Você vai encontrá-la em muito código: procure os <code>break</code> antes de confiar.</p>
+<h3 id="repetir">Repetir</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Repetir: Laço, Quando" tabindex="0"><table>
+<thead><tr><th scope="col">Laço</th><th scope="col">Quando</th></tr></thead>
+<tbody>
+<tr><td><code>for (Ingresso t : pedido)</code></td><td>passar por todos, sem precisar da posição</td></tr>
+<tr><td><code>for (int i = 0; i &lt; n; i++)</code></td><td>a posição importa</td></tr>
+<tr><td><code>while (condição)</code></td><td>não sei quantas vezes, e pode ser nenhuma</td></tr>
+<tr><td><code>do { } while (condição)</code></td><td>não sei quantas vezes, e é pelo menos uma</td></tr>
+</tbody></table></div>
+<p>Prefira o de cima da tabela que resolver. Menos partes, menos erros.</p>
+<ul>
+<li>As posições vão de 0 a <code>length - 1</code>. Por isso, <code>&lt;</code> e não <code>&lt;=</code>.</li>
+<li>Quem anda é uma parte só: o <code>i++</code> do <code>for</code> ou uma linha no corpo. As duas juntas pulam itens.</li>
+<li>O <code>break</code> sai do laço. O <code>continue</code> pula para a próxima volta.</li>
+</ul>
+<h3 id="quando-o-objeto-some">Quando o objeto some</h3>
+<p>Você cria com <code>new</code> e não apaga. Quando nenhuma variável chega mais num objeto, o <strong>coletor de lixo</strong> pode levá-lo, na hora em que ele quiser. Por isso, não conte com ele para fechar arquivos: isso é trabalho do <code>try</code> com recurso, do <a href="/disciplinas/orientacao-a-objetos/excecoes">capítulo 5</a>. O método <code>finalize</code>, que alguns materiais citam para isso, está marcado para sair do Java.</p>
+<p>A <a href="/laboratorio/do-arquivo-ao-programa">demonstração</a> mostra cada um desses pontos passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>O mesmo <code>.class</code> roda no Windows e no Linux? O que muda entre eles?</li>
+<li>Quanto dá <code>100 * (45 / 60)</code>? E <code>100.0 * 45 / 60</code>?</li>
+<li>Um método recebe uma lista e faz <code>lista = new ArrayList&lt;&gt;()</code>. A lista de quem chamou ficou vazia?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Roda. Muda a JVM, que é feita para cada sistema.</li>
+<li>Dá 0, porque <code>45 / 60</code> é uma divisão entre inteiros. A outra dá 75.0.</li>
+<li>Não. O método só trocou a cópia da referência que recebeu. Com <code>lista.clear()</code>, sim, ficaria.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-compilar-e-rodar">Compilar e rodar</h3>
+<h4 id="exercicios-1-tres-comandos-tres-erros">1. Três comandos, três erros</h4>
+<p><strong>Enunciado.</strong> O arquivo <code>Ola.java</code> tem a classe <code>Ola</code>, com o <code>main</code>. O que acontece com cada comando, numa pasta em que só existe esse arquivo? a) <code>java Ola</code> b) <code>javac Ola</code> c) <code>javac Ola.java</code> e depois <code>java Ola.class</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>a) O <code>java</code> procura o bytecode, e ainda não há <code>Ola.class</code>.</li>
+<li>b) O <code>javac</code> quer o nome do <strong>arquivo</strong>, com <code>.java</code>.</li>
+<li>c) O primeiro comando está certo. O segundo pede uma classe chamada <code>Ola.class</code>, com ponto no nome, e ela não existe.</li>
+</ul>
+<p><strong>Resposta.</strong> Os três falham. O certo é <code>javac Ola.java</code> e depois <code>java Ola</code>. Para um arquivo só, <code>java Ola.java</code> também serve.</p>
+</div></details>
+<h4 id="exercicios-2-o-que-instalar">2. O que instalar</h4>
+<p><strong>Enunciado.</strong> Bia vai escrever um programa em Java 21. Caio só vai rodá-lo, num servidor. O que cada um precisa ter?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Escrever pede o <code>javac</code>. Rodar pede a JVM e as classes prontas. O JDK tem as três coisas.</p>
+<p><strong>Resposta.</strong> Bia precisa do JDK. Caio precisa da JVM com as classes prontas, na versão 21 ou mais nova, e o mais simples é instalar o JDK também. Com uma versão mais antiga que a da compilação, o programa não abre.</p>
+</div></details>
+<h3 id="exercicios-contas-lacos-e-textos">Contas, laços e textos</h3>
+<h4 id="exercicios-3-a-conta-muda-com-o-tipo">3. A conta muda com o tipo</h4>
+<p><strong>Enunciado.</strong> Quanto dá cada uma? a) <code>7 / 2</code> b) <code>7 % 2</code> c) <code>7 / 2.0</code> d) <code>1 + 7 / 2 * 2</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>a) São dois inteiros: 3, e o resto se perde.</li>
+<li>b) O <code>%</code> é justamente o resto: 1.</li>
+<li>c) Basta um lado com casas: 3.5.</li>
+<li>d) A divisão e a multiplicação vêm antes, da esquerda para a direita: 7 / 2 = 3, 3 × 2 = 6, 1 + 6 = 7.</li>
+</ul>
+<p><strong>Resposta.</strong> 3, 1, 3.5 e 7.</p>
+</div></details>
+<h4 id="exercicios-4-o-que-o-switch-antigo-mostra">4. O que o switch antigo mostra</h4>
+<p><strong>Enunciado.</strong> O que aparece para <code>dia</code> igual a 1, 2, 3 e 4?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>switch (dia) {
+    case 1: System.out.print(&quot;um &quot;);
+    case 2: System.out.print(&quot;dois &quot;); break;
+    case 3: System.out.print(&quot;três &quot;);
+    default: System.out.print(&quot;outro &quot;);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Entra-se pelo caso que combina e desce-se até um <code>break</code> ou o fim.</p>
+<ul>
+<li>1: mostra &quot;um&quot;, não há <code>break</code>, cai no 2 e para.</li>
+<li>2: mostra &quot;dois&quot; e para.</li>
+<li>3: mostra &quot;três&quot; e cai no <code>default</code>.</li>
+<li>4: vai direto ao <code>default</code>.</li>
+</ul>
+<p><strong>Resposta.</strong> &quot;um dois&quot;, &quot;dois&quot;, &quot;três outro&quot; e &quot;outro&quot;.</p>
+</div></details>
+<h4 id="exercicios-5-quantas-voltas">5. Quantas voltas?</h4>
+<p><strong>Enunciado.</strong> Quantas vezes o corpo roda em <code>for (int i = 10; i &gt; 0; i -= 3)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O <code>i</code> vale 10, 7, 4 e 1. Depois vale -2, e o laço para.</p>
+<p><strong>Resposta.</strong> 4 vezes.</p>
+</div></details>
+<h4 id="exercicios-6-a-media-das-notas">6. A média das notas</h4>
+<p><strong>Enunciado.</strong> Escreva um método que recebe um <code>int[]</code> e devolve a média. Qual é o cuidado com 7, 9 e 4? E com nenhuma nota?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não preciso da posição, então uso o <code>for</code> curto. A soma é 20, e <code>20 / 3</code> daria 6. Para ter casas, uma das partes precisa ser <code>double</code>. Sem notas, não há média: é melhor recusar do que dividir por zero.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>static double media(int[] notas) {
+    if (notas.length == 0) {
+        throw new IllegalArgumentException(&quot;não há notas&quot;);
+    }
+    int soma = 0;
+    for (int nota : notas) {
+        soma += nota;
+    }
+    return (double) soma / notas.length;
+}</code></pre></div>
+<p><strong>Resposta.</strong> Para 7, 9 e 4, dá 6,67, arredondando. O <code>(double)</code> vale para <code>soma</code>, antes da divisão. Escrever <code>(double) (soma / notas.length)</code> seria tarde demais.</p>
+</div></details>
+<h4 id="exercicios-7-o-texto-ao-contrario">7. O texto ao contrário</h4>
+<p><strong>Enunciado.</strong> Escreva um método que devolve o texto de trás para a frente.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O laço começa na última posição, <code>length() - 1</code>, e vai até a 0, inclusive. Como o texto é montado aos poucos, uso <code>StringBuilder</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>static String inverso(String texto) {
+    StringBuilder resposta = new StringBuilder();
+    for (int i = texto.length() - 1; i &gt;= 0; i--) {
+        resposta.append(texto.charAt(i));
+    }
+    return resposta.toString();
+}</code></pre></div>
+<p><strong>Resposta.</strong> <code>inverso(&quot;java&quot;)</code> devolve &quot;avaj&quot;. Com texto vazio, o laço não roda, e a resposta é vazia. Na vida real, <code>new StringBuilder(texto).reverse()</code> já faz isso.</p>
+</div></details>
+<h4 id="exercicios-8-forcar-a-conversao">8. Forçar a conversão</h4>
+<p><strong>Enunciado.</strong> Quanto dá cada uma? a) <code>(byte) 130</code> b) <code>(int) -3.7</code> c) <code>Math.round(3.7)</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>a) O <code>byte</code> acaba em 127. Os três que passaram contam a partir de -128: 128 vira -128, 129 vira -127, 130 vira -126.</li>
+<li>b) O corte vai na direção do zero: -3, e não -4.</li>
+<li>c) Arredondar é outra coisa: 4.</li>
+</ul>
+<p><strong>Resposta.</strong> -126, -3 e 4.</p>
+</div></details>
+<h4 id="exercicios-9-tres-tentativas">9. Três tentativas</h4>
+<p><strong>Enunciado.</strong> Um programa pede uma senha até acertar, no máximo três vezes. Qual laço usar? Escreva o laço.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> É preciso perguntar pelo menos uma vez antes de conferir: é o caso do <code>do</code>. Há duas condições para continuar: errou <strong>e</strong> ainda há tentativa.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int tentativas = 0;
+String digitada;
+do {
+    digitada = teclado.nextLine();
+    tentativas++;
+} while (!digitada.equals(certa) &amp;&amp; tentativas &lt; 3);
+boolean entrou = digitada.equals(certa);</code></pre></div>
+<p><strong>Resposta.</strong> O <code>do</code>. Repare no fim: sair do laço não quer dizer que acertou, e por isso a senha é conferida de novo.</p>
+</div></details>
+<h3 id="exercicios-cuidados">Cuidados</h3>
+<h4 id="exercicios-10-quem-enxerga">10. Quem enxerga?</h4>
+<p><strong>Enunciado.</strong> No pacote <code>banco</code>, a classe pública <code>Conta</code> tem o campo <code>protected int limite</code> e o método <code>int taxa()</code>, sem nada na frente. A classe <code>ContaJovem</code>, do pacote <code>escola</code>, é filha de <code>Conta</code>. Dentro de <code>ContaJovem</code>, o que compila? a) <code>limite = 5;</code> b) <code>taxa();</code> c) <code>outra.limite = 5;</code>, com <code>outra</code> do tipo <code>Conta</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>a) <code>protected</code> chega às filhas, e o campo é dela mesma: compila.</li>
+<li>b) Sem nada na frente, só o pacote <code>banco</code> enxerga. Ser filha não ajuda: não compila.</li>
+<li>c) Em outro pacote, a filha não alcança o <code>protected</code> por uma variável do tipo do pai: não compila.</li>
+</ul>
+<p><strong>Resposta.</strong> Só a primeira.</p>
+</div></details>
+<h4 id="exercicios-11-quantas-filas-de-cadeiras">11. Quantas filas de cadeiras?</h4>
+<p><strong>Enunciado.</strong> São 45 pessoas, e cada fila tem 10 lugares. Alguém escreveu <code>45 / 10</code>. Quantas filas faltaram?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> A divisão entre inteiros dá 4, e quatro filas sentam 40 pessoas. As 5 que sobram precisam de mais uma. O método <code>filas</code> do capítulo tira 10 pessoas por volta e conta 5 voltas: 45, 35, 25, 15, 5.</p>
+<p><strong>Resposta.</strong> Faltou uma: são 5 filas. Outro jeito é dividir e somar 1 quando <code>45 % 10</code> não é zero.</p>
+</div></details>
+<h4 id="exercicios-12-montar-um-texto-grande">12. Montar um texto grande</h4>
+<p><strong>Enunciado.</strong> Um laço de 1.000 voltas faz <code>texto = texto + &quot;x&quot;</code>. Quantos caracteres são copiados, no total, se cada volta cria um texto novo? Como evitar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Na volta 1, o texto novo tem 1 caractere. Na volta 2, tem 2. Na volta 1.000, tem 1.000. A soma 1 + 2 + … + 1.000 é 1.000 × 1.001 / 2.</p>
+<p><strong>Resposta.</strong> 500.500 caracteres para montar um texto de 1.000. Com um <code>StringBuilder</code> só, cada volta acrescenta no fim, sem refazer o texto inteiro.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-linguagem-mudou-por-causa-de-um-break-esquecido">1. A linguagem mudou por causa de um break esquecido</h3>
+<p>O caso que cai no de baixo é o comportamento normal do <code>switch</code> antigo, e vem do C. Quem cuida do Java escreveu que esse padrão, junto com outros detalhes do <code>switch</code>, atrapalhava. Por isso, o Java 14 ganhou a seta, que roda um caso só, e o <code>switch</code> que devolve um valor.</p>
+<p>Na prática, ao mexer num <code>switch</code> antigo, você pode passá-lo para a seta. Antes, veja se algum caso cai no de baixo <strong>de propósito</strong>: com a seta, dois casos que fazem a mesma coisa vão juntos: <code>case SABADO, DOMINGO -&gt;</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://openjdk.org/jeps/361" target="_blank" rel="noopener noreferrer">JEP 361: Switch Expressions<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-data-que-caiu-no-mes-errado">2. A data que caiu no mês errado</h3>
+<p>Na classe <code>Calendar</code>, o mês é um número que começa em 0: janeiro é 0, e dezembro é 11. Quem escreve <code>calendario.set(2007, 7, 7)</code> pensando em julho guarda 7 de agosto. O programa compila, roda e mostra uma data que parece certa.</p>
+<p>A classe <code>LocalDate</code> conta os meses de 1 a 12, como a gente, e recusa um dia que não existe:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>LocalDate dia = LocalDate.of(2007, 7, 7);          // 7 de julho
+LocalDate outro = LocalDate.of(2007, Month.JULY, 7); // o mesmo, sem número</code></pre></div>
+<p>O Google tem um verificador de código Java, o Error Prone, com uma regra só para a classe <code>Date</code>, também antiga. O conselho dela é usar <code>Instant</code> ou <code>LocalDate</code>.</p>
+<p><strong>Fontes:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Calendar.html" target="_blank" rel="noopener noreferrer">Calendar<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" target="_blank" rel="noopener noreferrer">LocalDate<span class="sr-only"> (abre em nova aba)</span></a>; Error Prone, <a href="https://errorprone.info/bugpattern/JavaUtilDate" target="_blank" rel="noopener noreferrer">JavaUtilDate<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-um-script-em-java-sem-montar-um-projeto">3. Um script em Java, sem montar um projeto</h3>
+<p>Renomear arquivos, somar uma planilha simples, testar uma ideia: um arquivo <code>.java</code> e um comando resolvem. O recurso foi criado para programas pequenos, de quem está aprendendo ou escrevendo um utilitário. O arquivo é compilado na memória, e nenhum <code>.class</code> fica na pasta.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>java SomarNotas.java notas.txt</code></pre></div>
+<p>O <code>notas.txt</code> chega em <code>args[0]</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://openjdk.org/jeps/330" target="_blank" rel="noopener noreferrer">JEP 330: Launch Single-File Source-Code Programs<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/colecoes-e-genericos"><span>Anterior:</span> Coleções e genéricos</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/funcoes-como-valores-e-fluxos"><span>Próximo:</span> Funções como valores e fluxos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

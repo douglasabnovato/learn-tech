@@ -1,0 +1,267 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O caminho de um pacote | Redes e Segurança | learnTECH</title>
+    <meta name="description" content="As camadas, as etiquetas de cada pacote e quem está na mesma rede." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O caminho de um pacote | Redes e Segurança | learnTECH" />
+    <meta property="og:description" content="As camadas, as etiquetas de cada pacote e quem está na mesma rede." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/redes-e-seguranca">Redes e Segurança</a></li>
+            <li><span aria-current="page">O caminho de um pacote</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Redes e Segurança: capítulo 1 de 4</p>
+        <h1>O caminho de um pacote</h1>
+        <p class="faixa__resumo">As camadas, as etiquetas de cada pacote e quem está na mesma rede.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-caminho-de-um-pacote">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-um-envelope-dentro-do-outro">A ideia central: um envelope dentro do outro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-uma-foto-de-100-000-bytes">Exemplo completo: uma foto de 100.000 bytes</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-esta-na-mesma-rede">Quem está na mesma rede?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-nao-abre">Passo a passo: &quot;não abre&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-camadas-e-etiquetas">Camadas e etiquetas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-que-camada">1. Que camada?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quantos-pacotes">2. Quantos pacotes?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-byte">3. Um byte</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-esta-na-mesma-rede">Quem está na mesma rede?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-mesma-rede">4. Mesma rede?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-uma-rede-menor">5. Uma rede menor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-onde-esta">6. Onde está?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-interno">7. Interno?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-achar-o-defeito">Achar o defeito</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-diagnostico">8. O diagnóstico</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-dois-vizinhos">9. Dois vizinhos</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-rede-pequena-demais-na-nuvem">1. A rede pequena demais na nuvem</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-computador-que-escolheu-o-proprio-endereco">2. O computador que escolheu o próprio endereço</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-um-numero-por-pacote">3. Um número por pacote</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;A internet caiu.&quot; Quase nunca foi ela. Pode ser o cabo, o Wi-Fi, o endereço, o nome do site ou o próprio site. Quem sabe por onde o pacote passa descobre qual em poucos minutos.</p>
+<p><strong>Antes de começar:</strong> IP, MAC e DNS estão em <a href="/fundamentos-da-web/sistemas-e-aplicacoes">Sistemas e aplicações</a>. Binário está em <a href="/disciplinas/logica-computacional/o-mesmo-numero-com-outra-roupa">O mesmo número com outra roupa</a>. Depois daqui, siga para <a href="/disciplinas/comunicacao-entre-aplicacoes/sete-andares-para-um-recado">Sete andares para um recado</a>, para achar o defeito, e <a href="/disciplinas/comunicacao-entre-aplicacoes/a-pousada-em-quatro-pedacos">A pousada em quatro pedaços</a>, para dividir a rede.</p>
+<h3 id="a-ideia-central-um-envelope-dentro-do-outro">A ideia central: um envelope dentro do outro</h3>
+<p>Para mandar uma foto, o computador faz como quem manda uma carta por uma empresa. A carta vai num envelope. O envelope vai num malote. O malote vai num caminhão. Cada um olha <strong>só a etiqueta que lhe interessa</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: um envelope dentro do outro: Camada, Cuida de, A etiqueta diz, Exemplos" tabindex="0"><table>
+<thead><tr><th scope="col">Camada</th><th scope="col">Cuida de</th><th scope="col">A etiqueta diz</th><th scope="col">Exemplos</th></tr></thead>
+<tbody>
+<tr><td>Aplicação</td><td>o que se quer dizer</td><td>o pedido</td><td>HTTP, SMTP</td></tr>
+<tr><td>Transporte</td><td>entregar tudo, em ordem, ao programa certo</td><td>a porta</td><td>TCP, UDP</td></tr>
+<tr><td>Internet</td><td>achar o computador do outro lado</td><td>o endereço IP</td><td>IP</td></tr>
+<tr><td>Enlace</td><td>chegar ao próximo aparelho</td><td>o endereço MAC</td><td>Ethernet, Wi-Fi</td></tr>
+</tbody></table></div>
+<p>Na ida, cada camada <strong>põe</strong> a sua etiqueta. Na chegada, cada uma <strong>tira</strong> a sua, na ordem contrária.</p>
+<h3 id="exemplo-completo-uma-foto-de-100-000-bytes">Exemplo completo: uma foto de 100.000 bytes</h3>
+<p><strong>1. Quanto cabe em cada pacote?</strong> Numa rede comum, o pacote IP tem no máximo 1.500 bytes. A etiqueta do IP usa 20, e a do TCP, outros 20. Sobram <strong>1.460</strong> para a foto.</p>
+<p><strong>2. Quantos pacotes?</strong> 100.000 ÷ 1.460 = 68,49. São <strong>69</strong>. O último leva só 720 bytes.</p>
+<p><strong>3. O embrulho de um pacote cheio:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: uma foto de 100.000 bytes: Depois da camada, Bytes" tabindex="0"><table>
+<thead><tr><th scope="col">Depois da camada</th><th scope="col">Bytes</th></tr></thead>
+<tbody>
+<tr><td>Dados</td><td>1.460</td></tr>
+<tr><td>TCP</td><td>1.480</td></tr>
+<tr><td>IP</td><td>1.500</td></tr>
+<tr><td>Ethernet</td><td>1.518</td></tr>
+</tbody></table></div>
+<p><strong>4. O total na rede.</strong> Cada pacote leva 58 bytes de etiquetas. 69 × 58 = 4.002. Passam <strong>104.002</strong> bytes para entregar 100.000.</p>
+<p><strong>5. No caminho.</strong> A cada roteador, a etiqueta de MAC é <strong>trocada</strong>: ela só vale até o próximo aparelho. O endereço IP do destino continua o mesmo até o fim. Na sua casa há uma exceção: o roteador troca o seu IP de origem, que é interno, pelo da rua.</p>
+<p><strong>6. Na chegada.</strong> Os pacotes podem chegar fora de ordem, e um pode se perder. O TCP numera tudo, pede de novo o que faltou e monta a foto.</p>
+<blockquote><p><strong>TCP ou UDP?</strong> O TCP garante e espera. O UDP manda e segue. Num arquivo, um pedaço perdido estraga tudo: TCP. Numa chamada de voz, repetir um som de dois segundos atrás não ajuda: UDP.</p></blockquote>
+<h3 id="quem-esta-na-mesma-rede">Quem está na mesma rede?</h3>
+<p>Antes de enviar, o computador pergunta: <strong>o destino está aqui ou lá fora?</strong> Se está aqui, entrega direto. Se não, entrega ao roteador.</p>
+<p>A resposta vem da <strong>máscara</strong>. Em <code>192.168.0.10/24</code>, o <code>/24</code> diz que os 24 primeiros bits são o nome da rede. Restam 8 bits para os aparelhos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem está na mesma rede?: 192.168.0.10/24, Valor" tabindex="0"><table>
+<thead><tr><th scope="col"><code>192.168.0.10/24</code></th><th scope="col">Valor</th></tr></thead>
+<tbody>
+<tr><td>Máscara</td><td>255.255.255.0</td></tr>
+<tr><td>Rede</td><td>192.168.0.0</td></tr>
+<tr><td>Aparelhos</td><td>de 192.168.0.1 a 192.168.0.254</td></tr>
+<tr><td>Aviso a todos</td><td>192.168.0.255</td></tr>
+<tr><td>Quantos cabem</td><td>254</td></tr>
+</tbody></table></div>
+<p>São 256 combinações, menos duas: a primeira é o nome da rede, e a última fala com todos.</p>
+<p>Alguns endereços são <strong>internos</strong> e podem se repetir em cada casa: os que começam com <code>10.</code>, os de <code>172.16.</code> a <code>172.31.</code> e os que começam com <code>192.168.</code></p>
+<h3 id="passo-a-passo-nao-abre">Passo a passo: &quot;não abre&quot;</h3>
+<p>Vá de baixo para cima e pare no primeiro que falhar.</p>
+<ol>
+<li><strong>Enlace.</strong> O cabo está ligado? O Wi-Fi está conectado?</li>
+<li><strong>Endereço.</strong> O aparelho tem um IP da sua rede? Um que começa com <code>169.254.</code> quer dizer que ele pediu e ninguém respondeu.</li>
+<li><strong>Roteador.</strong> Ele responde ao <code>ping</code>?</li>
+<li><strong>Internet.</strong> Um endereço de fora responde ao <code>ping</code>?</li>
+<li><strong>Nome.</strong> O nome do site vira um número? Se o passo 4 deu certo e este não, o problema é o DNS.</li>
+<li><strong>Aplicação.</strong> O site responde, mas com erro? O problema está lá, e não aí.</li>
+</ol>
+<p>Alguns aparelhos ignoram o <code>ping</code> de propósito. Uma falha sozinha não prova nada: compare com outro destino.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Descubra o IP do seu computador e a máscara. Diga quantos aparelhos cabem na sua rede.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas contas de pacotes, use 1.460 bytes de dados e 58 de etiquetas em cada um.</p>
+<h3 id="exercicios-camadas-e-etiquetas">Camadas e etiquetas</h3>
+<h4 id="exercicios-1-que-camada">1. Que camada?</h4>
+<p><strong>Enunciado.</strong> De que camada é cada um: (a) número da porta; (b) endereço MAC; (c) <code>GET /index.html</code>; (d) endereço IP?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> (a) transporte; (b) enlace; (c) aplicação; (d) internet.</p>
+</div></details>
+<h4 id="exercicios-2-quantos-pacotes">2. Quantos pacotes?</h4>
+<p><strong>Enunciado.</strong> Um arquivo de 5.000 bytes vai por TCP. Quantos pacotes são?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 5.000 ÷ 1.460 = 3,42: <strong>4</strong> pacotes. O último leva 620.</p>
+</div></details>
+<h4 id="exercicios-3-um-byte">3. Um byte</h4>
+<p><strong>Enunciado.</strong> Uma tecla enviada sozinha por TCP. Quantos bytes de etiqueta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 58 para levar 1. Por isso os programas juntam pedaços pequenos quando podem. (Um quadro Ethernet tem ainda um tamanho mínimo, e o que falta é completado.)</p>
+</div></details>
+<h3 id="exercicios-quem-esta-na-mesma-rede">Quem está na mesma rede?</h3>
+<h4 id="exercicios-4-mesma-rede">4. Mesma rede?</h4>
+<p><strong>Enunciado.</strong> <code>192.168.0.10</code> e <code>192.168.1.10</code>, com <code>/24</code>. E com <code>/16</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com <code>/24</code>, não: <code>192.168.0</code> e <code>192.168.1</code>. Com <code>/16</code>, sim.</p>
+</div></details>
+<h4 id="exercicios-5-uma-rede-menor">5. Uma rede menor</h4>
+<p><strong>Enunciado.</strong> Uma rede é um <code>/26</code>. Quantos aparelhos cabem nela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Restam 6 bits: 64 − 2 = <strong>62</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-onde-esta">6. Onde está?</h4>
+<p><strong>Enunciado.</strong> <code>10.0.0.77/26</code> fica em que rede?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> As redes andam de 64 em 64: 0, 64, 128, 192. O 77 está na de <strong>10.0.0.64</strong>, que vai até 10.0.0.127.</p>
+</div></details>
+<h4 id="exercicios-7-interno">7. Interno?</h4>
+<p><strong>Enunciado.</strong> Quais destes endereços são internos: <code>172.20.5.1</code>, <code>172.40.5.1</code> e <code>192.168.100.1</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Sim, não e sim. O segundo passa de 172.31.</p>
+</div></details>
+<h3 id="exercicios-achar-o-defeito">Achar o defeito</h3>
+<h4 id="exercicios-8-o-diagnostico">8. O diagnóstico</h4>
+<p><strong>Enunciado.</strong> O <code>ping</code> para um IP de fora funciona, mas nenhum site abre pelo nome.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Parou no passo 5: o caminho até a internet está bom, e o nome não vira número. O problema é o DNS.</p>
+</div></details>
+<h4 id="exercicios-9-dois-vizinhos">9. Dois vizinhos</h4>
+<p><strong>Enunciado.</strong> Duas casas têm um aparelho <code>192.168.0.10</code>. Há conflito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Não. O endereço é interno, e cada um só vale dentro da própria casa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-rede-pequena-demais-na-nuvem">1. A rede pequena demais na nuvem</h3>
+<p>Uma equipe cria uma rede na Amazon para 14 servidores. Pela conta do capítulo, um <code>/28</code> serve: são 16 combinações, menos duas. No 12º servidor, a criação falha.</p>
+<p>A documentação explica: em cada rede, a Amazon guarda cinco endereços, os quatro primeiros e o último. Um deles é do roteador, e outro, do DNS. Sobram 11. A conta da máscara continua certa. O que muda é o que a empresa reserva. Antes de escolher o tamanho, leia essa página e deixe folga para crescer.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html" target="_blank" rel="noopener noreferrer">Amazon, tamanho das redes, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-computador-que-escolheu-o-proprio-endereco">2. O computador que escolheu o próprio endereço</h3>
+<p>Um computador do escritório está conectado ao Wi-Fi e não abre nada. O endereço dele é <code>169.254.31.7</code>.</p>
+<p>A Microsoft descreve o que houve: o Windows pediu um endereço, ninguém respondeu, e ele escolheu um sozinho nessa faixa. Com ele, o computador só fala com vizinhos na mesma situação, e não com a internet. Então não perca tempo com o site nem com o navegador. Procure quem distribui os endereços: em geral, o roteador.</p>
+<p><strong>Fonte:</strong> <a href="https://learn.microsoft.com/en-us/windows-server/troubleshoot/how-to-use-automatic-tcpip-addressing-without-a-dh" target="_blank" rel="noopener noreferrer">Microsoft, endereço automático sem DHCP, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-um-numero-por-pacote">3. Um número por pacote</h3>
+<p><strong>Exemplo nosso.</strong> Um sensor manda a temperatura a cada segundo, um número por pacote. São 2 bytes de dado e 58 de etiqueta. Com 300 sensores, a rede antiga do galpão ficou cheia de etiquetas.</p>
+<p>A equipe juntou 60 medidas num pacote só. Antes, cada sensor gastava 3.600 bytes por minuto. Depois, 178. O preço é a demora: agora o número chega com até um minuto de atraso. Para a temperatura do galpão, serve. Para o alarme de incêndio, não, e ele continuou mandando na hora.</p>
+          </section>
+
+          <p class="atualizado">Capítulo 1: Conteúdo criado a partir do trabalho da disciplina de Redes de Computadores do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 2: Conteúdo criado a partir do estudo da disciplina de Segurança da Informação do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 3: Conteúdo criado a partir do trabalho da disciplina de Segurança da Informação do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 4: Conteúdo criado a partir do estudo da disciplina de Redes de Computadores do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/redes-e-seguranca/a-senha-que-ninguem-lembra-e-a-copia-que-ninguem-testou"><span>Próximo:</span> A senha que ninguém lembra e a cópia que ninguém testou</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

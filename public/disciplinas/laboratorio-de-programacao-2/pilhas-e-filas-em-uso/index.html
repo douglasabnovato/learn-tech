@@ -1,0 +1,435 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pilhas e filas em uso | Laboratório de Programação II | learnTECH</title>
+    <meta name="description" content="Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/pilhas-e-filas-em-uso" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Pilhas e filas em uso | Laboratório de Programação II | learnTECH" />
+    <meta property="og:description" content="Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/pilhas-e-filas-em-uso" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-2">Laboratório de Programação II</a></li>
+            <li><span aria-current="page">Pilhas e filas em uso</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação II: capítulo 5 de 6</p>
+        <h1>Pilhas e filas em uso</h1>
+        <p class="faixa__resumo">Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/pilhas-e-filas-em-uso">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#contas-em-texto">Contas em texto</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-fila-circular">A fila circular</a></li>
+                  <li class="guia-sumario__n3"><a href="#prioridade-com-poucos-graus">Prioridade com poucos graus</a></li>
+                  <li class="guia-sumario__n3"><a href="#tirar-do-meio-da-pilha">Tirar do meio da pilha</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contas-em-texto">Contas em texto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-calcular">1. Calcular</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-voltar-para-a-forma-comum">2. Voltar para a forma comum</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-traduzir-com-parenteses">3. Traduzir com parênteses</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-onde-esta-o-erro">4. Onde está o erro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-espaco-faz-falta">5. O espaço faz falta?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-filas">Filas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-seguir-a-fila-circular">6. Seguir a fila circular</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-duas-filas-um-balcao">7. Duas filas, um balcão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-atender-por-grau">8. Atender por grau</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-desistir-da-espera">9. Desistir da espera</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pilhas">Pilhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-tirar-do-meio">10. Tirar do meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-desfazer-e-refazer">11. Desfazer e refazer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-uma-fila-feita-de-duas-pilhas">12. Uma fila feita de duas pilhas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-programa-que-roda-dentro-do-navegador">1. O programa que roda dentro do navegador</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-quem-usa-o-processador-agora-no-linux">2. Quem usa o processador agora, no Linux</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-uma-fila-de-duas-pontas-em-python">3. Uma fila de duas pontas, em Python</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> empilhar, desempilhar, entrar e sair estão no <a href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas">capítulo 7 de Estrutura de Dados I</a>. Este capítulo não repete essa parte.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma pilha guarda o que ainda <strong>espera a sua vez</strong> de ser usado.</li>
+<li>Com a forma pós-fixada, uma conta não precisa de parênteses.</li>
+<li>Numa fila circular, um ponteiro só alcança as duas pontas.</li>
+<li>Com poucos graus de urgência, uma fila para cada grau resolve a prioridade.</li>
+</ul>
+<h3 id="contas-em-texto">Contas em texto</h3>
+<h4 id="a-forma-pos-fixada">A forma pós-fixada</h4>
+<p>Na forma comum, a operação fica entre os números, e os parênteses mudam a ordem. Na forma <strong>pós-fixada</strong>, ela vem depois dos dois:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A forma pós-fixada: Comum, Pós-fixada" tabindex="0"><table>
+<thead><tr><th scope="col">Comum</th><th scope="col">Pós-fixada</th></tr></thead>
+<tbody>
+<tr><td>8 - 2</td><td>8 2 -</td></tr>
+<tr><td>8 - 2 - 3 * 4</td><td>8 2 - 3 4 * -</td></tr>
+<tr><td>(5 - 3) * (4 + 2)</td><td>5 3 - 4 2 + *</td></tr>
+</tbody></table></div>
+<p>Os números aparecem na mesma ordem nas duas. Só as operações mudam de lugar.</p>
+<h4 id="calcular">Calcular</h4>
+<p>Leia da esquerda para a direita, com uma pilha de números:</p>
+<ol>
+<li>número: empilhe;</li>
+<li>operação: desempilhe dois, faça a conta e empilhe o resultado;</li>
+<li>no fim, o único número da pilha é a resposta.</li>
+</ol>
+<p><strong>Cuidado com a ordem.</strong> O primeiro que sai é o <strong>segundo</strong> número da conta. Em 8 2 -, sai primeiro o 2. Trocar os dois não muda a soma nem a multiplicação, e por isso o erro pode passar sem ninguém ver.</p>
+<p><strong>Quando a conta está errada:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Calcular: Sinal, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Sinal</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>falta número na pilha</td><td>3 +</td></tr>
+<tr><td>sobra número no fim</td><td>3 4</td></tr>
+<tr><td>divisão por zero</td><td>4 0 /</td></tr>
+</tbody></table></div>
+<h4 id="traduzir">Traduzir</h4>
+<p>Agora a pilha guarda <strong>operações</strong> que esperam. Cada uma tem uma força: <code>*</code> e <code>/</code> valem 2, e <code>+</code> e <code>-</code> valem 1.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Traduzir: O que aparece, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">O que aparece</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>número</td><td>vai direto para a saída</td></tr>
+<tr><td>operação</td><td>passe para a saída as do topo com força <strong>igual ou maior</strong>; depois, empilhe a nova</td></tr>
+<tr><td><code>(</code></td><td>empilhe</td></tr>
+<tr><td><code>)</code></td><td>passe para a saída até achar o <code>(</code>, e jogue os dois parênteses fora</td></tr>
+<tr><td>fim do texto</td><td>passe o resto da pilha para a saída</td></tr>
+</tbody></table></div>
+<p><strong>Por que &quot;igual ou maior&quot;?</strong> Em 8 - 2 - 3, a conta da esquerda vem primeiro. Se o segundo <code>-</code> não tirasse o primeiro da pilha, o resultado seria 8 - (2 - 3), que é 9, e não 3.</p>
+<p>As duas partes juntas são uma calculadora. Cada uma lê o texto uma vez só.</p>
+<h3 id="a-fila-circular">A fila circular</h3>
+<h4 id="um-ponteiro-para-as-duas-pontas">Um ponteiro para as duas pontas</h4>
+<p>Em Estrutura de Dados I, a fila encadeada guarda dois ponteiros: início e fim. Aqui, a seta do último nó volta para o primeiro. Basta guardar <code>ultimo</code>:</p>
+<ul>
+<li>o último é <code>ultimo</code>;</li>
+<li>o primeiro é <code>ultimo-&gt;prox</code>.</li>
+</ul>
+<p>Guardar só o primeiro não serviria: para chegar ao último, seria preciso andar a fila inteira.</p>
+<h4 id="furar-a-fila">Furar a fila</h4>
+<p>Pôr alguém <strong>na frente de todos</strong> quebra a regra da fila, mas é útil: um pedido devolvido precisa voltar para o lugar dele.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>novo-&gt;prox = ultimo-&gt;prox;
+ultimo-&gt;prox = novo;</code></pre></div>
+<p>São duas setas, com qualquer tamanho de fila. <strong>O(1)</strong>.</p>
+<h4 id="entrar-no-fim">Entrar no fim</h4>
+<p>O nó novo ficou entre o último e o primeiro. Esse lugar é, ao mesmo tempo, a frente e o fim. Quem decide é o ponteiro:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>furar(valor);
+ultimo = ultimo-&gt;prox;</code></pre></div>
+<p>Uma linha a mais, e quem furou a fila passa a ser o último.</p>
+<h4 id="o-caso-do-no-unico">O caso do nó único</h4>
+<p>Quando só há um nó, ele é o primeiro e o último, e a seta volta para ele mesmo. Ao tirá-lo, <code>ultimo</code> precisa virar <code>nullptr</code>. Quem esquece fica com o endereço de um nó já devolvido, e a fila parece ter alguém.</p>
+<h3 id="prioridade-com-poucos-graus">Prioridade com poucos graus</h3>
+<p>Um atendimento tem cinco graus de urgência. Sai sempre o de maior grau e, no empate, quem chegou antes.</p>
+<p>A solução é ter <strong>uma fila para cada grau</strong>:</p>
+<ul>
+<li>quem chega entra no fim da fila do seu grau;</li>
+<li>quem atende procura, do maior para o menor, a primeira fila com gente.</li>
+</ul>
+<p>O empate se resolve sozinho, porque cada fila já respeita a chegada.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Prioridade com poucos graus: Uma fila por grau, Heap ([capítulo 9 de Estrutura de Dados I](/disciplinas/estrutura-de-dados-1/heaps))" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Uma fila por grau</th><th scope="col">Heap (<a href="/disciplinas/estrutura-de-dados-1/heaps">capítulo 9 de Estrutura de Dados I</a>)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Entrar</th><td>O(1)</td><td>O(log n)</td></tr>
+<tr><th scope="row">Sair</th><td>no máximo uma olhada por grau</td><td>O(log n)</td></tr>
+<tr><th scope="row">Empate</th><td>respeita a chegada</td><td>precisa de um número de chegada</td></tr>
+<tr><th scope="row">Serve quando</th><td>os graus são <strong>poucos e conhecidos</strong></td><td>a prioridade pode ser qualquer número</td></tr>
+</tbody></table></div>
+<p><strong>O problema dos dois:</strong> se sempre chega alguém urgente, o grau 1 nunca é atendido. Uma saída comum é subir o grau de quem espera há muito tempo.</p>
+<h3 id="tirar-do-meio-da-pilha">Tirar do meio da pilha</h3>
+<p>A pilha só mostra o topo. Para tirar alguém do meio:</p>
+<ol>
+<li>passe para uma pilha auxiliar quem está em cima;</li>
+<li>tire o valor;</li>
+<li>devolva os outros.</li>
+</ol>
+<p>Passar para a auxiliar inverte a ordem, e devolver <strong>desinverte</strong>. Por isso, a auxiliar também é uma pilha. Com uma fila no lugar dela, os de cima voltariam ao contrário.</p>
+<p>Se o valor não existe, a pilha inteira vai e volta, e nada muda.</p>
+<p>A <a href="/laboratorio/pilhas-e-filas-em-uso">demonstração</a> mostra cada uma dessas operações, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Quanto vale 9 3 / 2 -?</li>
+<li>Por que a fila circular guarda o último, e não o primeiro?</li>
+<li>Um programa tem 1 milhão de prioridades possíveis. Uma fila por grau é boa ideia?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>1. A divisão dá 3, e 3 - 2 = 1.</li>
+<li>Porque o primeiro está a uma seta do último. Do primeiro até o último, seria preciso andar a fila toda.</li>
+<li>Não. Para achar o próximo, seria preciso olhar até 1 milhão de filas. A heap é melhor.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Achar o erro nos parênteses, a soma das últimas medidas e a sala de espera já estão nos <a href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas#exercicios-resolvidos">exercícios do capítulo 7 de Estrutura de Dados I</a>.</p>
+<h3 id="exercicios-contas-em-texto">Contas em texto</h3>
+<h4 id="exercicios-1-calcular">1. Calcular</h4>
+<p><strong>Enunciado.</strong> Calcule 6 2 / 4 1 + *, mostrando a pilha.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O topo fica à direita.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Calcular: Parte, Pilha" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Pilha</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>6</td></tr>
+<tr><td>2</td><td>6, 2</td></tr>
+<tr><td>/</td><td>3</td></tr>
+<tr><td>4</td><td>3, 4</td></tr>
+<tr><td>1</td><td>3, 4, 1</td></tr>
+<tr><td>+</td><td>3, 5</td></tr>
+<tr><td>*</td><td>15</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <strong>15</strong>. Função <code>calcularPosfixa</code>.</p>
+</div></details>
+<h4 id="exercicios-2-voltar-para-a-forma-comum">2. Voltar para a forma comum</h4>
+<p><strong>Enunciado.</strong> Escreva 6 2 / 4 1 + * na forma comum.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Use a mesma pilha, mas guarde <strong>textos</strong>. Cada operação junta os dois de cima e põe parênteses em volta:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Voltar para a forma comum: Operação, Pilha" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Pilha</th></tr></thead>
+<tbody>
+<tr><td>/</td><td>(6 / 2)</td></tr>
+<tr><td>+</td><td>(6 / 2), (4 + 1)</td></tr>
+<tr><td>*</td><td>((6 / 2) * (4 + 1))</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 6 / 2 * (4 + 1), depois de tirar os parênteses que não fazem falta.</p>
+</div></details>
+<h4 id="exercicios-3-traduzir-com-parenteses">3. Traduzir com parênteses</h4>
+<p><strong>Enunciado.</strong> Traduza 8 - (2 - 3) * 4 para a forma pós-fixada.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Traduzir com parênteses: Parte, Pilha, Saída" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Pilha</th><th scope="col">Saída</th></tr></thead>
+<tbody>
+<tr><td>8</td><td></td><td>8</td></tr>
+<tr><td>-</td><td>-</td><td>8</td></tr>
+<tr><td>(</td><td>- (</td><td>8</td></tr>
+<tr><td>2</td><td>- (</td><td>8 2</td></tr>
+<tr><td>-</td><td>- ( -</td><td>8 2</td></tr>
+<tr><td>3</td><td>- ( -</td><td>8 2 3</td></tr>
+<tr><td>)</td><td>-</td><td>8 2 3 -</td></tr>
+<tr><td>*</td><td>- *</td><td>8 2 3 -</td></tr>
+<tr><td>4</td><td>- *</td><td>8 2 3 - 4</td></tr>
+<tr><td>fim</td><td></td><td>8 2 3 - 4 * -</td></tr>
+</tbody></table></div>
+<p>O <code>(</code> segura as operações de dentro. O <code>-</code> de fora só sai no fim.</p>
+<p><strong>Resposta:</strong> 8 2 3 - 4 * -, que vale 12. Função <code>paraPosfixa</code>.</p>
+</div></details>
+<h4 id="exercicios-4-onde-esta-o-erro">4. Onde está o erro?</h4>
+<p><strong>Enunciado.</strong> O que há de errado em cada uma? a) 3 + * 4; b) (3; c) 3 4, na forma comum.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Enquanto lê, o programa sabe se espera um <strong>valor</strong> ou uma <strong>operação</strong>.</p>
+<ul>
+<li><strong>a)</strong> Depois do <code>+</code>, ele espera um valor, e veio <code>*</code>.</li>
+<li><strong>b)</strong> O texto acabou, e o <code>(</code> ainda está na pilha.</li>
+<li><strong>c)</strong> Depois do 3, ele espera uma operação, e veio outro número.</li>
+</ul>
+<p>As três são recusadas. Um número com sinal, como -3, também é: aqui, o <code>-</code> é sempre a conta de menos.</p>
+</div></details>
+<h4 id="exercicios-5-o-espaco-faz-falta">5. O espaço faz falta?</h4>
+<p><strong>Enunciado.</strong> Na forma comum, <code>12-3</code> funciona sem espaço. E na pós-fixada, <code>123-</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta:</strong> não. Pode ser 12 3 - ou 1 23 -. Na forma comum, a operação separa os números. Na pós-fixada, dois números ficam vizinhos, e o espaço é obrigatório.</p>
+</div></details>
+<h3 id="exercicios-filas">Filas</h3>
+<h4 id="exercicios-6-seguir-a-fila-circular">6. Seguir a fila circular</h4>
+<p><strong>Enunciado.</strong> Numa fila vazia: entram 4 e 8, o 1 fura a fila, sai um, entra o 9. Como ela termina?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Seguir a fila circular: Pedido, Fila, ultimo" tabindex="0"><table>
+<thead><tr><th scope="col">Pedido</th><th scope="col">Fila</th><th scope="col"><code>ultimo</code></th></tr></thead>
+<tbody>
+<tr><td>entra 4</td><td>4</td><td>4</td></tr>
+<tr><td>entra 8</td><td>4, 8</td><td>8</td></tr>
+<tr><td>1 fura</td><td>1, 4, 8</td><td>8</td></tr>
+<tr><td>sai o 1</td><td>4, 8</td><td>8</td></tr>
+<tr><td>entra 9</td><td>4, 8, 9</td><td>9</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 4, 8, 9. Quem fura não muda o último, a não ser que a fila esteja vazia. Classe <code>Fila</code>.</p>
+</div></details>
+<h4 id="exercicios-7-duas-filas-um-balcao">7. Duas filas, um balcão</h4>
+<p><strong>Enunciado.</strong> Na fila do balcão estão as senhas 4, 7, 2. Na da internet, 7, 6, 4, 9. O atendente chama uma de cada, começando pelo balcão. Quem está nas duas é atendido uma vez só: na segunda vez, a senha é descartada, e a vez passa para a outra fila. Em que ordem as pessoas são atendidas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Tire uma senha de cada fila por volta. Um conjunto lembra as que já passaram.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Duas filas, um balcão: Volta, Balcão, Internet" tabindex="0"><table>
+<thead><tr><th scope="col">Volta</th><th scope="col">Balcão</th><th scope="col">Internet</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>4</td><td>7</td></tr>
+<tr><td>2</td><td>7, repetida</td><td>6</td></tr>
+<tr><td>3</td><td>2</td><td>4, repetida</td></tr>
+<tr><td>4</td><td>vazia</td><td>9</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 4, 7, 6, 2, 9. Função <code>alternar</code>.</p>
+<p>Sem o conjunto, seria preciso procurar entre os atendidos a cada senha, e o custo cresceria com o quadrado da quantidade.</p>
+</div></details>
+<h4 id="exercicios-8-atender-por-grau">8. Atender por grau</h4>
+<p><strong>Enunciado.</strong> Chegam, nesta ordem: A com grau 2, B com 5, C com 2, D com 5 e E com 1. Em que ordem saem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A fila 5 tem B e D. A fila 2 tem A e C. A fila 1 tem E.</p>
+<p><strong>Resposta:</strong> B, D, A, C, E. Classe <code>FilaPorGrau</code>.</p>
+</div></details>
+<h4 id="exercicios-9-desistir-da-espera">9. Desistir da espera</h4>
+<p><strong>Enunciado.</strong> Alguém do meio da fila vai embora. Como tirá-lo só com <code>entrar</code> e <code>sair</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Dê <strong>uma volta completa</strong>. Para saber quando ela acaba, use um <strong>marcador</strong>, um valor que ninguém tem:</p>
+<ol>
+<li>ponha o marcador no fim;</li>
+<li>tire um por um e ponha de novo no fim, menos quem desistiu;</li>
+<li>quando o marcador sair, a volta acabou, e ele não entra de novo.</li>
+</ol>
+<p><strong>Exemplo.</strong> Em 4, 8, 1, quem desiste é o 8. A fila termina 4, 1: a ordem dos outros se mantém.</p>
+<p>O <a href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas#exercicios-resolvidos">exercício 15 do capítulo 7 de Estrutura de Dados I</a> também dá uma volta completa.</p>
+</div></details>
+<h3 id="exercicios-pilhas">Pilhas</h3>
+<h4 id="exercicios-10-tirar-do-meio">10. Tirar do meio</h4>
+<p><strong>Enunciado.</strong> Da base para o topo, a pilha é 5, 6, 2, 5, 9. Tire um 5. Qual deles sai?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O 9 vai para a auxiliar. O topo agora é um 5, e ele sai. O 9 volta.</p>
+<p><strong>Resposta:</strong> sai o 5 <strong>mais perto do topo</strong>. Fica 5, 6, 2, 9. Função <code>tirarDaPilha</code>.</p>
+</div></details>
+<h4 id="exercicios-11-desfazer-e-refazer">11. Desfazer e refazer</h4>
+<p><strong>Enunciado.</strong> Um editor de texto tem os botões desfazer e refazer. Que estruturas usar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Duas pilhas: <strong>feitas</strong> e <strong>desfeitas</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. Desfazer e refazer: Ação, Feitas, Desfeitas" tabindex="0"><table>
+<thead><tr><th scope="col">Ação</th><th scope="col">Feitas</th><th scope="col">Desfeitas</th></tr></thead>
+<tbody>
+<tr><td>escreve a, b, c</td><td>a, b, c</td><td></td></tr>
+<tr><td>desfaz</td><td>a, b</td><td>c</td></tr>
+<tr><td>desfaz</td><td>a</td><td>c, b</td></tr>
+<tr><td>refaz</td><td>a, b</td><td>c</td></tr>
+<tr><td>escreve d</td><td>a, b, d</td><td><strong>vazia</strong></td></tr>
+</tbody></table></div>
+<p>Uma ação nova esvazia as desfeitas: depois do d, refazer o c não faz mais sentido.</p>
+</div></details>
+<h4 id="exercicios-12-uma-fila-feita-de-duas-pilhas">12. Uma fila feita de duas pilhas</h4>
+<p><strong>Enunciado.</strong> Faça uma fila usando só duas pilhas.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Uma pilha recebe, e a outra entrega:</p>
+<ul>
+<li><strong>entrar:</strong> empilhe na que recebe;</li>
+<li><strong>sair:</strong> se a que entrega está vazia, passe tudo da outra para ela. Depois, desempilhe.</li>
+</ul>
+<p>Passar de uma pilha para outra inverte a ordem, e o mais antigo fica no topo.</p>
+<p><strong>Exemplo.</strong> Entram 1, 2, 3. Na primeira saída, os três passam, e sai o 1. A segunda saída já encontra o 2 no topo.</p>
+<p><strong>Quanto custa?</strong> Uma saída pode mover todos. Mas cada valor passa uma vez só. Em n entradas e n saídas, o total é O(n).</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-programa-que-roda-dentro-do-navegador">1. O programa que roda dentro do navegador</h3>
+<p>O WebAssembly é um formato de programa que os navegadores executam. O modelo dele é o de uma <strong>máquina de pilha</strong>: as instruções tiram os valores da pilha e põem o resultado de volta.</p>
+<p>É a nossa conta pós-fixada. Para somar 2 e 3, o programa diz: ponha 2, ponha 3, some. Nenhum parêntese aparece.</p>
+<p>A especificação faz uma ressalva: quem executa o programa não é obrigado a manter uma pilha de verdade. Ela é o modelo que define o resultado.</p>
+<p><strong>Fonte:</strong> <a href="https://webassembly.github.io/spec/core/intro/overview.html" target="_blank" rel="noopener noreferrer">WebAssembly, visão geral<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-quem-usa-o-processador-agora-no-linux">2. Quem usa o processador agora, no Linux</h3>
+<p>O Linux tem um tipo de agenda para tarefas de tempo real, com prioridades de 1 a 99. A documentação descreve a ideia assim: há <strong>uma lista para cada prioridade</strong>. O sistema procura a lista de maior prioridade que não está vazia e escolhe quem está na frente dela.</p>
+<p>É a nossa fila por grau. Com a política chamada <code>SCHED_FIFO</code>, aparecem as duas entradas deste capítulo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Quem usa o processador agora, no Linux: Situação, Onde a tarefa fica" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Onde a tarefa fica</th></tr></thead>
+<tbody>
+<tr><td>estava parada e pode rodar de novo</td><td>no <strong>fim</strong> da lista da sua prioridade</td></tr>
+<tr><td>foi interrompida por outra mais urgente</td><td>na <strong>frente</strong> da lista: não perde a vez</td></tr>
+</tbody></table></div>
+<p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener noreferrer">Linux, sched(7)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-uma-fila-de-duas-pontas-em-python">3. Uma fila de duas pontas, em Python</h3>
+<p>O <code>deque</code> do Python aceita entradas e saídas nas duas pontas, com custo de cerca de O(1) em qualquer uma. O <code>append</code> põe no fim, e o <code>appendleft</code> põe na frente: é o nosso <code>furar</code>.</p>
+<p>A documentação compara com a lista comum da linguagem. Nela, mexer na frente obriga a deslocar todos os outros valores, com custo O(n).</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener noreferrer">Python, collections.deque<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Laboratório de Programação II (DCC121) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-2/listas-partir-e-ordenar"><span>Anterior:</span> Listas: partir e ordenar</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-2/arvores-mudar-medir-achar"><span>Próximo:</span> Árvores: mudar, medir, achar</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

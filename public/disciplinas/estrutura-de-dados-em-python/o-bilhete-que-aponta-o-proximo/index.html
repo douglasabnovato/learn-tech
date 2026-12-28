@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O bilhete que aponta o próximo | Estrutura de Dados em Python | learnTECH</title>
+    <meta name="description" content="A lista ligada, o nó de apoio e a caixa dos usados por último." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-em-python/o-bilhete-que-aponta-o-proximo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O bilhete que aponta o próximo | Estrutura de Dados em Python | learnTECH" />
+    <meta property="og:description" content="A lista ligada, o nó de apoio e a caixa dos usados por último." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-em-python/o-bilhete-que-aponta-o-proximo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-em-python">Estrutura de Dados em Python</a></li>
+            <li><span aria-current="page">O bilhete que aponta o próximo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados em Python: capítulo 5 de 7</p>
+        <h1>O bilhete que aponta o próximo</h1>
+        <p class="faixa__resumo">A lista ligada, o nó de apoio e a caixa dos usados por último.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-bilhete-que-aponta-o-proximo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-ordem-mora-nos-bilhetes-e-nao-no-lugar">A ideia central: a ordem mora nos bilhetes, e não no lugar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-fila-em-que-se-pode-desistir">Exemplo completo: a fila em que se pode desistir</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-preciso-de-uma-lista-ligada">Passo a passo: preciso de uma lista ligada?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-riscar-os-bilhetes">Riscar os bilhetes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-c-vai-embora">1. C vai embora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-so-o-depois">2. Só o depois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-ordem-dos-riscos">3. A ordem dos riscos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-fichas-a-mao">As fichas à mão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-cinco-seis-sete-oito-cinco">4. Cinco, seis, sete, oito, cinco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-cinco-cinco-cinco">5. Cinco, cinco, cinco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-preco-de-hoje">6. O preço de hoje</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-vale-a-pena">Vale a pena?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-ate-o-500">7. Até o 500</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-inserir-e-barato">8. Inserir é barato</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-lista-vazia">9. A lista vazia</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-que-nao-se-deve-guardar">1. O que não se deve guardar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-quase-o-mais-esquecido">2. Quase o mais esquecido</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-lista-de-musicas">3. A lista de músicas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Véspera de feriado, e a fila sai pela porta. A Zuleide dá a cada um um bilhete com o nome de quem está <strong>na frente</strong> e o de quem está <strong>atrás</strong>. Assim, as pessoas podem sentar onde quiserem.</p>
+<p>O Beto desiste no meio. Ela risca dois nomes: o de trás do Beto passa a apontar para o da frente dele, e o da frente, para o de trás. Ninguém mais se mexe.</p>
+<p>— Duzentas pessoas, dois riscos — diz ela.</p>
+<p><strong>Para quem é.</strong> Para quem quer entender a lista ligada e saber se ela ainda serve em Python. <strong>Para ir mais fundo:</strong> <a href="/disciplinas/estrutura-de-dados-1/listas">Listas lineares</a> mostra a simples, a dupla e a circular, em C++.</p>
+<h3 id="a-ideia-central-a-ordem-mora-nos-bilhetes-e-nao-no-lugar">A ideia central: a ordem mora nos bilhetes, e não no lugar</h3>
+<p>Cada item é um <strong>nó</strong>: o dado e o caminho para os vizinhos. Os nós podem estar em qualquer canto da memória.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a ordem mora nos bilhetes, e não no lugar: Quero, Lista do Python, Lista ligada dupla" tabindex="0"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Lista do Python</th><th scope="col">Lista ligada dupla</th></tr></thead>
+<tbody>
+<tr><td>ir ao item 500</td><td>direto</td><td>andar 500 bilhetes</td></tr>
+<tr><td>tirar um do meio, <strong>já com ele na mão</strong></td><td>os de trás andam</td><td>dois riscos</td></tr>
+<tr><td>tirar um do meio, sem saber onde está</td><td>procurar e andar</td><td>procurar e riscar</td></tr>
+<tr><td>memória por item</td><td>pouca</td><td>mais: dado e dois caminhos</td></tr>
+</tbody></table></div>
+<p>A segunda linha é a única grande vantagem. E ela só vale com o nó na mão. Por isso a lista ligada quase sempre anda junto com um dicionário, que leva direto ao nó.</p>
+<h3 id="exemplo-completo-a-fila-em-que-se-pode-desistir">Exemplo completo: a fila em que se pode desistir</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>class No:
+    def __init__(self, nome=None):
+        self.nome, self.antes, self.depois = nome, self, self
+
+class Fila:
+    def __init__(self):
+        self.ponta = No()            # nó de apoio: liga o fim ao começo
+        self.onde = {}               # nome -&gt; nó
+
+    def chegar(self, nome):
+        if nome in self.onde:
+            raise ValueError(f'{nome} já está na fila')
+        novo, ultimo = No(nome), self.ponta.antes
+        novo.antes, novo.depois = ultimo, self.ponta
+        ultimo.depois = self.ponta.antes = novo
+        self.onde[nome] = novo
+
+    def desistir(self, nome):
+        no = self.onde.pop(nome)
+        no.antes.depois = no.depois  # os dois riscos
+        no.depois.antes = no.antes
+
+    def atender(self):
+        if not self.onde:
+            raise IndexError('fila vazia')
+        nome = self.ponta.depois.nome
+        self.desistir(nome)
+        return nome
+
+    def __iter__(self):
+        no = self.ponta.depois
+        while no is not self.ponta:
+            yield no.nome
+            no = no.depois
+
+fila = Fila()
+for nome in ['Ana', 'Beto', 'Caio', 'Dora']:
+    fila.chegar(nome)
+fila.desistir('Beto')
+print(list(fila))
+print('atendida:', fila.atender(), '| resta:', list(fila))
+fila.desistir('Dora')
+fila.desistir('Caio')
+print('vazia:', list(fila))</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>['Ana', 'Caio', 'Dora']
+atendida: Ana | resta: ['Caio', 'Dora']
+vazia: []</samp></pre>
+<p>O nó de apoio evita casos especiais. Sem ele, tirar o primeiro, o último e o único pediriam cada um o seu <code>if</code>, e é ali que moram os erros.</p>
+<p>O exemplo usa o nome como chave para ficar curto, e por isso recusa uma segunda Ana. Num programa de verdade, use o número da senha, como no <a href="/disciplinas/estrutura-de-dados-em-python/a-etiqueta-que-leva-direto">capítulo 4</a>.</p>
+<h4 id="em-python-ja-vem-pronta">Em Python, já vem pronta</h4>
+<p>O <code>OrderedDict</code> junta as duas coisas: acha pela chave e leva o item para uma das <strong>pontas</strong> da ordem, com <a href="https://docs.python.org/3/library/collections.html#collections.OrderedDict.move_to_end" target="_blank" rel="noopener noreferrer"><code>move_to_end</code><span class="sr-only"> (abre em nova aba)</span></a>. Com ele se faz a caixa que guarda os <strong>usados por último</strong> e joga fora o esquecido:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>from collections import OrderedDict
+
+class Balcao:
+    &quot;&quot;&quot;Deixa à mão as fichas usadas por último.&quot;&quot;&quot;
+    def __init__(self, cabem):
+        self.cabem, self.fichas, self.idas = cabem, OrderedDict(), 0
+
+    def ficha(self, numero):
+        if numero in self.fichas:
+            self.fichas.move_to_end(numero)
+        else:
+            self.idas += 1                       # buscar no arquivo do fundo
+            self.fichas[numero] = f'ficha {numero}'
+            if len(self.fichas) &gt; self.cabem:
+                self.fichas.popitem(last=False)  # sai a mais esquecida
+        return self.fichas[numero]
+
+balcao = Balcao(3)
+for numero in [1, 2, 3, 1, 4, 1, 2]:
+    balcao.ficha(numero)
+print('à mão:', list(balcao.fichas), '| idas ao fundo:', balcao.idas)</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>à mão: [4, 1, 2] | idas ao fundo: 5</samp></pre>
+<p>Siga a conta: 1, 2 e 3 vão ao fundo. O 1 volta de graça. O 4 vai ao fundo e expulsa o 2, o mais esquecido. O 1 é de graça, e o 2, coitado, vai ao fundo outra vez.</p>
+<h3 id="passo-a-passo-preciso-de-uma-lista-ligada">Passo a passo: preciso de uma lista ligada?</h3>
+<ol>
+<li>Tira ou muda itens do <strong>meio</strong>, muitas vezes? Se não, use lista ou <code>deque</code>.</li>
+<li>Tem como chegar direto ao item, por uma chave? Se não, a procura já custa caro.</li>
+<li>Os itens têm chave única, e basta tirar do meio ou levar a uma ponta? Use <code>OrderedDict</code>. Ele não põe um item entre dois outros.</li>
+<li>Só guarda respostas de uma função? Use <code>lru_cache</code>.</li>
+<li>Sobrou algum caso? Escreva os nós, com nó de apoio.</li>
+<li>Teste quatro vezes: tirar o primeiro, o do meio, o último e o único.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Desenhe a fila Ana, Beto, Caio em três papéis, com &quot;antes&quot; e &quot;depois&quot;. Tire o Beto e conte os riscos.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Na lista ligada, a ordem mora nos bilhetes, e não no lugar.</p>
+<h3 id="exercicios-riscar-os-bilhetes">Riscar os bilhetes</h3>
+<h4 id="exercicios-1-c-vai-embora">1. C vai embora</h4>
+<p><strong>Enunciado.</strong> A fila é A, B, C, D, com bilhetes de “antes” e “depois”. Quais bilhetes mudam quando C sai?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Quem estava dos dois lados do C passa a se conhecer.</p>
+<p><strong>Resposta:</strong> <strong>o “depois” de B vira D, e o “antes” de D vira B</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-so-o-depois">2. Só o depois</h4>
+<p><strong>Enunciado.</strong> Se cada bilhete dissesse só quem vem depois, o que faltaria para tirar o C?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O risco é no bilhete de quem vem antes dele.</p>
+<p><strong>Resposta:</strong> <strong>saber quem é o B</strong>. É preciso andar desde o começo até achá-lo.</p>
+</div></details>
+<h4 id="exercicios-3-a-ordem-dos-riscos">3. A ordem dos riscos</h4>
+<p><strong>Enunciado.</strong> Em <code>desistir</code>, alguém trocou a ordem dos dois riscos. O programa quebra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Cada risco lê os vizinhos no bilhete de quem sai, e esse bilhete não mudou.</p>
+<p><strong>Resposta:</strong> <strong>não: dá o mesmo resultado</strong>, porque nenhum risco depende do outro.</p>
+</div></details>
+<h3 id="exercicios-as-fichas-a-mao">As fichas à mão</h3>
+<h4 id="exercicios-4-cinco-seis-sete-oito-cinco">4. Cinco, seis, sete, oito, cinco</h4>
+<p><strong>Enunciado.</strong> O balcão guarda as 3 fichas usadas por último. Pediram 5, 6, 7, 8 e 5. Quantas idas ao fundo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Quando a 8 chega, a 5 é a mais esquecida, e sai.</p>
+<p><strong>Resposta:</strong> <strong>5 idas</strong>. A 5 voltou logo depois de sair.</p>
+</div></details>
+<h4 id="exercicios-5-cinco-cinco-cinco">5. Cinco, cinco, cinco</h4>
+<p><strong>Enunciado.</strong> No mesmo balcão, vazio, pediram 5, 5, 5, 6 e 5. Quantas idas ao fundo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Só a primeira vez de cada ficha custa uma ida.</p>
+<p><strong>Resposta:</strong> <strong>2 idas</strong>: uma pela 5, outra pela 6.</p>
+</div></details>
+<h4 id="exercicios-6-o-preco-de-hoje">6. O preço de hoje</h4>
+<p><strong>Enunciado.</strong> Uma função busca o preço do dia, e alguém pôs <code>lru_cache</code> nela para ficar rápida. Qual é o risco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A resposta fica guardada, e o preço muda.</p>
+<p><strong>Resposta:</strong> <strong>devolver o preço velho</strong>. Ponha a data entre os parâmetros, ou limpe com <code>cache_clear()</code>.</p>
+</div></details>
+<h3 id="exercicios-vale-a-pena">Vale a pena?</h3>
+<h4 id="exercicios-7-ate-o-500">7. Até o 500</h4>
+<p><strong>Enunciado.</strong> Por que, numa lista ligada, ir ao item 500 é caro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Só os vizinhos dele sabem onde ele está.</p>
+<p><strong>Resposta:</strong> <strong>porque é preciso passar por todos os anteriores, um por um</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-inserir-e-barato">8. Inserir é barato</h4>
+<p><strong>Enunciado.</strong> Um colega quer trocar todas as listas por listas ligadas, “porque inserir é barato”. O que você responde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O barato são os riscos. Falta contar como se chega ao lugar.</p>
+<p><strong>Resposta:</strong> <strong>que só é barato com o bilhete na mão</strong>. Para percorrer e ir a uma posição, a lista do Python ganha, e gasta menos memória.</p>
+</div></details>
+<h4 id="exercicios-9-a-lista-vazia">9. A lista vazia</h4>
+<p><strong>Enunciado.</strong> No exemplo do capítulo, o que é a <code>ponta</code> quando não há ninguém na fila?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Ela é um bilhete de apoio, que liga o fim ao começo.</p>
+<p><strong>Resposta:</strong> <strong>um nó que aponta para si mesmo dos dois lados</strong>. Por isso, percorrer a fila vazia para na hora.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-que-nao-se-deve-guardar">1. O que não se deve guardar</h3>
+<p>O <code>lru_cache</code> do Python guarda as respostas usadas há menos tempo. A documentação diz quando evitá-lo: em funções que mudam algo fora delas, ou que dão outra resposta a cada vez, como a hora ou um sorteio.</p>
+<p><strong>O que fazer:</strong> antes de guardar as respostas de uma função, pergunte: com os mesmos dados, ela sempre responde igual?</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/functools.html#functools.lru_cache" target="_blank" rel="noopener noreferrer">Python, lru_cache<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-quase-o-mais-esquecido">2. Quase o mais esquecido</h3>
+<p>O Redis, um banco que guarda dados na memória, pode ser configurado para jogar fora os menos usados quando enche. Nesse modo, não procura o mais esquecido de todos: sorteia alguns e tira o pior deles. Chega perto, gastando menos.</p>
+<p><strong>O que fazer:</strong> se a sua caixa de respostas guardadas é enorme, pergunte se precisa do mais esquecido exato. Perto pode bastar.</p>
+<p><strong>Fonte:</strong> <a href="https://redis.io/docs/latest/develop/reference/eviction/" target="_blank" rel="noopener noreferrer">Redis, o que sai quando a memória enche<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-lista-de-musicas">3. A lista de músicas</h3>
+<p><strong>Exemplo nosso:</strong> numa lista de milhares de faixas, “toque por último” tirava a música do meio e a punha no fim. Com um <code>OrderedDict</code> por código da faixa, <code>move_to_end</code> faz isso sem empurrar as outras.</p>
+<p><strong>O que fazer:</strong> se os itens têm código e só mudam para o começo ou para o fim, experimente o <code>OrderedDict</code> antes de escrever uma lista ligada.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Estrutura de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-em-python/a-etiqueta-que-leva-direto"><span>Anterior:</span> A etiqueta que leva direto</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-em-python/abrir-a-lista-no-meio"><span>Próximo:</span> Abrir a lista no meio</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

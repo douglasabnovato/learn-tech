@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threads | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Duas partes do programa ao mesmo tempo, com trava, espera e os erros que só aparecem às vezes." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/threads" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Threads | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Duas partes do programa ao mesmo tempo, com trava, espera e os erros que só aparecem às vezes." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/threads" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Threads</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 9 de 11</p>
+        <h1>Threads</h1>
+        <p class="faixa__resumo">Duas partes do programa ao mesmo tempo, com trava, espera e os erros que só aparecem às vezes.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/threads">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-que-serve">Para que serve</a></li>
+                  <li class="guia-sumario__n3"><a href="#criar-comecar-e-esperar">Criar, começar e esperar</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-duas-mexem-na-mesma-coisa">Quando duas mexem na mesma coisa</a></li>
+                  <li class="guia-sumario__n3"><a href="#esperar-com-educacao">Esperar com educação</a></li>
+                  <li class="guia-sumario__n3"><a href="#impasse">Impasse</a></li>
+                  <li class="guia-sumario__n3"><a href="#dividir-o-trabalho">Dividir o trabalho</a></li>
+                  <li class="guia-sumario__n3"><a href="#pedir-para-parar">Pedir para parar</a></li>
+                  <li class="guia-sumario__n3"><a href="#threads-virtuais">Threads virtuais</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-andar-ao-mesmo-tempo">Andar ao mesmo tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-que-aparece-primeiro">1. O que aparece primeiro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quantas-ordens">2. Quantas ordens?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quatro-somas-e-o-que-sobra">3. Quatro somas, e o que sobra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-estado-de-cada-uma">4. O estado de cada uma</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-travas">Travas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-consertar-o-contador-de-visitas">5. Consertar o contador de visitas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-travas-que-nao-se-encontram">6. Travas que não se encontram</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-saldo-que-ficou-negativo">7. O saldo que ficou negativo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-equipes-de-threads">Equipes de threads</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-programa-que-nao-acaba">8. O programa que não acaba</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-repartir-as-paginas">9. Repartir as páginas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-impasse-tempo-e-vez">Impasse, tempo e vez</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-onde-esta-o-impasse">10. Onde está o impasse?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-mais-threads-menos-tempo">11. Mais threads, menos tempo?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-pingue-pongue">12. Pingue-pongue</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-tela-que-nao-congela">1. A tela que não congela</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-data-que-saiu-trocada">2. A data que saiu trocada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-um-servidor-com-uma-thread-para-cada-pedido">3. Um servidor com uma thread para cada pedido</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma <strong>thread</strong> é uma linha de execução. Um programa pode ter várias, andando ao mesmo tempo.</li>
+<li>Elas dividem a mesma memória. É o que as torna úteis, e é de onde vêm os erros.</li>
+<li>Uma <strong>trava</strong> faz vários passos valerem por um. Quem espera sem trabalhar solta a trava e <strong>dorme</strong>.</li>
+<li>O melhor é dividir o trabalho de um jeito que quase nada precise de trava.</li>
+</ul>
+<h3 id="para-que-serve">Para que serve</h3>
+<ul>
+<li><strong>Não parar enquanto espera.</strong> Um programa baixa um arquivo e continua respondendo aos cliques.</li>
+<li><strong>Terminar antes.</strong> Uma conta grande é dividida entre os núcleos do processador.</li>
+</ul>
+<p>O segundo caso tem limite. Se uma parte do trabalho não pode ser dividida, ela manda no tempo final. O exercício 11 faz essa conta.</p>
+<h3 id="criar-comecar-e-esperar">Criar, começar e esperar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Thread t = new Thread(() -&gt; somarTudo(notas));
+t.start();
+// a main continua aqui, ao mesmo tempo
+t.join();   // espera t acabar</code></pre></div>
+<ul>
+<li>A tarefa é um <code>Runnable</code>: uma função que não recebe nem devolve nada. Também dá para criar uma filha de <code>Thread</code>, mas isso gasta a única herança da classe sem precisar.</li>
+<li><code>start</code> cria a linha nova. <code>run</code> é só o método: quem o chama é quem o roda.</li>
+<li>Cada thread começa <strong>uma vez</strong>. Um segundo <code>start</code> lança <code>IllegalThreadStateException</code>.</li>
+<li><code>join</code> espera a outra acabar. Se ela terminou por causa de um erro, também acabou, e o <code>join</code> volta.</li>
+</ul>
+<h4 id="os-estados">Os estados</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os estados: Estado, A thread está" tabindex="0"><table>
+<thead><tr><th scope="col">Estado</th><th scope="col">A thread está</th></tr></thead>
+<tbody>
+<tr><td><code>NEW</code></td><td>criada, sem <code>start</code></td></tr>
+<tr><td><code>RUNNABLE</code></td><td>rodando ou esperando a vez no processador</td></tr>
+<tr><td><code>BLOCKED</code></td><td>parada na porta: a trava está com outra</td></tr>
+<tr><td><code>WAITING</code></td><td>dormindo, até alguém avisar (<code>wait</code>) ou acabar (<code>join</code>)</td></tr>
+<tr><td><code>TIMED_WAITING</code></td><td>dormindo, com hora para acordar (<code>sleep</code>, por exemplo)</td></tr>
+<tr><td><code>TERMINATED</code></td><td>acabada</td></tr>
+</tbody></table></div>
+<p>O <code>getState</code> serve para entender um problema, e não para decidir o que fazer. Quando você lê a resposta, ela já pode ter mudado.</p>
+<h4 id="a-ordem-nao-e-sua">A ordem não é sua</h4>
+<p>Quem escolhe quem anda é o sistema. Duas execuções iguais podem dar ordens diferentes. A <strong>prioridade</strong> é um pedido, e não uma garantia. O <code>Thread.sleep(100)</code> também não: ele diz quanto dormir, e não que a outra já terminou.</p>
+<h4 id="threads-de-servico">Threads de serviço</h4>
+<p>O programa acaba quando acabam as threads comuns. As de serviço, chamadas <em>daemon</em>, são encerradas junto, no meio do que estiverem fazendo. Marque com <code>setDaemon(true)</code> antes do <code>start</code>, e nunca para algo que grava dados.</p>
+<h3 id="quando-duas-mexem-na-mesma-coisa">Quando duas mexem na mesma coisa</h3>
+<p><code>valor++</code> parece um passo, e são três: ler, somar e guardar. Se duas threads leem o mesmo 5, as duas guardam 6. Uma soma se perdeu.</p>
+<p>É a <strong>condição de corrida</strong>. O pior dela é que quase sempre dá certo: o erro aparece um dia, com o sistema cheio, e some quando você vai olhar.</p>
+<h4 id="a-trava">A trava</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>public synchronized void somarUm() {
+    valor++;
+}</code></pre></div>
+<p>Todo objeto do Java tem uma trava. Um método <code>synchronized</code> pega a do próprio objeto ao entrar e solta ao sair, mesmo que saia por uma exceção. Enquanto isso, quem quiser entrar em <strong>qualquer</strong> método <code>synchronized</code> do mesmo objeto espera.</p>
+<ul>
+<li><strong>Ler também precisa.</strong> Sem a trava, uma thread pode ver um valor antigo por muito tempo.</li>
+<li><strong>A mesma trava para todos.</strong> Uma thread com a trava de A e outra com a de B não se protegem.</li>
+<li><strong>O conjunto todo.</strong> Conferir o saldo e tirar o dinheiro precisam estar juntos, na mesma trava. Dois métodos protegidos, chamados um depois do outro, deixam uma fresta entre eles.</li>
+</ul>
+<p>Para proteger só um trecho, ou outro objeto: <code>synchronized (objeto) { … }</code>.</p>
+<h3 id="esperar-com-educacao">Esperar com educação</h3>
+<p>Um garçom chega ao balcão, e não há prato. Ele não pode ficar perguntando sem parar, nem dormir com a chave da cozinha no bolso.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>while (itens.isEmpty()) {
+    wait();
+}
+T item = itens.removeFirst();
+notifyAll();</code></pre></div>
+<ul>
+<li><code>wait</code> dorme <strong>e</strong> solta a trava. Ao acordar, precisa pegá-la de novo.</li>
+<li><code>notifyAll</code> acorda todos que dormem naquele objeto. <code>notify</code> acorda um só, e o Java não diz qual.</li>
+<li>Os três só podem ser chamados com a trava na mão.</li>
+<li>Use sempre <code>while</code>, e não <code>if</code>. Entre o aviso e a sua vez, outro pode ter levado o item. E a documentação avisa que uma thread pode acordar sem aviso nenhum.</li>
+</ul>
+<p>No dia a dia, prefira o que já vem pronto. O nosso <code>Balcao</code> existe no Java com o nome de <code>ArrayBlockingQueue</code>, com <code>put</code> e <code>take</code>.</p>
+<h4 id="semaforo">Semáforo</h4>
+<p>Quando o limite é de quantidade, como 3 impressoras para 20 pessoas, use um <code>Semaphore(3)</code>: <code>acquire</code> pega uma vaga, ou espera, e <code>release</code> devolve. Ao contrário da trava, quem devolve não precisa ser quem pegou. Por isso, ele também serve para uma thread avisar a outra.</p>
+<h3 id="impasse">Impasse</h3>
+<p>Ana tem a trava 1 e quer a 2. Bia tem a 2 e quer a 1. As duas esperam para sempre, e o programa não mostra erro nenhum: só para.</p>
+<p>A saída mais simples é <strong>combinar a ordem</strong>: todo mundo pega primeiro a de menor número, seja qual for o sentido da transferência. É o que faz <code>Conta.transferir</code>.</p>
+<h3 id="dividir-o-trabalho">Dividir o trabalho</h3>
+<p>Criar threads à mão é raro. O comum é ter uma <strong>equipe</strong> e entregar tarefas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>ExecutorService equipe = Executors.newFixedThreadPool(4);
+Future&lt;Integer&gt; resposta = equipe.submit(() -&gt; contarParte(parte, palavra));
+int quantas = resposta.get();   // espera a resposta
+equipe.shutdown();              // sem isto, o programa não acaba</code></pre></div>
+<ul>
+<li>A tarefa é um <code>Callable</code>: como o <code>Runnable</code>, mas devolve um valor e pode lançar exceção.</li>
+<li>Se a tarefa falhou, o <code>get</code> lança uma <code>ExecutionException</code>, com o erro verdadeiro dentro.</li>
+<li>Desde o Java 19, a equipe pode ir num <code>try</code> com recurso, e o <code>shutdown</code> é feito por ele.</li>
+</ul>
+<p>Repare em <code>BuscaEmPartes</code>: cada tarefa conta na <strong>sua</strong> variável e devolve o número. Só uma thread soma. Não há variável dividida, e não há trava.</p>
+<h4 id="do-mais-simples-ao-mais-delicado">Do mais simples ao mais delicado</h4>
+<ol>
+<li>Não divida nada: cada thread com os seus dados, e a resposta no fim.</li>
+<li>Divida só o que <strong>não muda</strong>: <code>String</code>, <code>record</code> com campos que não mudam.</li>
+<li>Use o que já vem pronto: <code>AtomicInteger</code> para um contador, <code>ConcurrentHashMap</code>, <code>ArrayBlockingQueue</code>.</li>
+<li>Só então escreva <code>synchronized</code>. E deixe <code>wait</code> e <code>notifyAll</code> por último.</li>
+</ol>
+<h3 id="pedir-para-parar">Pedir para parar</h3>
+<p><code>t.interrupt()</code> é um pedido. Se a thread dorme, ela acorda com <code>InterruptedException</code>. Quem recebe arruma o que falta e sai. Um <code>catch</code> vazio aqui joga o pedido fora. Se você não pode tratar, refaça o pedido com <code>Thread.currentThread().interrupt()</code>.</p>
+<p>O antigo <code>stop</code> parava à força e soltava as travas com os dados pela metade. No Java 21, ele só lança uma exceção.</p>
+<h3 id="threads-virtuais">Threads virtuais</h3>
+<p>Desde o Java 21, <code>Thread.ofVirtual().start(tarefa)</code> cria uma thread muito mais barata. Dá para ter centenas de milhares. Servem para quem passa o tempo <strong>esperando</strong>, como um servidor. Não fazem uma conta andar mais rápido: os núcleos são os mesmos.</p>
+<p>A <a href="/laboratorio/threads">demonstração</a> mostra com quem está a trava em cada passo e os erros mais comuns.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Um programa com um erro de corrida passou em cem testes. Isso prova o quê?</li>
+<li>Por que o <code>wait</code> precisa soltar a trava?</li>
+<li>Dois métodos <code>synchronized</code> de objetos diferentes podem rodar ao mesmo tempo?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Só que, naquelas cem ordens, o erro não apareceu.</li>
+<li>Porque quem vai resolver a espera precisa entrar com a mesma trava.</li>
+<li>Podem. Cada objeto tem a sua.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-andar-ao-mesmo-tempo">Andar ao mesmo tempo</h3>
+<h4 id="exercicios-1-o-que-aparece-primeiro">1. O que aparece primeiro?</h4>
+<p><strong>Enunciado.</strong> A main cria uma thread que mostra &quot;B&quot;, chama <code>start</code> e, na linha seguinte, mostra &quot;A&quot;. O que aparece? E se for <code>run</code> no lugar de <code>start</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Depois do <code>start</code>, há duas linhas andando, e ninguém combinou a ordem. Com <code>run</code>, a própria main mostra &quot;B&quot; e só depois segue.</p>
+<p><strong>Resposta.</strong> Com <code>start</code>, pode ser &quot;A B&quot; ou &quot;B A&quot;. Com <code>run</code>, é sempre &quot;B A&quot;, e a thread nova nunca começou.</p>
+</div></details>
+<h4 id="exercicios-2-quantas-ordens">2. Quantas ordens?</h4>
+<p><strong>Enunciado.</strong> A thread A mostra A1 e depois A2. A thread B mostra B1 e depois B2. Quantas saídas diferentes podem aparecer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A ordem dentro de cada uma é fixa. O que varia é a mistura. São 4 lugares, e escolho 2 para a A: 4 × 3 / 2.</p>
+<p><strong>Resposta.</strong> 6: A1 A2 B1 B2, A1 B1 A2 B2, A1 B1 B2 A2, B1 A1 A2 B2, B1 A1 B2 A2 e B1 B2 A1 A2.</p>
+</div></details>
+<h4 id="exercicios-3-quatro-somas-e-o-que-sobra">3. Quatro somas, e o que sobra</h4>
+<p><strong>Enunciado.</strong> Duas threads fazem <code>valor++</code> duas vezes cada, sem trava, a partir de 0. Que valores podem aparecer no fim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O 4 é o caso certo. O 3 aparece se uma soma se perder. O 2 aparece se as duas voltas andarem sempre juntas. Menos do que 2 não sai: a última thread a acabar leu, na sua segunda volta, pelo menos o 1 da primeira.</p>
+<p>Há um caminho curioso para o 2. Ana lê 0 e para. Bia faz a sua primeira soma. Ana guarda 1 por cima. Bia lê esse 1. Ana faz a segunda, e Bia guarda 2.</p>
+<p><strong>Resposta.</strong> 2, 3 ou 4.</p>
+</div></details>
+<h4 id="exercicios-4-o-estado-de-cada-uma">4. O estado de cada uma</h4>
+<p><strong>Enunciado.</strong> Diga o estado: a) chamou <code>sleep(500)</code> b) quer entrar num método <code>synchronized</code> ocupado c) chamou <code>outra.join()</code> d) está numa conta longa e) foi criada e esquecida</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Dormir com hora marcada é diferente de dormir até alguém avisar. E estar na porta é diferente dos dois.</p>
+<p><strong>Resposta.</strong> a) <code>TIMED_WAITING</code> b) <code>BLOCKED</code> c) <code>WAITING</code> d) <code>RUNNABLE</code> e) <code>NEW</code></p>
+</div></details>
+<h3 id="exercicios-travas">Travas</h3>
+<h4 id="exercicios-5-consertar-o-contador-de-visitas">5. Consertar o contador de visitas</h4>
+<p><strong>Enunciado.</strong> O que está errado?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Visitas {
+    private int total;
+    public void chegou() { total++; }
+    public synchronized int total() { return total; }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Só a leitura está protegida. Duas chegadas ao mesmo tempo ainda podem se perder, porque <code>chegou</code> não pede trava nenhuma.</p>
+<p><strong>Resposta.</strong> Pôr <code>synchronized</code> também em <code>chegou</code>. Outra saída é trocar o <code>int</code> por um <code>AtomicInteger</code> e usar <code>incrementAndGet()</code>, que soma num passo só, sem você escrever a trava.</p>
+</div></details>
+<h4 id="exercicios-6-travas-que-nao-se-encontram">6. Travas que não se encontram</h4>
+<p><strong>Enunciado.</strong> Cada thread faz <code>synchronized (new Object()) { contador.valor++; }</code>. Isso protege a soma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A trava é do objeto. Cada volta cria um objeto novo, e cada thread fica com a sua. Ninguém espera ninguém.</p>
+<p><strong>Resposta.</strong> Não. A soma ainda se perde. As duas precisam usar o <strong>mesmo</strong> objeto, guardado num campo <code>final</code>. Pelo mesmo motivo, não use como trava um campo que troca de valor: ao trocar, as threads passam a olhar travas diferentes.</p>
+</div></details>
+<h4 id="exercicios-7-o-saldo-que-ficou-negativo">7. O saldo que ficou negativo</h4>
+<p><strong>Enunciado.</strong> Uma conta tem 100. <code>temSaldo(80)</code> e <code>tirar(80)</code> são <code>synchronized</code>. Duas threads fazem <code>if (conta.temSaldo(80)) conta.tirar(80);</code>. Pode dar errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cada método está protegido, mas não há nada protegendo o espaço entre os dois. As duas perguntam, as duas ouvem sim, e as duas tiram.</p>
+<p><strong>Resposta.</strong> Pode: o saldo fica em -60. A pergunta e a retirada precisam estar num método só, como em <code>Conta.transferir</code>, que confere e tira com a mesma trava.</p>
+</div></details>
+<h3 id="exercicios-equipes-de-threads">Equipes de threads</h3>
+<h4 id="exercicios-8-o-programa-que-nao-acaba">8. O programa que não acaba</h4>
+<p><strong>Enunciado.</strong> O programa mostrou o resultado certo, mas o terminal não voltou. Ele usa <code>Executors.newFixedThreadPool(4)</code>. O que faltou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> As quatro threads da equipe continuam vivas, esperando mais tarefas. Elas não são de serviço, e o programa só acaba quando as threads comuns acabam.</p>
+<p><strong>Resposta.</strong> Faltou <code>equipe.shutdown()</code>, num <code>finally</code>, para valer também quando há erro.</p>
+</div></details>
+<h4 id="exercicios-9-repartir-as-paginas">9. Repartir as páginas</h4>
+<p><strong>Enunciado.</strong> <code>BuscaEmPartes</code> reparte 10 páginas entre 4 threads. Quantas páginas em cada parte? E 3 páginas entre 5 threads?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O tamanho da parte é a divisão arredondada para cima: (10 + 3) / 4 = 3, com inteiros. Partes de 3 até acabar. Para 3 páginas e 5 threads, (3 + 4) / 5 = 1.</p>
+<p><strong>Resposta.</strong> 3, 3, 3 e 1. No segundo caso, três partes de 1, e duas threads ficam sem trabalho.</p>
+</div></details>
+<h3 id="exercicios-impasse-tempo-e-vez">Impasse, tempo e vez</h3>
+<h4 id="exercicios-10-onde-esta-o-impasse">10. Onde está o impasse?</h4>
+<p><strong>Enunciado.</strong> Uma tela usa a trava da <code>agenda</code> e depois a do <code>contato</code>. Um serviço usa a do <code>contato</code> e depois a da <code>agenda</code>. O programa para uma vez por semana. Explique e conserte.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Quase sempre um dos dois termina antes de o outro começar. Uma vez por semana, a tela pega a agenda, e o serviço pega o contato, no mesmo instante. Cada um quer o que está com o outro.</p>
+<p><strong>Resposta.</strong> Combinar uma ordem só, por exemplo agenda e depois contato, nos dois lugares. Para confirmar a suspeita, o comando <code>jstack</code>, que vem com o JDK, mostra onde cada thread está parada.</p>
+</div></details>
+<h4 id="exercicios-11-mais-threads-menos-tempo">11. Mais threads, menos tempo?</h4>
+<p><strong>Enunciado.</strong> Um trabalho leva 100 segundos: 20 não podem ser divididos, e 80 podem. Quanto leva com 2, 4 e 8 threads, num computador com 8 núcleos? Qual é o melhor tempo possível?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> O tempo é 20 + 80 / n. Com 2, 20 + 40. Com 4, 20 + 20. Com 8, 20 + 10. Por mais threads que haja, os 20 ficam.</p>
+<p><strong>Resposta.</strong> 60, 40 e 30 segundos. Nunca menos de 20: o trabalho não fica nem 5 vezes mais rápido. Na prática, ainda há o custo de criar threads e juntar as respostas.</p>
+</div></details>
+<h4 id="exercicios-12-pingue-pongue">12. Pingue-pongue</h4>
+<p><strong>Enunciado.</strong> Uma thread mostra &quot;ping&quot;, a outra mostra &quot;pong&quot;, e elas precisam se alternar sempre, começando por &quot;ping&quot;. Use dois semáforos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Cada semáforo é a vez de alguém. Começa com uma vaga para o ping e nenhuma para o pong. Quem joga passa a vez ao outro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Semaphore vezDoPing = new Semaphore(1);
+Semaphore vezDoPong = new Semaphore(0);
+
+// thread do ping, a cada volta
+vezDoPing.acquire();
+System.out.println(&quot;ping&quot;);
+vezDoPong.release();
+
+// thread do pong, a cada volta
+vezDoPong.acquire();
+System.out.println(&quot;pong&quot;);
+vezDoPing.release();</code></pre></div>
+<p><strong>Resposta.</strong> Em qualquer ordem que o sistema escolha, a saída é ping, pong, ping, pong. Aqui, quem devolve a vaga não é quem a pegou. Com uma trava comum, isso não seria possível.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-tela-que-nao-congela">1. A tela que não congela</h3>
+<p>Num programa de janelas em Java, com Swing, uma thread só cuida da tela: ela recebe os cliques e desenha. Se você baixar um arquivo dentro do clique de um botão, ela fica ocupada, e a janela para de responder.</p>
+<p>O tutorial da Oracle separa os papéis: tarefas rápidas na thread da tela, e tarefas longas numa thread à parte. Para mexer na tela, a outra devolve o recado:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>new Thread(() -&gt; {
+    String texto = baixar(endereco);
+    SwingUtilities.invokeLater(() -&gt; campo.setText(texto));
+}).start();</code></pre></div>
+<p><strong>Fonte:</strong> The Java Tutorials, <a href="https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html" target="_blank" rel="noopener noreferrer">Concurrency in Swing<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-data-que-saiu-trocada">2. A data que saiu trocada</h3>
+<p>Um programa com várias threads costuma guardar um formatador de datas num campo <code>static</code>, para reaproveitar. Com <code>SimpleDateFormat</code>, isso é um erro: a documentação diz que ele não é protegido e pede um para cada thread, ou uma trava por fora. Duas threads ao mesmo tempo podem embaralhar as datas uma da outra.</p>
+<p>A própria documentação sugere a troca: o <code>DateTimeFormatter</code>, que não muda depois de criado. É o item 2 da nossa lista: dividir só o que não muda.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/SimpleDateFormat.html" target="_blank" rel="noopener noreferrer">SimpleDateFormat<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-um-servidor-com-uma-thread-para-cada-pedido">3. Um servidor com uma thread para cada pedido</h3>
+<p>Um servidor simples atende cada pedido numa thread. O código fica fácil de ler, de cima para baixo. O problema era o custo: a thread comum é do sistema operacional, e não dá para ter muitas. E cada pedido passa quase todo o tempo esperando o banco de dados ou outra máquina.</p>
+<p>As threads virtuais, do Java 21, foram criadas para esse caso. O texto da proposta diz também o que não fazer com elas: não monte uma equipe fixa, porque são baratas e podem ser criadas uma por tarefa.</p>
+<p><strong>Fonte:</strong> <a href="https://openjdk.org/jeps/444" target="_blank" rel="noopener noreferrer">JEP 444: Virtual Threads<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/funcoes-como-valores-e-fluxos"><span>Anterior:</span> Funções como valores e fluxos</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/objetos-no-banco-de-dados"><span>Próximo:</span> Objetos no banco de dados</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

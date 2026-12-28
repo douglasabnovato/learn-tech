@@ -1,0 +1,413 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vetores | Algoritmos | learnTECH</title>
+    <meta name="description" content="Muitos valores do mesmo tipo com um nome só: percorrer, procurar, contar e não passar do fim." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/vetores" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Vetores | Algoritmos | learnTECH" />
+    <meta property="og:description" content="Muitos valores do mesmo tipo com um nome só: percorrer, procurar, contar e não passar do fim." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/vetores" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos">Algoritmos</a></li>
+            <li><span aria-current="page">Vetores</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos: capítulo 4 de 7</p>
+        <h1>Vetores</h1>
+        <p class="faixa__resumo">Muitos valores do mesmo tipo com um nome só: percorrer, procurar, contar e não passar do fim.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/vetores">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-um-vetor">Por que um vetor</a></li>
+                  <li class="guia-sumario__n3"><a href="#criar">Criar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usar">Usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passar-do-fim">Passar do fim</a></li>
+                  <li class="guia-sumario__n3"><a href="#quatro-jeitos-de-percorrer">Quatro jeitos de percorrer</a></li>
+                  <li class="guia-sumario__n3"><a href="#vetor-e-funcao">Vetor e função</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-posicao-ou-valor">1. Posição ou valor?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-ache-os-tres-erros">2. Ache os três erros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-teste-de-mesa">3. Teste de mesa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-percorrer">Percorrer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-acima-da-media">4. Acima da média</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-subiu-ou-desceu">5. Subiu ou desceu?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-recorde">6. O recorde</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-todos-em-ordem">7. Todos em ordem?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-e-procurar">Contar e procurar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-as-faces-do-dado">8. As faces do dado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-achar-o-codigo">9. Achar o código</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mudar">Mudar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-andar-a-fila">10. Andar a fila</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-abrir-lugar">11. Abrir lugar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-espelho">12. O espelho</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-uma-imagem-e-um-vetor">1. Uma imagem é um vetor</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-som-tambem">2. Um som também</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-passar-do-fim-e-uma-falha-famosa">3. Passar do fim é uma falha famosa</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Este capítulo usa só o que os capítulos 1 a 3 ensinaram.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um vetor é uma fila de caixas do mesmo tipo, com um nome só.</li>
+<li>Cada caixa tem uma posição, e a primeira é a <strong>0</strong>.</li>
+<li>Com um <code>for</code>, a mesma linha serve para todas as caixas.</li>
+<li>O C não confere se a posição existe: quem confere é você.</li>
+</ul>
+<h3 id="por-que-um-vetor">Por que um vetor</h3>
+<p>Para somar 7 números, basta um acumulador: lê, soma e esquece. Mas quantos dias ficaram <strong>acima da média</strong>? A média só é conhecida no fim, e aí é preciso olhar os valores de novo. Eles têm de estar guardados.</p>
+<p>Sete variáveis, <code>dia1</code>, <code>dia2</code> e assim por diante, resolvem mal: cada uma pede a sua linha. E se fossem 365?</p>
+<h3 id="criar">Criar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int passos[7];</code></pre></div>
+<p>São 7 caixas de <code>int</code>, nas posições <strong>0 a 6</strong>. O 7 é a quantidade, e não a última posição.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Criar: Forma, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">int v[4];</span></code></td><td>4 caixas sem valor conhecido</td></tr>
+<tr><td><code>int <span class="guia-inteiro">v[4]</span> = {5, 8, 2, 6};</code></td><td>uma lista, na ordem</td></tr>
+<tr><td><code>int <span class="guia-inteiro">v[4]</span> = {5};</code></td><td>o 5 na primeira, e <strong>zero</strong> nas outras</td></tr>
+<tr><td><code>int <span class="guia-inteiro">v[4]</span> = {0};</code></td><td>tudo zero</td></tr>
+<tr><td><code>int <span class="guia-inteiro">v[]</span> = {5, 8, 2};</code></td><td>o compilador conta: 3 caixas</td></tr>
+</tbody></table></div>
+<p>Dentro do <code>main</code>, um vetor sem lista começa com restos, como qualquer variável do capítulo 1.</p>
+<h4 id="dar-nome-ao-tamanho">Dar nome ao tamanho</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>#define DIAS 7
+
+int passos[DIAS];</code></pre></div>
+<p>O <code>#define</code> fica no alto do arquivo, sem <code>=</code> e sem <code>;</code>. Antes de compilar, cada <code>DIAS</code> é trocado por 7. O número aparece num lugar só, e o nome diz o que ele é.</p>
+<p>O tamanho não muda depois. Se não souber quantos valores virão, escolha um máximo, use só as primeiras caixas e guarde numa variável <strong>quantas estão em uso</strong>. Não aceite mais do que o máximo.</p>
+<h3 id="usar">Usar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>passos[2] = 9000;
+passos[i] = passos[i] + 1;
+scanf(&quot;%d&quot;, &amp;passos[i]);</code></pre></div>
+<p>Entre os colchetes vai qualquer conta que dê um inteiro. Não confunda a <strong>posição</strong> com o <strong>valor</strong>: em <code>v[2] = 9</code>, a posição é 2, e o valor é 9.</p>
+<h4 id="percorrer">Percorrer</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 0; i &lt; DIAS; i++) {
+    soma = soma + passos[i];
+}</code></pre></div>
+<p>Este é o <code>for</code> para decorar: começa em 0, vai <strong>enquanto for menor</strong> que o tamanho.</p>
+<p>O vetor não pode ser usado de uma vez só. Não há <code>printf</code> de um vetor de números inteiro, nem <code>a = b</code> para copiar um no outro, nem <code>a == b</code> para comparar o conteúdo. Faça caixa por caixa.</p>
+<h3 id="passar-do-fim">Passar do fim</h3>
+<p>Num vetor de 3 caixas, a posição 3 não existe. Mas o programa compila, e o C usa o que estiver ali na memória.</p>
+<p>O resultado pode ser um número estranho, o programa parado, outra variável estragada ou <strong>nada de visível</strong>. O último é o pior, porque o erro fica escondido.</p>
+<p>Três causas comuns:</p>
+<ul>
+<li><code>&lt;=</code> no lugar de <code>&lt;</code>;</li>
+<li>usar uma posição que a pessoa digitou, sem conferir;</li>
+<li>olhar o vizinho, <code>v[i + 1]</code>, na última volta.</li>
+</ul>
+<p>O <code>gcc</code> tem uma opção que pega muitos desses erros, mas não todos: <code>-fsanitize=address,undefined</code>. O programa avisa e para na hora do erro.</p>
+<h3 id="quatro-jeitos-de-percorrer">Quatro jeitos de percorrer</h3>
+<h4 id="achar-o-maior">Achar o maior</h4>
+<p>Guarde a <strong>posição</strong> do maior até agora, e comece pela primeira caixa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int m = 0;
+for (int i = 1; i &lt; n; i++) {
+    if (v[i] &gt; v[m]) {
+        m = i;
+    }
+}</code></pre></div>
+<p>Começar com um valor inventado, como <code>maior = 0</code>, falha quando todos são negativos.</p>
+<h4 id="procurar">Procurar</h4>
+<p>Ao achar, pare. Se acabar sem achar, responda com algo que nunca seria uma posição, como −1. Quem chamou precisa conferir o −1 <strong>antes</strong> de usar a resposta como posição.</p>
+<h4 id="contar-por-valor">Contar por valor</h4>
+<p>Para contar as faces de um dado, crie um contador para cada face. A face é a posição: <code>vezes[face]++</code>. Confira antes se o valor cabe no vetor.</p>
+<h4 id="andar-com-as-caixas">Andar com as caixas</h4>
+<p>Para tirar o primeiro, cada caixa recebe a seguinte, <strong>do começo para o fim</strong>. Para abrir lugar no começo, cada caixa recebe a anterior, <strong>do fim para o começo</strong>. Na ordem trocada, um valor é apagado antes de ser copiado.</p>
+<h3 id="vetor-e-funcao">Vetor e função</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int posicaoDoMaior(const int v[], int n);</code></pre></div>
+<ul>
+<li>No parâmetro, os colchetes ficam vazios. Na chamada, vai só o nome: <code>posicaoDoMaior(pontos, n)</code>.</li>
+<li><strong>O tamanho vai junto</strong>, em outro parâmetro. A função não tem como descobrir.</li>
+<li><strong>O vetor não é copiado.</strong> A função usa as mesmas caixas de quem chamou, e pode mudá-las.</li>
+<li><code>const</code> na frente avisa que a função só vai ler. Se ela tentar mudar, o compilador recusa.</li>
+</ul>
+<p>É o contrário do que acontece com um <code>int</code>, no capítulo 2. O <code>return</code> não devolve um vetor: para isso, a função muda o que recebeu.</p>
+<p>A <a href="/laboratorio/vetores">demonstração</a> mostra cada caixa lida e mudada.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Quais são as posições de <code>double precos[10]</code>?</li>
+<li>O que há em cada caixa de <code>int v[5] = {3, 1};</code>?</li>
+<li>Por que a função precisa receber o tamanho do vetor?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>De 0 a 9.</li>
+<li>3, 1, 0, 0 e 0.</li>
+<li>Porque ela recebe só o lugar das caixas, e não quantas são.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>semana.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>As linhas soltas ficam dentro do <code>main</code>.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-posicao-ou-valor">1. Posição ou valor?</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[5] = {2, 4, 1, 3, 0};
+printf(&quot;%d\n&quot;, v[1]);
+printf(&quot;%d\n&quot;, v[1] + 1);
+printf(&quot;%d\n&quot;, v[1 + 1]);
+printf(&quot;%d\n&quot;, v[v[1]]);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>4
+5
+1
+0</samp></pre>
+<p><strong>Resolução.</strong> Na última, faça de dentro para fora: <code>v[1]</code> é 4, e <code>v[4]</code> é 0.</p>
+</div></details>
+<h4 id="exercicios-2-ache-os-tres-erros">2. Ache os três erros</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>#define N = 4
+int v[N] = {1, 2, 3, 4, 5};
+v[4] = 10;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>O <code>#define</code> não leva <code>=</code>. O certo é <code>#define N 4</code>.</li>
+<li>São 5 valores para 4 caixas. O compilador reclama.</li>
+<li>A posição 4 não existe: elas vão de 0 a 3. Este o compilador pode deixar passar.</li>
+</ol>
+</div></details>
+<h4 id="exercicios-3-teste-de-mesa">3. Teste de mesa</h4>
+<p><strong>Enunciado.</strong> Como fica o vetor?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[5] = {1, 1, 0, 0, 0};
+for (int i = 2; i &lt; 5; i++) {
+    v[i] = v[i - 1] * 2 + v[i - 2];
+}
+printf(&quot;%d %d %d\n&quot;, v[2], v[3], v[4]);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>3 7 17</samp></pre>
+<p><strong>Resolução.</strong> Com <code>i</code> igual a 2: 1 × 2 + 1 = 3. Com 3: 3 × 2 + 1 = 7. Com 4: 7 × 2 + 3 = 17. O laço começa em 2 porque olha duas caixas para trás.</p>
+</div></details>
+<h3 id="exercicios-percorrer">Percorrer</h3>
+<h4 id="exercicios-4-acima-da-media">4. Acima da média</h4>
+<p><strong>Enunciado.</strong> Leia os passos de 7 dias e diga quantos dias ficaram acima da média. Dá para fazer com um laço só?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não. No meio da leitura, a média ainda não é conhecida. São dois laços: um lê e soma, e o outro compara.</p>
+<p><strong>Resposta:</strong> programa <code>semana.c</code>.</p>
+</div></details>
+<h4 id="exercicios-5-subiu-ou-desceu">5. Subiu ou desceu?</h4>
+<p><strong>Enunciado.</strong> Conte em quantos dias o valor foi maior que o do dia anterior.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[6] = {10, 12, 11, 15, 15, 18};
+int subiu = 0;
+for (int i = 1; i &lt; 6; i++) {
+    if (v[i] &gt; v[i - 1]) {
+        subiu++;
+    }
+}
+printf(&quot;%d\n&quot;, subiu);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>3</samp></pre>
+<p><strong>Resolução.</strong> Subiu de 10 para 12, de 11 para 15 e de 15 para 18. O laço começa em 1, porque o primeiro dia não tem anterior. Se comparasse com <code>v[i + 1]</code>, teria de parar um antes.</p>
+</div></details>
+<h4 id="exercicios-6-o-recorde">6. O recorde</h4>
+<p><strong>Enunciado.</strong> Leia até 10 pontuações e mostre a maior e em que partida ela saiu.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Com a posição <code>p</code>, o valor é <code>v[p]</code>. A partida é <code>p + 1</code>, porque as pessoas contam a partir do 1.</p>
+<p><strong>Resposta:</strong> programa <code>recorde.c</code>. No empate, vale a primeira, porque a pergunta usa <code>&gt;</code>, e não <code>&gt;=</code>.</p>
+</div></details>
+<h4 id="exercicios-7-todos-em-ordem">7. Todos em ordem?</h4>
+<p><strong>Enunciado.</strong> Diga se o vetor está em ordem crescente.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[5] = {2, 5, 5, 4, 9};
+int emOrdem = 1;
+for (int i = 1; i &lt; 5; i++) {
+    if (v[i] &lt; v[i - 1]) {
+        emOrdem = 0;
+        break;
+    }
+}
+printf(&quot;%d\n&quot;, emOrdem);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>0</samp></pre>
+<p><strong>Resolução.</strong> Suponha que sim, e procure um caso que prove o contrário. <strong>Erro comum:</strong> pôr um <code>else emOrdem = 1</code>. Aí só a última comparação valeria.</p>
+</div></details>
+<h3 id="exercicios-contar-e-procurar">Contar e procurar</h3>
+<h4 id="exercicios-8-as-faces-do-dado">8. As faces do dado</h4>
+<p><strong>Enunciado.</strong> Conte quantas vezes saiu cada face, sem usar seis <code>if</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A face é a posição do contador. Com um vetor de 7 caixas, a posição 0 sobra, e a conta fica direta. Uma face 7 usaria uma caixa que não existe: confira antes.</p>
+<p><strong>Resposta:</strong> programa <code>dado.c</code>.</p>
+</div></details>
+<h4 id="exercicios-9-achar-o-codigo">9. Achar o código</h4>
+<p><strong>Enunciado.</strong> Escreva uma função que devolve a posição de um código, ou −1.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O <code>return</code> dentro do laço já encerra a função ao achar. O <code>return -1</code> fica <strong>depois</strong> do laço, porque só no fim se sabe que o código não está lá.</p>
+<p><strong>Resposta:</strong> programa <code>armario.c</code>.</p>
+</div></details>
+<h3 id="exercicios-mudar">Mudar</h3>
+<h4 id="exercicios-10-andar-a-fila">10. Andar a fila</h4>
+<p><strong>Enunciado.</strong> O primeiro da fila saiu. Ande com os outros.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[4] = {11, 12, 13, 14};
+int n = 4;
+for (int i = 1; i &lt; n; i++) {
+    v[i - 1] = v[i];
+}
+n--;
+for (int i = 0; i &lt; n; i++) {
+    printf(&quot;%d &quot;, v[i]);
+}
+printf(&quot;\n&quot;);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>12 13 14 </samp></pre>
+<p><strong>Resolução.</strong> O 14 ainda está na posição 3, repetido, mas <code>n</code> diz que só 3 caixas valem. Não é preciso apagar.</p>
+<p>O programa <code>fila.c</code> faz isso numa função.</p>
+</div></details>
+<h4 id="exercicios-11-abrir-lugar">11. Abrir lugar</h4>
+<p><strong>Enunciado.</strong> Ponha o 9 no começo, sem perder ninguém.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[4] = {5, 8, 2, 0};
+for (int i = 3; i &gt; 0; i--) {
+    v[i] = v[i - 1];
+}
+v[0] = 9;
+for (int i = 0; i &lt; 4; i++) {
+    printf(&quot;%d &quot;, v[i]);
+}
+printf(&quot;\n&quot;);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>9 5 8 2 </samp></pre>
+<p><strong>Resolução.</strong> De trás para a frente, cada valor é copiado antes de ser apagado. O último precisa estar livre: aqui, era o 0.</p>
+</div></details>
+<h4 id="exercicios-12-o-espelho">12. O espelho</h4>
+<p><strong>Enunciado.</strong> Escreva uma função que inverte um vetor. O que acontece com o do meio, quando a quantidade é ímpar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Troque <code>v[i]</code> com <code>v[n - 1 - i]</code>, até a metade. Com 5 caixas, <code>5 / 2</code> é 2: são duas trocas, e a do meio fica no lugar. Ir até o fim inverteria duas vezes, e nada mudaria.</p>
+<p><strong>Resposta:</strong> programa <code>espelho.c</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-uma-imagem-e-um-vetor">1. Uma imagem é um vetor</h3>
+<p>No navegador, um programa pode ler os pontos de uma imagem. Eles chegam num vetor só, de uma dimensão. Cada ponto ocupa quatro posições: vermelho, verde, azul e transparência. Os pontos vêm por linhas, do canto de cima à esquerda até o de baixo à direita.</p>
+<p>Numa imagem com 100 pontos de largura, onde começa o ponto da linha 2, coluna 5, contando do zero? Antes dele há 2 linhas inteiras e mais 5 pontos: <code>(2 * 100 + 5) * 4</code>, que dá <strong>820</strong>.</p>
+<p>A conta é nossa. É por contas assim que a posição começa no zero.</p>
+<p><strong>Fontes:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data" target="_blank" rel="noopener noreferrer">MDN, ImageData.data<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/API/ImageData" target="_blank" rel="noopener noreferrer">MDN, ImageData<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-som-tambem">2. Um som também</h3>
+<p>O som gravado é uma sequência de medidas, chamadas amostras. No navegador, cada canal de áudio é um vetor de números entre −1 e 1, e uma propriedade diz quantas amostras há por segundo.</p>
+<p>Com isso, os laços deste capítulo viram ferramentas de áudio:</p>
+<ul>
+<li>multiplicar cada posição por 0.5 diminui o volume;</li>
+<li>achar o maior valor diz onde o som é mais forte;</li>
+<li>inverter o vetor toca o som de trás para a frente.</li>
+</ul>
+<p>Os três exemplos são nossos.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer" target="_blank" rel="noopener noreferrer">MDN, AudioBuffer<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-passar-do-fim-e-uma-falha-famosa">3. Passar do fim é uma falha famosa</h3>
+<p>A organização MITRE publica uma lista das 25 fraquezas de programa mais perigosas. Na de 2025, <strong>escrever fora do limite</strong> está em 5º lugar, e <strong>ler fora do limite</strong>, em 8º.</p>
+<p>O programa que escreve fora estraga outros dados. O que lê fora pode mostrar o que devia ficar escondido.</p>
+<p>É a cena &quot;Passar do fim&quot;. Todo <code>for</code> que percorre um vetor merece a mesma pergunta: qual é a última posição que ele usa?</p>
+<p><strong>Fonte:</strong> <a href="https://cwe.mitre.org/top25/archive/2025/2025_top25_list.html" target="_blank" rel="noopener noreferrer">MITRE, CWE Top 25 de 2025<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos/decidir-e-repetir"><span>Anterior:</span> Decidir e repetir</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos/strings"><span>Próximo:</span> Strings</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

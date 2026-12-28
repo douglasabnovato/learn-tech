@@ -1,0 +1,448 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TADs que cuidam de memória | Laboratório de Programação II | learnTECH</title>
+    <meta name="description" content="Uma classe que pede, copia, passa adiante e devolve a própria memória, e a que não precisa de nada disso." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/tads-que-cuidam-de-memoria" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="TADs que cuidam de memória | Laboratório de Programação II | learnTECH" />
+    <meta property="og:description" content="Uma classe que pede, copia, passa adiante e devolve a própria memória, e a que não precisa de nada disso." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/tads-que-cuidam-de-memoria" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-2">Laboratório de Programação II</a></li>
+            <li><span aria-current="page">TADs que cuidam de memória</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação II: capítulo 3 de 6</p>
+        <h1>TADs que cuidam de memória</h1>
+        <p class="faixa__resumo">Uma classe que pede, copia, passa adiante e devolve a própria memória, e a que não precisa de nada disso.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>13 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/tads-que-cuidam-de-memoria">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-classe-dona-de-um-bloco">Uma classe dona de um bloco</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-classe-sem-nada-disso">Uma classe sem nada disso</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-classe-medidas">A classe Medidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-desenhar-a-classe">1. Desenhar a classe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-media-sem-os-extremos">2. A média sem os extremos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quem-acaba-primeiro">3. Quem acaba primeiro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-qual-funcao-roda">4. Qual função roda?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-copiar-e-atribuir">Copiar e atribuir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-escrever-a-copia">5. Escrever a cópia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-tres-defeitos-numa-atribuicao">6. Três defeitos numa atribuição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-seguir-a-troca">7. Seguir a troca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-proibir-a-copia">8. Proibir a cópia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-depois-de-mover">9. Depois de mover</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-classe-matriz">A classe Matriz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-por-que-nao-ha-destrutor">10. Por que não há destrutor?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-a-transposta-num-vetor-so">11. A transposta num vetor só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-matriz-vezes-vetor">12. Matriz vezes vetor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-devolver-ponteiro-ou-valor">13. Devolver ponteiro ou valor?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-as-recomendacoes-do-proprio-c">1. As recomendações do próprio C++</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-numpy-divide-o-bloco-de-proposito">2. O NumPy divide o bloco de propósito</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-copia-rasa-e-copia-profunda-no-python">3. Cópia rasa e cópia profunda no Python</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> o que é um TAD, <code>public</code>, <code>private</code> e invariante estão no <a href="/disciplinas/estrutura-de-dados-1/tipos-abstratos-de-dados">capítulo 4 de Estrutura de Dados I</a>. A matriz num vetor só está no <a href="/disciplinas/estrutura-de-dados-1/matriz-esparsa">capítulo 5</a>. Este capítulo não repete essa parte.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um objeto pode ser <strong>dono</strong> de um bloco: pede ao nascer e devolve ao acabar.</li>
+<li>O C++ copia objetos o tempo todo. A cópia automática leva o endereço, e não o bloco.</li>
+<li>Quem escreve o destrutor precisa decidir também a cópia e a atribuição.</li>
+<li>Com <code>std::vector</code> dentro da classe, nada disso precisa ser escrito.</li>
+</ul>
+<h3 id="uma-classe-dona-de-um-bloco">Uma classe dona de um bloco</h3>
+<p>O exemplo é a classe <code>Medidas</code>: <code>n</code> valores <code>double</code>, num bloco pedido com <code>new[]</code>.</p>
+<h4 id="nascer-e-acabar">Nascer e acabar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>Medidas::Medidas(int n) : n(validar(n)), v(new double[n]()) {}
+Medidas::~Medidas() { delete[] v; }</code></pre></div>
+<ul>
+<li>A parte depois dos dois-pontos é a <strong>lista de inicialização</strong>: os campos já nascem com valor.</li>
+<li><code>validar</code> recusa um tamanho menor que 1 <strong>antes</strong> do <code>new</code>.</li>
+<li>O destrutor roda sozinho quando o objeto deixa de existir, inclusive quando a função sai por causa de um erro.</li>
+</ul>
+<p>Quem usa a classe não escreve <code>new</code> nem <code>delete</code>. Essa ideia tem o nome de <strong>RAII</strong>: pedir no construtor e devolver no destrutor.</p>
+<p>O <code>explicit</code> do construtor evita uma surpresa: sem ele, <code>Medidas m = 5;</code> compilaria.</p>
+<h4 id="quando-o-c-copia">Quando o C++ copia</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando o C++ copia: Código, O que roda" tabindex="0"><table>
+<thead><tr><th scope="col">Código</th><th scope="col">O que roda</th></tr></thead>
+<tbody>
+<tr><td><code>Medidas b = a;</code></td><td>construtor de cópia: <code>b</code> está nascendo</td></tr>
+<tr><td><code>f(a)</code>, com <code>void f(Medidas m)</code></td><td>construtor de cópia: <code>m</code> está nascendo</td></tr>
+<tr><td><code><span class="guia-inteiro">b = a;</span></code>, com <code>b</code> já pronto</td><td><strong>atribuição</strong></td></tr>
+<tr><td><code>f(a)</code>, com <code>void f(const Medidas&amp; m)</code></td><td>nada: <code>m</code> é outro nome de <code>a</code></td></tr>
+</tbody></table></div>
+<p>O <code>=</code> da primeira linha engana. Se há um tipo na frente, o objeto está nascendo.</p>
+<h4 id="o-que-da-errado-sem-cuidado">O que dá errado sem cuidado</h4>
+<p>Se a classe tem só o destrutor, o C++ cria a cópia sozinho, campo por campo. O endereço é copiado, e o bloco não. Basta chamar uma função que recebe por valor:</p>
+<ol>
+<li>a cópia aponta para o mesmo bloco;</li>
+<li>a função termina, e o destrutor da cópia devolve o bloco;</li>
+<li>o original ficou com um endereço vencido, sem ninguém ter mexido nele.</li>
+</ol>
+<h4 id="a-copia">A cópia</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>Medidas::Medidas(const Medidas&amp; outra) : n(outra.n), v(new double[outra.n]) {
+    std::copy(outra.v, outra.v + outra.n, v);
+}</code></pre></div>
+<p>O parâmetro precisa ser uma referência. Por valor, copiar exigiria copiar antes. O compilador percebe e recusa.</p>
+<h4 id="a-atribuicao">A atribuição</h4>
+<p>Aqui o objeto <strong>já tem</strong> um bloco. São três cuidados: devolver o antigo, não se perder em <code>a = a</code> e não ficar pela metade se faltar memória.</p>
+<p>Uma forma resolve os três:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Medidas&amp; Medidas::operator=(Medidas outra) noexcept {
+    std::swap(n, outra.n);
+    std::swap(v, outra.v);
+    return *this;
+}</code></pre></div>
+<ul>
+<li><code>outra</code> chega <strong>por valor</strong>: já é uma cópia. Se faltar memória, o erro acontece antes, e o objeto fica como estava.</li>
+<li>A troca deixa o bloco antigo com <code>outra</code>.</li>
+<li><code>outra</code> deixa de existir na saída e devolve o bloco antigo.</li>
+<li>Em <code>a = a</code>, a troca é com uma cópia. Nada se perde.</li>
+</ul>
+<p>O preço é pedir um bloco novo em <strong>toda</strong> atribuição que copia, mesmo quando o antigo já tem o tamanho certo. Para poucas medidas, a segurança compensa.</p>
+<h4 id="mover">Mover</h4>
+<p>Às vezes, o original não será mais usado. Copiar o bloco inteiro seria desperdício. O <strong>construtor que move</strong> fica com o endereço e deixa o outro vazio:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Medidas::Medidas(Medidas&amp;&amp; outra) noexcept : n(outra.n), v(outra.v) {
+    outra.n = 0;
+    outra.v = nullptr;
+}</code></pre></div>
+<p>Soltar o bloco é obrigatório: sem o <code>nullptr</code>, os dois destrutores devolveriam o mesmo bloco. Já <code>delete[]</code> com <code>nullptr</code> não faz nada.</p>
+<p><code>std::move(a)</code> não move por conta própria. Ele só avisa que <code>a</code> pode ser esvaziado.</p>
+<h4 id="tres-cinco-ou-zero">Três, cinco ou zero</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três, cinco ou zero: Regra, O que diz" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">O que diz</th></tr></thead>
+<tbody>
+<tr><td><strong>dos três</strong></td><td>destrutor, cópia e atribuição: quem escreve um precisa pensar nos outros</td></tr>
+<tr><td><strong>dos cinco</strong></td><td>os três e mais os dois que movem</td></tr>
+<tr><td><strong>do zero</strong></td><td>melhor ainda é não escrever nenhum</td></tr>
+</tbody></table></div>
+<p><code>Medidas</code> atende à regra dos cinco com quatro funções. A atribuição recebe por valor e serve para copiar e para mover.</p>
+<h3 id="uma-classe-sem-nada-disso">Uma classe sem nada disso</h3>
+<p>A classe <code>Matriz</code> guarda os valores num <code>std::vector&lt;double&gt;</code>. O vetor já sabe nascer, copiar, mover e acabar, e a matriz herda esse cuidado sem escrever uma linha. É a <strong>regra do zero</strong>.</p>
+<p>O <a href="/disciplinas/estrutura-de-dados-1/matriz-esparsa">capítulo 5 de Estrutura de Dados I</a> ensina a posição: a casa (<code>i</code>, <code>j</code>) mora em <code>i * colunas + j</code>. Duas operações usam essa conta.</p>
+<h4 id="transposta">Transposta</h4>
+<p>A casa (<code>i</code>, <code>j</code>) vai para (<code>j</code>, <code>i</code>). A matriz nova tem as medidas invertidas, e por isso a conta dela usa <strong>outro número de colunas</strong>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Transposta: Posição" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Posição</th></tr></thead>
+<tbody>
+<tr><th scope="row">origem, 2 × 3</th><td><code><span class="guia-inteiro">i * 3 + j</span></code></td></tr>
+<tr><th scope="row">destino, 3 × 2</th><td><code><span class="guia-inteiro">j * 2 + i</span></code></td></tr>
+</tbody></table></div>
+<p>A função devolve a matriz inteira, e não um ponteiro. Quem chama não precisa lembrar de um <code>delete</code>, e o C++ evita a cópia ou move o resultado.</p>
+<h4 id="matriz-vezes-vetor">Matriz vezes vetor</h4>
+<p>Cada linha da matriz dá um valor da resposta: é o <strong>produto escalar</strong> entre a linha e o vetor, do <a href="/disciplinas/laboratorio-de-programacao-2/recursao-ponteiros-e-memoria">capítulo 2</a>.</p>
+<p>O vetor precisa ter um valor por <strong>coluna</strong>. A resposta tem um valor por <strong>linha</strong>. Numa matriz 2 × 3, entram 3 e saem 2.</p>
+<p>A <a href="/laboratorio/tads-que-cuidam-de-memoria">demonstração</a> mostra os blocos mudando de dono e as contas da matriz, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Em <code>Medidas c = b;</code> e depois <code>c = a;</code>, o que roda em cada linha?</li>
+<li>Por que o construtor que move precisa mudar o objeto de onde tira o bloco?</li>
+<li>A classe <code>Aluno</code> tem um <code>std::string</code> e um <code>std::vector&lt;double&gt;</code>. Ela precisa de destrutor?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O construtor de cópia, porque <code>c</code> está nascendo. Depois, a atribuição, porque <code>c</code> já existe.</li>
+<li>Para que só um dos dois devolva o bloco. Sem isso, seriam duas devoluções.</li>
+<li>Não. Os dois campos cuidam da própria memória.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Relógio, termômetro, placar e conjunto de letras já estão nos <a href="/disciplinas/estrutura-de-dados-1/tipos-abstratos-de-dados#exercicios-resolvidos">exercícios do capítulo 4 de Estrutura de Dados I</a>. A triangular e a tabela de distâncias estão nos <a href="/disciplinas/estrutura-de-dados-1/matriz-esparsa#exercicios-resolvidos">do capítulo 5</a>.</p>
+<h3 id="exercicios-a-classe-medidas">A classe Medidas</h3>
+<h4 id="exercicios-1-desenhar-a-classe">1. Desenhar a classe</h4>
+<p><strong>Enunciado.</strong> Crie um TAD para as notas dos juízes de um salto. A quantidade de juízes só é conhecida durante a execução.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Desenhar a classe: Pergunta, Resposta" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Resposta</th></tr></thead>
+<tbody>
+<tr><td>O que guarda?</td><td>a quantidade e o endereço do bloco</td></tr>
+<tr><td>Qual é o invariante?</td><td>o bloco pertence só a este objeto e tem <code>n</code> casas</td></tr>
+<tr><td>O que o construtor recusa?</td><td>quantidade menor que 1</td></tr>
+<tr><td>O que as operações conferem?</td><td>se a posição existe</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> classe <code>Medidas</code>.</p>
+</div></details>
+<h4 id="exercicios-2-a-media-sem-os-extremos">2. A média sem os extremos</h4>
+<p><strong>Enunciado.</strong> Calcule a média sem a menor e sem a maior nota: 7, 9, 4 e 8.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Numa passada só, guardamos a soma, a menor e a maior.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. A média sem os extremos: Nota, Soma, Menor, Maior" tabindex="0"><table>
+<thead><tr><th scope="col">Nota</th><th scope="col">Soma</th><th scope="col">Menor</th><th scope="col">Maior</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+<tr><td>9</td><td>16</td><td>7</td><td>9</td></tr>
+<tr><td>4</td><td>20</td><td>4</td><td>9</td></tr>
+<tr><td>8</td><td>28</td><td>4</td><td>9</td></tr>
+</tbody></table></div>
+<p>(28 − 4 − 9) / 2 = <strong>7,5</strong>.</p>
+<p><strong>Dois cuidados:</strong></p>
+<ul>
+<li>a menor começa com a primeira nota, e não com 0. Com 0, ela nunca mudaria;</li>
+<li>com 2 notas, não sobra nenhuma, e a divisão seria por zero. A função exige 3.</li>
+</ul>
+<p>Se duas notas empatam na menor, só <strong>uma</strong> sai.</p>
+<p><strong>Resposta:</strong> função <code>mediaSemExtremos</code>.</p>
+</div></details>
+<h4 id="exercicios-3-quem-acaba-primeiro">3. Quem acaba primeiro?</h4>
+<p><strong>Enunciado.</strong> Em que ordem os blocos são pedidos e devolvidos?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>{
+    Medidas a(3);
+    Medidas b(5);
+    { Medidas c(2); }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Cada objeto acaba no fim do bloco em que nasceu. No mesmo bloco, o último a nascer é o primeiro a acabar.</p>
+<p><strong>Resposta:</strong> pede <code>a</code>, <code>b</code>, <code>c</code>; devolve <code>c</code>, <code>b</code>, <code>a</code>.</p>
+</div></details>
+<h4 id="exercicios-4-qual-funcao-roda">4. Qual função roda?</h4>
+<p><strong>Enunciado.</strong> Diga o que cada linha chama. <code>f</code> é <code>void f(Medidas m)</code>, e <code>g</code> é <code>void g(const Medidas&amp; m)</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Medidas a(4);      // 1
+Medidas b = a;     // 2
+b = a;             // 3
+f(a);              // 4
+g(a);              // 5</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>1:</strong> o construtor comum.</li>
+<li><strong>2:</strong> o construtor de cópia.</li>
+<li><strong>3:</strong> a atribuição. Como ela recebe por valor, o construtor de cópia também roda, para criar <code>outra</code>, e o destrutor de <code>outra</code> roda na saída.</li>
+<li><strong>4:</strong> o construtor de cópia, e o destrutor de <code>m</code> no fim de <code>f</code>.</li>
+<li><strong>5:</strong> nada. Para só ler, prefira esta forma.</li>
+</ul>
+</div></details>
+<h3 id="exercicios-copiar-e-atribuir">Copiar e atribuir</h3>
+<h4 id="exercicios-5-escrever-a-copia">5. Escrever a cópia</h4>
+<p><strong>Enunciado.</strong> O que há de errado nesta cópia?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Medidas(const Medidas&amp; outra) {
+    n = outra.n;
+    v = outra.v;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> É a mesma coisa que o C++ já faria sozinho. Os dois objetos ficam com o mesmo endereço. Falta pedir um bloco novo e copiar os valores.</p>
+<p><strong>Resposta:</strong> o construtor de cópia do resumo, que pede um bloco novo com <code>new double[outra.n]</code> e copia os valores com <code>std::copy</code>.</p>
+</div></details>
+<h4 id="exercicios-6-tres-defeitos-numa-atribuicao">6. Três defeitos numa atribuição</h4>
+<p><strong>Enunciado.</strong> Ache três defeitos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void operator=(const Medidas&amp; outra) {
+    delete[] v;
+    v = new double[outra.n];
+    for (int i = 0; i &lt; n; i++) v[i] = outra.v[i];
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong><code>n</code> não muda.</strong> O laço copia a quantidade antiga: se for maior que a nova, lê e grava fora dos blocos.</li>
+<li><strong><code>a = a</code> perde tudo.</strong> O <code>delete[]</code> apaga os valores que seriam copiados.</li>
+<li><strong>Se o <code>new</code> falhar</strong>, o objeto fica com o endereço de um bloco já devolvido, e o destrutor o devolve de novo.</li>
+</ol>
+<p>Há ainda um detalhe de estilo: devolver <code>Medidas&amp;</code> permite escrever <code>a = b = c</code>.</p>
+<p><strong>Resposta:</strong> a forma que troca com uma cópia resolve os três.</p>
+</div></details>
+<h4 id="exercicios-7-seguir-a-troca">7. Seguir a troca</h4>
+<p><strong>Enunciado.</strong> <code>b</code> tem 2 medidas no bloco 2. <code>a</code> tem 3 medidas no bloco 1. Siga <code>b = a;</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Seguir a troca: Momento, b, outra" tabindex="0"><table>
+<thead><tr><th scope="col">Momento</th><th scope="col"><code>b</code></th><th scope="col"><code>outra</code></th></tr></thead>
+<tbody>
+<tr><td>antes</td><td>2, bloco 2</td><td>não existe</td></tr>
+<tr><td>na entrada</td><td>2, bloco 2</td><td>3, bloco 3 (cópia do 1)</td></tr>
+<tr><td>depois das trocas</td><td>3, bloco 3</td><td>2, bloco 2</td></tr>
+<tr><td>na saída</td><td>3, bloco 3</td><td>acabou, e devolveu o bloco 2</td></tr>
+</tbody></table></div>
+<p>O bloco 1 nunca foi tocado, só lido.</p>
+</div></details>
+<h4 id="exercicios-8-proibir-a-copia">8. Proibir a cópia</h4>
+<p><strong>Enunciado.</strong> Um TAD representa um arquivo aberto. Copiar não faz sentido. Como impedir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Declarar as duas funções e marcar que não existem:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Arquivo(const Arquivo&amp;) = delete;
+Arquivo&amp; operator=(const Arquivo&amp;) = delete;</code></pre></div>
+<p>Quem tentar copiar recebe um erro ao <strong>compilar</strong>, e não uma falha durante a execução.</p>
+</div></details>
+<h4 id="exercicios-9-depois-de-mover">9. Depois de mover</h4>
+<p><strong>Enunciado.</strong> Depois de <code>Medidas d = std::move(c);</code>, o que se pode fazer com <code>c</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> <code>c</code> continua existindo, com 0 medidas. Ele pode:</p>
+<ul>
+<li>acabar, porque <code>delete[]</code> com <code>nullptr</code> não faz nada;</li>
+<li>receber outro valor, com <code>c = d;</code>;</li>
+<li>responder <code>quantas()</code>, que dá 0.</li>
+</ul>
+<p>Ler <code>c.ler(0)</code> é recusado: a posição não existe mais.</p>
+</div></details>
+<h3 id="exercicios-a-classe-matriz">A classe Matriz</h3>
+<h4 id="exercicios-10-por-que-nao-ha-destrutor">10. Por que não há destrutor?</h4>
+<p><strong>Enunciado.</strong> <code>Matriz</code> guarda muitos valores, e mesmo assim não tem destrutor, cópia nem atribuição. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O único campo com memória é um <code>std::vector&lt;double&gt;</code>. Quando a matriz é copiada, o C++ copia campo por campo, e o vetor sabe copiar o próprio bloco. Quando ela acaba, o vetor devolve o bloco.</p>
+<p><strong>Resposta:</strong> porque o campo já é o dono. A classe só cuida das contas.</p>
+</div></details>
+<h4 id="exercicios-11-a-transposta-num-vetor-so">11. A transposta num vetor só</h4>
+<p><strong>Enunciado.</strong> A matriz 2 × 3 está guardada como <code>5 8 1 9 3 7</code>. Como fica a transposta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> As linhas da nova são as colunas da antiga: {5, 9}, {8, 3} e {1, 7}.</p>
+<p><strong>Resposta:</strong> <code>5 9 8 3 1 7</code>. O 9 estava na posição 1 × 3 + 0 = 3 e foi para 0 × 2 + 1 = 1. Função <code>transposta</code>.</p>
+<p><strong>Como testar.</strong> Use uma matriz que não é quadrada e não é simétrica. Transpor duas vezes precisa dar a original.</p>
+</div></details>
+<h4 id="exercicios-12-matriz-vezes-vetor">12. Matriz vezes vetor</h4>
+<p><strong>Enunciado.</strong> Multiplique {2, 0, 1; 1, 3, 1} por {4, 5, 6}.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>Linha 0: 2 × 4 + 0 × 5 + 1 × 6 = 8 + 0 + 6 = <strong>14</strong>.</li>
+<li>Linha 1: 1 × 4 + 3 × 5 + 1 × 6 = 4 + 15 + 6 = <strong>25</strong>.</li>
+</ul>
+<p><strong>Resposta:</strong> {14, 25}. São 6 multiplicações, uma por casa da matriz. Função <code>vezes</code>.</p>
+</div></details>
+<h4 id="exercicios-13-devolver-ponteiro-ou-valor">13. Devolver ponteiro ou valor?</h4>
+<p><strong>Enunciado.</strong> Compare <code>Matriz* transposta()</code> e <code>Matriz transposta()</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 13. Devolver ponteiro ou valor?: Devolve ponteiro, Devolve a matriz" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Devolve ponteiro</th><th scope="col">Devolve a matriz</th></tr></thead>
+<tbody>
+<tr><th scope="row">Quem chama</th><td>precisa do <code>delete</code></td><td>não precisa de nada</td></tr>
+<tr><th scope="row">Se esquecer</th><td>o bloco vaza</td><td>não há o que esquecer</td></tr>
+<tr><th scope="row">Usar em sequência</th><td><code>m.transposta()-&gt;transposta()</code> vaza a do meio</td><td><code>m.transposta().transposta()</code> funciona</td></tr>
+</tbody></table></div>
+<p>O medo antigo era o custo de copiar a matriz na volta. Em C++17, o resultado é criado direto no destino ou movido, sem copiar os valores.</p>
+<p><strong>Resposta:</strong> devolver a matriz.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-as-recomendacoes-do-proprio-c">1. As recomendações do próprio C++</h3>
+<p>As C++ Core Guidelines são um guia de boas práticas da linguagem, mantido de forma aberta. Três regras dele resumem o capítulo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. As recomendações do próprio C++: Regra, Em uma frase" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">Em uma frase</th></tr></thead>
+<tbody>
+<tr><td>R.1</td><td>peça o recurso no construtor e devolva no destrutor</td></tr>
+<tr><td>C.20</td><td>se puder, não escreva cópia, atribuição nem destrutor</td></tr>
+<tr><td>C.21</td><td>se escrever ou proibir um deles, trate de todos</td></tr>
+</tbody></table></div>
+<p>O recurso não é só memória. Um arquivo aberto e uma trava entre tarefas seguem a mesma ideia: tudo o que se abre precisa ser fechado.</p>
+<p><strong>Fonte:</strong> <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" target="_blank" rel="noopener noreferrer">C++ Core Guidelines<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-numpy-divide-o-bloco-de-proposito">2. O NumPy divide o bloco de propósito</h3>
+<p>Na nossa classe, dois objetos com o mesmo bloco são um defeito. No NumPy, a biblioteca de cálculo do Python, isso é um recurso, chamado de <strong>vista</strong>.</p>
+<p>Uma fatia como <code>x[1:3]</code> não copia nada: ela usa o mesmo bloco, com outra forma de contar as posições. A transposta também é uma vista, sempre que possível. Por isso, ela não precisa mover nenhum valor.</p>
+<p>O preço é que mudar a vista <strong>muda o original</strong>. Quem precisa de um bloco separado pede com <code>copy</code>.</p>
+<p>Funciona porque alguém controla quem ainda usa o bloco. Na nossa <code>Medidas</code>, ninguém controla, e cada objeto precisa ter o seu.</p>
+<p><strong>Fontes:</strong> <a href="https://numpy.org/doc/stable/user/basics.copies.html" target="_blank" rel="noopener noreferrer">NumPy, cópias e vistas<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://numpy.org/doc/stable/reference/generated/numpy.transpose.html" target="_blank" rel="noopener noreferrer">numpy.transpose<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-copia-rasa-e-copia-profunda-no-python">3. Cópia rasa e cópia profunda no Python</h3>
+<p>O Python tem os dois tipos de cópia com nome próprio, no módulo <code>copy</code>:</p>
+<ul>
+<li>a <strong>rasa</strong> cria uma lista nova, com os <strong>mesmos</strong> objetos dentro;</li>
+<li>a <strong>profunda</strong> copia também o que está dentro, e assim por diante.</li>
+</ul>
+<p>Numa lista de listas, a cópia rasa deixa as listas de dentro divididas entre as duas: mudar uma aparece na outra. É a cena &quot;Erro: copiar só o endereço&quot;, da <a href="/laboratorio/tads-que-cuidam-de-memoria">demonstração</a>, sem a queda do programa.</p>
+<p><code>lista.copy()</code> e a fatia <code>lista[:]</code> fazem a cópia rasa.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/copy.html" target="_blank" rel="noopener noreferrer">Python, módulo copy<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Laboratório de Programação II (DCC121) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-2/recursao-ponteiros-e-memoria"><span>Anterior:</span> Recursão, ponteiros e memória</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-2/listas-partir-e-ordenar"><span>Próximo:</span> Listas: partir e ordenar</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

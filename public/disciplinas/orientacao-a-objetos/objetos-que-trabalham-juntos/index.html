@@ -1,0 +1,359 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Objetos que trabalham juntos | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Vetores e listas de objetos: guardar, procurar, somar e tirar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Objetos que trabalham juntos | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Vetores e listas de objetos: guardar, procurar, somar e tirar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Objetos que trabalham juntos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 2 de 11</p>
+        <h1>Objetos que trabalham juntos</h1>
+        <p class="faixa__resumo">Vetores e listas de objetos: guardar, procurar, somar e tirar.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/objetos-que-trabalham-juntos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#vetor-de-objetos">Vetor de objetos</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-lista-que-cresce">Uma lista que cresce</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-faz-o-que">Quem faz o quê</a></li>
+                  <li class="guia-sumario__n3"><a href="#tem-um">Tem um</a></li>
+                  <li class="guia-sumario__n3"><a href="#nao-entregar-o-que-esta-dentro">Não entregar o que está dentro</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-vetores">Vetores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-contar-o-que-foi-criado">1. Contar o que foi criado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-limite-do-laco">2. O limite do laço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-adicionar-com-cuidado">3. Adicionar com cuidado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-listas">Listas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-seguir-as-posicoes">4. Seguir as posições</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-recorde-esquecido">5. O recorde esquecido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-tirar-as-curtas">6. Tirar as curtas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-procurar-sem-achar">7. Procurar sem achar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-objetos-juntos">Objetos juntos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-mesma-faixa-em-duas-listas">8. A mesma faixa em duas listas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-comparar-duas-playlists">9. Comparar duas playlists</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-onde-mora-o-metodo">10. Onde mora o método?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-agregacao-ou-composicao">11. Agregação ou composição?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-copia-protege-tudo">12. A cópia protege tudo?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-lista-que-avisa-quando-voce-mexe-na-hora-errada">1. A lista que avisa quando você mexe na hora errada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-copiar-antes-de-entregar-e-regra-de-seguranca">2. Copiar antes de entregar é regra de segurança</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-listas-que-nao-mudam-ja-vem-prontas">3. Listas que não mudam já vêm prontas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um objeto pode ter outros objetos como campos. Assim se montam coisas grandes com peças pequenas.</li>
+<li>Um vetor ou uma lista de objetos guarda <strong>referências</strong>, e não os objetos.</li>
+<li>Cada classe faz a sua parte: a faixa sabe a duração dela, e a playlist sabe somar.</li>
+<li>Quem tem uma lista por dentro não entrega essa lista para os outros mexerem.</li>
+</ul>
+<h3 id="vetor-de-objetos">Vetor de objetos</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Faixa[] v = new Faixa[3];</code></pre></div>
+<p>Isto cria <strong>um vetor com três lugares vazios</strong>. Não cria nenhuma faixa. Cada lugar vale <code>null</code> até receber um objeto.</p>
+<p>O vetor tem tamanho fixo. Por isso, costuma andar com um contador, que diz quantos lugares estão ocupados. Daí vêm dois erros comuns:</p>
+<ul>
+<li><strong>ir uma posição além</strong>, com <code>i &lt;= quantas</code>, e cair num lugar vazio;</li>
+<li><strong>esquecer do limite</strong> ao adicionar, e escrever fora do vetor. O Java para o programa com <code>ArrayIndexOutOfBoundsException</code>.</li>
+</ul>
+<h3 id="uma-lista-que-cresce">Uma lista que cresce</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>List&lt;Faixa&gt; faixas = new ArrayList&lt;&gt;();</code></pre></div>
+<p>O <code>ArrayList</code> usa um vetor por dentro e cuida do contador e do limite. Quando o vetor enche, ele troca por um maior.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Uma lista que cresce: Para, Vetor, ArrayList" tabindex="0"><table>
+<thead><tr><th scope="col">Para</th><th scope="col">Vetor</th><th scope="col"><code>ArrayList</code></th></tr></thead>
+<tbody>
+<tr><td>ler a posição 2</td><td><code><span class="guia-inteiro">v[2]</span></code></td><td><code>faixas.get(2)</code></td></tr>
+<tr><td>trocar a posição 2</td><td><code><span class="guia-inteiro">v[2] = f</span></code></td><td><code>faixas.set(2, f)</code></td></tr>
+<tr><td>pôr no fim</td><td><code><span class="guia-inteiro">v[quantas++]</span> = f</code></td><td><code>faixas.add(f)</code></td></tr>
+<tr><td>tirar a posição 2</td><td>mover os seguintes à mão</td><td><code>faixas.remove(2)</code></td></tr>
+<tr><td>quantos há</td><td>o seu contador</td><td><code>faixas.size()</code></td></tr>
+</tbody></table></div>
+<p>O <code>&lt;Faixa&gt;</code> diz o que a lista aceita. Pôr outra coisa nela nem compila.</p>
+<h4 id="passar-por-todos">Passar por todos</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (Faixa f : faixas) {
+    total += f.getSegundos();
+}</code></pre></div>
+<p>Leia assim: para cada faixa <code>f</code> da lista. Não há índice, e não há como errar o limite. Use o índice só quando a posição importa.</p>
+<h4 id="procurar">Procurar</h4>
+<p>Compare títulos com <code>equals</code>, e não com <code>==</code>. Decida também o que responder quando não achar: aqui é <code>null</code>, e quem chama precisa conferir.</p>
+<h4 id="guardar-o-maior">Guardar o maior</h4>
+<p>Guarde a <strong>faixa</strong> mais longa até agora, e não só o número. Se você usar uma variável à parte para o recorde, lembre de trocar as duas juntas. Esquecer uma delas faz ganhar a última da lista.</p>
+<h4 id="tirar-durante-o-laco">Tirar durante o laço</h4>
+<p>Ao tirar a posição 0, a faixa da posição 1 passa para a 0. Se o <code>i</code> anda, ela é pulada. No <code>for</code> sem índice é pior: em geral o programa para com <code>ConcurrentModificationException</code>.</p>
+<p>O jeito simples é pedir para a lista:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>faixas.removeIf(f -&gt; f.getSegundos() &lt; 100);</code></pre></div>
+<p>Leia o que está entre parênteses assim: para cada <code>f</code>, a condição para sair é ter menos de 100 segundos.</p>
+<h3 id="quem-faz-o-que">Quem faz o quê</h3>
+<p>Uma pergunta ajuda a decidir onde um método mora: <strong>quem tem os dados para responder?</strong></p>
+<ul>
+<li>Quantos segundos dura? A faixa sabe.</li>
+<li>Quanto dura tudo? A playlist sabe, porque tem todas as faixas.</li>
+<li>Como mostrar na tela? Nenhuma das duas. Se <code>duracao()</code> só imprimisse, não serviria para comparar duas playlists.</li>
+</ul>
+<p>Uma classe que faz de tudo fica difícil de mudar. Uma que só guarda dados, sem nenhuma regra, espalha as regras pelo resto do programa.</p>
+<h3 id="tem-um">Tem um</h3>
+<p>Quando um objeto usa outro como parte dele, dizemos que ele <strong>tem um</strong>. Há dois jeitos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Tem um: Nome, Ideia, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">Ideia</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Agregação</td><td>a parte vive sem o todo e pode ser dividida</td><td>a playlist e as faixas</td></tr>
+<tr><td>Composição</td><td>a parte só existe dentro do todo</td><td>a playlist e a lista que ela cria</td></tr>
+</tbody></table></div>
+<p>Em Java, os dois se escrevem do mesmo jeito: com um campo. A diferença está em quem cria a parte e em quem mais chega nela.</p>
+<p>Como a mesma faixa pode estar em duas playlists, mudar o título dela muda nas duas. Às vezes é o que se quer. Quando não é, copie o objeto ou faça com que ele não mude.</p>
+<h3 id="nao-entregar-o-que-esta-dentro">Não entregar o que está dentro</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>public List&lt;Faixa&gt; getFaixas() {
+    return faixas;              // entrega a lista de verdade
+}</code></pre></div>
+<p>Com isso, qualquer parte do programa pode fazer <code>getFaixas().clear()</code>. O campo é <code>private</code>, mas a lista já saiu.</p>
+<p>Entregue uma cópia que não muda: <code>List.copyOf(faixas)</code>. As faixas são as mesmas. Só a lista é outra.</p>
+<p>A <a href="/laboratorio/objetos-que-trabalham-juntos">demonstração</a> mostra as duas versões, uma ao lado da outra na lista de cenas.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Quantas faixas existem depois de <code>new Faixa[10]</code>?</li>
+<li>Por que o <code>for</code> com índice pula uma faixa quando tira outra?</li>
+<li>Tirar uma faixa da playlist apaga a faixa?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Nenhuma. Existe um vetor com 10 lugares vazios.</li>
+<li>Porque as seguintes andam uma posição para trás, e o índice anda para a frente.</li>
+<li>Não. Tira só a referência. Outra playlist ou outra variável ainda pode chegar nela.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Nos exercícios, <code>Sol 200</code> quer dizer: a faixa Sol, com 200 segundos.</p>
+<h3 id="exercicios-vetores">Vetores</h3>
+<h4 id="exercicios-1-contar-o-que-foi-criado">1. Contar o que foi criado</h4>
+<p><strong>Enunciado.</strong> Quantos objetos existem depois destas linhas? Conte o vetor também, e não conte os textos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Faixa[] v = new Faixa[5];
+v[0] = new Faixa(&quot;Sol&quot;, 200);
+v[1] = v[0];</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> Dois: o vetor e a faixa Sol. Os lugares 0 e 1 chegam na mesma faixa, e os outros três valem <code>null</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-limite-do-laco">2. O limite do laço</h4>
+<p><strong>Enunciado.</strong> O vetor tem 10 lugares, e <code>quantas</code> vale 4. Qual laço visita só as faixas que existem?</p>
+<ul>
+<li>a) <code>i &lt; v.length</code></li>
+<li>b) <code>i &lt;= quantas</code></li>
+<li>c) <code>i &lt; quantas</code></li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> As faixas estão nas posições de 0 a 3. O (a) vai até a 9, e o (b) vai até a 4. Os dois encontram <code>null</code>.</p>
+<p><strong>Resposta:</strong> c.</p>
+</div></details>
+<h4 id="exercicios-3-adicionar-com-cuidado">3. Adicionar com cuidado</h4>
+<p><strong>Enunciado.</strong> Escreva o <code>adicionar</code> para um vetor de tamanho fixo. Ele responde se coube.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public boolean adicionar(Faixa f) {
+    if (quantas == v.length) {
+        return false;
+    }
+    v[quantas] = f;
+    quantas++;
+    return true;
+}</code></pre></div>
+<p><strong>Resposta.</strong> O limite é <code>v.length</code>, e não um número repetido no código. Se o tamanho mudar, o método continua certo.</p>
+</div></details>
+<h3 id="exercicios-listas">Listas</h3>
+<h4 id="exercicios-4-seguir-as-posicoes">4. Seguir as posições</h4>
+<p><strong>Enunciado.</strong> Que faixas ficam, e em que ordem?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>faixas.add(sol);
+faixas.add(mar);
+faixas.add(lua);
+faixas.remove(0);
+faixas.add(0, eco);
+faixas.set(1, sol);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Seguir as posições: Depois de, Lista" tabindex="0"><table>
+<thead><tr><th scope="col">Depois de</th><th scope="col">Lista</th></tr></thead>
+<tbody>
+<tr><td>três <code>add</code></td><td>Sol, Mar, Lua</td></tr>
+<tr><td><code>remove(0)</code></td><td>Mar, Lua</td></tr>
+<tr><td><code>add(0, eco)</code></td><td>Eco, Mar, Lua</td></tr>
+<tr><td><code>set(1, sol)</code></td><td>Eco, Sol, Lua</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> Eco, Sol, Lua.</p>
+</div></details>
+<h4 id="exercicios-5-o-recorde-esquecido">5. O recorde esquecido</h4>
+<p><strong>Enunciado.</strong> A lista é Lua 240, Sol 200, Mar 90. O programa compara com <code>recorde</code>, que começa em 0, e nunca muda o <code>recorde</code>. Que faixa ele responde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Toda faixa tem mais de 0 segundos. Então cada uma toma o lugar da anterior.</p>
+<p><strong>Resposta:</strong> Mar, a última. Se a mais longa estivesse no fim, o erro não apareceria. Por isso, teste com o maior em posições diferentes.</p>
+</div></details>
+<h4 id="exercicios-6-tirar-as-curtas">6. Tirar as curtas</h4>
+<p><strong>Enunciado.</strong> A lista é Mar 90, Eco 60, Sol 200, Fim 30. O laço vai de <code>i = 0</code> para a frente e tira as menores que 100, sem corrigir o <code>i</code>. O que sobra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Tirar as curtas: i, Lista antes, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">i</th><th scope="col">Lista antes</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Mar, Eco, Sol, Fim</td><td>tira a Mar</td></tr>
+<tr><td>1</td><td>Eco, Sol, Fim</td><td>a Sol fica</td></tr>
+<tr><td>2</td><td>Eco, Sol, Fim</td><td>tira a Fim</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> Eco e Sol. A Eco devia ter saído. Um conserto é andar de trás para a frente: assim, quem muda de posição já foi olhado.</p>
+</div></details>
+<h4 id="exercicios-7-procurar-sem-achar">7. Procurar sem achar</h4>
+<p><strong>Enunciado.</strong> O que há de errado aqui?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>System.out.println(p.buscar(&quot;Vento&quot;).getSegundos());</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong> Se a faixa não existir, <code>buscar</code> responde <code>null</code>, e o programa para com <code>NullPointerException</code>. Guarde a resposta numa variável e confira antes de usar.</p>
+</div></details>
+<h3 id="exercicios-objetos-juntos">Objetos juntos</h3>
+<h4 id="exercicios-8-a-mesma-faixa-em-duas-listas">8. A mesma faixa em duas listas</h4>
+<p><strong>Enunciado.</strong> <code>viagem</code> tem Sol 200 e Mar 90. <code>festa</code> tem a <strong>mesma</strong> Sol. Faça <code>sol.renomear(&quot;Sol 2&quot;)</code> e depois <code>viagem.remover(&quot;Sol 2&quot;)</code>. O que cada uma tem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O título muda no objeto, que é um só. A remoção tira a referência da <code>viagem</code>.</p>
+<p><strong>Resposta:</strong> <code>viagem</code> tem Mar. <code>festa</code> tem Sol 2.</p>
+</div></details>
+<h4 id="exercicios-9-comparar-duas-playlists">9. Comparar duas playlists</h4>
+<p><strong>Enunciado.</strong> <code>viagem</code> tem Sol 200 e Mar 90. <code>festa</code> tem Lua 240. Qual dura mais, e quanto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> <code>viagem.duracao()</code> devolve 290. <code>festa.duracao()</code> devolve 240.</p>
+<p><strong>Resposta:</strong> a <code>viagem</code>, por 50 segundos. Só dá para subtrair porque o método <strong>devolve</strong> o total.</p>
+</div></details>
+<h4 id="exercicios-10-onde-mora-o-metodo">10. Onde mora o método?</h4>
+<p><strong>Enunciado.</strong> O sistema precisa dizer se uma faixa é curta, com menos de 100 segundos. O método <code>ehCurta()</code> fica na <code>Faixa</code> ou na <code>Playlist</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong> Na <code>Faixa</code>, porque a resposta só depende dela. Se cada playlist pudesse ter o seu limite, o limite seria um dado da playlist, e o método ficaria nela.</p>
+</div></details>
+<h4 id="exercicios-11-agregacao-ou-composicao">11. Agregação ou composição?</h4>
+<p><strong>Enunciado.</strong> Classifique: a) uma turma e os alunos; b) um pedido e as linhas do pedido; c) uma biblioteca e os livros.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong> a) Agregação: o aluno existe sem a turma e pode estar em várias. b) Composição: a linha não faz sentido fora daquele pedido. c) Em geral, agregação. A resposta depende do sistema, e o importante é saber justificar.</p>
+</div></details>
+<h4 id="exercicios-12-a-copia-protege-tudo">12. A cópia protege tudo?</h4>
+<p><strong>Enunciado.</strong> <code>getFaixas()</code> devolve <code>List.copyOf(faixas)</code>. Quem recebe ainda consegue mudar alguma coisa da playlist?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> Não consegue pôr nem tirar faixas. Mas as faixas são as mesmas: <code>p.getFaixas().get(0).renomear(&quot;X&quot;)</code> muda o título dentro da playlist. Para impedir isso, a <code>Faixa</code> precisaria não ter métodos que a mudam.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 25/12/2026.</p>
+<h3 id="usos-praticos-1-a-lista-que-avisa-quando-voce-mexe-na-hora-errada">1. A lista que avisa quando você mexe na hora errada</h3>
+<p>Se a lista muda no meio de um <code>for (Faixa f : faixas)</code>, o <code>ArrayList</code> tenta parar o programa com <code>ConcurrentModificationException</code>. É de propósito: a documentação explica que é melhor falhar logo do que seguir com um resultado imprevisível.</p>
+<p>Mas ela também avisa que esse aviso <strong>não é garantido</strong>. Serve para achar defeitos, e o programa não pode depender dele. Para tirar itens, use o <code>removeIf</code>.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener noreferrer">ArrayList<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" target="_blank" rel="noopener noreferrer">Collection.removeIf<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-copiar-antes-de-entregar-e-regra-de-seguranca">2. Copiar antes de entregar é regra de segurança</h3>
+<p>O guia de programação segura da Oracle tem uma regra só para isso, a 6-2: se um método devolve um objeto interno que pode mudar, quem recebe pode mudar o estado do seu. A recomendação é devolver uma cópia, a não ser que a intenção seja mesmo dividir.</p>
+<p>A regra 6-3 diz o mesmo para a entrada: copie o que recebeu. Uma lista passada ao construtor continua nas mãos de quem a passou.</p>
+<p><strong>Fonte:</strong> Oracle, <a href="https://www.oracle.com/java/technologies/javase/seccodeguide.html" target="_blank" rel="noopener noreferrer">Secure Coding Guidelines for Java SE<span class="sr-only"> (abre em nova aba)</span></a>, regras 6-2 e 6-3</p>
+<h3 id="usos-praticos-3-listas-que-nao-mudam-ja-vem-prontas">3. Listas que não mudam já vêm prontas</h3>
+<p><code>List.of(&quot;a&quot;, &quot;b&quot;)</code> cria uma lista que não aceita mudanças, e <code>List.copyOf(outra)</code> copia uma que já existe. Chamar <code>add</code>, <code>set</code> ou <code>remove</code> nelas causa <code>UnsupportedOperationException</code>.</p>
+<p>A documentação faz a mesma ressalva do exercício 12: se os itens puderem mudar, a lista parece mudar também. E nenhuma das duas aceita <code>null</code>.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" target="_blank" rel="noopener noreferrer">List<span class="sr-only"> (abre em nova aba)</span></a>, na parte &quot;Unmodifiable Lists&quot;</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/classes-e-objetos"><span>Anterior:</span> Classes e objetos</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/heranca-e-polimorfismo"><span>Próximo:</span> Herança e polimorfismo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

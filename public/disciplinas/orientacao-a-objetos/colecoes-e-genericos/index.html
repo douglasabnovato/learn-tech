@@ -1,0 +1,423 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coleções e genéricos | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Lista, conjunto e mapa: qual escolher, como comparar e como pôr em ordem." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/colecoes-e-genericos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Coleções e genéricos | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Lista, conjunto e mapa: qual escolher, como comparar e como pôr em ordem." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/colecoes-e-genericos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Coleções e genéricos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 6 de 11</p>
+        <h1>Coleções e genéricos</h1>
+        <p class="faixa__resumo">Lista, conjunto e mapa: qual escolher, como comparar e como pôr em ordem.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/colecoes-e-genericos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#escolher-a-colecao">Escolher a coleção</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-dois-objetos-sao-iguais">Quando dois objetos são iguais?</a></li>
+                  <li class="guia-sumario__n3"><a href="#mapa-contar-e-agrupar">Mapa: contar e agrupar</a></li>
+                  <li class="guia-sumario__n3"><a href="#ordenar">Ordenar</a></li>
+                  <li class="guia-sumario__n3"><a href="#tirar-durante-a-volta">Tirar durante a volta</a></li>
+                  <li class="guia-sumario__n3"><a href="#genericos">Genéricos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-e-usar">Escolher e usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quantos-nomes">1. Quantos nomes?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-qual-colecao">2. Qual coleção?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-contar-palavras">3. Contar palavras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-os-tres-ultimos">4. Os três últimos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-igualdade-e-ordem">Igualdade e ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-par-que-falta">5. O par que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-mais-velhos-primeiro">6. Mais velhos primeiro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-total-que-so-lembra-do-ultimo">7. O total que só lembra do último</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-lista-que-nao-foi-criada">8. A lista que não foi criada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-numeros-que-sao-textos">9. Números que são textos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-genericos">Genéricos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-o-que-compila">10. O que compila?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-um-par-de-qualquer-coisa">11. Um par de qualquer coisa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-imovel-mais-caro">12. O imóvel mais caro</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-lembrar-so-do-que-foi-usado-ha-pouco">1. Lembrar só do que foi usado há pouco</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-aviso-sobre-mudar-o-que-esta-no-conjunto">2. O aviso sobre mudar o que está no conjunto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-primeiro-e-o-ultimo-com-o-mesmo-nome-em-todas">3. O primeiro e o último, com o mesmo nome em todas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li><strong>Lista</strong> guarda em ordem, <strong>conjunto</strong> não repete, e <strong>mapa</strong> liga uma chave a um valor.</li>
+<li>O conjunto e o mapa dependem do <code>equals</code> e do <code>hashCode</code> que você escreve.</li>
+<li>A ordem pode vir do próprio objeto ou de um comparador à parte.</li>
+<li><strong>Genérico</strong> é o código que serve para vários tipos, com o Java conferindo cada um.</li>
+</ul>
+<h3 id="escolher-a-colecao">Escolher a coleção</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Escolher a coleção: Pergunta, Coleção, No Java" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Coleção</th><th scope="col">No Java</th></tr></thead>
+<tbody>
+<tr><td>A posição importa, e pode repetir?</td><td>lista</td><td><code>ArrayList</code></td></tr>
+<tr><td>Só interessa se está ou não está?</td><td>conjunto</td><td><code>HashSet</code></td></tr>
+<tr><td>Quero achar um valor por um nome ou código?</td><td>mapa</td><td><code>HashMap</code></td></tr>
+<tr><td>Quem chega primeiro sai primeiro?</td><td>fila</td><td><code>ArrayDeque</code></td></tr>
+</tbody></table></div>
+<p>O conjunto e o mapa têm três versões. A diferença é a ordem em que você percorre:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Escolher a coleção: Final, Ordem, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Final</th><th scope="col">Ordem</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>Hash…</code></td><td>nenhuma garantida</td><td><code>HashSet</code>, <code>HashMap</code></td></tr>
+<tr><td><code>LinkedHash…</code></td><td>a de chegada</td><td><code>LinkedHashSet</code>, <code>LinkedHashMap</code></td></tr>
+<tr><td><code>Tree…</code></td><td>a dos valores: alfabética, crescente</td><td><code>TreeSet</code>, <code>TreeMap</code></td></tr>
+</tbody></table></div>
+<p>Declare a variável pela interface: <code>Set&lt;Livro&gt; livros = new LinkedHashSet&lt;&gt;()</code>. Para mudar de versão, só esta linha muda.</p>
+<h3 id="quando-dois-objetos-sao-iguais">Quando dois objetos são iguais?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>livros.add(new Livro(&quot;Mapas&quot;, &quot;Ana&quot;, 300));
+livros.add(new Livro(&quot;Mapas&quot;, &quot;Ana&quot;, 300));   // false: já tem</code></pre></div>
+<p>São dois objetos. Eles só contam como o mesmo livro porque <code>Livro</code> diz o que é ser igual.</p>
+<p>O <code>HashSet</code> trabalha em dois passos:</p>
+<ol>
+<li>O <code>hashCode</code> do objeto vira o número de uma <strong>gaveta</strong>.</li>
+<li>Dentro da gaveta, o <code>equals</code> compara com quem está lá.</li>
+</ol>
+<p>Por isso, há uma regra: <strong>objetos iguais precisam ter o mesmo <code>hashCode</code></strong>. Quem escreve um escreve o outro, com os mesmos campos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@Override
+public int hashCode() {
+    return Objects.hash(titulo, autor);
+}</code></pre></div>
+<p>O contrário não vale: dois livros diferentes podem cair na mesma gaveta. O <code>equals</code> separa.</p>
+<h4 id="nao-mude-o-que-esta-guardado">Não mude o que está guardado</h4>
+<p>Se o título mudar depois, o <code>hashCode</code> muda, e o conjunto procura na gaveta errada. O livro está lá e não é achado. O melhor é ter campos <code>final</code>, como em <code>Livro</code>.</p>
+<p>Uma classe curta que só guarda dados pode ser um <code>record</code>. Ele já traz <code>equals</code>, <code>hashCode</code> e campos que não mudam.</p>
+<h3 id="mapa-contar-e-agrupar">Mapa: contar e agrupar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>paginas.merge(l.getAutor(), l.getPaginas(), Integer::sum);
+grupos.computeIfAbsent(l.getAutor(), autor -&gt; new ArrayList&lt;&gt;()).add(l);</code></pre></div>
+<ul>
+<li><code>merge</code>: se a chave não existe, põe o valor. Se existe, junta os dois.</li>
+<li><code>computeIfAbsent</code>: se a chave não existe, cria o valor. Depois, devolve o que está lá.</li>
+<li><code>getOrDefault(chave, 0)</code>: responde 0 para uma chave que não existe. O <code>get</code> responderia <code>null</code>.</li>
+</ul>
+<h3 id="ordenar">Ordenar</h3>
+<p><strong>A ordem natural</strong> mora na classe, com a interface <code>Comparable</code>. Só há uma:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public int compareTo(Livro outro) {
+    int porTitulo = titulo.compareTo(outro.titulo);
+    return porTitulo != 0 ? porTitulo : autor.compareTo(outro.autor);
+}</code></pre></div>
+<p>O resultado é negativo se este vem antes, zero se empatam, e positivo se vem depois.</p>
+<p><strong>As outras ordens</strong> ficam fora da classe, com <code>Comparator</code>. Pode haver quantas precisar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>copia.sort(Comparator.comparingInt(Livro::getPaginas).thenComparing(Comparator.naturalOrder()));</code></pre></div>
+<ul>
+<li>O <code>sort</code> muda a lista. Para não mexer na original, ordene uma cópia.</li>
+<li>Faça a ordem natural combinar com o <code>equals</code>. O <code>TreeSet</code> usa só a ordem: se <code>compareTo</code> der zero, ele acha que é repetido.</li>
+<li>Não compare com <code>a - b</code>: com números grandes, a conta estoura. Use <code>Integer.compare(a, b)</code>.</li>
+</ul>
+<h3 id="tirar-durante-a-volta">Tirar durante a volta</h3>
+<p>Tirar da lista no meio de um <code>for</code> comum quebra o laço. Há dois jeitos certos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Iterator&lt;Livro&gt; it = livros.iterator();
+while (it.hasNext()) {
+    if (it.next().getPaginas() &lt; 100) {
+        it.remove();
+    }
+}</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>livros.removeIf(l -&gt; l.getPaginas() &lt; 100);</code></pre></div>
+<p>O segundo faz o mesmo em uma linha.</p>
+<h3 id="genericos">Genéricos</h3>
+<p>Sem eles, uma lista guardaria qualquer coisa, e o erro só apareceria com o programa rodando. Com <code>List&lt;Livro&gt;</code>, o Java recusa um texto ao compilar.</p>
+<p>Você também pode escrever os seus. O <code>T</code> é um tipo que só será escolhido por quem usa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class Historico&lt;T&gt; {
+    private final ArrayDeque&lt;T&gt; itens = new ArrayDeque&lt;&gt;();
+
+    public void registrar(T item) { ... }
+    public T ultimo() { ... }
+}</code></pre></div>
+<p>Um método pode ser genérico sozinho. O <code>&lt;T&gt;</code> vem antes do tipo da resposta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public static &lt;T&gt; T maior(Collection&lt;? extends T&gt; itens, Comparator&lt;? super T&gt; ordem)</code></pre></div>
+<ul>
+<li>O tipo precisa ser uma classe: <code>List&lt;Integer&gt;</code>, e não <code>List&lt;int&gt;</code>. O Java converte entre os dois sozinho.</li>
+<li>Uma <code>List&lt;Moto&gt;</code> <strong>não</strong> é uma <code>List&lt;Entrega&gt;</code>. Se fosse, daria para pôr uma bicicleta na lista de motos.</li>
+<li><code>List&lt;? extends Entrega&gt;</code> aceita as duas. Dela, dá para tirar entregas, mas não dá para pôr.</li>
+<li><code>Comparator&lt;? super Moto&gt;</code> aceita um comparador de motos ou de qualquer entrega.</li>
+<li>Os tipos entre <code>&lt; &gt;</code> só existem ao compilar. Rodando, o Java não sabe se a lista era de <code>String</code>.</li>
+</ul>
+<p>A <a href="/laboratorio/colecoes-e-genericos">demonstração</a> mostra as gavetas do conjunto, o mapa que soma e os erros mais comuns.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que um <code>HashSet</code> precisa do <code>hashCode</code>, se tem o <code>equals</code>?</li>
+<li>Qual coleção guarda cada palavra de um texto com o número de vezes que aparece, em ordem alfabética?</li>
+<li>Dois livros de mesmo <code>hashCode</code> são iguais?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Para abrir uma gaveta só. Sem ele, teria de comparar com todos.</li>
+<li>Um <code>TreeMap&lt;String, Integer&gt;</code>.</li>
+<li>Não necessariamente. Quem decide é o <code>equals</code>.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-escolher-e-usar">Escolher e usar</h3>
+<h4 id="exercicios-1-quantos-nomes">1. Quantos nomes?</h4>
+<p><strong>Enunciado.</strong> Chegam os nomes Bia, Ana, Bia, Caio e Ana. Quantos itens ficam num <code>ArrayList</code>? E num <code>TreeSet</code>? Em que ordem o <code>TreeSet</code> mostra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A lista guarda tudo, também os repetidos. O conjunto guarda cada nome uma vez, e o <code>TreeSet</code> percorre em ordem.</p>
+<p><strong>Resposta:</strong> 5 e 3. A ordem é Ana, Bia, Caio.</p>
+</div></details>
+<h4 id="exercicios-2-qual-colecao">2. Qual coleção?</h4>
+<p><strong>Enunciado.</strong> Escolha: a) os produtos de um carrinho, na ordem em que entraram, com repetição; b) os códigos de cupom já usados; c) o preço de cada produto, achado pelo código; d) os pedidos que esperam na cozinha.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) <code>ArrayList</code>: a ordem importa, e pode repetir.</li>
+<li>b) <code>HashSet</code>: só interessa se já foi usado.</li>
+<li>c) <code>HashMap</code>, do código para o preço.</li>
+<li>d) <code>ArrayDeque</code>: o primeiro que chega é o primeiro que sai.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-3-contar-palavras">3. Contar palavras</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Map&lt;String, Integer&gt; vezes = new TreeMap&lt;&gt;();
+for (String p : &quot;o rato roeu a roupa e o rato fugiu&quot;.split(&quot; &quot;)) {
+    vezes.merge(p, 1, Integer::sum);
+}
+System.out.println(vezes);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Cada palavra nova entra com 1. As repetidas somam: &quot;o&quot; e &quot;rato&quot; aparecem duas vezes. O <code>TreeMap</code> mostra em ordem.</p>
+<p><strong>Resposta:</strong> <code>{a=1, e=1, fugiu=1, o=2, rato=2, roeu=1, roupa=1}</code></p>
+</div></details>
+<h4 id="exercicios-4-os-tres-ultimos">4. Os três últimos</h4>
+<p><strong>Enunciado.</strong> Num <code>Historico&lt;Integer&gt;</code> de limite 3, registre 4, 8, 15, 16 e 23. O que <code>itens()</code> e <code>ultimo()</code> devolvem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com 4, 8 e 15, ele está cheio. O 16 tira o 4, e o 23 tira o 8.</p>
+<p><strong>Resposta:</strong> 15, 16 e 23. O último é 23.</p>
+</div></details>
+<h3 id="exercicios-igualdade-e-ordem">Igualdade e ordem</h3>
+<h4 id="exercicios-5-o-par-que-falta">5. O par que falta</h4>
+<p><strong>Enunciado.</strong> Um <code>HashSet&lt;Ponto&gt;</code> aceitou dois pontos (1, 2). O que falta na classe?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Ponto {
+    final int x;
+    final int y;
+    Ponto(int x, int y) { this.x = x; this.y = y; }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Ponto p &amp;&amp; x == p.x &amp;&amp; y == p.y;
+    }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Falta o <code>hashCode</code>. Sem ele, cada objeto tem o seu número, e os dois pontos quase sempre caem em gavetas diferentes.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@Override
+public int hashCode() {
+    return Objects.hash(x, y);
+}</code></pre></div>
+<p><strong>Resposta.</strong> Com os dois métodos, o segundo ponto é recusado. Desde o Java 16, <code>record Ponto(int x, int y) { }</code> traz tudo pronto.</p>
+</div></details>
+<h4 id="exercicios-6-mais-velhos-primeiro">6. Mais velhos primeiro</h4>
+<p><strong>Enunciado.</strong> Bia tem 30 anos, Ana tem 25, Caio tem 30, e Davi tem 25. Ordene por idade, dos mais velhos para os mais novos, e por nome no empate.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>pessoas.sort(Comparator.comparingInt(Pessoa::getIdade).reversed()
+        .thenComparing(Pessoa::getNome));</code></pre></div>
+<p>O <code>reversed</code> inverte só o que veio antes dele. O nome continua de A a Z.</p>
+<p><strong>Resposta:</strong> Bia, Caio, Ana, Davi.</p>
+</div></details>
+<h4 id="exercicios-7-o-total-que-so-lembra-do-ultimo">7. O total que só lembra do último</h4>
+<p><strong>Enunciado.</strong> Com os preços 10, 20 e 5, o que este método devolve? Conserte.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double total(List&lt;Produto&gt; produtos) {
+    double total = 0;
+    for (Produto p : produtos) {
+        total = p.getPreco();
+    }
+    return total;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>=</code> troca o valor a cada volta. No fim, sobra o último: 5. O certo é <code>total += p.getPreco()</code>.</p>
+<p><strong>Resposta:</strong> devolve 5, e devia devolver 35. Com um produto só, o erro não aparece: teste com dois ou mais.</p>
+</div></details>
+<h4 id="exercicios-8-a-lista-que-nao-foi-criada">8. A lista que não foi criada</h4>
+<p><strong>Enunciado.</strong> Por que <code>new Sessao().vender(&quot;A1&quot;)</code> para com <code>NullPointerException</code>?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Sessao {
+    private List&lt;String&gt; lugares;
+
+    void vender(String lugar) {
+        lugares.add(lugar);
+    }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong> O campo foi declarado, mas a lista nunca foi criada: ele vale <code>null</code>. O conserto é <code>private final List&lt;String&gt; lugares = new ArrayList&lt;&gt;();</code>. Com <code>final</code>, o Java nem compila se você esquecer de dar um valor.</p>
+</div></details>
+<h4 id="exercicios-9-numeros-que-sao-textos">9. Números que são textos</h4>
+<p><strong>Enunciado.</strong> Um <code>TreeSet&lt;String&gt;</code> recebeu &quot;10&quot;, &quot;9&quot; e &quot;2&quot;. Em que ordem ele mostra? E um <code>TreeSet&lt;Integer&gt;</code> com 10, 9 e 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Textos são comparados letra por letra: &quot;1&quot; vem antes de &quot;2&quot;, e por isso &quot;10&quot; vem primeiro.</p>
+<p><strong>Resposta:</strong> 10, 2, 9 com textos. 2, 9, 10 com números.</p>
+</div></details>
+<h3 id="exercicios-genericos">Genéricos</h3>
+<h4 id="exercicios-10-o-que-compila">10. O que compila?</h4>
+<p><strong>Enunciado.</strong> Diga se compila: a) <code>List&lt;int&gt; n = new ArrayList&lt;&gt;();</code> b) <code>List&lt;Entrega&gt; e = new ArrayList&lt;Moto&gt;();</code> c) <code>List&lt;? extends Entrega&gt; e = new ArrayList&lt;Moto&gt;();</code> d) com a lista de c), <code>e.add(new Moto(3, 8));</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) Não: <code>int</code> não é uma classe. Use <code>List&lt;Integer&gt;</code>.</li>
+<li>b) Não: uma lista de motos não é uma lista de entregas.</li>
+<li>c) Sim: aceita uma lista de qualquer tipo de entrega.</li>
+<li>d) Não: o Java só sabe que é uma lista de algum tipo de entrega. Poderia ser de retiradas.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-11-um-par-de-qualquer-coisa">11. Um par de qualquer coisa</h4>
+<p><strong>Enunciado.</strong> Escreva uma classe que guarda dois valores, de tipos que podem ser diferentes, e um método que devolve o par trocado.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public final class Par&lt;A, B&gt; {
+    private final A primeiro;
+    private final B segundo;
+
+    public Par(A primeiro, B segundo) {
+        this.primeiro = primeiro;
+        this.segundo = segundo;
+    }
+
+    public A getPrimeiro() { return primeiro; }
+
+    public B getSegundo() { return segundo; }
+
+    public Par&lt;B, A&gt; trocado() {
+        return new Par&lt;&gt;(segundo, primeiro);
+    }
+}</code></pre></div>
+<p><strong>Resposta.</strong> <code>new Par&lt;&gt;(&quot;Ana&quot;, 25).trocado()</code> é um <code>Par&lt;Integer, String&gt;</code>. O Java acompanha a troca dos tipos.</p>
+</div></details>
+<h4 id="exercicios-12-o-imovel-mais-caro">12. O imóvel mais caro</h4>
+<p><strong>Enunciado.</strong> Um catálogo tem casas, terrenos e apartamentos. Todos herdam de <code>Imovel</code>, que tem o método <code>int preco()</code>. Ache o mais caro, e tire do catálogo os que custam mais de 500 mil.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> O <code>maior</code> do capítulo já serve, sem mudar nada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Imovel caro = Busca.maior(catalogo, Comparator.comparingInt(Imovel::preco));
+catalogo.removeIf(i -&gt; i.preco() &gt; 500_000);</code></pre></div>
+<p><strong>Resposta.</strong> O comparador chama <code>preco()</code>, e cada imóvel responde com a sua conta. É o polimorfismo do <a href="/disciplinas/orientacao-a-objetos/heranca-e-polimorfismo">capítulo 3</a>, o contrato do <a href="/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces">capítulo 4</a> e a coleção deste, juntos em duas linhas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-lembrar-so-do-que-foi-usado-ha-pouco">1. Lembrar só do que foi usado há pouco</h3>
+<p>Um programa guarda na memória as últimas respostas, para não buscar de novo. Se guardar tudo, a memória acaba. O <code>LinkedHashMap</code> já vem preparado: pode manter a ordem de uso e tirar o mais antigo sozinho.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Map&lt;String, String&gt; ultimas = new LinkedHashMap&lt;&gt;(16, 0.75f, true) {
+    @Override
+    protected boolean removeEldestEntry(Map.Entry&lt;String, String&gt; maisAntigo) {
+        return size() &gt; 100;
+    }
+};</code></pre></div>
+<p>O <code>true</code> pede a ordem de uso, e não a de chegada. A documentação diz que esse mapa serve bem para isso, com o nome de <em>LRU cache</em>.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html" target="_blank" rel="noopener noreferrer">LinkedHashMap<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-aviso-sobre-mudar-o-que-esta-no-conjunto">2. O aviso sobre mudar o que está no conjunto</h3>
+<p>A cena &quot;mudar um objeto que está no conjunto&quot; não é um caso raro. A documentação de <code>Set</code> avisa: se um objeto do conjunto muda de um jeito que afeta o <code>equals</code>, o comportamento não é definido. Ou seja, o conjunto pode responder qualquer coisa.</p>
+<p>Na prática, use como chave textos, números, datas e <code>record</code> com campos que não mudam.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" target="_blank" rel="noopener noreferrer">Set<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-primeiro-e-o-ultimo-com-o-mesmo-nome-em-todas">3. O primeiro e o último, com o mesmo nome em todas</h3>
+<p>Até o Java 20, pegar o último item mudava de coleção para coleção: <code>lista.get(lista.size() - 1)</code> numa, <code>getLast()</code> noutra, e no <code>LinkedHashSet</code> só percorrendo tudo. O Java 21 criou a interface <code>SequencedCollection</code>, com <code>getFirst</code>, <code>getLast</code> e <code>reversed</code>, e as coleções que têm ordem passaram a cumpri-la.</p>
+<p>É o <a href="/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces">capítulo 4</a> aplicado às coleções: um contrato novo, com métodos prontos, para classes que já existiam.</p>
+<p><strong>Fonte:</strong> <a href="https://openjdk.org/jeps/431" target="_blank" rel="noopener noreferrer">JEP 431: Sequenced Collections<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/excecoes"><span>Anterior:</span> Exceções</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/do-arquivo-ao-programa"><span>Próximo:</span> Do arquivo ao programa</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

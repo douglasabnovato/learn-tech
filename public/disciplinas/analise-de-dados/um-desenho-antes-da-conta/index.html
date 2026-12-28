@@ -1,0 +1,333 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um desenho antes da conta | Análise de Dados | learnTECH</title>
+    <meta name="description" content="Escolher o gráfico certo e reconhecer o que engana, como o eixo cortado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/um-desenho-antes-da-conta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um desenho antes da conta | Análise de Dados | learnTECH" />
+    <meta property="og:description" content="Escolher o gráfico certo e reconhecer o que engana, como o eixo cortado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/um-desenho-antes-da-conta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/analise-de-dados">Análise de Dados</a></li>
+            <li><span aria-current="page">Um desenho antes da conta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Análise de Dados: capítulo 3 de 9</p>
+        <h1>Um desenho antes da conta</h1>
+        <p class="faixa__resumo">Escolher o gráfico certo e reconhecer o que engana, como o eixo cortado.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-desenho-antes-da-conta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-resumo-esconde-o-desenho-mostra">A ideia central: o resumo esconde, o desenho mostra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quatro-listas-o-mesmo-resumo">Exemplo completo: quatro listas, o mesmo resumo</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-histograma-da-papelaria">O histograma da papelaria</a></li>
+                  <li class="guia-sumario__n3"><a href="#quatro-jeitos-de-enganar-sem-mentir">Quatro jeitos de enganar sem mentir</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-todo-mundo-ler">Para todo mundo ler</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-do-dado-ao-desenho">Passo a passo: do dado ao desenho</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-eixo-cortado">O eixo cortado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quanto-cresceu-de-verdade">1. Quanto cresceu de verdade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-por-que-parece-o-dobro">2. Por que parece o dobro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-circulo-que-dobra">3. O círculo que dobra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-desenho">Escolher o desenho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-um-ponto-por-dia-do-ano">4. Um ponto por dia do ano</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-itens-e-valor-gasto">5. Itens e valor gasto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dois-grupos-e-uma-media">6. Dois grupos e uma média</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-com-cuidado">Ler com cuidado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-ponto-que-faz-tudo">7. O ponto que faz tudo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-cairam-30-em-marco">8. Caíram 30% em março</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-um-titulo-que-responde">9. Um título que responde</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-avisar-do-eixo-cortado-nao-basta">1. Avisar do eixo cortado não basta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-painel-de-vinte-graficos">2. O painel de vinte gráficos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-pizza-de-onze-fatias">3. A pizza de onze fatias</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O Caio mostrou um gráfico: as vendas de maio eram uma torre ao lado da casinha de abril. &quot;Dobrou!&quot; A Selma, vizinha que estuda ADS, apontou para o canto. O eixo não começava no zero. Começava em 9.800. As vendas tinham ido de 10.000 para 10.200.</p>
+<p><strong>Para quem é.</strong> Quem vai mostrar números a alguém, ou acreditar nos de outra pessoa.</p>
+<h3 id="a-ideia-central-o-resumo-esconde-o-desenho-mostra">A ideia central: o resumo esconde, o desenho mostra</h3>
+<p>Um gráfico serve primeiro a <strong>você</strong>, para ver a forma dos dados antes de resumir. Depois serve aos outros, para verem o que você viu.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o resumo esconde, o desenho mostra: Pergunta, Desenho" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Desenho</th></tr></thead>
+<tbody>
+<tr><td>Quanto de cada tipo?</td><td><strong>barras</strong>, começando no zero</td></tr>
+<tr><td>Como se espalham os valores?</td><td><strong>histograma</strong>: barras por faixa</td></tr>
+<tr><td>Como mudou no tempo?</td><td><strong>linha</strong></td></tr>
+<tr><td>Duas medidas andam juntas?</td><td><strong>pontos</strong></td></tr>
+<tr><td>Como se comparam vários grupos?</td><td><strong>caixas</strong> (<em>boxplot</em>), com mediana e quartis</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-quatro-listas-o-mesmo-resumo">Exemplo completo: quatro listas, o mesmo resumo</h3>
+<p>Em 1973, o estatístico Francis Anscombe montou <a href="https://en.wikipedia.org/wiki/Anscombe%27s_quartet" target="_blank" rel="noopener noreferrer">quatro conjuntos de dados<span class="sr-only"> (abre em nova aba)</span></a>. Aqui estão eles, com a conta e o desenho:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const x = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5];
+const conjuntos = {
+  I: [x, [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]],
+  II: [x, [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74]],
+  III: [x, [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]],
+  IV: [[8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89]],
+};
+const media = (v) =&gt; v.reduce((s, a) =&gt; s + a, 0) / v.length;
+function ligacao(a, b) {                     // correlação: de -1 a 1
+  const [ma, mb] = [media(a), media(b)];
+  const s = (f) =&gt; a.reduce((t, _, i) =&gt; t + f(a[i] - ma, b[i] - mb), 0);
+  return s((p, q) =&gt; p * q) / Math.sqrt(s((p) =&gt; p * p) * s((_, q) =&gt; q * q));
+}
+for (const [nome, [a, b]] of Object.entries(conjuntos))
+  console.log(nome.padEnd(3), 'médias', media(a).toFixed(1), media(b).toFixed(1), '| correlação', ligacao(a, b).toFixed(2));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>I   médias 9.0 7.5 | correlação 0.82
+II  médias 9.0 7.5 | correlação 0.82
+III médias 9.0 7.5 | correlação 0.82
+IV  médias 9.0 7.5 | correlação 0.82</samp></pre>
+<p>Os quatro parecem iguais. Agora em pontos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function pontos([a, b]) {
+  const tela = Array.from({ length: 6 }, () =&gt; Array(17).fill('·'));
+  a.forEach((v, i) =&gt; { tela[5 - Math.min(5, Math.floor((b[i] - 3) / 1.7))][v - 3] = 'o'; });
+  return tela.map((l) =&gt; l.join('')).join('\n');
+}
+for (const nome of ['I', 'II', 'III', 'IV']) console.log(nome + '\n' + pontos(conjuntos[nome]));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>I
+·················
+·········o·o·····
+······o·o········
+···o·o·o··o······
+··o·o············
+·o···············
+II
+·················
+·················
+·····ooooooo·····
+····o············
+··oo·············
+·o···············
+III
+··········o······
+·················
+·········o·o·····
+····ooooo········
+·ooo·············
+·················
+IV
+················o
+·················
+·····o···········
+·····o···········
+·····o···········
+·················</samp></pre>
+<p>O primeiro é uma nuvem em torno de uma reta. O segundo é uma curva. O terceiro é uma reta com um ponto fora. No quarto, um ponto só cria a &quot;ligação&quot; inteira; os outros dez estão na mesma coluna, e alguns se cobrem. A conta não avisou nada disso.</p>
+<h3 id="o-histograma-da-papelaria">O histograma da papelaria</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const vendas = [8, 12, 15, 9, 14, 11, 18, 12, 11, 45, 52, 48, 55, 13, 10, 50];
+function faixas(v, largura) {
+  const caixas = new Map();
+  for (const a of v) { const de = Math.floor(a / largura) * largura; caixas.set(de, (caixas.get(de) ?? 0) + 1); }
+  for (let de = 0; de &lt;= Math.max(...v); de += largura) console.log(`${String(de).padStart(2)} a ${de + largura - 1}: ${'#'.repeat(caixas.get(de) ?? 0)}`.trimEnd());
+}
+faixas(vendas, 10);
+console.log('média:', media(vendas).toFixed(1));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp> 0 a 9: ##
+10 a 19: #########
+20 a 29:
+30 a 39:
+40 a 49: ##
+50 a 59: ###
+média: 23.9</samp></pre>
+<p>A faixa &quot;10 a 19&quot; vai de 10 até antes de 20. São <strong>dois</strong> públicos: quem leva umas poucas coisas e quem leva a lista escolar. A média cai no vazio entre eles, onde não há ninguém.</p>
+<p>Mude a largura da faixa e o desenho muda. Largas demais escondem os dois grupos; estreitas demais viram ruído. Experimente mais de uma.</p>
+<h3 id="quatro-jeitos-de-enganar-sem-mentir">Quatro jeitos de enganar sem mentir</h3>
+<ul>
+<li><strong>Cortar o eixo</strong> das barras. A barra compara pelo <strong>comprimento</strong>, e por isso começa no zero. Numa linha, cortar pode ser útil; avise.</li>
+<li><strong>Escolher o pedaço.</strong> &quot;As vendas caem desde fevereiro.&quot; Numa papelaria, caem todo ano.</li>
+<li><strong>Dois eixos</strong> com escalas diferentes. Quem desenha escolhe onde as linhas se cruzam.</li>
+<li><strong>Volume e perspectiva.</strong> Dobrar a altura <strong>e</strong> a largura de um desenho faz a área parecer quatro vezes maior.</li>
+</ul>
+<h3 id="para-todo-mundo-ler">Para todo mundo ler</h3>
+<p>Não use só a cor para separar grupos: há quem não a distinga. Ponha o nome ao lado da linha. Escreva o que o gráfico mostra no <strong>título</strong>: &quot;Metade das vendas fica abaixo de 14 reais&quot; ajuda mais que &quot;Vendas&quot;. E ofereça a tabela.</p>
+<h3 id="passo-a-passo-do-dado-ao-desenho">Passo a passo: do dado ao desenho</h3>
+<ol>
+<li>Escreva a pergunta.</li>
+<li>Escolha o desenho pela tabela.</li>
+<li>Faça um esboço feio, só para você.</li>
+<li>Procure grupos, buracos, curvas e pontos sozinhos.</li>
+<li>Confira o eixo e a unidade.</li>
+<li>Ponha a conclusão no título.</li>
+<li>Mostre a alguém por cinco segundos. O que a pessoa entendeu?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache um gráfico de barras numa notícia. O eixo começa no zero?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O gráfico do Caio mostra abril com 10.000 e maio com 10.200, e o eixo dele começa em 9.800.</p>
+<h3 id="exercicios-o-eixo-cortado">O eixo cortado</h3>
+<h4 id="exercicios-1-quanto-cresceu-de-verdade">1. Quanto cresceu de verdade</h4>
+<p><strong>Enunciado.</strong> As vendas foram de 10.000 em abril para 10.200 em maio. Quanto cresceram, em porcentagem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A diferença é 200. Divida pelo valor de partida: 200 ÷ 10.000 = 0,02.</p>
+<p><strong>Resposta:</strong> cresceram <strong>2%</strong>, embora, no gráfico do Caio, maio pareça o dobro de abril.</p>
+</div></details>
+<h4 id="exercicios-2-por-que-parece-o-dobro">2. Por que parece o dobro</h4>
+<p><strong>Enunciado.</strong> No gráfico do Caio, que começa em 9.800, por que a barra de maio parece exatamente o dobro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O olho compara o tamanho desenhado. Em abril, desenham-se 10.000 − 9.800 = 200. Em maio, 10.200 − 9.800 = 400.</p>
+<p><strong>Resposta:</strong> porque <strong>400 é o dobro de 200</strong>. O corte escondeu os 9.800 iguais nos dois meses.</p>
+</div></details>
+<h4 id="exercicios-3-o-circulo-que-dobra">3. O círculo que dobra</h4>
+<p><strong>Enunciado.</strong> Um círculo mostra 100 vendas, e outro vai mostrar 200. Devo dobrar o raio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A área cresce com o raio vezes ele mesmo. Raio dobrado dá 2 × 2 = 4 vezes a área. Para dobrar a área, o raio cresce pela raiz de 2.</p>
+<p><strong>Resposta:</strong> não. <strong>Multiplique o raio por 1,41</strong>, ou use barras, que são mais fáceis de comparar.</p>
+</div></details>
+<h3 id="exercicios-escolher-o-desenho">Escolher o desenho</h3>
+<h4 id="exercicios-4-um-ponto-por-dia-do-ano">4. Um ponto por dia do ano</h4>
+<p><strong>Enunciado.</strong> Que desenho mostra melhor a venda de cada dia do ano?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> São 365 valores, em ordem de tempo. Com 365 barras, ninguém vê o caminho.</p>
+<p><strong>Resposta:</strong> uma <strong>linha</strong>, que mostra subidas, quedas e repetições ao longo do ano.</p>
+</div></details>
+<h4 id="exercicios-5-itens-e-valor-gasto">5. Itens e valor gasto</h4>
+<p><strong>Enunciado.</strong> Que desenho ajuda a saber se quem compra mais itens gasta mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> São dois números de cada venda, e a pergunta é se eles andam juntos.</p>
+<p><strong>Resposta:</strong> um gráfico de <strong>pontos</strong>: itens num eixo, valor no outro e um ponto por venda.</p>
+</div></details>
+<h4 id="exercicios-6-dois-grupos-e-uma-media">6. Dois grupos e uma média</h4>
+<p><strong>Enunciado.</strong> A média das vendas da papelaria cai no vazio entre dois grupos. O que mostrar no lugar dela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Uma média no vazio não descreve ninguém. Cada grupo tem o próprio centro.</p>
+<p><strong>Resposta:</strong> <strong>os dois grupos separados</strong>: quantas vendas há em cada um e a mediana de cada um.</p>
+</div></details>
+<h3 id="exercicios-ler-com-cuidado">Ler com cuidado</h3>
+<h4 id="exercicios-7-o-ponto-que-faz-tudo">7. O ponto que faz tudo</h4>
+<p><strong>Enunciado.</strong> No conjunto IV de Anscombe, dez pontos têm x igual a 8, e um tem x igual a 19. Tire o do 19. O que acontece com a correlação?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Sem ele, todos os x são iguais. Não há variação em x, e a conta divide zero por zero.</p>
+<p><strong>Resposta:</strong> a conta dá <strong><code>NaN</code></strong>, que é &quot;não é um número&quot;. Não havia ligação para medir.</p>
+</div></details>
+<h4 id="exercicios-8-cairam-30-em-marco">8. Caíram 30% em março</h4>
+<p><strong>Enunciado.</strong> Alguém diz: &quot;As vendas caíram 30% em março.&quot; O que você pergunta primeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Uma queda precisa de um ponto de comparação. Fevereiro é mês de volta às aulas, e cair depois dele é o esperado numa papelaria.</p>
+<p><strong>Resposta:</strong> <strong>&quot;em relação a quê?&quot;</strong> Compare com março do ano passado.</p>
+</div></details>
+<h4 id="exercicios-9-um-titulo-que-responde">9. Um título que responde</h4>
+<p><strong>Enunciado.</strong> Escreva um título melhor que &quot;Vendas por hora&quot; para o gráfico da papelaria.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> &quot;Vendas por hora&quot; diz o que está nos eixos. Um bom título diz o que se aprende com o desenho.</p>
+<p><strong>Resposta:</strong> por exemplo: &quot;<strong>Metade das vendas acontece entre 7h e 9h</strong>&quot;, se for o que os dados dizem.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-avisar-do-eixo-cortado-nao-basta">1. Avisar do eixo cortado não basta</h3>
+<p>Um gráfico com o eixo cortado faz uma mudança pequena parecer grande. A saída parece simples: escrever ao lado que o eixo não começa em zero.</p>
+<p>Não resolve. Segundo os estudos citados na fonte, mesmo quem foi avisado do corte continuou achando a diferença maior do que ela era. E alguns programas de planilha cortam o eixo sozinhos quando os valores são parecidos.</p>
+<p><strong>O que fazer:</strong> em barras, comece no zero. Se a diferença some, talvez ela seja pequena mesmo. Para mostrar a mudança, desenhe a própria mudança, em porcentagem.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Misleading_graph" target="_blank" rel="noopener noreferrer">Wikipedia, Misleading graph<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-painel-de-vinte-graficos">2. O painel de vinte gráficos</h3>
+<p><strong>Exemplo nosso:</strong> a gerente abre um painel com vinte gráficos e olha dois: o de vendas do dia e o de produtos em falta. Os outros dezoito atrasam a página e escondem os que importam.</p>
+<p><strong>O que fazer:</strong> para cada gráfico, pergunte que decisão ele ajuda a tomar. Sem resposta, tire do painel e deixe num relatório para quem quiser procurar.</p>
+<h3 id="usos-praticos-3-a-pizza-de-onze-fatias">3. A pizza de onze fatias</h3>
+<p><strong>Exemplo nosso:</strong> um relatório mostra onze produtos numa pizza colorida. Ninguém consegue dizer se a quarta fatia é maior que a sétima, e a legenda obriga o olho a ir e voltar.</p>
+<p><strong>O que fazer:</strong> use barras deitadas, da maior para a menor, com o nome ao lado de cada uma. A comparação aparece na hora, também para quem não distingue as cores.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Análise de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/analise-de-dados/o-cliente-do-meio"><span>Anterior:</span> O cliente do meio</a>
+          <a class="passar__depois" href="/disciplinas/analise-de-dados/separar-antes-de-comparar"><span>Próximo:</span> Separar antes de comparar</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

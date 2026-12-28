@@ -1,0 +1,346 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pôr em ordem, em pedaços | Algoritmos e Complexidade | learnTECH</title>
+    <meta name="description" content="Intercalação e quicksort: dividir para comparar menos, e o pior caso de cada um." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/por-em-ordem-em-pedacos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Pôr em ordem, em pedaços | Algoritmos e Complexidade | learnTECH" />
+    <meta property="og:description" content="Intercalação e quicksort: dividir para comparar menos, e o pior caso de cada um." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/por-em-ordem-em-pedacos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos-e-complexidade">Algoritmos e Complexidade</a></li>
+            <li><span aria-current="page">Pôr em ordem, em pedaços</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos e Complexidade: capítulo 6 de 10</p>
+        <h1>Pôr em ordem, em pedaços</h1>
+        <p class="faixa__resumo">Intercalação e quicksort: dividir para comparar menos, e o pior caso de cada um.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/por-em-ordem-em-pedacos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-dividir-para-conquistar">A ideia central: dividir para conquistar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-juntar-dois-montes">Exemplo completo: juntar dois montes</a></li>
+                  <li class="guia-sumario__n3"><a href="#separar-em-volta-de-uma-caixa">Separar em volta de uma caixa</a></li>
+                  <li class="guia-sumario__n3"><a href="#saltos-longos-o-shell">Saltos longos: o Shell</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-quatro-lado-a-lado">Os quatro, lado a lado</a></li>
+                  <li class="guia-sumario__n3"><a href="#da-para-fazer-melhor-que-n-log-n">Dá para fazer melhor que n log n?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher">Passo a passo: escolher</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-juntar-e-separar">Juntar e separar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-juntar-cinco-caixas">1. Juntar cinco caixas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-montes-de-cinquenta">2. Dois montes de cinquenta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-em-volta-do-18">3. Em volta do 18</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-metade-de-n">4. A metade de n²</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quantos-niveis">5. Quantos níveis</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-pior-caso-e-a-escolha">O pior caso e a escolha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-lista-ja-em-ordem">6. A lista já em ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-ultimo-salto">7. O último salto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ao-contrario-piora">8. Ao contrário piora?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-dez-mil-notas">9. Dez mil notas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-troca-de-metodo-no-v8">1. A troca de método no V8</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-dados-de-verdade-vem-quase-em-ordem">2. Dados de verdade vêm quase em ordem</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-fechamento-de-doze-lojas">3. O fechamento de doze lojas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Duas mil caixas para pôr em ordem de vencimento. Do jeito do capítulo anterior, são dois milhões de comparações. Dalva divide: &quot;Cada equipe ordena um monte, e depois a gente junta.&quot; Juntar dois montes que já estão em ordem é rápido: só se olham as caixas da frente.</p>
+<p><strong>Para quem é.</strong> Quem entendeu a <a href="/disciplinas/algoritmos-e-complexidade/caixa-dentro-de-caixa">recursão</a> e a <a href="/disciplinas/algoritmos-e-complexidade/por-em-ordem-uma-caixa-por-vez">ordenação simples</a>. <strong>Para ir mais fundo:</strong> a escolha do pivô e o método que o Python usa, em <a href="/disciplinas/estrutura-de-dados-2/quicksort-e-timsort">Quicksort e Timsort</a>; e a intercalação em listas ligadas, em <a href="/disciplinas/laboratorio-de-programacao-2/listas-partir-e-ordenar">Listas: partir e ordenar</a>.</p>
+<h3 id="a-ideia-central-dividir-para-conquistar">A ideia central: dividir para conquistar</h3>
+<p>Comparar todas com todas custa n². Dois montes de metade custam, juntos, a <strong>metade</strong> disso. Se cada monte também for dividido, e assim por diante, sobra pouco. Dois métodos usam a ideia, com o trabalho em lugares opostos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: dividir para conquistar: Dividir, Juntar" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Dividir</th><th scope="col">Juntar</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>intercalação</strong> (<em>merge sort</em>)</th><td>fácil: no meio</td><td>trabalhoso: comparar as frentes</td></tr>
+<tr><th scope="row"><strong>quicksort</strong></th><td>trabalhoso: separar menores e maiores</td><td>nada a fazer</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-juntar-dois-montes">Exemplo completo: juntar dois montes</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>let comparou = 0;
+function juntar(a, b, antes) {
+  const saida = [];
+  let i = 0, j = 0;
+  while (i &lt; a.length &amp;&amp; j &lt; b.length) {
+    comparou++;
+    if (antes(b[j], a[i])) saida.push(b[j++]);
+    else saida.push(a[i++]);
+  }
+  return [...saida, ...a.slice(i), ...b.slice(j)];
+}
+console.log(juntar([5, 12, 40], [18, 27, 33], (x, y) =&gt; x &lt; y), comparou);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ 5, 12, 18, 27, 33, 40 ] 5</samp></pre>
+<p>Repare na pergunta: a da direita só passa à frente se for <strong>menor</strong>. No empate, sai a da esquerda, que chegou antes. É isso que faz o método ser estável. Se a pergunta fosse &quot;a da esquerda é menor?&quot;, no empate sairia a da direita, e a ordem de chegada se perderia.</p>
+<p>Com <code>juntar</code> pronta, o resto são três linhas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function intercalacao(lista, antes) {
+  if (lista.length &lt; 2) return lista;
+  const meio = Math.floor(lista.length / 2);
+  return juntar(intercalacao(lista.slice(0, meio), antes), intercalacao(lista.slice(meio), antes), antes);
+}
+console.log(intercalacao([40, 12, 33, 5, 27, 18], (x, y) =&gt; x &lt; y));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ 5, 12, 18, 27, 33, 40 ]</samp></pre>
+<p>O preço é a memória: ela monta listas novas, com até n itens a mais.</p>
+<h3 id="separar-em-volta-de-uma-caixa">Separar em volta de uma caixa</h3>
+<p>O <strong>quicksort</strong>, criado por C. A. R. Hoare, escolhe uma caixa, o <strong>pivô</strong>, e separa: menores para um lado, maiores para o outro. O pivô já fica no lugar definitivo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function rapido(lista, antes, escolher) {
+  function ordenar(ini, fim) {
+    while (ini &lt; fim) {
+      const p = escolher(ini, fim);
+      [lista[p], lista[fim]] = [lista[fim], lista[p]];
+      let fronteira = ini;
+      for (let i = ini; i &lt; fim; i++) {
+        comparou++;
+        if (antes(lista[i], lista[fim])) { [lista[i], lista[fronteira]] = [lista[fronteira], lista[i]]; fronteira++; }
+      }
+      [lista[fronteira], lista[fim]] = [lista[fim], lista[fronteira]];
+      if (fronteira - ini &lt; fim - fronteira) { ordenar(ini, fronteira - 1); ini = fronteira + 1; }
+      else { ordenar(fronteira + 1, fim); fim = fronteira - 1; }
+    }
+  }
+  ordenar(0, lista.length - 1);
+  return lista;
+}</code></pre></div>
+<p>Tudo acontece na própria lista. A chamada fica com o lado menor, e o laço, com o maior: assim, a pilha não estoura.</p>
+<h3 id="saltos-longos-o-shell">Saltos longos: o Shell</h3>
+<p>Na inserção, uma caixa pequena no fim anda uma casa por vez. O método de Donald Shell faz a inserção <strong>com saltos</strong>: compara cada caixa com a que está, por exemplo, 40 casas antes. Depois diminui o salto, até 1. A última volta é a inserção comum, numa lista quase pronta.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function shell(lista, antes) {
+  let salto = 1;
+  while (salto &lt; lista.length / 3) salto = 3 * salto + 1;
+  for (; salto &gt;= 1; salto = Math.floor(salto / 3)) {
+    for (let i = salto; i &lt; lista.length; i++) {
+      const caixa = lista[i];
+      let j = i;
+      while (j &gt;= salto &amp;&amp; (comparou++, antes(caixa, lista[j - salto]))) { lista[j] = lista[j - salto]; j -= salto; }
+      lista[j] = caixa;
+    }
+  }
+  return lista;
+}</code></pre></div>
+<h3 id="os-quatro-lado-a-lado">Os quatro, lado a lado</h3>
+<p>Mil caixas, em três situações. O embaralhamento usa uma conta fixa, para o resultado se repetir:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const mil = Array.from({ length: 1000 }, (_, i) =&gt; i);
+function embaralhar(lista) {
+  let x = 2024;
+  for (let i = lista.length - 1; i &gt; 0; i--) {
+    x = (x * 48271) % 2147483647;
+    const j = x % (i + 1);
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+  return lista;
+}
+const casos = { 'em ordem': [...mil], 'ao contrário': [...mil].reverse(), embaralhada: embaralhar([...mil]) };
+const menor = (a, b) =&gt; a &lt; b;
+const jeitos = {
+  intercalação: (l) =&gt; intercalacao(l, menor),
+  'quicksort, pivô no começo': (l) =&gt; rapido(l, menor, (ini) =&gt; ini),
+  'quicksort, pivô no meio': (l) =&gt; rapido(l, menor, (ini, fim) =&gt; Math.floor((ini + fim) / 2)),
+  shell: (l) =&gt; shell(l, menor),
+};
+for (const [nome, jeito] of Object.entries(jeitos)) {
+  const contas = Object.values(casos).map((l) =&gt; {
+    comparou = 0;
+    const pronta = jeito([...l]);
+    return pronta.every((v, i) =&gt; v === i) ? comparou : 'ERRADO';
+  });
+  console.log(`${nome}: ${contas.join(' | ')}`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>intercalação: 4932 | 5044 | 8722
+quicksort, pivô no começo: 499500 | 499500 | 11561
+quicksort, pivô no meio: 7987 | 8406 | 11730
+shell: 5457 | 8550 | 13180</samp></pre>
+<p>As colunas são: em ordem, ao contrário, embaralhada. <strong>Com o pivô no começo, a lista em ordem é a pior possível</strong>: 499.500, o mesmo que comparar todas com todas. Muita gente repete que &quot;o quicksort vai mal com listas quase em ordem&quot;. Vai mal <strong>com esse pivô</strong>. Com o do meio, essa lista vira a melhor. Mas, para qualquer regra fixa de escolha, existe uma lista que dá n².</p>
+<h3 id="da-para-fazer-melhor-que-n-log-n">Dá para fazer melhor que n log n?</h3>
+<p><strong>Só comparando</strong>, não. Mil caixas podem estar em 1.000! ordens diferentes, e cada comparação, no máximo, corta as possibilidades pela metade. São precisas, no pior caso, ao menos log₂(1.000!) comparações, cerca de 8.530.</p>
+<p>Mas nem sempre é preciso comparar. Se o vencimento é um mês de 1 a 12, faça 12 montes e ponha cada caixa no seu. Uma passada, sem comparação. É a ordenação por <strong>contagem</strong>, e gasta n + 12.</p>
+<h3 id="passo-a-passo-escolher">Passo a passo: escolher</h3>
+<ol>
+<li>Dá para usar a da linguagem? Use.</li>
+<li>O empate importa? Ela precisa ser estável.</li>
+<li>Os dados já vêm em trechos prontos? Junte, em vez de ordenar.</li>
+<li>A chave tem poucos valores? Conte.</li>
+<li>Falta memória, e a ordem dos iguais não importa? Quicksort, com bom pivô.</li>
+<li>Alguém de fora escolhe os dados? Evite o que tem pior caso n².</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Divida um baralho em dois montes, ordene cada um e junte olhando só as cartas de cima.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os montes que vão ser juntados já estão em ordem. Só as duas caixas da frente interessam.</p>
+<h3 id="exercicios-juntar-e-separar">Juntar e separar</h3>
+<h4 id="exercicios-1-juntar-cinco-caixas">1. Juntar cinco caixas</h4>
+<p><strong>Enunciado.</strong> Junte os montes 3, 8, 20 e 5, 9 olhando só as frentes. Quantas comparações foram feitas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Compare 3 com 5: sai o 3. Depois 8 com 5: sai o 5. Depois 8 com 9: sai o 8. Depois 20 com 9: sai o 9. O 20 entra sem comparar.</p>
+<p><strong>Resposta:</strong> sai <strong>3, 5, 8, 9, 20</strong>, com 4 comparações.</p>
+</div></details>
+<h4 id="exercicios-2-dois-montes-de-cinquenta">2. Dois montes de cinquenta</h4>
+<p><strong>Enunciado.</strong> Quantas comparações são precisas, no máximo, para juntar dois montes de 50 caixas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Cada comparação põe uma caixa na saída. Quando sobra uma caixa só, ela entra sem comparar.</p>
+<p><strong>Resposta:</strong> no máximo <strong>99 comparações</strong>, uma a menos que as 100 caixas.</p>
+</div></details>
+<h4 id="exercicios-3-em-volta-do-18">3. Em volta do 18</h4>
+<p><strong>Enunciado.</strong> Separe a lista 40, 12, 33, 5, 27, 18 em volta do pivô 18. Em que lugar ele fica?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Menores que 18 são o 12 e o 5. Maiores são o 40, o 33 e o 27. O pivô fica entre os dois grupos.</p>
+<p><strong>Resposta:</strong> na <strong>terceira posição</strong>, e dali ele não sai mais.</p>
+</div></details>
+<h4 id="exercicios-4-a-metade-de-n">4. A metade de n²</h4>
+<p><strong>Enunciado.</strong> O capítulo diz que ordenar dois montes de metade, por um método n², custa a metade de ordenar o monte inteiro. De onde vem isso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Cada monte tem n/2 caixas e custa (n/2)² = n²/4. São dois: 2 × n²/4.</p>
+<p><strong>Resposta:</strong> da conta: dá <strong>n²/2</strong>, a metade de n².</p>
+</div></details>
+<h4 id="exercicios-5-quantos-niveis">5. Quantos níveis</h4>
+<p><strong>Enunciado.</strong> Dividindo sempre ao meio, em quantos níveis uma lista de 1.024 caixas vira montes de uma caixa só?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> 1.024 vira 512, 256, 128, 64, 32, 16, 8, 4, 2 e 1. Em cada nível, juntar tudo custa menos de 1.024 comparações.</p>
+<p><strong>Resposta:</strong> em <strong>10 níveis</strong>, porque 2¹⁰ = 1.024.</p>
+</div></details>
+<h3 id="exercicios-o-pior-caso-e-a-escolha">O pior caso e a escolha</h3>
+<h4 id="exercicios-6-a-lista-ja-em-ordem">6. A lista já em ordem</h4>
+<p><strong>Enunciado.</strong> Com o pivô sempre no começo, o quicksort fez 499.500 comparações numa lista de mil caixas já em ordem. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O pivô é sempre a menor caixa. Nada fica do lado das menores, e só ele sai de cena a cada volta.</p>
+<p><strong>Resposta:</strong> porque soma 999 + 998 + … + 1 = <strong>499.500 comparações</strong>, como comparar todas com todas.</p>
+</div></details>
+<h4 id="exercicios-7-o-ultimo-salto">7. O último salto</h4>
+<p><strong>Enunciado.</strong> No método de Shell, o último salto pode ser 2, em vez de 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Com salto 2, as caixas das casas pares só são comparadas entre si, e as das ímpares, também entre si. Um grupo nunca encontra o outro.</p>
+<p><strong>Resposta:</strong> <strong>não</strong>. O último salto precisa ser 1 para a lista ficar em ordem.</p>
+</div></details>
+<h4 id="exercicios-8-ao-contrario-piora">8. Ao contrário piora?</h4>
+<p><strong>Enunciado.</strong> A intercalação fez 4.932 comparações com mil caixas em ordem, 5.044 com elas ao contrário e 8.722 embaralhadas. O que isso mostra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Em ordem ou ao contrário, um dos montes acaba logo, e o outro desce sem comparar. Embaralhados, os dois acabam quase juntos.</p>
+<p><strong>Resposta:</strong> que a ordem contrária <strong>quase não atrapalha</strong>. A embaralhada é a que mais compara.</p>
+</div></details>
+<h4 id="exercicios-9-dez-mil-notas">9. Dez mil notas</h4>
+<p><strong>Enunciado.</strong> São 10 mil notas inteiras, de 0 a 100. Que método põe todas em ordem com menos trabalho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Há só 101 valores possíveis. Faça um monte para cada valor e ponha cada nota no seu. Um método n log n faria uns 130 mil passos.</p>
+<p><strong>Resposta:</strong> a <strong>contagem</strong>: uma passada, com cerca de 10 mil passos.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-troca-de-metodo-no-v8">1. A troca de método no V8</h3>
+<p>O motor do Chrome e do Node.js usava um quicksort. Ele é rápido na média, mas não é estável e tem um pior caso ruim. A equipe trocou por um método baseado em <strong>intercalação</strong>, e contou os motivos.</p>
+<p>São os dois pontos deste capítulo: o pior caso depende do pivô, e a intercalação mantém a ordem dos empates quando, no empate, sai a caixa da esquerda.</p>
+<p><strong>A ideia que se leva:</strong> &quot;mais rápido&quot; não é a única pergunta. Pergunte também o que acontece no pior caso e nos empates.</p>
+<p><strong>Fonte:</strong> <a href="https://v8.dev/blog/array-sort" target="_blank" rel="noopener noreferrer">V8, Getting things sorted in V8<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-dados-de-verdade-vem-quase-em-ordem">2. Dados de verdade vêm quase em ordem</h3>
+<p>Muitas listas de verdade já chegam com trechos em ordem: as vendas, por hora; o cadastro, por nome, com meia dúzia de nomes novos no fim.</p>
+<p>O método do Python aproveita isso: procura os trechos que já estão em ordem, completa os curtos com a inserção e junta tudo. Quanto mais pronta a lista chega, menos ele trabalha. A explicação do autor acompanha o código.</p>
+<p><strong>O que fazer:</strong> antes de escolher um método, olhe como os seus dados costumam chegar.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/python/cpython/blob/main/Objects/listsort.txt" target="_blank" rel="noopener noreferrer">CPython, listsort.txt<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-fechamento-de-doze-lojas">3. O fechamento de doze lojas</h3>
+<p><strong>Exemplo nosso</strong>, com números inventados. Doze lojas mandavam as vendas do dia, cada uma já em ordem de hora. O programa jogava tudo numa lista só e ordenava de novo.</p>
+<p>Passou a <strong>juntar</strong> as doze, olhando só a primeira venda de cada uma e tirando a mais antiga. Duas coisas melhoraram:</p>
+<ul>
+<li>a ordem que já vinha pronta deixou de ser jogada fora;</li>
+<li>bastava ter na memória a frente de cada lista, e não as doze inteiras.</li>
+</ul>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Algoritmos e Complexidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos-e-complexidade/por-em-ordem-uma-caixa-por-vez"><span>Anterior:</span> Pôr em ordem, uma caixa por vez</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos-e-complexidade/procurar-descendo"><span>Próximo:</span> Procurar descendo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

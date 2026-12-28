@@ -1,0 +1,420 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maior e menor | Laboratório de Programação I | learnTECH</title>
+    <meta name="description" content="Achar o maior, o menor e o segundo maior, e contar as comparações para saber qual jeito trabalha menos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/maior-e-menor" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Maior e menor | Laboratório de Programação I | learnTECH" />
+    <meta property="og:description" content="Achar o maior, o menor e o segundo maior, e contar as comparações para saber qual jeito trabalha menos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/maior-e-menor" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-1">Laboratório de Programação I</a></li>
+            <li><span aria-current="page">Maior e menor</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação I: capítulo 1 de 7</p>
+        <h1>Maior e menor</h1>
+        <p class="faixa__resumo">Achar o maior, o menor e o segundo maior, e contar as comparações para saber qual jeito trabalha menos.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/maior-e-menor">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-contar-comparacoes">Por que contar comparações</a></li>
+                  <li class="guia-sumario__n3"><a href="#so-o-maior">Só o maior</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-maior-e-o-menor">O maior e o menor</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-segundo-maior">O segundo maior</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar">Contar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quantas-trocas">1. Quantas trocas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-onde-esta-o-ultimo-maior">2. Onde está o último maior?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-diferenca-entre-o-maior-e-o-menor">3. A diferença entre o maior e o menor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-melhor-pior-e-medio">4. Melhor, pior e médio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-mil-valores">5. Mil valores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-em-pares-no-papel">6. Em pares, no papel</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar">Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-segundo-que-some">7. O segundo que some</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-e-se-houver-empate">8. E se houver empate?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pensar">Pensar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quantos-recordes">9. Quantos recordes?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-o-torneio">10. O torneio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-maior-de-uma-matriz">11. O maior de uma matriz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-por-que-ordenar-e-exagero">12. Por que ordenar é exagero?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-jeito-em-pares-esta-na-biblioteca-do-c">1. O jeito em pares está na biblioteca do C++</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-pular-pedacos-de-uma-tabela-enorme">2. Pular pedaços de uma tabela enorme</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-por-medidas-na-mesma-escala">3. Pôr medidas na mesma escala</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Dois programas podem dar a mesma resposta com esforços diferentes.</li>
+<li>Para medir o esforço, conte as <strong>comparações</strong> entre valores.</li>
+<li>Achar o maior custa n − 1. Achar o maior <strong>e</strong> o menor não precisa custar o dobro.</li>
+<li>O truque é não perguntar o que já dá para saber.</li>
+</ul>
+<h3 id="por-que-contar-comparacoes">Por que contar comparações</h3>
+<p>Medir o tempo com um relógio depende do computador. Contar as comparações dá o mesmo número em qualquer lugar.</p>
+<p>Com números inteiros, uma comparação é quase de graça. Mas pode custar caro: comparar dois textos longos, duas fotos, ou dois jogadores, que precisam disputar uma partida.</p>
+<p>Aqui, só contam as comparações entre valores do vetor. O <code>i &lt; n</code> do laço fica de fora.</p>
+<h3 id="so-o-maior">Só o maior</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int maior = v[0];
+for (int i = 1; i &lt; n; i++) {
+    if (v[i] &gt; maior) {
+        maior = v[i];
+    }
+}</code></pre></div>
+<p>São <strong>n − 1</strong> comparações. Dá para fazer com menos? Não. Para ter certeza de que um valor é o maior, cada um dos outros n − 1 precisa ter perdido pelo menos uma vez. Cada comparação faz só um perdedor.</p>
+<h3 id="o-maior-e-o-menor">O maior e o menor</h3>
+<h4 id="jeito-1-duas-perguntas">Jeito 1: duas perguntas</h4>
+<p>Para cada valor, pergunte se é maior que o maior e se é menor que o menor. São <strong>2(n − 1)</strong> comparações.</p>
+<h4 id="jeito-2-com-else">Jeito 2: com else</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (v[i] &gt; maior) {
+    maior = v[i];
+} else if (v[i] &lt; menor) {
+    menor = v[i];
+}</code></pre></div>
+<p>Quem acabou de virar o maior não pode ser menor que o menor. A segunda pergunta só é feita quando a primeira dá não.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Jeito 2: com else: A ordem dos valores, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">A ordem dos valores</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>crescente: melhor caso</td><td>n − 1</td></tr>
+<tr><td>o primeiro é o maior: pior caso</td><td>2(n − 1)</td></tr>
+</tbody></table></div>
+<p>Em ordem sorteada, a economia é pequena: são poucas as vezes em que aparece um novo maior. Com 1.000 valores, umas 6 ou 7.</p>
+<p><strong>Cuidado:</strong> este jeito só funciona se o maior e o menor começam com <code>v[0]</code>.</p>
+<h4 id="jeito-3-em-pares">Jeito 3: em pares</h4>
+<p>Compare primeiro os dois do par, um com o outro. Depois:</p>
+<ul>
+<li>só o <strong>menor do par</strong> pode ser o menor de todos;</li>
+<li>só o <strong>maior do par</strong> pode ser o maior de todos.</li>
+</ul>
+<p>São 3 comparações para cada 2 valores, e não 4.</p>
+<p>Se n é par, o primeiro par já dá o menor e o maior do começo. Se n é ímpar, o primeiro valor fica sozinho e começa como os dois.</p>
+<h4 id="comparar-os-tres">Comparar os três</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparar os três: Valores, Duas perguntas, Com else, Em pares" tabindex="0"><table>
+<thead><tr><th scope="col">Valores</th><th scope="col">Duas perguntas</th><th scope="col">Com else</th><th scope="col">Em pares</th></tr></thead>
+<tbody>
+<tr><td>n</td><td>2(n − 1)</td><td>de n − 1 a 2(n − 1)</td><td>3n/2 − 2, arredondado para cima</td></tr>
+<tr><td>4</td><td>6</td><td>de 3 a 6</td><td>4</td></tr>
+<tr><td>5</td><td>8</td><td>de 4 a 8</td><td>6</td></tr>
+<tr><td>1.000</td><td>1.998</td><td>de 999 a 1.998</td><td>1.498</td></tr>
+</tbody></table></div>
+<p>A fórmula dos pares vale a partir de 2 valores. Com um só, não há o que comparar.</p>
+<p>O jeito em pares dá sempre o mesmo número, com qualquer ordem. Não é possível garantir menos do que isso.</p>
+<p><strong>Menos comparações não quer dizer mais rápido.</strong> Com inteiros, o laço simples pode ganhar, porque o processador o executa muito bem. O jeito em pares compensa quando comparar é caro. Na dúvida, meça.</p>
+<h3 id="o-segundo-maior">O segundo maior</h3>
+<p>Guarde dois valores e desça um degrau quando chegar um novo primeiro:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (v[i] &gt; a) {
+    b = a;
+    a = v[i];
+} else if (v[i] &gt; b) {
+    b = v[i];
+}</code></pre></div>
+<p>O antigo primeiro vira o segundo <strong>antes</strong> de ser apagado. No pior caso, são 2n − 3 comparações, contando a que põe os dois primeiros em ordem.</p>
+<h4 id="o-torneio">O torneio</h4>
+<p>Num torneio em que quem perde sai, o segundo melhor só pode ter perdido <strong>para o campeão</strong>. Senão, haveria dois melhores do que ele. Basta comparar quem perdeu para o campeão.</p>
+<p>Com 8 jogadores, são 7 jogos no torneio. O campeão venceu 3, e mais 2 jogos entre esses 3 dão o segundo: 9 no total. Com dois valores guardados, seriam até 13.</p>
+<p>O programa <code>torneio.c</code> faz isso. O preço é guardar quem perdeu para quem.</p>
+<p>A <a href="/laboratorio/maior-e-menor">demonstração</a> numera cada comparação.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Quantas comparações são precisas para achar o menor de 50 valores?</li>
+<li>Com <code>else</code>, qual ordem dos valores dá menos trabalho?</li>
+<li>Por que não começar o maior com zero?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>49, como para o maior.</li>
+<li>A crescente: cada valor é um novo maior, e a segunda pergunta nunca é feita.</li>
+<li>Porque, se todos forem negativos, a resposta será 0, que nem está no vetor.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>jeitos.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam um programa pelo nome. O código inteiro dele entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As linhas soltas ficam dentro do <code>main</code>. &quot;Comparação&quot; é sempre entre dois valores do vetor.</p>
+<h3 id="exercicios-contar">Contar</h3>
+<h4 id="exercicios-1-quantas-trocas">1. Quantas trocas?</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[6] = {4, 7, 7, 3, 9, 8};
+int maior = v[0];
+int comparou = 0, trocou = 0;
+for (int i = 1; i &lt; 6; i++) {
+    comparou++;
+    if (v[i] &gt; maior) {
+        maior = v[i];
+        trocou++;
+    }
+}
+printf(&quot;%d %d %d\n&quot;, maior, comparou, trocou);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>9 5 2</samp></pre>
+<p><strong>Resolução.</strong> Compara sempre 5 vezes. Só troca com o primeiro 7 e com o 9. O segundo 7 empata, e o <code>&gt;</code> não troca no empate.</p>
+</div></details>
+<h4 id="exercicios-2-onde-esta-o-ultimo-maior">2. Onde está o último maior?</h4>
+<p><strong>Enunciado.</strong> Mude o programa para mostrar a <strong>última</strong> posição do maior valor.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[6] = {4, 9, 7, 9, 3, 8};
+int p = 0;
+for (int i = 1; i &lt; 6; i++) {
+    if (v[i] &gt;= v[p]) {
+        p = i;
+    }
+}
+printf(&quot;%d\n&quot;, p);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>3</samp></pre>
+<p><strong>Resolução.</strong> Com <code>&gt;=</code>, o empate também troca, e fica o último. Com <code>&gt;</code>, ficaria a posição 1. O número de comparações é o mesmo.</p>
+</div></details>
+<h4 id="exercicios-3-a-diferenca-entre-o-maior-e-o-menor">3. A diferença entre o maior e o menor</h4>
+<p><strong>Enunciado.</strong> Mostre a diferença entre a maior e a menor temperatura.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[5] = {-3, 4, 11, -8, 2};
+int maior = v[0], menor = v[0];
+for (int i = 1; i &lt; 5; i++) {
+    if (v[i] &gt; maior) {
+        maior = v[i];
+    } else if (v[i] &lt; menor) {
+        menor = v[i];
+    }
+}
+printf(&quot;%d\n&quot;, maior - menor);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>19</samp></pre>
+<p><strong>Resolução.</strong> 11 − (−8) = 19. Se os dois começassem com 0, aqui daria certo por sorte. Com todas acima de zero, o menor sairia errado.</p>
+</div></details>
+<h4 id="exercicios-4-melhor-pior-e-medio">4. Melhor, pior e médio</h4>
+<p><strong>Enunciado.</strong> Com o <code>else</code>, quantas comparações são feitas para 4 valores diferentes, em cada ordem possível?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Há 24 ordens. Cada vez que aparece um novo maior, uma comparação é economizada das 6.</p>
+<ul>
+<li>Melhor caso, 1 2 3 4: 3 comparações.</li>
+<li>Pior caso, quando o maior de todos é o primeiro: 6.</li>
+<li>Somando as 24 ordens, são 118 comparações. A média é 118 ÷ 24, cerca de 4,92.</li>
+</ul>
+<p><strong>Resposta:</strong> de 3 a 6, com média de 4,92. Em pares, são sempre 4.</p>
+</div></details>
+<h4 id="exercicios-5-mil-valores">5. Mil valores</h4>
+<p><strong>Enunciado.</strong> Quantas comparações para 1.000 valores: a) só o maior; b) maior e menor com duas perguntas; c) em pares?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta:</strong> a) 999; b) 1.998; c) 1.500 − 2 = 1.498.</p>
+</div></details>
+<h4 id="exercicios-6-em-pares-no-papel">6. Em pares, no papel</h4>
+<p><strong>Enunciado.</strong> Faça o jeito em pares com 8, 3, 5, 9, 1 e 4. Quais comparações são feitas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Em pares, no papel: Par, Entre os dois, Com o menor, Com o maior" tabindex="0"><table>
+<thead><tr><th scope="col">Par</th><th scope="col">Entre os dois</th><th scope="col">Com o menor</th><th scope="col">Com o maior</th></tr></thead>
+<tbody>
+<tr><td>8, 3</td><td>3 é o menor e 8 é o maior</td><td></td><td></td></tr>
+<tr><td>5, 9</td><td>5 é o pequeno</td><td>5 &lt; 3? não</td><td>9 &gt; 8? sim</td></tr>
+<tr><td>1, 4</td><td>1 é o pequeno</td><td>1 &lt; 3? sim</td><td>4 &gt; 9? não</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 7 comparações: 1 no primeiro par e 3 em cada um dos outros. O menor é 1, e o maior é 9. O programa <code>jeitos.c</code> conta os três jeitos.</p>
+</div></details>
+<h3 id="exercicios-consertar">Consertar</h3>
+<h4 id="exercicios-7-o-segundo-que-some">7. O segundo que some</h4>
+<p><strong>Enunciado.</strong> Por que aparece 9 9? Conserte.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[4] = {6, 3, 9, 7};
+int a = 6, b = 3;
+for (int i = 2; i &lt; 4; i++) {
+    if (v[i] &gt; a) {
+        a = v[i];
+        b = a;
+    } else if (v[i] &gt; b) {
+        b = v[i];
+    }
+}
+printf(&quot;%d %d\n&quot;, a, b);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>9 9</samp></pre>
+<p><strong>Resolução.</strong> O 9 entra em <code>a</code>, e o 6 é apagado. Depois, <code>b</code> copia o 9. Troque a ordem das duas linhas: <code>b = a;</code> primeiro.</p>
+<p><strong>Resposta:</strong> com o conserto, aparece 9 7.</p>
+</div></details>
+<h4 id="exercicios-8-e-se-houver-empate">8. E se houver empate?</h4>
+<p><strong>Enunciado.</strong> Com 9, 9 e 5, o segundo maior é 9 ou 5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Depende da pergunta. O segundo <strong>colocado</strong> é 9: dois jogadores empataram. O segundo <strong>valor diferente</strong> é 5. Para este, o código precisa ignorar os iguais ao primeiro:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int v[3] = {9, 9, 5};
+int a = v[0], b = 0, tem = 0;
+for (int i = 1; i &lt; 3; i++) {
+    if (v[i] &gt; a) {
+        b = a;
+        a = v[i];
+        tem = 1;
+    } else if (v[i] &lt; a &amp;&amp; (tem == 0 || v[i] &gt; b)) {
+        b = v[i];
+        tem = 1;
+    }
+}
+if (tem == 1) {
+    printf(&quot;%d\n&quot;, b);
+} else {
+    printf(&quot;Todos iguais\n&quot;);
+}</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>5</samp></pre>
+<p><strong>Resposta.</strong> O <code>tem</code> diz se já há um segundo. Se todos forem iguais, não há.</p>
+</div></details>
+<h3 id="exercicios-pensar">Pensar</h3>
+<h4 id="exercicios-9-quantos-recordes">9. Quantos recordes?</h4>
+<p><strong>Enunciado.</strong> Numa competição, os saltos chegam em ordem sorteada, todos diferentes. Em média, quantas vezes o recorde cai com 4 saltos? E com 1.000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O segundo salto é o maior dos dois primeiros em metade das vezes. O terceiro é o maior dos três em um terço das vezes. E assim por diante. A média é 1/2 + 1/3 + 1/4 + … + 1/n.</p>
+<p><strong>Resposta:</strong> com 4, cerca de 1,08. Com 1.000, cerca de 6,5. Por isso o <code>else</code> ajuda pouco: das 1.998 comparações, tira umas 6 ou 7. O programa <code>recordes.c</code> conta as quebras.</p>
+</div></details>
+<h4 id="exercicios-10-o-torneio">10. O torneio</h4>
+<p><strong>Enunciado.</strong> 16 jogadores disputam um torneio em que quem perde sai. Quantos jogos dão o campeão? E o segundo melhor de verdade?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Cada jogo elimina um, e 15 precisam sair: 15 jogos. O campeão venceu 4, um por rodada. O segundo melhor está entre esses 4, e achar o maior de 4 pede 3 jogos.</p>
+<p><strong>Resposta:</strong> 15 e 18. Quem perdeu a final não é, com certeza, o segundo melhor: ele pode ter caído antes, contra o campeão. O programa <code>torneio.c</code> faz a conta.</p>
+</div></details>
+<h4 id="exercicios-11-o-maior-de-uma-matriz">11. O maior de uma matriz</h4>
+<p><strong>Enunciado.</strong> Ache o maior valor de uma matriz de 2 linhas e 3 colunas. Quantas comparações são feitas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int m[2][3] = {{4, 8, 1}, {7, 2, 6}};
+int maior = m[0][0];
+int comparou = 0;
+for (int i = 0; i &lt; 2; i++) {
+    for (int j = 0; j &lt; 3; j++) {
+        comparou++;
+        if (m[i][j] &gt; maior) {
+            maior = m[i][j];
+        }
+    }
+}
+printf(&quot;%d %d\n&quot;, maior, comparou);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>8 6</samp></pre>
+<p><strong>Resolução.</strong> São 6 valores, e 5 comparações bastariam. O laço compara o primeiro com ele mesmo. Uma comparação a mais deixa o código mais simples, e vale a pena.</p>
+</div></details>
+<h4 id="exercicios-12-por-que-ordenar-e-exagero">12. Por que ordenar é exagero?</h4>
+<p><strong>Enunciado.</strong> Um colega ordena o vetor inteiro e pega o primeiro e o último. Está errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> A resposta está certa, mas o trabalho é muito maior. Para 1.000 valores, um bom método de ordenar faz perto de 10 mil comparações, e o jeito em pares faz 1.498. Além disso, o vetor sai da ordem original. Ordenar compensa se você for fazer muitas perguntas depois, como o segundo, o décimo e o do meio.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-jeito-em-pares-esta-na-biblioteca-do-c">1. O jeito em pares está na biblioteca do C++</h3>
+<p>A função <code>std::minmax_element</code> devolve o menor e o maior de uma vez. A documentação promete, para n valores, no máximo 3(n − 1)/2 comparações, arredondado para baixo. É o mesmo número deste capítulo: 4 para 4 valores, 6 para 5 e 1.498 para 1.000.</p>
+<p>Chamar <code>min_element</code> e depois <code>max_element</code> faria n − 1 comparações em cada uma.</p>
+<p><strong>Fonte:</strong> cppreference, <a href="https://en.cppreference.com/w/cpp/algorithm/minmax_element" target="_blank" rel="noopener noreferrer">std::minmax_element<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-pular-pedacos-de-uma-tabela-enorme">2. Pular pedaços de uma tabela enorme</h3>
+<p>Uma tabela de vendas tem milhões de linhas, gravadas em blocos. O índice BRIN do PostgreSQL pode guardar só o menor e o maior valor de cada grupo de blocos. Ao procurar as vendas de maio, o banco pula os grupos em que maio não cabe entre o menor e o maior.</p>
+<p>O índice fica pequeno, porque são dois valores por grupo. Funciona bem quando a tabela já está quase em ordem, como a de vendas por data.</p>
+<p><strong>Fonte:</strong> documentação do PostgreSQL, <a href="https://www.postgresql.org/docs/current/brin.html" target="_blank" rel="noopener noreferrer">BRIN Indexes<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-por-medidas-na-mesma-escala">3. Pôr medidas na mesma escala</h3>
+<p>Um programa que aprende com exemplos recebe idade, de 0 a 100, e salário, em milhares. Sem cuidado, o salário pesa mais, só porque o número é maior. Uma saída é levar tudo para a mesma faixa:</p>
+<p>(valor − menor) ÷ (maior − menor)</p>
+<p>O menor vira 0, e o maior vira 1. A classe <code>MinMaxScaler</code>, da biblioteca scikit-learn, faz essa conta. O programa <code>escala.c</code> também, de 0 a 100, e trata o caso em que todos são iguais.</p>
+<p><strong>Fonte:</strong> documentação do scikit-learn, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html" target="_blank" rel="noopener noreferrer">MinMaxScaler<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do material da disciplina de Laboratório de Programação I (DCC120) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-1/tentar-e-voltar-atras"><span>Próximo:</span> Tentar e voltar atrás</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

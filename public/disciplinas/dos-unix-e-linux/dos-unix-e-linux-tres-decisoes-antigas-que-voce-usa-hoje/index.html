@@ -1,0 +1,281 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DOS, UNIX e Linux: três decisões antigas que você usa hoje | DOS, UNIX e Linux | learnTECH</title>
+    <meta name="description" content="UNIX, DOS e Linux responderam a perguntas diferentes, e as respostas ainda aparecem nos nomes de arquivo, nas permissões e no terminal." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/dos-unix-e-linux/dos-unix-e-linux-tres-decisoes-antigas-que-voce-usa-hoje" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="DOS, UNIX e Linux: três decisões antigas que você usa hoje | DOS, UNIX e Linux | learnTECH" />
+    <meta property="og:description" content="UNIX, DOS e Linux responderam a perguntas diferentes, e as respostas ainda aparecem nos nomes de arquivo, nas permissões e no terminal." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/dos-unix-e-linux/dos-unix-e-linux-tres-decisoes-antigas-que-voce-usa-hoje" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/dos-unix-e-linux">DOS, UNIX e Linux</a></li>
+            <li><span aria-current="page">DOS, UNIX e Linux: três decisões antigas que você usa hoje</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">DOS, UNIX e Linux: capítulo 1 de 1</p>
+        <h1>DOS, UNIX e Linux: três decisões antigas que você usa hoje</h1>
+        <p class="faixa__resumo">UNIX, DOS e Linux responderam a perguntas diferentes, e as respostas ainda aparecem nos nomes de arquivo, nas permissões e no terminal.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/dos-unix-e-linux-tres-decisoes-antigas-que-voce-usa-hoje">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-cada-sistema-respondeu-a-uma-pergunta">A ideia central: cada sistema respondeu a uma pergunta</a></li>
+                  <li class="guia-sumario__n3"><a href="#unix-gente-em-volta-da-mesma-maquina">UNIX: gente em volta da mesma máquina</a></li>
+                  <li class="guia-sumario__n3"><a href="#dos-caber-no-computador-de-casa">DOS: caber no computador de casa</a></li>
+                  <li class="guia-sumario__n3"><a href="#linux-o-mesmo-desenho-em-aberto">Linux: o mesmo desenho, em aberto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-ideia-dos-programas-pequenos">Exemplo completo: a ideia dos programas pequenos</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-mesmo-trabalho-nas-duas-familias">O mesmo trabalho nas duas famílias</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-levar-um-projeto-de-um-para-o-outro">Passo a passo: levar um projeto de um para o outro</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-decisoes-e-as-suas-marcas">As decisões e as suas marcas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-arquivo-aux-js">1. O arquivo aux.js</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-dos-sem-permissoes">2. O DOS sem permissões</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-reescrever-o-que-ja-funcionava">3. Reescrever o que já funcionava</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-clone-ou-copia">4. Clone ou cópia?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-instalei-o-linux-24-04">5. &quot;Instalei o Linux 24.04&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-no-terminal-e-no-servidor">No terminal e no servidor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-so-os-dois-mais-comuns">6. Só os dois mais comuns</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-as-imagens-que-somem">7. As imagens que somem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quantas-linhas-tem-ok">8. Quantas linhas têm ok?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-na-minha-maquina-funciona">1. &quot;Na minha máquina funciona&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-registro-de-um-servidor">2. O registro de um servidor</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-atendimento-sem-a-tela">3. O atendimento sem a tela</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A documentação do Windows pede, até hoje, que ninguém chame um arquivo de <code>con.txt</code>. O motivo vem do tempo do DOS. Decisões de sistema operacional duram mais que os computadores para os quais foram feitas. Este capítulo segue três famílias por essas marcas.</p>
+<p><strong>Antes de começar:</strong> no terminal, você escreve um comando e aperta Enter. Um caminho diz onde o arquivo está, pasta por pasta, como em <code>fotos/praia/mar.png</code>. Para treinar, veja <a href="/disciplinas/sistemas-operacionais-if/onde-eu-estou">Onde eu estou?</a>.</p>
+<h3 id="a-ideia-central-cada-sistema-respondeu-a-uma-pergunta">A ideia central: cada sistema respondeu a uma pergunta</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cada sistema respondeu a uma pergunta: UNIX, DOS, Linux" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">UNIX</th><th scope="col">DOS</th><th scope="col">Linux</th></tr></thead>
+<tbody>
+<tr><th scope="row">Quando</th><td>1969</td><td>1981</td><td>anos 1990</td></tr>
+<tr><th scope="row">Para quem</th><td>um grupo dividindo a mesma máquina</td><td>uma pessoa, um computador pessoal</td><td>quem queria um UNIX que pudesse estudar e mudar</td></tr>
+<tr><th scope="row">Pergunta</th><td>como trabalhar <strong>juntos</strong>?</td><td>como fazer funcionar numa máquina <strong>pequena</strong>?</td><td>como fazer isso <strong>em aberto</strong>?</td></tr>
+<tr><th scope="row">Marca de hoje</th><td><code>/</code>, permissões, programas pequenos ligados</td><td><code>C:</code>, extensão de três letras, nomes reservados</td><td>servidores, celulares Android, nuvem</td></tr>
+</tbody></table></div>
+<p>Nenhuma resposta é a melhor. Cada uma é boa para a sua pergunta.</p>
+<h3 id="unix-gente-em-volta-da-mesma-maquina">UNIX: gente em volta da mesma máquina</h3>
+<p>Nasceu nos laboratórios Bell, em 1969, depois que o grupo saiu de um projeto maior. Dennis Ritchie conta que procuravam <a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html" target="_blank" rel="noopener noreferrer">mais que um lugar para programar<span class="sr-only"> (abre em nova aba)</span></a>: queriam um sistema que aproximasse as pessoas.</p>
+<p>Duas consequências:</p>
+<ul>
+<li><strong>Permissões.</strong> Se há várias pessoas, é preciso dizer quem pode o quê. Cada arquivo guarda três direitos, ler, escrever e executar, para três públicos: o dono, o grupo e os outros. A conta completa está em <a href="/disciplinas/sistemas-operacionais-if/quem-pode-o-que">Quem pode o quê</a>.</li>
+<li><strong>Troca de máquina.</strong> Em 1973, o núcleo foi reescrito em C. Um sistema escrito numa linguagem que não é de uma máquina só pode ser levado para outra.</li>
+</ul>
+<h3 id="dos-caber-no-computador-de-casa">DOS: caber no computador de casa</h3>
+<p>Quando assinou com a IBM, em 1980, a Microsoft <a href="https://computerhistory.org/blog/microsoft-ms-dos-early-source-code/" target="_blank" rel="noopener noreferrer">não tinha o sistema<span class="sr-only"> (abre em nova aba)</span></a>. Licenciou e depois comprou um pronto, de outra empresa. O PC saiu em agosto de 1981, com disquete e uma pessoa na frente.</p>
+<p>Não havia por que separar usuários. Isso deixou o sistema simples, e deixou um problema para depois: quando os computadores se ligaram em rede, a proteção precisou vir de fora.</p>
+<p>Os nomes de arquivo tinham oito letras, um ponto e três letras. O Windows <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file" target="_blank" rel="noopener noreferrer">ainda aceita essa forma<span class="sr-only"> (abre em nova aba)</span></a>, e nomes como <code>CON</code>, <code>PRN</code> e <code>NUL</code> seguem reservados: eram o teclado com a tela, a impressora e o &quot;lugar nenhum&quot;.</p>
+<h3 id="linux-o-mesmo-desenho-em-aberto">Linux: o mesmo desenho, em aberto</h3>
+<p>O Linux é <a href="https://www.kernel.org/linux.html" target="_blank" rel="noopener noreferrer">um clone do UNIX escrito do zero<span class="sr-only"> (abre em nova aba)</span></a>, por Linus Torvalds e muita gente pela internet. &quot;Do zero&quot; importa: o desenho é parecido, e o código é outro.</p>
+<p>A <a href="https://www.kernel.org/doc/html/latest/process/license-rules.html" target="_blank" rel="noopener noreferrer">licença<span class="sr-only"> (abre em nova aba)</span></a> permite usar, estudar e mudar. Quem distribui uma versão mudada precisa oferecer o código dela nas mesmas condições.</p>
+<p><strong>Linux é o núcleo.</strong> O que se instala é uma distribuição: o núcleo, mais os programas, a tela e o jeito de atualizar.</p>
+<h3 id="exemplo-completo-a-ideia-dos-programas-pequenos">Exemplo completo: a ideia dos programas pequenos</h3>
+<p>Qual erro mais se repete neste registro?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>ERRO disco
+ok
+ERRO rede
+ERRO disco</code></pre></div>
+<p>Ninguém precisa escrever um programa. O <code>|</code> liga a saída de um à entrada do próximo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>grep ERRO registro.txt | sort | uniq -c | sort -rn</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>      2 ERRO disco
+      1 ERRO rede</samp></pre>
+<ol>
+<li><code>grep</code> fica só com as linhas de erro.</li>
+<li><code>sort</code> põe as iguais juntas.</li>
+<li><code>uniq -c</code> junta as vizinhas iguais e conta.</li>
+<li><code>sort -rn</code> ordena pelo número, do maior para o menor.</li>
+</ol>
+<p>Tire o primeiro <code>sort</code>, e a contagem erra: <code>uniq</code> só enxerga vizinhas. Cada peça faz pouco, e o que ela <strong>não</strong> faz também precisa ser conhecido.</p>
+<h3 id="o-mesmo-trabalho-nas-duas-familias">O mesmo trabalho nas duas famílias</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: O mesmo trabalho nas duas famílias: Fazer, DOS e Prompt do Windows, UNIX, Linux e Git Bash" tabindex="0"><table>
+<thead><tr><th scope="col">Fazer</th><th scope="col">DOS e Prompt do Windows</th><th scope="col">UNIX, Linux e Git Bash</th></tr></thead>
+<tbody>
+<tr><td>ver a pasta</td><td><code>dir</code></td><td><code><span class="guia-inteiro">ls -l</span></code></td></tr>
+<tr><td>mudar de pasta</td><td><code><span class="guia-inteiro">cd pasta</span></code></td><td><code><span class="guia-inteiro">cd pasta</span></code></td></tr>
+<tr><td>copiar</td><td><code><span class="guia-inteiro">copy a b</span></code></td><td><code><span class="guia-inteiro">cp a b</span></code></td></tr>
+<tr><td>mudar o nome</td><td><code><span class="guia-inteiro">ren a b</span></code></td><td><code><span class="guia-inteiro">mv a b</span></code></td></tr>
+<tr><td>mostrar um texto</td><td><code>type a.txt</code></td><td><code><span class="guia-inteiro">cat a.txt</span></code></td></tr>
+<tr><td>apagar</td><td><code><span class="guia-inteiro">del a.txt</span></code></td><td><code><span class="guia-inteiro">rm a.txt</span></code></td></tr>
+<tr><td>separar pastas</td><td><code>\</code></td><td><code>/</code></td></tr>
+<tr><td><code>Foto</code> e <code>foto</code></td><td>o mesmo arquivo, por padrão</td><td>dois arquivos no Linux; no Git Bash, segue o Windows: o mesmo</td></tr>
+</tbody></table></div>
+<h3 id="passo-a-passo-levar-um-projeto-de-um-para-o-outro">Passo a passo: levar um projeto de um para o outro</h3>
+<ol>
+<li>Escreva os nomes de arquivo em minúsculas, sem espaço e sem acento.</li>
+<li>Confira se o código usa exatamente as mesmas letras do nome.</li>
+<li>Use <code>/</code> nos caminhos dentro do código. As linguagens atuais aceitam nos dois.</li>
+<li>Combine o fim de linha: o Windows usa dois sinais, e o Linux, um. O Git pode cuidar disso.</li>
+<li>Teste no sistema de destino <strong>antes</strong> do dia da entrega.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Procure no seu projeto um nome de arquivo com letra maiúscula. Veja se o código o chama do mesmo jeito.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Tente responder antes de abrir. Em quase todos, a pergunta é a mesma: que decisão antiga explica isto?</p>
+<h3 id="exercicios-as-decisoes-e-as-suas-marcas">As decisões e as suas marcas</h3>
+<h4 id="exercicios-1-o-arquivo-aux-js">1. O arquivo aux.js</h4>
+<p><strong>Enunciado.</strong> Uma pessoa quer dar o nome <code>aux.js</code> ao arquivo de funções auxiliares do projeto. Por que é melhor não fazer isso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> <code>AUX</code> é nome reservado no Windows, mesmo com extensão. Quem baixar o projeto lá terá problema.</p>
+<p><strong>Resposta:</strong> use outro nome, como <code>auxiliar.js</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-dos-sem-permissoes">2. O DOS sem permissões</h4>
+<p><strong>Enunciado.</strong> O DOS não separava usuários nem tinha permissões de arquivo. Foi um erro de quem o fez?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Para uma pessoa e um disquete, não. O problema veio quando o uso mudou e a decisão ficou.</p>
+<p><strong>Resposta:</strong> não foi erro para a época. A resposta era boa para outra pergunta.</p>
+</div></details>
+<h4 id="exercicios-3-reescrever-o-que-ja-funcionava">3. Reescrever o que já funcionava</h4>
+<p><strong>Enunciado.</strong> O UNIX já funcionava quando o núcleo foi reescrito em C, em 1973. Para que serviu esse trabalho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O texto em C pode ser levado a outro processador. O da linguagem da máquina teria de ser refeito.</p>
+<p><strong>Resposta:</strong> para o sistema não morrer com a máquina.</p>
+</div></details>
+<h4 id="exercicios-4-clone-ou-copia">4. Clone ou cópia?</h4>
+<p><strong>Enunciado.</strong> O Linux é chamado de clone do UNIX. Isso quer dizer que ele é uma cópia do código?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Do comportamento, em boa parte. Do código, não: ele foi escrito de novo.</p>
+<p><strong>Resposta:</strong> não. Ele se comporta de modo parecido, com outro código por dentro.</p>
+</div></details>
+<h4 id="exercicios-5-instalei-o-linux-24-04">5. &quot;Instalei o Linux 24.04&quot;</h4>
+<p><strong>Enunciado.</strong> Alguém conta: &quot;Instalei o Linux 24.04&quot;. O que há de impreciso nessa frase?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Esse é o número de uma distribuição, e não do núcleo.</p>
+<p><strong>Resposta:</strong> o número do núcleo é outro, e aparece com <code>uname -r</code>.</p>
+</div></details>
+<h3 id="exercicios-no-terminal-e-no-servidor">No terminal e no servidor</h3>
+<h4 id="exercicios-6-so-os-dois-mais-comuns">6. Só os dois mais comuns</h4>
+<p><strong>Enunciado.</strong> O comando do exemplo mostra todos os erros, do mais comum ao mais raro. O que acrescentar para mostrar só os dois primeiros?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Mais uma peça no fim, que deixa passar só as duas primeiras linhas. Ninguém precisa mudar as outras.</p>
+<p><strong>Resposta:</strong> <code>| head -n 2</code>.</p>
+</div></details>
+<h4 id="exercicios-7-as-imagens-que-somem">7. As imagens que somem</h4>
+<p><strong>Enunciado.</strong> O site abre bem no seu Windows, e as imagens somem no servidor Linux. Por onde você começa a procurar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> No servidor, <code>Logo.png</code> e <code>logo.png</code> são dois arquivos. No Windows, por padrão, são o mesmo.</p>
+<p><strong>Resposta:</strong> compare, letra por letra, o nome no código e o do arquivo. Maiúsculas são a primeira suspeita.</p>
+</div></details>
+<h4 id="exercicios-8-quantas-linhas-tem-ok">8. Quantas linhas têm ok?</h4>
+<p><strong>Enunciado.</strong> No registro do exemplo, você quer saber quantas linhas têm a palavra <code>ok</code>. Que comando responde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Uma peça escolhe as linhas, e outra conta: <code>grep ok registro.txt | wc -l</code>. O <code>grep</code> também sabe contar sozinho: <code>grep -c ok registro.txt</code>.</p>
+<p><strong>Resposta:</strong> qualquer um dos dois. No exemplo, o resultado é <strong>1</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-na-minha-maquina-funciona">1. &quot;Na minha máquina funciona&quot;</h3>
+<p>A página pede <code>Logo.png</code>, e o arquivo se chama <code>logo.png</code>. No Windows, a imagem abre. No servidor Linux, não.</p>
+<p>O Windows, por padrão, trata os dois nomes como o mesmo arquivo. Outros sistemas podem tratar como dois. A documentação da Microsoft pede que ninguém conte com a diferença entre maiúsculas e minúsculas.</p>
+<p>O jeito mais barato de evitar o problema é uma regra para a equipe: nome de arquivo só com minúsculas, sem espaço e sem acento.</p>
+<p><strong>Fonte:</strong> <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file" target="_blank" rel="noopener noreferrer">Microsoft, nomes de arquivos, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-registro-de-um-servidor">2. O registro de um servidor</h3>
+<p><strong>Exemplo nosso.</strong> Um site ficou lento de madrugada, e o registro tem 40 mil linhas. Ninguém vai ler tudo.</p>
+<p>As quatro peças do exemplo respondem à primeira pergunta: qual erro mais se repete? Troque a palavra do <code>grep</code>, e a mesma fila responde a outra. Antes de confiar no número, confira se a primeira ordenação está lá.</p>
+<h3 id="usos-praticos-3-o-atendimento-sem-a-tela">3. O atendimento sem a tela</h3>
+<p><strong>Exemplo nosso.</strong> Quem trabalha no suporte entra num computador distante e encontra só o terminal. Pode ser um Windows ou um Linux.</p>
+<p>Saber os dois jeitos de ver a pasta, copiar e ler um texto evita depender da tela. A tabela do resumo cabe num papel ao lado do teclado. Só não treine o <code>del</code> e o <code>rm</code> com arquivos de verdade: no terminal, eles apagam sem passar pela lixeira.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução a Sistemas Operacionais do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/dos-unix-e-linux"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

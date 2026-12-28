@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Separar antes de comparar | Análise de Dados | learnTECH</title>
+    <meta name="description" content="O paradoxo de Simpson: quando o total diz o contrário de cada parte." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/separar-antes-de-comparar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Separar antes de comparar | Análise de Dados | learnTECH" />
+    <meta property="og:description" content="O paradoxo de Simpson: quando o total diz o contrário de cada parte." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/separar-antes-de-comparar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/analise-de-dados">Análise de Dados</a></li>
+            <li><span aria-current="page">Separar antes de comparar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Análise de Dados: capítulo 4 de 9</p>
+        <h1>Separar antes de comparar</h1>
+        <p class="faixa__resumo">O paradoxo de Simpson: quando o total diz o contrário de cada parte.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/separar-antes-de-comparar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-comparar-iguais-com-iguais">A ideia central: comparar iguais com iguais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-manha-a-tarde-e-a-virada">Exemplo completo: a manhã, a tarde e a virada</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-caso-real">Um caso real</a></li>
+                  <li class="guia-sumario__n3"><a href="#separar-sem-fim-tambem-engana">Separar sem fim também engana</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-comparacao-justa">Passo a passo: uma comparação justa</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-por-quantos">Contar por quantos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-noventa-trocas-ou-trinta">1. Noventa trocas ou trinta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-total-do-jonas">2. O total do Jonas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-total-da-selma">3. O total da Selma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-as-mulheres-do-departamento-a">4. As mulheres do departamento A</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-esta-misturado">O que está misturado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-mesma-mistura">5. A mesma mistura</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dois-cursos">6. Dois cursos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-cartao-fidelidade">7. O cartão fidelidade</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-antes-de-concluir">Antes de concluir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-tres-em-quatro">8. Três em quatro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-duas-segundas-feiras">9. Duas segundas-feiras</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-qual-tratamento-funciona-mais">1. Qual tratamento funciona mais?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-dia-da-propaganda">2. O dia da propaganda</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-preco-medio-que-caiu">3. O preço médio que caiu</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O Jonas atende de manhã, e a Selma ajuda à tarde. No fim do mês, o Caio comparou: de cada dez pessoas que entram, a Selma vende para seis, e o Jonas, para quatro. &quot;O Jonas precisa melhorar.&quot; A Dona Nair perguntou: &quot;Quem entra de manhã?&quot; De manhã entra criança perguntando preço. De tarde, mãe com lista.</p>
+<p><strong>Para quem é.</strong> Quem compara lojas, turmas, pessoas ou campanhas.</p>
+<h3 id="a-ideia-central-comparar-iguais-com-iguais">A ideia central: comparar iguais com iguais</h3>
+<p>Uma diferença entre dois totais pode vir de duas coisas: do que se quer medir, ou da <strong>mistura</strong> de cada grupo. Para saber, separe pelo que mudaria o resultado e compare <strong>dentro</strong> de cada parte.</p>
+<p>E compare <strong>taxas</strong>, e não contagens. &quot;A loja do centro teve 90 trocas, e a do bairro, 30&quot; não diz nada sem o número de vendas de cada uma.</p>
+<h3 id="exemplo-completo-a-manha-a-tarde-e-a-virada">Exemplo completo: a manhã, a tarde e a virada</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const atendimentos = [
+  { quem: 'Jonas', publico: 'só preço', entrou: 160, comprou: 48 },
+  { quem: 'Jonas', publico: 'com lista', entrou: 40, comprou: 34 },
+  { quem: 'Selma', publico: 'só preço', entrou: 60, comprou: 15 },
+  { quem: 'Selma', publico: 'com lista', entrou: 140, comprou: 105 },
+];
+const taxa = (l) =&gt; l.reduce((s, a) =&gt; s + a.comprou, 0) / l.reduce((s, a) =&gt; s + a.entrou, 0);
+const pct = (n) =&gt; `${(100 * n).toFixed(0)}%`;
+for (const quem of ['Jonas', 'Selma']) {
+  const dela = atendimentos.filter((a) =&gt; a.quem === quem);
+  console.log(quem, 'no total', pct(taxa(dela)), '|', dela.map((a) =&gt; `${a.publico} ${pct(taxa([a]))}`).join(' | '));
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Jonas no total 41% | só preço 30% | com lista 85%
+Selma no total 60% | só preço 25% | com lista 75%</samp></pre>
+<p>No total, a Selma ganha. Em <strong>cada</strong> público, o Jonas ganha. As duas contas estão certas. A Selma atende mais gente com lista, e quem tem lista compra mais. O nome disso é <strong>paradoxo de Simpson</strong>.</p>
+<p>Qual usar? Para avaliar o <strong>atendimento</strong>, a comparação dentro de cada público. Para prever o <strong>caixa</strong> da tarde, o total.</p>
+<p>Dá para fazer um número só, justo, dando aos dois a <strong>mesma mistura</strong> de público:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const mistura = { 'só preço': 220 / 400, 'com lista': 180 / 400 };   // a da loja inteira
+for (const quem of ['Jonas', 'Selma']) {
+  const ajustada = atendimentos.filter((a) =&gt; a.quem === quem).reduce((s, a) =&gt; s + mistura[a.publico] * taxa([a]), 0);
+  console.log(quem, 'com a mesma mistura:', pct(ajustada));
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Jonas com a mesma mistura: 55%
+Selma com a mesma mistura: 48%</samp></pre>
+<h3 id="um-caso-real">Um caso real</h3>
+<p>Em 1973, a pós-graduação de Berkeley aceitou proporção maior de homens que de mulheres. A <a href="https://en.wikipedia.org/wiki/Simpson%27s_paradox" target="_blank" rel="noopener noreferrer">tabela dos seis maiores departamentos<span class="sr-only"> (abre em nova aba)</span></a> mostra o porquê:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const depto = { A: [825, 62, 108, 82], B: [560, 63, 25, 68], C: [325, 37, 593, 34], D: [417, 33, 375, 35], E: [191, 28, 393, 24], F: [373, 6, 341, 7] };
+let [h, ah, m, am] = [0, 0, 0, 0];
+for (const [d, [nh, th, nm, tm]] of Object.entries(depto)) {
+  h += nh; ah += nh * th / 100; m += nm; am += nm * tm / 100;
+  console.log(`${d}: homens ${th}%, mulheres ${tm}%${tm &gt; th ? '  ← mulheres' : ''}`);
+}
+console.log(`juntos: homens ${pct(ah / h)}, mulheres ${pct(am / m)}`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>A: homens 62%, mulheres 82%  ← mulheres
+B: homens 63%, mulheres 68%  ← mulheres
+C: homens 37%, mulheres 34%
+D: homens 33%, mulheres 35%  ← mulheres
+E: homens 28%, mulheres 24%
+F: homens 6%, mulheres 7%  ← mulheres
+juntos: homens 45%, mulheres 30%</samp></pre>
+<p>Os 45% e 30% são só destes seis; na universidade toda, foram 44% e 35%. Em quatro dos seis, a taxa das mulheres é maior. Elas se candidataram mais aos departamentos difíceis de entrar. Isso não encerra a discussão: por que a procura era diferente é outra pergunta, que esta tabela não responde.</p>
+<h3 id="separar-sem-fim-tambem-engana">Separar sem fim também engana</h3>
+<p>Por que não separar por tudo? Porque os grupos ficam minúsculos. &quot;Terças de chuva, com lista, pagando em pix&quot; tem três pessoas, e a taxa delas pula de 33% para 67% com uma compra. Separe pelo que você tem <strong>motivo</strong> para achar que importa, e decida isso antes de olhar.</p>
+<p>E há separação que atrapalha: não separe por algo que é <strong>consequência</strong> do que você quer medir. Para saber se o expositor novo aumenta as compras, não compare só quem parou diante dele.</p>
+<h3 id="passo-a-passo-uma-comparacao-justa">Passo a passo: uma comparação justa</h3>
+<ol>
+<li>Troque contagens por taxas. Escreva o denominador.</li>
+<li>Pergunte: em que os grupos já eram diferentes?</li>
+<li>Escolha uma ou duas separações, com motivo.</li>
+<li>Compare dentro de cada parte.</li>
+<li>Veja o tamanho de cada parte. Menos de umas dezenas? Desconfie.</li>
+<li>Se o total e as partes discordam, conte os dois e explique.</li>
+<li>Escreva o que os dados <strong>não</strong> explicam.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache uma comparação entre dois totais. Escreva uma diferença entre os grupos que explicaria tudo.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O Jonas atendeu 160 pessoas de passagem, e 48 compraram; e 40 com lista escolar, e 34 compraram. A Selma atendeu 60 de passagem, e 15 compraram; e 140 com lista, e 105 compraram.</p>
+<h3 id="exercicios-contar-por-quantos">Contar por quantos</h3>
+<h4 id="exercicios-1-noventa-trocas-ou-trinta">1. Noventa trocas ou trinta</h4>
+<p><strong>Enunciado.</strong> A loja A teve 90 trocas em 3.000 vendas. A loja B teve 30 em 600. Qual troca mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Divida as trocas pelas vendas: 90 ÷ 3.000 = 3% e 30 ÷ 600 = 5%.</p>
+<p><strong>Resposta:</strong> a <strong>loja B</strong>, com 5%, apesar de ter um terço das trocas da A.</p>
+</div></details>
+<h4 id="exercicios-2-o-total-do-jonas">2. O total do Jonas</h4>
+<p><strong>Enunciado.</strong> Confira o total do Jonas: de todas as pessoas que ele atendeu, quantas em cada 100 compraram?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Compraram 48 + 34 = 82. Ele atendeu 160 + 40 = 200. Divida: 82 ÷ 200.</p>
+<p><strong>Resposta:</strong> o total do Jonas é <strong>41%</strong> das pessoas atendidas.</p>
+</div></details>
+<h4 id="exercicios-3-o-total-da-selma">3. O total da Selma</h4>
+<p><strong>Enunciado.</strong> Faça a mesma conta para a Selma: de todas as pessoas que ela atendeu, quantas em cada 100 compraram?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Compraram 15 + 105 = 120. Ela atendeu 60 + 140 = 200. Divida: 120 ÷ 200.</p>
+<p><strong>Resposta:</strong> o total da Selma é <strong>60%</strong>, embora o Jonas venda mais em cada público.</p>
+</div></details>
+<h4 id="exercicios-4-as-mulheres-do-departamento-a">4. As mulheres do departamento A</h4>
+<p><strong>Enunciado.</strong> O departamento A de Berkeley tinha 108 mulheres candidatas, com 82% aceitas. Quantas foram aceitas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Multiplique: 108 × 0,82 = 88,56. Pessoa não vem em pedaços, e a tabela traz a porcentagem já arredondada.</p>
+<p><strong>Resposta:</strong> foram <strong>cerca de 89 mulheres</strong> aceitas naquele departamento.</p>
+</div></details>
+<h3 id="exercicios-o-que-esta-misturado">O que está misturado</h3>
+<h4 id="exercicios-5-a-mesma-mistura">5. A mesma mistura</h4>
+<p><strong>Enunciado.</strong> Se o Jonas e a Selma atendessem a mesma mistura de público, o total ainda viraria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A virada precisa de duas coisas: misturas diferentes e um público que compra bem mais que o outro. Com a mesma mistura, falta a primeira.</p>
+<p><strong>Resposta:</strong> <strong>não viraria</strong>. O Jonas ficaria na frente também no total.</p>
+</div></details>
+<h4 id="exercicios-6-dois-cursos">6. Dois cursos</h4>
+<p><strong>Enunciado.</strong> Um curso aprova 80% dos alunos, e outro aprova 60%. O segundo ensina pior?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A aprovação depende do ensino, e também de quem entra e de quão difícil é a prova.</p>
+<p><strong>Resposta:</strong> <strong>não dá para dizer</strong>. Pergunte quem entra em cada curso e se a prova é a mesma.</p>
+</div></details>
+<h4 id="exercicios-7-o-cartao-fidelidade">7. O cartão fidelidade</h4>
+<p><strong>Enunciado.</strong> &quot;Quem usa o cartão fidelidade gasta o dobro. Vamos dar cartão a todos.&quot; O que falta saber?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Quem já comprava muito tinha mais motivo para querer o cartão. Os dois grupos podiam ser diferentes antes de ele existir.</p>
+<p><strong>Resposta:</strong> falta saber se o cartão <strong>faz gastar</strong> ou se quem já gastava muito quis o cartão.</p>
+</div></details>
+<h3 id="exercicios-antes-de-concluir">Antes de concluir</h3>
+<h4 id="exercicios-8-tres-em-quatro">8. Três em quatro</h4>
+<p><strong>Enunciado.</strong> Uma parte dos dados tem só 4 pessoas, e 3 compraram: 75%. É o melhor público da loja?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Se uma única pessoa tivesse desistido, seriam 2 em 4: 50%. Um número que cai 25 pontos por causa de uma pessoa não sustenta conclusão.</p>
+<p><strong>Resposta:</strong> <strong>não dá para afirmar</strong>. É pouca gente. O capítulo 6 mede essa incerteza.</p>
+</div></details>
+<h4 id="exercicios-9-duas-segundas-feiras">9. Duas segundas-feiras</h4>
+<p><strong>Enunciado.</strong> Antes de comparar as vendas de duas segundas-feiras, o que você precisa conferir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O dia da semana é igual, e o resto pode não ser. Feriado, volta às aulas e chuva mudam quem entra na loja.</p>
+<p><strong>Resposta:</strong> se houve <strong>feriado, volta às aulas ou chuva</strong> numa delas. Se houve, procure outra segunda parecida.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-qual-tratamento-funciona-mais">1. Qual tratamento funciona mais?</h3>
+<p>Um estudo comparou dois tratamentos para pedra nos rins. No total, o B deu certo em 83% dos casos (289 de 350), e o A, em 78% (273 de 350). O B parece melhor.</p>
+<p>Separe pelo tamanho da pedra. Nas pequenas, o A deu certo em 93%, contra 87% do B. Nas grandes, 73% contra 69%. O A ganha nas duas.</p>
+<p>A virada vem da mistura: os casos difíceis iam mais para o A. <strong>Antes de escolher pelo total, pergunte quem recebeu cada opção.</strong></p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Simpson%27s_paradox" target="_blank" rel="noopener noreferrer">Wikipedia, Simpson's paradox<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-dia-da-propaganda">2. O dia da propaganda</h3>
+<p><strong>Exemplo nosso:</strong> num dia comum, o site recebe 1.000 visitas e faz 50 vendas: 5%. No dia da propaganda, recebe 4.000 e faz 100: 2,5%. A taxa caiu pela metade, e as vendas dobraram.</p>
+<p>A propaganda trouxe muita gente curiosa. Quem já comprava continuou comprando.</p>
+<p><strong>O que fazer:</strong> mostre a taxa e a quantidade juntas, e separe quem veio pela propaganda de quem já conhecia o site.</p>
+<h3 id="usos-praticos-3-o-preco-medio-que-caiu">3. O preço médio que caiu</h3>
+<p><strong>Exemplo nosso:</strong> o preço médio dos cadernos vendidos caiu de 20 para 14 reais. O dono quer saber quem deu desconto. Ninguém deu: a loja vendeu muito mais do caderno barato, por causa da volta às aulas.</p>
+<p><strong>O que fazer:</strong> compare o preço de cada produto com o dele mesmo. Só depois olhe a média, que mistura preço com quantidade.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Análise de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/analise-de-dados/um-desenho-antes-da-conta"><span>Anterior:</span> Um desenho antes da conta</a>
+          <a class="passar__depois" href="/disciplinas/analise-de-dados/perguntar-a-poucos"><span>Próximo:</span> Perguntar a poucos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

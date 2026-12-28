@@ -1,0 +1,485 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Matrizes e matriz esparsa | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Guardar uma matriz numa fila de posições, com fórmula ou só com o que não é zero." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/matriz-esparsa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Matrizes e matriz esparsa | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Guardar uma matriz numa fila de posições, com fórmula ou só com o que não é zero." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/matriz-esparsa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Matrizes e matriz esparsa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 5 de 11</p>
+        <h1>Matrizes e matriz esparsa</h1>
+        <p class="faixa__resumo">Guardar uma matriz numa fila de posições, com fórmula ou só com o que não é zero.</p>
+        <p class="faixa__meta"><span>20 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/matriz-esparsa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#introducao">Introdução</a></li>
+                  <li class="guia-sumario__n3"><a href="#matriz-unidimensional-ou-vetor">Matriz Unidimensional ou Vetor</a></li>
+                  <li class="guia-sumario__n3"><a href="#matrizes-com-mais-de-uma-dimensao">Matrizes com mais de uma Dimensão</a></li>
+                  <li class="guia-sumario__n3"><a href="#representacao-linear-de-matrizes">Representação Linear de Matrizes</a></li>
+                  <li class="guia-sumario__n3"><a href="#casos-especiais-de-matrizes">Casos Especiais de Matrizes</a></li>
+                  <li class="guia-sumario__n3"><a href="#matrizes-esparsas">Matrizes Esparsas</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-triangular-simetrica-e-antissimetrica">Triangular, simétrica e antissimétrica</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-do-k-de-volta-para-o-par">1. Do k de volta para o par</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-guardar-a-superior-por-colunas">2. Guardar a superior por colunas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-tabela-de-distancias">3. A tabela de distâncias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-somar-sem-olhar-i-nem-j">4. Somar sem olhar i nem j</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-multiplicar-sem-passar-pelos-zeros">5. Multiplicar sem passar pelos zeros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-diagonais">Diagonais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-andar-pelas-diagonais">6. Andar pelas diagonais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-faixa-mais-larga-embaixo">7. Uma faixa mais larga embaixo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-tabuleiro-de-damas">8. O tabuleiro de damas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-blocos-na-diagonal">9. Blocos na diagonal</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-computacao-cientifica-os-formatos-coo-e-csr">1. Computação científica: os formatos COO e CSR</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-sistemas-de-recomendacao">2. Sistemas de recomendação</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-grafos-e-redes">3. Grafos e redes</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>A memória é uma fila de posições. Toda matriz precisa virar uma fila.</li>
+<li>A pergunta é sempre a mesma: <strong>dado o par (i, j), em que posição k o valor está?</strong></li>
+<li>Quando os zeros têm lugar fixo, uma fórmula responde, e os zeros não ocupam memória.</li>
+<li>Quando os zeros estão em qualquer lugar, guardamos o endereço junto com o valor: é a matriz esparsa.</li>
+</ul>
+<p>Todos os índices começam em 0, como em C e C++.</p>
+<h3 id="introducao">Introdução</h3>
+<p>Na matemática, matriz tem linhas e colunas. Em computação, o nome também vale para uma dimensão (o vetor) ou para três ou mais.</p>
+<p>O tamanho cresce depressa. Uma matriz de 3.000 × 3.000 com valores <code>float</code>, de 4 bytes, ocupa 36 milhões de bytes. Se só a diagonal tiver valores, 3.000 deles bastam: 12 mil bytes. O capítulo mostra como chegar a essa economia sem que quem usa a matriz perceba a diferença.</p>
+<p>É aí que entra o <strong>TAD</strong> (tipo abstrato de dados). Quem usa chama <code>consultar(i, j)</code> e <code>atribuir(i, j, valor)</code>. Como os valores ficam guardados é assunto interno, e pode mudar sem quebrar o programa.</p>
+<h3 id="matriz-unidimensional-ou-vetor">Matriz Unidimensional ou Vetor</h3>
+<p>O TAD Vetor guarda duas coisas: o tamanho <code>n</code> e o endereço dos <code>n</code> valores. São quatro operações:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Matriz Unidimensional ou Vetor: Operação, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>construtor</td><td>reserva a memória, com o tamanho decidido enquanto o programa roda</td></tr>
+<tr><td>consultar</td><td>confere o índice e devolve o valor</td></tr>
+<tr><td>atribuir</td><td>confere o índice e troca o valor</td></tr>
+<tr><td>destrutor</td><td>devolve a memória</td></tr>
+</tbody></table></div>
+<p>Conferir o índice não é detalhe. O C++ não avisa quando um programa lê ou grava fora do vetor: ele pode estragar outro dado e só falhar bem depois.</p>
+<h4 id="vetor-com-indices-flexiveis">Vetor com índices flexíveis</h4>
+<p>Às vezes o índice natural não começa em 0. Temperaturas medidas de −10 a 45 graus pedem um vetor com índice de −10 a 45.</p>
+<p>A solução é um deslocamento. Com limites <code>c</code> e <code>f</code>:</p>
+<ul>
+<li>o tamanho é <code>n = f − c + 1</code>;</li>
+<li>a posição real é <code>k = indice − c</code>.</li>
+</ul>
+<p>No exemplo, são 56 posições, e o índice −10 cai em <code>k = 0</code>. O índice 0 cai em <code>k = 10</code>.</p>
+<h3 id="matrizes-com-mais-de-uma-dimensao">Matrizes com mais de uma Dimensão</h3>
+<p>A primeira forma de guardar uma matriz é o <strong>vetor de vetores</strong>: um vetor de ponteiros, em que cada ponteiro leva a uma linha.</p>
+<ul>
+<li><strong>Vantagem:</strong> a escrita <code>mat[i][j]</code> é direta, e cada linha pode ter um tamanho diferente. Numa triangular, isso evita guardar os zeros.</li>
+<li><strong>Custo:</strong> são várias reservas de memória, uma por linha, mais o vetor de ponteiros.</li>
+<li><strong>Cuidado:</strong> a devolução segue a ordem inversa. Primeiro as linhas, depois o vetor de ponteiros. Se o vetor de ponteiros sair antes, os endereços das linhas se perdem.</li>
+</ul>
+<h3 id="representacao-linear-de-matrizes">Representação Linear de Matrizes</h3>
+<p>A segunda forma usa um vetor só, com as linhas em sequência. Para uma matriz de <code>m</code> linhas e <code>n</code> colunas:</p>
+<p><strong>k = n · i + j</strong></p>
+<p>A leitura é simples: antes da linha <code>i</code> existem <code>i</code> linhas completas, com <code>n</code> valores cada. Depois, basta andar <code>j</code> posições.</p>
+<p>Exemplo com 3 linhas e 5 colunas: o elemento (2, 1) está em <code>k = 5 · 2 + 1 = 11</code>. No caminho de volta, <code>i</code> é a divisão inteira de 11 por 5, que dá 2, e <code>j</code> é o resto, que dá 1.</p>
+<p>O erro mais comum é multiplicar pelo número de <strong>linhas</strong>. Numa matriz quadrada, o erro nem aparece. Por isso vale testar sempre com uma matriz retangular.</p>
+<h4 id="matriz-com-indices-flexiveis">Matriz com índices flexíveis</h4>
+<p>Junta as duas ideias. Com linhas de <code>c1</code> a <code>f1</code> e colunas de <code>c2</code> a <code>f2</code>:</p>
+<p><strong>k = n · (i − c1) + (j − c2)</strong>, com <code>n = f2 − c2 + 1</code></p>
+<h3 id="casos-especiais-de-matrizes">Casos Especiais de Matrizes</h3>
+<p>Aqui os zeros têm lugar conhecido. Para cada caso, o método tem três passos:</p>
+<ol>
+<li>escolher <strong>quais</strong> valores guardar e em que ordem;</li>
+<li>calcular <strong>quantos</strong> são, para dimensionar o vetor;</li>
+<li>achar a fórmula que leva de (i, j) a <strong>k</strong>.</li>
+</ol>
+<p>Uma regra vale para todos: consultar uma posição de zero fixo devolve 0 sem tocar no vetor, e atribuir ali um valor diferente de zero é um erro.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Casos Especiais de Matrizes: Matriz de ordem n, Condição para guardar, Quantos valores, k" tabindex="0"><table>
+<thead><tr><th scope="col">Matriz de ordem n</th><th scope="col">Condição para guardar</th><th scope="col">Quantos valores</th><th scope="col">k</th></tr></thead>
+<tbody>
+<tr><td>Diagonal</td><td>i = j</td><td>n</td><td>i</td></tr>
+<tr><td>Triangular inferior</td><td>i ≥ j</td><td>n(n + 1)/2</td><td>i(i + 1)/2 + j</td></tr>
+<tr><td>Simétrica</td><td>i ≥ j</td><td>n(n + 1)/2</td><td>a mesma, trocando i e j quando i &lt; j</td></tr>
+<tr><td>Antissimétrica</td><td>i &gt; j</td><td>n(n − 1)/2</td><td>i(i − 1)/2 + j</td></tr>
+<tr><td>Tridiagonal, por linha</td><td>i e j diferem em no máximo 1</td><td>3n − 2</td><td>2i + j</td></tr>
+</tbody></table></div>
+<p>As fórmulas do triângulo, da antissimétrica e da tridiagonal têm teste: de ordem 1 a 12, cada posição recebe um <code>k</code> só dela, e não sobra lugar no vetor.</p>
+<h4 id="matriz-diagonal">Matriz Diagonal</h4>
+<p>Só a diagonal principal tem valores, então o vetor é a própria diagonal. Se a matriz não for quadrada, o tamanho é o menor entre linhas e colunas.</p>
+<h4 id="matriz-triangular">Matriz Triangular</h4>
+<p>Na inferior, tudo acima da diagonal é zero. A linha 0 tem 1 valor, a linha 1 tem 2, e assim por diante. Antes da linha <code>i</code> já passaram <code>1 + 2 + … + i = i(i + 1)/2</code> valores. Somando <code>j</code>, chegamos ao elemento.</p>
+<p>Exemplo de ordem 4: o elemento (3, 1) está em <code>3 · 4 / 2 + 1 = 7</code>.</p>
+<p>Na superior, as linhas encolhem. Contando os valores das linhas anteriores, a fórmula fica <code>k = i·n − i(i − 1)/2 + (j − i)</code>.</p>
+<h4 id="matriz-simetrica">Matriz Simétrica</h4>
+<p>Cada valor fora da diagonal aparece duas vezes, pois <code>M[i, j] = M[j, i]</code>. Guardamos só o triângulo inferior. Quando o pedido vem do triângulo de cima, trocamos <code>i</code> por <code>j</code>.</p>
+<h4 id="matriz-antissimetrica">Matriz Antissimétrica</h4>
+<p>Aqui <code>M[i, j] = −M[j, i]</code>. Na diagonal, um número teria de ser igual ao seu oposto, e só o zero é assim. A diagonal nem precisa ser guardada. A tabela conta sem ela: n(n − 1)/2. Uma classe que reaproveita a triangular guarda esses zeros: gasta n posições a mais e, em troca, o código fica menor. No triângulo de cima, trocamos os índices <strong>e</strong> o sinal, tanto na consulta quanto na atribuição.</p>
+<h4 id="matriz-tridiagonal">Matriz Tridiagonal</h4>
+<p>Os valores ficam na diagonal principal e nas duas vizinhas. Há duas formas de guardar:</p>
+<ul>
+<li><strong>por linha</strong>, com <code>k = 2i + j</code>: valores vizinhos na matriz ficam próximos na memória;</li>
+<li><strong>por diagonal</strong>, com três vetores: útil quando a conta percorre uma diagonal inteira.</li>
+</ul>
+<p>As duas guardam os mesmos 3n − 2 valores.</p>
+<h4 id="matriz-faixa">Matriz Faixa</h4>
+<p>É a forma geral dos casos anteriores: há valores na diagonal, em <code>p − 1</code> paralelas abaixo dela e em <code>q − 1</code> paralelas acima.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Matriz Faixa: Caso, p, q" tabindex="0"><table>
+<thead><tr><th scope="col">Caso</th><th scope="col">p</th><th scope="col">q</th></tr></thead>
+<tbody>
+<tr><td>Diagonal</td><td>1</td><td>1</td></tr>
+<tr><td>Tridiagonal</td><td>2</td><td>2</td></tr>
+<tr><td>Triangular inferior de ordem n</td><td>n</td><td>1</td></tr>
+<tr><td>Triangular superior de ordem n</td><td>1</td><td>n</td></tr>
+</tbody></table></div>
+<p>Uma solução simples guarda todas as linhas com a mesma largura, <code>p + q − 1</code>:</p>
+<p><strong>k = i · (p + q − 1) + (j − i + p − 1)</strong></p>
+<p>Algumas posições sobram nas pontas, e em troca a fórmula não tem exceções. Quando a faixa é estreita, a sobra é pequena.</p>
+<h3 id="matrizes-esparsas">Matrizes Esparsas</h3>
+<p>Agora há muitos zeros, mas em lugares quaisquer. Nenhuma fórmula diz onde eles estão. A saída é guardar cada valor junto com o seu endereço.</p>
+<h4 id="matriz-esparsa-unidimensional">Matriz Esparsa Unidimensional</h4>
+<p>Um vetor esparso pode ser guardado como:</p>
+<ul>
+<li><strong>dois vetores paralelos</strong>, um de índices e um de valores. &quot;Paralelos&quot; quer dizer que o mesmo <code>k</code> vale nos dois: <code>indice[k]</code> e <code>valor[k]</code> são do mesmo elemento;</li>
+<li><strong>um vetor de registros</strong>, em que cada registro tem o índice e o valor.</li>
+</ul>
+<p>A segunda forma tem uma vantagem prática: ao mover um elemento, índice e valor andam juntos, e não há como esquecer um deles.</p>
+<p>Manter os índices em ordem crescente ajuda em tudo: a busca pode ser binária, a impressão segue a ordem natural e comparar dois vetores fica simples. A ordem tem um preço, que é deslocar elementos ao inserir ou remover.</p>
+<p>Se o vetor tiver tamanho fixo, é preciso reservar uma <strong>folga</strong> para as inserções.</p>
+<p>A atribuição tem quatro casos. É o ponto que mais causa erro:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Matriz Esparsa Unidimensional: A posição já está guardada?, Valor novo, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">A posição já está guardada?</th><th scope="col">Valor novo</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>sim</td><td>diferente de zero</td><td>trocar o valor</td></tr>
+<tr><td>sim</td><td>zero</td><td>remover e fechar o espaço</td></tr>
+<tr><td>não</td><td>diferente de zero</td><td>abrir espaço no lugar certo e inserir</td></tr>
+<tr><td>não</td><td>zero</td><td>nada</td></tr>
+</tbody></table></div>
+<h4 id="matriz-esparsa-multidimensional">Matriz Esparsa Multidimensional</h4>
+<p>Com duas dimensões, o endereço tem linha e coluna. São <strong>três vetores paralelos</strong>, em que <code>linha[k]</code>, <code>coluna[k]</code> e <code>valor[k]</code> formam a mesma tripla, ou um vetor de <strong>triplas</strong>. A ordem é a da leitura: primeiro a linha e, dentro da mesma linha, a coluna.</p>
+<p>A comparação entre pares merece atenção. O par (a, b) vem antes de (i, j) quando:</p>
+<p><strong>a &lt; i, ou então a = i e b &lt; j</strong></p>
+<p>Exigir <code>a &lt; i</code> <strong>e</strong> <code>b &lt; j</code> ao mesmo tempo parece igual, mas está errado: (1, 5) vem antes de (2, 0), embora 5 não seja menor que 0.</p>
+<p>Veja o estrago numa matriz 3 × 3 com 5 em (0, 2) e 7 em (1, 1). Um programa com a comparação errada insere 4 em (2, 0):</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Matriz Esparsa Multidimensional: k, 0, 1, 2" tabindex="0"><table>
+<thead><tr><th scope="col">k</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+<tbody>
+<tr><td>ordem certa</td><td>(0, 2)</td><td>(1, 1)</td><td>(2, 0)</td></tr>
+<tr><td>com a comparação errada</td><td><strong>(2, 0)</strong></td><td>(0, 2)</td><td>(1, 1)</td></tr>
+</tbody></table></div>
+<p>A impressão anda pelas posições da matriz e espera cada tripla na sua vez. Ela só encontra o 4, no fim: o 5 e o 7 somem.</p>
+<p>A <a href="/laboratorio/matriz-esparsa">demonstração</a> mostra a busca, a inserção e a remoção passo a passo.</p>
+<h4 id="quando-a-esparsa-compensa">Quando a esparsa compensa</h4>
+<p>Com <code>int</code> e <code>float</code> de 4 bytes, cada valor guardado custa 12 bytes: linha, coluna e valor. Na matriz cheia, custa 4. A esparsa só ocupa menos memória quando <strong>menos de um terço</strong> das posições tem valor.</p>
+<p>Um caso em que não compensa: uma matriz 4 × 5 com 9 valores. Cheia, ocupa 80 bytes. Esparsa, 108.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando a esparsa compensa: Matriz cheia, Três vetores em ordem" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Matriz cheia</th><th scope="col">Três vetores em ordem</th></tr></thead>
+<tbody>
+<tr><th scope="row">Consultar</th><td>direto, uma conta</td><td>busca binária: até 10 comparações em mil valores</td></tr>
+<tr><th scope="row">Trocar um valor</th><td>direto</td><td>a busca e a troca</td></tr>
+<tr><th scope="row">Inserir ou remover</th><td>direto</td><td>a busca e o deslocamento dos seguintes</td></tr>
+<tr><th scope="row">Percorrer só os valores não nulos</th><td>passa por todos os zeros</td><td>passa só por eles</td></tr>
+</tbody></table></div>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que testar a fórmula <code>k = n·i + j</code> só com matrizes quadradas é arriscado?</li>
+<li>Numa triangular inferior de ordem 5, em que <code>k</code> está o elemento (4, 2)?</li>
+<li>Uma matriz 100 × 100 tem 4.000 valores não nulos. Vale usar três vetores?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque trocar o número de colunas pelo de linhas dá o mesmo resultado, e o erro passa.</li>
+<li><code>4 · 5 / 2 + 2 = 12</code>.</li>
+<li>Em memória, não. A esparsa ocuparia 48.000 bytes, e a cheia, 40.000. São 40% de posições ocupadas, mais que um terço.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os trechos em C++ desta página são curtos e não foram compilados.</p>
+<p>Nas matrizes com zeros de lugar fixo, valem três regras:</p>
+<ul>
+<li>índice fora da matriz é erro;</li>
+<li>consultar uma posição de zero fixo devolve 0;</li>
+<li>atribuir um valor diferente de zero nessa posição é erro.</li>
+</ul>
+<h3 id="exercicios-triangular-simetrica-e-antissimetrica">Triangular, simétrica e antissimétrica</h3>
+<h4 id="exercicios-1-do-k-de-volta-para-o-par">1. Do k de volta para o par</h4>
+<p><strong>Enunciado.</strong> Uma triangular inferior está num vetor, linha por linha, com <code>k = i(i + 1)/2 + j</code>. Que elemento está em k = 17? E em k = 100?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A linha i começa em i(i + 1)/2. Ache a última linha que começa em k ou antes. O que sobra é a coluna.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Do k de volta para o par: Linha i, 4, 5, 6, 13, 14" tabindex="0"><table>
+<thead><tr><th scope="col">Linha i</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">13</th><th scope="col">14</th></tr></thead>
+<tbody>
+<tr><td>Começa em</td><td>10</td><td>15</td><td>21</td><td>91</td><td>105</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>k = 17:</strong> a linha 5 começa em 15, e a 6, em 21. A coluna é 17 − 15 = 2. É o elemento <strong>(5, 2)</strong>.</li>
+<li><strong>k = 100:</strong> a linha 13 começa em 91. A coluna é 9. É o elemento <strong>(13, 9)</strong>.</li>
+</ul>
+<p>Em código, desconte uma linha de cada vez:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int i = 0;
+while (k &gt; i) { k -= i + 1; i++; }   // a linha i tem i + 1 valores
+int j = k;</code></pre></div>
+<p><strong>Confira:</strong> j nunca passa de i, porque só há valores até a diagonal.</p>
+<p><strong>Para que serve?</strong> Para percorrer o vetor direto, sem perguntar por cada par, e ainda saber onde cada valor mora na matriz.</p>
+</div></details>
+<h4 id="exercicios-2-guardar-a-superior-por-colunas">2. Guardar a superior por colunas</h4>
+<p><strong>Enunciado.</strong> Uma triangular superior de ordem n pode ser guardada coluna por coluna. Qual é a fórmula do k? O que essa escolha facilita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>A coluna j tem valores nas linhas de 0 a j. São j + 1.</li>
+<li>Antes dela, passaram 1 + 2 + … + j = j(j + 1)/2 valores.</li>
+<li>Dentro da coluna, ande i posições: <strong>k = j(j + 1)/2 + i</strong>.</li>
+</ol>
+<p><strong>Exemplo.</strong> O elemento (2, 4) está em 10 + 2 = <strong>12</strong>.</p>
+<p><strong>Compare com a forma por linhas,</strong> <code>k = i·n − i(i − 1)/2 + (j − i)</code>. Para n = 5, o mesmo elemento está em 10 − 1 + 2 = 11. Nessa fórmula aparece o <strong>n</strong>. Na de colunas, não.</p>
+<p><strong>O que isso facilita?</strong> Aumentar a ordem de n para n + 1. Por colunas, nenhum valor muda de lugar: entram n + 1 valores no fim do vetor. Por linhas, quase todos andam.</p>
+<p><strong>E a coincidência?</strong> É a fórmula da triangular inferior com i e j trocados. Faz sentido: virar a matriz troca linhas por colunas.</p>
+</div></details>
+<h4 id="exercicios-3-a-tabela-de-distancias">3. A tabela de distâncias</h4>
+<p><strong>Enunciado.</strong> Uma transportadora guarda a distância entre 6 cidades, numeradas de 0 a 5. A distância de A até B é a mesma de B até A, e de uma cidade até ela mesma é 0. Quantos valores guardar, e onde fica a distância entre as cidades 2 e 5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>A matriz é simétrica, e a diagonal é toda zero. Basta o triângulo <strong>abaixo</strong> da diagonal.</li>
+<li>A linha i tem i valores: são 6 · 5 / 2 = <strong>15</strong>, em vez de 36.</li>
+<li>Antes da linha i passaram 0 + 1 + … + (i − 1) = i(i − 1)/2 valores. Então, <code>k = i(i − 1)/2 + j</code>, com i &gt; j.</li>
+<li>O pedido (2, 5) está acima da diagonal. Troque os índices: (5, 2) fica em 10 + 2 = <strong>12</strong>.</li>
+</ol>
+<p><strong>Três respostas para a consulta:</strong> se i = j, devolva 0 sem olhar o vetor. Se i &lt; j, troque. Se i &gt; j, vá direto.</p>
+<p><strong>Com 100 cidades:</strong> 4.950 valores no lugar de 10.000.</p>
+<p><strong>Antes de usar, confira a regra.</strong> Com ruas de mão única, a volta pode ser mais longa que a ida. Aí a matriz não é simétrica, e cada par precisa dos dois valores.</p>
+</div></details>
+<h4 id="exercicios-4-somar-sem-olhar-i-nem-j">4. Somar sem olhar i nem j</h4>
+<p><strong>Enunciado.</strong> Duas triangulares inferiores de mesma ordem estão em vetores, linha por linha. Some as duas. É preciso calcular o k de cada par?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não. O elemento (i, j) está no <strong>mesmo k</strong> nas duas. Some os vetores, posição por posição:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (std::size_t k = 0; k &lt; a.size(); k++) soma[k] = a[k] + b[k];</code></pre></div>
+<p><strong>Exemplo de ordem 3.</strong> Com A em {1, 2, 3, 4, 5, 6} e B em {6, 5, 4, 3, 2, 1}, a soma é {7, 7, 7, 7, 7, 7}. O elemento (2, 0), em k = 3, é 4 + 3 = 7.</p>
+<p><strong>Trabalho.</strong> São n(n + 1)/2 somas. Para n = 100, 5.050 no lugar de 10.000.</p>
+<p><strong>A armadilha.</strong> Os dois vetores precisam ter a <strong>mesma arrumação</strong>. Uma triangular superior, por linhas, tem o mesmo tamanho, e a soma roda sem erro nenhum. Mas, de ordem 3, k = 1 é o (1, 0) numa e o (0, 1) na outra. O resultado não serve para nada.</p>
+<p><strong>E a soma de uma inferior com uma superior?</strong> Ela não é triangular: pode ter valores em todas as casas.</p>
+</div></details>
+<h4 id="exercicios-5-multiplicar-sem-passar-pelos-zeros">5. Multiplicar sem passar pelos zeros</h4>
+<p><strong>Enunciado.</strong> Multiplique uma triangular inferior de ordem n, guardada linha por linha, por um vetor x. Use cada valor guardado uma vez.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A posição i do resultado soma <code>L(i, j) · x[j]</code>. Acima da diagonal, tudo é zero, e j só precisa ir de 0 até i. Nessa ordem, k anda de um em um, sem fórmula:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>std::size_t k = 0;
+for (int i = 0; i &lt; n; i++) {
+    float soma = 0;
+    for (int j = 0; j &lt;= i; j++) soma += vet[k++] * x[j];
+    resultado[i] = soma;
+}</code></pre></div>
+<p><strong>Exemplo de ordem 3.</strong> O vetor é {2, 1, 3, 4, 0, 5}, e x = (1, 2, 3):</p>
+<ul>
+<li>linha 0: 2 · 1 = <strong>2</strong>;</li>
+<li>linha 1: 1 · 1 + 3 · 2 = <strong>7</strong>;</li>
+<li>linha 2: 4 · 1 + 0 · 2 + 5 · 3 = <strong>19</strong>.</li>
+</ul>
+<p><strong>Trabalho.</strong> São 6 multiplicações, no lugar de 9. Com n grande, é cerca de metade.</p>
+<p><strong>O zero da linha 2</strong> está num lugar que <strong>pode</strong> ter valor. Ele fica guardado e entra na conta. A economia vem dos zeros de lugar fixo.</p>
+</div></details>
+<h3 id="exercicios-diagonais">Diagonais</h3>
+<h4 id="exercicios-6-andar-pelas-diagonais">6. Andar pelas diagonais</h4>
+<p><strong>Enunciado.</strong> Uma matriz quadrada de ordem n está inteira num vetor, com <code>k = n·i + j</code>. Em que posições estão a diagonal principal e a secundária? De quanto em quanto andar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>Principal:</strong> i = j, então k = n·i + i = i(n + 1). Comece em 0 e ande de <strong>n + 1</strong> em n + 1.</li>
+<li><strong>Secundária:</strong> j = n − 1 − i, então k = n·i + n − 1 − i = (n − 1) + i(n − 1). Comece em n − 1 e ande de <strong>n − 1</strong> em n − 1.</li>
+</ul>
+<p><strong>Exemplo com n = 5:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Andar pelas diagonais: Diagonal, Posições" tabindex="0"><table>
+<thead><tr><th scope="col">Diagonal</th><th scope="col">Posições</th></tr></thead>
+<tbody>
+<tr><td>principal</td><td>0, 6, 12, 18, 24</td></tr>
+<tr><td>secundária</td><td>4, 8, 12, 16, 20</td></tr>
+</tbody></table></div>
+<p>O 12 está nas duas: é o centro. Quem soma as duas diagonais precisa descontá-lo uma vez, quando n é ímpar.</p>
+<p><strong>Quando parar?</strong> São n passos. &quot;Enquanto k couber no vetor&quot; serve para a principal e <strong>falha</strong> na secundária: o passo seguinte ao 20 é 24, que cabe e não é dela.</p>
+<p><strong>E se a matriz não for quadrada?</strong> Com n colunas, a principal continua andando de n + 1, mas tem só o menor número entre linhas e colunas.</p>
+</div></details>
+<h4 id="exercicios-7-uma-faixa-mais-larga-embaixo">7. Uma faixa mais larga embaixo</h4>
+<p><strong>Enunciado.</strong> Numa matriz faixa de ordem 6, há valores na diagonal, em duas paralelas abaixo dela e em uma acima. São p = 3 e q = 2. Todas as linhas ocupam a mesma largura. Qual é o tamanho do vetor, quantas posições sobram e onde está o elemento (4, 2)?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Largura:</strong> p + q − 1 = 4. O vetor tem 6 · 4 = <strong>24</strong> posições.</li>
+<li><strong>Valores de verdade:</strong> 6 na diagonal, 5 + 4 abaixo e 5 acima. São 20, e <strong>sobram 4</strong>.</li>
+<li><strong>Fórmula:</strong> <code>k = i · 4 + (j − i + 2)</code>. Para (4, 2): 16 + 0 = <strong>16</strong>.</li>
+</ol>
+<p><strong>Onde estão as sobras?</strong> Nas pontas. A linha 0 não tem as duas de baixo, e a linha 1 não tem uma delas: posições 0, 1 e 4. A linha 5 não tem a de cima: posição 23.</p>
+<p><strong>Antes de acessar,</strong> confira se o par está na faixa: i − j &lt; 3 e j − i &lt; 2. O elemento (0, 2) não está. A fórmula daria 4, que é uma sobra da linha 1.</p>
+<p><strong>Vale a pena?</strong> A cheia teria 36. Com ordem 1.000 e a mesma faixa, seriam 4.000 posições no lugar de 1.000.000, com as mesmas 4 de sobra.</p>
+</div></details>
+<h4 id="exercicios-8-o-tabuleiro-de-damas">8. O tabuleiro de damas</h4>
+<p><strong>Enunciado.</strong> Num tabuleiro n × n, só as casas em que i + j é par são usadas. Guarde essas casas num vetor, sem sobra.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Quantas são?</strong> Metade das casas. Com n par, n²/2. Com n ímpar, (n² + 1)/2, porque o canto (0, 0) conta.</li>
+<li><strong>Onde ficam?</strong> Na matriz cheia, a posição é n·i + j. Entre duas casas usadas seguidas, ela anda 2, em média. Isso sugere dividir por 2 e jogar fora o resto:</li>
+</ol>
+<p><strong>k = (n·i + j) / 2</strong>, em divisão inteira.</p>
+<p><strong>Conferindo com n = 4:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. O tabuleiro de damas: (i, j), 0,0, 0,2, 1,1, 1,3, 2,0, 2,2, 3,1, 3,3" tabindex="0"><table>
+<thead><tr><th scope="col">(i, j)</th><th scope="col">0,0</th><th scope="col">0,2</th><th scope="col">1,1</th><th scope="col">1,3</th><th scope="col">2,0</th><th scope="col">2,2</th><th scope="col">3,1</th><th scope="col">3,3</th></tr></thead>
+<tbody>
+<tr><td>4i + j</td><td>0</td><td>2</td><td>5</td><td>7</td><td>8</td><td>10</td><td>13</td><td>15</td></tr>
+<tr><td>k</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+</tbody></table></div>
+<p>No tabuleiro 8 × 8, são <strong>32</strong> posições, e a casa (5, 3) está em 43 / 2 = <strong>21</strong>.</p>
+<p><strong>Uma sugestão não é prova.</strong> Ela foi testada de ordem 1 a 12: cada casa usada recebe um k só dela, e não sobra nenhum.</p>
+<p><strong>E as outras casas?</strong> Aqui se guardam peças, e não números. Consultar uma delas devolve &quot;vazia&quot;, no lugar do 0, e pôr uma peça ali é um erro.</p>
+</div></details>
+<h4 id="exercicios-9-blocos-na-diagonal">9. Blocos na diagonal</h4>
+<p><strong>Enunciado.</strong> Uma matriz de ordem 6 só tem valores em três blocos 2 × 2, encostados na diagonal. O primeiro ocupa as linhas e colunas 0 e 1, o segundo, 2 e 3, e o terceiro, 4 e 5. Faça a representação linear.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Quem está num bloco?</strong> Os pares em que i e j caem no mesmo bloco: <code>i / 2 == j / 2</code>, em divisão inteira.</li>
+<li><strong>Quantos valores?</strong> Cada linha tem 2. São 6 · 2 = <strong>12</strong>, no lugar de 36.</li>
+<li><strong>Onde?</strong> Antes da linha i passaram 2i valores. Dentro da linha, a coluna do bloco é o resto de j por 2:</li>
+</ol>
+<p><strong>k = 2i + j % 2</strong></p>
+<p><strong>Exemplos.</strong> O (3, 2) está em 6 + 0 = <strong>6</strong>, e o (4, 5), em 8 + 1 = <strong>9</strong>. O (1, 2) não está em bloco nenhum: 1 / 2 é 0, e 2 / 2 é 1.</p>
+<p><strong>Com blocos de tamanho s,</strong> troque o 2: a condição é <code>i / s == j / s</code>, e k = s·i + j % s. A ordem precisa ser um múltiplo de s.</p>
+<p><strong>Cuidado.</strong> Esta matriz cabe na tridiagonal, mas não é igual a ela. A tridiagonal de ordem 6 guardaria 16 valores, e 4 deles, como o (1, 2), seriam sempre zero.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-computacao-cientifica-os-formatos-coo-e-csr">1. Computação científica: os formatos COO e CSR</h3>
+<p>A biblioteca SciPy, do Python, tem um formato chamado <strong>COO</strong>. Ele guarda os valores e, à parte, as coordenadas de cada um. É a mesma ideia dos três vetores deste capítulo.</p>
+<p>A documentação recomenda cada formato para uma fase:</p>
+<ul>
+<li><strong>COO para montar</strong> a matriz, porque as entradas podem chegar em qualquer ordem;</li>
+<li><strong>CSR para calcular</strong>, porque é melhor em contas, produtos por vetor e cortes por linha.</li>
+</ul>
+<p>O CSR parte das triplas em ordem de linha e faz uma troca. Em vez de repetir o número da linha em cada valor, guarda onde cada linha começa. É o próximo passo natural do que vimos aqui.</p>
+<p>Uma diferença: no COO da SciPy, a mesma posição pode aparecer mais de uma vez, e os valores são somados na conversão. No nosso TAD, atribuir de novo substitui o valor.</p>
+<p>O mesmo formato serve para trocar arquivos. O <strong>Matrix Market</strong>, do NIST, descreve a matriz com uma linha de tamanhos e uma linha &quot;i, j, valor&quot; por elemento. É a mesma ideia das nossas triplas, mas lá os índices começam em 1.</p>
+<p><strong>Fontes:</strong></p>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_array.html" target="_blank" rel="noopener noreferrer">SciPy, <code>coo_array</code><span class="sr-only"> (abre em nova aba)</span></a></li>
+<li><a href="https://docs.scipy.org/doc/scipy/tutorial/sparse.html" target="_blank" rel="noopener noreferrer">SciPy, guia de matrizes esparsas<span class="sr-only"> (abre em nova aba)</span></a></li>
+<li><a href="https://math.nist.gov/MatrixMarket/formats.html" target="_blank" rel="noopener noreferrer">NIST, formatos do Matrix Market<span class="sr-only"> (abre em nova aba)</span></a></li>
+</ul>
+<h3 id="usos-praticos-2-sistemas-de-recomendacao">2. Sistemas de recomendação</h3>
+<p>Imagine uma matriz em que cada linha é uma pessoa, cada coluna é um filme e cada valor é uma nota. Ninguém avalia tudo, então quase todas as posições ficam vazias.</p>
+<p>O artigo sobre o Netflix Prize dá os números do conjunto de treino: mais de 100 milhões de notas, cerca de 500 mil clientes e mais de 17 mil filmes. A conta é nossa: seriam 8,5 bilhões de posições, com perto de <strong>1,2%</strong> preenchidas.</p>
+<p>Há uma diferença importante em relação ao nosso TAD. Aqui a posição vazia <strong>não significa zero</strong>, e sim &quot;não sabemos&quot;. Por isso, os modelos do artigo aprendem com as notas que existem e tentam prever as que faltam.</p>
+<p><strong>Fonte:</strong> Y. Koren, R. Bell e C. Volinsky, &quot;Matrix Factorization Techniques for Recommender Systems&quot;, <em>Computer</em>, v. 42, n. 8, p. 30–37, 2009. DOI: <a href="https://doi.org/10.1109/MC.2009.263" target="_blank" rel="noopener noreferrer">10.1109/MC.2009.263<span class="sr-only"> (abre em nova aba)</span></a>. <a href="https://homepages.math.uic.edu/~lreyzin/s15_mcs590/koren09.pdf" target="_blank" rel="noopener noreferrer">Cópia em PDF<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="usos-praticos-3-grafos-e-redes">3. Grafos e redes</h3>
+<p>Uma rede de amigos, de ruas ou de páginas é um grafo: pontos ligados por arestas. Ela cabe numa <strong>matriz de adjacência</strong>, com 1 na posição (a, b) quando existe a ligação de a para b.</p>
+<p>Numa rede grande, cada ponto se liga a poucos outros, e a matriz é quase toda de zeros. O artigo do GraphBLAS observa que a matriz cheia não é uma boa forma de guardar um grafo esparso. O interesse por matrizes voltou com as boas estruturas para matrizes esparsas.</p>
+<p>O ganho vai além da memória. Um passo da busca em largura, que descobre os vizinhos dos pontos já visitados, equivale a multiplicar a matriz por um vetor. O GraphBLAS padroniza operações desse tipo, e uma delas é montar a matriz a partir de triplas.</p>
+<p>O <a href="/disciplinas/estrutura-de-dados-1/grafos">capítulo de grafos</a> volta a esse assunto.</p>
+<p><strong>Fonte:</strong> J. Kepner e outros, &quot;Graphs, Matrices, and the GraphBLAS: Seven Good Reasons&quot;, 2015. <a href="https://arxiv.org/abs/1504.01039" target="_blank" rel="noopener noreferrer">arXiv:1504.01039<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/tipos-abstratos-de-dados"><span>Anterior:</span> Tipos abstratos de dados</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/listas"><span>Próximo:</span> Listas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
