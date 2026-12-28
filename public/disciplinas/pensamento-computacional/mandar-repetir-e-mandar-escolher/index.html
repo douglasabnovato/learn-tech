@@ -1,0 +1,304 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mandar repetir e mandar escolher | Pensamento Computacional | learnTECH</title>
+    <meta name="description" content="Variável, expressão, for e if, sobre pixels." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/pensamento-computacional/mandar-repetir-e-mandar-escolher" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Mandar repetir e mandar escolher | Pensamento Computacional | learnTECH" />
+    <meta property="og:description" content="Variável, expressão, for e if, sobre pixels." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/pensamento-computacional/mandar-repetir-e-mandar-escolher" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/pensamento-computacional">Pensamento Computacional</a></li>
+            <li><span aria-current="page">Mandar repetir e mandar escolher</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Pensamento Computacional: capítulo 6 de 7</p>
+        <h1>Mandar repetir e mandar escolher</h1>
+        <p class="faixa__resumo">Variável, expressão, for e if, sobre pixels.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/mandar-repetir-e-mandar-escolher">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quatro-pecas">A ideia central: quatro peças</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-filtros-numa-fila-de-pixels">Exemplo completo: filtros numa fila de pixels</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-material">Cuidado com o material</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-do-pedido-ao-laco">Passo a passo: do pedido ao laço</a></li>
+                  <li class="guia-sumario__n3"><a href="#continue-por-aqui">Continue por aqui</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-linha-por-linha">Ler linha por linha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-que-aparece">1. O que aparece?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-sinal-trocado">2. Um sinal trocado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-contar-com-um-if">3. Contar com um if</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-filtros">Filtros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-clarear-sem-passar">4. Clarear sem passar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-so-preto-e-branco">5. Só preto e branco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-inverter-duas-vezes">6. Inverter duas vezes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repetir-em-duas-direcoes">Repetir em duas direções</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-linha-na-tela">7. Uma linha na tela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-regra-do-tabuleiro">8. A regra do tabuleiro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-do-pedido-ao-laco">9. Do pedido ao laço</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-os-filtros-de-verdade">1. Os filtros de verdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-erro-que-tem-numero">2. O erro que tem número</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-folha-de-pagamento">3. A folha de pagamento</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Uma foto comum tem milhões de pixels. Escrever uma ordem para cada um levaria anos. Duas ideias resolvem: <strong>repetir</strong> e <strong>escolher</strong>. Com elas, fazemos filtros de imagem de verdade.</p>
+<p><strong>Para quem é.</strong> Quem vai escrever as primeiras linhas de código. Leia antes <a href="/disciplinas/pensamento-computacional/uma-imagem-e-uma-tabela">Uma imagem é uma tabela de números</a>.</p>
+<h3 id="a-ideia-central-quatro-pecas">A ideia central: quatro peças</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quatro peças: Peça, Em português, Em JavaScript" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">Em português</th><th scope="col">Em JavaScript</th></tr></thead>
+<tbody>
+<tr><td>variável</td><td>guarde isto com um nome</td><td><code>let soma = 0;</code></td></tr>
+<tr><td>expressão</td><td>faça esta conta</td><td><code><span class="guia-inteiro">soma + 10</span></code></td></tr>
+<tr><td>repetição</td><td>para cada um, faça</td><td><code>for (const <span class="guia-inteiro">[r,</span> g, b] of pixels) { … }</code></td></tr>
+<tr><td>escolha</td><td>se for assim, faça</td><td><code>if (r &gt; 200) { … } else { … }</code></td></tr>
+</tbody></table></div>
+<p>O sinal <code>=</code> quer dizer <strong>guarde</strong>, e não &quot;é igual&quot;. <code>soma = soma + 10</code> é uma ordem: pegue o que está em <code>soma</code>, some 10 e guarde de volta.</p>
+<h3 id="exemplo-completo-filtros-numa-fila-de-pixels">Exemplo completo: filtros numa fila de pixels</h3>
+<p>Para enxergar, usamos quatro pixels em vez de milhões: vermelho, laranja, cinza e branco.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const pixels = [[255, 0, 0], [255, 128, 0], [100, 100, 100], [255, 255, 255]];
+const mostrar = (lista) =&gt; console.log(lista.map((p) =&gt; p.join(',')).join('  '));
+mostrar(pixels);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>255,0,0  255,128,0  100,100,100  255,255,255</samp></pre>
+<p>Não é preciso entender cada palavra. <code>const</code> guarda algo com um nome, e <code>mostrar</code> só escreve a fila na tela.</p>
+<p><strong>Inverter.</strong> O claro vira escuro. A regra, para cada número: 255 menos ele.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const invertida = [];
+for (const [r, g, b] of pixels) {
+  invertida.push([255 - r, 255 - g, 255 - b]);
+}
+mostrar(invertida);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>0,255,255  0,127,255  155,155,155  0,0,0</samp></pre>
+<p>Uma regra e uma volta para cada pixel. Com dez milhões deles, o código seria o mesmo.</p>
+<p><strong>Escolher.</strong> Quero deixar em cinza tudo o que não é avermelhado. O que é &quot;avermelhado&quot;? Esta é a parte da pessoa. Uma definição: o vermelho passa do dobro do verde e do dobro do azul.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const destaque = [];
+for (const [r, g, b] of pixels) {
+  if (r &gt; 2 * g &amp;&amp; r &gt; 2 * b) {
+    destaque.push([r, g, b]);
+  } else {
+    const media = Math.round((r + g + b) / 3);
+    destaque.push([media, media, media]);
+  }
+}
+mostrar(destaque);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>255,0,0  128,128,128  100,100,100  255,255,255</samp></pre>
+<p>O laranja virou cinza: 255 não passa do dobro de 128, que é 256. Por <strong>um</strong> número. O computador não acha isso injusto. Se o laranja deveria ficar, quem muda é a regra.</p>
+<p><strong>O teste de mesa do <code>if</code>:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: filtros numa fila de pixels: Pixel, r &gt; 2 × g?, r &gt; 2 × b?, Resultado" tabindex="0"><table>
+<thead><tr><th scope="col">Pixel</th><th scope="col">r &gt; 2 × g?</th><th scope="col">r &gt; 2 × b?</th><th scope="col">Resultado</th></tr></thead>
+<tbody>
+<tr><td>255, 0, 0</td><td>sim</td><td>sim</td><td>fica</td></tr>
+<tr><td>255, 128, 0</td><td><strong>não</strong></td><td>sim</td><td>cinza</td></tr>
+<tr><td>100, 100, 100</td><td>não</td><td>não</td><td>cinza</td></tr>
+<tr><td>255, 255, 255</td><td>não</td><td>não</td><td>cinza</td></tr>
+</tbody></table></div>
+<h3 id="cuidado-com-o-material">Cuidado com o material</h3>
+<p>O texto da disciplina apresenta <code>SimpleImage</code>, <code>getPixel</code> e <code>print</code> como parte do JavaScript, e escreve a repetição como <code>for (pixel: img)</code>. São peças do ambiente de aula. No JavaScript do navegador, <code>SimpleImage</code> e <code>getPixel</code> não existem, e <code>print()</code> abre a janela da impressora. A repetição se escreve <code>for (const pixel of lista)</code>, e os pixels vêm do <em>canvas</em>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try { new Function('for (pixel: img) { }'); } catch (erro) { console.log(erro.name); }</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>SyntaxError</samp></pre>
+<h3 id="passo-a-passo-do-pedido-ao-laco">Passo a passo: do pedido ao laço</h3>
+<ol>
+<li>Resolva para <strong>um</strong> item, à mão.</li>
+<li>Escreva a regra com nomes, e não com os números daquele item.</li>
+<li>Pergunte: há caso diferente? Escreva o <code>if</code>.</li>
+<li>Ponha dentro do <code>for</code>.</li>
+<li>Teste com três ou quatro itens que você já sabe responder.</li>
+<li>Teste as pontas: o 0, o 255 e a lista vazia.</li>
+</ol>
+<h3 id="continue-por-aqui">Continue por aqui</h3>
+<p>O próximo passo, com funções e erros, está em <a href="/disciplinas/algoritmos">Algoritmos</a> e, em Python, em <a href="/disciplinas/paradigmas-em-python/o-mesmo-problema-de-tres-jeitos">O mesmo problema de três jeitos</a>.</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Pensamento Computacional do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Num computador, abri o console do navegador (em muitos, a tecla F12 e a aba &quot;Console&quot;), rodei a soma de 1 a 100 dos exercícios e troquei um número. Nunca colo ali um código que alguém me mandou sem explicar.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Ler um laço linha por linha e achar o erro por um.</p>
+<h3 id="exercicios-ler-linha-por-linha">Ler linha por linha</h3>
+<h4 id="exercicios-1-o-que-aparece">1. O que aparece?</h4>
+<p><strong>Enunciado.</strong> Leia este código em JavaScript. Que número ele mostra?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>let x = 5;
+x = x + 2;
+x = x * 10;
+console.log(x);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O sinal = manda guardar. x começa em 5, passa a 7 e depois a 70.</p>
+<p><strong>Resposta:</strong> <strong>70, uma linha de cada vez</strong>. A última linha só mostra o que ficou guardado.</p>
+</div></details>
+<h4 id="exercicios-2-um-sinal-trocado">2. Um sinal trocado</h4>
+<p><strong>Enunciado.</strong> Este laço soma os números de 1 a 100. Quanto daria com <code>n &lt; 100</code> no lugar de <code>n &lt;= 100</code>?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>let soma = 0;
+for (let n = 1; n &lt;= 100; n++) {
+  soma = soma + n;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Como está, dá 5.050. Com &lt;, o 100 fica de fora: 5.050 − 100.</p>
+<p><strong>Resposta:</strong> <strong>4.950, o famoso erro por um</strong>. Teste sempre o primeiro e o último.</p>
+</div></details>
+<h4 id="exercicios-3-contar-com-um-if">3. Contar com um if</h4>
+<p><strong>Enunciado.</strong> Quatro pixels, na ordem vermelho, verde e azul: (255, 0, 0), (255, 128, 0), (100, 100, 100) e (255, 255, 255). Escreva um laço que conte quantos têm o vermelho em 255.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Comece em zero e some 1 a cada resposta “sim”.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const pixels = [[255, 0, 0], [255, 128, 0], [100, 100, 100], [255, 255, 255]];
+let quantos = 0;
+for (const [r] of pixels) {
+  if (r === 255) quantos = quantos + 1;
+}</code></pre></div>
+<p><strong>Resposta:</strong> <strong>3 pixels, e só o cinza fica de fora</strong>. Três sinais === comparam; um só = guarda.</p>
+</div></details>
+<h3 id="exercicios-filtros">Filtros</h3>
+<h4 id="exercicios-4-clarear-sem-passar">4. Clarear sem passar</h4>
+<p><strong>Enunciado.</strong> Para clarear um pixel, somamos 60 a cada número. O que fazer com um vermelho que já está em 255?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 255 + 60 = 315, e o máximo é 255. <code>Math.min(255, n + 60)</code> fica com o menor dos dois.</p>
+<p><strong>Resposta:</strong> <strong>parar em 255, com <code>Math.min(255, n + 60)</code></strong>. O limite faz parte da regra.</p>
+</div></details>
+<h4 id="exercicios-5-so-preto-e-branco">5. Só preto e branco</h4>
+<p><strong>Enunciado.</strong> A regra é: média de 128 ou mais vira branco; menos que isso vira preto. O que acontece com o laranja (255, 128, 0)?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> (255 + 128 + 0) ÷ 3 ≈ 127,67. Sem arredondar, fica abaixo de 128.</p>
+<p><strong>Resposta:</strong> <strong>vira preto, por um terço de ponto</strong>. O limite é uma escolha: teste outros.</p>
+</div></details>
+<h4 id="exercicios-6-inverter-duas-vezes">6. Inverter duas vezes</h4>
+<p><strong>Enunciado.</strong> Inverter troca cada número n por 255 − n. O que acontece com quem é invertido duas vezes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> 255 − (255 − n) = n.</p>
+<p><strong>Resposta:</strong> <strong>volta a ser a imagem original</strong>. Ajuda a achar um erro, mas não basta: um filtro que não faz nada também passa.</p>
+</div></details>
+<h3 id="exercicios-repetir-em-duas-direcoes">Repetir em duas direções</h3>
+<h4 id="exercicios-7-uma-linha-na-tela">7. Uma linha na tela</h4>
+<p><strong>Enunciado.</strong> Uma imagem tem 5 colunas e 4 linhas. Quero pintar a linha 2 inteira. Quantas voltas dá o laço, e o que muda em cada uma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A linha fica parada em 2. A coluna vai de 0 a 4.</p>
+<p><strong>Resposta:</strong> <strong>cinco voltas, e só a coluna x anda</strong>. A linha 2 é a terceira, porque se conta do zero.</p>
+</div></details>
+<h4 id="exercicios-8-a-regra-do-tabuleiro">8. A regra do tabuleiro</h4>
+<p><strong>Enunciado.</strong> Num tabuleiro de 4 × 4, os quadrados pretos e brancos se alternam, e o do canto (0, 0) é preto. Que regra pinta os pretos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ande um quadrado para o lado ou para baixo: a soma coluna + linha muda em 1, e a cor troca.</p>
+<p><strong>Resposta:</strong> <strong>pinte quando a coluna mais a linha der par</strong>. São 16 voltas e 8 quadrados pretos.</p>
+</div></details>
+<h4 id="exercicios-9-do-pedido-ao-laco">9. Do pedido ao laço</h4>
+<p><strong>Enunciado.</strong> “Para cada funcionário com hora extra, some o valor.” Que peças de código esse pedido usa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> “Para cada” é repetição. “Com hora extra” é escolha. “Some” precisa de um lugar para guardar.</p>
+<p><strong>Resposta:</strong> <strong>um <code>for</code>, um <code>if</code> e uma variável para a soma</strong>. São as mesmas peças dos filtros.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 28/12/2026.</p>
+<h3 id="usos-praticos-1-os-filtros-de-verdade">1. Os filtros de verdade</h3>
+<p>O guia do canvas ensina os mesmos dois filtros: inverter, com 255 menos a cor, e cinza, com a média das três. Ele cita ainda uma média com pesos, em que o verde conta mais.</p>
+<p><strong>O que fazer:</strong> calcule à mão o cinza de (255, 0, 0) pela média. Dá 85. Depois compare com o filtro de um editor de fotos.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Pixel_manipulation_with_canvas" target="_blank" rel="noopener noreferrer">MDN, pixels no canvas (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-erro-que-tem-numero">2. O erro que tem número</h3>
+<p>Errar por um é tão comum que está na CWE, uma lista pública de fraquezas de software, com o número 193: usar um máximo ou um mínimo com 1 a mais ou 1 a menos.</p>
+<p><strong>O que fazer:</strong> em toda repetição, teste três casos: o primeiro, o último e a lista vazia.</p>
+<p><strong>Fonte:</strong> <a href="https://cwe.mitre.org/data/definitions/193.html" target="_blank" rel="noopener noreferrer">CWE-193, erro por um (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-folha-de-pagamento">3. A folha de pagamento</h3>
+<p>“Para cada funcionário, se fez hora extra, some.” É a mesma dupla dos filtros, com pessoas no lugar de pixels.</p>
+<p><strong>O que fazer:</strong> escreva uma tarefa sua com as palavras “para cada” e “se”. Se couber, uma planilha ou um programa pode fazê-la.</p>
+<p><strong>Exemplo nosso, inventado:</strong> a folha de uma oficina.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Pensamento Computacional do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/pensamento-computacional/uma-imagem-e-uma-tabela"><span>Anterior:</span> Uma imagem é uma tabela de números</a>
+          <a class="passar__depois" href="/disciplinas/pensamento-computacional/fora-da-computacao"><span>Próximo:</span> Fora da computação</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
