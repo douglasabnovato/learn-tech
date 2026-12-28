@@ -99,7 +99,7 @@
                   <li class="guia-sumario__n3"><a href="#exercicios-fazer-contas">Fazer contas</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-6-quanto-da">6. Quanto dá?</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-7-a-media-de-duas-notas">7. A média de duas notas</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-8-notas-e-moedas">8. Notas e moedas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ovos-em-caixas">8. Ovos em caixas</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-9-o-ultimo-algarismo">9. O último algarismo</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-ler-e-mostrar">Ler e mostrar</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-10-dividir-a-conta">10. Dividir a conta</a></li>
@@ -292,7 +292,7 @@ b = guarda;         // linha 4</code></pre></div>
 <p>Guardar num <code>double</code> não resolve, porque a conta é feita <strong>antes</strong> de guardar:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>double media = (7 + 8) / 2;     // guarda 7.0
 double certa = (7 + 8) / 2.0;   // guarda 7.5</code></pre></div>
-<p>O <code>%</code> só funciona entre inteiros. Junto com <code>/</code>, ele separa um valor em partes. Em 93 reais, <code>93 / 50</code> diz que cabe 1 nota de 50, e <code>93 % 50</code> diz que sobram 43.</p>
+<p>O <code>%</code> só funciona entre inteiros. Junto com <code>/</code>, ele separa um valor em partes. Com 75 ovos, <code>75 / 30</code> diz que enchem 2 caixas de 30, e <code>75 % 30</code> diz que sobram 15.</p>
 <p>Dividir um inteiro por zero é erro: o programa costuma parar ali, e nada é garantido.</p>
 <h3 id="mostrar-na-tela">Mostrar na tela</h3>
 <p>O <code>printf</code> mostra o texto entre aspas. Onde houver um código com <code>%</code>, entra um valor da lista que vem depois:</p>
@@ -451,19 +451,19 @@ c = guarda;</code></pre></div>
 </ol>
 <p><strong>Resposta:</strong> programa <code>media.c</code>. Com 7 e 8, mostra 7.5.</p>
 </div></details>
-<h4 id="exercicios-8-notas-e-moedas">8. Notas e moedas</h4>
-<p><strong>Enunciado.</strong> Leia um valor inteiro em reais. Diga quantas notas de 50, de 20 e de 10 usar, e quantas moedas de 1 sobram. Comece pelas maiores.</p>
+<h4 id="exercicios-8-ovos-em-caixas">8. Ovos em caixas</h4>
+<p><strong>Enunciado.</strong> Uma granja vende ovos em caixas de 30, de 12 e de 6. Leia quantos ovos há. Diga quantas caixas de cada tamanho encher e quantos ovos sobram. Comece pelas maiores.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
-<p><strong>Resolução.</strong> Para cada nota, <code>/</code> diz quantas cabem, e <code>%</code> diz quanto falta separar. Com 388:</p>
-<div class="guia-tabela" role="region" aria-label="Tabela: 8. Notas e moedas: Nota, Cabem, Sobra" tabindex="0"><table>
-<thead><tr><th scope="col">Nota</th><th scope="col">Cabem</th><th scope="col">Sobra</th></tr></thead>
+<p><strong>Resolução.</strong> Para cada caixa, <code>/</code> diz quantas enchem, e <code>%</code> diz quantos ovos falta guardar. Com 388:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Ovos em caixas: Caixa, Enchem, Sobram" tabindex="0"><table>
+<thead><tr><th scope="col">Caixa</th><th scope="col">Enchem</th><th scope="col">Sobram</th></tr></thead>
 <tbody>
-<tr><td>50</td><td>388 / 50 = 7</td><td>388 % 50 = 38</td></tr>
-<tr><td>20</td><td>38 / 20 = 1</td><td>38 % 20 = 18</td></tr>
-<tr><td>10</td><td>18 / 10 = 1</td><td>18 % 10 = 8</td></tr>
+<tr><td>30</td><td>388 / 30 = 12</td><td>388 % 30 = 28</td></tr>
+<tr><td>12</td><td>28 / 12 = 2</td><td>28 % 12 = 4</td></tr>
+<tr><td>6</td><td>4 / 6 = 0</td><td>4 % 6 = 4</td></tr>
 </tbody></table></div>
-<p><strong>Confira:</strong> 7 × 50 + 20 + 10 + 8 = 388.</p>
-<p><strong>Resposta:</strong> programa <code>cedulas.c</code>.</p>
+<p><strong>Confira:</strong> 12 × 30 + 2 × 12 + 4 = 388.</p>
+<p><strong>Resposta:</strong> programa <code>caixas.c</code>.</p>
 </div></details>
 <h4 id="exercicios-9-o-ultimo-algarismo">9. O último algarismo</h4>
 <p><strong>Enunciado.</strong> Com <code>int n = 5274;</code>, como obter o 4? E o 527?</p>
