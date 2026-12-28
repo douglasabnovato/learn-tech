@@ -63,7 +63,7 @@
         <p class="faixa__numero">Banco de Dados (IF): capítulo 3 de 4</p>
         <h1>Contas, vazios e datas</h1>
         <p class="faixa__resumo">O que o vazio faz com a contagem, a média e o total, e como não perder o último dia.</p>
-        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>8 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/contas-vazios-e-datas">Abrir a demonstração</a></p>
       </header>
 
@@ -89,14 +89,14 @@
                 <ul>
                   <li class="guia-sumario__n3"><a href="#exercicios-contar-o-que-falta">Contar o que falta</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-1-feche-a-conta">1. Feche a conta</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-2-quem-viaja-por-conta-propria">2. Quem viaja por conta própria?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-no-armario-ou-emprestada">2. No armário ou emprestada?</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-vazio-e-zero">Vazio e zero</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-menor-passagem-de-cada-origem">3. A menor passagem de cada origem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-fruta-mais-barata-de-cada-banca">3. A fruta mais barata de cada banca</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-4-desconto-de-verdade">4. Desconto de verdade</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-5-nota-media">5. Nota média</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-datas-e-ordem">Datas e ordem</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-6-o-mes-de-marco">6. O mês de março</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-7-menores-de-idade">7. Menores de idade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-ainda-na-garantia">7. Ainda na garantia</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-8-ordem-estranha">8. Ordem estranha</a></li>
                 </ul>
               </li>
@@ -201,32 +201,36 @@ Fábio Nunes | 68 | 68</samp></pre>
           <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
             <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
 <div class="guia-acoes"></div>
-<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo 2</a>.</p>
+<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo 2</a>. Três delas usam outras tabelas:</p>
+<ul>
+<li>os exercícios 2 e 7, a tabela <code>ferramenta</code>, do começo dos exercícios do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira#exercicios-resolvidos">capítulo 2</a>;</li>
+<li>o exercício 3, esta, com o preço do quilo em cada banca de uma feira:</li>
+</ul>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE preco (banca TEXT, fruta TEXT, quilo INTEGER);
+INSERT INTO preco VALUES ('Lua', 'banana', 6), ('Lua', 'uva', 14), ('Mar', 'banana', 5), ('Mar', 'manga', 8), ('Sol', 'uva', NULL);</code></pre></div>
 <h3 id="exercicios-contar-o-que-falta">Contar o que falta</h3>
 <h4 id="exercicios-1-feche-a-conta">1. Feche a conta</h4>
 <p><strong>Enunciado.</strong> De 500 clientes, 45 são de Minas Gerais e 390 são de outros estados. Quantos têm o estado vazio?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
 <p><strong>Resolução.</strong> São os que não entraram em nenhuma das duas listas: 500 − 45 − 390 = <strong>65</strong>.</p>
 </div></details>
-<h4 id="exercicios-2-quem-viaja-por-conta-propria">2. Quem viaja por conta própria?</h4>
-<p><strong>Enunciado.</strong> Sem usar <code>WHERE</code>, conte os passageiros que não têm responsável e os que têm.</p>
+<h4 id="exercicios-2-no-armario-ou-emprestada">2. No armário ou emprestada?</h4>
+<p><strong>Enunciado.</strong> Um grupo de vizinhos divide ferramentas. <code>com_quem</code> fica vazio quando a ferramenta está no armário. Sem usar <code>WHERE</code>, conte as que estão no armário e as emprestadas.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
 <p><strong>Resolução.</strong></p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) - COUNT(responsavel), COUNT(responsavel) FROM passageiro;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>5 | 2</samp></pre>
-<p><code>COUNT(*)</code> conta as sete linhas, e <code>COUNT(responsavel)</code> pula os vazios. A diferença são os vazios: cinco.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) - COUNT(com_quem), COUNT(com_quem) FROM ferramenta;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>3 | 2</samp></pre>
+<p><code>COUNT(*)</code> conta as cinco linhas, e <code>COUNT(com_quem)</code> pula os vazios. A diferença são os vazios: três.</p>
 </div></details>
 <h3 id="exercicios-vazio-e-zero">Vazio e zero</h3>
-<h4 id="exercicios-3-a-menor-passagem-de-cada-origem">3. A menor passagem de cada origem</h4>
-<p><strong>Enunciado.</strong> O que acontece com Lisboa, que não tem preço?</p>
+<h4 id="exercicios-3-a-fruta-mais-barata-de-cada-banca">3. A fruta mais barata de cada banca</h4>
+<p><strong>Enunciado.</strong> Cada banca da feira tem o preço do quilo de suas frutas. A banca Sol ainda não pôs preço. O que acontece com ela na lista do menor preço de cada banca?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
 <p><strong>Resolução.</strong> Ela aparece, vazia. <code>MIN</code> também pula os vazios, e não sobrou nenhum.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT origem, MIN(preco) FROM rota GROUP BY origem ORDER BY origem;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>CNF | 800
-GIG | 220
-JDF | 200
-LIS | NULL
-SDU | 300</samp></pre>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT banca, MIN(quilo) FROM preco GROUP BY banca ORDER BY banca;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Lua | 6
+Mar | 5
+Sol | NULL</samp></pre>
 </div></details>
 <h4 id="exercicios-4-desconto-de-verdade">4. Desconto de verdade</h4>
 <p><strong>Enunciado.</strong> Qual a diferença entre <code>WHERE desconto = 0</code> e <code>WHERE COALESCE(desconto, 0) = 0</code>?</p>
@@ -246,14 +250,14 @@ SDU | 300</samp></pre>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
 <p><strong>Resolução.</strong> <code>quando &gt;= '2026-03-01' AND quando &lt; '2026-04-01'</code>. Não é preciso lembrar que março tem 31 dias.</p>
 </div></details>
-<h4 id="exercicios-7-menores-de-idade">7. Menores de idade</h4>
-<p><strong>Enunciado.</strong> Quem tinha menos de 18 anos em 1º de março de 2026?</p>
+<h4 id="exercicios-7-ainda-na-garantia">7. Ainda na garantia</h4>
+<p><strong>Enunciado.</strong> A garantia vale 2 anos e acaba no dia em que eles se completam. Que ferramentas ainda tinham garantia em 1º de março de 2026?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
-<p><strong>Resolução.</strong> Não calcule a idade: nasceu <strong>depois</strong> de 1º de março de 2008.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM passageiro WHERE nascimento &gt; '2008-03-01' ORDER BY id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Caio Lima
-Eva Lima</samp></pre>
-<p>Quem nasceu exatamente em 1º de março de 2008 fez 18 nesse dia, e fica de fora.</p>
+<p><strong>Resolução.</strong> Não calcule a idade de cada uma: a compra foi <strong>depois</strong> de 1º de março de 2024.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM ferramenta WHERE compra &gt; '2024-03-01' ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Furadeira
+Trena</samp></pre>
+<p>A Escada, comprada exatamente em 1º de março de 2024, completou 2 anos nesse dia, e fica de fora.</p>
 </div></details>
 <h4 id="exercicios-8-ordem-estranha">8. Ordem estranha</h4>
 <p><strong>Enunciado.</strong> Uma lista de valores formatados como texto saiu assim: 1000, 220, 300. O que houve?</p>

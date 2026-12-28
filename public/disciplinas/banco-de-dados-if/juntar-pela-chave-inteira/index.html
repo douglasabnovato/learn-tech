@@ -63,7 +63,7 @@
         <p class="faixa__numero">Banco de Dados (IF): capítulo 2 de 4</p>
         <h1>Juntar pela chave inteira</h1>
         <p class="faixa__resumo">Dizer quantas linhas se espera antes de juntar, agrupar pela pessoa e desconfiar do DISTINCT.</p>
-        <p class="faixa__meta"><span>11 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>8 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/juntar-pela-chave-inteira">Abrir a demonstração</a></p>
       </header>
 
@@ -93,7 +93,7 @@
                   <li class="guia-sumario__n4"><a href="#exercicios-2-companhias-paradas">2. Companhias paradas</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-3-uma-linha-por-cidade">3. Uma linha por cidade</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-quem-ficou-de-fora">Quem ficou de fora</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-4-quem-nao-viajou">4. Quem não viajou?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-que-nunca-saiu-do-armario">4. O que nunca saiu do armário?</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-5-o-filtro-no-lugar-errado">5. O filtro no lugar errado</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-a-tabela-com-ela-mesma">A tabela com ela mesma</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-6-viajaram-juntos">6. Viajaram juntos</a></li>
@@ -254,7 +254,16 @@ INSERT INTO reserva VALUES
           <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
             <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
 <div class="guia-acoes"></div>
-<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo</a>.</p>
+<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo</a>. O exercício 4 usa outras duas tabelas, as de um grupo de vizinhos que divide ferramentas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE ferramenta (id INTEGER PRIMARY KEY, nome TEXT, com_quem TEXT, compra TEXT);
+INSERT INTO ferramenta VALUES
+  (1, 'Furadeira', 'Rui', '2024-08-10'),
+  (2, 'Serrote', NULL, '2023-05-02'),
+  (3, 'Escada', 'Bia', '2024-03-01'),
+  (4, 'Trena', NULL, '2025-01-15'),
+  (5, 'Lixadeira', NULL, '2022-11-20');
+CREATE TABLE emprestimo (ferramenta INTEGER, pessoa TEXT);
+INSERT INTO emprestimo VALUES (1, 'Rui'), (1, 'Bia'), (3, 'Bia'), (4, 'Rui');</code></pre></div>
 <h3 id="exercicios-quantas-linhas-eu-espero">Quantas linhas eu espero</h3>
 <h4 id="exercicios-1-diga-o-tamanho">1. Diga o tamanho</h4>
 <p><strong>Enunciado.</strong> São 8 voos, e cada um tem uma rota e uma aeronave. Quantas linhas dá juntar as três tabelas?</p>
@@ -284,12 +293,14 @@ Rio de Janeiro | 4
 Teresina | 1</samp></pre>
 </div></details>
 <h3 id="exercicios-quem-ficou-de-fora">Quem ficou de fora</h3>
-<h4 id="exercicios-4-quem-nao-viajou">4. Quem não viajou?</h4>
-<p><strong>Enunciado.</strong> Liste os passageiros da nossa tabela que não têm reserva.</p>
+<h4 id="exercicios-4-o-que-nunca-saiu-do-armario">4. O que nunca saiu do armário?</h4>
+<p><strong>Enunciado.</strong> Liste as ferramentas que nunca foram emprestadas.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
-<p><strong>Resolução.</strong> Com <code>LEFT JOIN</code>, quem não achou par sai com o lado da reserva vazio:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome FROM passageiro p LEFT JOIN reserva r ON r.passageiro = p.id WHERE r.passageiro IS NULL;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Fábio Nunes</samp></pre>
+<p><strong>Resolução.</strong> Com <code>LEFT JOIN</code>, a ferramenta que não achou par sai com o lado do empréstimo vazio:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT f.nome FROM ferramenta f LEFT JOIN emprestimo e ON e.ferramenta = f.id WHERE e.ferramenta IS NULL ORDER BY f.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Serrote
+Lixadeira</samp></pre>
+<p>A Trena está no armário, mas já foi emprestada: não entra na lista.</p>
 </div></details>
 <h4 id="exercicios-5-o-filtro-no-lugar-errado">5. O filtro no lugar errado</h4>
 <p><strong>Enunciado.</strong> Você quer todas as companhias e o número de aviões com mais de 90 lugares. Com <code>WHERE a.lugares &gt; 90</code>, a Nuvem Branca some. Por quê?</p>
