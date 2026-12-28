@@ -376,6 +376,13 @@ const disciplinasData = {
       "caminho": "/disciplinas/pensamento-computacional",
       "capitulos": 7,
       "exercicios": 63
+    },
+    {
+      "nome": "Sistemas de Informação e Sociedade",
+      "resumo": "Um bairro monta a sua rede de avisos de enchente e descobre que sistema é gente, combinado, rio e direito, e não só computador.",
+      "caminho": "/disciplinas/sistemas-de-informacao-e-sociedade",
+      "capitulos": 10,
+      "exercicios": 90
     }
   ]
 };
