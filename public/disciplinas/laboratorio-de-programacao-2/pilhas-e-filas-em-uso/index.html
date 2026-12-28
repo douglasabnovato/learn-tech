@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pilhas e filas em uso | Laboratório de Programação II | learnTECH</title>
-    <meta name="description" content="Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência." />
+    <meta name="description" content="Calcular contas escritas em texto, pôr um trabalho na frente da fila com duas setas e atender por grau de pressa." />
     <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/pilhas-e-filas-em-uso" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="learnTECH" />
     <meta property="og:title" content="Pilhas e filas em uso | Laboratório de Programação II | learnTECH" />
-    <meta property="og:description" content="Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência." />
+    <meta property="og:description" content="Calcular contas escritas em texto, pôr um trabalho na frente da fila com duas setas e atender por grau de pressa." />
     <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/pilhas-e-filas-em-uso" />
     <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
     <meta property="og:locale" content="pt_BR" />
@@ -62,8 +62,8 @@
         </nav>
         <p class="faixa__numero">Laboratório de Programação II: capítulo 5 de 6</p>
         <h1>Pilhas e filas em uso</h1>
-        <p class="faixa__resumo">Calcular contas escritas em texto, furar a fila com duas setas e atender por grau de urgência.</p>
-        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p class="faixa__resumo">Calcular contas escritas em texto, pôr um trabalho na frente da fila com duas setas e atender por grau de pressa.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>12 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/pilhas-e-filas-em-uso">Abrir a demonstração</a></p>
       </header>
 
@@ -79,7 +79,7 @@
                   <li class="guia-sumario__n3"><a href="#contas-em-texto">Contas em texto</a></li>
                   <li class="guia-sumario__n3"><a href="#a-fila-circular">A fila circular</a></li>
                   <li class="guia-sumario__n3"><a href="#prioridade-com-poucos-graus">Prioridade com poucos graus</a></li>
-                  <li class="guia-sumario__n3"><a href="#tirar-do-meio-da-pilha">Tirar do meio da pilha</a></li>
+                  <li class="guia-sumario__n3"><a href="#mexer-no-meio-da-pilha">Mexer no meio da pilha</a></li>
                   <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
                 </ul>
               </li>
@@ -95,10 +95,10 @@
                   <li class="guia-sumario__n3"><a href="#exercicios-filas">Filas</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-6-seguir-a-fila-circular">6. Seguir a fila circular</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-7-duas-filas-um-balcao">7. Duas filas, um balcão</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-8-atender-por-grau">8. Atender por grau</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-que-imprime-primeiro">8. O que imprime primeiro?</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-9-desistir-da-espera">9. Desistir da espera</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-pilhas">Pilhas</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-10-tirar-do-meio">10. Tirar do meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-do-meio-para-a-base">10. Do meio para a base</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-11-desfazer-e-refazer">11. Desfazer e refazer</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-12-uma-fila-feita-de-duas-pilhas">12. Uma fila feita de duas pilhas</a></li>
                 </ul>
@@ -174,24 +174,24 @@
 <li>o primeiro é <code>ultimo-&gt;prox</code>.</li>
 </ul>
 <p>Guardar só o primeiro não serviria: para chegar ao último, seria preciso andar a fila inteira.</p>
-<h4 id="furar-a-fila">Furar a fila</h4>
-<p>Pôr alguém <strong>na frente de todos</strong> quebra a regra da fila, mas é útil: um pedido devolvido precisa voltar para o lugar dele.</p>
+<h4 id="por-na-frente">Pôr na frente</h4>
+<p>Entrar <strong>na frente de todos</strong> quebra a regra da fila, mas é útil. O papel travou no meio de uma impressão: o trabalho volta para a frente, e não para o fim.</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>novo-&gt;prox = ultimo-&gt;prox;
 ultimo-&gt;prox = novo;</code></pre></div>
 <p>São duas setas, com qualquer tamanho de fila. <strong>O(1)</strong>.</p>
 <h4 id="entrar-no-fim">Entrar no fim</h4>
 <p>O nó novo ficou entre o último e o primeiro. Esse lugar é, ao mesmo tempo, a frente e o fim. Quem decide é o ponteiro:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>furar(valor);
+<div class="guia-copiavel"><pre tabindex="0"><code>porNaFrente(valor);
 ultimo = ultimo-&gt;prox;</code></pre></div>
-<p>Uma linha a mais, e quem furou a fila passa a ser o último.</p>
+<p>Uma linha a mais, e quem entrou na frente passa a ser o último.</p>
 <h4 id="o-caso-do-no-unico">O caso do nó único</h4>
 <p>Quando só há um nó, ele é o primeiro e o último, e a seta volta para ele mesmo. Ao tirá-lo, <code>ultimo</code> precisa virar <code>nullptr</code>. Quem esquece fica com o endereço de um nó já devolvido, e a fila parece ter alguém.</p>
 <h3 id="prioridade-com-poucos-graus">Prioridade com poucos graus</h3>
-<p>Um atendimento tem cinco graus de urgência. Sai sempre o de maior grau e, no empate, quem chegou antes.</p>
+<p>Uma impressora recebe trabalhos com três graus de pressa. Sai sempre o de maior grau e, no empate, o que chegou antes.</p>
 <p>A solução é ter <strong>uma fila para cada grau</strong>:</p>
 <ul>
 <li>quem chega entra no fim da fila do seu grau;</li>
-<li>quem atende procura, do maior para o menor, a primeira fila com gente.</li>
+<li>a impressora procura, do maior para o menor, a primeira fila com trabalho.</li>
 </ul>
 <p>O empate se resolve sozinho, porque cada fila já respeita a chegada.</p>
 <div class="guia-tabela" role="region" aria-label="Tabela: Prioridade com poucos graus: Uma fila por grau, Heap ([capítulo 9 de Estrutura de Dados I](/disciplinas/estrutura-de-dados-1/heaps))" tabindex="0"><table>
@@ -202,15 +202,16 @@ ultimo = ultimo-&gt;prox;</code></pre></div>
 <tr><th scope="row">Empate</th><td>respeita a chegada</td><td>precisa de um número de chegada</td></tr>
 <tr><th scope="row">Serve quando</th><td>os graus são <strong>poucos e conhecidos</strong></td><td>a prioridade pode ser qualquer número</td></tr>
 </tbody></table></div>
-<p><strong>O problema dos dois:</strong> se sempre chega alguém urgente, o grau 1 nunca é atendido. Uma saída comum é subir o grau de quem espera há muito tempo.</p>
-<h3 id="tirar-do-meio-da-pilha">Tirar do meio da pilha</h3>
-<p>A pilha só mostra o topo. Para tirar alguém do meio:</p>
+<p><strong>O problema dos dois:</strong> se sempre chega trabalho urgente, o grau 1 nunca sai. Uma saída comum é subir o grau de quem espera há muito tempo.</p>
+<h3 id="mexer-no-meio-da-pilha">Mexer no meio da pilha</h3>
+<p>A pilha só mostra o topo. Para mexer num valor do meio:</p>
 <ol>
 <li>passe para uma pilha auxiliar quem está em cima;</li>
-<li>tire o valor;</li>
+<li>mexa no valor, que agora é o topo;</li>
 <li>devolva os outros.</li>
 </ol>
 <p>Passar para a auxiliar inverte a ordem, e devolver <strong>desinverte</strong>. Por isso, a auxiliar também é uma pilha. Com uma fila no lugar dela, os de cima voltariam ao contrário.</p>
+<p>Para levar um valor até a base, passe também os de baixo antes de devolver.</p>
 <p>Se o valor não existe, a pilha inteira vai e volta, e nada muda.</p>
 <p>A <a href="/laboratorio/pilhas-e-filas-em-uso">demonstração</a> mostra cada uma dessas operações, passo a passo.</p>
 <h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
@@ -303,7 +304,7 @@ ultimo = ultimo-&gt;prox;</code></pre></div>
 </div></details>
 <h3 id="exercicios-filas">Filas</h3>
 <h4 id="exercicios-6-seguir-a-fila-circular">6. Seguir a fila circular</h4>
-<p><strong>Enunciado.</strong> Numa fila vazia: entram 4 e 8, o 1 fura a fila, sai um, entra o 9. Como ela termina?</p>
+<p><strong>Enunciado.</strong> A fila de uma impressora está vazia. Entram os trabalhos 4 e 8. O 1, que tinha saído, travou no papel e volta para a frente. Sai um, e entra o 9. Como a fila termina?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
 <p><strong>Resolução.</strong></p>
 <div class="guia-tabela" role="region" aria-label="Tabela: 6. Seguir a fila circular: Pedido, Fila, ultimo" tabindex="0"><table>
@@ -311,11 +312,11 @@ ultimo = ultimo-&gt;prox;</code></pre></div>
 <tbody>
 <tr><td>entra 4</td><td>4</td><td>4</td></tr>
 <tr><td>entra 8</td><td>4, 8</td><td>8</td></tr>
-<tr><td>1 fura</td><td>1, 4, 8</td><td>8</td></tr>
+<tr><td>1 volta para a frente</td><td>1, 4, 8</td><td>8</td></tr>
 <tr><td>sai o 1</td><td>4, 8</td><td>8</td></tr>
 <tr><td>entra 9</td><td>4, 8, 9</td><td>9</td></tr>
 </tbody></table></div>
-<p><strong>Resposta:</strong> 4, 8, 9. Quem fura não muda o último, a não ser que a fila esteja vazia. Classe <code>Fila</code>.</p>
+<p><strong>Resposta:</strong> 4, 8, 9. Pôr na frente não muda o último, a não ser que a fila esteja vazia. Classe <code>Fila</code>.</p>
 </div></details>
 <h4 id="exercicios-7-duas-filas-um-balcao">7. Duas filas, um balcão</h4>
 <p><strong>Enunciado.</strong> Na fila do balcão estão as senhas 4, 7, 2. Na da internet, 7, 6, 4, 9. O atendente chama uma de cada, começando pelo balcão. Quem está nas duas é atendido uma vez só: na segunda vez, a senha é descartada, e a vez passa para a outra fila. Em que ordem as pessoas são atendidas?</p>
@@ -332,11 +333,11 @@ ultimo = ultimo-&gt;prox;</code></pre></div>
 <p><strong>Resposta:</strong> 4, 7, 6, 2, 9. Função <code>alternar</code>.</p>
 <p>Sem o conjunto, seria preciso procurar entre os atendidos a cada senha, e o custo cresceria com o quadrado da quantidade.</p>
 </div></details>
-<h4 id="exercicios-8-atender-por-grau">8. Atender por grau</h4>
-<p><strong>Enunciado.</strong> Chegam, nesta ordem: A com grau 2, B com 5, C com 2, D com 5 e E com 1. Em que ordem saem?</p>
+<h4 id="exercicios-8-o-que-imprime-primeiro">8. O que imprime primeiro?</h4>
+<p><strong>Enunciado.</strong> Cinco arquivos chegam à impressora, com graus de pressa de 1 a 3. Na ordem: A com grau 1, B com 3, C com 1, D com 3 e E com 2. Em que ordem saem?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
-<p><strong>Resolução.</strong> A fila 5 tem B e D. A fila 2 tem A e C. A fila 1 tem E.</p>
-<p><strong>Resposta:</strong> B, D, A, C, E. Classe <code>FilaPorGrau</code>.</p>
+<p><strong>Resolução.</strong> A fila 3 tem B e D. A fila 2 tem E. A fila 1 tem A e C.</p>
+<p><strong>Resposta:</strong> B, D, E, A, C. Classe <code>FilaPorGrau</code>.</p>
 </div></details>
 <h4 id="exercicios-9-desistir-da-espera">9. Desistir da espera</h4>
 <p><strong>Enunciado.</strong> Alguém do meio da fila vai embora. Como tirá-lo só com <code>entrar</code> e <code>sair</code>?</p>
@@ -351,11 +352,17 @@ ultimo = ultimo-&gt;prox;</code></pre></div>
 <p>O <a href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas#exercicios-resolvidos">exercício 15 do capítulo 7 de Estrutura de Dados I</a> também dá uma volta completa.</p>
 </div></details>
 <h3 id="exercicios-pilhas">Pilhas</h3>
-<h4 id="exercicios-10-tirar-do-meio">10. Tirar do meio</h4>
-<p><strong>Enunciado.</strong> Da base para o topo, a pilha é 5, 6, 2, 5, 9. Tire um 5. Qual deles sai?</p>
+<h4 id="exercicios-10-do-meio-para-a-base">10. Do meio para a base</h4>
+<p><strong>Enunciado.</strong> Da base para o topo, a pilha é 3, 8, 1, 8, 4. Leve o 1 para a base, sem mudar a ordem dos outros.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
-<p><strong>Resolução.</strong> O 9 vai para a auxiliar. O topo agora é um 5, e ele sai. O 9 volta.</p>
-<p><strong>Resposta:</strong> sai o 5 <strong>mais perto do topo</strong>. Fica 5, 6, 2, 9. Função <code>tirarDaPilha</code>.</p>
+<p><strong>Resolução.</strong> Use uma pilha auxiliar:</p>
+<ol>
+<li>O 4 e o 8 vão para a auxiliar. O 1 chega ao topo, sai e fica guardado.</li>
+<li>O outro 8 e o 3 também vão para a auxiliar. A pilha está vazia.</li>
+<li>O 1 entra: agora ele é a base.</li>
+<li>Os outros voltam: 3, 8, 8 e 4.</li>
+</ol>
+<p><strong>Resposta:</strong> fica <strong>1, 3, 8, 8, 4</strong>. Função <code>levarParaBase</code>.</p>
 </div></details>
 <h4 id="exercicios-11-desfazer-e-refazer">11. Desfazer e refazer</h4>
 <p><strong>Enunciado.</strong> Um editor de texto tem os botões desfazer e refazer. Que estruturas usar?</p>
@@ -405,7 +412,7 @@ ultimo = ultimo-&gt;prox;</code></pre></div>
 </tbody></table></div>
 <p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener noreferrer">Linux, sched(7)<span class="sr-only"> (abre em nova aba)</span></a></p>
 <h3 id="usos-praticos-3-uma-fila-de-duas-pontas-em-python">3. Uma fila de duas pontas, em Python</h3>
-<p>O <code>deque</code> do Python aceita entradas e saídas nas duas pontas, com custo de cerca de O(1) em qualquer uma. O <code>append</code> põe no fim, e o <code>appendleft</code> põe na frente: é o nosso <code>furar</code>.</p>
+<p>O <code>deque</code> do Python aceita entradas e saídas nas duas pontas, com custo de cerca de O(1) em qualquer uma. O <code>append</code> põe no fim, e o <code>appendleft</code> põe na frente: é o nosso <code>porNaFrente</code>.</p>
 <p>A documentação compara com a lista comum da linguagem. Nela, mexer na frente obriga a deslocar todos os outros valores, com custo O(n).</p>
 <p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener noreferrer">Python, collections.deque<span class="sr-only"> (abre em nova aba)</span></a></p>
           </section>
