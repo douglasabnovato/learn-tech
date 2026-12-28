@@ -84,6 +84,13 @@ const disciplinasData = {
       "exercicios": 63
     },
     {
+      "nome": "Circuitos Digitais",
+      "resumo": "Das portas às máquinas que lembram: encurtar, consertar, escolher, esperar, contar, descrever e guardar bits.",
+      "caminho": "/disciplinas/circuitos-digitais",
+      "capitulos": 10,
+      "exercicios": 80
+    },
+    {
       "nome": "DOS, UNIX e Linux",
       "resumo": "De onde vieram três famílias de sistemas, o que ficou delas no seu computador e a ideia de ligar programas pequenos no terminal.",
       "caminho": "/disciplinas/dos-unix-e-linux",
