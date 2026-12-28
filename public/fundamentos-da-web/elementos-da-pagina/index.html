@@ -134,10 +134,10 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: As regras com arroba: Regra, Serve para" tabindex="0"><table>
 <thead><tr><th scope="col">Regra</th><th scope="col">Serve para</th></tr></thead>
 <tbody>
-<tr><td><code>@charset &quot;UTF-8&quot;;</code></td><td>dizer a codificação do arquivo. É a primeira coisa nele</td></tr>
+<tr><td><code>@charset <span class="guia-inteiro">&quot;UTF-8&quot;;</span></code></td><td>dizer a codificação do arquivo. É a primeira coisa nele</td></tr>
 <tr><td><code>@import url(&quot;base.css&quot;);</code></td><td>trazer outro arquivo. Vem antes das outras regras e atrasa a página: prefira outro <code>&lt;link&gt;</code></td></tr>
 <tr><td><code>@media (…) { … }</code></td><td>aplicar regras só em certas condições</td></tr>
-<tr><td><code>@font-face { … }</code></td><td>dar nome a uma fonte sua</td></tr>
+<tr><td><code><span class="guia-inteiro">@font-face</span> { … }</code></td><td>dar nome a uma fonte sua</td></tr>
 </tbody></table></div>
 <h4 id="media-queries">Media queries</h4>
 <div class="guia-copiavel"><pre tabindex="0"><code>.lista { display: grid; gap: 1rem; }
@@ -148,12 +148,12 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Media queries: Consulta, Vale quando" tabindex="0"><table>
 <thead><tr><th scope="col">Consulta</th><th scope="col">Vale quando</th></tr></thead>
 <tbody>
-<tr><td><code>(min-width: 600px)</code></td><td>a janela tem 600 <strong>ou mais</strong></td></tr>
-<tr><td><code>(max-width: 600px)</code></td><td>tem 600 <strong>ou menos</strong></td></tr>
+<tr><td><code><span class="guia-inteiro">(min-width:</span> 600px)</code></td><td>a janela tem 600 <strong>ou mais</strong></td></tr>
+<tr><td><code><span class="guia-inteiro">(max-width:</span> 600px)</code></td><td>tem 600 <strong>ou menos</strong></td></tr>
 <tr><td><code>(400px &lt;= width &lt; 800px)</code></td><td>está na faixa. É a escrita mais nova</td></tr>
 <tr><td><code>(orientation: portrait)</code></td><td>é mais alta que larga, ou quadrada</td></tr>
 <tr><td><code>print</code></td><td>está imprimindo</td></tr>
-<tr><td><code>(prefers-color-scheme: dark)</code></td><td>a pessoa escolheu o tema escuro</td></tr>
+<tr><td><code><span class="guia-inteiro">(prefers-color-scheme:</span> dark)</code></td><td>a pessoa escolheu o tema escuro</td></tr>
 </tbody></table></div>
 <p>Junte com <code>and</code> e <code>or</code>, e negue com <code>not</code>. A vírgula separa consultas: basta uma valer.</p>
 <p>A media query <strong>não aumenta o peso</strong> do seletor. Se a regra de fora vier depois no arquivo, ela ganha. Por isso, as consultas ficam depois.</p>
@@ -214,22 +214,22 @@ article { display: flow-root; }  /* contém as figuras */</code></pre></div>
 <div class="guia-tabela" role="region" aria-label="Tabela: Fontes: Propriedade, Muda" tabindex="0"><table>
 <thead><tr><th scope="col">Propriedade</th><th scope="col">Muda</th></tr></thead>
 <tbody>
-<tr><td><code>font-weight</code></td><td>o peso. <code>bold</code> é 700</td></tr>
-<tr><td><code>font-style</code></td><td><code>italic</code></td></tr>
-<tr><td><code>font-variant: small-caps</code></td><td>minúsculas viram maiúsculas pequenas</td></tr>
-<tr><td><code>font-stretch</code></td><td>mais estreita ou mais larga, se a fonte tiver a versão. O nome novo é <code>font-width</code></td></tr>
+<tr><td><code><span class="guia-inteiro">font-weight</span></code></td><td>o peso. <code>bold</code> é 700</td></tr>
+<tr><td><code><span class="guia-inteiro">font-style</span></code></td><td><code>italic</code></td></tr>
+<tr><td><code><span class="guia-inteiro">font-variant:</span> <span class="guia-inteiro">small-caps</span></code></td><td>minúsculas viram maiúsculas pequenas</td></tr>
+<tr><td><code><span class="guia-inteiro">font-stretch</span></code></td><td>mais estreita ou mais larga, se a fonte tiver a versão. O nome novo é <code><span class="guia-inteiro">font-width</span></code></td></tr>
 </tbody></table></div>
 <h4 id="paragrafos">Parágrafos</h4>
 <div class="guia-tabela" role="region" aria-label="Tabela: Parágrafos: Propriedade, Atenção" tabindex="0"><table>
 <thead><tr><th scope="col">Propriedade</th><th scope="col">Atenção</th></tr></thead>
 <tbody>
-<tr><td><code>text-align</code></td><td><code>justify</code> abre buracos em colunas estreitas</td></tr>
-<tr><td><code>line-height</code></td><td>use um número sem unidade, como <code>1.5</code></td></tr>
-<tr><td><code>text-decoration</code></td><td>não tire o sublinhado dos links no meio do texto</td></tr>
-<tr><td><code>text-transform</code></td><td>muda só a aparência. <code>capitalize</code> sobe a inicial de <strong>cada</strong> palavra</td></tr>
-<tr><td><code>vertical-align</code></td><td>alinha na linha ou na célula da tabela, e não um bloco na página</td></tr>
-<tr><td><code>text-indent</code>, <code>letter-spacing</code>, <code>word-spacing</code></td><td>recuo e espaços</td></tr>
-<tr><td><code>white-space: pre-line</code></td><td>respeita as quebras de linha digitadas</td></tr>
+<tr><td><code><span class="guia-inteiro">text-align</span></code></td><td><code>justify</code> abre buracos em colunas estreitas</td></tr>
+<tr><td><code><span class="guia-inteiro">line-height</span></code></td><td>use um número sem unidade, como <code>1.5</code></td></tr>
+<tr><td><code><span class="guia-inteiro">text-decoration</span></code></td><td>não tire o sublinhado dos links no meio do texto</td></tr>
+<tr><td><code><span class="guia-inteiro">text-transform</span></code></td><td>muda só a aparência. <code>capitalize</code> sobe a inicial de <strong>cada</strong> palavra</td></tr>
+<tr><td><code><span class="guia-inteiro">vertical-align</span></code></td><td>alinha na linha ou na célula da tabela, e não um bloco na página</td></tr>
+<tr><td><code><span class="guia-inteiro">text-indent</span></code>, <code><span class="guia-inteiro">letter-spacing</span></code>, <code><span class="guia-inteiro">word-spacing</span></code></td><td>recuo e espaços</td></tr>
+<tr><td><code><span class="guia-inteiro">white-space:</span> <span class="guia-inteiro">pre-line</span></code></td><td>respeita as quebras de linha digitadas</td></tr>
 </tbody></table></div>
 <h4 id="listas-e-tabelas">Listas e tabelas</h4>
 <div class="guia-copiavel"><pre tabindex="0"><code>ol { list-style-type: upper-roman; }
@@ -298,9 +298,9 @@ tbody tr:nth-child(odd) { background: #eef5f3; }</code></pre></div>
 <thead><tr><th scope="col">Costuma-se ler</th><th scope="col">O certo</th></tr></thead>
 <tbody>
 <tr><td><code>sticky</code> não deixa o espaço dele</td><td>deixa: ele continua na fila</td></tr>
-<tr><td><code>z-index</code> só funciona em posicionados</td><td>também em itens de flex e de grid</td></tr>
-<tr><td>toda regra com arroba termina em ponto e vírgula</td><td><code>@media</code> e <code>@font-face</code> terminam com chaves</td></tr>
-<tr><td><code>align-items</code> do grid aceita <code>space-between</code></td><td>quem aceita é <code>align-content</code></td></tr>
+<tr><td><code><span class="guia-inteiro">z-index</span></code> só funciona em posicionados</td><td>também em itens de flex e de grid</td></tr>
+<tr><td>toda regra com arroba termina em ponto e vírgula</td><td><code>@media</code> e <code><span class="guia-inteiro">@font-face</span></code> terminam com chaves</td></tr>
+<tr><td><code><span class="guia-inteiro">align-items</span></code> do grid aceita <code><span class="guia-inteiro">space-between</span></code></td><td>quem aceita é <code><span class="guia-inteiro">align-content</span></code></td></tr>
 <tr><td><code>placeholder</code> é a ajuda do campo</td><td>ele some. A ajuda fica à vista, e o nome, no <code>&lt;label&gt;</code></td></tr>
 <tr><td>use ids para as partes principais do layout</td><td>use os elementos semânticos e classes</td></tr>
 </tbody></table></div>
@@ -334,12 +334,12 @@ tbody tr:nth-child(odd) { background: #eef5f3; }</code></pre></div>
 <thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th></tr></thead>
 <tbody>
 <tr><td>Media queries</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using" target="_blank" rel="noopener noreferrer">Using media queries<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
-<tr><td><code>@import</code> e <code>@font-face</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@import" target="_blank" rel="noopener noreferrer">@import<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face" target="_blank" rel="noopener noreferrer">@font-face<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code>@import</code> e <code><span class="guia-inteiro">@font-face</span></code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@import" target="_blank" rel="noopener noreferrer">@import<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face" target="_blank" rel="noopener noreferrer">@font-face<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td><code>position</code> e <code>sticky</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position" target="_blank" rel="noopener noreferrer">position<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Camadas</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/z-index" target="_blank" rel="noopener noreferrer">z-index<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context" target="_blank" rel="noopener noreferrer">Stacking context<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td><code>float</code>, <code>overflow</code> e <code>visibility</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float" target="_blank" rel="noopener noreferrer">float<span class="sr-only"> (abre em nova aba)</span></a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow" target="_blank" rel="noopener noreferrer">overflow<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/visibility" target="_blank" rel="noopener noreferrer">visibility<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Colunas da grade</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-column" target="_blank" rel="noopener noreferrer">grid-column<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
-<tr><td><code>line-height</code> e <code>font-width</code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height" target="_blank" rel="noopener noreferrer">line-height<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-stretch" target="_blank" rel="noopener noreferrer">font-stretch<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td><code><span class="guia-inteiro">line-height</span></code> e <code><span class="guia-inteiro">font-width</span></code></td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height" target="_blank" rel="noopener noreferrer">line-height<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-stretch" target="_blank" rel="noopener noreferrer">font-stretch<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Cantos</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius" target="_blank" rel="noopener noreferrer">border-radius<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Formulários e campos</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form" target="_blank" rel="noopener noreferrer">form<span class="sr-only"> (abre em nova aba)</span></a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input" target="_blank" rel="noopener noreferrer">input<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label" target="_blank" rel="noopener noreferrer">label<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td><code>placeholder</code> não é rótulo</td><td>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/placeholder" target="_blank" rel="noopener noreferrer">placeholder<span class="sr-only"> (abre em nova aba)</span></a></td></tr>

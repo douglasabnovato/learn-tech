@@ -1,0 +1,368 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Juntar pela chave inteira | Banco de Dados (IF) | learnTECH</title>
+    <meta name="description" content="Dizer quantas linhas se espera antes de juntar, agrupar pela pessoa e desconfiar do DISTINCT." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Juntar pela chave inteira | Banco de Dados (IF) | learnTECH" />
+    <meta property="og:description" content="Dizer quantas linhas se espera antes de juntar, agrupar pela pessoa e desconfiar do DISTINCT." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/banco-de-dados-if">Banco de Dados (IF)</a></li>
+            <li><span aria-current="page">Juntar pela chave inteira</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Banco de Dados (IF): capítulo 2 de 4</p>
+        <h1>Juntar pela chave inteira</h1>
+        <p class="faixa__resumo">Dizer quantas linhas se espera antes de juntar, agrupar pela pessoa e desconfiar do DISTINCT.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/juntar-pela-chave-inteira">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-toda-juncao-tem-um-tamanho-esperado">A ideia central: toda junção tem um tamanho esperado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quem-foi-a-teresina">Exemplo completo: quem foi a Teresina?</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-mesma-tabela-duas-vezes">A mesma tabela, duas vezes</a></li>
+                  <li class="guia-sumario__n3"><a href="#agrupar-pela-pessoa-e-nao-pelo-nome">Agrupar pela pessoa, e não pelo nome</a></li>
+                  <li class="guia-sumario__n3"><a href="#somar-depois-de-juntar">Somar depois de juntar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-banco-inteiro-para-copiar">O banco inteiro, para copiar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quantas-linhas-eu-espero">Quantas linhas eu espero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-diga-o-tamanho">1. Diga o tamanho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-companhias-paradas">2. Companhias paradas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-uma-linha-por-cidade">3. Uma linha por cidade</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-ficou-de-fora">Quem ficou de fora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quem-nao-viajou">4. Quem não viajou?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-filtro-no-lugar-errado">5. O filtro no lugar errado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-tabela-com-ela-mesma">A tabela com ela mesma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-viajaram-juntos">6. Viajaram juntos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantos-pares">7. Quantos pares?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-desconfiar-do-relatorio">Desconfiar do relatório</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-resposta-desconfiada">8. A resposta desconfiada</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-cidade-que-sumiu-do-relatorio">1. A cidade que sumiu do relatório</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-pedido-que-vale-o-dobro">2. O pedido que vale o dobro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-uma-carta-para-duas-pessoas">3. Uma carta para duas pessoas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Quem foi a Teresina?&quot; No banco pequeno deste capítulo, uma consulta que parece certa responde 6 pessoas. A resposta certa é <strong>1</strong>. A consulta não dá erro. Falta uma condição na junção. Num banco grande, ninguém desconfiaria, porque o número errado também parece razoável.</p>
+<p><strong>Antes de começar:</strong> <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a> apresenta o <code>JOIN</code>, que casa linhas de duas tabelas. O <code>LEFT JOIN</code> faz o mesmo e mantém as linhas da primeira que não acharam par. O <code>EXISTS</code> pergunta se uma consulta devolve alguma linha. Uma consulta dentro de outra tem capítulo próprio: <a href="/disciplinas/banco-de-dados-ads/perguntas-dentro-de-perguntas">Perguntas dentro de perguntas</a>.</p>
+<p><strong>O banco deste capítulo</strong> está inteiro no fim da página, para copiar: 8 voos, 7 passageiros e 10 reservas. É pequeno para você conferir na mão.</p>
+<h3 id="a-ideia-central-toda-juncao-tem-um-tamanho-esperado">A ideia central: toda junção tem um tamanho esperado</h3>
+<p>Cada reserva é de <strong>um</strong> voo. Juntar reservas com voos tem de dar o mesmo número de reservas. Se der mais, a condição está incompleta.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM reserva;
+SELECT COUNT(*) FROM reserva r JOIN voo v ON v.numero = r.numero;
+SELECT COUNT(*) FROM reserva r JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>10
+28
+10</samp></pre>
+<p>Só pelo número, cada reserva do voo 10 casou com os quatro voos 10 da semana. Num sistema com 1.000 reservas de um voo que sai cinco vezes por semana, seriam <strong>5.000</strong> linhas.</p>
+<p><strong>Diga o tamanho antes de rodar.</strong> Se você não sabe quantas linhas esperar, não tem como desconfiar da resposta.</p>
+<h3 id="exemplo-completo-quem-foi-a-teresina">Exemplo completo: quem foi a Teresina?</h3>
+<p>O voo 10 vai ao Rio, mas no dia 3 ele fez outra rota, para Teresina.</p>
+<p><strong>1. A versão que parece certa:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT DISTINCT p.id, p.nome FROM passageiro p
+JOIN reserva r ON r.passageiro = p.id
+JOIN voo v ON v.numero = r.numero
+JOIN rota t ON t.id = v.rota
+WHERE t.destino = 'THE' ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | Ana Lima
+2 | Beto Reis
+3 | Caio Lima
+4 | Dora Luz
+5 | Ana Lima
+6 | Eva Lima</samp></pre>
+<p>Todos os que voaram num voo 10 qualquer. O <code>DISTINCT</code> piorou as coisas: ele escondeu a repetição que denunciava o erro.</p>
+<p><strong>2. Com a chave inteira:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.id, p.nome FROM passageiro p
+JOIN reserva r ON r.passageiro = p.id
+JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora
+JOIN rota t ON t.id = v.rota
+WHERE t.destino = 'THE' ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4 | Dora Luz</samp></pre>
+<p>Só a Dora.</p>
+<blockquote><p><strong><code>DISTINCT</code> é um sinal de alerta.</strong> Se ele foi posto para &quot;tirar as repetidas&quot;, descubra antes de onde elas vieram.</p></blockquote>
+<h3 id="a-mesma-tabela-duas-vezes">A mesma tabela, duas vezes</h3>
+<p>Uma rota tem origem e destino, e os dois são aeroportos. Junte a tabela de aeroportos duas vezes, com um apelido para cada papel:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT t.id, o.cidade, d.cidade FROM rota t
+JOIN aeroporto o ON o.codigo = t.origem
+JOIN aeroporto d ON d.codigo = t.destino
+ORDER BY t.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | Juiz de Fora | Rio de Janeiro
+2 | Rio de Janeiro | Juiz de Fora
+3 | Rio de Janeiro | Lisboa
+4 | Lisboa | Rio de Janeiro
+5 | Belo Horizonte | Teresina
+6 | Rio de Janeiro | Belo Horizonte</samp></pre>
+<p>Use apelidos que digam o papel. <code>a</code> e <code>b</code> obrigam a pessoa a decorar.</p>
+<p><strong>Uma tabela com ela mesma.</strong> O responsável por um passageiro também é um passageiro. Com <code>LEFT JOIN</code>, quem não tem responsável continua na lista:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, r.nome FROM passageiro p LEFT JOIN passageiro r ON r.id = p.responsavel ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana Lima | NULL
+Beto Reis | NULL
+Caio Lima | Ana Lima
+Dora Luz | NULL
+Ana Lima | NULL
+Eva Lima | Ana Lima
+Fábio Nunes | NULL</samp></pre>
+<p><strong>Ida e volta.</strong> Quais rotas têm a volta? A rota 1 combina com a 2, e a 2 com a 1. Sem cuidado, cada par sai duas vezes. <code>ida.id &lt; volta.id</code> fica com um:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT ida.id, volta.id FROM rota ida JOIN rota volta ON volta.origem = ida.destino AND volta.destino = ida.origem
+WHERE ida.id &lt; volta.id ORDER BY ida.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 2
+3 | 4</samp></pre>
+<h3 id="agrupar-pela-pessoa-e-nao-pelo-nome">Agrupar pela pessoa, e não pelo nome</h3>
+<p>Há duas pessoas chamadas Ana Lima. Agrupando pelo nome, elas viram uma:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, COUNT(*) FROM passageiro p JOIN reserva r ON r.passageiro = p.id GROUP BY p.nome ORDER BY p.nome;
+SELECT p.id, p.nome, COUNT(*) FROM passageiro p JOIN reserva r ON r.passageiro = p.id GROUP BY p.id, p.nome ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana Lima | 4
+Beto Reis | 3
+Caio Lima | 1
+Dora Luz | 1
+Eva Lima | 1
+1 | Ana Lima | 2
+2 | Beto Reis | 3
+3 | Caio Lima | 1
+4 | Dora Luz | 1
+5 | Ana Lima | 2
+6 | Eva Lima | 1</samp></pre>
+<p>As cinco primeiras linhas são da consulta pelo nome: &quot;Ana Lima, 4&quot;. Não existe ninguém com 4 viagens. No banco da aula, 14 nomes se repetem, e vários exercícios agrupavam pelo nome.</p>
+<h3 id="somar-depois-de-juntar">Somar depois de juntar</h3>
+<p>Quantos lugares tem cada voo do dia 1º, e quantos foram reservados? <code>lugares</code> é do avião. Depois da junção, ele se repete em cada reserva:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT v.numero, v.hora, SUM(a.lugares) AS errado, MAX(a.lugares) AS lugares, COUNT(r.passageiro) AS reservas
+FROM voo v JOIN aeronave a ON a.prefixo = v.aeronave
+LEFT JOIN reserva r ON r.numero = v.numero AND r.dia = v.dia AND r.hora = v.hora
+WHERE v.dia = '2026-03-01' GROUP BY v.numero, v.dia, v.hora ORDER BY v.numero, v.hora;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>10 | 08:00 | 12 | 4 | 3
+10 | 18:00 | 100 | 100 | 1
+20 | 10:00 | 4 | 4 | 1</samp></pre>
+<p>O avião das 8h tem 4 lugares, e a soma disse 12: três reservas vezes 4. <strong>Some só colunas da tabela que tem uma linha por item.</strong></p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva a pergunta e diga <strong>uma linha por quê</strong>: por passageiro? por reserva?</li>
+<li>Comece pela tabela que já tem esse tamanho e conte.</li>
+<li>Junte uma tabela por vez, pela chave inteira, e conte de novo.</li>
+<li>O número só pode crescer se você souber explicar.</li>
+<li>Agrupe pelo identificador. O nome vai junto só para mostrar.</li>
+</ol>
+<h3 id="o-banco-inteiro-para-copiar">O banco inteiro, para copiar</h3>
+<p>A companhia é inventada. Rode este bloco uma vez, num banco vazio do SQLite, e as consultas dos capítulos 2, 3 e 4 respondem como aqui.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>-- Uma companhia aérea inventada, pequena o bastante para conferir na mão.
+CREATE TABLE aeroporto (codigo TEXT PRIMARY KEY, cidade TEXT NOT NULL, uf TEXT); -- uf vazia: fica fora do Brasil
+CREATE TABLE companhia (codigo TEXT PRIMARY KEY, nome TEXT NOT NULL);
+CREATE TABLE aeronave (prefixo TEXT PRIMARY KEY, companhia TEXT NOT NULL REFERENCES companhia (codigo), lugares INTEGER NOT NULL CHECK (lugares &gt; 0));
+CREATE TABLE rota (id INTEGER PRIMARY KEY, origem TEXT NOT NULL REFERENCES aeroporto (codigo), destino TEXT NOT NULL REFERENCES aeroporto (codigo), preco INTEGER, CHECK (origem &lt;&gt; destino));
+CREATE TABLE voo (
+  numero INTEGER, dia TEXT, hora TEXT,
+  rota INTEGER NOT NULL REFERENCES rota (id),
+  aeronave TEXT NOT NULL REFERENCES aeronave (prefixo),
+  PRIMARY KEY (numero, dia, hora)
+);
+CREATE TABLE passageiro (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, nascimento TEXT, responsavel INTEGER REFERENCES passageiro (id));
+CREATE TABLE reserva (
+  passageiro INTEGER REFERENCES passageiro (id), numero INTEGER, dia TEXT, hora TEXT,
+  desconto INTEGER, -- em %, e vazio quando ninguém informou
+  PRIMARY KEY (passageiro, numero, dia, hora),
+  FOREIGN KEY (numero, dia, hora) REFERENCES voo (numero, dia, hora)
+);
+INSERT INTO aeroporto VALUES ('JDF', 'Juiz de Fora', 'MG'), ('CNF', 'Belo Horizonte', 'MG'), ('GIG', 'Rio de Janeiro', 'RJ'), ('SDU', 'Rio de Janeiro', 'RJ'), ('THE', 'Teresina', 'PI'), ('LIS', 'Lisboa', NULL), ('EZE', 'Buenos Aires', NULL);
+INSERT INTO companhia VALUES ('VM', 'Voa Minas'), ('AS', 'Asa Sul'), ('NB', 'Nuvem Branca');
+INSERT INTO aeronave VALUES ('A01', 'VM', 4), ('A02', 'VM', 100), ('B01', 'AS', 180), ('C01', 'NB', 50);
+INSERT INTO rota VALUES (1, 'JDF', 'GIG', 200), (2, 'GIG', 'JDF', 220), (3, 'GIG', 'LIS', 3000), (4, 'LIS', 'GIG', NULL), (5, 'CNF', 'THE', 800), (6, 'SDU', 'CNF', 300);
+INSERT INTO voo VALUES
+  (10, '2026-03-01', '08:00', 1, 'A01'), (10, '2026-03-01', '18:00', 1, 'A02'), (10, '2026-03-02', '08:00', 1, 'A01'), (10, '2026-03-03', '08:00', 5, 'A02'),
+  (20, '2026-03-01', '10:00', 2, 'A01'), (30, '2026-03-02', '21:00', 3, 'B01'), (40, '2026-03-05', '09:00', 4, 'B01'), (50, '2026-03-04', '23:30', 6, 'A02');
+INSERT INTO passageiro VALUES (1, 'Ana Lima', '1990-05-10', NULL), (2, 'Beto Reis', '1976-08-20', NULL), (3, 'Caio Lima', '2014-03-03', 1), (4, 'Dora Luz', '1976-12-01', NULL), (5, 'Ana Lima', '2001-01-15', NULL), (6, 'Eva Lima', '2017-07-07', 1), (7, 'Fábio Nunes', '1958-02-28', NULL);
+INSERT INTO reserva VALUES
+  (1, 10, '2026-03-01', '08:00', 0), (3, 10, '2026-03-01', '08:00', 50), (6, 10, '2026-03-01', '08:00', 50), (2, 10, '2026-03-01', '18:00', NULL),
+  (5, 10, '2026-03-02', '08:00', 10), (4, 10, '2026-03-03', '08:00', 0), (5, 20, '2026-03-01', '10:00', 0),
+  (1, 30, '2026-03-02', '21:00', 10), (2, 30, '2026-03-02', '21:00', NULL), (2, 40, '2026-03-05', '09:00', 20);</code></pre></div>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pegue uma consulta sua com <code>DISTINCT</code>. Tire a palavra, conte as linhas e explique de onde vieram as repetidas.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo</a>.</p>
+<h3 id="exercicios-quantas-linhas-eu-espero">Quantas linhas eu espero</h3>
+<h4 id="exercicios-1-diga-o-tamanho">1. Diga o tamanho</h4>
+<p><strong>Enunciado.</strong> São 8 voos, e cada um tem uma rota e uma aeronave. Quantas linhas dá juntar as três tabelas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> <strong>8</strong>. Cada voo tem uma só rota e uma só aeronave, e nada se multiplica.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM voo v JOIN rota t ON t.id = v.rota JOIN aeronave a ON a.prefixo = v.aeronave;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>8</samp></pre>
+</div></details>
+<h4 id="exercicios-2-companhias-paradas">2. Companhias paradas</h4>
+<p><strong>Enunciado.</strong> Quais companhias da nossa tabela não têm nenhum voo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Fique com as companhias para as quais não existe avião com voo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome FROM companhia c WHERE NOT EXISTS (
+  SELECT 1 FROM aeronave a JOIN voo v ON v.aeronave = a.prefixo WHERE a.companhia = c.codigo);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Nuvem Branca</samp></pre>
+</div></details>
+<h4 id="exercicios-3-uma-linha-por-cidade">3. Uma linha por cidade</h4>
+<p><strong>Enunciado.</strong> Quantos voos chegam a cada cidade? O Rio tem dois aeroportos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Agrupe pela cidade, e não pelo código. Aqui, agrupar pelo nome está certo, porque a pergunta é sobre a cidade. Em geral, junte o estado: há cidades com o mesmo nome.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT d.cidade, COUNT(*) FROM voo v JOIN rota t ON t.id = v.rota JOIN aeroporto d ON d.codigo = t.destino
+GROUP BY d.cidade, d.uf ORDER BY d.cidade;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Belo Horizonte | 1
+Juiz de Fora | 1
+Lisboa | 1
+Rio de Janeiro | 4
+Teresina | 1</samp></pre>
+</div></details>
+<h3 id="exercicios-quem-ficou-de-fora">Quem ficou de fora</h3>
+<h4 id="exercicios-4-quem-nao-viajou">4. Quem não viajou?</h4>
+<p><strong>Enunciado.</strong> Liste os passageiros da nossa tabela que não têm reserva.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com <code>LEFT JOIN</code>, quem não achou par sai com o lado da reserva vazio:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome FROM passageiro p LEFT JOIN reserva r ON r.passageiro = p.id WHERE r.passageiro IS NULL;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Fábio Nunes</samp></pre>
+</div></details>
+<h4 id="exercicios-5-o-filtro-no-lugar-errado">5. O filtro no lugar errado</h4>
+<p><strong>Enunciado.</strong> Você quer todas as companhias e o número de aviões com mais de 90 lugares. Com <code>WHERE a.lugares &gt; 90</code>, a Nuvem Branca some. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O <code>WHERE</code> corta depois da junção, e a linha dela não passa. Ponha a condição no <code>ON</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, COUNT(a.prefixo) FROM companhia c LEFT JOIN aeronave a ON a.companhia = c.codigo AND a.lugares &gt; 90
+GROUP BY c.codigo, c.nome ORDER BY c.nome;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Asa Sul | 1
+Nuvem Branca | 0
+Voa Minas | 1</samp></pre>
+</div></details>
+<h3 id="exercicios-a-tabela-com-ela-mesma">A tabela com ela mesma</h3>
+<h4 id="exercicios-6-viajaram-juntos">6. Viajaram juntos</h4>
+<p><strong>Enunciado.</strong> Liste os pares de passageiros do mesmo voo, sem repetir.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Junte a reserva com ela mesma, pela chave inteira do voo, e use <code>&lt;</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, q.nome, a.dia, a.hora FROM reserva a
+JOIN reserva b ON b.numero = a.numero AND b.dia = a.dia AND b.hora = a.hora AND a.passageiro &lt; b.passageiro
+JOIN passageiro p ON p.id = a.passageiro JOIN passageiro q ON q.id = b.passageiro
+ORDER BY a.dia, a.hora, a.passageiro, b.passageiro;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana Lima | Caio Lima | 2026-03-01 | 08:00
+Ana Lima | Eva Lima | 2026-03-01 | 08:00
+Caio Lima | Eva Lima | 2026-03-01 | 08:00
+Ana Lima | Beto Reis | 2026-03-02 | 21:00</samp></pre>
+</div></details>
+<h4 id="exercicios-7-quantos-pares">7. Quantos pares?</h4>
+<p><strong>Enunciado.</strong> Um voo tem 20 passageiros. Quantas linhas a consulta anterior devolve para ele? E sem o <code>&lt;</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Com <code>&lt;</code>: 20 × 19 ÷ 2 = <strong>190</strong>. Sem ele: 20 × 20 = 400, contando cada pessoa com ela mesma.</p>
+</div></details>
+<h3 id="exercicios-desconfiar-do-relatorio">Desconfiar do relatório</h3>
+<h4 id="exercicios-8-a-resposta-desconfiada">8. A resposta desconfiada</h4>
+<p><strong>Enunciado.</strong> Um relatório diz que a companhia transportou 5.000 pessoas na semana, e há 1.000 reservas. O que você olha primeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A condição de cada junção, comparada com a chave da tabela. Falta uma coluna em alguma.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-cidade-que-sumiu-do-relatorio">1. A cidade que sumiu do relatório</h3>
+<p>O manual do PostgreSQL tem um exemplo curto com medições do tempo e uma tabela de cidades. A cidade de Hayward tem medição, mas não está na tabela de cidades. Com <code>JOIN</code>, ela some do resultado, sem erro. Com <code>LEFT OUTER JOIN</code>, ela volta, com o lado das cidades vazio.</p>
+<p>Num relatório seu, o teste é o mesmo deste capítulo: conte antes e depois. Se o número <strong>caiu</strong>, há linhas sem par, e o <code>LEFT JOIN</code> mostra quais são. Se <strong>subiu</strong>, falta uma parte da chave.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/tutorial-join.html" target="_blank" rel="noopener noreferrer">PostgreSQL, junção de tabelas, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-pedido-que-vale-o-dobro">2. O pedido que vale o dobro</h3>
+<p><strong>Exemplo nosso.</strong> Um pedido de R$ 300 tem 3 itens e foi pago em 2 vezes. Quem junta pedido, itens e pagamentos na mesma consulta recebe 3 × 2 = 6 linhas. Somando os pagamentos, que são 2 de R$ 150, o total dá R$ 900.</p>
+<p>Nenhuma das chaves está errada. O problema é juntar duas listas que não têm relação entre si. Some os pagamentos numa consulta, some os itens em outra, e só então junte os dois resultados, cada um com uma linha por pedido.</p>
+<h3 id="usos-praticos-3-uma-carta-para-duas-pessoas">3. Uma carta para duas pessoas</h3>
+<p><strong>Exemplo nosso.</strong> Uma escola agrupa os responsáveis pelo nome, para mandar um boleto só a cada família. Há duas pessoas chamadas José da Silva. Uma recebe os boletos das duas famílias, e a outra não recebe nada.</p>
+<p>Agrupe pelo identificador e mostre o nome ao lado. Em toda tela que lista pessoas, ponha algo que as diferencie, como a turma do aluno.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016 e 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/banco-de-dados-if/a-chave-que-deixou-81-voos-de-fora"><span>Anterior:</span> A chave que deixou 81 voos de fora</a>
+          <a class="passar__depois" href="/disciplinas/banco-de-dados-if/contas-vazios-e-datas"><span>Próximo:</span> Contas, vazios e datas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Funções | Algoritmos | learnTECH</title>
+    <meta name="description" content="Dividir o programa em partes com nome, que recebem valores, trabalham e devolvem uma resposta." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/funcoes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Funções | Algoritmos | learnTECH" />
+    <meta property="og:description" content="Dividir o programa em partes com nome, que recebem valores, trabalham e devolvem uma resposta." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/funcoes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos">Algoritmos</a></li>
+            <li><span aria-current="page">Funções</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos: capítulo 2 de 7</p>
+        <h1>Funções</h1>
+        <p class="faixa__resumo">Dividir o programa em partes com nome, que recebem valores, trabalham e devolvem uma resposta.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>11 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/funcoes">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-dividir">Por que dividir</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-partes-de-uma-funcao">As partes de uma função</a></li>
+                  <li class="guia-sumario__n3"><a href="#chamar">Chamar</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-return">O return</a></li>
+                  <li class="guia-sumario__n3"><a href="#funcoes-que-nao-devolvem-nada">Funções que não devolvem nada</a></li>
+                  <li class="guia-sumario__n3"><a href="#cada-funcao-com-as-suas-variaveis">Cada função com as suas variáveis</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-parametro-e-uma-copia">O parâmetro é uma cópia</a></li>
+                  <li class="guia-sumario__n3"><a href="#onde-escrever">Onde escrever</a></li>
+                  <li class="guia-sumario__n3"><a href="#como-criar-uma-funcao">Como criar uma função</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-de-nome-as-partes">1. Dê nome às partes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-escreva-so-a-primeira-linha">2. Escreva só a primeira linha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ache-os-tres-erros">3. Ache os três erros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-o-teste-de-mesa">Fazer o teste de mesa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-nomes-trocados">4. Nomes trocados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-que-muda">5. O que muda?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escrever">Escrever</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-preco-com-desconto">6. Preço com desconto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantos-minutos">7. Quantos minutos?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-funcao-dentro-da-outra">8. Uma função dentro da outra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-tinta-para-a-parede">9. Tinta para a parede</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-o-recibo">10. O recibo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pensar">Pensar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-vale-a-pena-separar">11. Vale a pena separar?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-usar-um-banco-de-dados-sem-saber-como-ele-e-feito">1. Usar um banco de dados sem saber como ele é feito</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-criar-a-sua-funcao-na-planilha">2. Criar a sua função na planilha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-funcao-pequena-de-que-muita-gente-dependia">3. A função pequena de que muita gente dependia</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Este capítulo usa só o que o <a href="/disciplinas/algoritmos/dados-entrada-e-saida">capítulo 1</a> ensinou.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma função é um pedaço do programa com nome, que faz uma tarefa.</li>
+<li>Quem chama entrega valores e espera; a função trabalha e pode devolver uma resposta.</li>
+<li>Cada função tem as próprias variáveis, que somem quando ela termina.</li>
+<li>O que a função recebe é uma cópia: mudar a cópia não muda o original.</li>
+</ul>
+<h3 id="por-que-dividir">Por que dividir</h3>
+<p>Você já usou funções prontas: <code>printf</code> e <code>scanf</code>. Não foi preciso saber como elas são feitas, só o que pedir. Agora você vai criar as suas.</p>
+<p>Três motivos:</p>
+<ul>
+<li><strong>Escrever uma vez.</strong> O cálculo do desconto fica num lugar só. Se a regra mudar, você conserta num lugar só.</li>
+<li><strong>Ler melhor.</strong> <code>comDesconto(80, 10)</code> diz o que faz. A conta solta não diz.</li>
+<li><strong>Testar em partes.</strong> Dá para conferir uma função sozinha antes de usá-la.</li>
+</ul>
+<h3 id="as-partes-de-uma-funcao">As partes de uma função</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>double comDesconto(double preco, double porcento) {
+    return preco - preco * porcento / 100;
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: As partes de uma função: Parte, Nome, O que diz" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Nome</th><th scope="col">O que diz</th></tr></thead>
+<tbody>
+<tr><td><code>double</code> no começo</td><td>tipo de retorno</td><td>a resposta tem parte decimal</td></tr>
+<tr><td><code>comDesconto</code></td><td>nome</td><td>como ela será chamada</td></tr>
+<tr><td><code>double preco, double porcento</code></td><td>parâmetros</td><td>o que ela precisa receber</td></tr>
+<tr><td>o que está entre <code>{</code> e <code>}</code></td><td>corpo</td><td>o que ela faz</td></tr>
+<tr><td><code><span class="guia-inteiro">return …;</span></code></td><td>retorno</td><td>entrega a resposta e termina</td></tr>
+</tbody></table></div>
+<p>Cada parâmetro tem o próprio tipo. Escrever <code>double preco, porcento</code> é erro.</p>
+<p>Escrever a função não a executa. Ela só roda quando alguém <strong>chama</strong>.</p>
+<h3 id="chamar">Chamar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>double final = comDesconto(80, 10);</code></pre></div>
+<p>Os valores entregues, 80 e 10, são os <strong>argumentos</strong>. Eles entram nos parâmetros <strong>pela ordem</strong>: o primeiro em <code>preco</code>, o segundo em <code>porcento</code>.</p>
+<p>O que acontece:</p>
+<ol>
+<li>O <code>main</code> para nessa linha e espera.</li>
+<li><code>preco</code> nasce com 80, e <code>porcento</code>, com 10.</li>
+<li>A função calcula e devolve 72.</li>
+<li>O <code>main</code> continua: o 72 entra no lugar da chamada e vai para <code>final</code>.</li>
+</ol>
+<p>Um argumento pode ser um número, uma variável, uma conta ou até outra chamada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>comDesconto(preco, 5 + 5)
+comDesconto(comDesconto(100, 10), 10)</code></pre></div>
+<p>Na segunda linha, a chamada de dentro roda primeiro. Dela sai 90, e de fora sai 81. Dois descontos de 10% não são um de 20%.</p>
+<h4 id="guarde-a-resposta">Guarde a resposta</h4>
+<p>Uma chamada sozinha na linha joga a resposta fora:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>comDesconto(80, 10);            // calcula 72, e ninguém guarda</code></pre></div>
+<p>O programa compila e parece certo. Para usar a resposta, guarde numa variável, mostre na tela ou ponha numa conta.</p>
+<h3 id="o-return">O <code>return</code></h3>
+<ul>
+<li><strong>Devolve um valor só.</strong></li>
+<li><strong>Termina a função na hora.</strong> Uma linha escrita logo depois dele não roda.</li>
+<li>O valor é convertido para o tipo de retorno. Se a função é <code>int</code> e a conta dá 7.5, volta 7.</li>
+</ul>
+<p>Esquecer o <code>return</code> numa função que promete um valor é erro, e o resultado de quem usar essa resposta pode ser qualquer um. O compilador costuma avisar.</p>
+<h3 id="funcoes-que-nao-devolvem-nada">Funções que não devolvem nada</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>void mostrarLinha(int quantos, double preco) {
+    printf(&quot;%d x %.2f\n&quot;, quantos, preco);
+}</code></pre></div>
+<p>A palavra <code>void</code> quer dizer &quot;vazio&quot;. Essa função <strong>faz</strong> algo, mostrar, mas não tem resposta. Ela termina na chave que fecha, e é chamada sozinha:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>mostrarLinha(2, 4.50);</code></pre></div>
+<p>Tentar guardar a resposta dela é erro, porque não há resposta.</p>
+<p><strong>Mostrar não é devolver.</strong> O <code>printf</code> escreve para a pessoa ler. O <code>return</code> entrega para o programa usar. Uma função que só mostra o resultado não serve para uma conta seguinte. Na dúvida, devolva, e deixe quem chamou decidir se mostra.</p>
+<p>Uma função sem parâmetros leva <code>void</code> entre os parênteses, como o <code>main</code>: <code>int main(void)</code>. Na chamada, os parênteses ficam vazios: <code>saudar()</code>.</p>
+<h3 id="cada-funcao-com-as-suas-variaveis">Cada função com as suas variáveis</h3>
+<p>O lugar em que um nome vale é o seu <strong>escopo</strong>. Uma variável criada numa função, ou recebida como parâmetro, é <strong>local</strong>: só existe ali, e só enquanto a função roda.</p>
+<p>Isso explica três coisas:</p>
+<ul>
+<li>uma função não enxerga as variáveis de outra;</li>
+<li>o mesmo nome em duas funções são <strong>duas caixas</strong>;</li>
+<li>na chamada seguinte, as caixas são novas, e não lembram dos valores antigos.</li>
+</ul>
+<h3 id="o-parametro-e-uma-copia">O parâmetro é uma cópia</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int dobro(int n) {
+    n = 2 * n;
+    return n;
+}</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a = 5;
+int b = dobro(a);</code></pre></div>
+<p>O teste de mesa ganha um grupo de colunas para cada função:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O parâmetro é uma cópia: linha, main: a, main: b, dobro: n" tabindex="0"><table>
+<thead><tr><th scope="col">linha</th><th scope="col">main: a</th><th scope="col">main: b</th><th scope="col">dobro: n</th></tr></thead>
+<tbody>
+<tr><td><code>int a = 5;</code></td><td>5</td><td>–</td><td>–</td></tr>
+<tr><td><code>int b = dobro(a);</code> (chama)</td><td>5</td><td>–</td><td>–</td></tr>
+<tr><td><code>int dobro(int n)</code></td><td>5</td><td>–</td><td>5</td></tr>
+<tr><td><code>n = 2 * n;</code></td><td>5</td><td>–</td><td>10</td></tr>
+<tr><td><code><span class="guia-inteiro">return n;</span></code></td><td>5</td><td>–</td><td>10</td></tr>
+<tr><td><code>int b = dobro(a);</code> (volta)</td><td>5</td><td>10</td><td>–</td></tr>
+</tbody></table></div>
+<p>O <code>n</code> virou 10, e o <code>a</code> continuou 5. Isso se chama <strong>passagem por valor</strong>: vai o valor, e não a caixa.</p>
+<p>Para mudar o <code>a</code>, use a resposta: <code>a = dobro(a);</code>.</p>
+<p>E o <code>scanf</code>, que muda a variável? Ele recebe <code>&amp;idade</code>, que diz <strong>onde</strong> a caixa está. Criar funções assim é possível, mas fica fora deste capítulo.</p>
+<h3 id="onde-escrever">Onde escrever</h3>
+<p>O compilador lê de cima para baixo. Ao chegar numa chamada, ele já precisa conhecer a função. Há dois jeitos.</p>
+<p><strong>1. A função inteira antes do <code>main</code>.</strong> É o mais simples para programas curtos.</p>
+<p><strong>2. Só a declaração antes, e o corpo depois:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double area(double largura, double altura);   // declaração, com ;
+
+int main(void) {
+    printf(&quot;%.1f\n&quot;, area(4, 2.5));
+    return 0;
+}
+
+double area(double largura, double altura) {  // corpo, sem ;
+    return largura * altura;
+}</code></pre></div>
+<p>A <strong>declaração</strong>, também chamada de protótipo, é a primeira linha da função com ponto e vírgula. Ela basta para o compilador conferir quantos valores a chamada entrega e de que tipo.</p>
+<p>Em qualquer dos jeitos, o programa começa no <code>main</code>, e não na primeira linha do arquivo.</p>
+<h3 id="como-criar-uma-funcao">Como criar uma função</h3>
+<p>Responda antes de escrever:</p>
+<ol>
+<li><strong>Qual é a tarefa?</strong> Se a resposta tem &quot;e&quot;, talvez sejam duas funções.</li>
+<li><strong>O que ela precisa receber?</strong> São os parâmetros.</li>
+<li><strong>O que ela devolve?</strong> É o tipo de retorno. Se nada, <code>void</code>.</li>
+<li><strong>Que exemplo eu sei de cabeça?</strong> Com 80 e 10, tem de sair 72. Esse é o seu teste.</li>
+</ol>
+<p>Um bom nome já responde à primeira pergunta: <code>comDesconto</code> ajuda, e <code>calc2</code> não.</p>
+<p>A <a href="/laboratorio/funcoes">demonstração</a> mostra as chamadas linha a linha.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre parâmetro e argumento?</li>
+<li><code>void f(int n)</code> faz <code>n = 0;</code>. Depois de <code>int a = 3; f(a);</code>, quanto vale <code>a</code>?</li>
+<li>Por que <code>printf</code> dentro da função não substitui o <code>return</code>?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O parâmetro é a variável escrita na função. O argumento é o valor entregue na chamada.</li>
+<li>3: a função zerou a cópia.</li>
+<li>Porque ele só mostra na tela. O resto do programa não recebe o valor.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>copia.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-de-nome-as-partes">1. Dê nome às partes</h4>
+<p><strong>Enunciado.</strong> Em <code>int minutos(int episodios, int duracao)</code>, diga o nome da função, os parâmetros e o tipo de retorno. O que são o 8 e o 45 em <code>minutos(8, 45)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> O nome é <code>minutos</code>. Os parâmetros são <code>episodios</code> e <code>duracao</code>, os dois <code>int</code>. O tipo de retorno é o primeiro <code>int</code>. O 8 e o 45 são os argumentos.</p>
+</div></details>
+<h4 id="exercicios-2-escreva-so-a-primeira-linha">2. Escreva só a primeira linha</h4>
+<p><strong>Enunciado.</strong> Escreva a declaração de funções para: a) o preço de uma corrida, dados os quilômetros e o preço de cada um; b) mostrar uma linha de traços; c) quantas caixas cheias dá para montar, dados os ovos e quantos cabem por caixa.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double precoCorrida(double km, double porKm);
+void mostrarTracos(void);
+int caixasCheias(int ovos, int porCaixa);</code></pre></div>
+<p>Os nomes podem ser outros. O que importa é o que entra e o que sai.</p>
+</div></details>
+<h4 id="exercicios-3-ache-os-tres-erros">3. Ache os três erros</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int triplo(int n);
+{
+    int r = 3 * n;
+}
+
+int main(void) {
+    int x = triplo(4, 5);
+    return 0;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>Há um <code>;</code> depois de <code>int triplo(int n)</code>, na linha que abre o corpo.</li>
+<li>Falta <code>return r;</code>. A função promete um <code>int</code> e não entrega. O compilador costuma só avisar, e a resposta pode ser qualquer valor.</li>
+<li>A chamada entrega dois valores, e a função pede um.</li>
+</ol>
+</div></details>
+<h3 id="exercicios-fazer-o-teste-de-mesa">Fazer o teste de mesa</h3>
+<h4 id="exercicios-4-nomes-trocados">4. Nomes trocados</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int soma(int a, int b) {          // 1
+    a = a + b;                    // 2
+    return a;                     // 3
+}                                 // 4
+int main(void) {                  // 5
+    int a = 1;                    // 6
+    int b = 4;                    // 7
+    int c = soma(b, a);           // 8
+    printf(&quot;%d\n&quot;, a + c);        // 9
+    return 0;                     // 10
+}                                 // 11</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Vale a ordem, e não o nome. O <code>a</code> de <code>soma</code> recebe o valor de <code>b</code>, que é 4.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Nomes trocados: linha, main: a, main: b, main: c, soma: a, soma: b" tabindex="0"><table>
+<thead><tr><th scope="col">linha</th><th scope="col">main: a</th><th scope="col">main: b</th><th scope="col">main: c</th><th scope="col">soma: a</th><th scope="col">soma: b</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>1</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>7</td><td>1</td><td>4</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>8, chama</td><td>1</td><td>4</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>1</td><td>1</td><td>4</td><td>–</td><td>4</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>4</td><td>–</td><td>5</td><td>1</td></tr>
+<tr><td>3</td><td>1</td><td>4</td><td>–</td><td>5</td><td>1</td></tr>
+<tr><td>8, volta</td><td>1</td><td>4</td><td>5</td><td>–</td><td>–</td></tr>
+<tr><td>9</td><td>1</td><td>4</td><td>5</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 6. O <code>a</code> de <code>main</code> continua 1, e 1 + 5 é 6.</p>
+</div></details>
+<h4 id="exercicios-5-o-que-muda">5. O que muda?</h4>
+<p><strong>Enunciado.</strong> A função <code>dobro</code> do programa <code>copia.c</code> muda o próprio parâmetro. Com <code>int a = 5;</code>, quanto vale <code>a</code> depois de cada linha, começando sempre do 5?</p>
+<ul>
+<li>a) <code>dobro(a);</code></li>
+<li>b) <code>int b = dobro(a);</code></li>
+<li>c) <code>a = dobro(a);</code></li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong> a) 5, e o 10 se perde. b) 5, e <code>b</code> vale 10. c) 10, porque o <code>main</code> guardou a resposta em <code>a</code>.</p>
+</div></details>
+<h3 id="exercicios-escrever">Escrever</h3>
+<h4 id="exercicios-6-preco-com-desconto">6. Preço com desconto</h4>
+<p><strong>Enunciado.</strong> Escreva uma função que recebe o preço e o desconto em porcentagem e devolve o preço final.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Recebe:</strong> dois <code>double</code>.</li>
+<li><strong>Devolve:</strong> um <code>double</code>.</li>
+<li><strong>Exemplo:</strong> 80 com 10% dá 72.</li>
+<li><strong>Conta:</strong> o desconto é <code>preco * porcento / 100</code>. Tire do preço.</li>
+</ol>
+<p><strong>Resposta:</strong> programa <code>desconto.c</code>. Teste também os extremos: com 0%, o preço não muda; com 100%, dá 0.</p>
+</div></details>
+<h4 id="exercicios-7-quantos-minutos">7. Quantos minutos?</h4>
+<p><strong>Enunciado.</strong> Uma série tem 8 episódios de 45 minutos. Outra tem 3 de 20. Quantos minutos dão as duas? Use uma função só.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int minutos(int episodios, int duracao) {
+    return episodios * duracao;
+}</code></pre></div>
+<p>A função é chamada duas vezes na mesma conta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int total = minutos(8, 45) + minutos(3, 20);</code></pre></div>
+<p><strong>Resposta:</strong> 360 + 60 = <strong>420</strong>. A solução está só aqui no texto.</p>
+</div></details>
+<h4 id="exercicios-8-uma-funcao-dentro-da-outra">8. Uma função dentro da outra</h4>
+<p><strong>Enunciado.</strong> Com <code>int quadrado(int n)</code>, que devolve <code>n * n</code>, quanto dá <code>quadrado(3) + quadrado(4)</code>? E <code>quadrado(quadrado(2))</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>A primeira soma duas respostas: 9 + 16 = <strong>25</strong>.</li>
+<li>Na segunda, a chamada de dentro roda antes e devolve 4. A de fora recebe 4 e devolve <strong>16</strong>.</li>
+</ul>
+<p>A solução está só aqui no texto.</p>
+</div></details>
+<h4 id="exercicios-9-tinta-para-a-parede">9. Tinta para a parede</h4>
+<p><strong>Enunciado.</strong> Um litro cobre 10 metros quadrados. Leia a largura e a altura da parede e mostre a área e os litros. Separe em funções.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> São duas tarefas: <code>area</code> e <code>litros</code>. Como <code>litros</code> precisa da área, ela chama <code>area</code> em vez de repetir a conta. O rendimento é um parâmetro, porque muda de tinta para tinta.</p>
+<p><strong>Confira:</strong> 4 por 2,5 metros são 10 metros quadrados, ou 1 litro.</p>
+<p><strong>Resposta:</strong> programa <code>tinta.c</code>. Ele declara as funções antes do <code>main</code> e escreve os corpos depois.</p>
+</div></details>
+<h4 id="exercicios-10-o-recibo">10. O recibo</h4>
+<p><strong>Enunciado.</strong> Mostre a quantidade, o preço e o subtotal de dois produtos, e depois o total.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> <code>subtotal</code> <strong>devolve</strong> um número, e <code>mostrarLinha</code> só <strong>mostra</strong>. O total precisa somar dois subtotais. Se <code>subtotal</code> apenas mostrasse o valor, não haveria o que somar.</p>
+<p><strong>Resposta:</strong> programa <code>recibo.c</code>. Com 2 cafés e 3 pães, o total é 9.00 + 3.75 = 12.75.</p>
+</div></details>
+<h3 id="exercicios-pensar">Pensar</h3>
+<h4 id="exercicios-11-vale-a-pena-separar">11. Vale a pena separar?</h4>
+<p><strong>Enunciado.</strong> Para cada caso, diga se você criaria uma função: a) uma conta usada em três lugares; b) uma conta usada uma vez, mas difícil de entender; c) <code>int somaUm(int n)</code>, que devolve <code>n + 1</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> Sim. Escrever três vezes é ter três lugares para errar.</li>
+<li><strong>b)</strong> Sim. O nome explica a conta, e dá para testá-la sozinha.</li>
+<li><strong>c)</strong> Quase nunca. <code>n + 1</code> já é claro, e o leitor teria de ir ver o que a função faz.</li>
+</ul>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-usar-um-banco-de-dados-sem-saber-como-ele-e-feito">1. Usar um banco de dados sem saber como ele é feito</h3>
+<p>O SQLite guarda dados num arquivo, e quem programa em C fala com ele chamando funções.</p>
+<p>São mais de 225 no total. O próprio guia acalma quem está começando: a maioria pode ser ignorada no início, e o essencial são dois objetos e oito funções.</p>
+<p>É o que você já faz com <code>printf</code>. Basta conhecer o nome, o que entregar e o que volta. O corpo fica por conta de quem escreveu.</p>
+<p><strong>Fonte:</strong> <a href="https://sqlite.org/cintro.html" target="_blank" rel="noopener noreferrer">SQLite, introdução à interface C<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-criar-a-sua-funcao-na-planilha">2. Criar a sua função na planilha</h3>
+<p>O Planilhas Google permite criar <strong>funções nomeadas</strong>. Você escolhe o nome, diz quais valores ela recebe e escreve a fórmula. Depois, usa como as que já vêm prontas, e pode levá-la para outras planilhas.</p>
+<p>As partes são as deste capítulo: nome, parâmetros e corpo. O <code>comDesconto</code> do nosso programa caberia ali, e a fórmula deixaria de ser copiada de célula em célula.</p>
+<p>O exemplo do desconto é nosso, e não da página.</p>
+<p><strong>Fonte:</strong> <a href="https://support.google.com/docs/answer/12504534" target="_blank" rel="noopener noreferrer">Google, funções nomeadas<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-funcao-pequena-de-que-muita-gente-dependia">3. A função pequena de que muita gente dependia</h3>
+<p>Em 22 de março de 2016, um pacote chamado <code>left-pad</code> foi retirado do npm, o lugar de onde programas em JavaScript baixam peças prontas. Ele fazia uma tarefa simples: completar um texto à esquerda até chegar a um tamanho.</p>
+<p>Milhares de projetos dependiam dele, muitos sem saber, porque usavam uma peça que usava outra. As instalações falharam por cerca de duas horas e meia.</p>
+<p>Reaproveitar uma função poupa trabalho, e também cria uma dependência. É a cena &quot;Uma função chama outra&quot; em tamanho grande: se a de dentro some, a de fora para.</p>
+<p><strong>Fonte:</strong> <a href="https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm.html" target="_blank" rel="noopener noreferrer">npm, kik, left-pad e npm<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos/dados-entrada-e-saida"><span>Anterior:</span> Dados, entrada e saída</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos/decidir-e-repetir"><span>Próximo:</span> Decidir e repetir</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

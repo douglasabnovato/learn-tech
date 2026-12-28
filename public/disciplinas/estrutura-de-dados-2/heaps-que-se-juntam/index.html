@@ -1,0 +1,419 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heaps que se juntam | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Unir duas filas de prioridade depressa, com o heap esquerdista e o binomial." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/heaps-que-se-juntam" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Heaps que se juntam | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Unir duas filas de prioridade depressa, com o heap esquerdista e o binomial." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/heaps-que-se-juntam" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Heaps que se juntam</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 4 de 10</p>
+        <h1>Heaps que se juntam</h1>
+        <p class="faixa__resumo">Unir duas filas de prioridade depressa, com o heap esquerdista e o binomial.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/heaps-que-se-juntam">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#heap-esquerdista">Heap esquerdista</a></li>
+                  <li class="guia-sumario__n3"><a href="#heap-binomial">Heap binomial</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparar">Comparar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-heap-esquerdista">Heap esquerdista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-calcular-o-dist">1. Calcular o dist</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-consertar">2. Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-inserir">3. Inserir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-unir">4. Unir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-remover-o-menor">5. Remover o menor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-menor-heap-possivel">6. O menor heap possível</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-heap-binomial">Heap binomial</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-que-arvores-existem">7. Que árvores existem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-inserir">8. Inserir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-remover-o-menor">9. Remover o menor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-contar-as-ligacoes">10. Contar as ligações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-achar-o-erro">11. Achar o erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher">Escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-qual-heap">12. Qual heap</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-biblioteca-boost-em-c">1. A biblioteca Boost, em C++</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-uma-biblioteca-de-ocaml-usa-o-esquerdista">2. Uma biblioteca de OCaml usa o esquerdista</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-postgresql-e-a-busca-do-mais-perto">3. O PostgreSQL e a busca do mais perto</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> o que é um heap, e como ele fica num vetor, está no <a href="/disciplinas/estrutura-de-dados-1/heaps">capítulo 9 de Estrutura de Dados I</a>. Aqui, o <strong>menor</strong> fica sempre na raiz.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Juntar dois heaps guardados em vetores obriga a refazer quase tudo.</li>
+<li>O heap <strong>esquerdista</strong> é uma árvore que pende para a esquerda. A união desce só pela direita, que é curta.</li>
+<li>O heap <strong>binomial</strong> é um conjunto de árvores com 1, 2, 4, 8… nós. A união é uma soma em binário.</li>
+<li>Nos dois, inserir e remover são casos da união.</li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>Duas filas de atendimento viram uma. Cada uma é um heap, com quem deve ser atendido primeiro na raiz. Como juntar as duas?</p>
+<p>Num vetor, a forma da árvore depende da posição de cada chave. Com 10 mil chaves em cada heap, é preciso copiar as chaves de um e arrumar o heap de novo, com milhares de comparações. Os heaps deste capítulo usam ponteiros e fazem isso com poucas.</p>
+<h3 id="heap-esquerdista">Heap esquerdista</h3>
+<h4 id="o-dist">O dist</h4>
+<p>O <strong>dist</strong> de um nó diz quantos nós há dali até o lugar livre mais perto, contando o próprio nó:</p>
+<ul>
+<li>o dist de um lugar vazio é 0;</li>
+<li>o de um nó é 1 mais o <strong>menor</strong> dist entre os dois filhos.</li>
+</ul>
+<h4 id="a-regra">A regra</h4>
+<p>Em cada nó, o dist da esquerda é maior ou igual ao da direita. Se não for, basta trocar os lados: a ordem do heap não depende de qual filho está de cada lado.</p>
+<p>A consequência é o que importa: <strong>o caminho pela direita é curto</strong>. Para ele ter <code>d</code> nós, o heap precisa ter pelo menos 2ᵈ − 1. Com um milhão de nós, são no máximo 19.</p>
+<p>A esquerda pode ser comprida, e não faz mal, porque a união não passa por ela.</p>
+<h4 id="unir">Unir</h4>
+<ol>
+<li>Se um dos heaps está vazio, a resposta é o outro.</li>
+<li>A raiz menor fica em cima.</li>
+<li>Una a <strong>direita</strong> dela com o outro heap.</li>
+<li>Na volta, se o dist da direita ficou maior, troque os lados.</li>
+<li>Acerte o dist.</li>
+</ol>
+<p>Esquecer o passo 4 é um erro fácil de não notar: o menor continua certo, mas o caminho da direita cresce, e o programa fica lento.</p>
+<h4 id="inserir-e-remover">Inserir e remover</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Inserir e remover: Operação, Como fazer" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Como fazer</th></tr></thead>
+<tbody>
+<tr><td>inserir</td><td>unir com um heap de um nó só</td></tr>
+<tr><td>ver o menor</td><td>olhar a raiz</td></tr>
+<tr><td>remover o menor</td><td>tirar a raiz e unir os dois lados</td></tr>
+</tbody></table></div>
+<h3 id="heap-binomial">Heap binomial</h3>
+<h4 id="a-arvore-binomial">A árvore binomial</h4>
+<p>As árvores têm tamanhos certos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A árvore binomial: Ordem, Nós, Filhos da raiz" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem</th><th scope="col">Nós</th><th scope="col">Filhos da raiz</th></tr></thead>
+<tbody>
+<tr><td>B0</td><td>1</td><td>nenhum</td></tr>
+<tr><td>B1</td><td>2</td><td>uma B0</td></tr>
+<tr><td>B2</td><td>4</td><td>uma B1 e uma B0</td></tr>
+<tr><td>B3</td><td>8</td><td>uma B2, uma B1 e uma B0</td></tr>
+</tbody></table></div>
+<p>Duas árvores da mesma ordem se ligam com <strong>uma</strong> comparação: a raiz maior vira filha da menor. O resultado é uma árvore da ordem seguinte.</p>
+<h4 id="o-heap">O heap</h4>
+<p>É um conjunto dessas árvores, com no máximo uma de cada ordem. O número de nós em binário diz quais existem. Com 13 nós, que são 1101 em binário, há uma B3, uma B2 e uma B0: 8 + 4 + 1.</p>
+<p>Cada árvore tem o seu menor na raiz. O menor de todos é a menor das raízes, e é preciso <strong>olhar todas</strong>. São poucas: com mil nós, no máximo 10.</p>
+<h4 id="unir-2">Unir</h4>
+<p>É a soma em binário, da menor ordem para a maior. &quot;Vai um&quot; é a árvore que passa para a ordem seguinte:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Unir: Árvores dessa ordem, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">Árvores dessa ordem</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>uma</td><td>ela fica</td></tr>
+<tr><td>duas</td><td>ligar: vai um</td></tr>
+<tr><td>três</td><td>uma fica, e as outras duas são ligadas: vai um</td></tr>
+</tbody></table></div>
+<p>As três aparecem quando os dois heaps têm uma e veio outra da ordem anterior.</p>
+<h4 id="inserir-e-remover-2">Inserir e remover</h4>
+<ul>
+<li><strong>Inserir</strong> é unir com uma B0. É como somar 1.</li>
+<li><strong>Remover o menor</strong> solta os filhos da raiz. Eles já são árvores binomiais, uma de cada ordem: formam um heap, que se une ao que sobrou.</li>
+</ul>
+<h4 id="mudar-uma-chave">Mudar uma chave</h4>
+<p>Para diminuir uma chave que já está no heap, ela sobe, trocando de lugar com o pai enquanto for menor. Para isso, cada nó precisa saber quem é o pai. O nosso código não faz essa operação.</p>
+<h3 id="comparar">Comparar</h3>
+<p>Para um heap com <code>n</code> chaves. &quot;Alguns passos&quot; quer dizer perto de log₂ n: uns 20, para um milhão.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparar: Operação, No vetor, Esquerdista, Binomial" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">No vetor</th><th scope="col">Esquerdista</th><th scope="col">Binomial</th></tr></thead>
+<tbody>
+<tr><td>ver o menor</td><td>na raiz</td><td>na raiz</td><td>olhar as raízes, alguns passos</td></tr>
+<tr><td>inserir</td><td>alguns passos</td><td>alguns passos</td><td>alguns passos, e em média uns 2</td></tr>
+<tr><td>remover o menor</td><td>alguns passos</td><td>alguns passos</td><td>alguns passos</td></tr>
+<tr><td><strong>unir dois</strong></td><td><strong>refazer, milhares de passos</strong></td><td>alguns passos</td><td>alguns passos</td></tr>
+</tbody></table></div>
+<p>Para unir dois heaps de 10 mil chaves sorteadas, contamos:</p>
+<ul>
+<li><strong>esquerdista:</strong> de 13 a 18 comparações em três sorteios;</li>
+<li><strong>binomial:</strong> 5 comparações, uma para cada algarismo 1 de 10.000 em binário.</li>
+</ul>
+<p>Se você nunca precisa unir, o heap num vetor é melhor: não usa ponteiros e ocupa menos memória.</p>
+<p>A <a href="/laboratorio/heaps-que-se-juntam">demonstração</a> mostra as duas uniões, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que trocar os lados de um nó não estraga o heap?</li>
+<li>Um heap binomial tem 6 nós. Que árvores ele tem?</li>
+<li>Por que olhar só a primeira raiz de um heap binomial é um erro?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque o heap só exige que o pai seja menor ou igual aos filhos. Não importa de que lado cada um está.</li>
+<li>6 em binário é 110: uma B2 e uma B1.</li>
+<li>Porque o menor pode estar na raiz de qualquer árvore. As raízes não ficam em ordem.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Uma árvore binária é escrita assim: a raiz e, entre parênteses, a esquerda e a direita. <code>2(7 4)</code> tem o 2 na raiz, o 7 à esquerda e o 4 à direita. Um lado vazio é <code>-</code>.</p>
+<h3 id="exercicios-heap-esquerdista">Heap esquerdista</h3>
+<h4 id="exercicios-1-calcular-o-dist">1. Calcular o dist</h4>
+<p><strong>Enunciado.</strong> Qual é o dist de cada nó de <code>1(5(9 -) 3(8 6))</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O 9, o 8 e o 6 não têm filhos: dist 1. O 5 tem um lado vazio: 1 + 0 = 1. O 3 tem dois filhos com dist 1: 1 + 1 = 2. O 1 tem o 5, com dist 1, e o 3, com dist 2: 1 + 1 = 2.</p>
+<p><strong>Resposta:</strong> 1: 2. 5: 1. 3: 2. 9, 8 e 6: 1.</p>
+</div></details>
+<h4 id="exercicios-2-consertar">2. Consertar</h4>
+<p><strong>Enunciado.</strong> A árvore do exercício 1 é esquerdista? Se não for, conserte.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Na raiz, a esquerda tem dist 1, e a direita, 2. A regra pede o contrário. Nos outros nós, ela vale.</p>
+<p><strong>Resposta:</strong> não. Basta trocar os lados da raiz: <code>1(3(8 6) 5(9 -))</code>.</p>
+</div></details>
+<h4 id="exercicios-3-inserir">3. Inserir</h4>
+<p><strong>Enunciado.</strong> Insira 5, 9, 3, 8 e 4, nessa ordem, num heap vazio.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Inserir: Chave, O que acontece, Heap" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">O que acontece</th><th scope="col">Heap</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>é a raiz</td><td><code>5</code></td></tr>
+<tr><td>9</td><td>vai para a direita do 5, e os lados trocam</td><td><code><span class="guia-inteiro">5(9 -)</span></code></td></tr>
+<tr><td>3</td><td>é menor que o 5: vira a raiz, e o resto vai para a esquerda</td><td><code>3(5(9 -) -)</code></td></tr>
+<tr><td>8</td><td>vai para a direita do 3, que estava vazia</td><td><code>3(5(9 -) 8)</code></td></tr>
+<tr><td>4</td><td>desce para a direita; é menor que o 8 e fica em cima dele</td><td><code>3(5(9 -) 4(8 -))</code></td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <code>3(5(9 -) 4(8 -))</code>.</p>
+</div></details>
+<h4 id="exercicios-4-unir">4. Unir</h4>
+<p><strong>Enunciado.</strong> Una os heaps esquerdistas <code>1(6 3)</code> e <code>2(5 8)</code>. Como fica o resultado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O 1 é menor que o 2. Falta unir o 3 com <code>2(5 8)</code>.</li>
+<li>O 2 é menor que o 3. Falta unir o 8 com o 3.</li>
+<li>O 3 é menor que o 8. A direita dele está vazia e recebe o 8. Os lados trocam: <code>3(8 -)</code>.</li>
+<li>De volta ao 2: dist 1 dos dois lados. Fica <code>2(5 3(8 -))</code>, com dist 2.</li>
+<li>De volta ao 1: dist 1 na esquerda e 2 na direita. Os lados trocam.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>1(2(5 3(8 -)) 6)</code>.</p>
+</div></details>
+<h4 id="exercicios-5-remover-o-menor">5. Remover o menor</h4>
+<p><strong>Enunciado.</strong> Remova o menor do heap do exercício 4.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O 1 sai. Falta unir <code>2(5 3(8 -))</code> com o 6.</p>
+<ol>
+<li>O 2 fica em cima. Falta unir <code>3(8 -)</code> com o 6.</li>
+<li>O 3 fica em cima, e o 6 entra no lado vazio: <code>3(8 6)</code>, com dist 2.</li>
+<li>De volta ao 2: dist 1 na esquerda e 2 na direita. Os lados trocam.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>2(3(8 6) 5)</code>.</p>
+</div></details>
+<h4 id="exercicios-6-o-menor-heap-possivel">6. O menor heap possível</h4>
+<p><strong>Enunciado.</strong> O caminho pela direita de um heap esquerdista tem 4 nós. Quantos nós ele tem, no mínimo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O dist da raiz é 4. Nenhum lugar livre está a menos de 4 nós de distância, então os 4 primeiros níveis estão completos: 1 + 2 + 4 + 8.</p>
+<p><strong>Resposta:</strong> 15 nós.</p>
+</div></details>
+<h3 id="exercicios-heap-binomial">Heap binomial</h3>
+<h4 id="exercicios-7-que-arvores-existem">7. Que árvores existem</h4>
+<p><strong>Enunciado.</strong> Que árvores tem um heap binomial com 13 nós? E com 7, 20 e 8?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Que árvores existem: Nós, Em binário, Árvores" tabindex="0"><table>
+<thead><tr><th scope="col">Nós</th><th scope="col">Em binário</th><th scope="col">Árvores</th></tr></thead>
+<tbody>
+<tr><td>13</td><td>1101</td><td>B3, B2 e B0</td></tr>
+<tr><td>7</td><td>111</td><td>B2, B1 e B0</td></tr>
+<tr><td>20</td><td>10100</td><td>B4 e B2</td></tr>
+<tr><td>8</td><td>1000</td><td>B3</td></tr>
+</tbody></table></div>
+</div></details>
+<h4 id="exercicios-8-inserir">8. Inserir</h4>
+<p><strong>Enunciado.</strong> Insira 6, 2, 9, 4 e 1 num heap binomial vazio.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Inserir: Chave, Árvores depois" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Árvores depois</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>B0 com o 6</td></tr>
+<tr><td>2</td><td>B1: 2 em cima do 6</td></tr>
+<tr><td>9</td><td>B0 com o 9, e a B1</td></tr>
+<tr><td>4</td><td>4 em cima do 9 faz outra B1. As duas B1 se ligam: B2 com o 2 na raiz</td></tr>
+<tr><td>1</td><td>B0 com o 1, e a B2</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> uma B0 com o 1 e uma B2, em que o 2 tem os filhos 4 e 6, e o 9 está embaixo do 4.</p>
+</div></details>
+<h4 id="exercicios-9-remover-o-menor">9. Remover o menor</h4>
+<p><strong>Enunciado.</strong> Um heap tem só a B2 do exercício 8, sem o 1. Remova o menor.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O 2 sai. Os filhos são o 6, que é uma B0, e o 4 com o 9 embaixo, que é uma B1. Não sobrou outra árvore para unir.</p>
+<p><strong>Resposta:</strong> uma B0 com o 6 e uma B1 com o 4 na raiz. São 3 nós: 11 em binário.</p>
+</div></details>
+<h4 id="exercicios-10-contar-as-ligacoes">10. Contar as ligações</h4>
+<p><strong>Enunciado.</strong> Quantas ligações faz a união de um heap de 5 nós com um de 7? E a de um de 8 com um de 7?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> 5 é 101, e 7 é 111.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Contar as ligações: Ordem, Árvores, Ligação?" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem</th><th scope="col">Árvores</th><th scope="col">Ligação?</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>duas</td><td>sim</td></tr>
+<tr><td>1</td><td>uma, mais a que veio</td><td>sim</td></tr>
+<tr><td>2</td><td>duas, mais a que veio</td><td>sim</td></tr>
+</tbody></table></div>
+<p>8 é 1000, e 7 é 0111. Nenhuma ordem se repete.</p>
+<p><strong>Resposta:</strong> 3 ligações e nenhuma. Conferindo: 5 + 7 = 12, que é 1100, uma B3 e uma B2.</p>
+</div></details>
+<h4 id="exercicios-11-achar-o-erro">11. Achar o erro</h4>
+<p><strong>Enunciado.</strong> Um programa liga duas árvores assim. O que falta?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Ponteiro ligar(Ponteiro a, Ponteiro b) {
+    a-&gt;filhos.push_back(std::move(b));
+    return a;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta:</strong> falta comparar as raízes. Se a do <code>b</code> for menor, ela fica embaixo de uma maior, e o heap perde a regra. Antes de ligar: <code>if (b-&gt;chave &lt; a-&gt;chave) std::swap(a, b);</code>.</p>
+</div></details>
+<h3 id="exercicios-escolher">Escolher</h3>
+<h4 id="exercicios-12-qual-heap">12. Qual heap</h4>
+<p><strong>Enunciado.</strong> Que heap serve melhor em cada caso?</p>
+<ul>
+<li>a) uma fila de tarefas de um programa só;</li>
+<li>b) vários servidores com uma fila cada um; quando um para, a fila dele passa inteira para outro.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> O heap num vetor: não há união, e ele é mais simples.</li>
+<li><strong>b)</strong> O esquerdista ou o binomial: a união acontece com as filas cheias e precisa ser rápida.</li>
+</ul>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-a-biblioteca-boost-em-c">1. A biblioteca Boost, em C++</h3>
+<p>A <code>priority_queue</code> do C++ não tem operação de união. A Boost, um conjunto de bibliotecas para C++, oferece vários heaps, e a documentação diz quais se juntam bem. Entre eles está o <strong>binomial</strong>.</p>
+<p>A tabela dela compara o custo de unir um heap de N chaves com um de M:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. A biblioteca Boost, em C++: Heap, Custo da união" tabindex="0"><table>
+<thead><tr><th scope="col">Heap</th><th scope="col">Custo da união</th></tr></thead>
+<tbody>
+<tr><td>num vetor</td><td>(N + M) · log(N + M)</td></tr>
+<tr><td>binomial</td><td>log(N + M)</td></tr>
+</tbody></table></div>
+<p>É a diferença deste capítulo: refazer tudo, ou dar alguns passos.</p>
+<p><strong>Fontes:</strong> Boost.Heap, <a href="https://www.boost.org/doc/libs/release/doc/html/heap/data_structures.html" target="_blank" rel="noopener noreferrer">Data Structures<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://www.boost.org/doc/libs/release/doc/html/heap/concepts.html" target="_blank" rel="noopener noreferrer">Concepts<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-uma-biblioteca-de-ocaml-usa-o-esquerdista">2. Uma biblioteca de OCaml usa o esquerdista</h3>
+<p>OCaml é uma linguagem em que é comum trabalhar com dados que <strong>não mudam</strong>: inserir devolve um heap novo, e o antigo continua valendo.</p>
+<p>O módulo <code>CCHeap</code>, da biblioteca <code>containers</code>, é um heap esquerdista. O código faz o mesmo que o daqui:</p>
+<ul>
+<li>cada nó guarda um número, que lá se chama <em>rank</em>;</li>
+<li>a união desce pela direita;</li>
+<li>o filho com o número maior vai para a esquerda.</li>
+</ul>
+<p>Como a união só mexe no caminho da direita, só esses poucos nós são criados de novo. O resto é aproveitado pelos dois heaps, o antigo e o novo. Essa explicação é nossa, a partir do código.</p>
+<p><strong>Fontes:</strong> <a href="https://github.com/c-cube/ocaml-containers/blob/main/src/core/CCHeap.mli" target="_blank" rel="noopener noreferrer">CCHeap.mli<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://github.com/c-cube/ocaml-containers/blob/main/src/core/CCHeap.ml" target="_blank" rel="noopener noreferrer">CCHeap.ml<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-postgresql-e-a-busca-do-mais-perto">3. O PostgreSQL e a busca do mais perto</h3>
+<p>Um programa pede ao banco de dados os pontos mais perto de um lugar. Às vezes, o índice só sabe uma distância <strong>aproximada</strong>. O PostgreSQL calcula a certa, guarda o resultado numa fila e devolve cada um na hora certa.</p>
+<p>Essa fila é um <em>pairing heap</em>, um parente do binomial. Ele também é feito de uniões:</p>
+<ul>
+<li><strong>unir:</strong> a raiz que perde a comparação vira filha da outra;</li>
+<li><strong>inserir:</strong> unir a raiz com o nó novo;</li>
+<li><strong>remover o primeiro:</strong> tirar a raiz e unir os filhos dela, de dois em dois, até sobrar um heap.</li>
+</ul>
+<p>A diferença é que ele não controla o tamanho das árvores. Fica mais simples, e uma remoção pode demorar mais que a outra, mas a média é boa.</p>
+<p><strong>Fontes:</strong> o código do PostgreSQL, <a href="https://github.com/postgres/postgres/blob/master/src/backend/lib/pairingheap.c" target="_blank" rel="noopener noreferrer">pairingheap.c<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://github.com/postgres/postgres/blob/master/src/backend/executor/nodeIndexscan.c" target="_blank" rel="noopener noreferrer">nodeIndexscan.c<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/hashing-que-cresce"><span>Anterior:</span> Hashing que cresce</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/arvores-que-se-equilibram"><span>Próximo:</span> Árvores que se equilibram</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

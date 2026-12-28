@@ -1,0 +1,253 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A pergunta que faltou | Análise de Sistemas (IF) | learnTECH</title>
+    <meta name="description" content="Requisito funcional, não funcional e regra de negócio, e como achar as regras que ninguém contou." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/analise-de-sistemas-if/a-pergunta-que-faltou" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A pergunta que faltou | Análise de Sistemas (IF) | learnTECH" />
+    <meta property="og:description" content="Requisito funcional, não funcional e regra de negócio, e como achar as regras que ninguém contou." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/analise-de-sistemas-if/a-pergunta-que-faltou" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/analise-de-sistemas-if">Análise de Sistemas (IF)</a></li>
+            <li><span aria-current="page">A pergunta que faltou</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Análise de Sistemas (IF): capítulo 1 de 4</p>
+        <h1>A pergunta que faltou</h1>
+        <p class="faixa__resumo">Requisito funcional, não funcional e regra de negócio, e como achar as regras que ninguém contou.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-pergunta-que-faltou">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-pedido-descreve-a-solucao-nao-o-problema">A ideia central: o pedido descreve a solução, não o problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-que-o-caderno-nao-dizia">Exemplo completo: o que o caderno não dizia</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-conversa-que-rende">Passo a passo: uma conversa que rende</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-que-tipo-de-requisito-e">Que tipo de requisito é?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-funcional-nao-funcional-ou-regra">1. Funcional, não funcional ou regra?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-preco-em-menos-de-um-segundo">2. O preço em menos de um segundo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-conserte-a-pergunta">3. Conserte a pergunta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-contas-da-oficina">As contas da oficina</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-faca-a-conta">4. Faça a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-sinal-de-r-23-65">5. O sinal de R$ 23,65</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-conversa">A conversa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-ache-o-buraco">6. Ache o buraco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-isso-nunca-acontece">7. &quot;Isso nunca acontece&quot;</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-entrevista-ou-questionario">8. Entrevista ou questionário?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-perguntar-sem-dar-a-resposta">1. Perguntar sem dar a resposta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-chamado-que-so-diz-nao-funciona">2. O chamado que só diz &quot;não funciona&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-tarefa-que-volta-da-revisao">3. A tarefa que volta da revisão</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Uma oficina de placas quer um programa. A pessoa dona dela explica em uma frase: &quot;anoto o pedido, calculo o preço e digo quando fica pronto&quot;. Parece completo. Antes de desenhar qualquer coisa, este capítulo acha <strong>seis buracos</strong> nessa frase.</p>
+<p><strong>Antes de começar:</strong> nada. Este é o começo de todo projeto.</p>
+<h3 id="a-ideia-central-o-pedido-descreve-a-solucao-nao-o-problema">A ideia central: o pedido descreve a solução, não o problema</h3>
+<p>Quem pede conta o que imagina ver na tela. O trabalho da análise é descobrir a <strong>regra</strong> que está na cabeça da pessoa, e que ela nem percebe que sabe.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o pedido descreve a solução, não o problema: Tipo, Pergunta que responde, Na oficina" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Pergunta que responde</th><th scope="col">Na oficina</th></tr></thead>
+<tbody>
+<tr><td>requisito funcional</td><td>o que o sistema faz?</td><td>calcular o preço de uma placa</td></tr>
+<tr><td>requisito não funcional</td><td>como ele precisa ser?</td><td>abrir no celular, no balcão, com a mão suja de tinta</td></tr>
+<tr><td>regra de negócio</td><td>o que vale mesmo sem computador?</td><td>sem metade do valor, a placa não entra na fila</td></tr>
+</tbody></table></div>
+<p>A terceira é a mais valiosa. A regra existia no caderno, e vai existir quando o programa for trocado.</p>
+<h3 id="exemplo-completo-o-que-o-caderno-nao-dizia">Exemplo completo: o que o caderno não dizia</h3>
+<p>Depois da conversa, a anotação ficou assim: &quot;Preço: R$ 150,00 por metro quadrado, mais R$ 0,40 por letra. Sinal de no mínimo metade. Faço quatro placas por dia.&quot;</p>
+<p>Agora, um pedido real: placa de 60 cm por 40 cm, com a frase &quot;Pão quente às 6h&quot;.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o que o caderno não dizia: Se a letra for contada assim, Quantas, Preço" tabindex="0"><table>
+<thead><tr><th scope="col">Se a letra for contada assim</th><th scope="col">Quantas</th><th scope="col">Preço</th></tr></thead>
+<tbody>
+<tr><td>só letras e números</td><td>13</td><td><strong>R$ 41,20</strong></td></tr>
+<tr><td>tudo, com os espaços</td><td>16</td><td><strong>R$ 42,40</strong></td></tr>
+</tbody></table></div>
+<p>Duas pessoas programando a mesma frase chegariam a dois preços, e as duas estariam certas. Faltou uma pergunta. Estas são as seis:</p>
+<ol>
+<li><strong>O que é uma letra?</strong> Espaço conta? Número conta? Exclamação conta?</li>
+<li><strong>Quatro por dia a partir de quando?</strong> Se há nove placas na fila, a décima não sai amanhã.</li>
+<li><strong>Sábado e domingo contam?</strong></li>
+<li><strong>A data de entrega é digitada ou calculada?</strong> Se for as duas coisas, qual vence?</li>
+<li><strong>Se o preço do material subir</strong>, a placa já encomendada muda de preço?</li>
+<li><strong>Desistiu depois do sinal?</strong> A vaga volta para a fila? E o dinheiro?</li>
+</ol>
+<p>As respostas da oficina, que valem até o fim do módulo: só letras e números; depois da fila; não contam; calculada; não muda; a vaga volta, e a devolução é conversada caso a caso.</p>
+<p>Repare na última. &quot;Conversado caso a caso&quot; também é resposta: diz que o programa <strong>não</strong> deve decidir isso.</p>
+<h3 id="passo-a-passo-uma-conversa-que-rende">Passo a passo: uma conversa que rende</h3>
+<p><strong>1. Peça uma história, e não uma lista.</strong> &quot;Me conte o último pedido que deu errado&quot; vale mais que &quot;o que o sistema precisa ter?&quot;.</p>
+<p><strong>2. Pergunte aberto e sem empurrar.</strong> O guia do governo britânico sugere começos como <a href="https://www.gov.uk/service-manual/user-research/using-in-depth-interviews" target="_blank" rel="noopener noreferrer">&quot;como você faz…?&quot; e &quot;o que você acha de…?&quot;<span class="sr-only"> (abre em nova aba)</span></a>, seguidos de &quot;pode me contar mais?&quot;. &quot;Você quer um botão de busca, não é?&quot; já traz a resposta dentro.</p>
+<p><strong>3. Peça para ver o papel.</strong> O caderno, o recibo, a planilha. O que está rabiscado na margem costuma ser a regra que ninguém contou.</p>
+<p><strong>4. Teste a regra com um caso.</strong> Leve o &quot;Pão quente às 6h&quot; e peça a conta. A pessoa faz na sua frente, e você vê o que ela ignora.</p>
+<p><strong>5. Procure as pontas.</strong> Zero, um, muitos, igual, atrasado, cancelado.</p>
+<p><strong>6. Escreva e devolva.</strong> Leia as regras em voz alta para quem contou. O &quot;não é bem assim&quot; é o melhor momento da conversa.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Passo a passo: uma conversa que rende: Jeito de descobrir, Bom para, Cuidado" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito de descobrir</th><th scope="col">Bom para</th><th scope="col">Cuidado</th></tr></thead>
+<tbody>
+<tr><td>entrevista</td><td>entender o porquê</td><td>a pessoa conta o ideal, não o real</td></tr>
+<tr><td>observar o trabalho</td><td>o que ninguém lembra de dizer</td><td>quem é olhado capricha</td></tr>
+<tr><td>documentos</td><td>formatos, contas e exceções</td><td>podem estar abandonados</td></tr>
+<tr><td>questionário</td><td>confirmar com muita gente</td><td>só responde ao que você já sabia perguntar</td></tr>
+</tbody></table></div>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha uma regra do seu dia: a divisão de uma conta, a fila de um serviço. Escreva em uma frase. Depois, ache três casos em que a frase não responde.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Todos falam da oficina de placas. O preço é de R$ 150,00 por metro quadrado, mais R$ 0,40 por letra ou número.</p>
+<h3 id="exercicios-que-tipo-de-requisito-e">Que tipo de requisito é?</h3>
+<h4 id="exercicios-1-funcional-nao-funcional-ou-regra">1. Funcional, não funcional ou regra?</h4>
+<p><strong>Enunciado.</strong> &quot;O recibo sai em duas vias.&quot; Isso é requisito funcional, não funcional ou regra de negócio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Funcional: é algo que o sistema faz. Se a lei ou o costume da oficina obriga a segunda via, por trás existe também uma regra de negócio.</p>
+</div></details>
+<h4 id="exercicios-2-o-preco-em-menos-de-um-segundo">2. O preço em menos de um segundo</h4>
+<p><strong>Enunciado.</strong> E &quot;o preço aparece em menos de um segundo&quot;: é funcional, não funcional ou regra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Não funcional. Diz como, e traz um número que se mede. &quot;Tem que ser rápido&quot; não serviria.</p>
+</div></details>
+<h4 id="exercicios-3-conserte-a-pergunta">3. Conserte a pergunta</h4>
+<p><strong>Enunciado.</strong> &quot;Você prefere que a busca seja por nome, certo?&quot; Reescreva a pergunta sem empurrar a resposta.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> &quot;Como você acha um pedido antigo hoje?&quot; A resposta pode ser &quot;pelo telefone&quot;, e a pergunta original nunca descobriria.</p>
+</div></details>
+<h3 id="exercicios-as-contas-da-oficina">As contas da oficina</h3>
+<h4 id="exercicios-4-faca-a-conta">4. Faça a conta</h4>
+<p><strong>Enunciado.</strong> Placa de 50 cm por 100 cm, com a frase &quot;Aberto&quot;.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Meio metro quadrado custa R$ 75,00. Seis letras custam R$ 2,40. Total: R$ 77,40.</p>
+</div></details>
+<h4 id="exercicios-5-o-sinal-de-r-23-65">5. O sinal de R$ 23,65</h4>
+<p><strong>Enunciado.</strong> O sinal é de no mínimo metade do preço. Qual é o sinal de uma placa de R$ 23,65?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A metade é R$ 11,825, e meio centavo não existe. &quot;No mínimo metade&quot; manda arredondar para cima: R$ 11,83. Com R$ 11,82, a regra seria descumprida.</p>
+</div></details>
+<h3 id="exercicios-a-conversa">A conversa</h3>
+<h4 id="exercicios-6-ache-o-buraco">6. Ache o buraco</h4>
+<p><strong>Enunciado.</strong> &quot;Cliente fiel tem desconto.&quot; O que falta perguntar antes de programar esta regra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Quem é fiel? Quantos pedidos, em quanto tempo? Quanto de desconto, e sobre o material ou o total? Junta com outra promoção?</p>
+</div></details>
+<h4 id="exercicios-7-isso-nunca-acontece">7. &quot;Isso nunca acontece&quot;</h4>
+<p><strong>Enunciado.</strong> Você pergunta sobre um caso estranho, e a pessoa diz: &quot;isso nunca acontece&quot;. O que você anota?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Pergunte quando aconteceu pela última vez. Se foi mesmo nunca, anote o que o sistema deve fazer se acontecer: recusar, com uma mensagem clara, já é uma decisão.</p>
+</div></details>
+<h4 id="exercicios-8-entrevista-ou-questionario">8. Entrevista ou questionário?</h4>
+<p><strong>Enunciado.</strong> Em vez de entrevistar, dá para mandar um questionário logo no começo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Dá, depois. Ele confirma com muitas pessoas o que você já entendeu com poucas. No começo, você ainda não sabe quais perguntas fazer.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-perguntar-sem-dar-a-resposta">1. Perguntar sem dar a resposta</h3>
+<p>O guia de pesquisa do governo britânico, feito para quem cria serviços públicos, sugere começar com perguntas abertas e neutras, como &quot;como você faz…?&quot; e &quot;o que você acha de…?&quot;. Depois, continuar com &quot;pode me contar mais sobre…?&quot;.</p>
+<p>O mesmo guia pede histórias e exemplos reais, em vez de como as coisas &quot;deveriam&quot; acontecer. E lembra: quanto mais você fala, menos a outra pessoa fala.</p>
+<p>Serve para qualquer conversa em que alguém conhece o trabalho melhor que você: a reunião com o cliente, o primeiro dia numa equipe, a visita a uma loja.</p>
+<p><strong>Fonte:</strong> <a href="https://www.gov.uk/service-manual/user-research/using-in-depth-interviews" target="_blank" rel="noopener noreferrer">GOV.UK, entrevistas em profundidade, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-chamado-que-so-diz-nao-funciona">2. O chamado que só diz &quot;não funciona&quot;</h3>
+<p><strong>Exemplo nosso.</strong> Chega no suporte: &quot;o relatório não funciona&quot;. Isso é o pedido, e ainda não é o problema.</p>
+<p>Três perguntas resolvem a maior parte: o que você fez, o que esperava ver e o que apareceu? A resposta pode ser &quot;somei na calculadora e deu três centavos a mais&quot;. Agora há um caso com número, e a causa provável já tem nome: o arredondamento.</p>
+<h3 id="usos-praticos-3-a-tarefa-que-volta-da-revisao">3. A tarefa que volta da revisão</h3>
+<p><strong>Exemplo nosso.</strong> Uma tarefa diz: &quot;aplicar 10% de desconto para compras acima de R$ 100&quot;. E uma compra de exatos R$ 100? Quem programou incluiu, quem revisou não incluiria, e a tarefa volta.</p>
+<p>Uma linha a mais evita o vai e volta: &quot;R$ 100,00 não tem desconto; R$ 100,01 tem&quot;. Regra com exemplo de número é regra que duas pessoas leem do mesmo jeito.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Análise de Sistemas do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/analise-de-sistemas-if/casos-de-uso-a-historia-de-cada-objetivo"><span>Próximo:</span> Casos de uso: a história de cada objetivo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

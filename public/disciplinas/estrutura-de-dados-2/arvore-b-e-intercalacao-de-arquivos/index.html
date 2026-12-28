@@ -1,0 +1,428 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Árvore B e intercalação de arquivos | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Dados que não cabem na memória: árvores B e B+, com nós grandes, e a junção de vários arquivos em ordem." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/arvore-b-e-intercalacao-de-arquivos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Árvore B e intercalação de arquivos | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Dados que não cabem na memória: árvores B e B+, com nós grandes, e a junção de vários arquivos em ordem." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/arvore-b-e-intercalacao-de-arquivos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Árvore B e intercalação de arquivos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 6 de 10</p>
+        <h1>Árvore B e intercalação de arquivos</h1>
+        <p class="faixa__resumo">Dados que não cabem na memória: árvores B e B+, com nós grandes, e a junção de vários arquivos em ordem.</p>
+        <p class="faixa__meta"><span>13 min de leitura</span> <span>14 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/arvore-b-e-intercalacao-de-arquivos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-b">Árvore B</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-b-2">Árvore B+</a></li>
+                  <li class="guia-sumario__n3"><a href="#intercalar-arquivos">Intercalar arquivos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-b">Árvore B</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-e-uma-arvore-b">1. É uma árvore B?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-caminho-da-busca">2. O caminho da busca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-inserir-ate-dividir">3. Inserir até dividir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-dividir-uma-folha">4. Dividir uma folha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-remover-e-juntar">5. Remover e juntar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-remover-da-raiz-e-repartir">6. Remover da raiz e repartir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantas-chaves-cabem">7. Quantas chaves cabem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-tamanho-do-no">8. O tamanho do nó</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-intercalacao">Intercalação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-montar-as-disputas">9. Montar as disputas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-refazer-o-caminho">10. Refazer o caminho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-contar-as-passadas">11. Contar as passadas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-achar-o-erro">12. Achar o erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-b-2">Árvore B+</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-inserir-na-b">13. Inserir na B+</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-ler-um-intervalo">14. Ler um intervalo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-arquivo-do-sqlite-e-feito-de-arvores-b">1. O arquivo do SQLite é feito de árvores B</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-arvore-b-do-rust-fica-na-memoria">2. A árvore B do Rust fica na memória</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-postgresql-ordena-o-que-nao-cabe-na-memoria">3. O PostgreSQL ordena o que não cabe na memória</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Ler do disco demora muito mais que ler da memória. O que conta é <strong>quantas leituras</strong> o programa faz.</li>
+<li>A <strong>árvore B</strong> guarda muitas chaves em cada nó. Com poucos níveis, poucas leituras.</li>
+<li>Ela cresce por cima: o nó cheio se divide, e a chave do meio sobe.</li>
+<li>Para ordenar mais dados do que cabem na memória, ordene pedaços e depois <strong>junte os arquivos</strong>, todos de uma vez.</li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>O disco entrega um <strong>bloco</strong> por vez, com alguns milhares de bytes, mesmo que o programa queira um número só.</p>
+<p>Numa árvore binária equilibrada com um milhão de chaves, uma busca passa por até 20 nós. Se cada nó estiver num bloco diferente, são 20 leituras. E de cada bloco o programa usa uma chave só.</p>
+<h3 id="arvore-b">Árvore B</h3>
+<h4 id="a-regra">A regra</h4>
+<p>A árvore tem uma <strong>ordem</strong>, <code>d</code>:</p>
+<ol>
+<li>cada nó guarda de <code>d</code> a <code>2d</code> chaves, em ordem. Só a raiz pode ter menos;</li>
+<li>um nó com <code>m</code> chaves, que não é folha, tem <code>m + 1</code> filhos;</li>
+<li>todas as folhas ficam no <strong>mesmo nível</strong>.</li>
+</ol>
+<p>Os livros não usam todos a mesma definição de ordem. Alguns contam os filhos, e não as chaves.</p>
+<p>Cada nó tem o tamanho de um bloco. Com <code>d</code> = 100, uma árvore com um milhão de chaves tem no máximo 3 níveis. Com cem milhões, no máximo 4.</p>
+<h4 id="buscar">Buscar</h4>
+<p>Dentro do nó, procure a chave. Se ela não está, as chaves vizinhas dizem por qual filho descer. Cada nível é uma leitura.</p>
+<h4 id="inserir">Inserir</h4>
+<ol>
+<li>Desça até a folha e ponha a chave no lugar.</li>
+<li>Se o nó passou de <code>2d</code> chaves, corte em dois. A chave do meio sobe para o pai.</li>
+<li>O pai pode passar do limite também. Repita com ele.</li>
+<li>Se a raiz foi cortada, nasce outra em cima, com uma chave só.</li>
+</ol>
+<p>É por isso que as folhas ficam sempre no mesmo nível: a árvore só ganha altura pela raiz.</p>
+<p>Esquecer de subir a chave do meio deixa um filho a mais. Nenhuma busca chega até ele.</p>
+<h4 id="remover">Remover</h4>
+<p>Se a chave não está numa folha, a seguinte entra no lugar dela. A seguinte está sempre numa folha, e é de lá que uma chave sai.</p>
+<p>Se a folha ficou com menos de <code>d</code> chaves, ela precisa de um irmão vizinho. A chave do pai que separa os dois desce, e tudo vira um nó só:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Remover: O nó juntado tem, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">O nó juntado tem</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>até <code>2d</code> chaves</td><td>fica assim. O pai perdeu uma chave: confira o pai</td></tr>
+<tr><td>mais de <code>2d</code> chaves</td><td>corte de novo, e a do meio sobe. O pai não perdeu nada: acabou</td></tr>
+</tbody></table></div>
+<h3 id="arvore-b-2">Árvore B+</h3>
+<h4 id="o-que-muda">O que muda</h4>
+<p>Na árvore B, uma chave pode estar em qualquer nó. Ler todas em ordem exige subir e descer. A <strong>árvore B+</strong> separa os papéis:</p>
+<ul>
+<li>as <strong>folhas</strong> guardam todas as chaves, com os dados delas;</li>
+<li>os outros nós só guardam <strong>placas de caminho</strong>, que são cópias de algumas chaves;</li>
+<li>cada folha aponta para a <strong>próxima</strong>.</li>
+</ul>
+<p>Esta tem ordem 1, com até 2 chaves por nó. Entraram 50, 20, 70, 30, 60, 10 e 40:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>                 [50]
+           /              \
+       [20 30]            [60]
+      /   |   \          /    \
+   [10] → [20] → [30 40] → [50] → [60 70]</code></pre></div>
+<p>O 50 aparece duas vezes: na raiz, como placa, e na folha, onde está de verdade.</p>
+<h4 id="buscar-2">Buscar</h4>
+<p>Na placa, quem é <strong>menor</strong> vai para a esquerda, e quem é <strong>igual ou maior</strong>, para a direita. A busca vai sempre até a folha, mesmo que a chave apareça no caminho.</p>
+<h4 id="buscar-um-intervalo">Buscar um intervalo</h4>
+<p>Quais chaves estão entre 25 e 60?</p>
+<ol>
+<li>Desça até a folha onde o 25 estaria: <code>[20]</code>.</li>
+<li>Ande pelas folhas, da esquerda para a direita: 30, 40, 50, 60.</li>
+<li>Pare na primeira chave maior que 60.</li>
+</ol>
+<p>São 6 nós lidos: 3 na descida e mais 3 folhas. Numa árvore com cem mil chaves seguidas e ordem 100, um intervalo de mil chaves leu 13 nós.</p>
+<h4 id="dividir">Dividir</h4>
+<p>É aqui que quase todo mundo erra. O nó que passou do limite se divide, e uma chave sobe. Mas há dois casos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Dividir: Nó que se divide, A chave que sobe" tabindex="0"><table>
+<thead><tr><th scope="col">Nó que se divide</th><th scope="col">A chave que sobe</th></tr></thead>
+<tbody>
+<tr><td>folha</td><td>é uma <strong>cópia</strong>: ela continua na folha da direita</td></tr>
+<tr><td>outro nó</td><td><strong>sai</strong> dali, como na árvore B: era só uma placa</td></tr>
+</tbody></table></div>
+<p>Inserir 10, 20 e 30 mostra o primeiro caso. A folha <code>[10 20 30]</code> vira <code>[10]</code> e <code>[20 30]</code>, e uma cópia do 20 sobe:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>    [20]
+   /    \
+[10] → [20 30]</code></pre></div>
+<p>Se o 20 saísse da folha, o dado dele sumiria.</p>
+<h4 id="remover-2">Remover</h4>
+<p>A chave sai da folha. Se a folha fica com menos de <code>d</code> chaves, ela pega uma da vizinha ou se junta com ela, como na árvore B. Nos dois casos, a placa do pai muda. Uma placa pode continuar igual depois que a chave dela saiu: ela ainda separa os lados certos. O código daqui não remove.</p>
+<h4 id="qual-usar">Qual usar</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual usar: Árvore B, Árvore B+" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Árvore B</th><th scope="col">Árvore B+</th></tr></thead>
+<tbody>
+<tr><th scope="row">Achar uma chave</th><td>pode parar antes da folha</td><td>vai sempre até a folha</td></tr>
+<tr><th scope="row">Ler um intervalo em ordem</th><td>sobe e desce</td><td>anda pelas folhas</td></tr>
+<tr><th scope="row">Nós de cima</th><td>guardam também os dados</td><td>só placas: cabem mais, e a árvore pode ficar mais baixa</td></tr>
+</tbody></table></div>
+<blockquote><p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/B%2B_tree" target="_blank" rel="noopener noreferrer">Wikipedia, B+ tree<span class="sr-only"> (abre em nova aba)</span></a>, para a cópia que sobe e as folhas ligadas. O código e os exemplos são nossos.</p></blockquote>
+<h3 id="intercalar-arquivos">Intercalar arquivos</h3>
+<h4 id="ordenar-o-que-nao-cabe-na-memoria">Ordenar o que não cabe na memória</h4>
+<ol>
+<li>Leia um pedaço que caiba na memória, ordene e grave num arquivo. Repita até o fim dos dados.</li>
+<li>Junte os arquivos, que já estão em ordem, num só.</li>
+</ol>
+<p>O segundo passo só guarda na memória o <strong>topo</strong> de cada arquivo, que é o próximo número a ler. O menor dos topos vai para a saída, e o arquivo dele lê outro.</p>
+<h4 id="quantos-de-uma-vez">Quantos de uma vez</h4>
+<p>Cada passada lê e grava todos os dados. Com 100 pedaços:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quantos de uma vez: Arquivos juntados de cada vez, Passadas" tabindex="0"><table>
+<thead><tr><th scope="col">Arquivos juntados de cada vez</th><th scope="col">Passadas</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>7</td></tr>
+<tr><td>10</td><td>2</td></tr>
+<tr><td>100</td><td>1</td></tr>
+</tbody></table></div>
+<p>Juntar muitos de uma vez poupa o disco. O limite é a memória: cada arquivo aberto precisa de um espaço para os blocos lidos.</p>
+<h4 id="achar-o-menor-topo">Achar o menor topo</h4>
+<p>Comparar todos os topos, para cada número, sai caro: com 64 arquivos, são 63 comparações. É melhor um <strong>torneio</strong>.</p>
+<p>Os topos disputam de dois em dois, e o menor segue. Na <strong>árvore de perdedores</strong>, cada disputa guarda quem <strong>perdeu</strong>, e o vencedor de todas vai para a saída.</p>
+<p>Quando um arquivo lê o número seguinte, só o caminho dele muda. O número novo enfrenta, em cada nível, o perdedor que está guardado ali. Com 64 arquivos, são no máximo 6 comparações por número.</p>
+<p>Guardar o vencedor de cada disputa também funciona. Mas, para refazer o caminho, seria preciso olhar os dois lados de cada disputa. Com o perdedor, basta olhar um lugar.</p>
+<h4 id="quando-um-arquivo-acaba">Quando um arquivo acaba</h4>
+<p>Ele passa a perder de qualquer número. O trabalho termina quando o vencedor também é um arquivo que acabou.</p>
+<p>Usar um número no lugar do fim é perigoso. Se o fim valer 0, ele vence os outros, e a saída se enche de zeros.</p>
+<p>A <a href="/laboratorio/arvore-b-e-intercalacao-de-arquivos">demonstração</a> mostra a árvore B e a intercalação, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que a árvore B guarda tantas chaves em cada nó?</li>
+<li>Quando a árvore B ganha um nível?</li>
+<li>Quantos números de cada arquivo a intercalação precisa ter na memória?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque o disco entrega um bloco inteiro por leitura. Com nós grandes, há menos níveis e menos leituras.</li>
+<li>Quando a raiz se divide.</li>
+<li>Um só, o topo. Na prática, os programas leem um bloco inteiro, para ir menos vezes ao disco.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Uma árvore B é escrita assim: as chaves de cada nó entre colchetes e, depois, os filhos entre parênteses. <code>[50]([10 20] [60 70])</code> tem o 50 na raiz e duas folhas.</p>
+<h3 id="exercicios-arvore-b">Árvore B</h3>
+<h4 id="exercicios-1-e-uma-arvore-b">1. É uma árvore B?</h4>
+<p><strong>Enunciado.</strong> A ordem é 2. O que há de errado em <code>[50]([10] [60 70])</code> e em <code>[50 80]([10 20] [60 70])</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>Na primeira, a folha <code>[10]</code> tem 1 chave, e o mínimo é 2.</li>
+<li>Na segunda, a raiz tem 2 chaves e só 2 filhos. Deveria ter 3.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-2-o-caminho-da-busca">2. O caminho da busca</h4>
+<p><strong>Enunciado.</strong> Em <code>[20 50]([10 15] [30 40] [60 70])</code>, que nós a busca do 45 visita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O 45 está entre o 20 e o 50: filho do meio. Em <code>[30 40]</code>, ele seria o último, e o nó é folha.</p>
+<p><strong>Resposta:</strong> a raiz e <code>[30 40]</code>. O 45 não está na árvore.</p>
+</div></details>
+<h4 id="exercicios-3-inserir-ate-dividir">3. Inserir até dividir</h4>
+<p><strong>Enunciado.</strong> Insira 50, 20, 70, 10 e 60 numa árvore vazia de ordem 2.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Os quatro primeiros cabem na raiz: <code>[10 20 50 70]</code>. Com o 60, são 5 chaves: <code>[10 20 50 60 70]</code>. A do meio é o 50.</p>
+<p><strong>Resposta:</strong> <code>[50]([10 20] [60 70])</code>.</p>
+</div></details>
+<h4 id="exercicios-4-dividir-uma-folha">4. Dividir uma folha</h4>
+<p><strong>Enunciado.</strong> Insira o 15 em <code>[50]([10 20 30 40] [60 70 80 90])</code>, de ordem 2.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A folha vira <code>[10 15 20 30 40]</code>. O 20 sobe.</p>
+<p><strong>Resposta:</strong> <code>[20 50]([10 15] [30 40] [60 70 80 90])</code>.</p>
+</div></details>
+<h4 id="exercicios-5-remover-e-juntar">5. Remover e juntar</h4>
+<p><strong>Enunciado.</strong> Do resultado do exercício 4, remova o 30.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A folha fica com <code>[40]</code>, e o mínimo é 2. O irmão da esquerda é <code>[10 15]</code>, e quem separa os dois é o 20. Juntos, são 10, 15, 20 e 40: cabem.</p>
+<p><strong>Resposta:</strong> <code>[50]([10 15 20 40] [60 70 80 90])</code>.</p>
+</div></details>
+<h4 id="exercicios-6-remover-da-raiz-e-repartir">6. Remover da raiz e repartir</h4>
+<p><strong>Enunciado.</strong> Do resultado do exercício 5, remova 50, 90 e 80, nessa ordem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O 50 não está numa folha. O seguinte, o 60, entra no lugar dele: <code>[60]([10 15 20 40] [70 80 90])</code>.</li>
+<li>Sem o 90, a folha da direita tem 2 chaves: pode.</li>
+<li>Sem o 80, fica <code>[70]</code>. Juntando com o irmão e com o 60, são 10, 15, 20, 40, 60 e 70: não cabe. Com 6 chaves, o programa corta na quarta, e o 40 sobe.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>[40]([10 15 20] [60 70])</code>.</p>
+</div></details>
+<h4 id="exercicios-7-quantas-chaves-cabem">7. Quantas chaves cabem</h4>
+<p><strong>Enunciado.</strong> Uma árvore B de ordem 100 tem 3 níveis. Quantas chaves ela tem, no máximo e no mínimo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Um nó cheio tem 200 chaves e 201 filhos.</p>
+<ul>
+<li><strong>Máximo:</strong> 1 + 201 + 201² = 40.603 nós, com 200 chaves cada um: 8.120.600.</li>
+<li><strong>Mínimo:</strong> a raiz tem 1 chave e 2 filhos. Os outros têm 100 chaves e, fora das folhas, 101 filhos. São 1 + 2 · 100 + 2 · 101 · 100 = 20.401.</li>
+</ul>
+<p><strong>Resposta:</strong> de 20.401 a 8.120.600 chaves.</p>
+</div></details>
+<h4 id="exercicios-8-o-tamanho-do-no">8. O tamanho do nó</h4>
+<p><strong>Enunciado.</strong> Um bloco tem 4.096 bytes. Cada chave ocupa 8 bytes, e cada endereço de filho, também. Qual é a maior ordem possível, sem contar outros dados do nó?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Um nó cheio tem 2d chaves e 2d + 1 endereços: 8 · (4d + 1) bytes. Para caber em 4.096, 4d + 1 ≤ 512, e d ≤ 127,75.</p>
+<p><strong>Resposta:</strong> 127. São até 254 chaves e 255 filhos em cada nó.</p>
+</div></details>
+<h3 id="exercicios-intercalacao">Intercalação</h3>
+<h4 id="exercicios-9-montar-as-disputas">9. Montar as disputas</h4>
+<p><strong>Enunciado.</strong> Quatro arquivos têm <code>4 10</code>, <code>1 12</code>, <code>6 7</code> e <code>3 5</code>. Monte a árvore de perdedores.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Entre os arquivos 1 e 2, o 1 vence o 4. Entre os arquivos 3 e 4, o 3 vence o 6. Na final, o 1 vence o 3.</p>
+<p><strong>Resposta:</strong> o vencedor é o 1. Ficam guardados o 3 na final, o 4 na primeira disputa e o 6 na outra.</p>
+</div></details>
+<h4 id="exercicios-10-refazer-o-caminho">10. Refazer o caminho</h4>
+<p><strong>Enunciado.</strong> No exercício 9, o 1 vai para a saída. O que muda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O arquivo 2 lê o 12.</p>
+<ol>
+<li>Na disputa dele estava o 4. O 4 vence, e o 12 fica guardado.</li>
+<li>Na final estava o 3. O 3 vence, e o 4 fica guardado.</li>
+</ol>
+<p><strong>Resposta:</strong> o vencedor é o 3. A disputa dos arquivos 3 e 4 não foi refeita.</p>
+</div></details>
+<h4 id="exercicios-11-contar-as-passadas">11. Contar as passadas</h4>
+<p><strong>Enunciado.</strong> São 100 pedaços em ordem. Quantas passadas faz quem junta de 2 em 2? E de 10 em 10?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> De 2 em 2, sobram 50, 25, 13, 7, 4, 2 e 1. De 10 em 10, sobram 10 e 1.</p>
+<p><strong>Resposta:</strong> 7 e 2.</p>
+</div></details>
+<h4 id="exercicios-12-achar-o-erro">12. Achar o erro</h4>
+<p><strong>Enunciado.</strong> O que acontece com este trecho quando o arquivo acaba?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int lido = 0;
+arquivo &gt;&gt; lido;
+topo = lido;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> A leitura falha, e <code>topo</code> fica 0, como se o arquivo tivesse um zero. Se os outros números são positivos, esse 0 vence para sempre. O certo é testar a leitura: <code>if (!(arquivo &gt;&gt; lido)) acabou = true;</code>.</p>
+</div></details>
+<h3 id="exercicios-arvore-b-2">Árvore B+</h3>
+<h4 id="exercicios-13-inserir-na-b">13. Inserir na B+</h4>
+<p><strong>Enunciado.</strong> Numa árvore B+ de ordem 1, insira 10, 20, 30, 40 e 50, nessa ordem. Desenhe a árvore depois do 40 e depois do 50.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> Com o 30, a folha se divide, e uma cópia do 20 sobe. Com o 40, a folha <code>[20 30 40]</code> se divide, e sobe uma cópia do 30:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>      [20 30]
+     /   |   \
+[10] → [20] → [30 40]</code></pre></div>
+<p>Com o 50, a folha <code>[30 40 50]</code> se divide, e uma cópia do 40 sobe. A raiz fica com 20, 30 e 40, que é demais. Ela não é folha: o 30 <strong>sai</strong> dela e vira a nova raiz.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>             [30]
+          /        \
+      [20]          [40]
+     /    \        /    \
+  [10] → [20] → [30] → [40 50]</code></pre></div>
+<p><strong>Confira:</strong> as cinco chaves estão nas folhas. O 30 não ficou no nó <code>[40]</code>, só na raiz e na folha dele.</p>
+</div></details>
+<h4 id="exercicios-14-ler-um-intervalo">14. Ler um intervalo</h4>
+<p><strong>Enunciado.</strong> Na árvore final do exercício 13, quais nós são lidos para achar as chaves de 20 a 40?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Na raiz, 20 é menor que 30: esquerda. No nó <code>[20]</code>, 20 é igual: direita. A folha é <code>[20]</code>. Depois, pelas folhas: <code>[30]</code> e <code>[40 50]</code>. O 50 passa do fim, e a leitura para.</p>
+<p><strong>Resposta:</strong> 5 nós, que são <code>[30]</code>, <code>[20]</code> e as folhas <code>[20]</code>, <code>[30]</code> e <code>[40 50]</code>. O nó <code>[40]</code> nem foi lido: a ligação entre as folhas passou por baixo dele.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026. A árvore B dos índices do PostgreSQL está nos <a href="/disciplinas/estrutura-de-dados-1/arvores#usos-praticos-e-fontes">usos do capítulo 8 de Estrutura de Dados I</a>.</p>
+<h3 id="usos-praticos-1-o-arquivo-do-sqlite-e-feito-de-arvores-b">1. O arquivo do SQLite é feito de árvores B</h3>
+<p>O SQLite guarda um banco de dados inteiro num arquivo só. A documentação descreve esse arquivo byte por byte:</p>
+<ul>
+<li>ele é dividido em <strong>páginas</strong> do mesmo tamanho, de 512 a 65.536 bytes;</li>
+<li>cada nó de uma árvore B é uma página;</li>
+<li>um nó que não é folha tem K chaves e K + 1 endereços de filhos.</li>
+</ul>
+<p>Há dois tipos de árvore. Nas <strong>tabelas</strong>, a chave é um número inteiro, e os dados ficam só nas folhas. Nos <strong>índices</strong>, a chave pode ser qualquer valor, e não há outros dados. A árvore deste capítulo parece mais com a dos índices.</p>
+<p><strong>Fonte:</strong> SQLite, <a href="https://www.sqlite.org/fileformat2.html" target="_blank" rel="noopener noreferrer">Database File Format<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-arvore-b-do-rust-fica-na-memoria">2. A árvore B do Rust fica na memória</h3>
+<p>A linguagem Rust traz na biblioteca um mapa em ordem, o <code>BTreeMap</code>. Ele é uma árvore B, embora não use o disco.</p>
+<p>A documentação explica o motivo. Numa árvore binária, cada chave fica num lugar separado da memória, e cada passo pode precisar esperar por ela. Num nó de árvore B, as chaves ficam <strong>lado a lado</strong>, e o processador as lê juntas. Também são menos pedidos de memória.</p>
+<p>É a ideia deste capítulo em outra escala: a memória também entrega um bloco de cada vez, só que bem menor.</p>
+<p><strong>Fonte:</strong> Rust, <a href="https://doc.rust-lang.org/std/collections/struct.BTreeMap.html" target="_blank" rel="noopener noreferrer">BTreeMap<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-postgresql-ordena-o-que-nao-cabe-na-memoria">3. O PostgreSQL ordena o que não cabe na memória</h3>
+<p>Quando uma consulta pede dados em ordem, o PostgreSQL tenta ordenar na memória. Se passar do limite permitido, ele faz o que está no resumo:</p>
+<ol>
+<li>ordena um pedaço por vez e grava cada um num arquivo temporário;</li>
+<li>junta vários pedaços de uma vez, sempre pelo menor dos topos.</li>
+</ol>
+<p>Duas escolhas dele:</p>
+<ul>
+<li>para achar o menor topo, ele usa um <strong>heap</strong>, e não uma árvore de perdedores;</li>
+<li>de cada pedaço, ele lê um bloco grande por vez, para o disco trabalhar em sequência.</li>
+</ul>
+<p>Quem quiser ver uma árvore de perdedores num programa publicado pode olhar a biblioteca <a href="https://github.com/bboreham/go-loser" target="_blank" rel="noopener noreferrer">go-loser<span class="sr-only"> (abre em nova aba)</span></a>, para a linguagem Go.</p>
+<p><strong>Fonte:</strong> o comentário no começo de <a href="https://github.com/postgres/postgres/blob/master/src/backend/utils/sort/tuplesort.c" target="_blank" rel="noopener noreferrer">tuplesort.c<span class="sr-only"> (abre em nova aba)</span></a>, no código do PostgreSQL</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/arvores-que-se-equilibram"><span>Anterior:</span> Árvores que se equilibram</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/quadtree-de-pontos-e-arvore-r"><span>Próximo:</span> Quadtree de pontos e árvore R</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

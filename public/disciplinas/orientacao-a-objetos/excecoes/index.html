@@ -1,0 +1,473 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exceções | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="O caminho de um erro pelo programa, e quem deve cuidar dele." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/excecoes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Exceções | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="O caminho de um erro pelo programa, e quem deve cuidar dele." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/excecoes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Exceções</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 5 de 11</p>
+        <h1>Exceções</h1>
+        <p class="faixa__resumo">O caminho de um erro pelo programa, e quem deve cuidar dele.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/excecoes">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#lancar">Lançar</a></li>
+                  <li class="guia-sumario__n3"><a href="#tratar">Tratar</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-tipos-de-excecao">Dois tipos de exceção</a></li>
+                  <li class="guia-sumario__n3"><a href="#escrever-a-sua">Escrever a sua</a></li>
+                  <li class="guia-sumario__n3"><a href="#fechar-o-que-abriu">Fechar o que abriu</a></li>
+                  <li class="guia-sumario__n3"><a href="#cinco-cuidados">Cinco cuidados</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lancar-e-tratar">Lançar e tratar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-ordem-das-letras">1. A ordem das letras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-dia-na-recepcao">2. Um dia na recepção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-excecao-que-sobe">3. A exceção que sobe</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-tipo">Escolher o tipo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-verificada-ou-nao">4. Verificada ou não?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-ordem-dos-catch">5. A ordem dos catch</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dois-recursos">6. Dois recursos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escrever-bem">Escrever bem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-insercao-nao-permitida">7. A inserção não permitida</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-achar-a-causa">8. Achar a causa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-pela-metade">9. Pela metade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-a-filha-que-promete-menos">10. A filha que promete menos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-tentar-de-novo">11. Tentar de novo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-excecao-ou-if">12. Exceção ou if?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-ler-um-arquivo-sem-deixar-aberto">1. Ler um arquivo sem deixar aberto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-mensagem-que-conta-demais">2. A mensagem que conta demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-quando-fechar-tambem-da-errado">3. Quando fechar também dá errado</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Quando um método não consegue fazer o que prometeu, ele <strong>lança</strong> uma exceção.</li>
+<li>A exceção sobe, de quem foi chamado para quem chamou, até alguém <strong>tratar</strong>.</li>
+<li>Quem descobre o problema quase nunca é quem sabe resolver.</li>
+<li>Se ninguém trata, o programa para e mostra o caminho que ela fez.</li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>Um guarda-volumes tem portas numeradas. O que <code>guardar</code> faz se a porta já está ocupada?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int r = armario.guardar(1, &quot;casaco&quot;);
+if (r == -1) { /* ocupada */ }
+if (r == -2) { /* não existe */ }</code></pre></div>
+<p>Com códigos assim, basta esquecer um <code>if</code> para o casaco sumir sem aviso. A exceção muda isso: o erro não passa despercebido, a não ser que alguém o esconda.</p>
+<h3 id="lancar">Lançar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (portas[i] != null) {
+    throw new PortaOcupadaException(porta);
+}
+portas[i] = objeto;</code></pre></div>
+<p>O <code>throw</code> recebe um <strong>objeto</strong> e sai do método na hora. A linha de baixo não roda.</p>
+<h3 id="tratar">Tratar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>try {
+    armario.guardar(1, &quot;casaco&quot;);
+    System.out.println(&quot;Guardado.&quot;);
+} catch (PortaOcupadaException e) {
+    System.out.println(&quot;Não deu: &quot; + e.getMessage());
+} finally {
+    atendimentos++;
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Tratar: Parte, Quando roda" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Quando roda</th></tr></thead>
+<tbody>
+<tr><td><code>try</code></td><td>sempre começa. Para na linha que lançar</td></tr>
+<tr><td><code>catch</code></td><td>só se a exceção for do tipo dele, ou de uma filha</td></tr>
+<tr><td><code>finally</code></td><td>nos dois casos, com erro ou sem erro</td></tr>
+</tbody></table></div>
+<ul>
+<li>Roda <strong>um</strong> <code>catch</code> só: o primeiro que combinar, de cima para baixo.</li>
+<li>Ponha o tipo mais específico em cima. Se a mãe vier antes, o de baixo nunca rodaria, e o Java não compila.</li>
+<li>Dois tipos com a mesma resposta cabem num só: <code>catch (A | B e)</code>.</li>
+<li>Se nenhum combinar, o <code>finally</code> roda, e a exceção continua subindo.</li>
+</ul>
+<h3 id="dois-tipos-de-excecao">Dois tipos de exceção</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Dois tipos de exceção: Verificada, Não verificada" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Verificada</th><th scope="col">Não verificada</th></tr></thead>
+<tbody>
+<tr><th scope="row">Herda de</th><td><code>Exception</code></td><td><code>RuntimeException</code></td></tr>
+<tr><th scope="row">O Java obriga a cuidar</th><td>sim, ao compilar</td><td>não</td></tr>
+<tr><th scope="row">Serve para</th><td>o que pode acontecer mesmo num programa certo</td><td>defeito de quem chamou</td></tr>
+<tr><th scope="row">Aqui</th><td><code>PortaOcupadaException</code></td><td><code>IllegalArgumentException</code></td></tr>
+</tbody></table></div>
+<p>&quot;Cuidar&quot; quer dizer uma de duas coisas: tratar com <code>catch</code>, ou avisar na assinatura que ela pode sair:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public void guardar(int porta, String objeto) throws PortaOcupadaException</code></pre></div>
+<p>Há ainda <code>Error</code>, para problemas graves da máquina do Java, como falta de memória. Em geral, não se trata.</p>
+<h3 id="escrever-a-sua">Escrever a sua</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class PortaOcupadaException extends Exception {
+    private final int porta;
+
+    public PortaOcupadaException(int porta) {
+        super(&quot;a porta &quot; + porta + &quot; está ocupada&quot;);
+        this.porta = porta;
+    }
+}</code></pre></div>
+<p>Uma exceção é uma classe comum. O <code>super</code> recebe a mensagem. Um campo com o dado ajuda quem trata: é melhor que recortar o número do texto.</p>
+<p>Antes de escrever, veja se o Java já tem uma que sirva:</p>
+<ul>
+<li><code>IllegalArgumentException</code>: o valor recebido não serve;</li>
+<li><code>IllegalStateException</code>: o objeto não está pronto para isso agora.</li>
+</ul>
+<h4 id="trocar-sem-perder-a-causa">Trocar sem perder a causa</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>catch (NumberFormatException e) {
+    throw new IllegalArgumentException(&quot;a porta precisa ser um número&quot;, e);
+}</code></pre></div>
+<p>A recepção fala de portas, e não de conversão de texto. Trocar a exceção faz sentido. O <code>e</code> no fim guarda a original, e o relatório mostra as duas, com <code>Caused by</code>.</p>
+<h3 id="fechar-o-que-abriu">Fechar o que abriu</h3>
+<p>Arquivo e conexão precisam ser fechados, mesmo se algo falhar no meio. O <strong>try com recurso</strong> cuida disso:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try (Registro r = new Registro(linhas)) {
+    r.anotar(&quot;pedido&quot;);
+}</code></pre></div>
+<ul>
+<li>Serve para qualquer classe que cumpra a interface <code>AutoCloseable</code>, que tem o método <code>close</code>.</li>
+<li>O <code>close</code> roda no fim do bloco, e <strong>antes</strong> do <code>catch</code>.</li>
+<li>Com dois recursos, fecha na ordem contrária à que abriu.</li>
+</ul>
+<h3 id="cinco-cuidados">Cinco cuidados</h3>
+<ol>
+<li><strong>Não deixe o <code>catch</code> vazio.</strong> O erro some, e o programa segue errado.</li>
+<li><strong>Não pegue <code>Exception</code> para tratar um caso só.</strong> Você esconde defeitos que nem imaginou.</li>
+<li><strong>Confira antes de mudar.</strong> A exceção não desfaz o que já foi feito.</li>
+<li><strong>Não use <code>return</code> no <code>finally</code>.</strong> Ele apaga a exceção que estava saindo.</li>
+<li><strong>Não use exceção no lugar de um <code>if</code>.</strong> Se dá para perguntar antes, pergunte.</li>
+</ol>
+<p>A <a href="/laboratorio/excecoes">demonstração</a> mostra o caminho da exceção e o que acontece quando um cuidado é esquecido.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Se o <code>try</code> chega ao fim sem erro, o que roda depois dele?</li>
+<li>Por que <code>guardar</code> não mostra a mensagem na tela ela mesma?</li>
+<li>Uma <code>RuntimeException</code> precisa aparecer no <code>throws</code>?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O <code>finally</code>, se houver, e depois a linha seguinte. Nenhum <code>catch</code> roda.</li>
+<li>Porque ela não sabe quem chamou. Pode ser uma tela, um site ou um teste. Cada um responde do seu jeito.</li>
+<li>Não. O Java só cobra as verificadas.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-lancar-e-tratar">Lançar e tratar</h3>
+<h4 id="exercicios-1-a-ordem-das-letras">1. A ordem das letras</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela com <code>texto</code> igual a <code>&quot;5&quot;</code>? E com <code>&quot;cinco&quot;</code>?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try {
+    System.out.print(&quot;A &quot;);
+    Integer.parseInt(texto);
+    System.out.print(&quot;B &quot;);
+} catch (NumberFormatException e) {
+    System.out.print(&quot;C &quot;);
+} finally {
+    System.out.print(&quot;D &quot;);
+}
+System.out.print(&quot;E &quot;);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Com <code>&quot;5&quot;</code>, o <code>try</code> vai até o fim, e o <code>catch</code> é pulado. Com <code>&quot;cinco&quot;</code>, o <code>parseInt</code> lança, e o B nunca aparece. O D e o E saem nos dois casos.</p>
+<p><strong>Resposta:</strong> <code>A B D E</code> e <code>A C D E</code>.</p>
+</div></details>
+<h4 id="exercicios-2-um-dia-na-recepcao">2. Um dia na recepção</h4>
+<p><strong>Enunciado.</strong> Um armário novo tem 2 portas. Chegam cinco pedidos, nesta ordem: bolsa na 2, livro na 2, livro na 3, nada na 1 e livro na 1. O que a <code>Recepcao</code> responde? Quantos atendimentos ela conta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Um dia na recepção: Pedido, Resposta" tabindex="0"><table>
+<thead><tr><th scope="col">Pedido</th><th scope="col">Resposta</th></tr></thead>
+<tbody>
+<tr><td>bolsa na 2</td><td>Guardado na porta 2.</td></tr>
+<tr><td>livro na 2</td><td>Não deu: a porta 2 está ocupada. Portas livres: 1.</td></tr>
+<tr><td>livro na 3</td><td>Não deu: não existe a porta 3.</td></tr>
+<tr><td>nada na 1</td><td>Não deu: falta dizer o que guardar.</td></tr>
+<tr><td>livro na 1</td><td>Guardado na porta 1.</td></tr>
+</tbody></table></div>
+<p><strong>Resposta.</strong> Cinco atendimentos: o <code>finally</code> conta também os que falharam.</p>
+</div></details>
+<h4 id="exercicios-3-a-excecao-que-sobe">3. A exceção que sobe</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela com <code>a()</code>?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>static void c() {
+    System.out.println(&quot;c&quot;);
+    throw new IllegalStateException();
+}
+static void b() {
+    try {
+        c();
+        System.out.println(&quot;b&quot;);
+    } finally {
+        System.out.println(&quot;fim de b&quot;);
+    }
+}
+static void a() {
+    try {
+        b();
+        System.out.println(&quot;a&quot;);
+    } catch (IllegalStateException e) {
+        System.out.println(&quot;cuidei&quot;);
+    }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O <code>c</code> lança. O <code>b</code> não tem <code>catch</code>: roda só o <code>finally</code>, e a exceção segue para o <code>a</code>, que trata. As linhas que mostram &quot;b&quot; e &quot;a&quot; são puladas.</p>
+<p><strong>Resposta:</strong> <code>c</code>, <code>fim de b</code>, <code>cuidei</code>.</p>
+</div></details>
+<h3 id="exercicios-escolher-o-tipo">Escolher o tipo</h3>
+<h4 id="exercicios-4-verificada-ou-nao">4. Verificada ou não?</h4>
+<p><strong>Enunciado.</strong> Escolha para cada caso: a) chamar <code>sacar(-5)</code>; b) o arquivo que a pessoa escolheu não existe mais; c) usar um registro que já foi fechado; d) não há saldo para o saque.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) Não verificada, <code>IllegalArgumentException</code>: quem chamou errou.</li>
+<li>b) Verificada: acontece com um programa certo. O Java usa <code>NoSuchFileException</code>, que descende de <code>IOException</code>.</li>
+<li>c) Não verificada, <code>IllegalStateException</code>.</li>
+<li>d) Em geral, verificada e escrita por você, como <code>SaldoInsuficienteException</code>: quem chama deve pensar no caso. Há quem prefira não verificada. O importante é ser a mesma escolha no programa todo.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-5-a-ordem-dos-catch">5. A ordem dos catch</h4>
+<p><strong>Enunciado.</strong> Por que isto não compila?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try {
+    ler();
+} catch (Exception e) {
+    System.out.println(&quot;algo deu errado&quot;);
+} catch (java.io.IOException e) {
+    System.out.println(&quot;não consegui ler&quot;);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong> <code>IOException</code> é filha de <code>Exception</code>. O primeiro <code>catch</code> já pega todas, e o segundo nunca rodaria. Inverta: o mais específico em cima.</p>
+</div></details>
+<h4 id="exercicios-6-dois-recursos">6. Dois recursos</h4>
+<p><strong>Enunciado.</strong> <code>Porta</code> mostra o seu nome ao fechar. O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try (Porta um = new Porta(&quot;um&quot;); Porta dois = new Porta(&quot;dois&quot;)) {
+    System.out.println(&quot;uso&quot;);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O bloco roda primeiro. Depois, fecha na ordem contrária à que abriu. Faz sentido: o segundo pode depender do primeiro.</p>
+<p><strong>Resposta:</strong> <code>uso</code>, <code>dois</code>, <code>um</code>.</p>
+</div></details>
+<h3 id="exercicios-escrever-bem">Escrever bem</h3>
+<h4 id="exercicios-7-a-insercao-nao-permitida">7. A inserção não permitida</h4>
+<p><strong>Enunciado.</strong> Um painel tem 5 casas para números, de 0 a 4, como num vetor. (As portas do armário começam em 1.) Pôr um número numa casa já preenchida deve lançar uma exceção sua, que diga a casa e o número que está lá.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class CasaPreenchidaException extends Exception {
+    private static final long serialVersionUID = 1L;
+
+    private final int casa;
+
+    public CasaPreenchidaException(int casa, int atual) {
+        super(&quot;a casa &quot; + casa + &quot; já tem o número &quot; + atual);
+        this.casa = casa;
+    }
+
+    public int getCasa() {
+        return casa;
+    }
+}
+
+public class Painel {
+    private final Integer[] casas = new Integer[5];
+
+    public void por(int casa, int numero) throws CasaPreenchidaException {
+        if (casas[casa] != null) {
+            throw new CasaPreenchidaException(casa, casas[casa]);
+        }
+        casas[casa] = numero;
+    }
+}</code></pre></div>
+<p><strong>Resposta.</strong> O vetor é de <code>Integer</code>, e não de <code>int</code>, para separar &quot;vazia&quot; (<code>null</code>) de &quot;tem um zero&quot;. Uma casa que não existe já lança <code>ArrayIndexOutOfBoundsException</code>, sem escrever nada.</p>
+</div></details>
+<h4 id="exercicios-8-achar-a-causa">8. Achar a causa</h4>
+<p><strong>Enunciado.</strong> Alguém digitou <code>7b</code> como porta. Qual é a mensagem da exceção que sai de <code>lerPorta</code>? E a da causa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O <code>parseInt</code> lança uma <code>NumberFormatException</code> que cita o texto. O <code>lerPorta</code> lança outra, em palavras de quem usa o armário, e guarda a primeira.</p>
+<p><strong>Resposta:</strong> &quot;a porta precisa ser um número&quot;. A causa diz <code>For input string: &quot;7b&quot;</code>.</p>
+</div></details>
+<h4 id="exercicios-9-pela-metade">9. Pela metade</h4>
+<p><strong>Enunciado.</strong> O que fica errado se a conta de destino recusar o depósito? Conserte.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void transferir(Conta de, Conta para, int valor) {
+    de.sacar(valor);
+    para.depositar(valor);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O dinheiro já saiu de uma conta e não entrou na outra. A exceção não devolve. Há dois consertos:</p>
+<ul>
+<li>conferir antes tudo o que pode ser recusado, e só depois mudar;</li>
+<li>se só dá para saber tentando, desfazer e deixar a exceção seguir:</li>
+</ul>
+<div class="guia-copiavel"><pre tabindex="0"><code>void transferir(Conta de, Conta para, int valor) {
+    de.sacar(valor);
+    try {
+        para.depositar(valor);
+    } catch (RuntimeException e) {
+        de.depositar(valor);
+        throw e;
+    }
+}</code></pre></div>
+<p><strong>Resposta.</strong> O <code>throw e</code> é importante: quem pediu a transferência precisa saber que ela não aconteceu.</p>
+</div></details>
+<h4 id="exercicios-10-a-filha-que-promete-menos">10. A filha que promete menos</h4>
+<p><strong>Enunciado.</strong> Por que <code>ArmarioRemoto</code> não compila?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class ArmarioRemoto extends Armario {
+    // ...
+    @Override
+    public void guardar(int porta, String objeto) throws Exception { ... }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Quem tem uma variável <code>Armario</code> se preparou só para <code>PortaOcupadaException</code>. Se a filha pudesse lançar qualquer <code>Exception</code>, essa pessoa seria pega de surpresa.</p>
+<p><strong>Resposta.</strong> Ao trocar um método, a filha pode declarar as mesmas exceções verificadas, filhas delas ou nenhuma. Nunca outras. As não verificadas são livres.</p>
+</div></details>
+<h4 id="exercicios-11-tentar-de-novo">11. Tentar de novo</h4>
+<p><strong>Enunciado.</strong> Escreva um método que guarda na primeira porta livre e devolve o número dela.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Um jeito é tentar cada porta e tratar a recusa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int guardarOndeDer(Armario armario, int portas, String objeto) {
+    for (int porta = 1; porta &lt;= portas; porta++) {
+        try {
+            armario.guardar(porta, objeto);
+            return porta;
+        } catch (PortaOcupadaException e) {
+            // ocupada: tenta a próxima
+        }
+    }
+    throw new IllegalStateException(&quot;todas as portas estão ocupadas&quot;);
+}</code></pre></div>
+<p><strong>Resposta.</strong> Funciona, e aqui o <code>catch</code> sem código tem motivo, escrito no comentário. Mas é um sinal de que falta algo no armário: com um método <code>primeiraLivre()</code>, um <code>if</code> resolveria.</p>
+</div></details>
+<h4 id="exercicios-12-excecao-ou-if">12. Exceção ou if?</h4>
+<p><strong>Enunciado.</strong> Melhore.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int i = 0;
+try {
+    while (true) {
+        System.out.println(nomes[i++]);
+    }
+} catch (ArrayIndexOutOfBoundsException e) {
+    // acabou
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> O fim do vetor não é um erro: dá para saber antes, com <code>for (String nome : nomes)</code>. A versão com exceção ainda esconde defeitos. Se o código de dentro errar uma posição de outro vetor, o laço acaba calado.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-ler-um-arquivo-sem-deixar-aberto">1. Ler um arquivo sem deixar aberto</h3>
+<p>O método <code>Files.lines</code> lê um arquivo linha a linha, sem carregar tudo na memória. Por isso, o arquivo fica aberto enquanto você lê. A documentação diz que ele deve ser usado num <code>try</code> com recurso, para fechar logo depois:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try (Stream&lt;String&gt; linhas = Files.lines(caminho)) {
+    linhas.forEach(System.out::println);
+}</code></pre></div>
+<p>Sem isso, um programa que roda por dias vai juntando arquivos abertos, até o sistema recusar o próximo.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#lines(java.nio.file.Path" target="_blank" rel="noopener noreferrer">Files.lines<span class="sr-only"> (abre em nova aba)</span></a>)</p>
+<h3 id="usos-praticos-2-a-mensagem-que-conta-demais">2. A mensagem que conta demais</h3>
+<p>Um site mostra na tela a mensagem da exceção: &quot;arquivo não encontrado&quot;, com o caminho completo. Quem ataca aprende como as pastas do servidor estão organizadas, e às vezes até o nome de um usuário.</p>
+<p>O guia de segurança da Oracle trata disso na regra 2-1: tirar a informação sensível antes de passar a exceção para fora. É o trabalho da <code>Recepcao</code>. Ela trata o erro, mostra uma frase simples e guarda o detalhe para quem cuida do sistema.</p>
+<p><strong>Fonte:</strong> Oracle, <a href="https://www.oracle.com/java/technologies/javase/seccodeguide.html" target="_blank" rel="noopener noreferrer">Secure Coding Guidelines for Java SE<span class="sr-only"> (abre em nova aba)</span></a>, regra 2-1</p>
+<h3 id="usos-praticos-3-quando-fechar-tambem-da-errado">3. Quando fechar também dá errado</h3>
+<p>O <code>try</code> falhou, e o <code>close</code> falhou em seguida. Qual das duas exceções sai? No <code>try</code> com recurso, sai a primeira, que é a que explica o problema. A segunda não se perde: fica guardada dentro dela, e aparece no relatório como <code>Suppressed</code>. O método <code>getSuppressed</code> devolve a lista.</p>
+<p>Com um <code>finally</code> escrito à mão, seria o contrário: a do <code>close</code> tomaria o lugar da primeira.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html" target="_blank" rel="noopener noreferrer">Throwable<span class="sr-only"> (abre em nova aba)</span></a>, e <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html" target="_blank" rel="noopener noreferrer">especificação do Java 21, parte 14.20<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces"><span>Anterior:</span> Classes abstratas e interfaces</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/colecoes-e-genericos"><span>Próximo:</span> Coleções e genéricos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

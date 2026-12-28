@@ -173,7 +173,7 @@
 <tr><td><code>boolean</code></td><td><code>true</code>, <code>false</code></td></tr>
 <tr><td><code>undefined</code></td><td>ainda sem valor</td></tr>
 <tr><td><code>null</code></td><td>vazio de propósito</td></tr>
-<tr><td><code>object</code></td><td><code>{ nome: &quot;Ana&quot; }</code>, <code>[1, 2]</code>, funções à parte</td></tr>
+<tr><td><code>object</code></td><td><code>{ nome: &quot;Ana&quot; }</code>, <code><span class="guia-inteiro">[1, 2]</span></code>, funções à parte</td></tr>
 </tbody></table></div>
 <p>Há ainda <code>bigint</code>, para inteiros enormes, e <code>symbol</code>.</p>
 <p>O <code>+</code> soma números e <strong>junta</strong> textos. Basta um lado ser texto: <code>&quot;5&quot; + 3</code> é <code>&quot;53&quot;</code>. O valor de um campo da página é sempre texto: use <code>Number(campo.value)</code>.</p>
@@ -222,7 +222,7 @@ const caro = { ...produto, preco: 2 }; // copia e troca um campo</code></pre></d
 <tr><td><code>filter(f)</code></td><td>fica com os que passam</td><td>não</td></tr>
 <tr><td><code>find(f)</code></td><td>devolve o primeiro que passa</td><td>não</td></tr>
 <tr><td><code>reduce(f, inicio)</code></td><td>junta tudo num valor</td><td>não</td></tr>
-<tr><td><code>concat(outra)</code>, <code>[...a, ...b]</code></td><td>une listas</td><td>não</td></tr>
+<tr><td><code>concat(outra)</code>, <code><span class="guia-inteiro">[...a,</span> ...b]</code></td><td>une listas</td><td>não</td></tr>
 <tr><td><code>toSorted(f)</code></td><td>põe em ordem, numa lista nova</td><td>não</td></tr>
 <tr><td><code>push</code>, <code>splice</code>, <code>sort</code></td><td>inclui, tira ou insere, ordena</td><td><strong>sim</strong></td></tr>
 </tbody></table></div>

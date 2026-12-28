@@ -1,0 +1,454 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hashing que cresce | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Aumentar a tabela sem mudar tudo de lugar, com um diretório de bits ou um balde por vez." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/hashing-que-cresce" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Hashing que cresce | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Aumentar a tabela sem mudar tudo de lugar, com um diretório de bits ou um balde por vez." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/hashing-que-cresce" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Hashing que cresce</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 3 de 10</p>
+        <h1>Hashing que cresce</h1>
+        <p class="faixa__resumo">Aumentar a tabela sem mudar tudo de lugar, com um diretório de bits ou um balde por vez.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/hashing-que-cresce">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#crescer-de-uma-vez">Crescer de uma vez</a></li>
+                  <li class="guia-sumario__n3"><a href="#baldes">Baldes</a></li>
+                  <li class="guia-sumario__n3"><a href="#hashing-extensivel">Hashing extensível</a></li>
+                  <li class="guia-sumario__n3"><a href="#hashing-linear">Hashing linear</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparar">Comparar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-crescer-de-uma-vez">Crescer de uma vez</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-muda-de-lugar">1. Quem muda de lugar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dobrar-ou-somar-100">2. Dobrar ou somar 100</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-hashing-extensivel">Hashing extensível</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-entrada-do-diretorio">3. A entrada do diretório</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-inserir">4. Inserir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-contar-as-entradas">5. Contar as entradas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-chaves-parecidas">6. Chaves parecidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-achar-o-amigo">7. Achar o amigo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-remover">8. Remover</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-hashing-linear">Hashing linear</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-inserir">9. Inserir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-que-conta-usar">10. Que conta usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-quantos-baldes">11. Quantos baldes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher">Escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-qual-tecnica">12. Qual técnica</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-indice-hash-do-postgresql">1. O índice hash do PostgreSQL</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-pastas-com-muitos-arquivos-no-gfs2">2. Pastas com muitos arquivos, no GFS2</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-redis-cresce-aos-poucos">3. O Redis cresce aos poucos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> função hash, colisão e ocupação estão no <a href="/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes">capítulo 2</a>.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma tabela hash cheia fica lenta e precisa crescer.</li>
+<li>Mudar o tamanho muda a conta, e quase toda chave troca de lugar.</li>
+<li>O hashing <strong>extensível</strong> divide só o balde que encheu e usa um diretório para achar os baldes.</li>
+<li>O hashing <strong>linear</strong> divide um balde de cada vez, em ordem, e não precisa de diretório.</li>
+</ul>
+<h3 id="crescer-de-uma-vez">Crescer de uma vez</h3>
+<p>O jeito mais simples tem três passos:</p>
+<ol>
+<li>reservar uma tabela maior;</li>
+<li><strong>refazer a conta</strong> de cada chave com o tamanho novo;</li>
+<li>guardar a chave na posição nova.</li>
+</ol>
+<p>Copiar cada chave para a mesma posição é um erro. Com 5 posições, o 7 fica na 2. Com 11, a busca procura na 7 e não acha.</p>
+<h4 id="quanto-custa">Quanto custa</h4>
+<p>Uma inserção que faz a tabela crescer copia todas as chaves. Mas isso é raro, se a tabela <strong>dobra</strong> de tamanho. Para guardar 1.000 chaves, começando com 1 posição, são 1.023 cópias no total: perto de 1 por chave.</p>
+<p>Na média, é barato. O problema é a inserção azarada: com um milhão de chaves, ela para tudo para copiar um milhão. Num arquivo em disco, é pior ainda.</p>
+<p>As duas técnicas a seguir espalham esse trabalho.</p>
+<h3 id="baldes">Baldes</h3>
+<p>Aqui, cada posição guarda um <strong>balde</strong>, em que cabem várias chaves. Num arquivo, um balde costuma ser um bloco do disco, que é lido de uma vez só. O que custa caro é o número de baldes abertos.</p>
+<h3 id="hashing-extensivel">Hashing extensível</h3>
+<h4 id="os-primeiros-bits">Os primeiros bits</h4>
+<p>A chave é vista em binário. Os primeiros bits dizem em que balde ela está. Com chaves de 4 bits:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os primeiros bits: Chave, Em binário, 2 primeiros bits" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Em binário</th><th scope="col">2 primeiros bits</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>0101</td><td>01</td></tr>
+<tr><td>9</td><td>1001</td><td>10</td></tr>
+<tr><td>14</td><td>1110</td><td>11</td></tr>
+</tbody></table></div>
+<p>O <strong>diretório</strong> é um vetor com uma entrada para cada combinação de bits. Cada entrada aponta para um balde.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os primeiros bits: Nome, O que é" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">O que é</th></tr></thead>
+<tbody>
+<tr><td>profundidade global</td><td>quantos bits o diretório usa. Com <code>d</code> bits, são 2ᵈ entradas</td></tr>
+<tr><td>profundidade local</td><td>quantos bits as chaves de um balde têm em comum</td></tr>
+</tbody></table></div>
+<p>Se a local é menor que a global, mais de uma entrada aponta para o mesmo balde.</p>
+<h4 id="inserir">Inserir</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Inserir: Situação, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td>há espaço no balde</td><td>a chave entra</td></tr>
+<tr><td>balde cheio, local <strong>menor</strong> que a global</td><td>só o balde se divide, e metade das entradas dele passa para o balde novo</td></tr>
+<tr><td>balde cheio, local <strong>igual</strong> à global</td><td>o diretório dobra, e depois o balde se divide</td></tr>
+</tbody></table></div>
+<p>Dobrar o diretório copia ponteiros, e não chaves. E só as chaves do balde cheio são repartidas.</p>
+<p>Depois de dividir, as chaves podem cair todas do mesmo lado. Nesse caso, divide-se de novo.</p>
+<h4 id="remover">Remover</h4>
+<p>O <strong>amigo</strong> de um balde é o que só difere no último bit: 010 e 011, por exemplo. Se os dois têm a mesma profundidade local e as chaves cabem num só, eles se juntam.</p>
+<p>Quando nenhum balde usa todos os bits do diretório, ele volta à metade.</p>
+<h4 id="quando-da-errado">Quando dá errado</h4>
+<p>Se muitas chaves começam com os mesmos bits, o diretório dobra várias vezes para separar poucas chaves. Com chaves de 8 bits e 2 por balde, guardar 0, 1 e 2 já pede um diretório de 128 entradas.</p>
+<p>Por isso, na prática, os bits não vêm da chave, e sim do resultado de uma boa função hash. Esse resultado é a <strong>pseudochave</strong>. O nosso código usa a própria chave, para dar para conferir à mão.</p>
+<p>Várias chaves com a <strong>mesma</strong> pseudochave também são um problema: nenhum bit as separa. É preciso um limite e uma lista de extras.</p>
+<h3 id="hashing-linear">Hashing linear</h3>
+<blockquote><p>Não confunda com a <strong>sondagem linear</strong>, do <a href="/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes">capítulo 2</a>, que procura a próxima casa livre.</p></blockquote>
+<h4 id="a-regra-da-vez">A regra da vez</h4>
+<p>A tabela começa com <code>N</code> baldes. Uma variável, <code>vez</code>, diz qual é o próximo a se dividir: primeiro o 0, depois o 1, e assim por diante.</p>
+<p>Quando a <strong>carga</strong> passa de um limite, como 75%:</p>
+<ol>
+<li>o balde da vez se divide;</li>
+<li>o balde novo vai para o fim da tabela;</li>
+<li>a vez passa para o seguinte.</li>
+</ol>
+<p>A carga é o número de <strong>todas</strong> as chaves, também as extras, dividido pelo número de casas dos baldes. Por isso, ela pode passar de 100%.</p>
+<p>Quando todos os baldes do começo se dividiram, a rodada acaba. O número de baldes dobrou, e a vez volta ao 0.</p>
+<h4 id="os-extras">Os extras</h4>
+<p>O balde que se divide é o da vez, e pode <strong>não</strong> ser o que encheu. As chaves que não cabem ficam como extras, numa lista ligada ao balde, até chegar a vez dele.</p>
+<h4 id="duas-contas-ao-mesmo-tempo">Duas contas ao mesmo tempo</h4>
+<p>No meio da rodada, parte dos baldes já se dividiu. Com <code>base</code> baldes no começo da rodada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int b = chave % base;
+if (b &lt; vez) b = chave % (2 * base);</code></pre></div>
+<p>Se o balde vem antes da vez, ele já se dividiu, e vale a conta nova. Usar a conta nova para todos é um erro: ela pode dar um balde que ainda não existe.</p>
+<p>Quem se divide só manda chaves para um lugar. As chaves do balde <code>b</code> ficam nele ou vão para o <code>b + base</code>.</p>
+<h3 id="comparar">Comparar</h3>
+<p>Estas são medidas nossas, com 10 mil chaves sorteadas de 20 bits e baldes de 10:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparar: Extensível, Linear, limite de 80%" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Extensível</th><th scope="col">Linear, limite de 80%</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baldes</th><td>cerca de 1.440</td><td>1.250</td></tr>
+<tr><th scope="row">Casas ocupadas</th><td>cerca de 70%</td><td>80%, contando as extras</td></tr>
+<tr><th scope="row">Diretório</th><td>4.096 entradas</td><td>não tem</td></tr>
+<tr><th scope="row">Chaves extras</th><td>nenhuma</td><td>cerca de 900</td></tr>
+<tr><th scope="row">Mais chaves repartidas numa inserção</th><td>até 20</td><td>até 30</td></tr>
+</tbody></table></div>
+<p>Para crescer de uma vez, a última linha poderia chegar a milhares.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comparar: Pergunta, Extensível, Linear" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Extensível</th><th scope="col">Linear</th></tr></thead>
+<tbody>
+<tr><td>Quantos baldes a busca abre?</td><td>sempre 1, depois do diretório</td><td>1, mais os blocos de extras</td></tr>
+<tr><td>O que cresce de repente?</td><td>o diretório, que dobra</td><td>nada</td></tr>
+<tr><td>Onde a técnica sofre?</td><td>chaves com os mesmos primeiros bits</td><td>baldes cheios que esperam a vez</td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/hashing-que-cresce">demonstração</a> mostra as duas técnicas crescendo, e a extensível encolhendo, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que dobrar o diretório é mais barato que dobrar a tabela?</li>
+<li>Um balde tem profundidade local 2, e o diretório tem global 4. Quantas entradas apontam para ele?</li>
+<li>No hashing linear, por que um balde cheio pode não se dividir logo?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque só os ponteiros são copiados. As chaves ficam onde estão, menos as do balde que se divide.</li>
+<li>2 elevado a 4 − 2: são 4 entradas.</li>
+<li>Porque quem se divide é o balde da vez, em ordem. O cheio usa a lista de extras enquanto espera.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-crescer-de-uma-vez">Crescer de uma vez</h3>
+<h4 id="exercicios-1-quem-muda-de-lugar">1. Quem muda de lugar</h4>
+<p><strong>Enunciado.</strong> Uma tabela com listas passa de 7 para 17 posições. Para onde vão 5, 19, 24 e 35? Quem continua na mesma posição?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Quem muda de lugar: Chave, Resto por 7, Resto por 17" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Resto por 7</th><th scope="col">Resto por 17</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>5</td><td>5</td></tr>
+<tr><td>19</td><td>5</td><td>2</td></tr>
+<tr><td>24</td><td>3</td><td>7</td></tr>
+<tr><td>35</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 5, 2, 7 e 1. Só o 5 fica, porque é menor que os dois tamanhos.</p>
+</div></details>
+<h4 id="exercicios-2-dobrar-ou-somar-100">2. Dobrar ou somar 100</h4>
+<p><strong>Enunciado.</strong> Um programa guarda 1.000 chaves e só cresce quando a tabela está cheia. Compare duas regras pelo total de chaves copiadas:</p>
+<ul>
+<li>a) começa com 1 posição e dobra;</li>
+<li>b) começa com 100 posições e soma 100.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>a)</strong> Copia 1, 2, 4… até 512. A soma é 1.023.</li>
+<li><strong>b)</strong> Copia 100, 200, 300… até 900. A soma é 4.500.</li>
+</ul>
+<p><strong>Resposta:</strong> 1.023 e 4.500. E a diferença aumenta: com mais chaves, a regra b copia cada vez mais por chave, e a regra a continua perto de 1.</p>
+</div></details>
+<h3 id="exercicios-hashing-extensivel">Hashing extensível</h3>
+<h4 id="exercicios-3-a-entrada-do-diretorio">3. A entrada do diretório</h4>
+<p><strong>Enunciado.</strong> As chaves têm 5 bits, e o diretório usa 3. Em que entrada caem o 22 e o 7?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 22 é 10110, e os 3 primeiros bits são 101, que valem 5. O 7 é 00111, e os 3 primeiros são 001.</p>
+<p><strong>Resposta:</strong> entradas 5 e 1. No código, a conta é <code>chave &gt;&gt; 2</code>.</p>
+</div></details>
+<h4 id="exercicios-4-inserir">4. Inserir</h4>
+<p><strong>Enunciado.</strong> As chaves têm 5 bits, e cabem 2 por balde. Insira 6, 25, 13, 30, 9 e 28 numa tabela vazia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Inserir: Chave, Em binário, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Em binário</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>00110</td><td>entra no único balde</td></tr>
+<tr><td>25</td><td>11001</td><td>entra</td></tr>
+<tr><td>13</td><td>01101</td><td>balde cheio: o diretório passa a 1 bit, e o balde se divide</td></tr>
+<tr><td>30</td><td>11110</td><td>entra com o 25</td></tr>
+<tr><td>9</td><td>01001</td><td>o balde 0 está cheio: o diretório passa a 2 bits, e ele se divide</td></tr>
+<tr><td>28</td><td>11100</td><td>o balde 1 está cheio e se divide, sem dobrar</td></tr>
+</tbody></table></div>
+<p>Na última linha, o 25 e o 30 começam com 11, e o 28 também. O balde 11 continua cheio. O diretório passa a 3 bits, e ele se divide de novo.</p>
+<p><strong>Resposta:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Inserir: Bits do balde, Chaves" tabindex="0"><table>
+<thead><tr><th scope="col">Bits do balde</th><th scope="col">Chaves</th></tr></thead>
+<tbody>
+<tr><td>00</td><td>6</td></tr>
+<tr><td>01</td><td>13, 9</td></tr>
+<tr><td>10</td><td>nenhuma</td></tr>
+<tr><td>110</td><td>25</td></tr>
+<tr><td>111</td><td>30, 28</td></tr>
+</tbody></table></div>
+</div></details>
+<h4 id="exercicios-5-contar-as-entradas">5. Contar as entradas</h4>
+<p><strong>Enunciado.</strong> O diretório tem profundidade global 5. Quantas entradas ele tem? Quantas apontam para um balde com profundidade local 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> São 2⁵ = 32 entradas. O balde fixa 2 bits, e os outros 3 podem ser quaisquer: 2³ = 8.</p>
+<p><strong>Resposta:</strong> 32 e 8.</p>
+</div></details>
+<h4 id="exercicios-6-chaves-parecidas">6. Chaves parecidas</h4>
+<p><strong>Enunciado.</strong> As chaves têm 8 bits, e cabem 2 por balde. Só há três: 0, 1 e 2. De que tamanho fica o diretório? Como evitar isso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Em binário, são 00000000, 00000001 e 00000010. As três têm os 6 primeiros bits iguais. Só o sétimo separa o 2 dos outros.</p>
+<p><strong>Resposta:</strong> o diretório usa 7 bits: são 128 entradas e 8 baldes, 6 deles vazios. A saída é passar a chave por uma boa função hash e usar os bits do resultado.</p>
+</div></details>
+<h4 id="exercicios-7-achar-o-amigo">7. Achar o amigo</h4>
+<p><strong>Enunciado.</strong> Quem é o amigo do balde 110? E o do balde 10? Quando dois amigos podem se juntar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta:</strong> 111 e 11: muda só o último bit. Eles se juntam se têm a mesma profundidade local e se as chaves dos dois cabem num balde.</p>
+</div></details>
+<h4 id="exercicios-8-remover">8. Remover</h4>
+<p><strong>Enunciado.</strong> Na tabela final do exercício 4, remova o 13 e depois o 25.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Remover: Remove, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Remove</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td>13</td><td>o balde 01 fica com o 9 e se junta ao 00: 6 e 9 cabem num balde</td></tr>
+<tr><td>25</td><td>o 110 fica vazio e se junta ao 111. O balde que sobra, 11, se junta ao 10, que também está vazio</td></tr>
+</tbody></table></div>
+<p>Agora nenhum balde usa mais de 1 bit, e o diretório encolhe duas vezes.</p>
+<p><strong>Resposta:</strong> diretório de 1 bit. Balde 0: 6 e 9. Balde 1: 30 e 28.</p>
+</div></details>
+<h3 id="exercicios-hashing-linear">Hashing linear</h3>
+<h4 id="exercicios-9-inserir">9. Inserir</h4>
+<p><strong>Enunciado.</strong> A tabela começa com 3 baldes de 2 casas. O limite de carga é 80%. Insira 9, 4, 7, 12, 11, 16 e 6.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Os quatro primeiros entram sem divisão: 4 chaves em 6 casas dão 67%.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Inserir: Chave, Balde, Carga, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Balde</th><th scope="col">Carga</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td>11</td><td>11 % 3 = 2</td><td>5 de 6, 83%</td><td>o balde 0 se divide: 12 fica, e 9 vai para o balde 3</td></tr>
+<tr><td>16</td><td>16 % 3 = 1</td><td>6 de 8, 75%</td><td>o balde 1 está cheio: o 16 é extra</td></tr>
+<tr><td>6</td><td>6 % 3 = 0, que já se dividiu; 6 % 6 = 0</td><td>7 de 8, 88%</td><td>o balde 1 se divide: 7 fica, e 4 e 16 vão para o balde 4</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Inserir: Balde, Chaves" tabindex="0"><table>
+<thead><tr><th scope="col">Balde</th><th scope="col">Chaves</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>12, 6</td></tr>
+<tr><td>1</td><td>7</td></tr>
+<tr><td>2</td><td>11</td></tr>
+<tr><td>3</td><td>9</td></tr>
+<tr><td>4</td><td>4, 16</td></tr>
+</tbody></table></div>
+<p>A vez é do balde 2.</p>
+</div></details>
+<h4 id="exercicios-10-que-conta-usar">10. Que conta usar</h4>
+<p><strong>Enunciado.</strong> A rodada começou com 4 baldes, e a vez é do balde 2. Onde a busca procura 9, 14, 7 e 4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Que conta usar: Chave, Resto por 4, Já se dividiu?, Balde" tabindex="0"><table>
+<thead><tr><th scope="col">Chave</th><th scope="col">Resto por 4</th><th scope="col">Já se dividiu?</th><th scope="col">Balde</th></tr></thead>
+<tbody>
+<tr><td>9</td><td>1</td><td>sim</td><td>9 % 8 = 1</td></tr>
+<tr><td>14</td><td>2</td><td>não</td><td>2</td></tr>
+<tr><td>7</td><td>3</td><td>não</td><td>3</td></tr>
+<tr><td>4</td><td>0</td><td>sim</td><td>4 % 8 = 4</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 1, 2, 3 e 4.</p>
+</div></details>
+<h4 id="exercicios-11-quantos-baldes">11. Quantos baldes</h4>
+<p><strong>Enunciado.</strong> Uma tabela linear começa com 4 baldes de 10 casas e tem limite de 80%. Quantos baldes ela tem depois de 1.000 inserções?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Cada balde a mais permite mais 8 chaves, que são 80% de 10. 1.000 dividido por 8 dá 125.</p>
+<p><strong>Resposta:</strong> 125.</p>
+</div></details>
+<h3 id="exercicios-escolher">Escolher</h3>
+<h4 id="exercicios-12-qual-tecnica">12. Qual técnica</h4>
+<p><strong>Enunciado.</strong> Que técnica serve melhor em cada caso?</p>
+<ul>
+<li>a) uma tabela na memória, de um programa que lê um arquivo e termina;</li>
+<li>b) uma tabela em disco, em que cada busca deve abrir um balde só;</li>
+<li>c) uma tabela em disco que cresce sempre, sem espaço para um diretório.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> Crescer de uma vez, dobrando: é simples, e a média é boa.</li>
+<li><strong>b)</strong> Extensível: o diretório leva direto ao balde, e não há extras.</li>
+<li><strong>c)</strong> Linear: não tem diretório e cresce um balde de cada vez.</li>
+</ul>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-indice-hash-do-postgresql">1. O índice hash do PostgreSQL</h3>
+<p>O PostgreSQL é um banco de dados. Um dos índices dele é uma tabela hash guardada em arquivo, e ela cresce <strong>um balde de cada vez</strong>. Quando entra um balde novo, exatamente um balde antigo se divide.</p>
+<p>É o desenho deste capítulo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. O índice hash do PostgreSQL: No capítulo, No PostgreSQL" tabindex="0"><table>
+<thead><tr><th scope="col">No capítulo</th><th scope="col">No PostgreSQL</th></tr></thead>
+<tbody>
+<tr><td>limite de carga</td><td>divide quando há mais chaves que o planejado por balde</td></tr>
+<tr><td>balde da vez</td><td>o número do balde antigo sai do número do novo, com uma máscara de bits</td></tr>
+<tr><td>extras</td><td>páginas extras, ligadas ao balde</td></tr>
+</tbody></table></div>
+<p>A documentação avisa que o número de baldes <strong>não diminui</strong>. Para encolher, é preciso refazer o índice. A <code>TabelaLinear</code> daqui também não diminui.</p>
+<p>O nome &quot;hashing linear&quot; não aparece nas páginas que lemos. A comparação é nossa, a partir do código.</p>
+<p><strong>Fontes:</strong> <a href="https://www.postgresql.org/docs/current/hash-index.html" target="_blank" rel="noopener noreferrer">Hash Indexes<span class="sr-only"> (abre em nova aba)</span></a>, na documentação, o <a href="https://github.com/postgres/postgres/blob/master/src/backend/access/hash/README" target="_blank" rel="noopener noreferrer">README<span class="sr-only"> (abre em nova aba)</span></a> do código e a função <code>_hash_expandtable</code>, em <a href="https://github.com/postgres/postgres/blob/master/src/backend/access/hash/hashpage.c" target="_blank" rel="noopener noreferrer">hashpage.c<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-pastas-com-muitos-arquivos-no-gfs2">2. Pastas com muitos arquivos, no GFS2</h3>
+<p>O GFS2 é um sistema de arquivos do Linux. Uma pasta pequena guarda a lista de nomes junto dos próprios dados dela. Quando a lista cresce, a pasta passa a usar <strong>hashing extensível</strong>:</p>
+<ul>
+<li>o diretório é um vetor de ponteiros para blocos;</li>
+<li>várias entradas podem apontar para o mesmo bloco;</li>
+<li>os <strong>primeiros bits</strong> do hash do nome dizem a entrada;</li>
+<li>quando um bloco enche, o vetor pode dobrar.</li>
+</ul>
+<p>O vetor tem um tamanho máximo. Depois dele, os blocos cheios ganham uma lista de extras. É a saída para o caso em que os bits não bastam para separar.</p>
+<p><strong>Fonte:</strong> <a href="https://github.com/torvalds/linux/blob/master/fs/gfs2/dir.c" target="_blank" rel="noopener noreferrer">dir.c<span class="sr-only"> (abre em nova aba)</span></a>, no código do Linux: o comentário do começo e, para os primeiros bits, a função <code>gfs2_dirent_search</code></p>
+<h3 id="usos-praticos-3-o-redis-cresce-aos-poucos">3. O Redis cresce aos poucos</h3>
+<p>O Redis guarda dados na memória e atende muitos programas ao mesmo tempo. Se ele parasse para copiar milhões de chaves, todos esperariam.</p>
+<p>Ele escolheu outra saída: por um tempo, ficam <strong>duas tabelas</strong>, a antiga e a nova.</p>
+<ul>
+<li>Cada passo leva as chaves de uma posição da tabela antiga para a nova.</li>
+<li>Esses passos acontecem junto com as buscas e as mudanças comuns.</li>
+<li>A busca olha a tabela antiga e, se não achar, a nova.</li>
+<li>Chave nova entra direto na tabela nova.</li>
+</ul>
+<p>O trabalho é o mesmo de crescer de uma vez, mas repartido. O preço é ter duas tabelas na memória enquanto a mudança não termina.</p>
+<p><strong>Fonte:</strong> o código do Redis 7.2, <a href="https://github.com/redis/redis/blob/7.2/src/dict.c" target="_blank" rel="noopener noreferrer">dict.c<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes"><span>Anterior:</span> Hashing: funções e colisões</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/heaps-que-se-juntam"><span>Próximo:</span> Heaps que se juntam</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

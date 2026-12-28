@@ -1,0 +1,432 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quadtree de pontos e árvore R | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Procurar num mapa: cortar o espaço em quatro, guardar polígonos e juntar objetos vizinhos em caixas." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/quadtree-de-pontos-e-arvore-r" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quadtree de pontos e árvore R | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Procurar num mapa: cortar o espaço em quatro, guardar polígonos e juntar objetos vizinhos em caixas." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/quadtree-de-pontos-e-arvore-r" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Quadtree de pontos e árvore R</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 7 de 10</p>
+        <h1>Quadtree de pontos e árvore R</h1>
+        <p class="faixa__resumo">Procurar num mapa: cortar o espaço em quatro, guardar polígonos e juntar objetos vizinhos em caixas.</p>
+        <p class="faixa__meta"><span>14 min de leitura</span> <span>14 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quadtree-de-pontos-e-arvore-r">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#quadtree-de-pontos">Quadtree de pontos</a></li>
+                  <li class="guia-sumario__n3"><a href="#quadtree-de-poligonos">Quadtree de polígonos</a></li>
+                  <li class="guia-sumario__n3"><a href="#primeiro-a-caixa-depois-o-objeto">Primeiro a caixa, depois o objeto</a></li>
+                  <li class="guia-sumario__n3"><a href="#arvore-r">Árvore R</a></li>
+                  <li class="guia-sumario__n3"><a href="#qual-usar">Qual usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quadtree-de-pontos">Quadtree de pontos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-em-que-quadrante">1. Em que quadrante?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-montar-a-arvore">2. Montar a árvore</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-buscar-uma-janela">3. Buscar uma janela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-outra-ordem">4. Outra ordem</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-caixas">Caixas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-caixa-que-envolve">5. A caixa que envolve</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-estas-caixas-se-tocam">6. Estas caixas se tocam?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-achar-o-erro">7. Achar o erro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-vale-a-pena-filtrar">8. Vale a pena filtrar?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvore-r">Árvore R</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-dividir-a-raiz">9. Dividir a raiz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-escolher-o-filho">10. Escolher o filho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-quantas-caixas-cabem">11. Quantas caixas cabem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-espaco-vazio">12. Espaço vazio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quadtree-de-poligonos">Quadtree de polígonos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-dividir-duas-vezes">13. Dividir duas vezes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-o-canto-em-comum">14. O canto em comum</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-sqlite-tem-uma-arvore-r">1. O SQLite tem uma árvore R</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-postgis-filtra-pela-caixa">2. O PostGIS filtra pela caixa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-mapas-e-graficos-no-navegador">3. Mapas e gráficos no navegador</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>&quot;O que há nesta parte do mapa?&quot; é uma pergunta com <strong>dois</strong> números, x e y. Uma árvore comum só põe em ordem um deles.</li>
+<li>Na <strong>quadtree de pontos</strong>, cada ponto divide o espaço em quatro, e cada parte é um filho.</li>
+<li>Na <strong>árvore R</strong>, cada objeto ganha uma caixa, e as caixas vizinhas entram em caixas maiores.</li>
+<li>A busca pula tudo o que está fora da janela. Mas pode precisar descer por mais de um filho.</li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>Uma lista de cidades em ordem de x acha depressa as que têm x entre 20 e 30. Só que ali estão cidades de norte a sul. Para achar também pelo y, seria preciso olhar todas elas.</p>
+<p>A pergunta mais comum é a busca por <strong>janela</strong>: um retângulo, e tudo o que está nele. É o que um mapa faz quando você muda de lugar na tela.</p>
+<h3 id="quadtree-de-pontos">Quadtree de pontos</h3>
+<h4 id="a-regra">A regra</h4>
+<p>Ela é a árvore binária de busca com duas chaves. Cada nó guarda um ponto e tem até quatro filhos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A regra: Filho, Onde está, em relação ao ponto" tabindex="0"><table>
+<thead><tr><th scope="col">Filho</th><th scope="col">Onde está, em relação ao ponto</th></tr></thead>
+<tbody>
+<tr><td>NO, noroeste</td><td>à esquerda e acima</td></tr>
+<tr><td>NE, nordeste</td><td>à direita e acima</td></tr>
+<tr><td>SO, sudoeste</td><td>à esquerda e abaixo</td></tr>
+<tr><td>SE, sudeste</td><td>à direita e abaixo</td></tr>
+</tbody></table></div>
+<p>Um ponto pode cair em cima da linha. É preciso escolher um lado e usar sempre o mesmo. Aqui, empate no x é leste, e empate no y é norte.</p>
+<h4 id="inserir-e-achar-um-ponto">Inserir e achar um ponto</h4>
+<p>Compare com o ponto do nó, desça pelo quadrante certo e repita. Ao inserir, o ponto novo entra no primeiro lugar vazio.</p>
+<h4 id="buscar-uma-janela">Buscar uma janela</h4>
+<ol>
+<li>Se o ponto do nó está na janela, é um achado.</li>
+<li>Desça em <strong>cada</strong> quadrante em que a janela entra. Podem ser os quatro.</li>
+</ol>
+<p>Com 10 mil pontos sorteados e uma janela que cobre 1% do mapa, a busca visitou uns 165 nós, em média, para achar uns 100 pontos.</p>
+<h4 id="a-forma-depende-da-ordem">A forma depende da ordem</h4>
+<p>Como na árvore binária, a ordem de chegada manda. Pontos que chegam em diagonal, um depois do outro, viram uma fila. Sortear a ordem antes de inserir costuma ajudar.</p>
+<h4 id="remover">Remover</h4>
+<p>É mais difícil que na árvore binária. Lá, o seguinte entra no lugar da chave que sai. Aqui, quase nunca há um ponto que sirva para os quatro lados. O caminho mais simples é tirar o ponto e inserir de novo tudo o que estava embaixo dele. O código daqui não remove.</p>
+<h3 id="quadtree-de-poligonos">Quadtree de polígonos</h3>
+<h4 id="do-ponto-ao-contorno">Do ponto ao contorno</h4>
+<p>Um bairro ou um lago não é um ponto. É um <strong>polígono</strong>: vários cantos, ligados por <strong>lados</strong>. A quadtree que guarda polígonos muda em duas coisas:</p>
+<ul>
+<li>ela corta o mapa em quatro partes <strong>iguais</strong>, sem olhar onde estão os pontos;</li>
+<li>cada folha guarda os <strong>lados</strong> que passam por ela.</li>
+</ul>
+<p>Uma folha com lados demais se divide. Aqui, o limite é 2.</p>
+<h4 id="um-mapa-pequeno">Um mapa pequeno</h4>
+<p>O mapa vai de 0 a 16, nos dois sentidos. Há um quadrado, com cantos em (2,2), (6,2), (6,6) e (2,6), e um triângulo, com cantos em (10,9), (15,9) e (12,14):</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>16 +-------+---+---+
+   |       | 2 | 2 |
+12 |   0   +---+---+
+   |       | 2 | 2 |
+ 8 +---+---+---+---+
+   | 2 | 2 |       |
+ 4 +---+---+   0   |
+   | 2 | 2 |       |
+ 0 +---+---+-------+
+   0   4   8      16</code></pre></div>
+<p>Cada número diz quantos lados estão naquela folha. O quadrado tem 4 lados, todos no quarto de baixo, à esquerda. Como 4 passa de 2, esse quarto se dividiu.</p>
+<p>Um lado comprido entra em <strong>várias</strong> folhas. No quadrado, cada lado está em duas. Por isso, uma busca precisa tirar os repetidos.</p>
+<h4 id="quando-parar-de-dividir">Quando parar de dividir</h4>
+<p>Se três lados se encontram num canto, a parte que tem esse canto sempre terá os três, por menor que seja. Com limite 2, ela se dividiria para sempre.</p>
+<p>Por isso há também um número máximo de <strong>divisões</strong>. Na menor parte permitida, a folha guarda quantos lados aparecerem.</p>
+<p>Há variações com outras regras. Numa delas, a parte não se divide quando todos os lados dela se encontram no mesmo canto.</p>
+<h4 id="a-ordem-nao-muda-a-forma">A ordem não muda a forma</h4>
+<p>Os cortes ficam sempre nos mesmos lugares. Inserir o triângulo antes do quadrado dá a mesma árvore. Na quadtree de pontos, a ordem muda tudo.</p>
+<h4 id="buscar-uma-janela-2">Buscar uma janela</h4>
+<p>Quais polígonos têm algo em comum com a janela?</p>
+<ol>
+<li>Desça nas partes que a janela toca e ache os lados que passam por ela. Os polígonos desses lados são achados.</li>
+<li><strong>Falta um caso.</strong> Se a janela está inteira dentro do quadrado, nenhum lado passa por ela. Mas o quadrado está ali.</li>
+</ol>
+<p>Para o caso 2, saia de um canto da janela e ande reto até a borda do mapa, contando os lados que cruza:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Buscar uma janela: Lados do polígono que o caminho cruza, O canto está" tabindex="0"><table>
+<thead><tr><th scope="col">Lados do polígono que o caminho cruza</th><th scope="col">O canto está</th></tr></thead>
+<tbody>
+<tr><td>número ímpar</td><td>dentro</td></tr>
+<tr><td>número par, ou nenhum</td><td>fora</td></tr>
+</tbody></table></div>
+<p>A janela de (3,3) a (4,4) não toca lado nenhum. Do canto (3,3), indo para a direita, o caminho cruza um lado do quadrado, em x = 6. É ímpar: a janela está dentro dele. Este caminho também é uma janela, muito fina, e a própria árvore acha os lados.</p>
+<p>Um cuidado: se o caminho passa bem em cima de um canto, dois lados terminam ali. O código conta um lado só se uma ponta está <strong>acima</strong> do caminho, e a outra, não.</p>
+<blockquote><p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Quadtree" target="_blank" rel="noopener noreferrer">Wikipedia, Quadtree<span class="sr-only"> (abre em nova aba)</span></a>, para as quadtrees de linhas e de polígonos. A regra do limite de lados com um máximo de divisões, o código e os exemplos são nossos.</p></blockquote>
+<h3 id="primeiro-a-caixa-depois-o-objeto">Primeiro a caixa, depois o objeto</h3>
+<p>Um município não é um ponto: é um contorno, com milhares de pontos. Saber se dois contornos se tocam dá trabalho.</p>
+<p>A saída é guardar, para cada objeto, a menor caixa de lados retos que o envolve. Duas caixas são comparadas com quatro contas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Primeiro a caixa, depois o objeto: As caixas, Os objetos" tabindex="0"><table>
+<thead><tr><th scope="col">As caixas</th><th scope="col">Os objetos</th></tr></thead>
+<tbody>
+<tr><td>não se tocam</td><td>não se tocam, com certeza</td></tr>
+<tr><td>se tocam</td><td><strong>talvez</strong> se toquem: é preciso conferir</td></tr>
+</tbody></table></div>
+<p>A caixa serve de filtro. A conta cara fica só para os poucos que passam.</p>
+<h3 id="arvore-r">Árvore R</h3>
+<h4 id="a-regra-2">A regra</h4>
+<p>Ela lembra a árvore B:</p>
+<ol>
+<li>cada nó tem no máximo <code>M</code> entradas e, fora a raiz, pelo menos <code>m</code>. Aqui, <code>m</code> é a metade de <code>M</code>, arredondada para cima;</li>
+<li>todas as folhas ficam no mesmo nível;</li>
+<li>na folha, a entrada é a caixa de um objeto. Nos outros nós, é um filho e a caixa que envolve tudo o que está nele.</li>
+</ol>
+<p>A diferença é que as caixas de dois filhos <strong>podem se sobrepor</strong>. Na árvore B, cada chave tem um caminho só. Aqui, não.</p>
+<h4 id="buscar-uma-janela-3">Buscar uma janela</h4>
+<p>Desça em todo filho cuja caixa toca a janela. Na folha, as caixas que tocam a janela são a resposta. Depois, confira os objetos.</p>
+<p>Com 10 mil caixas pequenas e <code>M</code> = 10, a árvore teve uns 1.600 nós. Para uma janela de 1% do mapa, a busca abriu menos de 45, em média.</p>
+<h4 id="inserir">Inserir</h4>
+<ol>
+<li>Desça pelo filho cuja caixa <strong>cresce menos</strong> para envolver a nova. No empate, pela menor caixa.</li>
+<li>Ponha a caixa na folha.</li>
+<li>Aumente as caixas do caminho, até a raiz. Esquecer este passo esconde o objeto da busca.</li>
+<li>Se o nó passou de <code>M</code>, divida em dois. A divisão pode subir até a raiz, como na árvore B.</li>
+</ol>
+<h4 id="dividir">Dividir</h4>
+<p>Há muitos jeitos de separar as entradas em dois grupos, e o melhor é o que deixa as caixas pequenas. Testar todos sai caro, e cada variante da árvore R escolhe um atalho.</p>
+<p>O código daqui põe as entradas em ordem, pela esquerda e depois por baixo. Ele testa os cortes de cada ordem e fica com o de menor área somada. <strong>Não é a divisão do artigo original</strong> da árvore R, que é mais elaborada.</p>
+<h4 id="remover-2">Remover</h4>
+<p>Tira a caixa da folha e diminui as caixas do caminho. Se um nó ficou com menos de <code>m</code> entradas, ele sai da árvore, e as entradas dele são inseridas de novo (<a href="https://en.wikipedia.org/wiki/R-tree#Deletion" target="_blank" rel="noopener noreferrer">Wikipedia, R-tree<span class="sr-only"> (abre em nova aba)</span></a>). O código daqui não remove.</p>
+<h3 id="qual-usar">Qual usar</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual usar: Quadtree de pontos, Árvore R" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Quadtree de pontos</th><th scope="col">Árvore R</th></tr></thead>
+<tbody>
+<tr><th scope="row">Guarda</th><td>pontos</td><td>caixas, e um ponto é uma caixa sem tamanho</td></tr>
+<tr><th scope="row">Folhas no mesmo nível</th><td>não</td><td>sim</td></tr>
+<tr><th scope="row">Nó</th><td>um ponto</td><td>muitas entradas, bom para o disco</td></tr>
+<tr><th scope="row">Partes que se sobrepõem</th><td>nunca</td><td>podem</td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/quadtree-de-pontos-e-arvore-r">demonstração</a> mostra a quadtree de pontos e a árvore R, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que a busca por janela pode descer em mais de um filho?</li>
+<li>Se duas caixas se tocam, os objetos se tocam?</li>
+<li>O que muda na árvore R, em relação à árvore B?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque a janela pode entrar em mais de um quadrante, na quadtree, ou tocar mais de uma caixa, na árvore R.</li>
+<li>Não dá para saber. É preciso conferir os objetos. Só o contrário é certo: se as caixas não se tocam, os objetos também não.</li>
+<li>As entradas são caixas, e as dos filhos podem se sobrepor. Por isso, a busca pode ter mais de um caminho.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Uma caixa é escrita pelos dois cantos: <code>(0, 0) a (10, 10)</code>. As bordas fazem parte dela.</p>
+<p>Na quadtree, cada nó é escrito com os quatro filhos na ordem NO, NE, SO e SE, e <code>-</code> quer dizer vazio. Um nó sem filhos é só o ponto.</p>
+<h3 id="exercicios-quadtree-de-pontos">Quadtree de pontos</h3>
+<h4 id="exercicios-1-em-que-quadrante">1. Em que quadrante?</h4>
+<p><strong>Enunciado.</strong> O centro é (30, 40). Onde ficam (10, 60), (50, 50), (30, 10) e (20, 40)?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Empate no x é leste, e empate no y é norte.</p>
+<p><strong>Resposta:</strong> NO, NE, SE e NO.</p>
+</div></details>
+<h4 id="exercicios-2-montar-a-arvore">2. Montar a árvore</h4>
+<p><strong>Enunciado.</strong> Insira (50, 50), (20, 70), (80, 60), (30, 90) e (60, 20), nessa ordem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O (50, 50) é a raiz. O (20, 70) é NO, e o (80, 60) é NE.</li>
+<li>O (30, 90) é NO da raiz, onde está o (20, 70). Dele, é NE.</li>
+<li>O (60, 20) é SE da raiz.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>(50,50)[(20,70)[- (30,90) - -] (80,60) - (60,20)]</code>.</p>
+</div></details>
+<h4 id="exercicios-3-buscar-uma-janela">3. Buscar uma janela</h4>
+<p><strong>Enunciado.</strong> Na árvore do exercício 2, quais pontos estão na janela de (10, 60) a (40, 95)? Quantos nós a busca visita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A janela está toda à esquerda e acima da raiz: só entra no NO. Lá, o (20, 70) está na janela. Ela também entra no NE dele, onde está o (30, 90). Nos outros quadrantes dele não há ninguém.</p>
+<p><strong>Resposta:</strong> (20, 70) e (30, 90), com 3 nós visitados.</p>
+</div></details>
+<h4 id="exercicios-4-outra-ordem">4. Outra ordem</h4>
+<p><strong>Enunciado.</strong> Insira os mesmos pontos nesta ordem: (30, 90), (20, 70), (50, 50), (60, 20), (80, 60).</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta:</strong> <code>(30,90)[- - (20,70) (50,50)[- (80,60) - (60,20)]]</code>. Os pontos são os mesmos, e a árvore é outra.</p>
+</div></details>
+<h3 id="exercicios-caixas">Caixas</h3>
+<h4 id="exercicios-5-a-caixa-que-envolve">5. A caixa que envolve</h4>
+<p><strong>Enunciado.</strong> Um triângulo tem os cantos (10, 30), (40, 20) e (25, 60). Qual é a caixa dele, e qual é a área dela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O menor e o maior x são 10 e 40. O menor e o maior y são 20 e 60.</p>
+<p><strong>Resposta:</strong> (10, 20) a (40, 60), com área 30 · 40 = 1.200.</p>
+</div></details>
+<h4 id="exercicios-6-estas-caixas-se-tocam">6. Estas caixas se tocam?</h4>
+<p><strong>Enunciado.</strong> Confira os três pares:</p>
+<ul>
+<li>a) (0, 0) a (10, 10) e (10, 10) a (20, 20);</li>
+<li>b) (0, 0) a (10, 10) e (11, 0) a (20, 10);</li>
+<li>c) (0, 10) a (30, 20) e (10, 0) a (20, 30).</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) Sim, num canto. As bordas contam.</li>
+<li>b) Não: a primeira termina no x 10, e a outra começa no 11.</li>
+<li>c) Sim. Elas formam uma cruz.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-7-achar-o-erro">7. Achar o erro</h4>
+<p><strong>Enunciado.</strong> Esta função testa se a caixa <code>b</code> toca a caixa <code>a</code>. Quando ela erra?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>bool toca(const Caixa&amp; a, const Caixa&amp; b) {
+    return a.contem({b.x1, b.y1}) || a.contem({b.x2, b.y2});
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong> Ela só olha dois cantos de <code>b</code>. No par c do exercício 6, nenhum canto de uma está dentro da outra, e as duas se tocam. O certo é comparar os intervalos: elas se tocam quando os dois x se cruzam <strong>e</strong> os dois y se cruzam.</p>
+</div></details>
+<h4 id="exercicios-8-vale-a-pena-filtrar">8. Vale a pena filtrar?</h4>
+<p><strong>Enunciado.</strong> Há 1.000 objetos. Comparar duas caixas custa 1, e comparar dois objetos custa 500. A caixa da pergunta toca 20 caixas. Quanto custa com o filtro e sem ele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Sem o filtro, 1.000 · 500 = 500.000. Com ele, 1.000 · 1 + 20 · 500 = 11.000.</p>
+<p><strong>Resposta:</strong> 11.000 contra 500.000, perto de 45 vezes menos. A árvore R ainda diminui o 1.000 da primeira parte.</p>
+</div></details>
+<h3 id="exercicios-arvore-r">Árvore R</h3>
+<h4 id="exercicios-9-dividir-a-raiz">9. Dividir a raiz</h4>
+<p><strong>Enunciado.</strong> Com <code>M</code> = 3, insira quatro caixas: 1, de (0, 0) a (10, 10); 2, de (80, 80) a (90, 90); 3, de (10, 20) a (20, 30); 4, de (60, 70) a (70, 80). Como fica a árvore?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Com a quarta, a raiz passa de 3 entradas. Pela esquerda, a ordem é 1, 3, 4 e 2. Cada lado precisa de pelo menos 2, então só há um corte: 1 com 3, e 4 com 2. Por baixo, a ordem é a mesma.</p>
+<p><strong>Resposta:</strong> duas folhas, <code>[1 3]</code> e <code>[4 2]</code>. As caixas delas são (0, 0) a (20, 30) e (60, 70) a (90, 90).</p>
+</div></details>
+<h4 id="exercicios-10-escolher-o-filho">10. Escolher o filho</h4>
+<p><strong>Enunciado.</strong> Na árvore do exercício 9, entra a caixa 5, de (30, 40) a (40, 50). Para qual folha ela vai?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>A primeira tem área 20 · 30 = 600 e passaria a (0, 0) a (40, 50), com 2.000. Cresce 1.400.</li>
+<li>A segunda tem área 30 · 20 = 600 e passaria a (30, 40) a (90, 90), com 3.000. Cresce 2.400.</li>
+</ul>
+<p><strong>Resposta:</strong> para a primeira, que vira <code>[1 3 5]</code>.</p>
+</div></details>
+<h4 id="exercicios-11-quantas-caixas-cabem">11. Quantas caixas cabem</h4>
+<p><strong>Enunciado.</strong> Uma árvore R tem <code>M</code> = 50, <code>m</code> = 25 e 3 níveis. Quantos objetos ela guarda, no máximo e no mínimo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> O máximo é 50 · 50 · 50. No mínimo, a raiz tem 2 filhos, e os outros nós têm 25 entradas: 2 · 25 · 25.</p>
+<p><strong>Resposta:</strong> de 1.250 a 125.000.</p>
+</div></details>
+<h4 id="exercicios-12-espaco-vazio">12. Espaço vazio</h4>
+<p><strong>Enunciado.</strong> Na árvore do exercício 10, busque a janela de (0, 40) a (20, 50). Quantos nós são visitados, e o que é achado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> A caixa da primeira folha agora é (0, 0) a (40, 50), e ela toca a janela. A folha é aberta. Nenhuma das três caixas de lá toca a janela.</p>
+<p><strong>Resposta:</strong> 2 nós, e nada é achado. A caixa grande cobre muito espaço vazio. É por isso que a árvore tenta fazer cada caixa crescer pouco.</p>
+</div></details>
+<h3 id="exercicios-quadtree-de-poligonos">Quadtree de polígonos</h3>
+<h4 id="exercicios-13-dividir-duas-vezes">13. Dividir duas vezes</h4>
+<p><strong>Enunciado.</strong> No mapa de 0 a 16, com limite de 2 lados e até 3 divisões, entra só um quadrado com cantos em (1,1), (3,1), (3,3) e (1,3). Quais partes se dividem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O mapa todo tem 4 lados. Divide.</li>
+<li>O quadrado inteiro está no quarto de baixo, à esquerda, de 0 a 8. São 4 lados. Divide.</li>
+<li>Agora ele está na parte de 0 a 4, de novo com os 4 lados. Divide.</li>
+<li>As partes têm lado 2, e cada uma fica com um canto do quadrado: 2 lados. Não passa do limite.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>[0 0 [0 0 [2 2 2 2] 0] 0]</code>, na ordem noroeste, nordeste, sudoeste e sudeste. Os polígonos pequenos fazem a árvore descer mais.</p>
+</div></details>
+<h4 id="exercicios-14-o-canto-em-comum">14. O canto em comum</h4>
+<p><strong>Enunciado.</strong> Dois triângulos dividem o canto (5,5). O primeiro tem os outros cantos em (7,5) e (7,7). O segundo, em (5,7) e (3,7). O limite é 2 lados. O que acontece perto de (5,5) se o máximo passa de 3 para 4 divisões?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Em (5,5) se encontram 4 lados, dois de cada triângulo. Toda parte com esse ponto tem os 4, e 4 passa do limite.</p>
+<p>Com 3 divisões, a menor parte tem lado 2, e a que tem o ponto fica com 4 lados. Com 4 divisões, ela se divide de novo. As partes de lado 1 que encostam no ponto <strong>ainda</strong> têm 4 lados.</p>
+<p><strong>Resposta:</strong> dividir mais não resolve. A árvore ganha nós, e as folhas em volta do canto continuam acima do limite. É para isso que o máximo existe.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-sqlite-tem-uma-arvore-r">1. O SQLite tem uma árvore R</h3>
+<p>O SQLite traz um módulo de árvore R, na variante chamada <strong>R\</strong>*. Ele guarda, para cada item, o menor e o maior valor em cada eixo, de 1 a 5 eixos. As consultas são as deste capítulo: o que está dentro de um retângulo e o que o toca.</p>
+<p>Dois avisos da documentação ligam direto com o resumo:</p>
+<ul>
+<li>o índice, em geral, <strong>não dá a resposta final</strong>. Ele diminui a lista de candidatos, e um segundo teste confere cada um;</li>
+<li>os números são guardados com menos precisão. O arredondamento é sempre para <strong>fora</strong>: a caixa pode crescer um pouco, e nunca encolher. Assim, a busca do que toca a janela não perde ninguém.</li>
+</ul>
+<p><strong>Fonte:</strong> SQLite, <a href="https://www.sqlite.org/rtree.html" target="_blank" rel="noopener noreferrer">The SQLite R\*Tree Module<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-postgis-filtra-pela-caixa">2. O PostGIS filtra pela caixa</h3>
+<p>O PostGIS põe dados de mapas no PostgreSQL. O curso oficial explica que o índice não guarda o contorno dos objetos, e sim a caixa de cada um.</p>
+<p>A consulta tem duas partes. Primeiro, o índice acha as caixas que tocam a da pergunta. Depois, a conta exata é feita só com esses candidatos.</p>
+<p>O curso mostra a diferença com a mesma consulta, feita só com as caixas e depois com a conta exata. A primeira dá um total de 49.821, e a segunda, de 26.718. Quem para na caixa conta gente demais.</p>
+<p><strong>Fonte:</strong> PostGIS, <a href="https://postgis.net/workshops/postgis-intro/indexing.html" target="_blank" rel="noopener noreferrer">Spatial Indexing<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-mapas-e-graficos-no-navegador">3. Mapas e gráficos no navegador</h3>
+<p>Duas bibliotecas de JavaScript mostram as duas ideias do capítulo:</p>
+<ul>
+<li>a <strong>RBush</strong> é uma árvore R para pontos e retângulos, com até 9 entradas por nó, se ninguém pedir outro número. Ela também monta a árvore com todos os itens de uma vez. A página dela diz que isso costuma ser de 2 a 3 vezes mais rápido que inserir um por um;</li>
+<li>a <strong>d3-quadtree</strong> divide um quadrado em quatro partes iguais, e de novo, com cada ponto numa folha. Os pontos repetidos ficam juntos, numa lista. É o <strong>outro tipo</strong> de quadtree citado no resumo. Ela serve para detectar colisões e para calcular forças entre muitos pontos.</li>
+</ul>
+<p><strong>Fontes:</strong> <a href="https://github.com/mourner/rbush" target="_blank" rel="noopener noreferrer">RBush<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://github.com/d3/d3-quadtree" target="_blank" rel="noopener noreferrer">d3-quadtree<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-2/arvore-b-e-intercalacao-de-arquivos"><span>Anterior:</span> Árvore B e intercalação de arquivos</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/tries"><span>Próximo:</span> Tries</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

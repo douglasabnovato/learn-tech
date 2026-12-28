@@ -1,0 +1,324 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quando o sinal volta | Programação para Dispositivos Móveis em Android | learnTECH</title>
+    <meta name="description" content="A fila de envio, repetir sem duplicar e juntar duas mudanças." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/quando-o-sinal-volta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quando o sinal volta | Programação para Dispositivos Móveis em Android | learnTECH" />
+    <meta property="og:description" content="A fila de envio, repetir sem duplicar e juntar duas mudanças." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/quando-o-sinal-volta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/dispositivos-moveis">Programação para Dispositivos Móveis em Android</a></li>
+            <li><span aria-current="page">Quando o sinal volta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação para Dispositivos Móveis em Android: capítulo 6 de 10</p>
+        <h1>Quando o sinal volta</h1>
+        <p class="faixa__resumo">A fila de envio, repetir sem duplicar e juntar duas mudanças.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quando-o-sinal-volta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-nao-saber-tambem-e-resposta">A ideia central: não saber também é resposta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-fila">Exemplo completo: a fila</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-mexeram-na-mesma-anotacao">Dois mexeram na mesma anotação</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-tela-diz-a-verdade">A tela diz a verdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-enviar-sem-perder-nem-repetir">Passo a passo: enviar sem perder nem repetir</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender-a-resposta">Entender a resposta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quatrocentos">1. Quatrocentos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quinhentos-e-tres">2. Quinhentos e três</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-icone-de-wi-fi">3. O ícone de Wi-Fi</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repetir-sem-medo">Repetir sem medo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-saiu-antes-da-hora">4. Saiu antes da hora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-codigo-a-cada-tentativa">5. Código a cada tentativa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-somar-um">6. Somar um</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-esperar-e-juntar">Esperar e juntar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-cinco-falhas">7. Cinco falhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-as-duas-escreveram-soco">8. As duas escreveram socó</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-uma-apagou-a-outra-editou">9. Uma apagou, a outra editou</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-insistir-cada-vez-menos">1. Insistir cada vez menos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-erro-que-ninguem-viu">2. O erro que ninguém viu</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-pagou-duas-vezes">3. Pagou duas vezes</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Na saída do parque, os celulares acharam a antena, e as anotações subiram. A garça da Iara subiu três vezes. O Téo achou o motivo: o servidor tinha recebido a primeira, mas a resposta se perdeu no caminho. O app não soube, e tentou de novo. E de novo.</p>
+<p><strong>Para quem é.</strong> Quem já guarda no aparelho (<a href="/disciplinas/dispositivos-moveis/sem-sinal-no-meio-da-mata">capítulo 5</a>) e agora precisa enviar. <strong>Para ir mais fundo:</strong> o pedido e a resposta na web, em <a href="/disciplinas/desenvolvimento-web-ads/buscar-sem-recarregar">Buscar sem recarregar</a>.</p>
+<h3 id="a-ideia-central-nao-saber-tambem-e-resposta">A ideia central: não saber também é resposta</h3>
+<p>Um pedido pela rede não termina só em &quot;deu certo&quot; ou &quot;deu errado&quot;:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: não saber também é resposta: O que aconteceu, O que o app sabe, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">O que aconteceu</th><th scope="col">O que o app sabe</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>o servidor aceitou e respondeu</td><td>deu certo</td><td>tirar da fila</td></tr>
+<tr><td>o servidor recusou</td><td>deu errado, e por quê</td><td>corrigir ou avisar; repetir igual não adianta</td></tr>
+<tr><td>o servidor não pode agora (503), a sessão venceu (401) ou o app está velho (426)</td><td>o pedido está bom</td><td>manter na fila; esperar, entrar de novo ou atualizar</td></tr>
+<tr><td><strong>ninguém respondeu</strong></td><td><strong>nada</strong>: pode ter chegado ou não</td><td>repetir, com cuidado</td></tr>
+</tbody></table></div>
+<p>A última linha é a que mais se esquece, e no celular ela aparece todo dia. Para repetir sem medo, repetir precisa ser <strong>inofensivo</strong>: a segunda vez não cria nada novo. O nome disso é <strong>idempotência</strong>.</p>
+<p>Como conseguir? O código da anotação nasce no aparelho. O servidor olha o código: se já tem, responde &quot;recebido&quot; e não grava outra vez.</p>
+<h3 id="exemplo-completo-a-fila">Exemplo completo: a fila</h3>
+<p>Um servidor de mentira, que às vezes grava e perde a resposta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function criarServidor(roteiro) {
+  const guardadas = new Map();
+  return {
+    guardadas,
+    receber(item) {
+      const caso = roteiro.shift() ?? 'ok';
+      if (caso === 'sem rede') throw new Error('sem resposta');
+      if (item.quantos &lt; 1) return { codigo: 400 };
+      if (!guardadas.has(item.id)) guardadas.set(item.id, item);   // mesmo código: não grava de novo
+      if (caso === 'resposta perdida') throw new Error('sem resposta');
+      return { codigo: 200 };
+    },
+  };
+}
+function esvaziar(fila, servidor, maximo = 5) {
+  const esperas = [], recusadas = [];
+  let falhas = 0, parou = 'vazia';
+  while (fila.length &amp;&amp; falhas &lt; maximo) {
+    try {
+      const { codigo } = servidor.receber(fila[0]);
+      if (codigo === 429 || codigo &gt;= 500) throw new Error('indisponível');  // passa: esperar e repetir
+      if (codigo === 401 || codigo === 426) {            // nada sai da fila
+        parou = codigo === 401 ? 'entrar' : 'atualizar';
+        break;
+      }
+      const item = fila.shift();                         // só sai depois da resposta
+      if (codigo &lt; 200 || codigo &gt;= 300) recusadas.push(item.id);
+      falhas = 0;
+    } catch { esperas.push(2 ** falhas++); }
+  }
+  if (falhas === maximo) parou = 'esperar';
+  return { esperas, recusadas, naFila: fila.length, parou };
+}
+const servidor = criarServidor(['resposta perdida', 'sem rede', 'ok']);
+const fila = [{ id: 'g1', ave: 'garça', quantos: 1 }, { id: 'x9', ave: 'sabiá', quantos: 0 }, { id: 't4', ave: 'tucano', quantos: 2 }];
+console.log(esvaziar(fila, servidor));
+console.log('no servidor:', [...servidor.guardadas.keys()]);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ esperas: [ 1, 2 ], recusadas: [ 'x9' ], naFila: 0, parou: 'vazia' }
+no servidor: [ 'g1', 't4' ]</samp></pre>
+<p>A garça foi enviada três vezes e gravada <strong>uma</strong>. O sabiá com quantidade 0 foi recusado, saiu da frente e ficou anotado para a pessoa corrigir. Sem isso, um item ruim trancaria a fila para sempre. O <code>parou</code> diz à tela o que pedir: entrar de novo, atualizar ou só esperar. Corrigir uma anotação já enviada é <strong>outro</strong> pedido, com a sua versão: é o assunto da próxima parte. Vale também para a que ficou <strong>sem resposta</strong>: ela pode já estar lá. Mande a primeira e, depois, a correção.</p>
+<p>As esperas <strong>dobram</strong>: 1, 2, 4 segundos. É a <a href="https://developer.android.com/topic/architecture/data-layer/offline-first" target="_blank" rel="noopener noreferrer">espera exponencial<span class="sr-only"> (abre em nova aba)</span></a>, que o guia do Android recomenda para esvaziar a fila. Num app de verdade, some um pedacinho sorteado a cada espera: quando o sinal volta para o grupo inteiro, os celulares não batem no servidor no mesmo instante.</p>
+<p>Os códigos curtos, como <code>g1</code>, são só para ler o exemplo. Se desse para adivinhar o código, um estranho poderia ocupá-lo, e a sua anotação seria &quot;recebida&quot; sem ser gravada. Use um UUID sorteado, e faça o servidor conferir se o que já existe é da <strong>mesma pessoa</strong>.</p>
+<p>A fila mora no <strong>banco</strong>, e não na memória. É a coluna <code>enviada</code> do capítulo 5, com um terceiro valor para &quot;recusada&quot;. O app pode morrer no meio.</p>
+<h3 id="dois-mexeram-na-mesma-anotacao">Dois mexeram na mesma anotação</h3>
+<p>A Iara corrigiu a espécie no celular dela. A Dona Lina corrigiu a quantidade no dela. As duas estavam sem rede. Três saídas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Dois mexeram na mesma anotação: Regra, Como é, Custo" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">Como é</th><th scope="col">Custo</th></tr></thead>
+<tbody>
+<tr><td><strong>vale a última</strong></td><td>a hora maior ganha</td><td>simples; perde em silêncio a outra mudança</td></tr>
+<tr><td><strong>juntar por campo</strong></td><td>cada campo que mudou entra</td><td>só há conflito se for o mesmo campo</td></tr>
+<tr><td><strong>perguntar</strong></td><td>mostra as duas à pessoa</td><td>certo, e cansa se for toda hora</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>function juntar(antes, minha, dela) {
+  const junto = { ...antes }, conflitos = [];
+  for (const campo of Object.keys(antes)) {
+    const euMudei = minha[campo] !== antes[campo], elaMudou = dela[campo] !== antes[campo];
+    if (euMudei &amp;&amp; elaMudou &amp;&amp; minha[campo] !== dela[campo]) conflitos.push(campo);
+    else if (euMudei) junto[campo] = minha[campo];
+    else if (elaMudou) junto[campo] = dela[campo];
+  }
+  return { junto, conflitos };
+}
+const antes = { ave: 'garça', quantos: 1 };
+console.log(juntar(antes, { ave: 'socó', quantos: 1 }, { ave: 'garça', quantos: 2 }));
+console.log(juntar(antes, { ave: 'socó', quantos: 1 }, { ave: 'biguá', quantos: 1 }));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ junto: { ave: 'socó', quantos: 2 }, conflitos: [] }
+{ junto: { ave: 'garça', quantos: 1 }, conflitos: [ 'ave' ] }</samp></pre>
+<p>Para juntar, é preciso ter o <strong>antes</strong>: a versão que as duas viram. O Git faz algo parecido com linhas de texto.</p>
+<p>E cuidado com a hora do celular: ela pode estar errada. &quot;Vale a última&quot; pelo relógio do aparelho dá a vitória a quem está adiantado. Prefira um número de versão dado pelo servidor.</p>
+<h3 id="a-tela-diz-a-verdade">A tela diz a verdade</h3>
+<p>Três marcas bastam: <strong>só neste celular</strong>, <strong>enviado</strong> e <strong>precisa de você</strong>. Um círculo girando não diz nada. &quot;3 anotações esperando sinal&quot; diz tudo.</p>
+<p>Ter antena também não é ter internet: o Wi-Fi do quiosque conecta e pede cadastro. A única prova de que há caminho é uma <strong>resposta do seu servidor</strong>.</p>
+<h3 id="passo-a-passo-enviar-sem-perder-nem-repetir">Passo a passo: enviar sem perder nem repetir</h3>
+<ol>
+<li>Dê um código a cada item, no aparelho.</li>
+<li>Grave no aparelho primeiro. Depois, ponha na fila.</li>
+<li>Faça o servidor reconhecer código repetido.</li>
+<li>Só tire da fila com resposta.</li>
+<li>Separe &quot;recusado&quot; de &quot;sem resposta&quot;.</li>
+<li>Dobre a espera, com um limite.</li>
+<li>Escolha a regra de conflito <strong>antes</strong> do primeiro conflito.</li>
+<li>Teste cortando a rede no meio do envio.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escreva uma mensagem em modo avião, envie e religue a rede. O app mostrou que estava esperando e, depois, que enviou?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Enviar sem perder e repetir sem duplicar.</p>
+<h3 id="exercicios-entender-a-resposta">Entender a resposta</h3>
+<h4 id="exercicios-1-quatrocentos">1. Quatrocentos</h4>
+<p><strong>Enunciado.</strong> O servidor respondeu 400: o pedido está errado. O app deve enviar o mesmo pedido de novo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O erro está no pedido. Igual, ele continuará errado.</p>
+<p><strong>Resposta:</strong> <strong>não: é preciso corrigir</strong>. Tire da frente e mostre à pessoa o que falta.</p>
+</div></details>
+<h4 id="exercicios-2-quinhentos-e-tres">2. Quinhentos e três</h4>
+<p><strong>Enunciado.</strong> O servidor respondeu 503: “indisponível agora”. O app deve repetir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Aqui o pedido está bom, e quem falhou foi o servidor. Isso costuma passar.</p>
+<p><strong>Resposta:</strong> <strong>sim, depois de esperar um pouco</strong>. Recusado e indisponível pedem tratamentos diferentes.</p>
+</div></details>
+<h4 id="exercicios-3-o-icone-de-wi-fi">3. O ícone de Wi-Fi</h4>
+<p><strong>Enunciado.</strong> O app vê o ícone de Wi-Fi e conclui que há internet. Dê um caso em que ele se engana.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Estar ligado à antena não garante caminho até o servidor.</p>
+<p><strong>Resposta:</strong> <strong>a rede do hotel que abre uma página pedindo senha</strong>. A prova é uma resposta do seu servidor.</p>
+</div></details>
+<h3 id="exercicios-repetir-sem-medo">Repetir sem medo</h3>
+<h4 id="exercicios-4-saiu-antes-da-hora">4. Saiu antes da hora</h4>
+<p><strong>Enunciado.</strong> O app tira a anotação da fila assim que a envia, sem esperar a resposta. Qual é o perigo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A rede pode cair no meio do caminho.</p>
+<p><strong>Resposta:</strong> <strong>a anotação some sem ter chegado</strong>. Só tire da fila com resposta.</p>
+</div></details>
+<h4 id="exercicios-5-codigo-a-cada-tentativa">5. Código a cada tentativa</h4>
+<p><strong>Enunciado.</strong> O código da anotação é sorteado na hora do envio, de novo a cada tentativa. O que acontece quando a resposta se perde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O servidor compara códigos. Cada tentativa chega com um diferente.</p>
+<p><strong>Resposta:</strong> <strong>volta a garça tripla: cada repetição parece nova</strong>. O código nasce junto com a anotação.</p>
+</div></details>
+<h4 id="exercicios-6-somar-um">6. Somar um</h4>
+<p><strong>Enunciado.</strong> O app manda ao servidor o pedido “some 1 ao total de garças”. Dá para repetir esse pedido sem medo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Repetido, ele soma de novo.</p>
+<p><strong>Resposta:</strong> <strong>não: duas vezes somam 2</strong>. Envie o fato, “anotação g1”, e deixe o total ser calculado.</p>
+</div></details>
+<h3 id="exercicios-esperar-e-juntar">Esperar e juntar</h3>
+<h4 id="exercicios-7-cinco-falhas">7. Cinco falhas</h4>
+<p><strong>Enunciado.</strong> A espera entre tentativas começa em 1 segundo e dobra a cada falha. Quais são as cinco primeiras esperas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cada uma é o dobro da anterior.</p>
+<p><strong>Resposta:</strong> <strong>1, 2, 4, 8 e 16 segundos</strong>. Ponha um limite, para a espera não crescer sem fim.</p>
+</div></details>
+<h4 id="exercicios-8-as-duas-escreveram-soco">8. As duas escreveram socó</h4>
+<p><strong>Enunciado.</strong> Sem rede, a Iara e a Dona Lina trocam “garça” por “socó” na mesma anotação. É conflito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> As duas mudaram o mesmo campo, mas para o mesmo valor.</p>
+<p><strong>Resposta:</strong> <strong>não é conflito</strong>: não há o que escolher.</p>
+</div></details>
+<h4 id="exercicios-9-uma-apagou-a-outra-editou">9. Uma apagou, a outra editou</h4>
+<p><strong>Enunciado.</strong> A Iara apagou a anotação, e a Dona Lina corrigiu a quantidade. Juntar campo por campo resolve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Quem apaga de verdade não deixa campo para comparar.</p>
+<p><strong>Resposta:</strong> <strong>não resolve sozinho</strong>. Guarde o apagar como um dado, <code>apagada: true</code>. Aí as duas mudanças se encontram, e você decide.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-insistir-cada-vez-menos">1. Insistir cada vez menos</h3>
+<p>Para tentar de novo depois de uma falha, o guia do Android sugere aumentar o intervalo a cada tentativa. E diz que a decisão de continuar depende também do tipo de erro.</p>
+<p><strong>O que fazer:</strong> separe os erros em dois grupos: os que passam com o tempo e os que não passam. Só repita os primeiros.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.android.com/topic/architecture/data-layer/offline-first" target="_blank" rel="noopener noreferrer">Android, apps que funcionam sem rede<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-erro-que-ninguem-viu">2. O erro que ninguém viu</h3>
+<p>O manual do React Native pede para tratar os erros do <code>fetch</code>. Sem isso, eles somem em silêncio: nada quebra, e nada avisa.</p>
+<p><strong>O que fazer:</strong> procure no código cada <code>fetch</code> sem tratamento de erro. Desligue a rede e veja o que a tela diz.</p>
+<p><strong>Fonte:</strong> <a href="https://reactnative.dev/docs/network" target="_blank" rel="noopener noreferrer">React Native, rede<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-pagou-duas-vezes">3. Pagou duas vezes</h3>
+<p><strong>Exemplo nosso:</strong> a tela da loja trava, e a cliente aperta “pagar” de novo. Saem duas cobranças. O conserto foi criar um código por compra, antes do primeiro toque. O segundo pedido chega com o mesmo código, e o servidor o reconhece.</p>
+<p><strong>O que fazer:</strong> dê um código à compra, e não ao toque. E faça o servidor responder com o resultado da primeira.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Programação para Dispositivos Móveis em Android do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/dispositivos-moveis/sem-sinal-no-meio-da-mata"><span>Anterior:</span> Sem sinal no meio da mata</a>
+          <a class="passar__depois" href="/disciplinas/dispositivos-moveis/posso-usar-a-camera"><span>Próximo:</span> Posso usar a câmera?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

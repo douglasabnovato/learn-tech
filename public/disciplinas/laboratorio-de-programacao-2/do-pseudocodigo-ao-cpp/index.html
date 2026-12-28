@@ -1,0 +1,486 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do pseudocódigo ao C++ | Laboratório de Programação II | learnTECH</title>
+    <meta name="description" content="Traduzir cada comando, ler até um valor que encerra, partir textos e juntar vários arquivos num programa." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/do-pseudocodigo-ao-cpp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Do pseudocódigo ao C++ | Laboratório de Programação II | learnTECH" />
+    <meta property="og:description" content="Traduzir cada comando, ler até um valor que encerra, partir textos e juntar vários arquivos num programa." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/do-pseudocodigo-ao-cpp" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-2">Laboratório de Programação II</a></li>
+            <li><span aria-current="page">Do pseudocódigo ao C++</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação II: capítulo 1 de 6</p>
+        <h1>Do pseudocódigo ao C++</h1>
+        <p class="faixa__resumo">Traduzir cada comando, ler até um valor que encerra, partir textos e juntar vários arquivos num programa.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/do-pseudocodigo-ao-cpp">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#comparativo-com-a-pseudolinguagem">Comparativo com a pseudolinguagem</a></li>
+                  <li class="guia-sumario__n3"><a href="#strings-no-estilo-de-c">Strings no estilo de C</a></li>
+                  <li class="guia-sumario__n3"><a href="#programas-com-varios-arquivos">Programas com vários arquivos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-traduzir-e-seguir">Traduzir e seguir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-operadores">1. Operadores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-do-repita-ate-ao-do-while">2. Do &quot;repita até&quot; ao do … while</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-contar-voltas">3. Contar voltas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quantos-algarismos">4. Quantos algarismos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher">Escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-que-aparece-na-tela">5. O que aparece na tela?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dias-do-mes">6. Dias do mês</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-e-mostrar">Ler e mostrar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-chuva-da-semana">7. A chuva da semana</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quando-a-entrada-vem-errada">8. Quando a entrada vem errada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-casas-e-colunas">9. Casas e colunas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-textos">Textos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-tamanho-e-casas">10. Tamanho e casas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-cabe-ou-nao-cabe">11. Cabe ou não cabe?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-partir-um-texto">12. Partir um texto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-arrumar-os-espacos">13. Arrumar os espaços</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-varios-arquivos">Vários arquivos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-qual-e-o-defeito">14. Qual é o defeito?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-o-que-compilar-de-novo">15. O que compilar de novo?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-break-esquecido-no-kernel-do-linux">1. O break esquecido no kernel do Linux</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-0-que-podia-faltar">2. O \0 que podia faltar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-sqlite-faz-o-caminho-contrario">3. O SQLite faz o caminho contrário</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> tipos, <code>cin</code> e <code>cout</code>, arquivos e <code>std::string</code> estão no <a href="/disciplinas/estrutura-de-dados-1/introducao-e-complexidade">resumo do capítulo 1 de Estrutura de Dados I</a>. Este capítulo não repete essa parte.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Quase todo comando do pseudocódigo tem um par em C++.</li>
+<li>Três pares enganam: a divisão, o &quot;repita até&quot; e a &quot;escolha&quot;.</li>
+<li>Um texto em C só acaba onde houver um <code>\0</code>.</li>
+<li>Um programa pode ter vários arquivos, compilados em separado e ligados no fim.</li>
+</ul>
+<h3 id="comparativo-com-a-pseudolinguagem">Comparativo com a pseudolinguagem</h3>
+<h4 id="operadores">Operadores</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Operadores: Pseudocódigo, C++, Cuidado" tabindex="0"><table>
+<thead><tr><th scope="col">Pseudocódigo</th><th scope="col">C++</th><th scope="col">Cuidado</th></tr></thead>
+<tbody>
+<tr><td>x ← 3</td><td><code><span class="guia-inteiro">x = 3</span></code></td><td>um <code>=</code> guarda</td></tr>
+<tr><td>x = 3</td><td><code><span class="guia-inteiro">x == 3</span></code></td><td>dois <code>=</code> comparam</td></tr>
+<tr><td>x ≠ 3</td><td><code><span class="guia-inteiro">x != 3</span></code></td><td></td></tr>
+<tr><td>e, ou, não</td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td><td></td></tr>
+<tr><td>a div b</td><td><code><span class="guia-inteiro">a / b</span></code></td><td>com dois inteiros, já descarta a parte decimal</td></tr>
+<tr><td>a mod b</td><td><code><span class="guia-inteiro">a % b</span></code></td><td>só entre inteiros</td></tr>
+</tbody></table></div>
+<p><strong><code>if (x = 3)</code> compila.</strong> Guarda 3 em <code>x</code>, e o resultado é sempre verdadeiro. Com <code>-Wall</code>, o <code>g++</code> avisa.</p>
+<p><strong>Com negativos,</strong> a divisão corta em direção ao zero: <code>-17 / 5</code> é −3, e o resto é −2.</p>
+<h4 id="estruturas-de-controle">Estruturas de controle</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Estruturas de controle: Pseudocódigo, C++, Quando testa" tabindex="0"><table>
+<thead><tr><th scope="col">Pseudocódigo</th><th scope="col">C++</th><th scope="col">Quando testa</th></tr></thead>
+<tbody>
+<tr><td>se … então … senão</td><td><code>if (…) { } else { }</code></td><td></td></tr>
+<tr><td>enquanto … faça</td><td><code>while (…) { }</code></td><td>antes de cada volta</td></tr>
+<tr><td>repita … até</td><td><code>do { } while (…);</code></td><td>depois de cada volta</td></tr>
+<tr><td>para i de 1 até n</td><td><code>for (int i = 1; i &lt;= n; i++)</code></td><td>antes de cada volta</td></tr>
+<tr><td>escolha</td><td><code>switch</code></td><td></td></tr>
+</tbody></table></div>
+<h5 id="o-ate-vira-o-contrario">O &quot;até&quot; vira o contrário</h5>
+<p>&quot;Repita <strong>até</strong> n = 0&quot; para quando a condição é verdadeira. O <code>while</code> continua quando ela é verdadeira. Por isso a condição se inverte:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>do {
+    n /= 10;
+    quantos++;
+} while (n != 0);</code></pre></div>
+<p>Este laço conta os algarismos de <code>n</code>. Com <code>while</code> no começo, o número 0 ficaria com nenhum algarismo, porque o laço nem rodaria.</p>
+<h5 id="a-escolha-nao-para-sozinha">A escolha não para sozinha</h5>
+<p>No <code>switch</code>, o programa entra no caso certo e <strong>segue para os de baixo</strong> até achar um <code>break</code> ou um <code>return</code>. Isso ajuda quando vários casos têm a mesma resposta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>switch (mes) {
+    case 2:
+        dias = 28;
+        break;
+    case 4: case 6: case 9: case 11:
+        dias = 30;
+        break;
+    default:
+        dias = 31;
+}</code></pre></div>
+<p>Sem o primeiro <code>break</code>, fevereiro teria 30 dias. O <code>switch</code> só aceita valores inteiros, como <code>int</code> e <code>char</code>. Não funciona com <code>std::string</code> nem com <code>double</code>.</p>
+<h4 id="ler-ate-um-valor-que-encerra">Ler até um valor que encerra</h4>
+<p>Nem sempre sabemos quantos dados virão. Uma saída é combinar um valor que não pode ser dado de verdade. Na chuva, em milímetros, serve um número negativo.</p>
+<p>A receita tem duas leituras:</p>
+<ol>
+<li>uma <strong>antes</strong> do laço;</li>
+<li>outra <strong>no fim</strong> de cada volta.</li>
+</ol>
+<p>Assim, cada valor é testado antes de entrar na conta. Com uma leitura só, no começo da volta, o valor que encerra é somado junto com os outros.</p>
+<p>Outra forma é ler dentro da condição: <code>while (entrada &gt;&gt; milimetros)</code>. Ela também para se vier uma letra ou se a entrada acabar.</p>
+<h4 id="mostrar-com-casas-decimais-e-em-colunas">Mostrar com casas decimais e em colunas</h4>
+<p>As duas ferramentas estão em <code>&lt;iomanip&gt;</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Mostrar com casas decimais e em colunas: Comando, Efeito, Dura até" tabindex="0"><table>
+<thead><tr><th scope="col">Comando</th><th scope="col">Efeito</th><th scope="col">Dura até</th></tr></thead>
+<tbody>
+<tr><td><code>std::fixed &lt;&lt; std::setprecision(2)</code></td><td>2 casas depois do ponto</td><td>outra ordem</td></tr>
+<tr><td><code>std::setw(8)</code></td><td>pelo menos 8 espaços para o valor</td><td><strong>só o próximo</strong> valor</td></tr>
+</tbody></table></div>
+<p>Sem <code>std::fixed</code>, o número do <code>setprecision</code> conta <strong>todos</strong> os algarismos: <code>setprecision(3)</code> mostra 3.14159 como <code>3.14</code>.</p>
+<p>Isso muda só o que aparece na tela. O valor guardado continua o mesmo.</p>
+<h3 id="strings-no-estilo-de-c">Strings no estilo de C</h3>
+<p>Antes do <code>std::string</code>, um texto era um vetor de <code>char</code> com um caractere <code>\0</code> no fim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char s[] = &quot;Lua&quot;;   // 4 casas: L u a \0</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Strings no estilo de C: Pergunta, Resposta" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Resposta</th></tr></thead>
+<tbody>
+<tr><td>Quantas letras?</td><td><code>std::strlen(s)</code>, que é 3</td></tr>
+<tr><td>Quantas casas?</td><td><code>sizeof(s)</code>, que é 4</td></tr>
+</tbody></table></div>
+<p>O <code>strlen</code> anda até achar o <code>\0</code>. Se ele faltar, a leitura sai do vetor, e o C++ não garante mais nada: é o <strong>comportamento indefinido</strong>, tema do <a href="/disciplinas/estrutura-de-dados-1/ponteiros">capítulo 3 de Estrutura de Dados I</a>.</p>
+<p>O <code>std::string</code> guarda o tamanho e cuida da memória. Use-o sempre que puder. O texto em C aparece em bibliotecas antigas e nas aspas: <code>&quot;Lua&quot;</code> escrito no código é um texto em C.</p>
+<h4 id="partir-um-texto">Partir um texto</h4>
+<p>Para separar <code>sol;;mar</code> em cada <code>;</code>, percorremos as letras e juntamos cada uma no pedaço atual. O separador fecha o pedaço.</p>
+<ul>
+<li>Dois separadores seguidos deixam um <strong>pedaço vazio</strong> no meio.</li>
+<li>O último pedaço não tem separador depois. É preciso guardá-lo <strong>fora</strong> do laço.</li>
+<li>Com n separadores, são sempre <strong>n + 1</strong> pedaços.</li>
+</ul>
+<h3 id="programas-com-varios-arquivos">Programas com vários arquivos</h3>
+<h4 id="quem-faz-o-que">Quem faz o quê</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem faz o quê: Arquivo, Contém" tabindex="0"><table>
+<thead><tr><th scope="col">Arquivo</th><th scope="col">Contém</th></tr></thead>
+<tbody>
+<tr><td><code>controle.h</code></td><td>a <strong>declaração</strong>: nome, o que recebe, o que devolve</td></tr>
+<tr><td><code>controle.cpp</code></td><td>a <strong>definição</strong>: o corpo da função</td></tr>
+<tr><td><code>main.cpp</code></td><td>o uso</td></tr>
+</tbody></table></div>
+<p>Os dois <code>.cpp</code> incluem o <code>.h</code>. Quem usa fica sabendo como chamar. Quem define deixa o compilador conferir parte da combinação.</p>
+<p>Aspas procuram primeiro na pasta do próprio arquivo: <code>#include &quot;controle.h&quot;</code>. Os sinais <code>&lt; &gt;</code> são para as bibliotecas instaladas: <code>#include &lt;iostream&gt;</code>.</p>
+<h4 id="compilar-e-ligar">Compilar e ligar</h4>
+<ol>
+<li><strong>Compilar:</strong> cada <code>.cpp</code> vira um arquivo <code>.o</code>, sozinho, sem ver os outros.</li>
+<li><strong>Ligar:</strong> os <code>.o</code> se juntam num programa, e cada chamada encontra a sua função.</li>
+</ol>
+<p>Se só um arquivo mudou, só ele precisa ser compilado de novo.</p>
+<h4 id="os-quatro-erros-mais-comuns">Os quatro erros mais comuns</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os quatro erros mais comuns: O que faltou ou sobrou, Quando aparece, Mensagem típica do g++" tabindex="0"><table>
+<thead><tr><th scope="col">O que faltou ou sobrou</th><th scope="col">Quando aparece</th><th scope="col">Mensagem típica do <code>g++</code></th></tr></thead>
+<tbody>
+<tr><td>esquecer o <code>#include &quot;controle.h&quot;</code></td><td>ao compilar</td><td><code>was not declared in this scope</code></td></tr>
+<tr><td>esquecer <code>controle.cpp</code> no comando</td><td>ao ligar</td><td><code>undefined reference</code></td></tr>
+<tr><td>pôr o corpo da função no <code>.h</code> e incluir em dois <code>.cpp</code></td><td>ao ligar</td><td><code>multiple definition</code></td></tr>
+<tr><td>incluir duas vezes um <code>.h</code> com <code>struct</code>, sem proteção</td><td>ao compilar</td><td><code>redefinition</code></td></tr>
+</tbody></table></div>
+<p>A proteção contra o último é o trio que abre e fecha cada <code>.h</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>#ifndef CONTROLE_H
+#define CONTROLE_H
+// declarações
+#endif</code></pre></div>
+<p>A <a href="/laboratorio/do-pseudocodigo-ao-cpp">demonstração</a> mostra os laços, a escolha, os textos e a ligação, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Como fica em C++ &quot;repita … até x &gt; 100&quot;?</li>
+<li>Por que <code>std::cin &gt;&gt; x</code> aparece duas vezes na leitura com valor que encerra?</li>
+<li>O programa compila, mas o <code>g++</code> reclama de <code>undefined reference</code>. Onde procurar?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li><code>do { … } while (x &lt;= 100);</code></li>
+<li>A primeira traz o valor que o laço vai testar. A segunda traz o da volta seguinte.</li>
+<li>Na ligação: falta um <code>.cpp</code> no comando, ou a função foi declarada e nunca definida.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-traduzir-e-seguir">Traduzir e seguir</h3>
+<h4 id="exercicios-1-operadores">1. Operadores</h4>
+<p><strong>Enunciado.</strong> Com <code>int a = 17, b = 5;</code>, calcule <code>a / b</code>, <code>a % b</code>, <code>a / 2.0</code>, <code>-a / b</code> e <code>-a % b</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Operadores: Expressão, Valor, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Expressão</th><th scope="col">Valor</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">a / b</span></code></td><td>3</td><td>dois inteiros: a parte decimal sai</td></tr>
+<tr><td><code><span class="guia-inteiro">a % b</span></code></td><td>2</td><td>17 − 3 × 5</td></tr>
+<tr><td><code><span class="guia-inteiro">a / 2.0</span></code></td><td>8,5</td><td>um dos dois é <code>double</code></td></tr>
+<tr><td><code><span class="guia-inteiro">-a / b</span></code></td><td>−3</td><td>corta em direção ao zero</td></tr>
+<tr><td><code><span class="guia-inteiro">-a % b</span></code></td><td>−2</td><td>−17 − (−3) × 5</td></tr>
+</tbody></table></div>
+<p><strong>Confira sempre assim:</strong> <code>(a / b) * b + a % b</code> volta a dar <code>a</code>.</p>
+</div></details>
+<h4 id="exercicios-2-do-repita-ate-ao-do-while">2. Do &quot;repita até&quot; ao <code>do … while</code></h4>
+<p><strong>Enunciado.</strong> Passe para C++: <em>repita leia x; soma ← soma + x; até soma ≥ 100</em>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A condição se inverte. O contrário de ≥ é &lt;.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double soma = 0, x = 0;
+do {
+    std::cin &gt;&gt; x;
+    soma += x;
+} while (soma &lt; 100);</code></pre></div>
+<p><strong>Cuidado:</strong> esta tradução confia na entrada. Se a leitura falha antes de chegar a 100, a soma sai errada ou o laço não acaba:</p>
+<ul>
+<li>veio uma <strong>letra</strong>: <code>x</code> vira 0, a soma não anda, e o laço roda para sempre;</li>
+<li>a entrada <strong>acabou</strong>: <code>x</code> fica com o último valor, que é somado de novo a cada volta. Com <code>30 40</code>, a soma termina em 110, e não em 70.</li>
+</ul>
+<p>A versão segura só soma o que foi lido:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>while (soma &lt; 100 &amp;&amp; std::cin &gt;&gt; x) soma += x;</code></pre></div>
+<p>Aqui o teste pode vir antes, porque a soma começa em 0 e a primeira volta sempre acontece.</p>
+</div></details>
+<h4 id="exercicios-3-contar-voltas">3. Contar voltas</h4>
+<p><strong>Enunciado.</strong> Quantas vezes roda cada laço?
+a) <code>for (int v = 10; v &gt;= 1; v -= 3)</code>
+b) <code>for (int v = 0; v &lt; 10; v += 3)</code>
+c) <code>for (int v = 5; v &gt; 5; v--)</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>a)</strong> 10, 7, 4, 1: <strong>4 voltas</strong>.</li>
+<li><strong>b)</strong> 0, 3, 6, 9: <strong>4 voltas</strong>.</li>
+<li><strong>c)</strong> 5 não é maior que 5: <strong>nenhuma</strong>.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-4-quantos-algarismos">4. Quantos algarismos</h4>
+<p><strong>Enunciado.</strong> Escreva uma função que diga quantos algarismos tem um inteiro. O zero tem 1.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Dividir por 10 tira o último algarismo. Contamos as divisões até sobrar 0. Com 407: 40, 4, 0. São 3.</p>
+<p>O teste fica no fim, para o 0 passar uma vez pelo laço.</p>
+<p><strong>Resposta:</strong> função <code>algarismos</code>. Com negativos, também funciona: −1000 passa por −100, −10, −1 e 0.</p>
+</div></details>
+<h3 id="exercicios-escolher">Escolher</h3>
+<h4 id="exercicios-5-o-que-aparece-na-tela">5. O que aparece na tela?</h4>
+<p><strong>Enunciado.</strong> Com <code>nota</code> igual a <code>'B'</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>switch (nota) {
+    case 'A': std::cout &lt;&lt; &quot;otimo &quot;;
+    case 'B': std::cout &lt;&lt; &quot;bom &quot;;
+    case 'C': std::cout &lt;&lt; &quot;regular &quot;; break;
+    default:  std::cout &lt;&lt; &quot;estudar &quot;;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta:</strong> <code>bom regular</code>. Entra no <code>'B'</code>, não acha <code>break</code> e segue para o <code>'C'</code>, que tem um. O <code>default</code> fica de fora.</p>
+</div></details>
+<h4 id="exercicios-6-dias-do-mes">6. Dias do mês</h4>
+<p><strong>Enunciado.</strong> Escreva uma função que receba o mês, de 1 a 12, e diga quantos dias ele tem. Ela também recebe se o ano é bissexto.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Só há três respostas: 28 ou 29, 30 e 31. Os quatro meses de 30 dias dividem o mesmo caso, e o <code>default</code> fica com os sete de 31.</p>
+<p>O mês 13 cairia no <code>default</code> e teria 31 dias. Por isso a função testa antes e devolve 0 para um mês que não existe.</p>
+<p><strong>Resposta:</strong> função <code>diasDoMes</code>.</p>
+</div></details>
+<h3 id="exercicios-ler-e-mostrar">Ler e mostrar</h3>
+<h4 id="exercicios-7-a-chuva-da-semana">7. A chuva da semana</h4>
+<p><strong>Enunciado.</strong> A entrada é <code>12 0 8 0 4 -1</code>, em milímetros. O número negativo encerra. Dê a média, a maior chuva e a porcentagem de dias secos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. A chuva da semana: Lido, Dias, Soma, Maior, Secos" tabindex="0"><table>
+<thead><tr><th scope="col">Lido</th><th scope="col">Dias</th><th scope="col">Soma</th><th scope="col">Maior</th><th scope="col">Secos</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>1</td><td>12</td><td>12</td><td>0</td></tr>
+<tr><td>0</td><td>2</td><td>12</td><td>12</td><td>1</td></tr>
+<tr><td>8</td><td>3</td><td>20</td><td>12</td><td>1</td></tr>
+<tr><td>0</td><td>4</td><td>20</td><td>12</td><td>2</td></tr>
+<tr><td>4</td><td>5</td><td>24</td><td>12</td><td>2</td></tr>
+<tr><td>−1</td><td>para</td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> média 24 / 5 = <strong>4,8 mm</strong>, maior <strong>12 mm</strong>, dias secos 2 / 5 = <strong>40%</strong>. Função <code>resumir</code>.</p>
+</div></details>
+<h4 id="exercicios-8-quando-a-entrada-vem-errada">8. Quando a entrada vem errada</h4>
+<p><strong>Enunciado.</strong> O que <code>resumir</code> deve responder para <code>-1</code>, para <code>3 4</code> e para <code>3 x -1</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Em nenhum dos três há um resultado confiável:</p>
+<ul>
+<li><code>-1</code>: nenhum dia. A média seria uma divisão por zero.</li>
+<li><code>3 4</code>: a entrada acabou sem o valor que encerra. Pode faltar dado.</li>
+<li><code>3 x -1</code>: veio uma letra, e a leitura falha.</li>
+</ul>
+<p><strong>Resposta:</strong> a função devolve <code>false</code> nos três casos e não mexe no resumo que recebeu.</p>
+</div></details>
+<h4 id="exercicios-9-casas-e-colunas">9. Casas e colunas</h4>
+<p><strong>Enunciado.</strong> O que mostra cada linha, se cada uma começa sem ajustes anteriores?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>std::cout &lt;&lt; std::setprecision(3) &lt;&lt; 3.14159;
+std::cout &lt;&lt; std::fixed &lt;&lt; std::setprecision(2) &lt;&lt; 2.5;
+std::cout &lt;&lt; std::setw(4) &lt;&lt; 7 &lt;&lt; 7;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li><code>3.14</code>: sem <code>fixed</code>, são 3 algarismos ao todo.</li>
+<li><code>2.50</code>: com <code>fixed</code>, são 2 casas depois do ponto.</li>
+<li><code>77</code>: três espaços e um 7. O segundo 7 não ganha espaço, porque o <code>setw</code> já acabou.</li>
+</ol>
+</div></details>
+<h3 id="exercicios-textos">Textos</h3>
+<h4 id="exercicios-10-tamanho-e-casas">10. Tamanho e casas</h4>
+<p><strong>Enunciado.</strong> Dê o <code>strlen</code> e o <code>sizeof</code> de cada um: <code>char a[] = &quot;Lua&quot;;</code>, <code>char b[10] = &quot;Lua&quot;;</code> e <code>char c[] = &quot;&quot;;</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. Tamanho e casas: Vetor, strlen, sizeof" tabindex="0"><table>
+<thead><tr><th scope="col">Vetor</th><th scope="col"><code>strlen</code></th><th scope="col"><code>sizeof</code></th></tr></thead>
+<tbody>
+<tr><td><code>a</code></td><td>3</td><td>4</td></tr>
+<tr><td><code>b</code></td><td>3</td><td>10</td></tr>
+<tr><td><code>c</code></td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>O <code>sizeof</code> mede o vetor inteiro. O texto vazio ainda precisa de uma casa para o <code>\0</code>.</p>
+</div></details>
+<h4 id="exercicios-11-cabe-ou-nao-cabe">11. Cabe ou não cabe?</h4>
+<p><strong>Enunciado.</strong> O que acontece com <code>char s[3] = &quot;Lua&quot;;</code> e com <code>char s[3] = {'L', 'u', 'a'};</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro <strong>não compila</strong> em C++: são 4 caracteres, com o <code>\0</code>, para 3 casas. O segundo compila, mas não é um texto em C, porque não tem fim. Mostrar esse vetor com <code>std::cout</code> ou medir com <code>strlen</code> lê fora dele.</p>
+<p><strong>Resposta:</strong> use <code>char s[] = &quot;Lua&quot;;</code> e deixe o compilador contar. Melhor ainda é <code>std::string</code>.</p>
+</div></details>
+<h4 id="exercicios-12-partir-um-texto">12. Partir um texto</h4>
+<p><strong>Enunciado.</strong> Em quantos pedaços fica <code>sol;;mar;</code> cortado em cada <code>;</code>? Quais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> São 3 separadores, portanto 4 pedaços: <code>sol</code>, vazio, <code>mar</code> e vazio. O último é vazio porque o texto termina com um separador.</p>
+<p><strong>Resposta:</strong> função <code>partir</code>.</p>
+</div></details>
+<h4 id="exercicios-13-arrumar-os-espacos">13. Arrumar os espaços</h4>
+<p><strong>Enunciado.</strong> Transforme <code>bom   dia</code> em <code>bom dia</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> Corte em cada espaço, jogue fora os pedaços vazios e junte os outros com um espaço só. O espaço entra <strong>antes</strong> de cada palavra, menos da primeira. Assim não sobra nenhum no fim.</p>
+<p><strong>Resposta:</strong> função <code>arrumarEspacos</code>, que usa <code>partir</code>.</p>
+</div></details>
+<h3 id="exercicios-varios-arquivos">Vários arquivos</h3>
+<h4 id="exercicios-14-qual-e-o-defeito">14. Qual é o defeito?</h4>
+<p><strong>Enunciado.</strong> O programa tem <code>main.cpp</code>, <code>textos.h</code> e <code>textos.cpp</code>. Diga a causa provável de cada mensagem:
+a) <code>undefined reference to partir</code>
+b) <code>partir was not declared in this scope</code>
+c) <code>multiple definition of partir</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> <code>textos.cpp</code> ficou fora do comando de ligação.</li>
+<li><strong>b)</strong> falta <code>#include &quot;textos.h&quot;</code> no arquivo que chama a função.</li>
+<li><strong>c)</strong> o corpo da função está no <code>.h</code>, incluído pelos dois <code>.cpp</code>. Ele deve ir para <code>textos.cpp</code>.</li>
+</ul>
+<p>As mensagens do <code>g++</code> são mais longas. Estas são as partes que importam.</p>
+</div></details>
+<h4 id="exercicios-15-o-que-compilar-de-novo">15. O que compilar de novo?</h4>
+<p><strong>Enunciado.</strong> Os três <code>.o</code> já existem: <code>main.o</code>, <code>textos.o</code> e <code>chuva.o</code>. <code>main.cpp</code> inclui os dois cabeçalhos. O que refazer se mudar: a) <code>chuva.cpp</code>; b) <code>textos.h</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> Um <code>.o</code> depende do seu <code>.cpp</code> e de todo <code>.h</code> que ele inclui.</p>
+<ul>
+<li><strong>a)</strong> só <code>chuva.o</code>, e ligar de novo.</li>
+<li><strong>b)</strong> <code>textos.o</code> e <code>main.o</code>, porque os dois incluem <code>textos.h</code>. Depois, ligar.</li>
+</ul>
+<p><strong>Resposta:</strong> mexer num cabeçalho custa mais que mexer num <code>.cpp</code>. É mais um motivo para o <code>.h</code> ter só o necessário.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-break-esquecido-no-kernel-do-linux">1. O <code>break</code> esquecido no kernel do Linux</h3>
+<p>Num <code>switch</code>, a falta de um <code>break</code> pode ser de propósito ou engano, e o código não diz qual dos dois é. As regras do kernel contam que esse descuido já causou uma longa lista de falhas.</p>
+<p>Por isso, o kernel não aceita mais a passagem silenciosa de um caso para outro. Cada bloco precisa terminar com uma palavra que mostre a intenção, como <code>break</code>, <code>return</code> ou <code>fallthrough</code>, que quer dizer &quot;é para seguir mesmo&quot;.</p>
+<p>Em C++17, o mesmo aviso se escreve <code>[[fallthrough]];</code>. O <code>g++</code> ajuda: a opção <code>-Wextra</code> liga o alerta para os casos sem marca.</p>
+<p><strong>Fontes:</strong> <a href="https://docs.kernel.org/process/deprecated.html" target="_blank" rel="noopener noreferrer">Linux, recursos em desuso<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html" target="_blank" rel="noopener noreferrer">GCC, opções de aviso<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-0-que-podia-faltar">2. O <code>\0</code> que podia faltar</h3>
+<p>A função <code>strncpy</code>, de C, copia um texto com um limite de tamanho. Se o texto não cabe, ela enche o destino e <strong>não põe o <code>\0</code></strong>. Quem lê depois passa do fim, como na cena &quot;Erro: texto em C sem o fim&quot;, da <a href="/laboratorio/do-pseudocodigo-ao-cpp">demonstração</a>.</p>
+<p>O kernel do Linux tirou a <code>strncpy</code> do próprio código e trocou todos os usos. Para textos comuns, a indicada é a <code>strscpy</code>, que sempre fecha o destino com o <code>\0</code>.</p>
+<p>Em C++, o <code>std::string</code> evita esse problema no dia a dia.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.kernel.org/process/deprecated.html" target="_blank" rel="noopener noreferrer">Linux, recursos em desuso<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-sqlite-faz-o-caminho-contrario">3. O SQLite faz o caminho contrário</h3>
+<p>O SQLite é um banco de dados escrito em mais de 100 arquivos em C. Quem desenvolve trabalha neles separados. Quem usa recebe um arquivo só, o <code>sqlite3.c</code>, com todos juntos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. O SQLite faz o caminho contrário: Vários arquivos, Um arquivo só" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Vários arquivos</th><th scope="col">Um arquivo só</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mudar uma parte</th><td>recompila pouco</td><td>recompila tudo</td></tr>
+<tr><th scope="row">Velocidade do programa</th><td>a normal</td><td>5% a 10% maior, segundo o projeto</td></tr>
+</tbody></table></div>
+<p>O ganho vem de o compilador enxergar todas as funções de uma vez. O preço é um arquivo de uns 238 mil linhas, que alguns depuradores não conseguem acompanhar.</p>
+<p>A primeira linha da tabela é a regra deste capítulo, e não uma medida do projeto.</p>
+<p><strong>Fonte:</strong> <a href="https://sqlite.org/amalgamation.html" target="_blank" rel="noopener noreferrer">SQLite, The Amalgamation<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Laboratório de Programação II (DCC121) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-2/recursao-ponteiros-e-memoria"><span>Próximo:</span> Recursão, ponteiros e memória</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,531 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listas | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Guardar valores em ordem, na memória seguida ou com setas, e saber quanto custa cada operação." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/listas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Listas | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Guardar valores em ordem, na memória seguida ou com setas, e saber quanto custa cada operação." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/listas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Listas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 6 de 11</p>
+        <h1>Listas</h1>
+        <p class="faixa__resumo">Guardar valores em ordem, na memória seguida ou com setas, e saber quanto custa cada operação.</p>
+        <p class="faixa__meta"><span>18 min de leitura</span> <span>16 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/listas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#listas">Listas</a></li>
+                  <li class="guia-sumario__n3"><a href="#listas-contiguas">Listas Contíguas</a></li>
+                  <li class="guia-sumario__n3"><a href="#listas-encadeadas">Listas Encadeadas</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanto-custa-cada-operacao">Quanto custa cada operação</a></li>
+                  <li class="guia-sumario__n3"><a href="#aplicacoes">Aplicações</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-percorrer-juntar-e-remover">Percorrer, juntar e remover</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quais-nos-cada-laco-visita">1. Quais nós cada laço visita?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-maior-degrau">2. O maior degrau</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantos-valores-andam">3. Quantos valores andam?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-esvaziar-pela-frente-ou-pelo-fim">4. Esvaziar pela frente ou pelo fim</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-descritor-que-ficou-para-tras">5. O descritor que ficou para trás</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-ultimo-passa-para-a-frente">6. O último passa para a frente</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantos-seguidos">7. Quantos seguidos?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-comparar-ordenar-e-inverter">Comparar, ordenar e inverter</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-e-o-comeco-da-outra">8. Uma é o começo da outra?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-que-as-duas-tem-em-comum">9. O que as duas têm em comum</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-trocar-de-dois-em-dois">10. Trocar de dois em dois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-e-quando-ha-empate">11. E quando há empate?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-pior-ordem-de-chegada">12. A pior ordem de chegada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-setas-vetores-e-aplicacoes">Setas, vetores e aplicações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-quatro-setas-em-que-ordem">13. Quatro setas, em que ordem?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-comecar-pelo-lado-mais-perto">14. Começar pelo lado mais perto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-de-quem-e-a-vez">15. De quem é a vez?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-quanto-a-seta-pesa">16. Quanto a seta pesa</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-as-listas-do-nucleo-do-linux">1. As listas do núcleo do Linux</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-as-ultimas-linhas-de-um-arquivo-em-python">2. As últimas linhas de um arquivo, em Python</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-historico-do-git">3. O histórico do Git</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma lista guarda valores <strong>em ordem</strong>: há um primeiro, um último, e cada um dos outros tem um vizinho de cada lado.</li>
+<li>Na lista <strong>contígua</strong>, a ordem é a posição na memória. Achar pelo número é direto, mas inserir no meio move valores.</li>
+<li>Na lista <strong>encadeada</strong>, a ordem está em ponteiros. Inserir muda poucas setas, mas é preciso caminhar até o lugar.</li>
+<li>Nenhuma é melhor sempre. Depende da operação que você mais faz.</li>
+</ul>
+<h3 id="listas">Listas</h3>
+<p>Pense numa fila de pessoas. Há duas formas de guardar a ordem:</p>
+<ul>
+<li><strong>cadeiras numeradas:</strong> a pessoa da cadeira 5 é a quinta. Para alguém entrar no meio, todos dali em diante mudam de cadeira;</li>
+<li><strong>cada um decora quem vem depois:</strong> as pessoas podem estar em qualquer canto da sala. Para alguém entrar no meio, só duas informações mudam.</li>
+</ul>
+<p>A primeira é a lista contígua. A segunda é a encadeada.</p>
+<h4 id="operacoes">Operações</h4>
+<p>Criar, consultar, alterar, inserir, remover, buscar, contar, juntar duas listas e destruir. As operações são as mesmas nas duas formas. O que muda é o custo de cada uma.</p>
+<p>Neste capítulo, as posições começam em <strong>0</strong>.</p>
+<h3 id="listas-contiguas">Listas Contíguas</h3>
+<p>Os valores ficam num vetor, em casas vizinhas. Além do vetor, a lista guarda <strong>quantas</strong> casas estão em uso, porque a capacidade costuma ser maior.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>casas:     12  30  47  51  –  –
+posição:    0   1   2   3  4  5
+quantos: 4      capacidade: 6</code></pre></div>
+<p><strong>Inserir</strong> na posição k move os valores de k em diante uma casa para a direita. É preciso começar <strong>pelo fim</strong>: começando pela frente, cada valor apagaria o seguinte.</p>
+<p><strong>Remover</strong> a posição k move os seguintes para a esquerda. Aqui se começa <strong>pela frente</strong>.</p>
+<p>Numa lista com 1.000 valores, inserir no começo move os 1.000, e inserir no fim não move nenhum.</p>
+<h4 id="e-quando-o-vetor-enche">E quando o vetor enche?</h4>
+<p>A saída comum é criar um vetor com o <strong>dobro</strong> do tamanho e copiar tudo. Uma inserção dessas é cara, mas é rara. Somando tudo, inserir no fim continua barato <strong>em média</strong>.</p>
+<h3 id="listas-encadeadas">Listas Encadeadas</h3>
+<p>Cada valor mora num <strong>nó</strong>, junto com o endereço do próximo nó. O nó é criado quando o valor chega e devolvido quando ele sai. A lista cresce sem copiar nada, até acabar a memória.</p>
+<h4 id="lista-simplesmente-encadeada">Lista Simplesmente Encadeada</h4>
+<p>A lista precisa saber só onde está o <strong>primeiro</strong> nó. O último aponta para <code>nullptr</code>, que quer dizer &quot;não há próximo&quot;. Se o primeiro é <code>nullptr</code>, a lista está vazia.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>primeiro → [12] → [30] → [47] → nada</code></pre></div>
+<p>Para percorrer, siga as setas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (No* p = primeiro; p != nullptr; p = p-&gt;prox) { /* usa p-&gt;valor */ }</code></pre></div>
+<p><strong>Inserir depois de p</strong> muda duas setas, nesta ordem:</p>
+<ol>
+<li>o nó novo aponta para o próximo de p;</li>
+<li>p aponta para o nó novo.</li>
+</ol>
+<p>Na ordem trocada, o resto da lista se perde. É a cena &quot;Erro: mudar as setas na ordem trocada&quot;, da <a href="/laboratorio/listas">demonstração</a>.</p>
+<p><strong>Remover</strong> exige parar no nó <strong>anterior</strong> ao que vai sair, porque é a seta dele que muda. Guarde o endereço do alvo antes de mudar a seta: sem ele, não dá para devolver a memória.</p>
+<p><strong>O caso especial do começo.</strong> Ao inserir ou remover na posição 0, a seta que muda não está num nó: é o próprio campo <code>primeiro</code>. Há duas saídas:</p>
+<ul>
+<li>tratar o começo com um <code>if</code>;</li>
+<li>guardar o endereço <strong>da seta</strong> que vai mudar, seja ela qual for. É um ponteiro para ponteiro, <code>No**</code>.</li>
+</ul>
+<p><strong>No destrutor,</strong> guarde o próximo antes de devolver o nó. Depois do <code>delete</code>, ler <code>p-&gt;prox</code> é um erro.</p>
+<h4 id="lista-com-descritor">Lista com Descritor</h4>
+<p>Contar os nós ou chegar ao último exige percorrer tudo. O <strong>descritor</strong> guarda essas respostas prontas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Lista com Descritor: Campo, O que fica barato" tabindex="0"><table>
+<thead><tr><th scope="col">Campo</th><th scope="col">O que fica barato</th></tr></thead>
+<tbody>
+<tr><td><code>primeiro</code></td><td>inserir e remover no começo</td></tr>
+<tr><td><code>ultimo</code></td><td>inserir no fim e juntar duas listas</td></tr>
+<tr><td><code>quantos</code></td><td>saber o tamanho</td></tr>
+</tbody></table></div>
+<p>O preço é manter os campos certos em <strong>toda</strong> operação. O esquecimento mais comum é remover o último nó e deixar <code>ultimo</code> apontando para memória devolvida.</p>
+<p>Remover o <strong>último</strong> continua caro na lista simples, mesmo com descritor: falta saber quem vem antes dele.</p>
+<h4 id="lista-duplamente-encadeada">Lista Duplamente Encadeada</h4>
+<p>Cada nó guarda dois endereços: o do próximo e o do <strong>anterior</strong>. Com isso:</p>
+<ul>
+<li>dá para andar nos dois sentidos;</li>
+<li>quem tem o endereço de um nó consegue removê-lo sem procurar o anterior;</li>
+<li>remover o último fica barato.</li>
+</ul>
+<p>O preço é um ponteiro a mais por nó e mais setas para acertar: inserir entre dois nós muda quatro.</p>
+<h4 id="lista-circular">Lista Circular</h4>
+<p>O último nó aponta para o primeiro, e não para <code>nullptr</code>. Serve quando não existe um fim de verdade, como a vez dos jogadores numa mesa.</p>
+<p>O cuidado é saber quando parar. O laço não encontra mais <code>nullptr</code>: ele termina ao <strong>voltar ao ponto de partida</strong>.</p>
+<p><strong>Uma ideia que simplifica:</strong> colocar no círculo um nó de apoio, sem valor. A lista vazia é o nó de apoio apontando para si mesmo. Todo nó passa a ter dois vizinhos, e somem os casos especiais do começo e do fim.</p>
+<h3 id="quanto-custa-cada-operacao">Quanto custa cada operação</h3>
+<p>Numa lista com n valores:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa cada operação: Operação, Contígua, Encadeada com descritor, Dupla com descritor" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Contígua</th><th scope="col">Encadeada com descritor</th><th scope="col">Dupla com descritor</th></tr></thead>
+<tbody>
+<tr><td>Consultar a posição k</td><td>O(1)</td><td>O(k)</td><td>O(k), ou pelo lado mais perto</td></tr>
+<tr><td>Buscar um valor</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Buscar com a lista em ordem</td><td>O(log n)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Inserir no começo</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Inserir no fim</td><td>O(1) em média</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Remover do começo</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Remover do fim</td><td>O(1)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Inserir depois de um nó já conhecido</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+</tbody></table></div>
+<p><strong>Cuidado com a última linha.</strong> O O(1) vale para quem <strong>já está</strong> no lugar. Se for preciso procurar, a procura custa O(n) e domina a conta.</p>
+<p><strong>A tabela não mostra tudo.</strong> Casas vizinhas costumam ser lidas mais depressa pelo processador do que nós espalhados. Por isso, com poucos valores, a contígua pode ganhar até onde a tabela diz que perde. Na dúvida, meça.</p>
+<h3 id="aplicacoes">Aplicações</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Aplicações: Situação, Lista que combina" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Lista que combina</th></tr></thead>
+<tbody>
+<tr><td>Notas de uma turma, consultadas pelo número</td><td>contígua</td></tr>
+<tr><td>Histórico em que só se acrescenta no começo</td><td>simplesmente encadeada</td></tr>
+<tr><td>Desfazer e refazer, andando para trás e para a frente</td><td>dupla</td></tr>
+<tr><td>A vez de cada jogador</td><td>circular</td></tr>
+</tbody></table></div>
+<p>Outros exemplos, com fontes, estão nos usos práticos, no fim desta página.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Numa lista contígua com 10 valores, quantos se movem ao inserir na posição 7?</li>
+<li>Por que o descritor não resolve a remoção do último nó na lista simples?</li>
+<li>Numa lista circular sem nó de apoio, com um nó só, para onde ele aponta?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>3: os das posições 7, 8 e 9.</li>
+<li>Porque o penúltimo precisa passar a apontar para <code>nullptr</code>, e a única forma de achá-lo é percorrer a lista.</li>
+<li>Para ele mesmo.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As posições começam em 0.</p>
+<h3 id="exercicios-percorrer-juntar-e-remover">Percorrer, juntar e remover</h3>
+<h4 id="exercicios-1-quais-nos-cada-laco-visita">1. Quais nós cada laço visita?</h4>
+<p><strong>Enunciado.</strong> A lista é 5, 8, 2, 9. Cada laço começa com <code>s = 0</code> e <code>p = primeiro</code>. Quanto vale <code>s</code> no fim de cada um?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>// (a)
+while (p != nullptr) { s += p-&gt;valor; p = p-&gt;prox; }
+// (b)
+while (p-&gt;prox != nullptr) { s += p-&gt;valor; p = p-&gt;prox; }
+// (c)
+while (p != nullptr &amp;&amp; p-&gt;prox != nullptr) { s += p-&gt;valor; p = p-&gt;prox-&gt;prox; }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a)</strong> visita todos: 5 + 8 + 2 + 9 = <strong>24</strong>.</li>
+<li><strong>(b)</strong> para <strong>no</strong> último, sem somá-lo: 5 + 8 + 2 = <strong>15</strong>.</li>
+<li><strong>(c)</strong> pula de dois em dois: 5 + 2 = <strong>7</strong>.</li>
+</ul>
+<p><strong>E com a lista vazia?</strong> O (a) e o (c) dão 0. O (b) lê <code>p-&gt;prox</code> com <code>p</code> nulo, e isso é um erro.</p>
+<p><strong>Resposta:</strong> 24, 15 e 7.</p>
+</div></details>
+<h4 id="exercicios-2-o-maior-degrau">2. O maior degrau</h4>
+<p><strong>Enunciado.</strong> Uma lista guarda a altura de cada ponto de uma trilha. Ache a maior diferença entre dois pontos vizinhos, sem contar o sinal.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Cada comparação usa um nó e o próximo. O laço para quando não há próximo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int maiorDegrau(const No* p) {
+    int maior = 0;
+    for (; p != nullptr &amp;&amp; p-&gt;prox != nullptr; p = p-&gt;prox)
+        maior = std::max(maior, std::abs(p-&gt;prox-&gt;valor - p-&gt;valor));
+    return maior;
+}</code></pre></div>
+<p><strong>Exemplo.</strong> Em 12, 15, 9, 20, 18, os degraus são 3, 6, 11 e 2. O maior é <strong>11</strong>, do 9 para o 20.</p>
+<p><strong>Lista vazia ou com um nó:</strong> não há degrau, e a resposta é 0. <strong>Custo:</strong> O(n), com n − 1 comparações.</p>
+</div></details>
+<h4 id="exercicios-3-quantos-valores-andam">3. Quantos valores andam?</h4>
+<p><strong>Enunciado.</strong> Uma lista contígua tem 8 valores e espaço de sobra. Quantos valores mudam de casa em cada operação, feitas nesta ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Inserir na posição k move os que estão de k em diante. Remover a posição k move os que vêm depois dela.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Quantos valores andam?: Operação, Tamanho antes, Conta, Movidos" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Tamanho antes</th><th scope="col">Conta</th><th scope="col">Movidos</th></tr></thead>
+<tbody>
+<tr><td>inserir na posição 2</td><td>8</td><td>8 − 2</td><td>6</td></tr>
+<tr><td>remover a posição 0</td><td>9</td><td>9 − 0 − 1</td><td>8</td></tr>
+<tr><td>inserir na posição 8</td><td>8</td><td>8 − 8</td><td>0</td></tr>
+<tr><td>remover a posição 5</td><td>9</td><td>9 − 5 − 1</td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <strong>17</strong> valores no total.</p>
+<p><strong>Na encadeada,</strong> nenhum valor anda. O custo está em caminhar até o lugar.</p>
+</div></details>
+<h4 id="exercicios-4-esvaziar-pela-frente-ou-pelo-fim">4. Esvaziar pela frente ou pelo fim</h4>
+<p><strong>Enunciado.</strong> Um programa remove os 100 valores de uma lista contígua, um a um. Quantos valores se movem se ele sempre tirar o primeiro? E se sempre tirar o último?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>Pela frente:</strong> a primeira remoção move 99, a segunda move 98, e assim até 0. A soma é 99 · 100 / 2 = <strong>4.950</strong>.</li>
+<li><strong>Pelo fim:</strong> ninguém vem depois do último. São <strong>0</strong>.</li>
+</ul>
+<p><strong>Com n valores:</strong> pela frente, n(n − 1)/2, que é O(n²). Pelo fim, o trabalho é só o das n remoções: O(n).</p>
+<p><strong>E na lista simplesmente encadeada?</strong> É o contrário. Tirar o primeiro é O(1), e tirar o último exige achar o penúltimo.</p>
+</div></details>
+<h4 id="exercicios-5-o-descritor-que-ficou-para-tras">5. O descritor que ficou para trás</h4>
+<p><strong>Enunciado.</strong> Um colega escreveu esta operação para tirar o primeiro nó. Ela passou num teste com 3 valores. Que lista mostra o erro?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void removerInicio() {
+    No* alvo = primeiro;
+    primeiro = primeiro-&gt;prox;
+    quantos--;
+    delete alvo;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Olhe os três campos do descritor. <code>primeiro</code> e <code>quantos</code> mudam, e <code>ultimo</code> não. Isso só está certo se o último nó continua na lista.</p>
+<p><strong>Com um nó só,</strong> ele era o primeiro <strong>e</strong> o último. Depois da remoção, <code>ultimo</code> guarda um endereço já devolvido. A próxima inserção no fim grava nesse endereço, e <code>primeiro</code> continua nulo: o valor novo se perde.</p>
+<p><strong>Conserto.</strong> Antes do <code>delete</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (primeiro == nullptr) ultimo = nullptr;</code></pre></div>
+<p><strong>Falta mais uma coisa:</strong> com a lista vazia, <code>primeiro-&gt;prox</code> é um erro. A operação precisa recusar esse caso.</p>
+<p><strong>Resposta:</strong> a lista de um nó só. Vale testar toda operação com 0, 1 e 2 nós.</p>
+</div></details>
+<h4 id="exercicios-6-o-ultimo-passa-para-a-frente">6. O último passa para a frente</h4>
+<p><strong>Enunciado.</strong> Numa lista simplesmente encadeada com descritor, leve o último nó para o começo, sem criar nem apagar nós.</p>
+<p><strong>Exemplo.</strong> 10, 20, 30, 40 vira <strong>40, 10, 20, 30</strong>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Com 0 ou 1 nó, não há o que fazer. Com mais:</p>
+<ol>
+<li>caminhe até o <strong>penúltimo</strong>;</li>
+<li>o último aponta para o antigo primeiro;</li>
+<li><code>primeiro</code> passa a ser o último;</li>
+<li>o penúltimo aponta para <code>nullptr</code>, e <code>ultimo</code> passa a ser ele.</li>
+</ol>
+<p><strong>Se o passo 4 for esquecido,</strong> a lista vira um círculo: o 30 continua apontando para o 40. Um laço que espera <code>nullptr</code> não termina.</p>
+<p><strong>Custo:</strong> O(n), por causa da caminhada. São n − 2 passos até o penúltimo. Na lista dupla, ele está a uma seta de distância: O(1).</p>
+</div></details>
+<h4 id="exercicios-7-quantos-seguidos">7. Quantos seguidos?</h4>
+<p><strong>Enunciado.</strong> Uma lista guarda o tempo de cada dia: 1 para sol, 2 para chuva e 3 para nublado. Troque cada sequência de dias iguais por um par: o tempo e quantos dias durou.</p>
+<p><strong>Exemplo.</strong> 1, 1, 2, 2, 2, 1 vira <strong>(1, 2), (2, 3), (1, 1)</strong>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Percorra a lista. Se o valor é igual ao do último par criado, some 1 à conta dele. Se não, crie um par novo com a conta em 1.</p>
+<p><strong>Confira:</strong> a soma das contas é o número de dias. No exemplo, 2 + 3 + 1 = 6.</p>
+<p><strong>O 1 aparece em dois pares,</strong> e está certo: são duas sequências, separadas pela chuva.</p>
+<p><strong>Vale a pena?</strong> Só quando há repetição. Se nenhum dia for igual ao anterior, a lista nova terá os mesmos n nós, e cada um guardará dois números.</p>
+<p><strong>Custo:</strong> O(n), com o último par sempre à mão.</p>
+</div></details>
+<h3 id="exercicios-comparar-ordenar-e-inverter">Comparar, ordenar e inverter</h3>
+<h4 id="exercicios-8-uma-e-o-comeco-da-outra">8. Uma é o começo da outra?</h4>
+<p><strong>Enunciado.</strong> Diga se a lista A é o começo da lista B. A vazia é o começo de qualquer uma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Sim. Veja quatro casos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Uma é o começo da outra?: A, B, Resposta" tabindex="0"><table>
+<thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Resposta</th></tr></thead>
+<tbody>
+<tr><td>4, 8</td><td>4, 8, 15</td><td>sim</td></tr>
+<tr><td>4, 15</td><td>4, 8, 15</td><td>não: faltou o 8</td></tr>
+<tr><td>4, 8, 15</td><td>4, 8</td><td>não: A é maior</td></tr>
+<tr><td>vazia</td><td>4, 8</td><td>sim</td></tr>
+</tbody></table></div>
+<p>Ande nas duas ao mesmo tempo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>bool ehComeco(const No* a, const No* b) {
+    while (a != nullptr) {
+        if (b == nullptr || a-&gt;valor != b-&gt;valor) return false;
+        a = a-&gt;prox;
+        b = b-&gt;prox;
+    }
+    return true;
+}</code></pre></div>
+<p><strong>Por que a vazia é começo de todas?</strong> Nenhum valor dela discorda. O laço não roda, e a resposta sai certa sem um caso especial.</p>
+<p><strong>Custo:</strong> O(n), com n nós em A. O tamanho de B não importa.</p>
+</div></details>
+<h4 id="exercicios-9-o-que-as-duas-tem-em-comum">9. O que as duas têm em comum</h4>
+<p><strong>Enunciado.</strong> Duas listas estão em ordem crescente, sem repetidos. Ache os valores que estão nas duas.</p>
+<p><strong>Exemplo.</strong> 2, 5, 8, 12 e 5, 6, 12, 20 dão <strong>5, 12</strong>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Compare os valores atuais das duas:</p>
+<ul>
+<li>iguais: guarde o valor e avance nas duas;</li>
+<li>diferentes: avance só na que tem o <strong>menor</strong>. Ele não pode aparecer mais adiante na outra, porque dali em diante só há valores maiores.</li>
+</ul>
+<p>Pare quando uma acabar. No exemplo, os pares comparados são 2 e 5, 5 e 5, 8 e 6, 8 e 12, 12 e 12: <strong>5</strong> comparações.</p>
+<p><strong>Custo:</strong> O(n + m). Procurar cada valor de A em B, do começo, custaria até n · m: no exemplo, 16.</p>
+<p><strong>Sem a ordem,</strong> este caminho não vale. O menor poderia estar mais adiante.</p>
+</div></details>
+<h4 id="exercicios-10-trocar-de-dois-em-dois">10. Trocar de dois em dois</h4>
+<p><strong>Enunciado.</strong> Troque cada nó de lugar com o vizinho, mudando só as setas.</p>
+<p><strong>Exemplo.</strong> 1, 2, 3, 4, 5 vira <strong>2, 1, 4, 3, 5</strong>. O último fica sem par.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Guarde o endereço da <strong>seta</strong> que chega ao par:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>No** seta = &amp;primeiro;
+while (*seta != nullptr &amp;&amp; (*seta)-&gt;prox != nullptr) {
+    No* a = *seta;
+    No* b = a-&gt;prox;
+    a-&gt;prox = b-&gt;prox;   // o primeiro do par aponta para o resto
+    b-&gt;prox = a;         // o segundo passa para a frente
+    *seta = b;           // quem apontava para a aponta para b
+    seta = &amp;a-&gt;prox;     // o próximo par começa depois de a
+}</code></pre></div>
+<p>São <strong>três</strong> setas por par. No primeiro par, <code>*seta</code> é o próprio campo <code>primeiro</code>, e por isso não há caso especial.</p>
+<p><strong>O descritor.</strong> Com quantidade par, o último nó muda: <code>ultimo</code> precisa ser corrigido. Com quantidade ímpar, ele fica.</p>
+<p><strong>Custo:</strong> O(n).</p>
+</div></details>
+<h4 id="exercicios-11-e-quando-ha-empate">11. E quando há empate?</h4>
+<p><strong>Enunciado.</strong> Uma agenda guarda compromissos pela hora. A operação <code>inserirEmOrdem</code> põe o novo no fim, se a hora dele for maior ou igual à do último. Se não, põe <strong>antes</strong> do primeiro que não é menor que ele. Chegam A às 10 h, B às 14 h e C às 10 h. Em que ordem ficam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>A entra na lista vazia.</li>
+<li>B vai para o fim, pois 14 ≥ 10.</li>
+<li>C tem hora menor que a do último. O primeiro que não é menor que 10 é o A, e C entra <strong>antes</strong> dele.</li>
+</ol>
+<p>A lista fica <strong>C, A, B</strong>. O C passou na frente de quem chegou primeiro.</p>
+<p><strong>E sem o B?</strong> O C iria para o fim, depois do A. O mesmo empate dá ordens diferentes, conforme o resto da lista.</p>
+<p><strong>Conserto.</strong> Caminhe enquanto o valor for menor <strong>ou igual</strong> ao novo. O recém-chegado fica sempre depois dos iguais: <strong>A, C, B</strong>.</p>
+<p><strong>Por que ninguém percebe com números?</strong> Dois 10 são idênticos. A diferença só aparece quando o nó guarda mais que a chave.</p>
+</div></details>
+<h4 id="exercicios-12-a-pior-ordem-de-chegada">12. A pior ordem de chegada</h4>
+<p><strong>Enunciado.</strong> Ao montar uma lista em ordem com <code>inserirEmOrdem</code>, conte quantos nós são pulados até achar o lugar. Compare três ordens de chegada: 1, 2, 3, 4, 5; 5, 4, 3, 2, 1; e 5, 1, 2, 3, 4.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 12. A pior ordem de chegada: Chegada, Nós pulados, Total" tabindex="0"><table>
+<thead><tr><th scope="col">Chegada</th><th scope="col">Nós pulados</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><td>1, 2, 3, 4, 5</td><td>0, 0, 0, 0, 0</td><td>0</td></tr>
+<tr><td>5, 4, 3, 2, 1</td><td>0, 0, 0, 0, 0</td><td>0</td></tr>
+<tr><td>5, 1, 2, 3, 4</td><td>0, 0, 1, 2, 3</td><td><strong>6</strong></td></tr>
+</tbody></table></div>
+<p><strong>Por quê?</strong></p>
+<ul>
+<li><strong>Crescente:</strong> cada um é maior que o último e vai direto para o fim.</li>
+<li><strong>Decrescente:</strong> cada um é menor que todos e entra logo no começo.</li>
+<li><strong>O maior primeiro e depois os outros em ordem:</strong> cada um perde para o último e precisa passar por todos os menores.</li>
+</ul>
+<p><strong>Com n valores,</strong> o pior caso dá 0 + 1 + … + (n − 2) = (n − 1)(n − 2)/2. Para n = 1.000, são <strong>498.501</strong> nós pulados.</p>
+<p><strong>A lição.</strong> A ordem invertida é o pior caso de muitos métodos, mas não deste. O pior caso depende do algoritmo, e é preciso procurá-lo.</p>
+</div></details>
+<h3 id="exercicios-setas-vetores-e-aplicacoes">Setas, vetores e aplicações</h3>
+<h4 id="exercicios-13-quatro-setas-em-que-ordem">13. Quatro setas, em que ordem?</h4>
+<p><strong>Enunciado.</strong> Numa lista dupla circular, insira <code>novo</code> depois de <code>p</code>. As quatro linhas estão certas. Em quantas ordens elas funcionam?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>novo-&gt;ant = p;           // 1
+novo-&gt;prox = p-&gt;prox;    // 2
+p-&gt;prox-&gt;ant = novo;     // 3
+p-&gt;prox = novo;          // 4</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> As linhas 2 e 3 precisam do vizinho <strong>antigo</strong> de <code>p</code>, e o único caminho até ele é <code>p-&gt;prox</code>. A linha 4 apaga esse caminho.</p>
+<ul>
+<li>Se a 4 vier antes da 2, <code>novo-&gt;prox</code> recebe o próprio <code>novo</code>.</li>
+<li>Se a 4 vier antes da 3, o vizinho antigo continua apontando para <code>p</code>.</li>
+<li>A linha 1 não depende de nenhuma.</li>
+</ul>
+<p>Falta contar. Das 24 ordens possíveis, a linha 4 é a última entre a 2, a 3 e a 4 em um terço delas: <strong>8</strong>.</p>
+<p><strong>Como não depender da ordem?</strong> Guarde o vizinho antes, em <code>No* depois = p-&gt;prox;</code>, e use <code>depois</code> nas linhas 2 e 3. Aí, qualquer uma das 24 serve.</p>
+<p><strong>Resposta:</strong> 8 ordens. A 4 precisa vir depois da 2 e da 3.</p>
+</div></details>
+<h4 id="exercicios-14-comecar-pelo-lado-mais-perto">14. Começar pelo lado mais perto</h4>
+<p><strong>Enunciado.</strong> Uma lista dupla com descritor tem 10 nós, nas posições de 0 a 9. Quantas setas seguir até a posição 7? E em média, para uma posição qualquer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> A partir do primeiro, são k setas. A partir do último, são n − 1 − k. Escolha o menor.</p>
+<ul>
+<li><strong>Posição 7:</strong> 7 pela frente, ou 9 − 7 = <strong>2</strong> pelo fim.</li>
+<li><strong>Média:</strong> pelo lado mais perto, as posições custam 0, 1, 2, 3, 4, 4, 3, 2, 1, 0. A soma é 20, e a média é <strong>2</strong>.</li>
+<li><strong>Só pela frente:</strong> 0 + 1 + … + 9 = 45, e a média é 4,5.</li>
+</ul>
+<p><strong>Mudou a ordem?</strong> Não. O caminho cai mais ou menos pela metade e continua crescendo junto com n: O(n).</p>
+</div></details>
+<h4 id="exercicios-15-de-quem-e-a-vez">15. De quem é a vez?</h4>
+<p><strong>Enunciado.</strong> Cinco pessoas, de 1 a 5, jogam em roda, numa lista circular. A primeira da lista é quem joga. Ao jogar, ela vai para o fim. Quem joga depois de 7 jogadas? E, se essa pessoa sair e houver mais 1.002 jogadas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Depois de 5 jogadas, a roda volta ao começo. Só o resto importa: 7 = 5 + <strong>2</strong>.</li>
+<li>Passam duas pessoas, e a vez é da <strong>3</strong>. A lista está em 3, 4, 5, 1, 2.</li>
+<li>A 3 sai. Restam 4, 5, 1, 2, e agora a volta tem <strong>4</strong> jogadas.</li>
+<li>1.002 = 4 · 250 + 2. Passam duas pessoas, e a vez é da <strong>1</strong>.</li>
+</ol>
+<p><strong>O erro comum</strong> é continuar dividindo por 5 depois que alguém saiu. Também daria resto 2 aqui, por acaso. Com 1.003, os restos ainda coincidem: 3 e 3. Com 1.004, não mais: 4 e <strong>0</strong>.</p>
+<p><strong>Resposta:</strong> a pessoa 3 e, depois, a pessoa 1. A operação <code>passarAVez</code> faz cada jogada em O(1).</p>
+</div></details>
+<h4 id="exercicios-16-quanto-a-seta-pesa">16. Quanto a seta pesa</h4>
+<p><strong>Enunciado.</strong> Um <code>int</code> ocupa 4 bytes, e um ponteiro, 8. O compilador completa cada nó até um múltiplo de 8 bytes. Quanto ocupam 1.000 valores em cada tipo de lista?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 16. Quanto a seta pesa: Lista, Cada valor, Conta, Bytes" tabindex="0"><table>
+<thead><tr><th scope="col">Lista</th><th scope="col">Cada valor</th><th scope="col">Conta</th><th scope="col">Bytes</th></tr></thead>
+<tbody>
+<tr><td>contígua, com 1.024 casas</td><td>4</td><td>1.024 · 4</td><td>4.096</td></tr>
+<tr><td>simplesmente encadeada</td><td>4 + 8, completado até 16</td><td>1.000 · 16</td><td>16.000</td></tr>
+<tr><td>duplamente encadeada</td><td>4 + 8 + 8, completado até 24</td><td>1.000 · 24</td><td>24.000</td></tr>
+</tbody></table></div>
+<p>A contígua dobra de tamanho quando enche: 4, 8, 16, até 1.024. Por isso, há casas vazias.</p>
+<p><strong>O pior momento da contígua</strong> é logo depois de dobrar. Com 1.025 valores, ela tem 2.048 casas, ou 8.192 bytes. Mesmo assim, ocupa a metade da encadeada, que usaria 16.400.</p>
+<p><strong>E se cada valor for grande?</strong> Com um registro de 200 bytes, uma seta de 8 quase não aparece na conta, e as casas vazias passam a pesar mais.</p>
+<p><strong>Fora da conta:</strong> cada <code>new</code> costuma gastar mais alguns bytes de controle, e isso piora o lado das encadeadas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-as-listas-do-nucleo-do-linux">1. As listas do núcleo do Linux</h3>
+<p>O núcleo do Linux tem uma lista pronta, usada por muitas de suas partes. Ela é <strong>dupla e circular</strong>, com um nó de cabeça que não guarda valor. A lista vazia é a cabeça apontando para si mesma, a mesma ideia do nó de apoio do resumo.</p>
+<p>A biblioteca já traz operações para mover um item de uma lista para outra. Pelo que vimos no capítulo, isso é só trocar setas.</p>
+<p>A documentação também avisa: quando um vetor resolve, a lista encadeada raramente é a melhor escolha, porque aproveita mal a memória próxima. Na nossa explicação: os nós ficam espalhados, e a leitura fica mais lenta.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.kernel.org/core-api/list.html" target="_blank" rel="noopener noreferrer">The Linux Kernel, Linked Lists<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-as-ultimas-linhas-de-um-arquivo-em-python">2. As últimas linhas de um arquivo, em Python</h3>
+<p>A <code>list</code> do Python é contígua: tirar ou colocar um item no começo move todos os outros. Para quem mexe nas duas pontas, existe o <code>deque</code>, em que as duas são O(1). O preço aparece no meio, onde consultar pelo número passa a custar O(n).</p>
+<p>O <code>deque</code> aceita um tamanho máximo. Quando está cheio e chega um item novo no fim, o do começo sai. A documentação usa isso para guardar só as últimas linhas de um arquivo, sem manter o arquivo todo na memória.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener noreferrer">Python, collections.deque<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-historico-do-git">3. O histórico do Git</h3>
+<p>No Git, cada commit guarda o endereço do commit <strong>anterior</strong>, e o primeiro não aponta para nenhum. Uma branch é só um ponteiro para o commit mais novo dela.</p>
+<p>É uma lista simplesmente encadeada, do mais novo para o mais antigo. Fazer um commit é inserir no começo: o novo aponta para o atual, e a branch passa a apontar para o novo. São as duas setas da cena &quot;Encadeada: inserir no começo&quot;, na <a href="/laboratorio/listas">demonstração</a>.</p>
+<p><strong>Onde a comparação termina:</strong> um merge aponta para mais de um commit anterior. A partir daí, o histórico deixa de ser uma lista e vira um grafo.</p>
+<p><strong>Fonte:</strong> <a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell" target="_blank" rel="noopener noreferrer">Pro Git, Branches in a Nutshell<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/matriz-esparsa"><span>Anterior:</span> Matrizes e matriz esparsa</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas"><span>Próximo:</span> Pilhas e filas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

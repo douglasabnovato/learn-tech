@@ -1,0 +1,446 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grafos em uso | Laboratório de Programação I | learnTECH</title>
+    <meta name="description" content="Pôr tarefas em ordem, juntar grupos, ligar pontos gastando pouco e sair de um labirinto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/grafos-em-uso" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Grafos em uso | Laboratório de Programação I | learnTECH" />
+    <meta property="og:description" content="Pôr tarefas em ordem, juntar grupos, ligar pontos gastando pouco e sair de um labirinto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/grafos-em-uso" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-1">Laboratório de Programação I</a></li>
+            <li><span aria-current="page">Grafos em uso</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação I: capítulo 6 de 7</p>
+        <h1>Grafos em uso</h1>
+        <p class="faixa__resumo">Pôr tarefas em ordem, juntar grupos, ligar pontos gastando pouco e sair de um labirinto.</p>
+        <p class="faixa__meta"><span>13 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/grafos-em-uso">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#que-grafo-e-este">Que grafo é este?</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-tarefas-em-ordem">Pôr tarefas em ordem</a></li>
+                  <li class="guia-sumario__n3"><a href="#juntar-grupos">Juntar grupos</a></li>
+                  <li class="guia-sumario__n3"><a href="#ligar-tudo-gastando-menos">Ligar tudo gastando menos</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-labirinto">O labirinto</a></li>
+                  <li class="guia-sumario__n3"><a href="#mao-unica-ir-e-voltar">Mão única: ir e voltar</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-a-ligacao-tem-mais-de-duas-pontas">Quando a ligação tem mais de duas pontas</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanto-custa">Quanto custa</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-ordem-do-bolo">1. A ordem do bolo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-cabo-mais-barato">2. O cabo mais barato</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantos-passos">3. Quantos passos?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-ir-e-voltar">4. Ir e voltar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar">Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-grupo-que-se-partiu">5. O grupo que se partiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-tarefa-que-entra-duas-vezes">6. A tarefa que entra duas vezes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-fila-pequena-demais">7. Uma fila pequena demais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-caminho-que-atravessa-a-quina">8. O caminho que atravessa a quina</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar">Usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quantas-ilhas">9. Quantas ilhas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-quantas-amizades-faltam">10. Quantas amizades faltam?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-fazer-ao-mesmo-tempo">11. Fazer ao mesmo tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-que-grafo-e-este">12. Que grafo é este?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-que-compilar-primeiro">1. O que compilar primeiro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-rede-eletrica-da-moravia">2. A rede elétrica da Morávia</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-contar-objetos-numa-imagem">3. Contar objetos numa imagem</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Antes deste capítulo, leia <a href="/disciplinas/estrutura-de-dados-1/grafos">Grafos</a>, que explica vértices, arestas, listas, matriz e os dois percursos. Aqui, o assunto é reconhecer um grafo num problema comum e escrever o programa.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Tarefas, amizades, cabos, casas de um labirinto e ruas: tudo isso são coisas ligadas entre si.</li>
+<li>O primeiro passo é decidir <strong>o que é vértice e o que é aresta</strong>.</li>
+<li>Às vezes, nem é preciso guardar o grafo. No labirinto, os vizinhos saem de uma conta.</li>
+<li>Cada pergunta tem o seu método. Muitos deles são uma fila e um vetor de marcas.</li>
+</ul>
+<h3 id="que-grafo-e-este">Que grafo é este?</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Que grafo é este?: Problema, Vértice, Aresta, Pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Problema</th><th scope="col">Vértice</th><th scope="col">Aresta</th><th scope="col">Pergunta</th></tr></thead>
+<tbody>
+<tr><td>tarefas</td><td>tarefa</td><td>&quot;vem antes de&quot;</td><td>em que ordem fazer?</td></tr>
+<tr><td>amizades</td><td>pessoa</td><td>&quot;é do mesmo grupo&quot;</td><td>estes dois estão juntos?</td></tr>
+<tr><td>rede de cabos</td><td>ponto</td><td>cabo possível, com preço</td><td>como ligar tudo gastando menos?</td></tr>
+<tr><td>labirinto</td><td>casa livre</td><td>casa ao lado</td><td>qual é o menor caminho?</td></tr>
+<tr><td>mão única</td><td>esquina</td><td>rua, com sentido</td><td>dá para ir e voltar?</td></tr>
+</tbody></table></div>
+<h3 id="por-tarefas-em-ordem">Pôr tarefas em ordem</h3>
+<p>Para fazer um bolo, bata a massa antes de assar, e asse antes de rechear. Cada regra é uma seta.</p>
+<ol>
+<li>Conte quantas setas <strong>chegam</strong> em cada tarefa. É quanto ela ainda espera.</li>
+<li>Ponha na fila quem não espera ninguém.</li>
+<li>Tire uma tarefa da fila. Ela está feita: quem dependia dela espera uma a menos.</li>
+<li>Quem chegou a zero entra na fila.</li>
+</ol>
+<p>É a <strong>ordem topológica</strong>. Pode haver mais de uma ordem certa.</p>
+<p><strong>E se sobrar alguém?</strong> Então há um <strong>ciclo</strong>: a tarefa 2 espera a 3, e a 3 espera a 2. Nenhuma das duas sai, nem quem depende delas. Por isso, compare sempre quantas saíram com quantas existem. O programa <code>tarefas.c</code> faz isso.</p>
+<h3 id="juntar-grupos">Juntar grupos</h3>
+<p>As amizades chegam uma a uma, e as perguntas também: &quot;a 1 e a 4 estão no mesmo grupo?&quot;. Percorrer o grafo a cada pergunta seria lento.</p>
+<p>A saída é guardar, para cada pessoa, uma seta para alguém do grupo dela:</p>
+<ul>
+<li>quem aponta para si mesmo <strong>representa</strong> o grupo;</li>
+<li>para saber o grupo de alguém, suba pelas setas até quem representa;</li>
+<li>duas pessoas estão juntas se chegam ao mesmo lugar;</li>
+<li>para juntar dois grupos, a seta de <strong>um representante</strong> passa a apontar para o outro.</li>
+</ul>
+<p>Dois cuidados deixam as subidas curtas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Juntar grupos: Cuidado, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">Cuidado</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>o menor entra no maior</td><td>cada subida tem no máximo log₂ n setas</td></tr>
+<tr><td>encurtar enquanto sobe</td><td>cada pessoa visitada passa a apontar para mais perto do topo</td></tr>
+</tbody></table></div>
+<p>Com 100 pessoas, são no máximo 6 setas. O programa <code>grupos.c</code> usa os dois. Esse método se chama <em>union-find</em>, e não sabe separar um grupo depois de juntar.</p>
+<h3 id="ligar-tudo-gastando-menos">Ligar tudo gastando menos</h3>
+<p>Há vários cabos possíveis, cada um com um preço. Queremos todos os pontos ligados, com a menor soma.</p>
+<ol>
+<li>Ponha os cabos em ordem, do mais barato para o mais caro.</li>
+<li>Para cada cabo: se as pontas estão em grupos <strong>diferentes</strong>, compre e junte os grupos.</li>
+<li>Se já estão no mesmo grupo, pule. Ele só fecharia um ciclo.</li>
+</ol>
+<p>Pare com n − 1 cabos: é o bastante para n pontos. O resultado é uma <strong>árvore geradora mínima</strong>, e o método é o de Kruskal.</p>
+<p><strong>Por que o mais barato pode ser comprado sem medo?</strong> Quando chega a vez dele, os dois grupos ainda estão separados, e algum cabo terá de ligar um deles ao resto. Nenhum outro que saia do grupo é mais barato, porque os mais baratos já foram olhados. E, numa rede mais barata sem ele, bastaria trocar um cabo por ele: o total não subiria.</p>
+<p>O programa <code>rede.c</code> reaproveita a ideia dos grupos.</p>
+<h3 id="o-labirinto">O labirinto</h3>
+<p>Ninguém precisa escrever as arestas. Os vizinhos da casa (l, c) saem de dois vetores pequenos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const int dl[4] = {-1, 0, 1, 0};
+const int dc[4] = {0, 1, 0, -1};</code></pre></div>
+<p>A busca é a em largura, com uma fila de casas. Cada casa nova guarda <strong>um passo a mais</strong> que a anterior. A primeira vez que a saída aparece é pelo menor caminho.</p>
+<p>Para mostrar o caminho, volte da saída: ande sempre para uma casa com um passo a menos.</p>
+<blockquote class="guia-copiavel"><p><strong>Cuidado:</strong> confira se a casa existe <strong>antes</strong> de olhar o que há nela. Em C, <code>p[-1][0]</code> não dá aviso: lê outro lugar da memória.</p></blockquote>
+<p>O programa <code>labirinto.c</code> desenha o caminho com asteriscos.</p>
+<h3 id="mao-unica-ir-e-voltar">Mão única: ir e voltar</h3>
+<p>Com setas, chegar de 1 a 4 não garante a volta. Uma cidade boa para dirigir permite ir de <strong>qualquer</strong> esquina a qualquer outra: o grafo é <strong>fortemente conexo</strong>.</p>
+<p>Testar todos os pares seria caro. Bastam duas buscas, a partir de uma esquina só:</p>
+<ol>
+<li>seguindo as setas: quem a 1 alcança;</li>
+<li>seguindo as setas ao contrário: quem alcança a 1.</li>
+</ol>
+<p>Se as duas chegam a todos, está provado: para ir de x a y, passe pela 1. O programa <code>ruas.c</code> faz isso.</p>
+<p>Quais bairros aceitam só ruas de mão única, sem ninguém ficar preso? Herbert Robbins respondeu em 1939: os que são ligados e não têm nenhuma <strong>ponte</strong>, isto é, nenhuma rua que, fechada, separe o bairro em dois. A fonte é a Wikipédia em inglês, <a href="https://en.wikipedia.org/wiki/Robbins%27_theorem" target="_blank" rel="noopener noreferrer">Robbins' theorem<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="quando-a-ligacao-tem-mais-de-duas-pontas">Quando a ligação tem mais de duas pontas</h3>
+<p>Uma aresta liga duas coisas. Mas uma turma liga dez alunos de uma vez. Isso é um <strong>hipergrafo</strong>, e cada ligação é uma <strong>hiperaresta</strong>.</p>
+<p>Para guardar, use uma linha por aluno e uma coluna por turma, com 1 em quem participa:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando a ligação tem mais de duas pontas: Turma A, Turma B" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Turma A</th><th scope="col">Turma B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ana</th><td>1</td><td>0</td></tr>
+<tr><th scope="row">Bia</th><td>1</td><td>1</td></tr>
+<tr><th scope="row">Caio</th><td>1</td><td>0</td></tr>
+<tr><th scope="row">Davi</th><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>Num grafo comum, cada coluna dessa matriz de incidência teria exatamente dois 1. Aqui, pode ter quantos quiser.</p>
+<p>Outra saída é um grafo bipartido: alunos de um lado, turmas do outro. É a mesma informação, e os percursos funcionam sem mudar nada.</p>
+<h3 id="quanto-custa">Quanto custa</h3>
+<p>Com n vértices e m arestas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa: Programa, Do jeito que está, Com listas de vizinhos" tabindex="0"><table>
+<thead><tr><th scope="col">Programa</th><th scope="col">Do jeito que está</th><th scope="col">Com listas de vizinhos</th></tr></thead>
+<tbody>
+<tr><td><code>tarefas.c</code></td><td>n × m: olha todas as regras para cada tarefa</td><td>n + m</td></tr>
+<tr><td><code>ruas.c</code></td><td>n × m</td><td>n + m</td></tr>
+<tr><td><code>labirinto.c</code></td><td>4 olhadas por casa</td><td>já é o melhor</td></tr>
+<tr><td><code>rede.c</code></td><td>m² no pior caso, por causa da ordenação simples</td><td>m × log₂ m, com uma ordenação rápida</td></tr>
+</tbody></table></div>
+<p>Os programas guardam as arestas em vetores simples, para o método aparecer. Com dezenas de vértices, tanto faz. Com milhares, use listas.</p>
+<p>A <a href="/laboratorio/grafos-em-uso">demonstração</a> mostra a fila de tarefas, os grupos, os cabos, os vizinhos de uma casa e três erros.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Vinte tarefas entraram, e o programa pôs 17 em ordem. O que se sabe?</li>
+<li>Uma rede tem 50 pontos. Quantos cabos a árvore geradora mínima usa?</li>
+<li>Por que a busca em largura acha o menor caminho no labirinto, e não a em profundidade?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Há pelo menos um ciclo. As 3 que faltam estão nele ou dependem dele.</li>
+<li>49.</li>
+<li>A em largura visita as casas em ordem de distância. A em profundidade segue por um lado até o fim e pode chegar à saída dando voltas.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>tarefas.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam um programa pelo nome. O código inteiro dele entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As linhas soltas ficam dentro do <code>main</code>. As posições contam a partir de 0.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-a-ordem-do-bolo">1. A ordem do bolo</h4>
+<p><strong>Enunciado.</strong> São 5 tarefas: 1 bater a massa, 2 untar a forma, 3 assar, 4 fazer o recheio e 5 rechear. As regras são 1 → 3, 2 → 3, 3 → 5 e 4 → 5. Em que ordem <code>tarefas.c</code> as põe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> As tarefas 1, 2 e 4 não esperam ninguém, e entram na fila nessa ordem. A 3 só fica livre depois da 1 e da 2. A 5 espera a 3 e a 4.</p>
+<p><strong>Resposta:</strong> 1 2 4 3 5. Também estaria certo 4 1 2 3 5, entre outras.</p>
+</div></details>
+<h4 id="exercicios-2-o-cabo-mais-barato">2. O cabo mais barato</h4>
+<p><strong>Enunciado.</strong> Os cabos possíveis são: 1–2 por 4, 1–3 por 2, 2–3 por 1, 2–4 por 7, 3–4 por 5, 4–5 por 3 e 1–5 por 9. Quais comprar para ligar os 5 pontos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. O cabo mais barato: Cabo, Preço, Compra?" tabindex="0"><table>
+<thead><tr><th scope="col">Cabo</th><th scope="col">Preço</th><th scope="col">Compra?</th></tr></thead>
+<tbody>
+<tr><td>2–3</td><td>1</td><td>sim</td></tr>
+<tr><td>1–3</td><td>2</td><td>sim</td></tr>
+<tr><td>4–5</td><td>3</td><td>sim</td></tr>
+<tr><td>1–2</td><td>4</td><td>não, já estão ligados</td></tr>
+<tr><td>3–4</td><td>5</td><td>sim</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> quatro cabos, com total 11. Os de 7 e de 9 nem são olhados.</p>
+</div></details>
+<h4 id="exercicios-3-quantos-passos">3. Quantos passos?</h4>
+<p><strong>Enunciado.</strong> Quantos passos tem o menor caminho de <code>E</code> até <code>S</code>? O <code>#</code> é parede.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>E.#..
+..#.S
+.....
+##.#.</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Escreva em cada casa livre a distância até a entrada:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Quantos passos?: 0, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>0</strong></th><td>0</td><td>1</td><td>#</td><td>7</td><td>8</td></tr>
+<tr><th scope="row"><strong>1</strong></th><td>1</td><td>2</td><td>#</td><td>6</td><td>7</td></tr>
+<tr><th scope="row"><strong>2</strong></th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th scope="row"><strong>3</strong></th><td>#</td><td>#</td><td>5</td><td>#</td><td>7</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 7 passos. A saída está na linha 1, coluna 4.</p>
+</div></details>
+<h4 id="exercicios-4-ir-e-voltar">4. Ir e voltar</h4>
+<p><strong>Enunciado.</strong> As ruas são 1 → 2, 2 → 3, 3 → 1, 3 → 4 e 4 → 2. Dá para ir de qualquer esquina a qualquer outra? E se a rua 4 → 2 fechar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Seguindo as setas a partir da 1: 2, 3 e 4. Ao contrário, chegam à 1: a 3, depois a 2, e depois a 4, pela rua 4 → 2.</p>
+<p><strong>Resposta:</strong> dá. Sem a 4 → 2, não: quem entra na 4 não sai mais.</p>
+</div></details>
+<h3 id="exercicios-consertar">Consertar</h3>
+<h4 id="exercicios-5-o-grupo-que-se-partiu">5. O grupo que se partiu</h4>
+<p><strong>Enunciado.</strong> O grupo de 1 e 2 e o grupo de 3 e 4 foram juntados pela amizade entre a 2 e a 4. Por que a 3 ficou de fora?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int pai[5] = {0, 1, 1, 3, 3};
+pai[4] = 2;
+int x = 3, y = 4;
+while (pai[x] != x) {
+    x = pai[x];
+}
+while (pai[y] != y) {
+    y = pai[y];
+}
+printf(&quot;a 3 chega em %d, e a 4, em %d\n&quot;, x, y);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>a 3 chega em 3, e a 4, em 1</samp></pre>
+<p><strong>Resolução.</strong> Só a seta da 4 mudou. A 3 representava o grupo e continua apontando para si mesma.</p>
+<p><strong>Resposta:</strong> suba antes. Quem muda é a seta de quem representa: <code>pai[3] = 1</code>.</p>
+</div></details>
+<h4 id="exercicios-6-a-tarefa-que-entra-duas-vezes">6. A tarefa que entra duas vezes</h4>
+<p><strong>Enunciado.</strong> O colega põe a tarefa na fila cada vez que ela passa a esperar uma a menos. A 3 espera a 1 e a 2. O que acontece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a[2] = {1, 2};
+int falta[4] = {0, 0, 0, 2};
+int fila[4] = {1, 2, 0, 0};
+int fim = 2;
+for (int ini = 0; ini &lt; 2; ini++) {
+    if (a[ini] == fila[ini]) {
+        falta[3]--;
+        fila[fim] = 3;
+        fim++;
+    }
+}
+printf(&quot;%d %d %d %d\n&quot;, fila[0], fila[1], fila[2], fila[3]);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>1 2 3 3</samp></pre>
+<p><strong>Resolução.</strong> A 3 entrou quando ainda faltava a 2, e entrou de novo depois.</p>
+<p><strong>Resposta:</strong> depois de diminuir, pergunte se deu <strong>zero</strong>, e só então ponha na fila. Isso acontece uma vez só para cada tarefa.</p>
+</div></details>
+<h4 id="exercicios-7-uma-fila-pequena-demais">7. Uma fila pequena demais</h4>
+<p><strong>Enunciado.</strong> Num labirinto de 20 por 20, um colega fez a fila com 40 lugares, porque &quot;a onda nunca é maior que duas laterais&quot;. Está certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O tamanho da onda é uma coisa. Mas em <code>labirinto.c</code> a fila não reaproveita os lugares: <code>ini</code> e <code>fim</code> só crescem. Cada casa livre entra uma vez.</p>
+<p><strong>Resposta:</strong> não. São precisos até 400 lugares, um por casa. Para usar menos, faça uma fila circular.</p>
+</div></details>
+<h4 id="exercicios-8-o-caminho-que-atravessa-a-quina">8. O caminho que atravessa a quina</h4>
+<p><strong>Enunciado.</strong> O jogo só deixa andar para os lados, para cima e para baixo. Mas o boneco passa na diagonal entre duas paredes. Onde procurar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Os passos saem dos vetores <code>dl</code> e <code>dc</code>. Se em alguma posição os dois são diferentes de zero, aquele passo é na diagonal.</p>
+<p><strong>Resposta:</strong> em cada par, um dos dois tem de ser 0. Os quatro passos certos são (−1, 0), (0, 1), (1, 0) e (0, −1).</p>
+</div></details>
+<h3 id="exercicios-usar">Usar</h3>
+<h4 id="exercicios-9-quantas-ilhas">9. Quantas ilhas?</h4>
+<p><strong>Enunciado.</strong> No mapa, 1 é terra e 0 é água. Conte as ilhas. Terra que só se encosta pela quina é de ilhas diferentes.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int m[3][4] = {{1, 1, 0, 0}, {0, 1, 0, 1}, {1, 0, 0, 1}};
+int filaL[12] = {0}, filaC[12] = {0};
+int dl[4] = {-1, 0, 1, 0};
+int dc[4] = {0, 1, 0, -1};
+int ilhas = 0;
+for (int casa = 0; casa &lt; 12; casa++) {
+    if (m[casa / 4][casa % 4] == 1) {
+        int ini = 0, fim = 1;
+        ilhas++;
+        filaL[0] = casa / 4;
+        filaC[0] = casa % 4;
+        m[casa / 4][casa % 4] = 2;
+        while (ini &lt; fim) {
+            for (int d = 0; d &lt; 4; d++) {
+                int l = filaL[ini] + dl[d], c = filaC[ini] + dc[d];
+                if (l &gt;= 0 &amp;&amp; l &lt; 3 &amp;&amp; c &gt;= 0 &amp;&amp; c &lt; 4 &amp;&amp; m[l][c] == 1) {
+                    m[l][c] = 2;
+                    filaL[fim] = l;
+                    filaC[fim] = c;
+                    fim++;
+                }
+            }
+            ini++;
+        }
+    }
+}
+printf(&quot;%d\n&quot;, ilhas);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>3</samp></pre>
+<p><strong>Resolução.</strong> Cada terra ainda não vista começa uma ilha nova. A busca marca com 2 tudo o que está ligado a ela.</p>
+<p><strong>Resposta:</strong> 3 ilhas: a de cima, a da direita e a casa sozinha embaixo.</p>
+</div></details>
+<h4 id="exercicios-10-quantas-amizades-faltam">10. Quantas amizades faltam?</h4>
+<p><strong>Enunciado.</strong> Numa turma de 30 pessoas, as amizades formam 6 grupos. Quantas amizades novas, no mínimo, juntam todo mundo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Cada amizade nova entre grupos diferentes diminui a conta em 1.</p>
+<p><strong>Resposta:</strong> 5. É por isso que <code>grupos.c</code> guarda a quantidade de grupos: ela cai 1 a cada junção de verdade.</p>
+</div></details>
+<h4 id="exercicios-11-fazer-ao-mesmo-tempo">11. Fazer ao mesmo tempo</h4>
+<p><strong>Enunciado.</strong> No bolo do exercício 1, cada tarefa leva 1 hora, e há gente de sobra. Em quantas horas fica pronto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Na primeira hora, 1, 2 e 4. Na segunda, a 3. Na terceira, a 5.</p>
+<p><strong>Resposta:</strong> 3 horas. Quem manda é o caminho mais longo de setas, 1 → 3 → 5, e não a quantidade de tarefas.</p>
+</div></details>
+<h4 id="exercicios-12-que-grafo-e-este">12. Que grafo é este?</h4>
+<p><strong>Enunciado.</strong> Diga o que é vértice, o que é aresta e qual método usar:</p>
+<ol>
+<li>descobrir se uma planilha tem uma fórmula que depende dela mesma;</li>
+<li>pintar uma área fechada de um desenho;</li>
+<li>ligar 8 prédios com a menor metragem de fibra.</li>
+</ol>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Procure a pergunta parecida na primeira tabela do capítulo.</p>
+<p><strong>Resposta:</strong></p>
+<ol>
+<li>Vértice: célula. Aresta: &quot;é usada por&quot;. Ordem topológica: se sobrar célula, há um ciclo.</li>
+<li>Vértice: ponto da imagem. Aresta: vizinho da mesma cor. Busca, como no labirinto.</li>
+<li>Vértice: prédio. Aresta: trecho possível, com a metragem. Árvore geradora mínima.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-que-compilar-primeiro">1. O que compilar primeiro</h3>
+<p>Sistemas do tipo Unix têm um comando pronto para a ordem topológica, o <code>tsort</code>. Ele lê pares de nomes, em que o primeiro vem antes do segundo, e escreve uma lista que respeita todos. A entrada é igual à de <code>tarefas.c</code>.</p>
+<p>O Python tem o mesmo na biblioteca <code>graphlib</code>. Se há um ciclo, ela avisa com um erro e mostra os nomes que formam a volta. Ela também entrega, de uma vez, todas as tarefas que já podem começar. Assim, várias pessoas ou processadores trabalham ao mesmo tempo.</p>
+<p><strong>Fontes:</strong> The Open Group, <a href="https://pubs.opengroup.org/onlinepubs/9699919799/utilities/tsort.html" target="_blank" rel="noopener noreferrer">tsort<span class="sr-only"> (abre em nova aba)</span></a>; manual do Python, <a href="https://docs.python.org/3/library/graphlib.html" target="_blank" rel="noopener noreferrer">graphlib<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-rede-eletrica-da-moravia">2. A rede elétrica da Morávia</h3>
+<p>Em 1926, Otakar Borůvka publicou um método para montar uma rede elétrica eficiente na Morávia, hoje parte da República Tcheca. É um método para a árvore geradora mínima, mais antigo que os computadores.</p>
+<p>O dele não é o de Kruskal: em cada rodada, <strong>todos</strong> os grupos escolhem ao mesmo tempo o cabo mais barato que sai deles. A ideia de juntar grupos é a mesma.</p>
+<p><strong>Fonte:</strong> Wikipédia em inglês, <a href="https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm" target="_blank" rel="noopener noreferrer">Borůvka's algorithm<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-contar-objetos-numa-imagem">3. Contar objetos numa imagem</h3>
+<p>A biblioteca SciPy, do Python, tem a função <code>label</code>. Ela recebe uma imagem em que 0 é fundo, dá um número a cada mancha e diz quantas são. No padrão, dois pontos só se tocam pelos lados, e não pelas quinas: são os quatro vizinhos de <code>labirinto.c</code>.</p>
+<p>Serve, por exemplo, para contar células numa foto de microscópio, depois de separar o que é fundo.</p>
+<p><strong>Fonte:</strong> manual do SciPy, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.label.html" target="_blank" rel="noopener noreferrer">ndimage.label<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do material da disciplina de Laboratório de Programação I (DCC120) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-1/hash-perfeito"><span>Anterior:</span> Hash perfeito</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-1/quicksort-externo"><span>Próximo:</span> Quicksort externo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

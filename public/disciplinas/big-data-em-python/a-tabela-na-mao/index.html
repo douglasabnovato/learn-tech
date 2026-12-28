@@ -1,0 +1,308 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A tabela na mão | Tópicos de Big Data em Python | learnTECH</title>
+    <meta name="description" content="Limpar, juntar e agrupar no pandas sem que as linhas se multipliquem." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/a-tabela-na-mao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A tabela na mão | Tópicos de Big Data em Python | learnTECH" />
+    <meta property="og:description" content="Limpar, juntar e agrupar no pandas sem que as linhas se multipliquem." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/a-tabela-na-mao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/big-data-em-python">Tópicos de Big Data em Python</a></li>
+            <li><span aria-current="page">A tabela na mão</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Tópicos de Big Data em Python: capítulo 6 de 9</p>
+        <h1>A tabela na mão</h1>
+        <p class="faixa__resumo">Limpar, juntar e agrupar no pandas sem que as linhas se multipliquem.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-tabela-na-mao">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-juntar-tabelas-pode-criar-linhas">A ideia central: juntar tabelas pode criar linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-domingo-que-rendeu-demais">Exemplo completo: o domingo que rendeu demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-da-tabela-crua-ao-resumo">Passo a passo: da tabela crua ao resumo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-as-linhas">Contar as linhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-mil-leituras-casas-unicas">1. Mil leituras, casas únicas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-casas-que-aparecem-tres-vezes">2. Casas que aparecem três vezes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-os-totais-que-batem">3. Os totais que batem</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-limpar-primeiro">Limpar primeiro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-vazio-que-virou-zero">4. O vazio que virou zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-doze-e-zero-zero-doze">5. Doze e zero zero doze</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-dono-que-mudou-em-junho">6. O dono que mudou em junho</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar-o-pandas">Usar o pandas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-um-total-por-bairro">7. Um total por bairro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-pedir-so-tres-colunas">8. Pedir só três colunas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quarenta-gigas-em-dezesseis">9. Quarenta gigas em dezesseis</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-dois-vazios-que-se-encontram">1. Dois vazios que se encontram</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-de-onde-veio-cada-linha">2. De onde veio cada linha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-total-que-era-zero">3. O total que era zero</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A Iolanda queria uma resposta simples: quanto cada bairro gastou no domingo. Eram mais de sete milhões de linhas, menos de meio gigabyte: demais para a planilha, e pouco para a memória de um computador comum. O Davi juntou as leituras com o cadastro de casas, agrupou por bairro e somou.</p>
+<p>O total deu mais água do que a soma das próprias leituras, antes de juntar.</p>
+<p>— Vazou ao contrário? — brincou a Rute.</p>
+<p>Não era vazamento. Quatro casas apareciam duas vezes no cadastro, porque tinham trocado de dono. Cada leitura delas entrou na soma em dobro.</p>
+<p><strong>Para quem é.</strong> Para quem vai limpar, juntar e resumir tabelas que cabem num computador. <strong>Para ir mais fundo:</strong> <a href="/disciplinas/analise-de-dados/o-caderno-da-papelaria">O caderno da papelaria</a>, sobre tipos de dado e faxina.</p>
+<h3 id="a-ideia-central-juntar-tabelas-pode-criar-linhas">A ideia central: juntar tabelas pode criar linhas</h3>
+<p>O <a href="https://pandas.pydata.org/docs/user_guide/index.html" target="_blank" rel="noopener noreferrer">pandas<span class="sr-only"> (abre em nova aba)</span></a> é a biblioteca de Python mais usada para tabelas que cabem na memória. A tabela se chama <strong>DataFrame</strong>; cada coluna, <strong>Series</strong>. Quatro gestos resolvem a maior parte do trabalho:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: juntar tabelas pode criar linhas: Gesto, Pergunta, Em pandas" tabindex="0"><table>
+<thead><tr><th scope="col">Gesto</th><th scope="col">Pergunta</th><th scope="col">Em pandas</th></tr></thead>
+<tbody>
+<tr><td><strong>escolher</strong></td><td>quais linhas e colunas?</td><td><code><span class="guia-inteiro">df[df[&quot;hora&quot;]</span> &lt; 4]</code>, <code><span class="guia-inteiro">df[[&quot;casa&quot;,</span> &quot;litros&quot;]]</code></td></tr>
+<tr><td><strong>limpar</strong></td><td>o que falta, o que se repete?</td><td><code>isna()</code>, <code>drop_duplicates()</code></td></tr>
+<tr><td><strong>juntar</strong></td><td>o que a outra tabela sabe disto?</td><td><code>merge()</code></td></tr>
+<tr><td><strong>agrupar</strong></td><td>qual o resumo de cada grupo?</td><td><code>groupby().agg()</code></td></tr>
+</tbody></table></div>
+<p>O gesto perigoso é o terceiro. Se a chave se repete do outro lado, cada linha sai <strong>multiplicada</strong>, sem erro e sem aviso. Conte as linhas antes e depois.</p>
+<p>O agrupar é a mesma ideia do <a href="/disciplinas/big-data-em-python/dividir-a-conta-entre-muitos">capítulo 2</a>, numa máquina só: <a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html" target="_blank" rel="noopener noreferrer">separar, aplicar e combinar<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="exemplo-completo-o-domingo-que-rendeu-demais">Exemplo completo: o domingo que rendeu demais</h3>
+<p>Escrevemos os gestos em JavaScript, para ver por dentro o que a biblioteca faz.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const leituras = [
+  { casa: 1, litros: 300 }, { casa: 2, litros: 500 }, { casa: 3, litros: null },
+  { casa: 4, litros: 200 }, { casa: 5, litros: 400 }, { casa: 5, litros: 400 },
+];
+const cadastro = [
+  { casa: 1, bairro: 'Lagoa', dono: 'A' }, { casa: 2, bairro: 'Lagoa', dono: 'B' },
+  { casa: 2, bairro: 'Lagoa', dono: 'C' }, { casa: 3, bairro: 'Vila', dono: 'D' },
+  { casa: 5, bairro: 'Vila', dono: 'E' },
+];
+const juntar = (esq, dir, chave) =&gt; esq.flatMap((e) =&gt; {
+  const pares = dir.filter((d) =&gt; d[chave] === e[chave]);
+  return pares.length ? pares.map((d) =&gt; ({ ...e, ...d })) : [{ ...e, bairro: '(sem cadastro)' }];
+});
+const agrupar = (linhas) =&gt; {
+  const g = {};
+  for (const l of linhas) (g[l.bairro] ??= []).push(l.litros);
+  return Object.entries(g).map(([b, v]) =&gt; `${b}=${v.reduce((s, x) =&gt; s + x, 0)}`).join(' ');
+};
+const torta = juntar(leituras, cadastro, 'casa');
+console.log('linhas:', leituras.length, '-&gt;', torta.length);
+console.log(agrupar(torta));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>linhas: 6 -&gt; 7
+Lagoa=1300 Vila=800 (sem cadastro)=200</samp></pre>
+<p>Três problemas numa tabela de seis linhas. A casa 2 contou em dobro. A casa 5 mandou a mesma leitura duas vezes. E a casa 3, sem leitura, entrou na soma como zero, sem ninguém notar. A limpeza vem antes de juntar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const unicas = [...new Map(leituras.map((l) =&gt; [JSON.stringify(l), l])).values()];
+const comValor = unicas.filter((l) =&gt; l.litros !== null);
+const casas = [...new Map(cadastro.map((c) =&gt; [c.casa, { casa: c.casa, bairro: c.bairro }])).values()];
+const certa = juntar(comValor, casas, 'casa');
+
+console.log('repetidas:', leituras.length - unicas.length, '| sem leitura:', unicas.length - comValor.length);
+console.log('linhas:', comValor.length, '-&gt;', certa.length);
+console.log(agrupar(certa));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>repetidas: 1 | sem leitura: 1
+linhas: 4 -&gt; 4
+Lagoa=800 (sem cadastro)=200 Vila=400</samp></pre>
+<p>A casa 4 não está no cadastro. Ela aparece num grupo próprio em vez de sumir, porque a junção guardou <strong>todas as leituras</strong>. Se jogasse fora quem não tem par, 200 litros desapareceriam do relatório.</p>
+<p>Uma ressalva sobre a repetida: aqui ela é a mesma leitura enviada duas vezes. Com a coluna de horário, dois valores iguais em horas diferentes seriam duas leituras boas. Só se apaga repetição quando a <strong>chave inteira</strong> se repete.</p>
+<h4 id="como-fica-em-pandas">Como fica em pandas</h4>
+<blockquote><p>O bloco abaixo <strong>não foi executado aqui</strong>. Ele mostra a forma, conferida com o manual do pandas. Os nomes dos arquivos são inventados.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>import pandas as pd
+
+leituras = pd.read_csv(&quot;domingo.csv&quot;, usecols=[&quot;casa&quot;, &quot;quando&quot;, &quot;litros&quot;])
+casas = pd.read_csv(&quot;cadastro.csv&quot;)[[&quot;casa&quot;, &quot;bairro&quot;]].drop_duplicates()
+
+print(leituras[&quot;litros&quot;].isna().sum(), &quot;sem leitura&quot;)
+leituras = leituras.dropna(subset=[&quot;litros&quot;]).drop_duplicates([&quot;casa&quot;, &quot;quando&quot;])
+
+junta = leituras.merge(casas, on=&quot;casa&quot;, how=&quot;left&quot;, validate=&quot;many_to_one&quot;)
+junta[&quot;bairro&quot;] = junta[&quot;bairro&quot;].fillna(&quot;(sem cadastro)&quot;)
+
+resumo = junta.groupby(&quot;bairro&quot;)[&quot;litros&quot;].agg([&quot;sum&quot;, &quot;mean&quot;, &quot;count&quot;])
+print(resumo)</code></pre></div>
+<p>O <code>drop_duplicates()</code> junta as linhas iguais de casa e bairro, que é o caso da abertura: mudou o dono, e não o bairro. O <code>validate</code> é o seguro para o que sobrar: se uma casa ainda aparecer duas vezes, com dois bairros, o programa <strong>para com erro</strong>, em vez de somar em dobro. Os vazios saem antes das repetidas, para um reenvio bom não perder a vez para uma mensagem vazia. O <code>how=&quot;left&quot;</code> guarda todas as leituras, com ou sem par.</p>
+<p>Para desenhar, <code>resumo[&quot;sum&quot;].plot.bar()</code> faz as barras, com a biblioteca matplotlib instalada. Que desenho escolher está em <a href="/disciplinas/analise-de-dados/um-desenho-antes-da-conta">Um desenho antes da conta</a>.</p>
+<h3 id="passo-a-passo-da-tabela-crua-ao-resumo">Passo a passo: da tabela crua ao resumo</h3>
+<ol>
+<li>Olhe as primeiras linhas, os tipos das colunas e quantas linhas há.</li>
+<li>Conte os vazios de cada coluna e decida o que fazer. Vazio não é zero.</li>
+<li>Defina a chave e tire as repetições dela.</li>
+<li>Confira se a chave é única na tabela que vai ser juntada.</li>
+<li>Junte guardando todas as linhas da tabela principal; conte antes e depois.</li>
+<li>Agrupe e compare o total com um número de fora, como a água produzida.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Pegue um relatório que junta duas tabelas e compare o total antes e depois de juntar.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Quantas linhas vão sair? É a pergunta para fazer antes de cada junção.</p>
+<h3 id="exercicios-contar-as-linhas">Contar as linhas</h3>
+<h4 id="exercicios-1-mil-leituras-casas-unicas">1. Mil leituras, casas únicas</h4>
+<p><strong>Enunciado.</strong> São 1.000 leituras e um cadastro com cada casa uma vez só. Guardando todas as leituras, quantas linhas saem ao juntar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Cada leitura acha um par ou nenhum. Com par, sai uma linha. Sem par, ela fica assim mesmo.</p>
+<p><strong>Resposta:</strong> <strong>1.000 linhas</strong>, o mesmo número que entrou.</p>
+</div></details>
+<h4 id="exercicios-2-casas-que-aparecem-tres-vezes">2. Casas que aparecem três vezes</h4>
+<p><strong>Enunciado.</strong> Dessas 1.000 leituras, 10 são de casas que aparecem três vezes no cadastro. Quantas linhas saem agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Cada uma das 10 vira 3 linhas, ou seja, 2 a mais. 1.000 + 10 × 2.</p>
+<p><strong>Resposta:</strong> <strong>1.020 linhas</strong>, e nenhum aviso de erro.</p>
+</div></details>
+<h4 id="exercicios-3-os-totais-que-batem">3. Os totais que batem</h4>
+<p><strong>Enunciado.</strong> Depois de juntar, a soma por bairro bate com o total geral. Isso prova que a junção está certa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Se as linhas dobraram na junção, os dois totais saem da mesma tabela dobrada. Batem, e os dois estão errados.</p>
+<p><strong>Resposta:</strong> <strong>não prova</strong>. Compare com a soma de antes de juntar.</p>
+</div></details>
+<h3 id="exercicios-limpar-primeiro">Limpar primeiro</h3>
+<h4 id="exercicios-4-o-vazio-que-virou-zero">4. O vazio que virou zero</h4>
+<p><strong>Enunciado.</strong> Se um valor que falta entrar na média como zero, ela sobe ou desce? Os outros valores são positivos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com 300 e 500, a média é 400. Com um zero junto, passa a 800 ÷ 3, perto de 267.</p>
+<p><strong>Resposta:</strong> <strong>desce</strong>, porque o vazio conta como uma casa sem consumo.</p>
+</div></details>
+<h4 id="exercicios-5-doze-e-zero-zero-doze">5. Doze e zero zero doze</h4>
+<p><strong>Enunciado.</strong> A casa é &quot;0012&quot; no arquivo A e 12 no arquivo B. O que acontece ao juntar pela casa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Do jeito que está, uma chave é texto, e a outra, número: o programa pode dar erro ou deixar as linhas sem par. Se as duas forem lidas como número, 0012 vira 12, e elas se encontram.</p>
+<p><strong>Resposta:</strong> <strong>como texto e número, não combinam</strong>. Escolha um formato só para as duas antes de juntar.</p>
+</div></details>
+<h4 id="exercicios-6-o-dono-que-mudou-em-junho">6. O dono que mudou em junho</h4>
+<p><strong>Enunciado.</strong> O dono de uma casa mudou em junho, e o cadastro guarda os dois. Que linha vale para as leituras de maio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Em maio, quem morava lá era o antigo. A casa sozinha não basta para escolher entre as duas linhas.</p>
+<p><strong>Resposta:</strong> <strong>a do dono antigo</strong>. Para essa pergunta, a chave é a casa e o período.</p>
+</div></details>
+<h3 id="exercicios-usar-o-pandas">Usar o pandas</h3>
+<h4 id="exercicios-7-um-total-por-bairro">7. Um total por bairro</h4>
+<p><strong>Enunciado.</strong> Na tabela já junta, o que devolve a linha <code>groupby(&quot;bairro&quot;)[&quot;litros&quot;].sum()</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Separa as linhas por bairro, soma os litros de cada grupo e junta os resultados.</p>
+<p><strong>Resposta:</strong> <strong>um total por bairro</strong>: uma linha para cada bairro diferente.</p>
+</div></details>
+<h4 id="exercicios-8-pedir-so-tres-colunas">8. Pedir só três colunas</h4>
+<p><strong>Enunciado.</strong> O arquivo tem muitas colunas, e a conta usa três. Por que pedir só essas três na leitura?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Só essas três vão para a memória. Num CSV, o programa ainda passa pelo arquivo todo. Num formato por coluna, ele também lê menos, como em <a href="/disciplinas/big-data-em-python/o-lago-e-o-deposito">O lago e o depósito</a>.</p>
+<p><strong>Resposta:</strong> <strong>para gastar menos memória</strong>, com o mesmo resultado.</p>
+</div></details>
+<h4 id="exercicios-9-quarenta-gigas-em-dezesseis">9. Quarenta gigas em dezesseis</h4>
+<p><strong>Enunciado.</strong> O arquivo tem 40 GB, e a memória do computador, 16. O pandas serve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Inteiro, de uma vez, não cabe. Dá para ler em pedaços e somar, ou escolher poucas colunas.</p>
+<p><strong>Resposta:</strong> <strong>não de uma vez só</strong>. Leia em pedaços, ou use uma ferramenta que não carregue tudo.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-dois-vazios-que-se-encontram">1. Dois vazios que se encontram</h3>
+<p>O manual do pandas avisa: se a chave estiver vazia nas duas tabelas, o <code>merge</code> junta essas linhas <strong>entre si</strong>. Num banco de dados, vazio não é igual a vazio, e isso não acontece. Dez leituras sem casa e cinco cadastros sem casa viram cinquenta linhas falsas.</p>
+<p><strong>O que fazer:</strong> antes de juntar, conte os vazios da chave nos dois lados e separe essas linhas.</p>
+<p><strong>Fonte:</strong> <a href="https://pandas.pydata.org/docs/reference/api/pandas.merge.html" target="_blank" rel="noopener noreferrer">pandas, <code>merge</code><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-de-onde-veio-cada-linha">2. De onde veio cada linha</h3>
+<p>O <code>merge</code> aceita <code>indicator=True</code>. Com isso, a tabela ganha uma coluna que diz se a linha estava nas duas tabelas, só na da esquerda ou só na da direita.</p>
+<p>É a conferência da casa 4, a que não estava no cadastro, sem precisar escrever nada.</p>
+<p><strong>O que fazer:</strong> ligue o indicador na próxima junção, com <code>how=&quot;outer&quot;</code>, e conte cada grupo. Mostre a lista dos sem par a quem cuida do cadastro.</p>
+<p><strong>Fonte:</strong> <a href="https://pandas.pydata.org/docs/reference/api/pandas.merge.html" target="_blank" rel="noopener noreferrer">pandas, <code>merge</code><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-total-que-era-zero">3. O total que era zero</h3>
+<p>Para o pandas, a soma de uma coluna só com vazios é <strong>zero</strong>. O manual diz isso com todas as letras. Num relatório, um bairro em que todas as leituras vieram vazias aparece igual a um que não gastou nada.</p>
+<p>E o bairro que não mandou linha nenhuma nem aparece na lista.</p>
+<p><strong>O que fazer:</strong> ponha ao lado de cada soma a quantidade de valores que entrou nela. Soma zero com quantidade zero quer dizer &quot;sem dado&quot;. Depois, compare com a lista de todos os bairros, para achar quem sumiu.</p>
+<p><strong>Fonte:</strong> <a href="https://pandas.pydata.org/docs/user_guide/missing_data.html" target="_blank" rel="noopener noreferrer">pandas, dados que faltam<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Tópicos de Big Data em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/big-data-em-python/so-quando-pedirem"><span>Anterior:</span> Só quando pedirem</a>
+          <a class="passar__depois" href="/disciplinas/big-data-em-python/um-numero-por-segundo"><span>Próximo:</span> Um número por segundo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

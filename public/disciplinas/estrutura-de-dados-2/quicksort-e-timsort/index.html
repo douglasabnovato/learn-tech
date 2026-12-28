@@ -1,0 +1,406 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quicksort e Timsort | Estrutura de Dados II | learnTECH</title>
+    <meta name="description" content="Duas ordenações usadas de verdade: uma separa em volta de um valor, e a outra aproveita o que já está em ordem." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/quicksort-e-timsort" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quicksort e Timsort | Estrutura de Dados II | learnTECH" />
+    <meta property="og:description" content="Duas ordenações usadas de verdade: uma separa em volta de um valor, e a outra aproveita o que já está em ordem." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-2/quicksort-e-timsort" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-2">Estrutura de Dados II</a></li>
+            <li><span aria-current="page">Quicksort e Timsort</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados II: capítulo 1 de 10</p>
+        <h1>Quicksort e Timsort</h1>
+        <p class="faixa__resumo">Duas ordenações usadas de verdade: uma separa em volta de um valor, e a outra aproveita o que já está em ordem.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>13 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quicksort-e-timsort">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#quicksort">Quicksort</a></li>
+                  <li class="guia-sumario__n3"><a href="#estabilidade">Estabilidade</a></li>
+                  <li class="guia-sumario__n3"><a href="#timsort">Timsort</a></li>
+                  <li class="guia-sumario__n3"><a href="#qual-escolher">Qual escolher</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quicksort">Quicksort</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-uma-particao">1. Uma partição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-todos-iguais">2. Todos iguais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-valor-em-j">3. O valor em j</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-as-chamadas-abertas">4. As chamadas abertas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-mediana-de-tres">5. Mediana de três</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-estabilidade">Estabilidade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-duas-ordenacoes-seguidas">6. Duas ordenações seguidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-um-caso-pequeno">7. Um caso pequeno</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-timsort">Timsort</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-achar-as-sequencias">8. Achar as sequências</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-tamanho-minimo">9. O tamanho mínimo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-completar">10. Completar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-juntar">11. Juntar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-regra-que-falha-mais-abaixo">12. A regra que falha mais abaixo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-escolher">13. Escolher</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-navegador-trocou-um-metodo-pelo-outro">1. O navegador trocou um método pelo outro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-defeito-que-se-escondeu-por-anos">2. Um defeito que se escondeu por anos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-c-oferece-os-dois-tipos">3. O C++ oferece os dois tipos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> a bolha, a seleção, a inserção e o Shell estão no <a href="/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao">capítulo 11 de Estrutura de Dados I</a>. Partir no meio e intercalar está no <a href="/disciplinas/laboratorio-de-programacao-2/listas-partir-e-ordenar">capítulo 4 de Laboratório de Programação II</a>. Este capítulo usa essas ideias sem repetir.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>O Quicksort separa os menores dos maiores, e depois não precisa juntar nada.</li>
+<li>Ele depende do pivô: um pivô ruim em cada parte deixa o método lento.</li>
+<li>O Timsort procura pedaços que já estão em ordem e só junta esses pedaços.</li>
+<li>Ele é estável, e o Quicksort não é.</li>
+</ul>
+<h3 id="quicksort">Quicksort</h3>
+<h4 id="partir-em-volta-de-um-pivo">Partir em volta de um pivô</h4>
+<p>O <strong>pivô</strong> é um valor do próprio vetor, usado como fronteira. Com 7, 2, 9, 5, 4, 8, 3 e o pivô 5:</p>
+<ol>
+<li><code>i</code> vem do começo e para no primeiro valor que não é menor que o pivô: o 7.</li>
+<li><code>j</code> vem do fim e para no primeiro que não é maior: o 3.</li>
+<li>Os dois estão do lado errado: troca.</li>
+<li>Repete até os índices se encontrarem.</li>
+</ol>
+<p>Sobram duas partes, 3, 2, 4, 5 e 9, 8, 7. Nenhum valor da primeira é maior que um da segunda. Dentro de cada parte, a ordem ainda não importa.</p>
+<p>A função devolve <code>j</code>, o fim da primeira parte. <strong>O valor em <code>j</code> pode não estar no lugar definitivo.</strong> Por isso, ele continua na primeira parte.</p>
+<h4 id="partir-de-novo">Partir de novo</h4>
+<p>Cada parte é um problema menor, e o método se repete nela. Uma parte com 1 valor está pronta. Quando todas chegam a 1, o vetor está em ordem.</p>
+<p>Compare com intercalar: lá, partir é fácil, e o trabalho está em juntar. Aqui, o trabalho está em partir, e não há o que juntar. Tudo acontece no próprio vetor, sem um segundo.</p>
+<h4 id="parar-nos-iguais">Parar nos iguais</h4>
+<p>Parece desperdício parar em <code>i</code> quando o valor é igual ao pivô. Há dois motivos:</p>
+<ul>
+<li><strong>segurança:</strong> o próprio pivô serve de barreira. Com <code>&lt;=</code>, <code>i</code> pode passar do fim do vetor;</li>
+<li><strong>equilíbrio:</strong> com muitos iguais, as trocas a mais mantêm as duas partes do mesmo tamanho.</li>
+</ul>
+<h4 id="a-escolha-do-pivo">A escolha do pivô</h4>
+<p>O melhor pivô divide a parte ao meio. O pior é o menor ou o maior valor: ele separa só 1.</p>
+<p>Pegar sempre o primeiro valor cria uma armadilha: num vetor <strong>que já está em ordem</strong>, ele é sempre o menor.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A escolha do pivô: Comparações para 1.000 valores, Pivô no meio, Pivô no primeiro" tabindex="0"><table>
+<thead><tr><th scope="col">Comparações para 1.000 valores</th><th scope="col">Pivô no meio</th><th scope="col">Pivô no primeiro</th></tr></thead>
+<tbody>
+<tr><td>já em ordem</td><td>10.975</td><td>501.498</td></tr>
+<tr><td>ao contrário</td><td>10.976</td><td>501.998</td></tr>
+<tr><td>sorteados</td><td>cerca de 14 mil</td><td>cerca de 16 mil</td></tr>
+</tbody></table></div>
+<p>O meio resolve esses casos comuns, mas <strong>não acaba com o pior caso</strong>: alguém ainda pode montar um vetor em que o meio seja sempre ruim. O custo é da ordem de n log n quase sempre, e de n² no pior caso.</p>
+<h4 id="a-pilha">A pilha</h4>
+<p>Com partes desiguais, a recursão poderia abrir uma chamada para cada valor. O nosso código evita isso: a chamada recursiva fica com a <strong>menor</strong> parte, e o laço continua na maior. A menor tem no máximo metade. Assim, 1 milhão de valores não passa de 20 chamadas dentro da primeira.</p>
+<h3 id="estabilidade">Estabilidade</h3>
+<p>Um método é <strong>estável</strong> quando valores iguais mantêm a ordem em que estavam. Com números soltos, não faz diferença. Com fichas, faz: uma lista em ordem de data, ordenada depois por cidade, deveria manter as datas em ordem dentro de cada cidade.</p>
+<p>O Quicksort troca valores de longe, e um deles pode pular por cima de um igual. Ele não é estável.</p>
+<h3 id="timsort">Timsort</h3>
+<p>O Timsort foi criado em 2002, por Tim Peters, para a linguagem Python. A ideia é que dados de verdade raramente estão embaralhados por inteiro.</p>
+<h4 id="achar-as-sequencias">Achar as sequências</h4>
+<p>Da esquerda para a direita, ele anda enquanto a ordem se mantém:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Achar as sequências: O vetor, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">O vetor</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>não desce: 3, 5, 5, 8</td><td>está pronto</td></tr>
+<tr><td>só desce: 9, 6, 2</td><td>vira ao contrário</td></tr>
+</tbody></table></div>
+<p>Na descida, os iguais <strong>quebram</strong> a sequência. Virar 5a, 5b, 3 poria o 5b antes do 5a. O Python de hoje aceita iguais também na descida, com um cuidado a mais para não trocar a ordem deles.</p>
+<h4 id="completar-os-trechos-curtos">Completar os trechos curtos</h4>
+<p>Muitos trechos de 2 ou 3 valores dariam muitas junções. Cada trecho tem um tamanho mínimo, de 32 a 64, conforme o tamanho do vetor. Com menos de 64 valores, o vetor inteiro vira um trecho só. O que falta entra por <strong>inserção</strong>, que é rápida em trechos pequenos.</p>
+<p>O mínimo é escolhido para que a quantidade de trechos fique perto de uma potência de 2. Assim, as junções são entre tamanhos parecidos. Com 1.000 valores, o mínimo é 63, e dá 16 trechos.</p>
+<h4 id="juntar">Juntar</h4>
+<p>É a intercalação, com uma economia: só um dos lados vai para um vetor à parte. O nosso código copia sempre o esquerdo. O Timsort completo copia o menor.</p>
+<p>No empate, sai primeiro o do lado esquerdo. É isso que mantém o método estável.</p>
+<h4 id="que-trechos-juntar-primeiro">Que trechos juntar primeiro</h4>
+<p>Juntar 1.000 com 2 percorre quase tudo para encaixar 2 valores. Os tamanhos ficam numa pilha, com uma regra. Do fundo para o topo, cada trecho deve ser:</p>
+<ul>
+<li>maior que a soma dos dois seguintes;</li>
+<li>maior que o seguinte.</li>
+</ul>
+<p>Quando a regra falha, dois vizinhos são juntados, até ela valer de novo. Conferir só o topo não basta: uma junção pode estragar a regra <strong>mais abaixo</strong>. Esse descuido já esteve em bibliotecas famosas, como mostram os <a href="#usos-praticos-e-fontes">usos práticos</a>.</p>
+<p>O Python de hoje troca essa regra por outra, chamada <em>powersort</em>. O resto da ideia é o mesmo.</p>
+<h4 id="quanto-custa">Quanto custa</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa: Comparações para 1.000 valores, Quicksort, pivô no meio, nosso Timsort" tabindex="0"><table>
+<thead><tr><th scope="col">Comparações para 1.000 valores</th><th scope="col">Quicksort, pivô no meio</th><th scope="col">nosso Timsort</th></tr></thead>
+<tbody>
+<tr><td>já em ordem</td><td>10.975</td><td><strong>999</strong></td></tr>
+<tr><td>ao contrário</td><td>10.976</td><td><strong>999</strong></td></tr>
+<tr><td>990 em ordem e 10 sorteados no fim</td><td>cerca de 12 mil</td><td>menos de 2 mil</td></tr>
+<tr><td>sorteados</td><td><strong>cerca de 14 mil</strong></td><td>cerca de 20 mil</td></tr>
+</tbody></table></div>
+<p>Num vetor em ordem, o Timsort só confirma: n − 1 comparações. Com valores sorteados, a nossa versão compara mais que o Quicksort. A versão completa compara menos que ela, porque procura o lugar de cada inserção por busca binária.</p>
+<h3 id="qual-escolher">Qual escolher</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual escolher: Situação, Método" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Método</th></tr></thead>
+<tbody>
+<tr><td>a ordem entre iguais importa</td><td>Timsort</td></tr>
+<tr><td>os dados chegam quase em ordem</td><td>Timsort</td></tr>
+<tr><td>números soltos, com pouca memória livre</td><td>Quicksort</td></tr>
+<tr><td>alguém de fora escolhe os dados e pode querer travar o programa</td><td>não use este Quicksort: o pior caso dele é lento</td></tr>
+</tbody></table></div>
+<p>Na prática, use a ordenação da linguagem. Saber como ela funciona ajuda a entender o que ela promete.</p>
+<p>A <a href="/laboratorio/quicksort-e-timsort">demonstração</a> mostra cada uma dessas etapas, passo a passo.</p>
+<p><strong>Fonte sobre o Timsort do Python:</strong> <a href="https://github.com/python/cpython/blob/main/Objects/listsort.txt" target="_blank" rel="noopener noreferrer">listsort.txt<span class="sr-only"> (abre em nova aba)</span></a>, a explicação que acompanha o código.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Num vetor em ordem, com o pivô no primeiro valor, quantos valores cada partição separa?</li>
+<li>Por que o Quicksort não tem uma etapa de juntar?</li>
+<li>No vetor 8, 8, 4, 1, quais são as sequências?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Só 1. São quase n partições, e o custo cresce com n².</li>
+<li>Porque, depois de partir, tudo o que está à esquerda já pode ficar antes do que está à direita.</li>
+<li>8, 8 e depois 4, 1. O 4 desce, mas a primeira já tinha começado com um empate, que conta como &quot;não desce&quot;.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-quicksort">Quicksort</h3>
+<h4 id="exercicios-1-uma-particao">1. Uma partição</h4>
+<p><strong>Enunciado.</strong> Parta 6, 2, 9, 4, 7, 1 com o pivô do meio. A posição do meio é <code>ini + (fim - ini) / 2</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> De 0 a 5, o meio é a posição 2. O pivô é o 9.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Uma partição: Momento, i para em, j para em, Vetor" tabindex="0"><table>
+<thead><tr><th scope="col">Momento</th><th scope="col"><code>i</code> para em</th><th scope="col"><code>j</code> para em</th><th scope="col">Vetor</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>posição 2, o 9</td><td>posição 5, o 1</td><td>troca: 6, 2, 1, 4, 7, 9</td></tr>
+<tr><td>2</td><td>posição 5, o 9</td><td>posição 4, o 7</td><td><code>i</code> passou de <code>j</code>: fim</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> devolve 4. As partes são 6, 2, 1, 4, 7 e 9. O 9 é o maior valor: foi um pivô ruim.</p>
+</div></details>
+<h4 id="exercicios-2-todos-iguais">2. Todos iguais</h4>
+<p><strong>Enunciado.</strong> Parta 5, 5, 5, 5. Quantas trocas acontecem? Elas servem para alguma coisa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <code>i</code> e <code>j</code> param em todos. Trocam as posições 0 e 3, depois 1 e 2, e se cruzam. A função devolve 1.</p>
+<p><strong>Resposta:</strong> 2 trocas de valores iguais. O ganho é a divisão em 2 e 2. Se os índices não parassem nos iguais, não haveria nada para segurar <code>i</code> dentro do vetor.</p>
+</div></details>
+<h4 id="exercicios-3-o-valor-em-j">3. O valor em <code>j</code></h4>
+<p><strong>Enunciado.</strong> Um programa chama <code>ordenar(v, ini, j - 1)</code> em vez de <code>ordenar(v, ini, j)</code>, achando que a posição <code>j</code> já está pronta. Mostre um vetor em que ele erra.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Com 2, 3, 1, o pivô é o 3. <code>i</code> para no 3, <code>j</code> para no 1, e a troca dá 2, 1, 3. A função devolve 1.</p>
+<p>A primeira parte é 2, 1, e o valor em <code>j</code> é o 1, que ainda não está no lugar.</p>
+<p><strong>Resposta:</strong> 2, 3, 1. O programa deixaria 2, 1, 3.</p>
+</div></details>
+<h4 id="exercicios-4-as-chamadas-abertas">4. As chamadas abertas</h4>
+<p><strong>Enunciado.</strong> Por que, com 1 milhão de valores, o nosso Quicksort nunca abre mais de 20 chamadas dentro da primeira?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A chamada recursiva fica com a menor parte, que tem no máximo metade dos valores. Uma chamada dentro da outra recebe, no máximo, 500 mil, 250 mil, 125 mil… Depois de 19 metades, sobra 1.</p>
+<p><strong>Resposta:</strong> porque a parte cai pela metade a cada chamada, e 2²⁰ já passa de 1 milhão. A parte maior fica no laço, que não abre chamada.</p>
+</div></details>
+<h4 id="exercicios-5-mediana-de-tres">5. Mediana de três</h4>
+<p><strong>Enunciado.</strong> Outra escolha comum de pivô é a <strong>mediana de três</strong>: entre o primeiro, o do meio e o último, usa-se o valor que fica no centro. Qual seria o pivô em 6, 2, 9, 4, 7, 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Os três são 6, 9 e 1. Em ordem: 1, 6, 9.</p>
+<p><strong>Resposta:</strong> o 6. Ele divide melhor que o 9 do exercício 1: três valores são menores que ele, e dois são maiores. O pior caso fica mais raro, mas ainda existe.</p>
+</div></details>
+<h3 id="exercicios-estabilidade">Estabilidade</h3>
+<h4 id="exercicios-6-duas-ordenacoes-seguidas">6. Duas ordenações seguidas</h4>
+<p><strong>Enunciado.</strong> Uma lista de pedidos está em ordem de data. O programa ordena por cidade e espera ver as datas em ordem dentro de cada cidade. Que método serve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta:</strong> um método estável, como o Timsort. Para ele, dois pedidos da mesma cidade são iguais, e continuam na ordem em que estavam: a de data. O Quicksort pode embaralhar essas datas.</p>
+</div></details>
+<h4 id="exercicios-7-um-caso-pequeno">7. Um caso pequeno</h4>
+<p><strong>Enunciado.</strong> Ordene 5a, 5b, 2 com o Quicksort. As letras não entram na comparação.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O pivô é o 5b. <code>i</code> para no 5a, <code>j</code> para no 2, e os dois trocam: 2, 5b, 5a. As próximas partições não desfazem isso.</p>
+<p><strong>Resposta:</strong> 2, 5b, 5a. Os iguais trocaram de ordem.</p>
+</div></details>
+<h3 id="exercicios-timsort">Timsort</h3>
+<h4 id="exercicios-8-achar-as-sequencias">8. Achar as sequências</h4>
+<p><strong>Enunciado.</strong> Separe 3, 5, 5, 8, 6, 2, 4 em sequências, sem tamanho mínimo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Achar as sequências: Começa em, Anda até, Sequência, Depois de virar" tabindex="0"><table>
+<thead><tr><th scope="col">Começa em</th><th scope="col">Anda até</th><th scope="col">Sequência</th><th scope="col">Depois de virar</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>8</td><td>3, 5, 5, 8</td><td>não vira</td></tr>
+<tr><td>6</td><td>2</td><td>6, 2</td><td>2, 6</td></tr>
+<tr><td>4</td><td>o fim</td><td>4</td><td>não vira</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 3 trechos, com 4, 2 e 1 valores. Função <code>acharSequencia</code>.</p>
+</div></details>
+<h4 id="exercicios-9-o-tamanho-minimo">9. O tamanho mínimo</h4>
+<p><strong>Enunciado.</strong> Siga <code>minimoPara(1000)</code>. Quantos trechos saem, se nenhum passar do mínimo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Divide por 2 enquanto for 64 ou mais, e anota se alguma divisão deixou resto.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. O tamanho mínimo: n, Resto" tabindex="0"><table>
+<thead><tr><th scope="col"><code>n</code></th><th scope="col">Resto</th></tr></thead>
+<tbody>
+<tr><td>1.000</td><td>não</td></tr>
+<tr><td>500</td><td>não</td></tr>
+<tr><td>250</td><td>não</td></tr>
+<tr><td>125</td><td>sim</td></tr>
+<tr><td>62</td><td>para</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 62 + 1 = <strong>63</strong>. São 15 trechos de 63 e um de 55: 16 trechos, uma potência de 2.</p>
+</div></details>
+<h4 id="exercicios-10-completar">10. Completar</h4>
+<p><strong>Enunciado.</strong> O mínimo é 4, e o vetor é 4, 7, 5, 1, 9. Como fica o primeiro trecho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> A sequência é 4, 7. Faltam 2 valores.</p>
+<ul>
+<li>O 5 entra antes do 7: 4, 5, 7.</li>
+<li>O 1 entra no começo: 1, 4, 5, 7.</li>
+</ul>
+<p><strong>Resposta:</strong> 1, 4, 5, 7. O 9 fica para a próxima busca, mesmo que coubesse na ordem.</p>
+</div></details>
+<h4 id="exercicios-11-juntar">11. Juntar</h4>
+<p><strong>Enunciado.</strong> Junte 3, 6, 8 com 2, 6, 9, copiando o lado esquerdo. Quantas comparações? De onde sai o primeiro 6?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. Juntar: Compara, Sai, De onde" tabindex="0"><table>
+<thead><tr><th scope="col">Compara</th><th scope="col">Sai</th><th scope="col">De onde</th></tr></thead>
+<tbody>
+<tr><td>3 e 2</td><td>2</td><td>direita</td></tr>
+<tr><td>3 e 6</td><td>3</td><td>cópia</td></tr>
+<tr><td>6 e 6</td><td>6</td><td>cópia, por causa do empate</td></tr>
+<tr><td>8 e 6</td><td>6</td><td>direita</td></tr>
+<tr><td>8 e 9</td><td>8</td><td>cópia</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 5 comparações, e o primeiro 6 sai da cópia. O 9 já estava no lugar.</p>
+</div></details>
+<h4 id="exercicios-12-a-regra-que-falha-mais-abaixo">12. A regra que falha mais abaixo</h4>
+<p><strong>Enunciado.</strong> A pilha tem trechos de 14, 10, 3 e 2, e a regra vale. Chega um de 4. O que acontece se o programa conferir só os três do topo? E se conferir também os três seguintes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Os três do topo são 3, 2 e 4. Como 3 não é maior que 2 + 4, a regra falha. Entre os vizinhos do 2, o menor é o 3: juntam-se 3 e 2, e a pilha fica 14, 10, 5, 4.</p>
+<p>Agora, no topo, 10 é maior que 5 + 4, e 5 é maior que 4. Tudo parece certo. Mas, mais abaixo, 14 não é maior que 10 + 5.</p>
+<p><strong>Resposta:</strong> conferindo só o topo, a pilha fica 14, 10, 5, 4, com a regra quebrada no fundo. Conferindo um nível a mais, as junções continuam: 5 e 4, 10 e 9, 14 e 19. Sobra um trecho de 33. Função <code>arrumar</code>.</p>
+</div></details>
+<h4 id="exercicios-13-escolher">13. Escolher</h4>
+<p><strong>Enunciado.</strong> Que método deste capítulo combina com cada caso?</p>
+<ul>
+<li>a) um arquivo de 50 mil linhas em ordem, com 20 linhas novas no fim;</li>
+<li>b) um milhão de números sorteados, num aparelho com pouca memória livre;</li>
+<li>c) uma lista de alunos por nota, em que os empates devem seguir a ordem alfabética que já existe.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> Timsort: ele acha o trecho grande e só encaixa o resto.</li>
+<li><strong>b)</strong> Quicksort: ordena no próprio vetor.</li>
+<li><strong>c)</strong> Timsort: é estável.</li>
+</ul>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-navegador-trocou-um-metodo-pelo-outro">1. O navegador trocou um método pelo outro</h3>
+<p>O V8 é o motor de JavaScript do Chrome. Até 2018, o <code>sort</code> dele usava <strong>Quicksort</strong>, com inserção nos vetores curtos. O texto da equipe aponta os dois problemas deste capítulo: o método não é estável, e há um pior caso com custo n².</p>
+<p>Na versão 7.0, do Chrome 70, o <code>sort</code> passou a usar o <strong>Timsort</strong>. A ordem entre iguais passou a se manter, e um vetor já em ordem custa só uma passada.</p>
+<p><strong>Fonte:</strong> V8, <a href="https://v8.dev/blog/array-sort" target="_blank" rel="noopener noreferrer">Getting things sorted in V8<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-defeito-que-se-escondeu-por-anos">2. Um defeito que se escondeu por anos</h3>
+<p>Em 2015, pesquisadores tentaram <strong>provar</strong>, com um programa chamado KeY, que o Timsort do Java estava certo. A prova não fechava, e o motivo era um defeito de verdade.</p>
+<p>Era o caso do exercício 12: o programa conferia a regra só no topo da pilha. Com a regra quebrada mais abaixo, a pilha crescia além do previsto. Num vetor montado de propósito, com 67.108.864 posições, o programa parava com erro.</p>
+<p>Os autores contam que os testes não tinham achado o defeito, porque ele só aparece em vetores enormes e com uma organização muito especial. Contam também que o código do Python tinha a mesma falha. O conserto é conferir um nível a mais, como faz a nossa função <code>arrumar</code>.</p>
+<p><strong>Fonte:</strong> de Gouw e outros, <a href="https://ir.cwi.nl/pub/23709" target="_blank" rel="noopener noreferrer">OpenJDK's java.utils.Collection.sort() is broken: The good, the bad and the worst case<span class="sr-only"> (abre em nova aba)</span></a>, CAV 2015</p>
+<h3 id="usos-praticos-3-o-c-oferece-os-dois-tipos">3. O C++ oferece os dois tipos</h3>
+<p>A biblioteca do C++ separa as duas promessas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. O C++ oferece os dois tipos: Função, Ordem entre iguais, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Ordem entre iguais</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td><code>std::sort</code></td><td>não é garantida</td><td>da ordem de n log n</td></tr>
+<tr><td><code>std::stable_sort</code></td><td>é mantida</td><td>da ordem de n log n, se houver memória extra; sem ela, mais: da ordem de n log² n</td></tr>
+</tbody></table></div>
+<p>Quem usa <code>std::sort</code> e espera que os empates fiquem no lugar pode ver tudo certo num teste pequeno e errado depois.</p>
+<p><strong>Fontes:</strong> cppreference, <a href="https://en.cppreference.com/w/cpp/algorithm/sort" target="_blank" rel="noopener noreferrer">std::sort<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://en.cppreference.com/w/cpp/algorithm/stable_sort" target="_blank" rel="noopener noreferrer">std::stable_sort<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados II (DCC012) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes"><span>Próximo:</span> Hashing: funções e colisões</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

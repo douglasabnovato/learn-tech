@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A fila que anda inteira | Estrutura de Dados em Python | learnTECH</title>
+    <meta name="description" content="Quanto custa pôr e tirar no começo, no meio e no fim da lista." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-em-python/a-fila-que-anda-inteira" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A fila que anda inteira | Estrutura de Dados em Python | learnTECH" />
+    <meta property="og:description" content="Quanto custa pôr e tirar no começo, no meio e no fim da lista." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-em-python/a-fila-que-anda-inteira" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-em-python">Estrutura de Dados em Python</a></li>
+            <li><span aria-current="page">A fila que anda inteira</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados em Python: capítulo 1 de 7</p>
+        <h1>A fila que anda inteira</h1>
+        <p class="faixa__resumo">Quanto custa pôr e tirar no começo, no meio e no fim da lista.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-fila-que-anda-inteira">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-lista-do-python-e-uma-fileira-de-lugares-colados">A ideia central: a lista do Python é uma fileira de lugares colados</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-contar-os-passos-da-fila">Exemplo completo: contar os passos da fila</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-achar-a-operacao-cara">Passo a passo: achar a operação cara</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-os-passos">Contar os passos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-lugar-500">1. Lugar 500</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dez-pessoas">2. Dez pessoas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-penultimo">3. O penúltimo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-trocar-a-conta">Trocar a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-lista-mais-lista">4. Lista mais lista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-mais-novo-em-cima">5. O mais novo em cima</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-outro-nome-mesmo-preco">6. Outro nome, mesmo preço</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decidir">Decidir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-e-pelo-fim">7. E pelo fim?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-vinte-itens">8. Vinte itens</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-lista-dobrou">9. A lista dobrou</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-aviso-esta-na-documentacao">1. O aviso está na documentação</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-espaco-que-sobra-de-proposito">2. O espaço que sobra de propósito</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-mais-nova-em-cima">3. A mais nova em cima</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Seis da tarde de sexta, e o guarda-volumes da rodoviária tem fila até a porta. A Zuleide atende o primeiro, e todos dão um passo à frente.</p>
+<p>O Nando, que escreveu o programa do balcão, está testando com uma fila de mentira, de cem mil pessoas. O programa também se arrasta.</p>
+<p>— Ué. Tirar uma pessoa da lista não é uma conta só?</p>
+<p>— Para quem saiu, é — diz a Zuleide. — Para os outros duzentos, é um passo cada um.</p>
+<p><strong>Para quem é.</strong> Para quem já escreve listas em Python e nunca pensou no que elas custam. <strong>Para ir mais fundo:</strong> <a href="/disciplinas/estrutura-de-dados-1/listas">Listas lineares</a>, na trilha de Estrutura de Dados em C++, constrói a lista por dentro.</p>
+<h3 id="a-ideia-central-a-lista-do-python-e-uma-fileira-de-lugares-colados">A ideia central: a lista do Python é uma fileira de lugares colados</h3>
+<p>O Python guarda a lista como <a href="https://docs.python.org/3/faq/design.html#how-are-lists-implemented-in-cpython" target="_blank" rel="noopener noreferrer">uma fileira contínua de referências<span class="sr-only"> (abre em nova aba)</span></a>. Isso explica o custo de tudo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a lista do Python é uma fileira de lugares colados: Operação, O que acontece, Custo" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">O que acontece</th><th scope="col">Custo</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">fila[7]</span></code></td><td>vai direto ao lugar 7</td><td>não depende do tamanho</td></tr>
+<tr><td><code>fila.append(x)</code></td><td>usa o próximo lugar vago</td><td>quase nunca depende do tamanho</td></tr>
+<tr><td><code>fila.pop()</code></td><td>esvazia o último lugar</td><td>não depende do tamanho</td></tr>
+<tr><td><code>fila.pop(0)</code></td><td>tira o primeiro, e todos andam</td><td>cresce com o tamanho</td></tr>
+<tr><td><code>fila.insert(0, x)</code></td><td>todos andam para trás</td><td>cresce com o tamanho</td></tr>
+<tr><td><code><span class="guia-inteiro">x in fila</span></code></td><td>olha um por um</td><td>cresce com o tamanho</td></tr>
+</tbody></table></div>
+<p>O fim da lista é barato. O começo e o meio são caros.</p>
+<h3 id="exemplo-completo-contar-os-passos-da-fila">Exemplo completo: contar os passos da fila</h3>
+<p>Medir em segundos muda de um computador para outro. Contar passos, não.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>def atender_pela_frente(n):
+    fila = list(range(n))
+    passos = 0
+    while fila:
+        fila.pop(0)
+        passos += len(fila)      # quem ficou anda uma casa
+    return passos
+
+for n in (100, 200, 400):
+    print(n, 'pessoas:', atender_pela_frente(n), 'passos')</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>100 pessoas: 4950 passos
+200 pessoas: 19900 passos
+400 pessoas: 79800 passos</samp></pre>
+<p>A fila dobrou, e os passos ficaram <strong>quatro vezes</strong> maiores. É o que o capítulo <a href="/disciplinas/algoritmos-e-complexidade/o-que-acontece-quando-dobra">O que acontece quando dobra</a> chama de crescimento ao quadrado. Com 100 pessoas, ninguém nota. Com 100 mil, são cerca de 5 bilhões de passos.</p>
+<h4 id="e-quando-acaba-o-lugar">E quando acaba o lugar?</h4>
+<p><code>append</code> é barato porque o Python deixa uma folga no fim. Quando ela acaba, ele reserva uma fileira maior e copia tudo. Compare dois jeitos de crescer:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>def copias(n, crescer):
+    lugares, usados, copiados = 1, 0, 0
+    for _ in range(n):
+        if usados == lugares:
+            copiados += usados          # muda todo mundo de fileira
+            lugares = crescer(lugares)
+        usados += 1
+    return copiados
+
+print('um lugar a mais por vez:', copias(1000, lambda c: c + 1))
+print('dobrando:', copias(1000, lambda c: c * 2))</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>um lugar a mais por vez: 499500
+dobrando: 1023</samp></pre>
+<p>Dobrando, cada item foi copiado, em média, cerca de uma vez. A folga do Python é menor que o dobro, mas a ideia é a mesma: crescer <strong>em proporção</strong>, e não de um em um. Por isso o <code>append</code> é barato em média, embora um deles, de vez em quando, seja caro.</p>
+<h3 id="passo-a-passo-achar-a-operacao-cara">Passo a passo: achar a operação cara</h3>
+<ol>
+<li>Marque cada linha que mexe na lista <strong>dentro de uma repetição</strong>.</li>
+<li>Pergunte: mexe no fim, no começo ou no meio?</li>
+<li>Começo ou meio, dentro de repetição: suspeite.</li>
+<li>Dobre a quantidade e conte os passos. Quadruplicou? Achou.</li>
+<li>Veja se dá para mexer só no fim. Se der, troque.</li>
+<li>Se não der, a caixa é outra: vá ao <a href="/disciplinas/estrutura-de-dados-em-python/que-caixa-usar">capítulo 7</a>.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Procure <code>pop(0)</code> e <code>insert(0</code> nos seus programas. Para cada um, escreva quantos itens a lista pode ter.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A lista do Python é uma fileira de lugares colados. Conte quem precisa andar.</p>
+<h3 id="exercicios-contar-os-passos">Contar os passos</h3>
+<h4 id="exercicios-1-lugar-500">1. Lugar 500</h4>
+<p><strong>Enunciado.</strong> Numa lista de mil itens, por que <code>fila[500]</code> não demora mais que <code>fila[0]</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Os lugares são colados e têm o mesmo tamanho. O endereço sai de uma conta.</p>
+<p><strong>Resposta:</strong> <strong>porque o Python vai direto</strong>, sem passar pelos 500 da frente.</p>
+</div></details>
+<h4 id="exercicios-2-dez-pessoas">2. Dez pessoas</h4>
+<p><strong>Enunciado.</strong> Uma fila de 10 pessoas é atendida com <code>pop(0)</code> até acabar. Quantos passos os outros dão, somando tudo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Quando sai o primeiro, 9 andam. Depois, 8, e assim por diante.</p>
+<p><strong>Resposta:</strong> 9 + 8 + … + 1 + 0 = <strong>45 passos</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-o-penultimo">3. O penúltimo</h4>
+<p><strong>Enunciado.</strong> Tirar o penúltimo item de uma lista de mil é caro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O custo é a quantidade de itens depois do que saiu.</p>
+<p><strong>Resposta:</strong> <strong>não: só um item anda</strong>. Caro é o começo.</p>
+</div></details>
+<h3 id="exercicios-trocar-a-conta">Trocar a conta</h3>
+<h4 id="exercicios-4-lista-mais-lista">4. Lista mais lista</h4>
+<p><strong>Enunciado.</strong> Um programa faz <code>lista = lista + [x]</code> mil vezes, começando vazia. Quantas cópias são feitas, e o que usar no lugar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Cada <code>+</code> cria uma lista nova e copia a anterior: 0 + 1 + … + 999.</p>
+<p><strong>Resposta:</strong> <strong>499.500 cópias</strong>. Use <code>lista.append(x)</code>, que aumenta a mesma lista. <code>lista += [x]</code> também serve.</p>
+</div></details>
+<h4 id="exercicios-5-o-mais-novo-em-cima">5. O mais novo em cima</h4>
+<p><strong>Enunciado.</strong> Você quer a lista do mais novo para o mais velho, e usa <code>insert(0, x)</code> a cada item. Qual é o jeito barato?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Pôr no fim é barato. Virar a lista custa uma passada só.</p>
+<p><strong>Resposta:</strong> <strong><code>append</code> em todos e <code>lista.reverse()</code> uma vez, no fim</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-outro-nome-mesmo-preco">6. Outro nome, mesmo preço</h4>
+<p><strong>Enunciado.</strong> Alguém trocou <code>lista.pop(0)</code> por <code>del lista[0]</code> para ficar mais rápido. Ficou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Os dois tiram o primeiro.</p>
+<p><strong>Resposta:</strong> <strong>não: todos os de trás andam do mesmo jeito</strong>. O que muda é que <code>pop</code> devolve o item.</p>
+</div></details>
+<h3 id="exercicios-decidir">Decidir</h3>
+<h4 id="exercicios-7-e-pelo-fim">7. E pelo fim?</h4>
+<p><strong>Enunciado.</strong> Se a fila de 10 for atendida com <code>pop()</code>, ninguém anda. Por que não usar sempre assim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>pop()</code> tira o último que chegou.</p>
+<p><strong>Resposta:</strong> <strong>porque deixa de ser uma fila justa</strong>: quem chegou primeiro espera até o fim. Isso é uma pilha.</p>
+</div></details>
+<h4 id="exercicios-8-vinte-itens">8. Vinte itens</h4>
+<p><strong>Enunciado.</strong> A lista tem 20 itens e sempre terá. Vale trocar o <code>pop(0)</code> por outra caixa, por causa do tempo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> São no máximo 19 passos.</p>
+<p><strong>Resposta:</strong> <strong>pelo tempo, não</strong>. Pela clareza, talvez: um <code>deque</code> conta a quem lê que ali há uma fila.</p>
+</div></details>
+<h4 id="exercicios-9-a-lista-dobrou">9. A lista dobrou</h4>
+<p><strong>Enunciado.</strong> Você dobrou os dados de teste, e os passos quadruplicaram. O que procurar no programa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Quadruplicar ao dobrar é sinal de uma volta dentro da outra.</p>
+<p><strong>Resposta:</strong> <strong>uma operação que cresce com o tamanho, dentro de uma repetição</strong>. Comece por <code>pop(0)</code>, <code>insert(0, …)</code> e <code>x in lista</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-aviso-esta-na-documentacao">1. O aviso está na documentação</h3>
+<p>A documentação do Python avisa: as listas são boas para operações rápidas que não mudam o tamanho. Tirar do começo, com <code>pop(0)</code>, ou pôr no começo, com <code>insert(0, v)</code>, move a memória dos outros itens.</p>
+<p><strong>O que fazer:</strong> procure <code>pop(0)</code> e <code>insert(0</code> nos seus programas. Se estiverem dentro de uma repetição e a lista puder ficar grande, experimente um <code>deque</code>. Se o programa pula para o meio, fique com a lista.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener noreferrer">Python, a caixa deque<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-espaco-que-sobra-de-proposito">2. O espaço que sobra de propósito</h3>
+<p>As perguntas frequentes do Python contam como a lista é feita: uma fileira contínua de referências. Quando ela precisa crescer, o Python reserva espaço a mais, para que as próximas entradas não peçam outra mudança.</p>
+<p><strong>O que fazer:</strong> junte os itens com <code>append</code>, e não com <code>lista = lista + [x]</code>. Só o primeiro aproveita essa folga.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/faq/design.html#how-are-lists-implemented-in-cpython" target="_blank" rel="noopener noreferrer">Python, como as listas são feitas<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-mais-nova-em-cima">3. A mais nova em cima</h3>
+<p><strong>Exemplo nosso:</strong> um programa lia 200 mil linhas e punha cada uma no começo da lista, para a mais nova aparecer primeiro. Demorava, e dobrar o arquivo quadruplicava a espera. Com <code>append</code> e um <code>reverse()</code> no fim, o tempo deixou de incomodar.</p>
+<p><strong>O que fazer:</strong> quando a ordem final for ao contrário, monte pelo fim e vire uma vez só.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Estrutura de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-em-python/nove-armarios-tres-de-verdade"><span>Próximo:</span> Nove armários, três de verdade</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

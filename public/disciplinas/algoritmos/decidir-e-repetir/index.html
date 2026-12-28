@@ -1,0 +1,599 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decidir e repetir | Algoritmos | learnTECH</title>
+    <meta name="description" content="Escolher um caminho com if e switch, e repetir com while, do e for, sem cair no laço que nunca acaba." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/decidir-e-repetir" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Decidir e repetir | Algoritmos | learnTECH" />
+    <meta property="og:description" content="Escolher um caminho com if e switch, e repetir com while, do e for, sem cair no laço que nunca acaba." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/decidir-e-repetir" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos">Algoritmos</a></li>
+            <li><span aria-current="page">Decidir e repetir</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos: capítulo 3 de 7</p>
+        <h1>Decidir e repetir</h1>
+        <p class="faixa__resumo">Escolher um caminho com if e switch, e repetir com while, do e for, sem cair no laço que nunca acaba.</p>
+        <p class="faixa__meta"><span>15 min de leitura</span> <span>17 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/decidir-e-repetir">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#fazer-uma-pergunta">Fazer uma pergunta</a></li>
+                  <li class="guia-sumario__n3"><a href="#decidir">Decidir</a></li>
+                  <li class="guia-sumario__n3"><a href="#repetir">Repetir</a></li>
+                  <li class="guia-sumario__n3"><a href="#cinco-variaveis-que-aparecem-sempre">Cinco variáveis que aparecem sempre</a></li>
+                  <li class="guia-sumario__n3"><a href="#somar-uma-serie">Somar uma série</a></li>
+                  <li class="guia-sumario__n3"><a href="#qual-usar">Qual usar?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-perguntar">Perguntar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-sim-ou-nao">1. Sim ou não?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-escreva-a-pergunta">2. Escreva a pergunta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-intervalo-que-sempre-da-certo">3. O intervalo que sempre dá certo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decidir">Decidir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-frete-gratis">4. Frete grátis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-ordem-das-perguntas">5. A ordem das perguntas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-as-chaves-que-faltaram">6. As chaves que faltaram</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-maior-de-tres">7. O maior de três</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repetir">Repetir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-teste-de-mesa">8. Teste de mesa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-contagem-regressiva">9. Contagem regressiva</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-o-mesmo-laco-de-outro-jeito">10. O mesmo laço, de outro jeito</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-quantas-semanas">11. Quantas semanas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-caminhada">12. A caminhada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-pares-de-meias">13. Pares de meias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-a-escada-ao-contrario">14. A escada ao contrário</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lembrar-e-somar">Lembrar e somar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-todos-passaram">15. Todos passaram?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-a-soma-das-metades">16. A soma das metades</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-17-quantos-termos-ate-passar-de-3">17. Quantos termos até passar de 3?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-linha-repetida-que-desligou-uma-protecao">1. A linha repetida que desligou uma proteção</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-aparelho-que-travou-no-ultimo-dia-do-ano">2. O aparelho que travou no último dia do ano</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-tentar-de-novo-mas-com-calma">3. Tentar de novo, mas com calma</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Este capítulo usa só o que os capítulos 1 e 2 ensinaram.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um teste é uma pergunta de sim ou não.</li>
+<li>Com <code>if</code>, a resposta decide qual linha roda.</li>
+<li>Com <code>while</code>, <code>do</code> e <code>for</code>, a resposta decide se repete.</li>
+<li>Todo laço precisa de algo que mude, para um dia a resposta ser não.</li>
+</ul>
+<h3 id="fazer-uma-pergunta">Fazer uma pergunta</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fazer uma pergunta: Sinal, Pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Sinal</th><th scope="col">Pergunta</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">a == b</span></code></td><td>é igual?</td></tr>
+<tr><td><code><span class="guia-inteiro">a != b</span></code></td><td>é diferente?</td></tr>
+<tr><td><code><span class="guia-inteiro">a &lt; b</span></code> e <code><span class="guia-inteiro">a &gt; b</span></code></td><td>é menor? é maior?</td></tr>
+<tr><td><code><span class="guia-inteiro">a &lt;= b</span></code> e <code><span class="guia-inteiro">a &gt;= b</span></code></td><td>é menor ou igual? é maior ou igual?</td></tr>
+</tbody></table></div>
+<p>Em C, a resposta é um número: <strong>0 é não, e 1 é sim</strong>. Quando o programa olha a resposta, qualquer valor diferente de zero vale sim.</p>
+<h4 id="guarda-compara"><code>=</code> guarda, <code>==</code> compara</h4>
+<p><code>x = 3</code> põe 3 em <code>x</code>. <code>x == 3</code> pergunta se <code>x</code> vale 3. Trocar um pelo outro num teste compila, muda a variável e quase sempre responde sim. O compilador costuma avisar.</p>
+<h4 id="juntar-perguntas">Juntar perguntas</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Juntar perguntas: Sinal, Leia, É sim quando" tabindex="0"><table>
+<thead><tr><th scope="col">Sinal</th><th scope="col">Leia</th><th scope="col">É sim quando</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;&amp;</code></td><td>e</td><td>as duas são sim</td></tr>
+<tr><td><code>||</code></td><td>ou</td><td>pelo menos uma é sim</td></tr>
+<tr><td><code>!</code></td><td>não</td><td>a pergunta é não</td></tr>
+</tbody></table></div>
+<p>O programa para assim que souber a resposta. Em <code>n != 0 &amp;&amp; 10 / n &gt; 2</code>, se <code>n</code> for zero, a primeira já é não, e a divisão nem é feita. Por isso a ordem importa.</p>
+<p><strong>Um intervalo são duas perguntas.</strong> Para saber se <code>x</code> está entre 1 e 5:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>x &gt;= 1 &amp;&amp; x &lt;= 5</code></pre></div>
+<p>A forma da matemática, <code>1 &lt;= x &lt;= 5</code>, compila, mas faz outra coisa: compara 5 com a resposta da primeira pergunta, que é 0 ou 1. Dá sempre sim.</p>
+<h4 id="cuidado-com-numeros-com-parte-decimal">Cuidado com números com parte decimal</h4>
+<p>O <code>double</code> guarda aproximações. <code>0.1 + 0.2 == 0.3</code> responde <strong>não</strong>. Para comparar igualdade, prefira inteiros, como centavos.</p>
+<h3 id="decidir">Decidir</h3>
+<h4 id="if-e-else"><code>if</code> e <code>else</code></h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (compra &gt;= 150) {
+    frete = 0;
+} else {
+    frete = 18;
+}</code></pre></div>
+<p>Se a resposta é sim, roda o primeiro bloco. Senão, roda o segundo. Nunca os dois. O <code>else</code> é opcional: sem ele, se a resposta é não, o programa só segue em frente.</p>
+<p>O <strong>bloco</strong> é o que está entre <code>{</code> e <code>}</code>. Sem as chaves, só <strong>uma</strong> linha pertence ao <code>if</code>, mesmo que o recuo sugira duas. Use chaves sempre.</p>
+<p>Não ponha <code>;</code> depois dos parênteses. <code>if (x &gt; 0);</code> termina ali, e o bloco de baixo roda em qualquer caso.</p>
+<h4 id="varios-caminhos">Vários caminhos</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (carga &lt; 20) {
+    printf(&quot;Baixa\n&quot;);
+} else if (carga &lt; 80) {
+    printf(&quot;Media\n&quot;);
+} else {
+    printf(&quot;Cheia\n&quot;);
+}</code></pre></div>
+<p>As perguntas são feitas de cima para baixo, e a primeira resposta sim fica com a vez. Quem chega à segunda pergunta já tem 20 ou mais, e não é preciso repetir isso.</p>
+<h4 id="switch-escolher-por-um-valor-exato"><code>switch</code>: escolher por um valor exato</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>switch (cor) {
+    case 'v':
+        printf(&quot;Siga\n&quot;);
+        break;
+    case 'r':
+        printf(&quot;Pare\n&quot;);
+        break;
+    default:
+        printf(&quot;Cor desconhecida\n&quot;);
+}</code></pre></div>
+<ul>
+<li>Serve para inteiros e caracteres, comparados com valores fixos. Não serve para faixas nem para <code>double</code>.</li>
+<li>O <code>case</code> marca <strong>onde entrar</strong>. O <code>break</code> marca onde sair. Sem ele, o programa segue pelo caso de baixo.</li>
+<li>O <code>default</code> recebe o que não combinou com nenhum caso.</li>
+</ul>
+<h3 id="repetir">Repetir</h3>
+<h4 id="while-pergunta-antes"><code>while</code>: pergunta antes</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>while (total &lt; meta) {
+    total = total + porSemana;
+    semanas = semanas + 1;
+}</code></pre></div>
+<p>Se a resposta é sim, roda o bloco e <strong>volta para a pergunta</strong>. Se já começa com não, o bloco não roda nenhuma vez.</p>
+<p>Três cuidados, em todo laço:</p>
+<ol>
+<li><strong>Antes:</strong> que valor as variáveis têm na primeira pergunta?</li>
+<li><strong>Dentro:</strong> o que muda, para a resposta um dia ser não?</li>
+<li><strong>Depois:</strong> quanto valem as variáveis quando ele acaba?</li>
+</ol>
+<p>Se nada muda, o laço não termina. No terminal, Ctrl+C interrompe o programa.</p>
+<h4 id="do-while-pergunta-depois"><code>do while</code>: pergunta depois</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>do {
+    scanf(&quot;%d&quot;, &amp;n);
+} while (n &lt; 1 || n &gt; 5);</code></pre></div>
+<p>O bloco roda ao menos uma vez. É bom para pedir de novo até a resposta servir. Repare no <code>;</code> do fim.</p>
+<p>E se a pessoa digitar uma letra? O <code>scanf</code> não lê nada, a letra fica na fila, e o laço repete para sempre. A saída é olhar o que o <code>scanf</code> responde: <strong>quantos valores ele leu</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (scanf(&quot;%d&quot;, &amp;n) != 1) {
+    printf(&quot;Isso nao e um numero\n&quot;);
+    return 0;
+}</code></pre></div>
+<h4 id="for-quando-se-sabe-quantas-vezes"><code>for</code>: quando se sabe quantas vezes</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 0; i &lt; 3; i++) {
+    printf(&quot;*&quot;);
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: for: quando se sabe quantas vezes: Parte, Quando roda" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Quando roda</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">int i = 0</span></code></td><td>uma vez, no começo</td></tr>
+<tr><td><code><span class="guia-inteiro">i &lt; 3</span></code></td><td>antes de cada volta</td></tr>
+<tr><td><code>i++</code></td><td>depois de cada volta</td></tr>
+</tbody></table></div>
+<p><code>i++</code> soma 1 ao <code>i</code>. Também existem <code>i--</code>, que tira 1, e <code>soma += i</code>, que é o mesmo que <code>soma = soma + i</code>.</p>
+<p><strong>Começar do 0 e usar <code>&lt;</code></strong> dá exatamente o número de voltas escrito. Com <code>&lt;=</code>, dá uma a mais. O próximo capítulo mostra por que o zero é o costume em C.</p>
+<p>O <code>i</code> criado no <code>for</code> só existe dentro dele.</p>
+<h4 id="um-laco-dentro-do-outro">Um laço dentro do outro</h4>
+<p>Para cada volta do laço de fora, o de dentro roda <strong>inteiro</strong>. Com 3 voltas fora e 4 dentro, o bloco de dentro roda 12 vezes.</p>
+<h4 id="sair-antes">Sair antes</h4>
+<p>O <code>break</code> também sai de um laço. O <code>continue</code> pula para a próxima volta. Use pouco: um laço com uma saída só é mais fácil de seguir.</p>
+<h3 id="cinco-variaveis-que-aparecem-sempre">Cinco variáveis que aparecem sempre</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Cinco variáveis que aparecem sempre: Papel, Começa com, Em cada volta" tabindex="0"><table>
+<thead><tr><th scope="col">Papel</th><th scope="col">Começa com</th><th scope="col">Em cada volta</th></tr></thead>
+<tbody>
+<tr><td><strong>contador</strong></td><td>0</td><td>soma 1</td></tr>
+<tr><td><strong>acumulador</strong></td><td>0</td><td>soma o valor lido</td></tr>
+<tr><td><strong>maior até agora</strong></td><td>o primeiro valor</td><td>troca, se achar um maior</td></tr>
+<tr><td><strong>sinal de parada</strong></td><td>o primeiro valor lido</td><td>lê o próximo</td></tr>
+<tr><td><strong>sinalizador</strong></td><td>0</td><td>vira 1, se acontecer</td></tr>
+</tbody></table></div>
+<p>A média sai de duas delas: soma dividida por contador. <strong>Antes de dividir, veja se o contador é zero.</strong></p>
+<p>O sinal de parada, como o 0 que encerra a digitação, não entra na conta. Escolha um valor que nunca seria um dado de verdade.</p>
+<h4 id="o-sinalizador">O sinalizador</h4>
+<p>É uma variável que guarda a resposta de uma pergunta sobre o caminho todo: <strong>aconteceu alguma vez?</strong> Em inglês, <em>flag</em>, que quer dizer bandeira. Ela começa abaixada, com 0, e é levantada, com 1, quando acontece:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int teveFebre = 0;
+for (int i = 0; i &lt; 4; i++) {
+    double t = 0;
+    scanf(&quot;%lf&quot;, &amp;t);
+    if (t &gt;= 37.8) {
+        teveFebre = 1;
+    }
+}
+if (teveFebre) {
+    printf(&quot;Teve febre\n&quot;);
+}</code></pre></div>
+<p><strong>O erro comum</strong> é pôr um <code>else</code> que volta para 0. Aí a bandeira só conta como foi a <strong>última</strong> medida, e as outras se perdem. Uma vez levantada, ela fica.</p>
+<h3 id="somar-uma-serie">Somar uma série</h3>
+<p>Uma <strong>série</strong> é uma soma em que cada termo segue uma regra. É um acumulador em que o valor não vem do teclado: o programa o calcula.</p>
+<h4 id="o-termo-sai-do-numero-da-volta">O termo sai do número da volta</h4>
+<p>1 + 1/2 + 1/3 + 1/4:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double soma = 0;
+for (int i = 1; i &lt;= 4; i++) {
+    soma = soma + 1.0 / i;
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: O termo sai do número da volta: i, termo, soma" tabindex="0"><table>
+<thead><tr><th scope="col">i</th><th scope="col">termo</th><th scope="col">soma</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1.0000</td><td>1.0000</td></tr>
+<tr><td>2</td><td>0.5000</td><td>1.5000</td></tr>
+<tr><td>3</td><td>0.3333</td><td>1.8333</td></tr>
+<tr><td>4</td><td>0.2500</td><td>2.0833</td></tr>
+</tbody></table></div>
+<p><strong>Cuidado:</strong> com <code>1 / i</code>, os dois lados são inteiros, e todos os termos depois do primeiro dariam zero. É a divisão do <a href="/disciplinas/algoritmos/dados-entrada-e-saida">capítulo 1</a>.</p>
+<h4 id="o-sinal-que-alterna">O sinal que alterna</h4>
+<p>Em 1 − 1/3 + 1/5 − 1/7 …, o sinal troca a cada volta. Guarde-o numa variável e multiplique por −1:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double soma = 0;
+int sinal = 1;
+for (int i = 0; i &lt; 4; i++) {
+    soma = soma + sinal * 1.0 / (2 * i + 1);
+    sinal = -sinal;
+}</code></pre></div>
+<p>Com 4 termos, dá 0.7238. Com muitos, a soma chega perto de um quarto de π.</p>
+<h4 id="o-termo-sai-do-termo-anterior">O termo sai do termo anterior</h4>
+<p>Em 1 + 1/1 + 1/(1×2) + 1/(1×2×3) + …, cada termo é o anterior dividido por mais um número. Não refaça a multiplicação inteira:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double termo = 1, soma = 0;
+int i = 1;
+while (termo &gt;= 0.001) {
+    soma = soma + termo;
+    termo = termo / i;
+    i = i + 1;
+}</code></pre></div>
+<p>Aqui ninguém diz quantos termos somar. O laço <strong>para quando o termo fica pequeno</strong>: 7 termos entram, e a soma dá 2.7181. É perto do número <strong>e</strong>, 2.71828…</p>
+<p><strong>Parar quando o termo é pequeno só funciona se os termos diminuem depressa.</strong> Em 1 + 1/2 + 1/3 + …, eles também diminuem, mas a soma cresce sem limite: o que ficou de fora nunca é pouco.</p>
+<h3 id="qual-usar">Qual usar?</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual usar?: Situação, Use" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><td>um caminho ou outro</td><td><code>if</code> e <code>else</code></td></tr>
+<tr><td>faixas de valores</td><td><code><span class="guia-inteiro">else if</span></code></td></tr>
+<tr><td>um valor entre poucos fixos</td><td><code>switch</code></td></tr>
+<tr><td>repetir um número conhecido de vezes</td><td><code>for</code></td></tr>
+<tr><td>repetir até algo acontecer</td><td><code>while</code></td></tr>
+<tr><td>perguntar ao menos uma vez</td><td><code><span class="guia-inteiro">do while</span></code></td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/decidir-e-repetir">demonstração</a> mostra a resposta de cada teste, linha a linha.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Quantas vezes roda o bloco de <code>for (int i = 2; i &lt; 6; i++)</code>?</li>
+<li>Com <code>x</code> igual a 10, o que faz <code>if (x = 5)</code>?</li>
+<li>Qual é a diferença entre <code>while</code> e <code>do while</code> quando a primeira resposta é não?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Quatro: com <code>i</code> valendo 2, 3, 4 e 5.</li>
+<li>Muda <code>x</code> para 5 e responde sim, porque 5 não é zero.</li>
+<li>O <code>while</code> não roda o bloco. O <code>do while</code> já rodou uma vez.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>frete.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>As linhas soltas ficam dentro do <code>main</code>.</p>
+<h3 id="exercicios-perguntar">Perguntar</h3>
+<h4 id="exercicios-1-sim-ou-nao">1. Sim ou não?</h4>
+<p><strong>Enunciado.</strong> Com <code>a = 4</code> e <code>b = 9</code>, responda: <code>a &lt; b</code>, <code>a == b</code>, <code>a != 4</code>, <code>a &gt; 0 &amp;&amp; b &gt; 10</code>, <code>a &gt; 0 || b &gt; 10</code>, <code>!(a &gt; b)</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> Sim, não, não, não, sim, sim.</p>
+<p>Na quarta, uma parte é não, e o &quot;e&quot; pede as duas. Na quinta, o &quot;ou&quot; se contenta com uma.</p>
+</div></details>
+<h4 id="exercicios-2-escreva-a-pergunta">2. Escreva a pergunta</h4>
+<p><strong>Enunciado.</strong> Escreva em C: a) <code>hora</code> está entre 8 e 17, contando os dois; b) <code>hora</code> está fora disso; c) <code>n</code> é par.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) <code>hora &gt;= 8 &amp;&amp; hora &lt;= 17</code></li>
+<li>b) <code>hora &lt; 8 || hora &gt; 17</code></li>
+<li>c) <code>n % 2 == 0</code></li>
+</ul>
+<p>Repare em b): o contrário de &quot;e&quot; vira &quot;ou&quot;, e cada comparação também se inverte.</p>
+</div></details>
+<h4 id="exercicios-3-o-intervalo-que-sempre-da-certo">3. O intervalo que sempre dá certo</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int x = 50;
+if (1 &lt;= x &lt;= 5) {
+    printf(&quot;Dentro\n&quot;);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>Dentro</samp></pre>
+<p><strong>Resolução.</strong> Primeiro, <code>1 &lt;= x</code> responde sim, que é 1. Depois, <code>1 &lt;= 5</code> também é sim. O 50 nem é comparado com o 5. O certo é <code>x &gt;= 1 &amp;&amp; x &lt;= 5</code>.</p>
+</div></details>
+<h3 id="exercicios-decidir">Decidir</h3>
+<h4 id="exercicios-4-frete-gratis">4. Frete grátis</h4>
+<p><strong>Enunciado.</strong> A compra custa 18 reais de frete, grátis a partir de 150. Escreva a função que recebe a compra e devolve o frete. Que valores você testaria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta:</strong> programa <code>frete.c</code>. Teste os dois lados do limite: 149.99 paga, e 150 não paga. É ali que se troca <code>&gt;</code> por <code>&gt;=</code> sem perceber.</p>
+</div></details>
+<h4 id="exercicios-5-a-ordem-das-perguntas">5. A ordem das perguntas</h4>
+<p><strong>Enunciado.</strong> O que aparece? A ideia era mostrar &quot;Otimo&quot; para 90 pontos ou mais.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int pontos = 95;
+if (pontos &gt;= 50) {
+    printf(&quot;Bom\n&quot;);
+} else if (pontos &gt;= 90) {
+    printf(&quot;Otimo\n&quot;);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>Bom</samp></pre>
+<p><strong>Resolução.</strong> 95 passa na primeira pergunta, e a segunda nem é feita. &quot;Otimo&quot; nunca aparece. Comece pela condição mais exigente: primeiro 90, depois 50.</p>
+</div></details>
+<h4 id="exercicios-6-as-chaves-que-faltaram">6. As chaves que faltaram</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int estoque = 5;
+if (estoque == 0)
+    printf(&quot;Acabou\n&quot;);
+    printf(&quot;Comprar mais\n&quot;);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>Comprar mais</samp></pre>
+<p><strong>Resolução.</strong> Sem chaves, só a primeira linha pertence ao <code>if</code>. O recuo engana quem lê, mas não muda o programa.</p>
+</div></details>
+<h4 id="exercicios-7-o-maior-de-tres">7. O maior de três</h4>
+<p><strong>Enunciado.</strong> Mostre o maior entre <code>a</code>, <code>b</code> e <code>c</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Suponha que é o primeiro e corrija:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a = 7, b = 12, c = 9;
+int maior = a;
+if (b &gt; maior) {
+    maior = b;
+}
+if (c &gt; maior) {
+    maior = c;
+}
+printf(&quot;%d\n&quot;, maior);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>12</samp></pre>
+<p>São dois <code>if</code> separados, e não <code>else if</code>: as duas perguntas precisam ser feitas. Com mais valores, a mesma ideia vai para dentro de um laço.</p>
+</div></details>
+<h3 id="exercicios-repetir">Repetir</h3>
+<h4 id="exercicios-8-teste-de-mesa">8. Teste de mesa</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a = 20, passos = 0;
+while (a &gt; 1) {
+    a = a / 2;
+    passos = passos + 1;
+}
+printf(&quot;%d %d\n&quot;, a, passos);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>1 4</samp></pre>
+<p><strong>Resolução.</strong> O <code>a</code> vai de 20 para 10, 5, 2 e 1. A divisão entre inteiros leva o 5 para 2. Foram 4 voltas.</p>
+</div></details>
+<h4 id="exercicios-9-contagem-regressiva">9. Contagem regressiva</h4>
+<p><strong>Enunciado.</strong> Mostre 5 4 3 2 1 e depois &quot;Ja!&quot;.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 5; i &gt; 0; i--) {
+    printf(&quot;%d &quot;, i);
+}
+printf(&quot;Ja!\n&quot;);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>5 4 3 2 1 Ja!</samp></pre>
+<p><strong>Repare:</strong> o &quot;Ja!&quot; fica fora do bloco. Dentro, apareceria cinco vezes.</p>
+</div></details>
+<h4 id="exercicios-10-o-mesmo-laco-de-outro-jeito">10. O mesmo laço, de outro jeito</h4>
+<p><strong>Enunciado.</strong> Reescreva o exercício 9 com <code>while</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int i = 5;
+while (i &gt; 0) {
+    printf(&quot;%d &quot;, i);
+    i--;
+}
+printf(&quot;Ja!\n&quot;);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>5 4 3 2 1 Ja!</samp></pre>
+<p>As três partes do <code>for</code> continuam ali: antes do laço, nos parênteses e no fim do bloco. Esquecer a última é a causa mais comum do laço sem fim.</p>
+</div></details>
+<h4 id="exercicios-11-quantas-semanas">11. Quantas semanas?</h4>
+<p><strong>Enunciado.</strong> Leia uma meta e quanto se guarda por semana. Diga em quantas semanas a meta é alcançada. O que acontece se a pessoa guarda 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Com 0, o total nunca cresce, e o laço não termina. O programa pergunta isso <strong>antes</strong> de repetir.</p>
+<p><strong>Resposta:</strong> programa <code>cofre.c</code>. Com 40 e 15, são 3 semanas, e sobram 5 reais.</p>
+</div></details>
+<h4 id="exercicios-12-a-caminhada">12. A caminhada</h4>
+<p><strong>Enunciado.</strong> Leia os quilômetros de cada dia até a pessoa digitar 0. Mostre a soma, a média e o maior.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> São um acumulador, um contador e um &quot;maior até agora&quot;. O <code>maior</code> pode começar em 0, porque nenhum dia tem distância negativa. Se ninguém digitou nada, a média seria uma divisão por zero: pergunte antes.</p>
+<p><strong>Resposta:</strong> programa <code>caminhada.c</code>.</p>
+</div></details>
+<h4 id="exercicios-13-pares-de-meias">13. Pares de meias</h4>
+<p><strong>Enunciado.</strong> Quantas linhas aparecem?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int cor = 1; cor &lt;= 3; cor++) {
+    for (int tam = 1; tam &lt;= 2; tam++) {
+        printf(&quot;cor %d, tamanho %d\n&quot;, cor, tam);
+    }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>cor 1, tamanho 1
+cor 1, tamanho 2
+cor 2, tamanho 1
+cor 2, tamanho 2
+cor 3, tamanho 1
+cor 3, tamanho 2</samp></pre>
+<p><strong>Resposta.</strong> Seis: 3 cores vezes 2 tamanhos. O de dentro muda mais depressa.</p>
+</div></details>
+<h4 id="exercicios-14-a-escada-ao-contrario">14. A escada ao contrário</h4>
+<p><strong>Enunciado.</strong> O programa <code>escada.c</code> desenha uma escada que cresce. Desenhe uma de 3 andares que diminui.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Basta o laço de fora andar para trás:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int a = 3; a &gt; 0; a--) {
+    for (int c = 0; c &lt; a; c++) {
+        printf(&quot;*&quot;);
+    }
+    printf(&quot;\n&quot;);
+}</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>***
+**
+*</samp></pre>
+</div></details>
+<h3 id="exercicios-lembrar-e-somar">Lembrar e somar</h3>
+<h4 id="exercicios-15-todos-passaram">15. Todos passaram?</h4>
+<p><strong>Enunciado.</strong> Leia 5 notas e diga se <strong>todas</strong> são 6 ou mais. Depois, ache o erro desta versão:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int todos = 1;
+for (int i = 0; i &lt; 5; i++) {
+    double nota = 0;
+    scanf(&quot;%lf&quot;, &amp;nota);
+    if (nota &gt;= 6) {
+        todos = 1;
+    } else {
+        todos = 0;
+    }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> &quot;Todas&quot; é o contrário de &quot;alguma não&quot;. A bandeira começa em 1 e cai quando aparece uma nota abaixo de 6. Ninguém a levanta de novo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (nota &lt; 6) {
+    todos = 0;
+}</code></pre></div>
+<p>A versão do enunciado esquece o passado. Com 3, 8, 7, 9 e 6, ela termina com 1, porque só a última nota conta. A certa termina com 0.</p>
+<p><strong>Resposta:</strong> programa <code>turma.c</code>.</p>
+</div></details>
+<h4 id="exercicios-16-a-soma-das-metades">16. A soma das metades</h4>
+<p><strong>Enunciado.</strong> Some 1/2 + 1/4 + 1/8 + …, com 5 termos, sem usar potência. Faça o teste de mesa. De que número a soma se aproxima?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resolução.</strong> Cada termo é a metade do anterior:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double termo = 0.5, soma = 0;
+for (int i = 0; i &lt; 5; i++) {
+    soma = soma + termo;
+    termo = termo / 2;
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: 16. A soma das metades: volta, soma, próximo termo" tabindex="0"><table>
+<thead><tr><th scope="col">volta</th><th scope="col">soma</th><th scope="col">próximo termo</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0.5</td><td>0.25</td></tr>
+<tr><td>2</td><td>0.75</td><td>0.125</td></tr>
+<tr><td>3</td><td>0.875</td><td>0.0625</td></tr>
+<tr><td>4</td><td>0.9375</td><td>0.03125</td></tr>
+<tr><td>5</td><td>0.96875</td><td>0.015625</td></tr>
+</tbody></table></div>
+<p>A soma se aproxima de <strong>1</strong>. O que falta para chegar lá é sempre igual ao último termo somado.</p>
+<p><strong>A ordem das duas linhas importa.</strong> Se a divisão viesse primeiro, a soma começaria em 1/4.</p>
+<p><strong>Resposta:</strong> programa <code>metades.c</code>.</p>
+</div></details>
+<h4 id="exercicios-17-quantos-termos-ate-passar-de-3">17. Quantos termos até passar de 3?</h4>
+<p><strong>Enunciado.</strong> Em 1 + 1/2 + 1/3 + …, quantos termos são precisos para a soma passar de 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 17</span></summary><div>
+<p><strong>Resolução.</strong> Não se sabe quantas voltas serão. É um <code>while</code>, com um contador:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double soma = 0;
+int termos = 0;
+while (soma &lt;= 3) {
+    termos = termos + 1;
+    soma = soma + 1.0 / termos;
+}
+printf(&quot;%d termos, soma %.4f\n&quot;, termos, soma);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>11 termos, soma 3.0199</samp></pre>
+<p>Com 10 termos, a soma ainda é 2.9290.</p>
+<p><strong>E para passar de 10?</strong> São 12.367 termos. A soma cresce cada vez mais devagar, mas não para de crescer. Por isso o laço sempre termina.</p>
+<p><strong>Com <code>1 / termos</code>,</strong> a soma pararia em 1, e o laço nunca acabaria.</p>
+<p><strong>Resposta:</strong> programa <code>harmonica.c</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-a-linha-repetida-que-desligou-uma-protecao">1. A linha repetida que desligou uma proteção</h3>
+<p>Em fevereiro de 2014, a Apple corrigiu uma falha no iPhone. Quem estivesse na mesma rede podia ler ou alterar dados de conexões que deveriam ser protegidas.</p>
+<p>O código, em C, fazia uma série de testes. Se algum falhasse, uma linha mandava pular para o fim. Uma dessas linhas estava <strong>repetida</strong>. A segunda ficou fora do <code>if</code>, apesar do recuo, e rodava sempre. O último teste nunca era feito, e o resultado saía como &quot;tudo certo&quot;.</p>
+<p>É o exercício 6 deste capítulo. As chaves mostram o que pertence ao <code>if</code>, mas não bastam: quem estudou o caso lembra que o recuo pode enganar mesmo com elas. Lembra também que um teste feito para esse caso teria mostrado o erro.</p>
+<p><strong>Fontes:</strong> <a href="https://support.apple.com/kb/HT6147" target="_blank" rel="noopener noreferrer">Apple, iOS 7.0.6<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://www.imperialviolet.org/2014/02/22/applebug.html" target="_blank" rel="noopener noreferrer">ImperialViolet, a análise do código<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-aparelho-que-travou-no-ultimo-dia-do-ano">2. O aparelho que travou no último dia do ano</h3>
+<p>Em 31 de dezembro de 2008, os tocadores de música Zune de 30 GB travaram. O ano era bissexto, e aquele era o dia 366.</p>
+<p>Um programa do aparelho calculava a data com um <code>if</code> dentro de um <code>while</code>. No dia 366, nada mudava dentro do laço, e ele repetia até o dia acabar. A solução indicada foi deixar a bateria esgotar e recarregar no dia seguinte.</p>
+<p>É a cena &quot;O laço sem fim&quot;. A pergunta que evita o erro: <strong>em todos os caminhos, alguma coisa muda?</strong> E o teste que o acharia é o do valor mais raro, o dia 366.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Zune_30" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, Zune 30<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-tentar-de-novo-mas-com-calma">3. Tentar de novo, mas com calma</h3>
+<p>Quando um pedido pela internet falha, o programa pode tentar outra vez. Se milhares de programas repetem sem parar, o serviço piora.</p>
+<p>As ferramentas do Google Cloud esperam cada vez mais entre as tentativas. Na de Python, a espera <strong>dobra</strong> a cada volta, até o máximo de 60 segundos.</p>
+<p>É um <code>while</code> com duas variáveis que mudam: quantas vezes já tentou e quanto esperar. E tem um limite, para o laço terminar.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.cloud.google.com/storage/docs/retry-strategy" target="_blank" rel="noopener noreferrer">Google Cloud, estratégia de novas tentativas<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos/funcoes"><span>Anterior:</span> Funções</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos/vetores"><span>Próximo:</span> Vetores</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

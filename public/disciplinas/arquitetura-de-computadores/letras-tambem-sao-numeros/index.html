@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letras também são números | Arquitetura de Computadores | learnTECH</title>
+    <meta name="description" content="Como letras, cores e tamanhos viram bytes, e por que o mesmo nome tem três tamanhos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/letras-tambem-sao-numeros" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Letras também são números | Arquitetura de Computadores | learnTECH" />
+    <meta property="og:description" content="Como letras, cores e tamanhos viram bytes, e por que o mesmo nome tem três tamanhos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/letras-tambem-sao-numeros" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/arquitetura-de-computadores">Arquitetura de Computadores</a></li>
+            <li><span aria-current="page">Letras também são números</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Arquitetura de Computadores: capítulo 3 de 7</p>
+        <h1>Letras também são números</h1>
+        <p class="faixa__resumo">Como letras, cores e tamanhos viram bytes, e por que o mesmo nome tem três tamanhos.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/letras-tambem-sao-numeros">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-um-numero-e-um-combinado">A ideia central: um número e um combinado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-montar-o-a">Exemplo completo: montar o ã</a></li>
+                  <li class="guia-sumario__n3"><a href="#quantos-lugares-ocupa">Quantos lugares ocupa?</a></li>
+                  <li class="guia-sumario__n3"><a href="#cor-tambem-e-numero">Cor também é número</a></li>
+                  <li class="guia-sumario__n3"><a href="#mil-ou-1-024">Mil ou 1.024?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-campo-de-texto-sem-surpresa">Passo a passo: um campo de texto sem surpresa</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-montar-e-ler-bytes">Montar e ler bytes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quatro-sinais-comuns">1. Quatro sinais comuns</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-e-em-dois-bytes">2. O é em dois bytes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-byte-que-comeca-com-10">3. Um byte que começa com 10</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-texto-ou-numero">Texto ou número?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-sete-mais-um">4. Sete mais um</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-numero-da-camisa">5. O número da camisa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-medir-tamanhos">Medir tamanhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-bits-e-bytes">6. Bits e bytes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-foto-sem-comprimir">7. Uma foto sem comprimir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-baixar-900-mb">8. Baixar 900 MB</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-tera-e-tebi">9. Tera e tebi</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-mensagem-que-virou-duas">1. A mensagem que virou duas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-comprei-64-e-vieram-59-6">2. &quot;Comprei 64 e vieram 59,6&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-limite-que-cada-lado-conta-de-um-jeito">3. O limite que cada lado conta de um jeito</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O placar mostra o nome dos times em 12 lugares. &quot;Leões da Vila 🦁&quot; coube no computador de Davi e saiu cortado no telão. O programa contou uma coisa, e as pessoas, outra. Este capítulo mostra o que está sendo contado: letras, cores e tamanhos.</p>
+<p><strong>Para quem é.</strong> Quem sabe o que é um byte.</p>
+<h3 id="a-ideia-central-um-numero-e-um-combinado">A ideia central: um número e um combinado</h3>
+<p>Dentro da memória só há números. O byte <code>65</code> pode ser a letra A, um tom de cinza ou a idade de alguém. Quem diz é o <strong>combinado</strong>: o tipo do dado.</p>
+<p>Um combinado antigo e ainda em uso para letras é o <strong>ASCII</strong>: 7 bits, 128 lugares. Ele foi arrumado com cuidado:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: um número e um combinado: Caractere, Número, Em binário" tabindex="0"><table>
+<thead><tr><th scope="col">Caractere</th><th scope="col">Número</th><th scope="col">Em binário</th></tr></thead>
+<tbody>
+<tr><td><code>A</code></td><td>65</td><td><code>1000001</code></td></tr>
+<tr><td><code>a</code></td><td>97</td><td><code>1100001</code></td></tr>
+<tr><td><code>0</code></td><td>48</td><td><code>0110000</code></td></tr>
+<tr><td><code>7</code></td><td>55</td><td><code>0110111</code></td></tr>
+</tbody></table></div>
+<p>Entre a maiúscula e a minúscula muda <strong>um bit</strong>, o que vale 32. E, nos algarismos, os quatro últimos bits são o próprio valor. Repare: o caractere <code>7</code> é o número 55, e não 7.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const trocarCaixa = (letra) =&gt; String.fromCharCode(letra.charCodeAt(0) ^ 32);
+console.log([...'GOL'].map(trocarCaixa).join(''), '7'.charCodeAt(0), '7'.charCodeAt(0) - 48);
+console.log(['10', '9', '2'].sort().join(' '), '|', [10, 9, 2].sort((a, b) =&gt; a - b).join(' '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>gol 55 7
+10 2 9 | 2 9 10</samp></pre>
+<p>A segunda linha é um defeito famoso: como <strong>texto</strong>, &quot;10&quot; vem antes de &quot;2&quot;, porque <code>1</code> vem antes de <code>2</code>.</p>
+<h3 id="exemplo-completo-montar-o-a">Exemplo completo: montar o ã</h3>
+<p>128 lugares não bastam para o mundo. O <strong>Unicode</strong> deu um número a cada caractere, até 1.114.111 (<code>10FFFF</code>). Há textos que dizem que ele tem 16 bits: foi assim <a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener noreferrer">só até 1996<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>O <strong>UTF-8</strong> transforma esse número em <a href="https://www.rfc-editor.org/rfc/rfc3629.txt" target="_blank" rel="noopener noreferrer">1 a 4 bytes<span class="sr-only"> (abre em nova aba)</span></a>. O começo do primeiro byte diz quantos são:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: montar o ã: Número até, Bytes, Forma" tabindex="0"><table>
+<thead><tr><th scope="col">Número até</th><th scope="col">Bytes</th><th scope="col">Forma</th></tr></thead>
+<tbody>
+<tr><td>127</td><td>1</td><td><code>0xxxxxxx</code></td></tr>
+<tr><td>2.047</td><td>2</td><td><code>110xxxxx 10xxxxxx</code></td></tr>
+<tr><td>65.535</td><td>3</td><td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td></tr>
+<tr><td>1.114.111</td><td>4</td><td><code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td></tr>
+</tbody></table></div>
+<p>O <strong>ã</strong> é o 227. Em binário, <code>11100011</code>. São 8 bits, e a segunda forma tem 11 lugares:</p>
+<ol>
+<li>complete à esquerda: <code>00011100011</code>;</li>
+<li>corte em 5 e 6: <code>00011</code> e <code>100011</code>;</li>
+<li>encaixe os começos: <code>110 00011</code> e <code>10 100011</code>;</li>
+<li>em hexadecimal: <code>C3 A3</code>.</li>
+</ol>
+<p>O programa faz o mesmo para todos os tamanhos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function utf8(caractere) {
+  let n = caractere.codePointAt(0);
+  if (n &lt; 128) return [n];
+  const quantos = n &lt; 2048 ? 2 : n &lt; 65536 ? 3 : 4;
+  const bytes = [];
+  for (let i = 1; i &lt; quantos; i++) { bytes.unshift(128 | (n &amp; 63)); n &gt;&gt;= 6; }
+  return [((0xF00 &gt;&gt; quantos) &amp; 0xFF) | n, ...bytes];
+}
+const hex = (bytes) =&gt; bytes.map((b) =&gt; b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+for (const c of ['A', 'ã', '€', '🦁']) console.log(c, hex(utf8(c)), encodeURIComponent(c));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>A 41 A
+ã C3 A3 %C3%A3
+€ E2 82 AC %E2%82%AC
+🦁 F0 9F A6 81 %F0%9F%A6%81</samp></pre>
+<p>A última coluna é a resposta do próprio JavaScript, para conferir. É também o que aparece num endereço de página com acento.</p>
+<h3 id="quantos-lugares-ocupa">Quantos lugares ocupa?</h3>
+<p>&quot;Leões da Vila 🦁&quot; tem três tamanhos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const nome = 'Leões da Vila 🦁';
+console.log('unidades do JavaScript:', nome.length);
+console.log('caracteres:', [...nome].length);
+console.log('bytes em UTF-8:', [...nome].flatMap(utf8).length);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>unidades do JavaScript: 16
+caracteres: 15
+bytes em UTF-8: 19</samp></pre>
+<p>Nenhum está errado. O <code>length</code> conta pedaços de 16 bits, e o leão ocupa dois. Na hora de escrever &quot;no máximo 20&quot;, diga <strong>20 o quê</strong>, e use a mesma medida na tela, no programa e no banco.</p>
+<p>Há ainda desenhos feitos de vários caracteres juntos, como bandeiras e famílias. Para contar o que a pessoa <strong>vê</strong>, existe o <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter" target="_blank" rel="noopener noreferrer"><code>Intl.Segmenter</code><span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="cor-tambem-e-numero">Cor também é número</h3>
+<p>Cada ponto do telão tem três luzes: vermelha, verde e azul. Com um byte para cada, são 256 × 256 × 256 = 16.777.216 cores.</p>
+<p>Um telão de 64 por 32 pontos pede 64 × 32 × 3 = <strong>6.144 bytes</strong> por imagem. A 30 imagens por segundo, 184.320 bytes por segundo. A plaquinha do <a href="/disciplinas/arquitetura-de-computadores/o-que-ha-dentro-da-caixa">capítulo 1</a>, com 2 kB de memória, não guarda nem uma imagem inteira.</p>
+<h3 id="mil-ou-1-024">Mil ou 1.024?</h3>
+<p>Há dois &quot;quilos&quot; na computação, e a diferença cresce:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Mil ou 1.024?: Nome, Vale, Nome, Vale" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">Vale</th><th scope="col">Nome</th><th scope="col">Vale</th></tr></thead>
+<tbody>
+<tr><td>kB</td><td>1.000 bytes</td><td>KiB</td><td>1.024 bytes</td></tr>
+<tr><td>MB</td><td>1.000.000</td><td>MiB</td><td>1.048.576</td></tr>
+<tr><td>GB</td><td>1.000.000.000</td><td>GiB</td><td>1.073.741.824</td></tr>
+</tbody></table></div>
+<p>Os nomes com &quot;i&quot; <a href="https://physics.nist.gov/cuu/Units/binary.html" target="_blank" rel="noopener noreferrer">existem para acabar com a dúvida<span class="sr-only"> (abre em nova aba)</span></a>. Nem todo programa os usa.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const GB = 1e9, GiB = 2 ** 30;
+console.log(`pen drive de 64 GB: ${(64 * GB / GiB).toFixed(1)} GiB`);
+console.log(`internet de 300 Mb/s: ${300 / 8} MB/s`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>pen drive de 64 GB: 59.6 GiB
+internet de 300 Mb/s: 37.5 MB/s</samp></pre>
+<p>Na segunda linha, a outra confusão: <strong>b</strong> minúsculo é bit, <strong>B</strong> maiúsculo é byte. São 8 vezes de diferença.</p>
+<h3 id="passo-a-passo-um-campo-de-texto-sem-surpresa">Passo a passo: um campo de texto sem surpresa</h3>
+<ol>
+<li>Decida a unidade do limite: caracteres, bytes ou o que se vê.</li>
+<li>Use UTF-8 do começo ao fim.</li>
+<li>Teste com <code>ã</code>, <code>€</code>, um emoji e um nome comprido.</li>
+<li>Corte entre caracteres, nunca entre bytes.</li>
+<li>Número que se soma ou se ordena não se guarda como texto.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escolha um campo de texto que você usa e cole nele um nome com acento e um emoji. Ele avisa o limite? Conta certo?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>No UTF-8, cada caractere ocupa de 1 a 4 bytes. O começo do primeiro byte diz quantos são, e todo byte de continuação começa com <code>10</code>.</p>
+<h3 id="exercicios-montar-e-ler-bytes">Montar e ler bytes</h3>
+<h4 id="exercicios-1-quatro-sinais-comuns">1. Quatro sinais comuns</h4>
+<p><strong>Enunciado.</strong> Quantos bytes ocupa o texto &quot;gol!&quot;, com o ponto de exclamação, em UTF-8?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> As três letras e o ponto de exclamação têm número menor que 128. Cada um deles cabe em 1 byte.</p>
+<p><strong>Resposta:</strong> ocupa <strong>4 bytes</strong>, um para cada caractere.</p>
+</div></details>
+<h4 id="exercicios-2-o-e-em-dois-bytes">2. O é em dois bytes</h4>
+<p><strong>Enunciado.</strong> A letra é tem o número 233, que em binário é <code>11101001</code>. Monte os dois bytes dela em UTF-8.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A forma de 2 bytes tem 11 lugares. Complete: <code>00011101001</code>. Corte em 5 e 6: <code>00011</code> e <code>101001</code>. Ponha os começos <code>110</code> e <code>10</code>: <code>11000011 10101001</code>.</p>
+<p><strong>Resposta:</strong> são os bytes <strong><code>C3 A9</code></strong>, em hexadecimal.</p>
+</div></details>
+<h4 id="exercicios-3-um-byte-que-comeca-com-10">3. Um byte que começa com 10</h4>
+<p><strong>Enunciado.</strong> Um programa caiu no meio de um texto em UTF-8 e leu um byte que começa com <code>10</code>. Que byte é esse?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Os começos de caractere são <code>0</code>, <code>110</code>, <code>1110</code> e <code>11110</code>. O <code>10</code> só aparece do segundo byte em diante.</p>
+<p><strong>Resposta:</strong> é uma <strong>continuação</strong>. Basta voltar até um byte que não comece com <code>10</code> para achar o início do caractere.</p>
+</div></details>
+<h3 id="exercicios-texto-ou-numero">Texto ou número?</h3>
+<h4 id="exercicios-4-sete-mais-um">4. Sete mais um</h4>
+<p><strong>Enunciado.</strong> O que dá <code>'7' + 1</code> em JavaScript, com o 7 entre aspas? Como fazer dar 8?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O 7 entre aspas é texto. Com um texto de um dos lados, o <code>+</code> cola em vez de somar. Troque antes: <code>Number('7') + 1</code>.</p>
+<p><strong>Resposta:</strong> dá <strong><code>'71'</code></strong>. Com <code>Number</code>, dá 8.</p>
+</div></details>
+<h4 id="exercicios-5-o-numero-da-camisa">5. O número da camisa</h4>
+<p><strong>Enunciado.</strong> O sistema de um time de futebol guarda o número da camisa como texto. O que quebra, e o que deveria mesmo ser texto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Como texto, a ordem vira 1, 10, 11, 2, e &quot;07&quot; fica diferente de &quot;7&quot;. Já o CEP e o telefone ninguém soma, e o zero da frente deles importa.</p>
+<p><strong>Resposta:</strong> quebra <strong>a ordem e a comparação</strong>. A camisa se guarda como número; o CEP e o telefone, como texto.</p>
+</div></details>
+<h3 id="exercicios-medir-tamanhos">Medir tamanhos</h3>
+<h4 id="exercicios-6-bits-e-bytes">6. Bits e bytes</h4>
+<p><strong>Enunciado.</strong> Quantos bits há em 1 kB, com o quilo valendo mil? E em 256 bytes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Um byte são 8 bits. Multiplique: 1.000 × 8 e 256 × 8.</p>
+<p><strong>Resposta:</strong> são <strong>8.000 bits</strong> no primeiro e <strong>2.048 bits</strong> no segundo.</p>
+</div></details>
+<h4 id="exercicios-7-uma-foto-sem-comprimir">7. Uma foto sem comprimir</h4>
+<p><strong>Enunciado.</strong> Uma foto tem 4.000 por 3.000 pontos, com 3 bytes em cada ponto. Quanto ela ocupa sem comprimir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Conte os pontos: 4.000 × 3.000 = 12 milhões. Vezes 3 bytes: 36 milhões.</p>
+<p><strong>Resposta:</strong> ocupa <strong>36 MB</strong>. O arquivo costuma ser menor porque a imagem é comprimida.</p>
+</div></details>
+<h4 id="exercicios-8-baixar-900-mb">8. Baixar 900 MB</h4>
+<p><strong>Enunciado.</strong> Uma conexão é de 100 Mb/s, com b minúsculo. Quanto tempo leva, no melhor caso, para baixar 900 MB?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O b minúsculo é bit. Divida por 8: 100 ÷ 8 = 12,5 MB por segundo. Depois, 900 ÷ 12,5 = 72.</p>
+<p><strong>Resposta:</strong> leva <strong>72 segundos</strong>, e não 9.</p>
+</div></details>
+<h4 id="exercicios-9-tera-e-tebi">9. Tera e tebi</h4>
+<p><strong>Enunciado.</strong> O que é maior, 1 TB ou 1 TiB? De quanto é a diferença, mais ou menos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> 1 TB são 1.000.000.000.000 bytes. 1 TiB são 1.099.511.627.776, que é o 1 dobrado 40 vezes.</p>
+<p><strong>Resposta:</strong> o <strong>TiB</strong> é maior, em quase 10%.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-mensagem-que-virou-duas">1. A mensagem que virou duas</h3>
+<p>Uma mensagem de celular do tipo SMS leva 140 bytes. No alfabeto próprio dela, de 7 bits por letra, cabem 160 caracteres.</p>
+<p>O &quot;é&quot; está nesse alfabeto. O &quot;ã&quot; não está. Basta um &quot;ã&quot; para a mensagem inteira passar a 16 bits por letra, e então cabem 70. Um aviso de 100 letras, que ia numa mensagem, passa a precisar de duas.</p>
+<p><strong>O que fazer:</strong> se a empresa paga por mensagem, mostre no formulário quantas serão enviadas, e não só quantas letras foram digitadas.</p>
+<p><strong>Fonte:</strong> <a href="https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding" target="_blank" rel="noopener noreferrer">Twilio, o alfabeto GSM-7<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-comprei-64-e-vieram-59-6">2. &quot;Comprei 64 e vieram 59,6&quot;</h3>
+<p>Quem fabrica pen drives e discos conta o giga como 1 bilhão de bytes. Alguns programas contam como 1.073.741.824 e escrevem o mesmo nome. O pen drive de 64 aparece como 59,6.</p>
+<p>Não falta nenhum byte. A página de ajuda da Apple explica as duas contas e avisa que o espaço usado pelo sistema é outra história.</p>
+<p><strong>O que fazer:</strong> antes de reclamar ou de abrir um chamado, converta: multiplique o número do programa por 1,074. Se der o da embalagem, está tudo lá.</p>
+<p><strong>Fonte:</strong> <a href="https://support.apple.com/en-us/102119" target="_blank" rel="noopener noreferrer">Apple, como a capacidade é medida<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-limite-que-cada-lado-conta-de-um-jeito">3. O limite que cada lado conta de um jeito</h3>
+<p>O <code>maxlength</code> de um campo de texto no HTML conta pedaços de 16 bits. Um emoji como o leão conta 2. Já um banco de dados pode contar caracteres ou bytes.</p>
+<p>Assim, um nome passa na tela e é recusado, ou cortado, na hora de gravar.</p>
+<p><strong>O que fazer:</strong> escolha uma unidade só, escreva-a ao lado do limite e conte do mesmo jeito na tela e no banco. O <code>maxlength</code>, sozinho, não conta caracteres. Teste os dois lados com <code>ã</code>, <code>€</code> e um emoji.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength" target="_blank" rel="noopener noreferrer">MDN, o atributo maxlength<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Arquitetura de Computadores do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/arquitetura-de-computadores/contar-com-dois-dedos"><span>Anterior:</span> Contar com dois dedos</a>
+          <a class="passar__depois" href="/disciplinas/arquitetura-de-computadores/sim-nao-e-ou"><span>Próximo:</span> Sim, não, e, ou</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

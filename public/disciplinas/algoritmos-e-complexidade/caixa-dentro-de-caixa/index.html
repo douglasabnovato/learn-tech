@@ -1,0 +1,311 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caixa dentro de caixa | Algoritmos e Complexidade | learnTECH</title>
+    <meta name="description" content="Recursão: o caso base, a pilha de chamadas e a Torre de Hanói." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/caixa-dentro-de-caixa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Caixa dentro de caixa | Algoritmos e Complexidade | learnTECH" />
+    <meta property="og:description" content="Recursão: o caso base, a pilha de chamadas e a Torre de Hanói." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/caixa-dentro-de-caixa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos-e-complexidade">Algoritmos e Complexidade</a></li>
+            <li><span aria-current="page">Caixa dentro de caixa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos e Complexidade: capítulo 3 de 10</p>
+        <h1>Caixa dentro de caixa</h1>
+        <p class="faixa__resumo">Recursão: o caso base, a pilha de chamadas e a Torre de Hanói.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/caixa-dentro-de-caixa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-mesmo-problema-menor">A ideia central: o mesmo problema, menor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-peso-da-doacao">Exemplo completo: o peso da doação</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-o-computador-faz-empilha">O que o computador faz: empilha</a></li>
+                  <li class="guia-sumario__n3"><a href="#trocar-por-um-laco">Trocar por um laço</a></li>
+                  <li class="guia-sumario__n3"><a href="#duas-chamadas-de-uma-vez">Duas chamadas de uma vez</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escrever-uma-recursao">Passo a passo: escrever uma recursão</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-caso-base">O caso base</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-contar-as-caixas">1. Contar as caixas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-que-falta-aqui">2. O que falta aqui</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-zero-que-ficou-para-tras">3. O zero que ficou para trás</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-na-ida-ou-na-volta">4. Na ida ou na volta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-fatorial-errado">5. O fatorial errado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pilha-e-torre">Pilha e torre</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-torre-de-cinco">6. A torre de cinco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-torre-de-vinte">7. A torre de vinte</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quatro-caixas-outra-pilha">8. Quatro caixas, outra pilha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-recursao-ou-laco">9. Recursão ou laço</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-erro-tem-nome">1. O erro tem nome</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-limite-que-o-python-poe-de-proposito">2. O limite que o Python põe de propósito</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-pasta-que-apontava-para-si">3. A pasta que apontava para si</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Chegou uma doação grande: uma caixa com latas e mais duas caixas, e dentro de uma delas, outra. &quot;Quanto pesa a comida?&quot; Renan começou a escrever um laço para a caixa, outro para as caixas de dentro… e parou. Quantos laços? Ninguém sabe quantas caixas vêm dentro.</p>
+<p><strong>Para quem é.</strong> Quem acha estranho uma função chamar a si mesma. <strong>Para ir mais fundo:</strong> a pilha de chamadas e mais exemplos, em <a href="/disciplinas/estrutura-de-dados-1/recursividade">Recursividade</a>.</p>
+<h3 id="a-ideia-central-o-mesmo-problema-menor">A ideia central: o mesmo problema, menor</h3>
+<p>Para pesar uma caixa: some as latas que estão nela e, para cada caixa de dentro, <strong>faça a mesma coisa</strong>. A caixa de dentro é o mesmo problema, só que menor. Uma hora, chega-se a uma caixa que só tem latas.</p>
+<p>Isso se chama <strong>recursão</strong>. Três leis:</p>
+<ol>
+<li>Há um caso que se responde <strong>na hora</strong>: o caso base.</li>
+<li>Cada chamada chega <strong>mais perto</strong> dele.</li>
+<li>A função chama <strong>a si mesma</strong>, com o problema menor.</li>
+</ol>
+<h3 id="exemplo-completo-o-peso-da-doacao">Exemplo completo: o peso da doação</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const doacao = {
+  latas: [2, 3],
+  caixas: [
+    { latas: [5], caixas: [{ latas: [1, 1], caixas: [] }] },
+    { latas: [4], caixas: [] },
+  ],
+};
+function peso(caixa) {
+  let total = 0;
+  for (const kg of caixa.latas) total += kg;
+  for (const dentro of caixa.caixas) total += peso(dentro);
+  return total;
+}
+console.log(peso(doacao));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>16</samp></pre>
+<p>Onde está o caso base? Não há um <code>if</code>, mas ele existe: a caixa sem caixas dentro. O segundo laço dá zero voltas, e a função responde.</p>
+<p>Não siga cada chamada na cabeça. <strong>Confie que <code>peso(dentro)</code> responde certo</strong> e confira só o seu nível: somei as latas daqui e o peso de cada caixa daqui? Então está certo. É o mesmo raciocínio da indução.</p>
+<h3 id="o-que-o-computador-faz-empilha">O que o computador faz: empilha</h3>
+<p>Enquanto a caixa de dentro não responde, a de fora <strong>espera</strong>, com o total parcial guardado. As que esperam formam uma pilha. Vamos vê-la:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function mostrar(caixa, nivel = 1) {
+  console.log(`${'  '.repeat(nivel - 1)}abre, nível ${nivel}`);
+  let fundo = nivel;
+  for (const dentro of caixa.caixas) fundo = Math.max(fundo, mostrar(dentro, nivel + 1));
+  return fundo;
+}
+console.log('mais fundo:', mostrar(doacao));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>abre, nível 1
+  abre, nível 2
+    abre, nível 3
+  abre, nível 2
+mais fundo: 3</samp></pre>
+<p>São quatro caixas, mas a pilha nunca passou de três. <strong>O tempo depende do total de chamadas. A memória, da profundidade.</strong></p>
+<p>E a pilha tem fim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const contar = (n) =&gt; (n === 0 ? 0 : 1 + contar(n - 1));
+console.log(contar(1000));
+try { contar(1_000_000); } catch (erro) { console.log(erro.name); }</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1000
+RangeError</samp></pre>
+<h3 id="trocar-por-um-laco">Trocar por um laço</h3>
+<p>Toda recursão pode virar laço, com uma pilha feita por você:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function pesoComLaco(caixa) {
+  const abrir = [caixa];
+  let total = 0;
+  while (abrir.length &gt; 0) {
+    const atual = abrir.pop();
+    for (const kg of atual.latas) total += kg;
+    abrir.push(...atual.caixas);
+  }
+  return total;
+}
+console.log(pesoComLaco(doacao));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>16</samp></pre>
+<p>A pilha agora é uma lista comum, que cresce até a memória acabar.</p>
+<p><strong>E a chamada no fim?</strong> Quando a última coisa que a função faz é chamar a si mesma, sem conta nenhuma depois, a chamada é <strong>de cauda</strong>. Algumas linguagens reaproveitam o espaço, e a pilha não cresce. O Node.js e o Python <strong>não</strong> fazem isso: neles, escreva o laço.</p>
+<h3 id="duas-chamadas-de-uma-vez">Duas chamadas de uma vez</h3>
+<p>Mover uma pilha de caixas de um canto para outro, uma por vez, usando um terceiro canto e sem pôr a maior sobre a menor, é o jogo da <strong>Torre de Hanói</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function mover(n, de, para, apoio) {
+  if (n === 0) return 0;
+  return mover(n - 1, de, apoio, para) + 1 + mover(n - 1, apoio, para, de);
+}
+console.log([1, 2, 3, 10, 20].map((n) =&gt; mover(n, 'A', 'C', 'B')));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ 1, 3, 7, 1023, 1048575 ]</samp></pre>
+<p>São 2ⁿ − 1 movimentos. Aqui não há desperdício: é o mínimo possível. Já em outros casos, duas chamadas <strong>repetem contas</strong>, e o remédio é <a href="/biblioteca/algoritmos-parte-2">guardar as respostas</a>.</p>
+<p>A chamada também pode ser <strong>indireta</strong>: A chama B, e B chama A. E pode ser <strong>aninhada</strong>, quando o argumento é outra chamada. A função de Ackermann é o exemplo clássico, e cresce mais do que qualquer torre de potências de altura fixa.</p>
+<h3 id="passo-a-passo-escrever-uma-recursao">Passo a passo: escrever uma recursão</h3>
+<ol>
+<li>Diga em uma frase o que a função devolve.</li>
+<li>Qual entrada se responde na hora?</li>
+<li>O que fica menor a cada chamada? Pode <strong>pular</strong> o caso base?</li>
+<li>Suponha que a chamada menor está certa. Como usar a resposta dela?</li>
+<li>Teste o caso base, o seguinte e um de dois níveis.</li>
+<li>Qual é a maior profundidade possível? Passou de alguns milhares, use laço.</li>
+<li>As chamadas se repetem com os mesmos valores? Guarde.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache algo que tenha partes iguais ao todo: pastas, comentários com respostas, uma receita dentro de outra.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A doação tem quatro caixas: a Grande guarda a Azul e a Verde, e a Azul guarda a Pequena. Antes de resolver, ache o caso que se responde na hora.</p>
+<h3 id="exercicios-o-caso-base">O caso base</h3>
+<h4 id="exercicios-1-contar-as-caixas">1. Contar as caixas</h4>
+<p><strong>Enunciado.</strong> Escreva uma função que conte quantas caixas há na doação, contando a de fora. Cada caixa tem a lista <code>caixas</code>, com as de dentro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Uma caixa vale 1, mais o que cada caixa de dentro responder: <code>const quantas = (c) =&gt; 1 + c.caixas.reduce((t, d) =&gt; t + quantas(d), 0);</code> Sem caixa dentro, responde 1 na hora.</p>
+<p><strong>Resposta:</strong> na doação do capítulo, a função dá <strong>4 caixas</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-o-que-falta-aqui">2. O que falta aqui</h4>
+<p><strong>Enunciado.</strong> O que falta na função <code>const f = (n) =&gt; n + f(n - 1)</code> para ela terminar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Ela sempre chama a si mesma, com um número menor, e nunca responde na hora. O n passa do zero e continua descendo.</p>
+<p><strong>Resposta:</strong> falta o <strong>caso base</strong>. Sem ele, a pilha enche e o programa para com erro.</p>
+</div></details>
+<h4 id="exercicios-3-o-zero-que-ficou-para-tras">3. O zero que ficou para trás</h4>
+<p><strong>Enunciado.</strong> A função <code>const g = (n) =&gt; (n === 0 ? 0 : g(n - 2))</code> termina para todo n inteiro positivo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Com n = 4, passa por 2 e chega a 0. Com n = 5, passa por 3, 1 e −1: pulou o zero e continua descendo, até a pilha encher.</p>
+<p><strong>Resposta:</strong> <strong>não</strong>: falha com os ímpares. Troque a pergunta por <code>n &lt;= 0</code>.</p>
+</div></details>
+<h4 id="exercicios-4-na-ida-ou-na-volta">4. Na ida ou na volta</h4>
+<p><strong>Enunciado.</strong> A função <code>peso</code> abre uma caixa, soma as latas dela e chama as de dentro. O total se fecha na ida ou na volta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Na ida, cada caixa só conhece as próprias latas. O que falta chega quando as de dentro respondem.</p>
+<p><strong>Resposta:</strong> na <strong>volta</strong>, de dentro para fora.</p>
+</div></details>
+<h4 id="exercicios-5-o-fatorial-errado">5. O fatorial errado</h4>
+<p><strong>Enunciado.</strong> Um colega fez o fatorial com laço, escrevendo <code>total = total * n</code> a cada uma das n voltas, com o total começando em 1. O que sai para n = 4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O n não muda durante o laço: são 4 × 4 × 4 × 4. O certo seria multiplicar pelo contador, que vale 1, 2, 3 e 4.</p>
+<p><strong>Resposta:</strong> sai <strong>256, e não 24</strong>, que é o fatorial de 4.</p>
+</div></details>
+<h3 id="exercicios-pilha-e-torre">Pilha e torre</h3>
+<h4 id="exercicios-6-a-torre-de-cinco">6. A torre de cinco</h4>
+<p><strong>Enunciado.</strong> A torre de Hanói com n caixas pede 2ⁿ − 1 movimentos. Quantos são com 5 caixas? Confira pela torre de 4.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> 2⁵ − 1 = 32 − 1. Pela torre menor: leva as 4 de cima, move a maior e leva as 4 de novo, ou seja, 15 + 1 + 15.</p>
+<p><strong>Resposta:</strong> são <strong>31 movimentos</strong>, pelos dois caminhos.</p>
+</div></details>
+<h4 id="exercicios-7-a-torre-de-vinte">7. A torre de vinte</h4>
+<p><strong>Enunciado.</strong> A um movimento por segundo, sem parar, quanto tempo leva a torre de 20 caixas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> São 2²⁰ − 1 = 1.048.575 movimentos. Um dia tem 86.400 segundos, e 1.048.575 ÷ 86.400 é cerca de 12,1.</p>
+<p><strong>Resposta:</strong> pouco mais de <strong>12 dias</strong>, sem descanso.</p>
+</div></details>
+<h4 id="exercicios-8-quatro-caixas-outra-pilha">8. Quatro caixas, outra pilha</h4>
+<p><strong>Enunciado.</strong> Na doação, há 4 caixas, e a pilha chegou a 3. Dá para arrumar 4 caixas de modo que a pilha chegue a 4? E a só 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A pilha mede a profundidade, e não a quantidade. Uma dentro da outra, em fila, as quatro esperam juntas. Com três soltas dentro da primeira, nunca há mais de duas abertas.</p>
+<p><strong>Resposta:</strong> sim, <strong>os dois casos existem</strong>: depende de como elas se encaixam.</p>
+</div></details>
+<h4 id="exercicios-9-recursao-ou-laco">9. Recursão ou laço</h4>
+<p><strong>Enunciado.</strong> Para somar uma lista comprida de números, você usaria recursão ou laço? Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A lista tem um caminho só, do começo ao fim, e cada chamada ocuparia um lugar na pilha, que tem limite. A recursão ajuda quando o dado tem partes dentro de partes.</p>
+<p><strong>Resposta:</strong> <strong>laço</strong>. Guarde a recursão para caixas, pastas e árvores.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-erro-tem-nome">1. O erro tem nome</h3>
+<p>Quando a recursão não para, ou vai fundo demais, a pilha enche. No navegador, a mensagem muda de um para outro: &quot;too much recursion&quot; ou &quot;Maximum call stack size exceeded&quot;.</p>
+<p>A MDN mostra as causas mais comuns. A primeira coisa a conferir é o <strong>caso base</strong>: ele existe? Toda chamada chega mais perto dele?</p>
+<p><strong>O que fazer:</strong> imprima o valor recebido nas primeiras chamadas. Se ele não anda na direção do caso base, o erro está ali.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Too_much_recursion" target="_blank" rel="noopener noreferrer">MDN, InternalError: too much recursion<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-limite-que-o-python-poe-de-proposito">2. O limite que o Python põe de propósito</h3>
+<p>O Python não espera a memória acabar. Ele tem uma profundidade máxima para as chamadas e para com um erro quando ela é passada. Assim, uma recursão sem fim não derruba o interpretador.</p>
+<p>O módulo <code>sys</code> deixa ver esse limite e até mudá-lo. Aumentar parece o conserto mais rápido, mas quase sempre esconde o problema: ou falta o caso base, ou o trabalho é uma fila comprida, que pede um laço.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/sys.html" target="_blank" rel="noopener noreferrer">Python, módulo sys<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-pasta-que-apontava-para-si">3. A pasta que apontava para si</h3>
+<p><strong>Exemplo nosso.</strong> Um programa somava o tamanho das pastas: os arquivos daqui, mais o total de cada pasta de dentro. Funcionou por meses.</p>
+<p>Um dia, alguém criou, dentro de uma pasta, um atalho para a de cima. A pasta passou a conter a si mesma, e a soma não parou mais. O caso base estava certo. O que não valia mais era a ideia de que cada passo desce.</p>
+<p><strong>O que fazer:</strong> guarde por onde já passou e não entre duas vezes no mesmo lugar. É o assunto de <a href="/disciplinas/algoritmos-e-complexidade/pontos-e-ligacoes">Pontos e ligações</a>.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Algoritmos e Complexidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos-e-complexidade/o-que-acontece-quando-dobra"><span>Anterior:</span> O que acontece quando dobra</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos-e-complexidade/jogar-metade-fora"><span>Próximo:</span> Jogar metade fora</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

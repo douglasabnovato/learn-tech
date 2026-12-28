@@ -1,0 +1,564 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Introdução ao C++ e complexidade | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Tipos, leitura e arquivos em C++, e como contar o trabalho de um algoritmo sem usar relógio." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/introducao-e-complexidade" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Introdução ao C++ e complexidade | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Tipos, leitura e arquivos em C++, e como contar o trabalho de um algoritmo sem usar relógio." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/introducao-e-complexidade" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Introdução ao C++ e complexidade</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 1 de 11</p>
+        <h1>Introdução ao C++ e complexidade</h1>
+        <p class="faixa__resumo">Tipos, leitura e arquivos em C++, e como contar o trabalho de um algoritmo sem usar relógio.</p>
+        <p class="faixa__meta"><span>19 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/introducao-e-complexidade">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#parte-1-introducao-a-linguagem-c">Parte 1 · Introdução à Linguagem C++</a></li>
+                  <li class="guia-sumario__n3"><a href="#parte-2-introducao-a-analise-de-complexidade">Parte 2 · Introdução à Análise de Complexidade</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-parte-1-c">Parte 1 · C++</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-conta-pergunta-e-letra">1. Conta, pergunta e letra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-potencia-na-tela">2. Potência na tela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-linha-que-veio-vazia">3. A linha que veio vazia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-nome-nao-cabe-na-etiqueta">4. O nome não cabe na etiqueta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-parte-2-complexidade">Parte 2 · Complexidade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quem-ganha-e-a-partir-de-quando">5. Quem ganha, e a partir de quando?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-com-n-100">6. Com n = 100</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-laco-escondido">7. O laço escondido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ate-que-tamanho-da">8. Até que tamanho dá?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-prever-a-proxima-medida">9. Prever a próxima medida</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-qual-frase-esta-errada">10. Qual frase está errada?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-comparar-fotos-duas-a-duas">11. Comparar fotos duas a duas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-uma-janela-sobre-a-imagem">12. Uma janela sobre a imagem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-parar-no-primeiro">13. Parar no primeiro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-responder-mil-somas">14. Responder mil somas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-dois-precos-que-somam-o-vale">15. Dois preços que somam o vale</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-jogo-que-demorava-6-minutos-para-abrir">1. O jogo que demorava 6 minutos para abrir</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-expressao-que-parou-sites-por-27-minutos">2. A expressão que parou sites por 27 minutos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-achar-depressa-inserir-devagar">3. Achar depressa, inserir devagar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>C++ é uma linguagem compilada: o programa vira um executável antes de rodar.</li>
+<li>Todo dado que entra precisa ser conferido, venha do teclado ou de um arquivo.</li>
+<li>Para comparar algoritmos, contamos operações, e não segundos.</li>
+<li>O que importa é como esse número <strong>cresce</strong> quando a entrada aumenta.</li>
+</ul>
+<h3 id="parte-1-introducao-a-linguagem-c">Parte 1 · Introdução à Linguagem C++</h3>
+<h4 id="tipos-de-dados">Tipos de dados</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Tipos de dados: Tipo, Guarda, Tamanho comum" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Guarda</th><th scope="col">Tamanho comum</th></tr></thead>
+<tbody>
+<tr><td><code>char</code></td><td>um caractere</td><td>1 byte</td></tr>
+<tr><td><code>int</code></td><td>um número inteiro</td><td>4 bytes</td></tr>
+<tr><td><code>float</code></td><td>um número com vírgula, cerca de 7 algarismos</td><td>4 bytes</td></tr>
+<tr><td><code>double</code></td><td>um número com vírgula, cerca de 15 algarismos</td><td>8 bytes</td></tr>
+<tr><td><code>bool</code></td><td><code>true</code> ou <code>false</code></td><td>1 byte</td></tr>
+<tr><td><code>std::string</code></td><td>um texto</td><td>varia</td></tr>
+</tbody></table></div>
+<p>O tamanho pode mudar de uma máquina para outra. O operador <code>sizeof</code> responde na hora.</p>
+<p><strong>A armadilha da divisão.</strong> Entre dois inteiros, a divisão joga a parte decimal fora: <code>7 / 2</code> é 3. Guardar o resultado num <code>float</code> não ajuda, porque a perda já aconteceu. O certo é converter antes: <code>7 / 2.0</code> é 3,5.</p>
+<p><strong>Onde uma variável vive.</strong> Do ponto em que é declarada até a chave que fecha o bloco. Declarar perto do uso evita valores esquecidos.</p>
+<h4 id="entrada-e-saida">Entrada e Saída</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>int idade = 0;
+std::cout &lt;&lt; &quot;Idade: &quot;;
+if (!(std::cin &gt;&gt; idade)) std::cerr &lt;&lt; &quot;Isso nao e um numero.\n&quot;;</code></pre></div>
+<p>O <code>cin</code> já converte o texto para o tipo da variável. Quando não consegue, a leitura falha, e o programa precisa perguntar se deu certo. É para isso que serve o <code>if</code>.</p>
+<p><strong>O <code>cout</code> arredonda.</strong> Por padrão, ele mostra no máximo 6 algarismos de um <code>double</code>. O número 1048576 sai como <code>1.04858e+06</code>. Ele continua inteiro na memória, mas a tela mostra só uma parte. Para ver mais, use <code>std::cout.precision(15)</code>.</p>
+<h4 id="arquivos">Arquivos</h4>
+<p>Ler e gravar em arquivo usa os mesmos operadores <code>&gt;&gt;</code> e <code>&lt;&lt;</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Arquivos: Tipo, Serve para" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Serve para</th></tr></thead>
+<tbody>
+<tr><td><code>std::ofstream</code></td><td>gravar</td></tr>
+<tr><td><code>std::ifstream</code></td><td>ler</td></tr>
+</tbody></table></div>
+<p>Três cuidados:</p>
+<ol>
+<li><strong>Conferir se abriu.</strong> O nome pode estar errado, ou a pasta pode não existir.</li>
+<li><strong>Conferir cada leitura.</strong> O arquivo pode acabar antes do esperado.</li>
+<li><strong>Combinar o formato.</strong> Quem grava e quem lê precisam concordar com a ordem dos campos.</li>
+</ol>
+<h4 id="strings">Strings</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>std::string cidade = &quot;Juiz&quot;;
+cidade += &quot; de Fora&quot;;
+cidade.size();   // 12
+cidade[0];       // 'J'</code></pre></div>
+<p><code>std::cin &gt;&gt; texto</code> para no primeiro espaço. Para ler a linha toda, use <code>std::getline(std::cin, texto)</code>.</p>
+<h3 id="parte-2-introducao-a-analise-de-complexidade">Parte 2 · Introdução à Análise de Complexidade</h3>
+<h4 id="contar-em-vez-de-cronometrar">Contar em vez de cronometrar</h4>
+<p>O tempo em segundos muda com o computador, o compilador e o que mais estiver aberto. O <strong>número de vezes</strong> que cada instrução roda não muda. Esse número se chama <strong>frequência</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>float soma = 0;                  // 1
+for (int i = 0; i &lt; n; i++)      // n + 1 testes
+    soma += nota[i];             // n
+std::cout &lt;&lt; soma / n;           // 1</code></pre></div>
+<p>O total é <strong>2n + 3</strong>. O teste do laço roda uma vez a mais, porque a última resposta é &quot;não&quot;.</p>
+<p>Outra forma de contar pode dar 3n + 4. Não faz mal, como mostra o próximo tópico.</p>
+<h4 id="comportamento-assintotico">Comportamento assintótico</h4>
+<p>Com n pequeno, qualquer algoritmo serve. A diferença aparece quando n cresce, e aí só o termo que cresce mais importa.</p>
+<p>Para achar a ordem de grandeza:</p>
+<ol>
+<li>fique só com o termo que cresce mais;</li>
+<li>troque o número que o multiplica por 1.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: Comportamento assintótico: Frequência, Ordem" tabindex="0"><table>
+<thead><tr><th scope="col">Frequência</th><th scope="col">Ordem</th></tr></thead>
+<tbody>
+<tr><td>2n + 3</td><td>O(n)</td></tr>
+<tr><td>5n² + 100n + 7</td><td>O(n²)</td></tr>
+<tr><td>n + 40 log n</td><td>O(n)</td></tr>
+</tbody></table></div>
+<p>Com n = 1.000, os 5n² do segundo exemplo são 5 milhões, e os 100n são 100 mil: 2% do total.</p>
+<p><strong>O que o O esconde.</strong> Um algoritmo de 100n operações perde para um de n² enquanto n for menor que 100. A ordem diz quem ganha <strong>a partir de algum ponto</strong>, e não sempre.</p>
+<h4 id="as-ordens-mais-comuns">As ordens mais comuns</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: As ordens mais comuns: Ordem, Nome, Quando n dobra, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem</th><th scope="col">Nome</th><th scope="col">Quando n dobra</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>O(1)</td><td>constante</td><td>não muda</td><td>ler <code><span class="guia-inteiro">v[i]</span></code></td></tr>
+<tr><td>O(log n)</td><td>logarítmica</td><td>ganha 1 operação</td><td>busca binária</td></tr>
+<tr><td>O(n)</td><td>linear</td><td>dobra</td><td>somar um vetor</td></tr>
+<tr><td>O(n log n)</td><td>n log n</td><td>um pouco mais que dobra</td><td>boas ordenações</td></tr>
+<tr><td>O(n²)</td><td>quadrática</td><td>fica 4 vezes maior</td><td>comparar todos com todos</td></tr>
+<tr><td>O(n³)</td><td>cúbica</td><td>fica 8 vezes maior</td><td>multiplicar matrizes do jeito direto</td></tr>
+<tr><td>O(2ⁿ)</td><td>exponencial</td><td><strong>eleva ao quadrado</strong></td><td>testar todos os subconjuntos</td></tr>
+<tr><td>O(n!)</td><td>fatorial</td><td>cresce ainda mais</td><td>testar todas as ordens</td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/introducao-e-complexidade">demonstração</a> conta as operações de verdade, para vários valores de n. Ela não mostra as ordens cúbica e fatorial.</p>
+<h4 id="como-ler-um-laco">Como ler um laço</h4>
+<ol>
+<li><strong>Laços em sequência somam.</strong> Fica o maior.</li>
+<li><strong>Laços um dentro do outro multiplicam.</strong></li>
+<li><strong><code>i++</code> dá n voltas. <code>i *= 2</code> dá log n voltas.</strong></li>
+<li><strong>Se o laço de dentro depende do de fora, some.</strong> O laço <code>for (j = i; j &lt; n; j++)</code> dá n + (n − 1) + … + 1 = n(n + 1)/2 voltas, e isso é O(n²).</li>
+</ol>
+<p>Contar laços sem olhar o que eles fazem engana: uma linha como <code>soma += f(i)</code> pode esconder outro laço dentro de <code>f</code>.</p>
+<h4 id="melhor-caso-e-pior-caso">Melhor caso e pior caso</h4>
+<p>A busca num vetor pode achar o valor na primeira posição ou só descobrir no fim que ele não existe. Quando não dizemos nada, falamos do <strong>pior caso</strong>. É a garantia que vale sempre.</p>
+<h4 id="exemplo-tres-jeitos-de-fazer-a-mesma-soma">Exemplo: três jeitos de fazer a mesma soma</h4>
+<p>Queremos 1 + x + x² + … + xⁿ.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo: três jeitos de fazer a mesma soma: Jeito, Ideia, Multiplicações, Com n = 32" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Ideia</th><th scope="col">Multiplicações</th><th scope="col">Com n = 32</th></tr></thead>
+<tbody>
+<tr><td>direto</td><td>refaz cada potência do começo</td><td>n(n + 1)/2</td><td>528</td></tr>
+<tr><td>Horner</td><td>1 + x·(1 + x·(1 + …)) aproveita a conta anterior</td><td>n</td><td>32</td></tr>
+<tr><td>fórmula</td><td>(xⁿ⁺¹ − 1)/(x − 1), com potência rápida</td><td>cerca de 2 log n, no máximo</td><td>7</td></tr>
+</tbody></table></div>
+<p>Os três dão a mesma resposta quando a conta é exata. A fórmula tem dois cuidados: não vale para x = 1 e perde precisão quando x está muito perto de 1.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Um algoritmo leva 3 segundos com n = 1.000 e é O(n²). Quanto deve levar com n = 2.000?</li>
+<li>Qual é a ordem de <code>for (int i = n; i &gt; 0; i /= 3)</code>?</li>
+<li>Um programa O(n) pode ser mais lento que um O(n²)?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Cerca de 12 segundos, 4 vezes mais.</li>
+<li>O(log n). Dividir por 3 em vez de 2 só muda a constante.</li>
+<li>Sim, com n pequeno ou se a constante dele for muito grande.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-parte-1-c">Parte 1 · C++</h3>
+<h4 id="exercicios-1-conta-pergunta-e-letra">1. Conta, pergunta e letra</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int x = 17;
+double m = x / 5 + x % 5 / 2.0;
+char letra = 'A' + 2;
+std::cout &lt;&lt; m &lt;&lt; ' ' &lt;&lt; (x / 5.0 &gt; 3) &lt;&lt; ' ' &lt;&lt; letra;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><code>x / 5</code> divide dois inteiros: 3. <code>x % 5</code> é o resto: 2.</li>
+<li><code>%</code> e <code>/</code> vêm antes do <code>+</code>. O 2 é dividido por 2.0 e dá 1. A soma é 4, e o <code>cout</code> mostra <code>4</code>, sem vírgula.</li>
+<li><code>x / 5.0</code> é 3,4. A pergunta &quot;é maior que 3?&quot; dá verdadeiro, e o <code>cout</code> mostra um <code>bool</code> como <code>1</code>.</li>
+<li>Cada letra é guardada como um número. Duas posições depois do A está o C. Como a variável é <code>char</code>, o <code>cout</code> mostra a letra.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>4 1 C</code>.</p>
+<p><strong>E se fosse <code>std::cout &lt;&lt; 'A' + 2</code>?</strong> A soma de um <code>char</code> com um <code>int</code> é um <code>int</code>. Na tabela ASCII, o A é 65, e apareceria 67.</p>
+</div></details>
+<h4 id="exercicios-2-potencia-na-tela">2. Potência na tela</h4>
+<p><strong>Enunciado.</strong> Um programa lê base e expoente e mostra a potência com <code>cout</code>, a partir de um <code>double</code>. O que aparece para 2 elevado a 20?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O valor certo é 1048576, com 7 algarismos. O <code>cout</code> mostra 6 por padrão e passa para a forma com expoente.</p>
+<p><strong>Resposta:</strong> <code>1.04858e+06</code>. O valor na memória está certo. Com <code>std::cout.precision(15)</code>, aparece 1048576.</p>
+</div></details>
+<h4 id="exercicios-3-a-linha-que-veio-vazia">3. A linha que veio vazia</h4>
+<p><strong>Enunciado.</strong> Um programa lê a quantidade de alunos e, depois, o nome completo do primeiro. O usuário digita <code>3</code>, Enter, <code>Lia Prado</code>, Enter. O nome chega vazio. Por quê?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int n = 0;
+std::string nome;
+std::cin &gt;&gt; n;
+std::getline(std::cin, nome);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O <code>&gt;&gt;</code> lê o 3 e para <strong>antes</strong> do Enter. O Enter continua na fila de entrada.</li>
+<li>O <code>getline</code> lê até o próximo Enter. O primeiro que ele encontra é esse, logo na frente. A linha lida é vazia.</li>
+<li><code>Lia Prado</code> continua na fila e será lido por quem vier depois.</li>
+</ol>
+<p><strong>Conserto.</strong> Peça para pular os espaços e as quebras de linha antes de ler:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>std::getline(std::cin &gt;&gt; std::ws, nome);</code></pre></div>
+<p><strong>Por que não trocar o <code>getline</code> por <code>&gt;&gt;</code>?</strong> Ele para no primeiro espaço, e o nome ficaria só <code>Lia</code>.</p>
+<p><strong>A lição.</strong> <code>&gt;&gt;</code> e <code>getline</code> funcionam bem separados. O cuidado é quando um vem depois do outro.</p>
+</div></details>
+<h4 id="exercicios-4-o-nome-nao-cabe-na-etiqueta">4. O nome não cabe na etiqueta</h4>
+<p><strong>Enunciado.</strong> Uma etiqueta de prateleira tem lugar para 10 letras. Escreva uma função que mostre o nome inteiro, se couber. Se não couber, ela corta o fim e põe três pontos, sem passar da largura.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Compare o tamanho com a largura:</p>
+<ol>
+<li>se o texto cabe, devolva como veio;</li>
+<li>se não cabe, guarde lugar para os três pontos: ficam <code>largura - 3</code> letras.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>std::string etiqueta(const std::string&amp; texto, std::size_t largura) {
+    if (largura &lt; 4) throw std::invalid_argument(&quot;a largura precisa ser pelo menos 4&quot;);
+    if (texto.size() &lt;= largura) return texto;
+    return texto.substr(0, largura - 3) + &quot;...&quot;;
+}</code></pre></div>
+<p><strong>Exemplo.</strong> &quot;Caixa de parafusos&quot; tem 18 letras. Ficam as 7 primeiras, contando o espaço, e os pontos: <code>Caixa d...</code>, com 10.</p>
+<p><strong>Teste as bordas.</strong> &quot;Fita crepe&quot; tem 10 letras e sai inteira. &quot;Fitas crepe&quot; tem 11 e vira <code>Fitas c...</code>. Com <code>&lt;</code> no lugar de <code>&lt;=</code>, a primeira seria cortada sem precisar.</p>
+<p><strong>Cuidado com acentos.</strong> O <code>size</code> conta bytes, e não letras. Em UTF-8, &quot;é&quot; ocupa 2. O corte pode cair no meio de uma letra.</p>
+<p><strong>Resposta:</strong> função <code>etiqueta</code>.</p>
+</div></details>
+<h3 id="exercicios-parte-2-complexidade">Parte 2 · Complexidade</h3>
+<h4 id="exercicios-5-quem-ganha-e-a-partir-de-quando">5. Quem ganha, e a partir de quando?</h4>
+<p><strong>Enunciado.</strong> O algoritmo A faz 100n operações, e o B faz 2n². O C faz 20n log₂ n, e o D faz n². Em cada dupla, quem é o melhor para n grande? A partir de que n?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>A e B.</strong> Iguale: 100n = 2n², e n = 50. Com n = 50, os dois fazem 5.000. Com menos, o B faz menos operações. Com mais, o A.</li>
+<li><strong>C e D.</strong> Divida os dois por n: compare 20 log₂ n com n. Não há conta direta, então experimente:</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: 5. Quem ganha, e a partir de quando?: n, 20 log₂ n, Quem faz menos" tabindex="0"><table>
+<thead><tr><th scope="col">n</th><th scope="col">20 log₂ n</th><th scope="col">Quem faz menos</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>132,9</td><td>D, que é O(n²)</td></tr>
+<tr><td>143</td><td>143,2</td><td>D, por pouco</td></tr>
+<tr><td>144</td><td>143,4</td><td>C</td></tr>
+<tr><td>1.000</td><td>199,3</td><td>C, 5 vezes menos</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> o A ganha a partir de n = 51, e o C, a partir de n = 144.</p>
+<p><strong>Na prática.</strong> É por isso que bibliotecas de ordenação costumam usar um método simples, O(n²), nos trechos pequenos.</p>
+</div></details>
+<h4 id="exercicios-6-com-n-100">6. Com n = 100</h4>
+<p><strong>Enunciado.</strong> Quantas vezes o <code>k++</code> roda em cada trecho, com n = 100? E qual é a ordem?</p>
+<ul>
+<li>a) <code>for (int i = 1; i &lt;= n; i *= 3) k++;</code></li>
+<li>b) <code>for (int i = 0; i &lt; n; i++) for (int j = i + 1; j &lt; n; j++) k++;</code></li>
+<li>c) <code>for (int i = n; i &gt; 0; i -= 5) k++;</code></li>
+<li>d) <code>for (int i = 0; i &lt; n; i++) for (int j = 1; j &lt; n; j *= 2) k++;</code></li>
+<li>e) <code>for (int i = 0; i * i &lt; n; i++) k++;</code></li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Com n = 100: Trecho, Conta, Vezes, Ordem" tabindex="0"><table>
+<thead><tr><th scope="col">Trecho</th><th scope="col">Conta</th><th scope="col">Vezes</th><th scope="col">Ordem</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>1, 3, 9, 27, 81</td><td>5</td><td>O(log n)</td></tr>
+<tr><td>b</td><td>99 + 98 + … + 0</td><td>4.950</td><td>O(n²)</td></tr>
+<tr><td>c</td><td>100 / 5</td><td>20</td><td>O(n)</td></tr>
+<tr><td>d</td><td>100 voltas de 7: 1, 2, 4, 8, 16, 32, 64</td><td>700</td><td>O(n log n)</td></tr>
+<tr><td>e</td><td>de 0 a 9</td><td>10</td><td>O(√n)</td></tr>
+</tbody></table></div>
+<p><strong>O detalhe do c.</strong> Andar de 5 em 5 divide o trabalho por 5. <strong>Andar</strong> de um tanto fixo dá sempre O(n). O logaritmo só aparece quando o i é <strong>multiplicado</strong> ou dividido.</p>
+<p><strong>O detalhe do e.</strong> O teste não compara o i, e sim o quadrado dele. O laço para quando i chega à raiz de n.</p>
+</div></details>
+<h4 id="exercicios-7-o-laco-escondido">7. O laço escondido</h4>
+<p><strong>Enunciado.</strong> A função <code>tamanho</code> conta as letras de um texto, uma por uma, até o zero do fim. Quantas letras ela percorre, no total, num texto de 1.000 letras?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 0; i &lt; tamanho(texto); i++)
+    if (texto[i] == ' ') espacos++;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O teste do laço roda uma vez a mais que o corpo: <strong>1.001</strong> vezes.</li>
+<li>Cada teste chama <code>tamanho</code>, que percorre as 1.000 letras.</li>
+<li>Total: 1.001 · 1.000 = <strong>1.001.000</strong>. Em geral, n(n + 1): O(n²).</li>
+</ol>
+<p><strong>Conserto.</strong> O texto não muda durante o laço. Conte uma vez, antes:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const int n = tamanho(texto);
+for (int i = 0; i &lt; n; i++)
+    if (texto[i] == ' ') espacos++;</code></pre></div>
+<p>Agora são 1.000 letras percorridas pela função, e a ordem é O(n).</p>
+<p><strong>E com <code>std::string</code>?</strong> O <code>size()</code> já sabe a resposta, e chamá-lo no teste não faz mal. É preciso conhecer o custo do que se chama.</p>
+</div></details>
+<h4 id="exercicios-8-ate-que-tamanho-da">8. Até que tamanho dá?</h4>
+<p><strong>Enunciado.</strong> Um computador faz 1 bilhão de operações por segundo. Qual é o maior n que cada algoritmo resolve em 1 segundo? E num computador 10 vezes mais rápido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Procure o maior n em que a frequência não passa de 10⁹ e, depois, de 10¹⁰.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Até que tamanho dá?: Frequência, Em 1 segundo, Com 10 vezes mais velocidade" tabindex="0"><table>
+<thead><tr><th scope="col">Frequência</th><th scope="col">Em 1 segundo</th><th scope="col">Com 10 vezes mais velocidade</th></tr></thead>
+<tbody>
+<tr><td>n</td><td>1.000.000.000</td><td>10.000.000.000</td></tr>
+<tr><td>n²</td><td>31.622</td><td>100.000</td></tr>
+<tr><td>n³</td><td>1.000</td><td>2.154</td></tr>
+<tr><td>2ⁿ</td><td>29</td><td>33</td></tr>
+</tbody></table></div>
+<p><strong>O que a tabela mostra.</strong> No linear, o computador novo resolve um problema 10 vezes maior. No quadrático, pouco mais de 3 vezes. No exponencial, o n aumenta <strong>4</strong>.</p>
+<p><strong>Por que só 4?</strong> Cada unidade a mais em n dobra o trabalho. Dez vezes mais velocidade paga só três dobras e um pouco. O 29 já deixava folga, e por isso coube mais uma.</p>
+<p><strong>A lição.</strong> Quando a ordem é ruim, trocar o algoritmo rende mais que trocar o computador.</p>
+</div></details>
+<h4 id="exercicios-9-prever-a-proxima-medida">9. Prever a próxima medida</h4>
+<p><strong>Enunciado.</strong> Quatro programas foram medidos, em milissegundos. Quanto cada um deve levar com n = 16.000?</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Prever a próxima medida: Programa, n = 1.000, n = 2.000, n = 4.000" tabindex="0"><table>
+<thead><tr><th scope="col">Programa</th><th scope="col">n = 1.000</th><th scope="col">n = 2.000</th><th scope="col">n = 4.000</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>10</td><td>20</td><td>40</td></tr>
+<tr><td>B</td><td>3</td><td>12</td><td>48</td></tr>
+<tr><td>C</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><td>D</td><td>8</td><td>64</td><td>512</td></tr>
+</tbody></table></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Veja o que acontece quando n dobra. De 4.000 para 16.000, são <strong>duas</strong> dobras.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Prever a próxima medida: Programa, A cada dobra, Combina com, Com n = 16.000" tabindex="0"><table>
+<thead><tr><th scope="col">Programa</th><th scope="col">A cada dobra</th><th scope="col">Combina com</th><th scope="col">Com n = 16.000</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>2 vezes</td><td>O(n)</td><td>160 ms</td></tr>
+<tr><td>B</td><td>4 vezes</td><td>O(n²)</td><td>768 ms</td></tr>
+<tr><td>C</td><td>soma 1</td><td>O(log n)</td><td>9 ms</td></tr>
+<tr><td>D</td><td>8 vezes</td><td>O(n³)</td><td>32.768 ms, quase 33 segundos</td></tr>
+</tbody></table></div>
+<p><strong>Com n = 1.000, o B era o mais rápido.</strong> Com 16.000, ele perde para o A e para o C. Uma medida só não mostra o que vem depois.</p>
+<p><strong>Cuidado.</strong> Isto é uma previsão, e não uma garantia. Medidas de verdade variam, e um programa pode mudar de comportamento quando a memória rápida acaba.</p>
+</div></details>
+<h4 id="exercicios-10-qual-frase-esta-errada">10. Qual frase está errada?</h4>
+<p><strong>Enunciado.</strong> Diga se cada frase é verdadeira e corrija as falsas.</p>
+<ul>
+<li>a) Um algoritmo O(n) é sempre mais rápido que um O(n²).</li>
+<li>b) Dois laços de n voltas, um depois do outro, dão O(n²).</li>
+<li>c) n² + 1.000n é O(n²).</li>
+<li>d) A busca binária serve para qualquer vetor.</li>
+<li>e) Num algoritmo de log₂ n operações, dobrar o n acrescenta uma operação.</li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>a) Falsa.</strong> Só vale a partir de algum n. Com n = 10, 100n dá 1.000 operações, e n² dá 100.</li>
+<li><strong>b) Falsa.</strong> Em sequência, eles somam: 2n, que é O(n). Só multiplicam quando um está <strong>dentro</strong> do outro.</li>
+<li><strong>c) Verdadeira.</strong> Até n = 1.000, o segundo termo é o maior ou empata. Depois, o n² domina.</li>
+<li><strong>d) Falsa.</strong> O vetor precisa estar em ordem. Fora de ordem, ela pode descartar justamente a metade em que o valor está.</li>
+<li><strong>e) Verdadeira.</strong> log₂(2n) = log₂ n + 1.</li>
+</ul>
+<p><strong>Resposta:</strong> a, b e d são falsas. Todas parecem certas até alguém pedir a condição: a partir de que n, dentro ou em sequência, com que vetor.</p>
+</div></details>
+<h4 id="exercicios-11-comparar-fotos-duas-a-duas">11. Comparar fotos duas a duas</h4>
+<p><strong>Enunciado.</strong> Um programa procura fotos parecidas num álbum. Ele compara cada foto com todas as outras, uma vez por par, e cada comparação leva 1 milissegundo. Quanto demora com 200 fotos? E com 2.000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O número de pares é n(n − 1)/2.</li>
+<li><strong>200 fotos:</strong> 200 · 199 / 2 = 19.900 pares, ou <strong>19,9 segundos</strong>.</li>
+<li><strong>2.000 fotos:</strong> 2.000 · 1.999 / 2 = 1.999.000 pares, ou 1.999 segundos: <strong>33 minutos e 19 segundos</strong>.</li>
+</ol>
+<p>O álbum ficou 10 vezes maior, e a espera, cerca de <strong>100</strong> vezes. É o sinal de O(n²).</p>
+<p><strong>E se a comparação ficar duas vezes mais rápida?</strong> O tempo cai pela metade, e a ordem não muda. Com 20.000 fotos, ainda seriam mais de 27 horas.</p>
+<p><strong>Outro caminho.</strong> Calcular um resumo de cada foto, um número curto, leva n passos. Depois, só se comparam as que têm resumos próximos. O trabalho cai porque a maioria dos pares nem é olhada.</p>
+</div></details>
+<h4 id="exercicios-12-uma-janela-sobre-a-imagem">12. Uma janela sobre a imagem</h4>
+<p><strong>Enunciado.</strong> Para suavizar uma imagem de n × n pontos, um programa passa por cada quadrado de 3 × 3 e soma os 9 pontos. Quantos pontos ele lê com n = 100? E se o quadrado tiver metade da largura da imagem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>O quadrado de lado 3 cabe em n − 2 posições na horizontal e em n − 2 na vertical.</li>
+<li>Com n = 100: 98 · 98 = 9.604 quadrados. Cada um lê 9 pontos: <strong>86.436</strong> leituras.</li>
+<li>O 9 é fixo, então a ordem é <strong>O(n²)</strong>.</li>
+</ol>
+<p><strong>Com um quadrado de lado s,</strong> são (n − s + 1)² posições e s² leituras em cada uma. Para n = 100 e s = 50: 51² · 50² = 2.601 · 2.500 = <strong>6.502.500</strong>.</p>
+<p>Se s cresce junto com n, os dois fatores crescem como n², e a ordem é <strong>O(n⁴)</strong>.</p>
+<p><strong>A lição.</strong> São quatro laços nos dois casos. O que muda é até onde vão os dois de dentro: um número fixo, ou um número que depende de n.</p>
+</div></details>
+<h4 id="exercicios-13-parar-no-primeiro">13. Parar no primeiro</h4>
+<p><strong>Enunciado.</strong> Um vetor guarda o saldo de cada dia do mês. Ache o primeiro dia negativo. Quantos dias são olhados no melhor caso, no pior e em média?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int primeiroNegativo(const std::vector&lt;double&gt;&amp; saldo) {
+    for (std::size_t i = 0; i &lt; saldo.size(); i++)
+        if (saldo[i] &lt; 0) return static_cast&lt;int&gt;(i);
+    return -1;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>Melhor caso:</strong> o primeiro dia já é negativo. É <strong>1</strong> olhada.</li>
+<li><strong>Pior caso:</strong> só o último é negativo, ou nenhum é. São <strong>n</strong>.</li>
+<li><strong>Em média:</strong> suponha um único dia negativo, com a mesma chance de ser qualquer um. A conta é (1 + 2 + … + n) / n = (n + 1)/2. Para 30 dias, <strong>15,5</strong>.</li>
+</ul>
+<p><strong>A ordem é O(n)</strong> no pior caso e na média: a metade de n ainda cresce como n.</p>
+<p><strong>E sem o <code>return</code> no meio do laço?</strong> A função olharia sempre os n dias. A ordem do pior caso seria a mesma, e o melhor caso deixaria de ser 1.</p>
+<p><strong>Cuidado com a média.</strong> Ela depende do que se supõe. Se quase nunca há saldo negativo, o caso comum é o pior.</p>
+</div></details>
+<h4 id="exercicios-14-responder-mil-somas">14. Responder mil somas</h4>
+<p><strong>Enunciado.</strong> Um vetor guarda a chuva de cada um dos 365 dias do ano. Um site recebe 1.000 perguntas do tipo &quot;quanto choveu do dia a ao dia b?&quot;. Como não somar tudo de novo a cada pergunta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Guarde, uma vez, o total <strong>acumulado</strong> até cada dia. A posição 0 vale 0:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 14. Responder mil somas: Dia, 0, 1, 2, 3, 4, 5" tabindex="0"><table>
+<thead><tr><th scope="col">Dia</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody>
+<tr><td>Chuva</td><td>–</td><td>4</td><td>0</td><td>7</td><td>2</td><td>5</td></tr>
+<tr><td>Acumulado</td><td>0</td><td>4</td><td>4</td><td>11</td><td>13</td><td>18</td></tr>
+</tbody></table></div>
+<p>A resposta é o acumulado até b, <strong>menos</strong> o acumulado até o dia anterior a a.</p>
+<p><strong>Exemplo.</strong> Do dia 2 ao 4: 13 − 4 = <strong>9</strong>. Confira: 0 + 7 + 2 = 9.</p>
+<p><strong>Trabalho, no pior caso:</strong></p>
+<ul>
+<li><strong>somando a cada pergunta:</strong> 1.000 · 365 = 365.000 somas;</li>
+<li><strong>com o acumulado:</strong> 365 somas para preparar e 1.000 subtrações, <strong>1.365</strong> contas.</li>
+</ul>
+<p>De O(q · n) para O(q + n), com q perguntas.</p>
+<p><strong>O preço.</strong> Um segundo vetor. E, se a chuva de um dia for corrigida, todos os acumulados dali em diante mudam.</p>
+<p><strong>A posição 0</strong> evita um caso especial: sem ela, a pergunta que começa no dia 1 precisaria de um <code>if</code>.</p>
+</div></details>
+<h4 id="exercicios-15-dois-precos-que-somam-o-vale">15. Dois preços que somam o vale</h4>
+<p><strong>Enunciado.</strong> Os preços de uma loja estão em ordem crescente: 2, 5, 8, 11 e 14. Você tem um vale de 19 e quer gastar tudo em dois produtos diferentes. Ache um par sem testar todos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> Ponha um dedo em cada ponta e some:</p>
+<ol>
+<li>2 + 14 = 16. Falta. O 2 já está com o maior preço possível e não serve para ninguém: avance o da esquerda.</li>
+<li>5 + 14 = <strong>19</strong>. Achou.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>int i = 0, j = n - 1;
+while (i &lt; j &amp;&amp; preco[i] + preco[j] != vale) {
+    if (preco[i] + preco[j] &lt; vale) i++;
+    else j--;
+}
+// se i &lt; j, o par é (i, j). Se não, não há par.</code></pre></div>
+<p><strong>Trabalho.</strong> Cada passo descarta um preço. São no máximo n − 1 somas: <strong>O(n)</strong>. Testar todos os pares seria n(n − 1)/2, ou 10 neste caso.</p>
+<p><strong>E quando não há par?</strong> Com um vale de 20: 16, 19, 22 e 19 de novo, com 8 e 11. Os dedos se encontram, e a resposta é não. Foram 4 somas, o máximo.</p>
+<p><strong>Sem a ordem, não funciona.</strong> Descartar o 2 só é seguro porque o 14 é o maior de todos.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-o-jogo-que-demorava-6-minutos-para-abrir">1. O jogo que demorava 6 minutos para abrir</h3>
+<p>Em 2021, um jogador investigou por que o GTA Online levava 6 minutos para abrir no computador dele. O jogo lia uma lista de uns 63 mil itens, num arquivo de 10 MB, e fazia duas coisas caras:</p>
+<ul>
+<li>para ler cada item, media de novo o tamanho do texto;</li>
+<li>para guardar cada item, comparava com <strong>todos</strong> os já guardados, à procura de repetidos.</li>
+</ul>
+<p>A segunda parte é o nosso laço que encolhe: 1 + 2 + … + n. Com 63 mil itens, são cerca de <strong>2 bilhões</strong> de comparações.</p>
+<p>Com o conserto que ele mesmo fez nas duas partes, a abertura caiu para 1 minuto e 50 segundos. Depois, a empresa confirmou o problema e lançou a própria correção.</p>
+<p><strong>Fonte:</strong> <a href="https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/" target="_blank" rel="noopener noreferrer">t0st, How I cut GTA Online loading times by 70%<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-expressao-que-parou-sites-por-27-minutos">2. A expressão que parou sites por 27 minutos</h3>
+<p>Em 2 de julho de 2019, a Cloudflare publicou uma regra de segurança com uma expressão regular ruim, e os servidores ficaram sem processador. Muitos sites que dependiam dela saíram do ar por 27 minutos.</p>
+<p>A própria empresa mostrou como o trabalho crescia, numa versão simplificada da expressão:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. A expressão que parou sites por 27 minutos: Texto testado, Passos" tabindex="0"><table>
+<thead><tr><th scope="col">Texto testado</th><th scope="col">Passos</th></tr></thead>
+<tbody>
+<tr><td><code>x=x</code></td><td>23</td></tr>
+<tr><td><code>x=</code> e mais 20 letras <code>x</code></td><td>555</td></tr>
+<tr><td>20 letras <code>x</code>, sem o sinal de igual</td><td>4.067</td></tr>
+</tbody></table></div>
+<p>O terceiro texto é mais curto que o segundo e dá muito mais trabalho. É o <strong>pior caso</strong>: a expressão tenta todas as combinações antes de desistir.</p>
+<p><strong>Fonte:</strong> <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" target="_blank" rel="noopener noreferrer">Cloudflare, Details of the outage on July 2, 2019<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-achar-depressa-inserir-devagar">3. Achar depressa, inserir devagar</h3>
+<p>O módulo <code>bisect</code>, do Python, mantém uma lista em ordem e usa a busca binária para achar o lugar de um valor novo. A documentação avisa: a busca é O(log n), mas a <strong>inserção é O(n)</strong>, porque é preciso abrir espaço empurrando os outros.</p>
+<p>É a regra dos laços em sequência: fica o maior. Uma busca rápida não salva uma inserção lenta. A mesma página diz que, para achar um valor exato, um dicionário costuma ser melhor.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener noreferrer">Python, bisect<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/recursividade"><span>Próximo:</span> Recursividade</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

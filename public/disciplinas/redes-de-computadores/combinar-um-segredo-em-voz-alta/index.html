@@ -1,0 +1,265 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Combinar um segredo em voz alta | Redes de Computadores | learnTECH</title>
+    <meta name="description" content="Como dois desconhecidos combinam uma chave com todo mundo ouvindo, e por que ainda falta a assinatura." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/redes-de-computadores/combinar-um-segredo-em-voz-alta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Combinar um segredo em voz alta | Redes de Computadores | learnTECH" />
+    <meta property="og:description" content="Como dois desconhecidos combinam uma chave com todo mundo ouvindo, e por que ainda falta a assinatura." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/redes-de-computadores/combinar-um-segredo-em-voz-alta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/redes-de-computadores">Redes de Computadores</a></li>
+            <li><span aria-current="page">Combinar um segredo em voz alta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Redes de Computadores: capítulo 7 de 9</p>
+        <h1>Combinar um segredo em voz alta</h1>
+        <p class="faixa__resumo">Como dois desconhecidos combinam uma chave com todo mundo ouvindo, e por que ainda falta a assinatura.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/combinar-um-segredo-em-voz-alta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-tres-perguntas-diferentes">A ideia central: três perguntas diferentes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-segredo-em-voz-alta">Exemplo completo: o segredo em voz alta</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-impostor-no-meio">O impostor no meio</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-assinatura-e-quem-a-garante">A assinatura e quem a garante</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-mesma-protecao-em-alturas-diferentes">A mesma proteção, em alturas diferentes</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-nao-invente">Passo a passo: não invente</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-conta-do-segredo">A conta do segredo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-outros-numeros">1. Outros números</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-curioso">2. O curioso</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-com-quem-voce-fala">Com quem você fala</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-site-falso-com-cadeado">3. O site falso com cadeado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-resumo-na-mesma-pagina">4. O resumo na mesma página</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cifra-selo-e-assinatura">Cifra, selo e assinatura</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-sem-selo">5. Sem selo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-assinar-e-pronto">6. Assinar e pronto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-nome-que-nao-confere">7. O nome que não confere</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-duas-vezes-igual">8. Duas vezes igual</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-como-provar-que-o-site-e-seu">1. Como provar que o site é seu</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-conferencia-desligada-so-para-testar">2. A conferência desligada &quot;só para testar&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-segunda-feira-site-fora-do-ar">3. Segunda-feira, site fora do ar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Dois desconhecidos conversam numa sala cheia. Todos ouvem cada palavra. No fim, os dois têm um segredo que ninguém mais sabe. Não é truque: é o que o seu navegador faz toda vez que aparece <code>https</code>.</p>
+<p><strong>Antes de começar:</strong> senhas e resumos, em <a href="/disciplinas/redes-e-seguranca/a-senha-que-ninguem-lembra-e-a-copia-que-ninguem-testou">A senha que ninguém lembra</a>, e o resto da divisão.</p>
+<h3 id="a-ideia-central-tres-perguntas-diferentes">A ideia central: três perguntas diferentes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: três perguntas diferentes: Pergunta, Ferramenta, Sem ela" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Ferramenta</th><th scope="col">Sem ela</th></tr></thead>
+<tbody>
+<tr><td>alguém leu?</td><td><strong>cifra</strong></td><td>a senha passa à vista</td></tr>
+<tr><td>alguém mudou?</td><td><strong>selo</strong></td><td>o valor do depósito muda no caminho</td></tr>
+<tr><td>é você mesmo?</td><td><strong>assinatura</strong> e certificado</td><td>conversa segura com o impostor</td></tr>
+</tbody></table></div>
+<p>Cifrar responde só à primeira. O cadeado do navegador quer dizer as três sobre o <strong>caminho</strong>. Não diz que o dono do site é honesto.</p>
+<h3 id="exemplo-completo-o-segredo-em-voz-alta">Exemplo completo: o segredo em voz alta</h3>
+<p>Combinam em público dois números: <strong>5</strong> e <strong>23</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o segredo em voz alta: Ana, Beto" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Ana</th><th scope="col">Beto</th></tr></thead>
+<tbody>
+<tr><th scope="row">Escolhe em silêncio</th><td>6</td><td>15</td></tr>
+<tr><th scope="row">Calcula e diz em voz alta</th><td>5⁶, resto por 23 = <strong>8</strong></td><td>5¹⁵, resto por 23 = <strong>19</strong></td></tr>
+<tr><th scope="row">Com o número que ouviu</th><td>19⁶, resto por 23 = <strong>2</strong></td><td>8¹⁵, resto por 23 = <strong>2</strong></td></tr>
+</tbody></table></div>
+<p>Os dois chegam a <strong>2</strong>. Quem ouviu tem 5, 23, 8 e 19. Para achar o 2, precisaria descobrir que potência de 5 dá 8. Com 23, basta tentar todas. Com os números de verdade, enormes, ninguém conhece um jeito viável com os computadores de hoje. É a troca de <strong>Diffie-Hellman</strong>.</p>
+<h3 id="o-impostor-no-meio">O impostor no meio</h3>
+<p>E se alguém corta a conversa? Ele escolhe 13 e diz <strong>21</strong> aos dois.</p>
+<ul>
+<li>Com Ana, combina <strong>18</strong>.</li>
+<li>Com Beto, combina <strong>7</strong>.</li>
+</ul>
+<p>Ana cifra com 18. O impostor abre, lê, fecha com 7 e manda a Beto. Os dois acham que está tudo seguro. A cifra está perfeita: falta saber <strong>com quem</strong> se combinou.</p>
+<p>A <a href="/laboratorio/combinar-um-segredo-em-voz-alta">demonstração</a> combina o segredo passo a passo, põe um impostor no meio e mostra por que números pequenos não servem.</p>
+<h3 id="a-assinatura-e-quem-a-garante">A assinatura e quem a garante</h3>
+<p>Cada site tem um par de chaves. O que a <strong>privada</strong> assina, qualquer um confere com a <strong>pública</strong>. Se um byte muda, a conferência falha.</p>
+<p>Resta saber se aquela chave pública é mesmo do site. Quem afirma é o <strong>certificado</strong>: um documento com o nome e a chave, assinado por uma autoridade em que o seu computador já confia.</p>
+<p>No <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener noreferrer">TLS 1.3<span class="sr-only"> (abre em nova aba)</span></a>, tudo cabe numa ida e volta:</p>
+<ol>
+<li>O navegador manda a sua metade da conta.</li>
+<li>O site responde com a dele, o certificado e a assinatura da conversa.</li>
+<li>O navegador confere o nome, a validade e a assinatura.</li>
+<li>Dali em diante, cifra com selo, usando o segredo combinado.</li>
+</ol>
+<p>As metades são novas a cada conversa. Quem gravar tudo hoje e roubar a chave do site amanhã <strong>não</strong> abre o que gravou.</p>
+<h3 id="a-mesma-protecao-em-alturas-diferentes">A mesma proteção, em alturas diferentes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A mesma proteção, em alturas diferentes: Onde, Exemplo, Protege, Não protege" tabindex="0"><table>
+<thead><tr><th scope="col">Onde</th><th scope="col">Exemplo</th><th scope="col">Protege</th><th scope="col">Não protege</th></tr></thead>
+<tbody>
+<tr><td>no enlace</td><td>senha do Wi-Fi</td><td>do aparelho à antena</td><td>da antena em diante</td></tr>
+<tr><td>na rede</td><td><a href="https://www.rfc-editor.org/rfc/rfc4301.html" target="_blank" rel="noopener noreferrer">IPsec<span class="sr-only"> (abre em nova aba)</span></a>, em VPNs</td><td>tudo entre dois pontos</td><td>depois do ponto final</td></tr>
+<tr><td>no transporte</td><td>TLS</td><td>de programa a programa</td><td>o que o servidor guarda</td></tr>
+<tr><td>na aplicação</td><td>mensagem cifrada de ponta a ponta</td><td>de pessoa a pessoa</td><td>quem falou com quem, e quando</td></tr>
+</tbody></table></div>
+<p>Não é escolher uma. O café tem Wi-Fi com senha, e ainda assim você quer o TLS.</p>
+<h3 id="passo-a-passo-nao-invente">Passo a passo: não invente</h3>
+<ol>
+<li>Use HTTPS em tudo, também por dentro da empresa.</li>
+<li>Use a biblioteca pronta. Criptografia feita em casa falha calada.</li>
+<li>Cifra <strong>com selo</strong>: AES-GCM ou ChaCha20-Poly1305.</li>
+<li>Nunca repita, com a mesma chave, o número de uso único (<em>nonce</em>).</li>
+<li>Nunca desligue a conferência do certificado &quot;só para testar&quot;.</li>
+<li>Anote quando os certificados vencem, e renove de modo automático.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Clique no cadeado de um site que você usa. Veja o nome, quem assinou e quando vence.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nos de conta, tire o resto a cada multiplicação. Os números ficam pequenos.</p>
+<h3 id="exercicios-a-conta-do-segredo">A conta do segredo</h3>
+<h4 id="exercicios-1-outros-numeros">1. Outros números</h4>
+<p><strong>Enunciado.</strong> Os números públicos são 3 e 17. Ana escolhe 4, e Beto, 5. O que cada um diz, e qual é o segredo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 3⁴ dá resto <strong>13</strong>; 3⁵ dá <strong>5</strong>. O segredo é 3²⁰, resto <strong>13</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-o-curioso">2. O curioso</h4>
+<p><strong>Enunciado.</strong> Com o resto por 23, como o curioso descobre o 6 de Ana?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Tenta 5¹, 5², 5³… até dar 8. São no máximo 22 tentativas.</p>
+</div></details>
+<h3 id="exercicios-com-quem-voce-fala">Com quem você fala</h3>
+<h4 id="exercicios-3-o-site-falso-com-cadeado">3. O site falso com cadeado</h4>
+<p><strong>Enunciado.</strong> Um site falso pode mostrar o cadeado do navegador? Como?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> É. O certificado prova que ele é dono <strong>daquele</strong> nome. Leia o nome.</p>
+</div></details>
+<h4 id="exercicios-4-o-resumo-na-mesma-pagina">4. O resumo na mesma página</h4>
+<p><strong>Enunciado.</strong> O arquivo e o SHA-256 dele estão na mesma página, que foi invadida. O resumo protege?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não. Quem trocou o arquivo trocou o resumo. Aí serve a <strong>assinatura</strong>, com uma chave que você já tinha.</p>
+</div></details>
+<h3 id="exercicios-cifra-selo-e-assinatura">Cifra, selo e assinatura</h3>
+<h4 id="exercicios-5-sem-selo">5. Sem selo</h4>
+<p><strong>Enunciado.</strong> A mensagem foi cifrada, mas sem selo. O que ainda pode dar errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Alguém muda bytes sem ler, e em certas cifras isso muda o texto de modo previsível.</p>
+</div></details>
+<h4 id="exercicios-6-assinar-e-pronto">6. Assinar e pronto</h4>
+<p><strong>Enunciado.</strong> Por que não assinar tudo e pronto, sem combinar segredo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Assinatura não esconde. E as contas de chave pública são lentas: usam-se no começo, e a cifra comum faz o resto.</p>
+</div></details>
+<h4 id="exercicios-7-o-nome-que-nao-confere">7. O nome que não confere</h4>
+<p><strong>Enunciado.</strong> O navegador diz que o nome não confere. O que pode ser?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Certificado de outro domínio, falta do <code>www</code> na lista ou alguém no meio. Não clique em &quot;continuar&quot;.</p>
+</div></details>
+<h4 id="exercicios-8-duas-vezes-igual">8. Duas vezes igual</h4>
+<p><strong>Enunciado.</strong> A mesma mensagem, cifrada duas vezes com a mesma chave, deve sair igual?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não. O número de uso único muda, e o resultado também. Se saísse igual, o curioso saberia que você repetiu.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-como-provar-que-o-site-e-seu">1. Como provar que o site é seu</h3>
+<p>A Let's Encrypt dá certificados sem ninguém olhar documentos. O programa do servidor pede um certificado, e a autoridade responde com um desafio: ponha este registro no DNS do domínio, ou este arquivo neste endereço do site.</p>
+<p>Só quem manda no domínio consegue. A autoridade confere a partir de vários pontos da rede, para um impostor num caminho só não a enganar. Repare no que ficou provado: quem controla o <strong>nome</strong>. Se a loja é honesta, ninguém perguntou.</p>
+<p><strong>Fonte:</strong> <a href="https://letsencrypt.org/how-it-works/" target="_blank" rel="noopener noreferrer">Let's Encrypt, como funciona<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-a-conferencia-desligada-so-para-testar">2. A conferência desligada &quot;só para testar&quot;</h3>
+<p><strong>Exemplo nosso.</strong> O programa não aceitava o certificado do servidor interno, e alguém desligou a conferência. Foi assim para a produção. A cifra continuou ligada, e qualquer um no meio serviria de servidor. O certo era ensinar ao programa qual autoridade da empresa aceitar.</p>
+<h3 id="usos-praticos-3-segunda-feira-site-fora-do-ar">3. Segunda-feira, site fora do ar</h3>
+<p><strong>Exemplo nosso.</strong> O certificado venceu no domingo. O servidor estava bem, e nenhum navegador entrava. Hoje a renovação é automática, e um aviso chega quando faltam 15 dias, caso ela falhe.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Redes de Computadores do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/redes-de-computadores/onde-termina-a-mensagem"><span>Anterior:</span> Onde termina a mensagem?</a>
+          <a class="passar__depois" href="/disciplinas/redes-de-computadores/a-conversa-por-tras-do-botao"><span>Próximo:</span> A conversa por trás do botão</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

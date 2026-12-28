@@ -1,0 +1,310 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contas, vazios e datas | Banco de Dados (IF) | learnTECH</title>
+    <meta name="description" content="O que o vazio faz com a contagem, a média e o total, e como não perder o último dia." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-if/contas-vazios-e-datas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Contas, vazios e datas | Banco de Dados (IF) | learnTECH" />
+    <meta property="og:description" content="O que o vazio faz com a contagem, a média e o total, e como não perder o último dia." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-if/contas-vazios-e-datas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/banco-de-dados-if">Banco de Dados (IF)</a></li>
+            <li><span aria-current="page">Contas, vazios e datas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Banco de Dados (IF): capítulo 3 de 4</p>
+        <h1>Contas, vazios e datas</h1>
+        <p class="faixa__resumo">O que o vazio faz com a contagem, a média e o total, e como não perder o último dia.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/contas-vazios-e-datas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-vazio-quer-dizer-nao-sei">A ideia central: vazio quer dizer &quot;não sei&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-jeitos-de-contar">Três jeitos de contar</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-media-pula-os-vazios">A média pula os vazios</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quanto-a-companhia-recebeu">Exemplo completo: quanto a companhia recebeu?</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-virgula-que-virou-coluna">A vírgula que virou coluna</a></li>
+                  <li class="guia-sumario__n3"><a href="#datas">Datas</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-o-que-falta">Contar o que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-feche-a-conta">1. Feche a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quem-viaja-por-conta-propria">2. Quem viaja por conta própria?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-vazio-e-zero">Vazio e zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-menor-passagem-de-cada-origem">3. A menor passagem de cada origem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-desconto-de-verdade">4. Desconto de verdade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-nota-media">5. Nota média</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-datas-e-ordem">Datas e ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-mes-de-marco">6. O mês de março</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-menores-de-idade">7. Menores de idade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ordem-estranha">8. Ordem estranha</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-nota-media-que-subiu-sozinha">1. A nota média que subiu sozinha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-fechamento-que-perde-o-ultimo-dia">2. O fechamento que perde o último dia</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-nao-tem-ou-nao-perguntei">3. &quot;Não tem&quot; ou &quot;não perguntei&quot;?</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Uma escola tem 240 alunos no cadastro. A lista de quem mora em Juiz de Fora traz 150. A de quem mora em outra cidade, feita com <code>cidade &lt;&gt; 'Juiz de Fora'</code>, traz 62. Onde foram parar os outros <strong>28</strong>? Aqui, você refaz o engano com uma tabela pequena de aeroportos.</p>
+<p><strong>Antes de começar:</strong> <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a>. O vazio do banco se chama <code>NULL</code>, e para achá-lo se escreve <code>IS NULL</code>. O <code>BETWEEN</code> inclui as duas pontas. O <code>GROUP BY</code> reúne as linhas de mesmo valor, para contar ou somar cada grupo. O banco é o do fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo 2</a>. Para mudar dados sem susto, veja <a href="/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado">Mudar e perguntar com cuidado</a>.</p>
+<h3 id="a-ideia-central-vazio-quer-dizer-nao-sei">A ideia central: vazio quer dizer &quot;não sei&quot;</h3>
+<p>Um aeroporto fora do Brasil não tem estado. Para o banco, a coluna está vazia, e &quot;não sei é diferente de MG?&quot; responde &quot;não sei&quot;. Só entra na lista o que é <strong>verdadeiro</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM aeroporto WHERE uf = 'MG';
+SELECT COUNT(*) FROM aeroporto WHERE uf &lt;&gt; 'MG';
+SELECT COUNT(*) FROM aeroporto WHERE uf &lt;&gt; 'MG' OR uf IS NULL;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2
+3
+5</samp></pre>
+<p>São 7 aeroportos, e 2 + 3 não dá 7. <strong>Faça sempre essa soma:</strong> os &quot;sim&quot;, os &quot;não&quot; e os vazios têm de fechar o total.</p>
+<h3 id="tres-jeitos-de-contar">Três jeitos de contar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*), COUNT(desconto), COUNT(DISTINCT desconto) FROM reserva;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>10 | 8 | 4</samp></pre>
+<ul>
+<li><code>COUNT(*)</code> conta linhas: 10 reservas.</li>
+<li><code>COUNT(desconto)</code> conta as preenchidas: em 2, ninguém informou o desconto.</li>
+<li><code>COUNT(DISTINCT desconto)</code> conta valores diferentes: 0, 10, 20 e 50.</li>
+</ul>
+<h3 id="a-media-pula-os-vazios">A média pula os vazios</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT AVG(desconto), SUM(desconto) * 1.0 / COUNT(*) FROM reserva;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>17.5 | 14</samp></pre>
+<p>17,5% é a média <strong>de quem tem desconto informado</strong>. 14% trata o vazio como zero. As duas contas são possíveis, e só o negócio sabe qual é a certa. Se vazio quer dizer &quot;sem desconto&quot;, a segunda. Se quer dizer &quot;esqueceram de anotar&quot;, a primeira.</p>
+<p>No banco da aula, 58 das 424 rotas estavam sem preço. A média era 781,48 ou 674,58, conforme a escolha.</p>
+<blockquote><p><code>COALESCE(desconto, 0)</code> troca o vazio por zero. É uma <strong>afirmação</strong>: &quot;vazio é zero&quot;. Só escreva se for verdade.</p></blockquote>
+<h3 id="exemplo-completo-quanto-a-companhia-recebeu">Exemplo completo: quanto a companhia recebeu?</h3>
+<p><strong>1. A conta por reserva.</strong> Preço menos o desconto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, t.preco, r.desconto, t.preco * (100 - r.desconto) / 100.0 AS valor
+FROM reserva r
+JOIN passageiro p ON p.id = r.passageiro
+JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora
+JOIN rota t ON t.id = v.rota
+ORDER BY r.dia, r.hora, p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ana Lima | 200 | 0 | 200
+Caio Lima | 200 | 50 | 100
+Eva Lima | 200 | 50 | 100
+Ana Lima | 220 | 0 | 220
+Beto Reis | 200 | NULL | NULL
+Ana Lima | 200 | 10 | 180
+Ana Lima | 3000 | 10 | 2700
+Beto Reis | 3000 | NULL | NULL
+Dora Luz | 800 | 0 | 800
+Beto Reis | NULL | 20 | NULL</samp></pre>
+<p>Três linhas sem valor: duas sem desconto informado e uma sem preço. Qualquer conta com um vazio dá vazio.</p>
+<p><strong>2. O total calado.</strong> <code>SUM</code> ignora essas três sem avisar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(t.preco * (100 - r.desconto) / 100.0) FROM reserva r
+JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora JOIN rota t ON t.id = v.rota;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4300</samp></pre>
+<p><strong>3. O total honesto.</strong> Aqui, a companhia confirmou que desconto vazio é zero. O preço que falta ninguém sabe. Então some e <strong>conte o que ficou de fora</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(t.preco * (100 - COALESCE(r.desconto, 0)) / 100.0) AS total, COUNT(*) - COUNT(t.preco) AS sem_preco FROM reserva r
+JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora JOIN rota t ON t.id = v.rota;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>7500 | 1</samp></pre>
+<p>R$ 7.500, mais uma passagem de preço desconhecido. São R$ 3.200 a mais que na versão calada.</p>
+<h3 id="a-virgula-que-virou-coluna">A vírgula que virou coluna</h3>
+<p>Para aumentar o preço em 25%, alguém escreve <code>preco * 1,25</code>, com a vírgula do português:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT id, preco * 1,25 FROM rota WHERE id = 1;
+SELECT id, preco * 1.25 FROM rota WHERE id = 1;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 200 | 25
+1 | 250</samp></pre>
+<p>Em SQL, a casa decimal é <strong>ponto</strong>. A vírgula separa colunas: a primeira consulta devolve o preço vezes 1 e, ao lado, o número 25. Sem erro nenhum.</p>
+<h3 id="datas">Datas</h3>
+<p><strong>Guarde no formato ano-mês-dia.</strong> <code>2026-03-01</code> funciona em qualquer país, e a ordem do texto é a ordem do tempo. <code>'05/ABR/97'</code>, com o mês em letras e o ano com dois algarismos, depende da configuração do banco e tem um problema extra: 97 é 1997 ou 2097?</p>
+<p><strong>O dia 2 inteiro.</strong> Se a coluna traz dia e hora, <code>BETWEEN</code> até <code>'2026-03-02'</code> para na meia-noite:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM voo WHERE dia || ' ' || hora BETWEEN '2026-03-01' AND '2026-03-02';
+SELECT COUNT(*) FROM voo WHERE dia || ' ' || hora &gt;= '2026-03-01' AND dia || ' ' || hora &lt; '2026-03-03';</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>3
+5</samp></pre>
+<p>O segundo jeito, <strong>do começo até antes do dia seguinte</strong>, serve com ou sem hora.</p>
+<p><strong>Somar tempo pode mudar o dia.</strong> O voo 50 sai às 23h30 e atrasa 380 minutos, que são 6h20:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT datetime(dia || ' ' || hora, '+380 minutes') FROM voo WHERE numero = 50;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2026-03-05 05:50:00</samp></pre>
+<p><strong>Idade não é ano menos ano.</strong> Quem nasceu em agosto ainda não fez aniversário em março:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome, 2026 - substr(nascimento, 1, 4) AS errada,
+  2026 - substr(nascimento, 1, 4) - ('03-01' &lt; substr(nascimento, 6)) AS em_1_de_marco
+FROM passageiro WHERE id IN (2, 5, 7) ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Beto Reis | 50 | 49
+Ana Lima | 25 | 25
+Fábio Nunes | 68 | 68</samp></pre>
+<p>A comparação <code>'03-01' &lt; mês e dia do nascimento</code> vale 1 quando o aniversário ainda não chegou, e desconta esse ano. <strong>Este comando é do SQLite</strong>, que guarda a data como texto e aceita subtrair uma comparação. Bancos com um tipo próprio para datas costumam recusá-lo, e têm funções prontas para a idade.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha uma coluna que aceita vazio. Conte total, preenchidos e vazios. Depois escreva, em uma frase, o que o vazio quer dizer.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo 2</a>.</p>
+<h3 id="exercicios-contar-o-que-falta">Contar o que falta</h3>
+<h4 id="exercicios-1-feche-a-conta">1. Feche a conta</h4>
+<p><strong>Enunciado.</strong> De 500 clientes, 45 são de Minas Gerais e 390 são de outros estados. Quantos têm o estado vazio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> São os que não entraram em nenhuma das duas listas: 500 − 45 − 390 = <strong>65</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-quem-viaja-por-conta-propria">2. Quem viaja por conta própria?</h4>
+<p><strong>Enunciado.</strong> Sem usar <code>WHERE</code>, conte os passageiros que não têm responsável e os que têm.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) - COUNT(responsavel), COUNT(responsavel) FROM passageiro;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>5 | 2</samp></pre>
+<p><code>COUNT(*)</code> conta as sete linhas, e <code>COUNT(responsavel)</code> pula os vazios. A diferença são os vazios: cinco.</p>
+</div></details>
+<h3 id="exercicios-vazio-e-zero">Vazio e zero</h3>
+<h4 id="exercicios-3-a-menor-passagem-de-cada-origem">3. A menor passagem de cada origem</h4>
+<p><strong>Enunciado.</strong> O que acontece com Lisboa, que não tem preço?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Ela aparece, vazia. <code>MIN</code> também pula os vazios, e não sobrou nenhum.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT origem, MIN(preco) FROM rota GROUP BY origem ORDER BY origem;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>CNF | 800
+GIG | 220
+JDF | 200
+LIS | NULL
+SDU | 300</samp></pre>
+</div></details>
+<h4 id="exercicios-4-desconto-de-verdade">4. Desconto de verdade</h4>
+<p><strong>Enunciado.</strong> Qual a diferença entre <code>WHERE desconto = 0</code> e <code>WHERE COALESCE(desconto, 0) = 0</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A segunda inclui quem não informou: 3 e 5.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(desconto = 0), SUM(COALESCE(desconto, 0) = 0) FROM reserva;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>3 | 5</samp></pre>
+</div></details>
+<h4 id="exercicios-5-nota-media">5. Nota média</h4>
+<p><strong>Enunciado.</strong> Notas 8, 6, vazio e 4. Qual é a média? E se o vazio for uma falta que vale zero?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> 18 ÷ 3 = <strong>6</strong>. Valendo zero, 18 ÷ 4 = <strong>4,5</strong>.</p>
+</div></details>
+<h3 id="exercicios-datas-e-ordem">Datas e ordem</h3>
+<h4 id="exercicios-6-o-mes-de-marco">6. O mês de março</h4>
+<p><strong>Enunciado.</strong> Escreva a condição para &quot;março de 2026&quot; que funcione com hora.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <code>quando &gt;= '2026-03-01' AND quando &lt; '2026-04-01'</code>. Não é preciso lembrar que março tem 31 dias.</p>
+</div></details>
+<h4 id="exercicios-7-menores-de-idade">7. Menores de idade</h4>
+<p><strong>Enunciado.</strong> Quem tinha menos de 18 anos em 1º de março de 2026?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não calcule a idade: nasceu <strong>depois</strong> de 1º de março de 2008.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome FROM passageiro WHERE nascimento &gt; '2008-03-01' ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Caio Lima
+Eva Lima</samp></pre>
+<p>Quem nasceu exatamente em 1º de março de 2008 fez 18 nesse dia, e fica de fora.</p>
+</div></details>
+<h4 id="exercicios-8-ordem-estranha">8. Ordem estranha</h4>
+<p><strong>Enunciado.</strong> Uma lista de valores formatados como texto saiu assim: 1000, 220, 300. O que houve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Texto ordena letra por letra, e &quot;1&quot; vem antes de &quot;2&quot;. Ordene pelo número e formate só para mostrar.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY x;
+SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY CAST(x AS INTEGER);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1000
+220
+300
+220
+300
+1000</samp></pre>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-nota-media-que-subiu-sozinha">1. A nota média que subiu sozinha</h3>
+<p>Um aplicativo pede uma nota de 0 a 10 no fim do atendimento. Em março, a média foi 8,1; em abril, 8,9. A equipe comemora. Mas, em abril, a pergunta virou opcional, e quase só quem gostou respondeu.</p>
+<p>O manual do SQLite diz com clareza: <code>avg()</code> é a média dos valores <strong>não vazios</strong>. A conta está certa, e a leitura é que falhou. Ao lado de toda média, mostre <code>COUNT(nota)</code> e <code>COUNT(*)</code>: &quot;8,9, com 120 respostas de 900 atendimentos&quot;.</p>
+<p><strong>Fonte:</strong> <a href="https://www.sqlite.org/lang_aggfunc.html" target="_blank" rel="noopener noreferrer">SQLite, funções de agregação, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-fechamento-que-perde-o-ultimo-dia">2. O fechamento que perde o último dia</h3>
+<p><strong>Exemplo nosso.</strong> O relatório de março usa <code>BETWEEN '2026-03-01' AND '2026-03-31'</code>, e a coluna guarda dia e hora. As vendas do dia 31 depois da meia-noite ficam de fora, e a diferença só aparece na conferência com o caixa.</p>
+<p>Escreva do começo do mês até <strong>antes</strong> do começo do outro: <code>&gt;= '2026-03-01' AND &lt; '2026-04-01'</code>. A mesma forma serve para o dia, a semana e o ano.</p>
+<h3 id="usos-praticos-3-nao-tem-ou-nao-perguntei">3. &quot;Não tem&quot; ou &quot;não perguntei&quot;?</h3>
+<p><strong>Exemplo nosso.</strong> Na ficha de uma excursão, o campo &quot;alergias&quot; está vazio em 12 das 40 fichas. A cozinha precisa saber: são 12 pessoas sem alergia, ou 12 que ninguém perguntou?</p>
+<p>O vazio não responde. Aqui vale ter dois campos: &quot;perguntamos?&quot;, com sim ou não, e &quot;quais alergias&quot;. Aí o vazio do segundo passa a ter um só sentido. A pergunta a fazer é sempre a mesma: o que acontece se eu entender errado?</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2016 e 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira"><span>Anterior:</span> Juntar pela chave inteira</a>
+          <a class="passar__depois" href="/disciplinas/banco-de-dados-if/o-mesmo-banco-em-tres-casas"><span>Próximo:</span> O mesmo banco em três casas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

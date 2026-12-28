@@ -1,0 +1,595 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dados, entrada e saída | Algoritmos | learnTECH</title>
+    <meta name="description" content="O que é um programa, como guardar valores em variáveis, fazer contas, ler do teclado e mostrar na tela." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/dados-entrada-e-saida" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Dados, entrada e saída | Algoritmos | learnTECH" />
+    <meta property="og:description" content="O que é um programa, como guardar valores em variáveis, fazer contas, ler do teclado e mostrar na tela." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/dados-entrada-e-saida" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos">Algoritmos</a></li>
+            <li><span aria-current="page">Dados, entrada e saída</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos: capítulo 1 de 7</p>
+        <h1>Dados, entrada e saída</h1>
+        <p class="faixa__resumo">O que é um programa, como guardar valores em variáveis, fazer contas, ler do teclado e mostrar na tela.</p>
+        <p class="faixa__meta"><span>16 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/dados-entrada-e-saida">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-e-um-algoritmo">O que é um algoritmo</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-primeiro-programa">O primeiro programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#variaveis">Variáveis</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-teste-de-mesa">O teste de mesa</a></li>
+                  <li class="guia-sumario__n3"><a href="#contas">Contas</a></li>
+                  <li class="guia-sumario__n3"><a href="#mostrar-na-tela">Mostrar na tela</a></li>
+                  <li class="guia-sumario__n3"><a href="#ler-do-teclado">Ler do teclado</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-qual-tipo">1. Qual tipo?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quais-nomes-valem">2. Quais nomes valem?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ache-os-tres-erros">3. Ache os três erros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-o-teste-de-mesa">Fazer o teste de mesa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-siga-as-linhas">4. Siga as linhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-trocar-tres-valores">5. Trocar três valores</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-contas">Fazer contas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quanto-da">6. Quanto dá?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-media-de-duas-notas">7. A média de duas notas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-notas-e-moedas">8. Notas e moedas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-ultimo-algarismo">9. O último algarismo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-e-mostrar">Ler e mostrar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-dividir-a-conta">10. Dividir a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-que-aparece-na-tela">11. O que aparece na tela?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-letra-que-sumiu">12. A letra que sumiu</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-antes-do-programa">Antes do programa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-onde-esta-cada-coisa">13. Onde está cada coisa?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-quem-nao-entende-a-receita">14. Quem não entende a receita</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-mudei-e-nada-mudou">15. Mudei e nada mudou</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-dinheiro-guardado-em-centavos">1. Dinheiro guardado em centavos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-android-poe-um-valor-inicial-sozinho">2. O Android põe um valor inicial sozinho</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-botao-do-excel-que-muda-os-valores">3. O botão do Excel que muda os valores</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Não é preciso saber programar.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um programa é uma lista de ordens, feitas uma por vez, de cima para baixo.</li>
+<li>Uma variável é uma caixa com nome, que guarda um valor por vez.</li>
+<li>O tipo da caixa decide o que cabe nela e como a conta é feita.</li>
+<li>O teste de mesa mostra o que há em cada caixa depois de cada linha.</li>
+</ul>
+<h3 id="o-que-e-um-algoritmo">O que é um algoritmo</h3>
+<p>Um <strong>algoritmo</strong> é uma sequência de passos que resolve um problema e sempre termina. Uma receita é quase isso. A diferença está na precisão: &quot;sal a gosto&quot; serve para uma pessoa, e não para um computador.</p>
+<p>Para saber se 3 lápis de R$ 2 cabem em R$ 10:</p>
+<ol>
+<li>Multiplique 3 por 2.</li>
+<li>Compare o resultado com 10.</li>
+<li>Se não passar de 10, responda &quot;cabe&quot;. Senão, responda &quot;não cabe&quot;.</li>
+</ol>
+<p>A ordem importa. Não dá para comparar antes de multiplicar.</p>
+<p>Um <strong>programa</strong> é um algoritmo escrito numa linguagem que o computador consegue usar. Aqui, a linguagem é <strong>C</strong>.</p>
+<h4 id="do-texto-ao-programa">Do texto ao programa</h4>
+<p>Você escreve um arquivo de texto, como <code>media.c</code>. O <strong>compilador</strong> lê esse texto e cria outro arquivo, que o computador executa.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Do texto ao programa: Tipo de erro, Exemplo, Quem avisa" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo de erro</th><th scope="col">Exemplo</th><th scope="col">Quem avisa</th></tr></thead>
+<tbody>
+<tr><td>de sintaxe: a escrita está errada</td><td>faltou um <code>;</code></td><td>o compilador, que não cria o programa</td></tr>
+<tr><td>de lógica: a ideia está errada</td><td>somou em vez de subtrair</td><td>ninguém: o programa roda e responde errado</td></tr>
+</tbody></table></div>
+<p>Um terceiro grupo fica no meio: o programa compila, mas usa algo que não deveria, como uma caixa sem valor. Às vezes o compilador avisa. <strong>Leia os avisos.</strong></p>
+<h4 id="tres-jeitos-de-escrever-um-algoritmo">Três jeitos de escrever um algoritmo</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três jeitos de escrever um algoritmo: Jeito, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td><strong>lista de passos</strong>, em português, como a dos lápis</td><td>pensar e explicar</td></tr>
+<tr><td><strong>pseudocódigo</strong>: português com a forma de um programa</td><td>acertar os detalhes antes de escolher a linguagem</td></tr>
+<tr><td><strong>fluxograma</strong>: caixas ligadas por setas</td><td>ver os caminhos</td></tr>
+</tbody></table></div>
+<p>O mesmo algoritmo, em pseudocódigo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>leia quantidade, preco
+total recebe quantidade vezes preco
+se total for menor ou igual a 10, escreva &quot;cabe&quot;
+senão, escreva &quot;não cabe&quot;</code></pre></div>
+<p>E em fluxograma:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>        ( começo )
+            |
+   leia quantidade, preco
+            |
+ total = quantidade x preco
+            |
+      &lt; total &lt;= 10? &gt;
+       /            \
+     sim            não
+      |              |
+   &quot;cabe&quot;       &quot;não cabe&quot;
+       \            /
+         (  fim  )</code></pre></div>
+<p>No desenho, a pergunta é o único lugar de onde saem <strong>duas</strong> setas.</p>
+<h4 id="o-computador-por-dentro">O computador por dentro</h4>
+<p>Todo programa usa as mesmas peças:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O computador por dentro: Peça, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td><strong>Processador</strong></td><td>faz as contas e as comparações, uma ordem pequena por vez, muito depressa</td></tr>
+<tr><td><strong>Memória</strong>, ou RAM</td><td>guarda o programa que está rodando e os valores dele. Apaga ao desligar</td></tr>
+<tr><td><strong>Armazenamento</strong></td><td>guarda os arquivos, num SSD ou num cartão. Não apaga ao desligar, e é bem mais lento</td></tr>
+<tr><td><strong>Entrada</strong></td><td>leva dados para dentro: teclado, microfone</td></tr>
+<tr><td><strong>Saída</strong></td><td>traz dados para fora: tela, caixa de som</td></tr>
+</tbody></table></div>
+<p>Teclado, tela, impressora e outros aparelhos ligados ao computador são os <strong>periféricos</strong>. A tela de toque é de entrada e de saída.</p>
+<p><strong>Do clique ao resultado:</strong> o programa está num arquivo, no armazenamento. Ao abrir, ele é copiado para a memória. O processador busca ali uma ordem, faz o que ela manda e passa para a próxima. É por isso que o programa roda de cima para baixo.</p>
+<p>As <strong>variáveis</strong> deste capítulo são pedaços da memória. Quando o programa termina, elas somem. Para guardar um valor de um dia para o outro, é preciso gravar num arquivo.</p>
+<h4 id="onde-escrever-e-como-rodar">Onde escrever e como rodar</h4>
+<p>O conjunto de ferramentas que se usa para programar é o <strong>ambiente</strong>. Ele tem, ao menos, um <strong>editor</strong> de texto e um <strong>compilador</strong>. Num <strong>ambiente integrado</strong>, ou IDE, os dois ficam na mesma janela, com um botão que compila e roda.</p>
+<p>Sem o botão, são dois comandos no terminal. Com o compilador <code>gcc</code>, no Linux ou no macOS:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>gcc -Wall media.c -o media
+./media</code></pre></div>
+<p>O primeiro lê <code>media.c</code> e cria o programa <code>media</code>. O <code>-Wall</code> pede os avisos. O segundo roda. <strong>Mudou o texto? Compile de novo:</strong> o programa antigo não muda sozinho.</p>
+<p>O processador não entende C. Ele só tem ordens muito simples, escritas em números, e cada família de processadores tem as suas. O compilador faz a tradução. Por isso, o mesmo <code>media.c</code> serve para vários computadores, mas o programa criado num pode não rodar em outro.</p>
+<h3 id="o-primeiro-programa">O primeiro programa</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;Ola, turma!\n&quot;);
+    return 0;
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: O primeiro programa: Parte, Para que serve" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Para que serve</th></tr></thead>
+<tbody>
+<tr><td><code>#include &lt;stdio.h&gt;</code></td><td>traz as ferramentas de ler o teclado e escrever na tela</td></tr>
+<tr><td><code>int main(void) { … }</code></td><td>onde o programa começa e termina</td></tr>
+<tr><td><code>printf(&quot;…&quot;);</code></td><td>escreve o texto na tela</td></tr>
+<tr><td><code>\n</code></td><td>pula para a linha de baixo</td></tr>
+<tr><td><code><span class="guia-inteiro">return 0;</span></code></td><td>termina e avisa que deu tudo certo</td></tr>
+</tbody></table></div>
+<p>Cada ordem termina com ponto e vírgula. As linhas dos próximos exemplos ficam <strong>dentro</strong> das chaves do <code>main</code>.</p>
+<p>Os textos dos programas estão sem acento, porque algumas telas do Windows trocam os acentos por outros símbolos.</p>
+<h3 id="variaveis">Variáveis</h3>
+<h4 id="criar-e-guardar">Criar e guardar</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>int idade = 20;</code></pre></div>
+<p>Esta linha faz duas coisas: cria uma caixa chamada <code>idade</code> e guarda 20 nela.</p>
+<p>O sinal <code>=</code> <strong>não</strong> quer dizer &quot;é igual&quot;. Leia &quot;recebe&quot;: <code>idade</code> recebe 20. O computador calcula o lado direito e depois guarda no nome da esquerda:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>idade = idade + 1;</code></pre></div>
+<p>Na matemática, isso seria impossível. Aqui, pega o 20, soma 1 e guarda 21 no lugar. <strong>O valor antigo some.</strong></p>
+<h4 id="o-nome">O nome</h4>
+<ul>
+<li>Usa letras, algarismos e <code>_</code>, e não começa com algarismo.</li>
+<li>Não tem espaço nem hífen. Evite acento: nem todo compilador aceita.</li>
+<li>Maiúscula e minúscula são diferentes: <code>nota</code> e <code>Nota</code> são duas caixas.</li>
+<li>Não pode ser uma palavra da linguagem, como <code>int</code> e <code>return</code>.</li>
+</ul>
+<p>Um bom nome diz o que há na caixa: <code>totalPago</code> ajuda mais que <code>x</code>.</p>
+<h4 id="o-tipo">O tipo</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: O tipo: Tipo, Guarda, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Guarda</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>número inteiro</td><td><code>42</code>, <code><span class="guia-inteiro">-7</span></code></td></tr>
+<tr><td><code>double</code></td><td>número com parte decimal</td><td><code>3.5</code>, <code>0.25</code></td></tr>
+<tr><td><code>char</code></td><td>um caractere só</td><td><code>'A'</code>, <code>'?'</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>A parte decimal vem depois de um <strong>ponto</strong>, e não de uma vírgula.</li>
+<li>O <code>char</code> usa aspas simples. <code>'5'</code> é um caractere, e <code>5</code> é um número.</li>
+<li>O <code>int</code> tem limite. Nos computadores comuns, vai até 2.147.483.647, pouco mais de 2 bilhões.</li>
+<li>O material da disciplina usa também o <code>float</code>, um <code>double</code> com menos precisão. Na dúvida, use <code>double</code>.</li>
+</ul>
+<h4 id="o-que-nunca-muda">O que nunca muda</h4>
+<p>Para um valor fixo, escreva <code>const</code> na frente:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const int DIAS_DA_SEMANA = 7;</code></pre></div>
+<p>O compilador recusa qualquer tentativa de trocar esse valor.</p>
+<h4 id="a-caixa-sem-valor">A caixa sem valor</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>int soma;</code></pre></div>
+<p>A caixa existe, mas ninguém guardou nada nela. O C não põe zero sozinho dentro do <code>main</code>. Usar o valor assim é erro, e o resultado pode ser qualquer um, até o certo. É isso que torna esse erro difícil de achar.</p>
+<p><strong>Regra:</strong> crie e guarde na mesma linha.</p>
+<h3 id="o-teste-de-mesa">O teste de mesa</h3>
+<p>É rodar o programa <strong>no papel</strong>. A tabela tem uma coluna para cada variável e uma linha para cada linha do programa que rodou.</p>
+<p>Trocar os valores de <code>a</code> e <code>b</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a = 3, b = 8;   // linha 1
+int guarda = a;     // linha 2
+a = b;              // linha 3
+b = guarda;         // linha 4</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: O teste de mesa: linha, a, b, guarda" tabindex="0"><table>
+<thead><tr><th scope="col">linha</th><th scope="col">a</th><th scope="col">b</th><th scope="col">guarda</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3</td><td>8</td><td>–</td></tr>
+<tr><td>2</td><td>3</td><td>8</td><td>3</td></tr>
+<tr><td>3</td><td>8</td><td>8</td><td>3</td></tr>
+<tr><td>4</td><td>8</td><td>3</td><td>3</td></tr>
+</tbody></table></div>
+<p>O traço quer dizer que a variável ainda não existe. Uma interrogação, na mesma tabela, diria que ela existe e está sem valor.</p>
+<p>O que vem depois de <code>//</code> é um <strong>comentário</strong>: serve para as pessoas, e o compilador pula.</p>
+<p>Sem a variável <code>guarda</code>, o 3 se perderia na hora em que <code>a</code> recebe 8. O teste de mesa mostra isso antes de o programa existir.</p>
+<h3 id="contas">Contas</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Contas: Sinal, Faz, Com 17 e 5" tabindex="0"><table>
+<thead><tr><th scope="col">Sinal</th><th scope="col">Faz</th><th scope="col">Com 17 e 5</th></tr></thead>
+<tbody>
+<tr><td><code>+</code> <code>-</code> <code>*</code></td><td>soma, subtrai, multiplica</td><td>22, 12, 85</td></tr>
+<tr><td><code>/</code></td><td>divide</td><td>3</td></tr>
+<tr><td><code>%</code></td><td>dá o resto da divisão</td><td>2</td></tr>
+</tbody></table></div>
+<p>Multiplicação, divisão e resto vêm antes de soma e subtração. Na dúvida, use parênteses.</p>
+<h4 id="a-divisao-tem-duas-caras">A divisão tem duas caras</h4>
+<ul>
+<li><strong>Dois inteiros:</strong> a parte decimal é jogada fora. <code>17 / 5</code> é 3.</li>
+<li><strong>Um lado com parte decimal:</strong> a conta é completa. <code>17 / 5.0</code> é 3.4.</li>
+</ul>
+<p>Guardar num <code>double</code> não resolve, porque a conta é feita <strong>antes</strong> de guardar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>double media = (7 + 8) / 2;     // guarda 7.0
+double certa = (7 + 8) / 2.0;   // guarda 7.5</code></pre></div>
+<p>O <code>%</code> só funciona entre inteiros. Junto com <code>/</code>, ele separa um valor em partes. Em 93 reais, <code>93 / 50</code> diz que cabe 1 nota de 50, e <code>93 % 50</code> diz que sobram 43.</p>
+<p>Dividir um inteiro por zero é erro: o programa costuma parar ali, e nada é garantido.</p>
+<h3 id="mostrar-na-tela">Mostrar na tela</h3>
+<p>O <code>printf</code> mostra o texto entre aspas. Onde houver um código com <code>%</code>, entra um valor da lista que vem depois:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>printf(&quot;Sala %d, media %.1f\n&quot;, sala, media);</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Mostrar na tela: Código, Para" tabindex="0"><table>
+<thead><tr><th scope="col">Código</th><th scope="col">Para</th></tr></thead>
+<tbody>
+<tr><td><code>%d</code></td><td><code>int</code></td></tr>
+<tr><td><code>%f</code></td><td><code>double</code>, com 6 casas</td></tr>
+<tr><td><code>%.2f</code></td><td><code>double</code>, com 2 casas</td></tr>
+<tr><td><code>%c</code></td><td><code>char</code></td></tr>
+<tr><td><code>%%</code></td><td>o próprio sinal de porcentagem</td></tr>
+</tbody></table></div>
+<p>Os valores entram <strong>na ordem</strong>, um para cada código. Trocar o tipo, como <code>%d</code> com um <code>double</code>, é erro, e o compilador costuma avisar.</p>
+<p><strong>Mostrar não muda o valor.</strong> Com 100 dividido por 3, a tela mostra <code>33.33</code>, mas a caixa continua com 33.333 e mais casas.</p>
+<h3 id="ler-do-teclado">Ler do teclado</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int idade = 0;
+printf(&quot;Sua idade: &quot;);
+scanf(&quot;%d&quot;, &amp;idade);</code></pre></div>
+<p>O programa espera a pessoa digitar e apertar Enter. O <code>&amp;</code> antes do nome diz <strong>onde guardar</strong>: o <code>scanf</code> precisa saber em que caixa pôr o valor, e não o que há nela. Esquecer o <code>&amp;</code> é um dos erros mais comuns, e o compilador costuma avisar.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ler do teclado: Código, Para" tabindex="0"><table>
+<thead><tr><th scope="col">Código</th><th scope="col">Para</th></tr></thead>
+<tbody>
+<tr><td><code>%d</code></td><td><code>int</code></td></tr>
+<tr><td><code>%lf</code></td><td><code>double</code></td></tr>
+<tr><td><code><span class="guia-inteiro">&quot; %c&quot;</span></code></td><td><code>char</code>, com um <strong>espaço</strong> antes do <code>%</code></td></tr>
+</tbody></table></div>
+<p>Repare: <code>double</code> usa <code>%lf</code> para ler e <code>%f</code> para mostrar.</p>
+<h4 id="por-que-o-espaco-no-c">Por que o espaço no <code>&quot; %c&quot;</code></h4>
+<p>O que a pessoa digita fica numa fila, <strong>com os Enters</strong>. O <code>%d</code> e o <code>%lf</code> pulam os espaços e os Enters que vierem antes do número. O <code>%c</code> não pula nada: ele pega o próximo caractere, que pode ser o Enter da resposta anterior. O espaço manda pular.</p>
+<h4 id="quando-a-pessoa-digita-outra-coisa">Quando a pessoa digita outra coisa</h4>
+<p>Se vier uma letra no lugar do número, o <code>scanf</code> não guarda nada, e a variável fica como estava. Por isso os programas daqui começam com um valor conhecido. Para descobrir e pedir de novo, é preciso decidir e repetir, que é assunto do capítulo 3.</p>
+<p>A <a href="/laboratorio/dados-entrada-e-saida">demonstração</a> mostra tudo isso linha a linha.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Depois de <code>int x = 4;</code> e <code>x = x * 2;</code>, quanto vale <code>x</code>?</li>
+<li>Quanto é <code>9 / 2</code>? E <code>9 % 2</code>? E <code>9 / 2.0</code>?</li>
+<li>Por que trocar dois valores pede uma terceira variável?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>8: pega o 4, multiplica por 2 e guarda no lugar.</li>
+<li>4, 1 e 4.5.</li>
+<li>Porque guardar apaga o valor antigo. A terceira variável fica com a cópia.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>troca.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>As linhas de código ficam dentro do <code>main</code>, como no primeiro programa do resumo.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-qual-tipo">1. Qual tipo?</h4>
+<p><strong>Enunciado.</strong> Escolha <code>int</code>, <code>double</code> ou <code>char</code> para: a) o número de alunos; b) o peso de uma mala; c) a letra de uma fila do cinema; d) um CEP.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> <code>int</code>: não há meio aluno.</li>
+<li><strong>b)</strong> <code>double</code>: 23.4 quilos.</li>
+<li><strong>c)</strong> <code>char</code>: uma letra só.</li>
+<li><strong>d)</strong> Nenhum dos três é bom. O CEP não entra em contas, e um <code>int</code> perderia o zero da frente: 01310100 viraria 1310100. Ele é um <strong>texto</strong>, assunto do capítulo 5.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-2-quais-nomes-valem">2. Quais nomes valem?</h4>
+<p><strong>Enunciado.</strong> <code>nota1</code>, <code>1nota</code>, <code>valor-total</code>, <code>valor_total</code>, <code>média</code>, <code>return</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong> Valem <code>nota1</code> e <code>valor_total</code>. Os outros:</p>
+<ul>
+<li><code>1nota</code> começa com algarismo;</li>
+<li><code>valor-total</code> seria lido como uma subtração;</li>
+<li><code>média</code> tem acento, que nem todo compilador aceita. Evite;</li>
+<li><code>return</code> já é uma palavra da linguagem.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-3-ache-os-tres-erros">3. Ache os três erros</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int main(void) {
+    int preco = 30
+    printf(&quot;Preco: %d\n, preco);
+    return 0;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>Falta <code>#include &lt;stdio.h&gt;</code> antes do <code>main</code>. Alguns compiladores só avisam.</li>
+<li>Falta <code>;</code> depois de <code>30</code>.</li>
+<li>Falta fechar as aspas depois do <code>\n</code>: <code>&quot;Preco: %d\n&quot;</code>.</li>
+</ol>
+<p>São erros que o compilador mostra. Às vezes ele aponta a linha de baixo, porque só ali percebe que algo faltou.</p>
+</div></details>
+<h3 id="exercicios-fazer-o-teste-de-mesa">Fazer o teste de mesa</h3>
+<h4 id="exercicios-4-siga-as-linhas">4. Siga as linhas</h4>
+<p><strong>Enunciado.</strong> Preencha a tabela.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int x = 5;        // 1
+int y = x + 2;    // 2
+x = y * 2;        // 3
+y = x - y;        // 4</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Siga as linhas: linha, x, y" tabindex="0"><table>
+<thead><tr><th scope="col">linha</th><th scope="col">x</th><th scope="col">y</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>5</td><td>–</td></tr>
+<tr><td>2</td><td>5</td><td>7</td></tr>
+<tr><td>3</td><td>14</td><td>7</td></tr>
+<tr><td>4</td><td>14</td><td>7</td></tr>
+</tbody></table></div>
+<p>Na linha 4, <code>14 - 7</code> dá 7. O <code>y</code> recebeu um valor novo, que por acaso é igual ao antigo.</p>
+<p><strong>Repare:</strong> quando <code>x</code> mudou, na linha 3, o <code>y</code> não mudou junto. Ele guarda um número, e não a conta.</p>
+</div></details>
+<h4 id="exercicios-5-trocar-tres-valores">5. Trocar três valores</h4>
+<p><strong>Enunciado.</strong> Com <code>a = 1</code>, <code>b = 2</code> e <code>c = 3</code>, faça <code>a</code> ficar com o valor de <code>b</code>, <code>b</code> com o de <code>c</code>, e <code>c</code> com o de <code>a</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Basta uma cópia, a do primeiro que será apagado:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int guarda = a;
+a = b;
+b = c;
+c = guarda;</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: 5. Trocar três valores: depois de, a, b, c, guarda" tabindex="0"><table>
+<thead><tr><th scope="col">depois de</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">guarda</th></tr></thead>
+<tbody>
+<tr><td><code>guarda = a</code></td><td>1</td><td>2</td><td>3</td><td>1</td></tr>
+<tr><td><code><span class="guia-inteiro">a = b</span></code></td><td>2</td><td>2</td><td>3</td><td>1</td></tr>
+<tr><td><code><span class="guia-inteiro">b = c</span></code></td><td>2</td><td>3</td><td>3</td><td>1</td></tr>
+<tr><td><code>c = guarda</code></td><td>2</td><td>3</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p>A solução está só aqui no texto. A troca de dois valores é o programa <code>troca.c</code>.</p>
+</div></details>
+<h3 id="exercicios-fazer-contas">Fazer contas</h3>
+<h4 id="exercicios-6-quanto-da">6. Quanto dá?</h4>
+<p><strong>Enunciado.</strong> <code>7 / 2</code>, <code>7 % 2</code>, <code>7 / 2.0</code>, <code>1 / 2 * 10</code>, <code>10 * 1 / 2</code>, <code>2 + 3 * 4</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Quanto dá?: Conta, Valor, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Conta</th><th scope="col">Valor</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">7 / 2</span></code></td><td>3</td><td>dois inteiros</td></tr>
+<tr><td><code><span class="guia-inteiro">7 % 2</span></code></td><td>1</td><td>7 − 3 × 2</td></tr>
+<tr><td><code><span class="guia-inteiro">7 / 2.0</span></code></td><td>3.5</td><td>um lado tem parte decimal</td></tr>
+<tr><td><code>1 / 2 * 10</code></td><td>0</td><td>da esquerda para a direita: <code><span class="guia-inteiro">1 / 2</span></code> já é 0</td></tr>
+<tr><td><code>10 * 1 / 2</code></td><td>5</td><td><code><span class="guia-inteiro">10 * 1</span></code> vem antes</td></tr>
+<tr><td><code><span class="guia-inteiro">2 + 3 * 4</span></code></td><td>14</td><td>a multiplicação vem antes</td></tr>
+</tbody></table></div>
+<p><strong>A lição:</strong> entre inteiros, multiplique antes de dividir.</p>
+</div></details>
+<h4 id="exercicios-7-a-media-de-duas-notas">7. A média de duas notas</h4>
+<p><strong>Enunciado.</strong> Leia duas notas inteiras e mostre a média com uma casa decimal.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><strong>Entrada:</strong> dois inteiros, <code>a</code> e <code>b</code>.</li>
+<li><strong>Conta:</strong> <code>(a + b) / 2.0</code>. Os parênteses fazem a soma antes. O <code>2.0</code> guarda a metade.</li>
+<li><strong>Saída:</strong> <code>%.1f</code>.</li>
+</ol>
+<p><strong>Resposta:</strong> programa <code>media.c</code>. Com 7 e 8, mostra 7.5.</p>
+</div></details>
+<h4 id="exercicios-8-notas-e-moedas">8. Notas e moedas</h4>
+<p><strong>Enunciado.</strong> Leia um valor inteiro em reais. Diga quantas notas de 50, de 20 e de 10 usar, e quantas moedas de 1 sobram. Comece pelas maiores.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Para cada nota, <code>/</code> diz quantas cabem, e <code>%</code> diz quanto falta separar. Com 388:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. Notas e moedas: Nota, Cabem, Sobra" tabindex="0"><table>
+<thead><tr><th scope="col">Nota</th><th scope="col">Cabem</th><th scope="col">Sobra</th></tr></thead>
+<tbody>
+<tr><td>50</td><td>388 / 50 = 7</td><td>388 % 50 = 38</td></tr>
+<tr><td>20</td><td>38 / 20 = 1</td><td>38 % 20 = 18</td></tr>
+<tr><td>10</td><td>18 / 10 = 1</td><td>18 % 10 = 8</td></tr>
+</tbody></table></div>
+<p><strong>Confira:</strong> 7 × 50 + 20 + 10 + 8 = 388.</p>
+<p><strong>Resposta:</strong> programa <code>cedulas.c</code>.</p>
+</div></details>
+<h4 id="exercicios-9-o-ultimo-algarismo">9. O último algarismo</h4>
+<p><strong>Enunciado.</strong> Com <code>int n = 5274;</code>, como obter o 4? E o 527?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Dividir por 10 separa o último algarismo:</p>
+<ul>
+<li><code>n % 10</code> é <strong>4</strong>, o que sobra;</li>
+<li><code>n / 10</code> é <strong>527</strong>, o que cabe.</li>
+</ul>
+<p>A solução está só aqui no texto.</p>
+</div></details>
+<h3 id="exercicios-ler-e-mostrar">Ler e mostrar</h3>
+<h4 id="exercicios-10-dividir-a-conta">10. Dividir a conta</h4>
+<p><strong>Enunciado.</strong> Leia o total e o número de pessoas e mostre quanto cada uma paga, com duas casas. Com 100 reais e 3 pessoas, o dinheiro fecha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O total tem centavos: <code>double</code>, lido com <code>%lf</code>. As pessoas são <code>int</code>. A divisão mistura os dois e sai completa.</p>
+<p>A tela mostra 33.33. Três vezes 33.33 é 99.99: <strong>falta 1 centavo</strong>. A conta do programa está certa. O problema é que não existe um terço de centavo.</p>
+<p><strong>Resposta:</strong> programa <code>conta.c</code>. Ele pressupõe ao menos uma pessoa.</p>
+</div></details>
+<h4 id="exercicios-11-o-que-aparece-na-tela">11. O que aparece na tela?</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a = 2, b = 9;
+printf(&quot;a\n&quot;);
+printf(&quot;%d e %d\n&quot;, b, a);
+printf(&quot;%d%%\n&quot;, a * b);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>a
+9 e 2
+18%</samp></pre>
+<ul>
+<li>Na primeira linha, <code>a</code> está entre aspas: é a letra, e não a variável.</li>
+<li>Na segunda, vale a ordem da lista: primeiro <code>b</code>, depois <code>a</code>.</li>
+<li>Na terceira, <code>%%</code> mostra um sinal de porcentagem.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-12-a-letra-que-sumiu">12. A letra que sumiu</h4>
+<p><strong>Enunciado.</strong> O programa lê uma quantidade e depois um tamanho, P, M ou G. A pessoa digita <code>2</code>, Enter, <code>M</code>, Enter. O tamanho sai errado. Por quê?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int quantos = 0;
+char tamanho = 'P';
+scanf(&quot;%d&quot;, &amp;quantos);
+scanf(&quot;%c&quot;, &amp;tamanho);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> A fila do teclado é: <code>2</code>, Enter, <code>M</code>, Enter.</p>
+<ol>
+<li>O <code>%d</code> lê o <code>2</code> e para no Enter.</li>
+<li>O <code>%c</code> pega o próximo caractere, que é o Enter.</li>
+<li>O <code>M</code> fica na fila, sem ninguém ler.</li>
+</ol>
+<p><strong>Resposta:</strong> pôr um espaço antes do código: <code>scanf(&quot; %c&quot;, &amp;tamanho);</code>. O espaço pula o Enter, e o <code>M</code> é lido.</p>
+</div></details>
+<h3 id="exercicios-antes-do-programa">Antes do programa</h3>
+<h4 id="exercicios-13-onde-esta-cada-coisa">13. Onde está cada coisa?</h4>
+<p><strong>Enunciado.</strong> Um programa de notas está instalado. Diga em que peça está cada item: a) o programa, com o computador desligado; b) a variável <code>media</code>, com o programa rodando; c) a conta <code>7 + 8</code>, no instante em que é feita; d) a nota que a pessoa acabou de digitar. Se a luz acabar, o que se perde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><strong>a)</strong> No armazenamento.</li>
+<li><strong>b)</strong> Na memória.</li>
+<li><strong>c)</strong> No processador.</li>
+<li><strong>d)</strong> Ela entra pelo teclado, que é um periférico de entrada, e vai para a memória.</li>
+</ul>
+<p>Sem luz, perde-se o que estava só na memória: b e d. O programa continua no armazenamento.</p>
+</div></details>
+<h4 id="exercicios-14-quem-nao-entende-a-receita">14. Quem não entende a receita</h4>
+<p><strong>Enunciado.</strong> Reescreva para um computador: &quot;Ferva a água e ponha o macarrão. Quando estiver bom, escorra.&quot; Aponte o que faltava.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Três coisas dependem de uma pessoa adivinhar: quanta água e quanto macarrão; como saber se a água ferveu; e o que é &quot;bom&quot;. Uma versão precisa:</p>
+<ol>
+<li>Ponha 1 litro de água na panela e ligue o fogo.</li>
+<li>Enquanto a temperatura for menor que 100 graus, espere.</li>
+<li>Ponha 100 gramas de macarrão.</li>
+<li>Espere 9 minutos.</li>
+<li>Desligue o fogo e escorra.</li>
+</ol>
+<p><strong>Repare no passo 2:</strong> ele se repete até algo acontecer. E se o fogo não acender? O passo nunca termina, e isto deixa de ser um algoritmo. O capítulo 3 volta a esse cuidado. Num lugar bem alto, a água ferve abaixo de 100 graus, e o problema seria o mesmo.</p>
+</div></details>
+<h4 id="exercicios-15-mudei-e-nada-mudou">15. Mudei e nada mudou</h4>
+<p><strong>Enunciado.</strong> Uma pessoa compilou <code>media.c</code>, rodou e viu um erro na conta. Ela corrigiu o texto, salvou, rodou <code>./media</code> e viu a <strong>mesma</strong> resposta errada. O que houve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resposta.</strong> Faltou compilar de novo. O <code>./media</code> é o programa criado antes da correção. O texto e o programa são dois arquivos: mudar um não muda o outro.</p>
+<p><strong>E se ela compilar, e o compilador mostrar um erro?</strong> O programa novo não é criado. O antigo pode continuar na pasta e responder como antes. Leia o que o compilador escreveu antes de rodar.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-dinheiro-guardado-em-centavos">1. Dinheiro guardado em centavos</h3>
+<p>O Stripe é um serviço que faz cobranças para lojas na internet. O programa da loja não manda &quot;10,99 dólares&quot;. Manda <strong>1099</strong>, em centavos.</p>
+<p>O valor vai na menor unidade da moeda, e assim não há parte decimal para arredondar. O iene japonês não tem centavos: 500 ienes vão como 500.</p>
+<p>É a ideia da cena &quot;Mostrar não muda o valor&quot;: três partes de 33.33 não somam 100. Com inteiros, <code>10000 / 3</code> é 3333, e <code>10000 % 3</code> diz que sobra 1 centavo. O programa pode decidir quem fica com ele.</p>
+<p>A ligação com <code>/</code> e <code>%</code> é deste capítulo, e não da página do Stripe.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.stripe.com/currencies" target="_blank" rel="noopener noreferrer">Stripe, moedas aceitas<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-android-poe-um-valor-inicial-sozinho">2. O Android põe um valor inicial sozinho</h3>
+<p>Usar uma variável de C ou C++ antes de guardar algo nela é um erro difícil de achar. O texto do Android 11 conta que ele pode vazar informação ou deixar alguém tomar o controle do programa.</p>
+<p>Por isso, a equipe ligou uma proteção: nos programas do sistema, as variáveis criadas dentro das funções já recebem um valor inicial. Mesmo se quem programou esquecer, a caixa não fica com restos.</p>
+<p>A proteção é do sistema deles. No seu programa, a regra continua: crie e guarde na mesma linha.</p>
+<p><strong>Fonte:</strong> <a href="https://android-developers.googleblog.com/2020/06/system-hardening-in-android-11.html" target="_blank" rel="noopener noreferrer">Android, reforço do sistema no Android 11<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-botao-do-excel-que-muda-os-valores">3. O botão do Excel que muda os valores</h3>
+<p>O Excel tem a opção &quot;Set precision as displayed&quot;, ou &quot;usar a precisão que aparece&quot;. Ela força cada número da planilha a ter só as casas que aparecem na tela.</p>
+<p>A página da Microsoft avisa: o efeito se acumula nas contas, e os dados ficam cada vez menos precisos com o tempo. A recomendação é só usar com a certeza de que as casas exibidas bastam.</p>
+<p>No nosso programa, é a diferença entre <code>printf(&quot;%.2f&quot;, cada)</code>, que só mostra, e guardar 33.33 em <code>cada</code>, que perde o resto para sempre.</p>
+<p><strong>Fonte:</strong> <a href="https://support.microsoft.com/en-us/office/set-rounding-precision-e5d707e3-07a8-4df2-810c-218c531eb06a" target="_blank" rel="noopener noreferrer">Microsoft, definir a precisão do arredondamento<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/algoritmos/funcoes"><span>Próximo:</span> Funções</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

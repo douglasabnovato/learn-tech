@@ -1,0 +1,404 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strings | Algoritmos | learnTECH</title>
+    <meta name="description" content="Como o C guarda um texto, por que ele termina com um sinal próprio e como comparar, copiar e juntar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/strings" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Strings | Algoritmos | learnTECH" />
+    <meta property="og:description" content="Como o C guarda um texto, por que ele termina com um sinal próprio e como comparar, copiar e juntar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/strings" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos">Algoritmos</a></li>
+            <li><span aria-current="page">Strings</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos: capítulo 5 de 7</p>
+        <h1>Strings</h1>
+        <p class="faixa__resumo">Como o C guarda um texto, por que ele termina com um sinal próprio e como comparar, copiar e juntar.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/strings">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-letra">Uma letra</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-texto">Um texto</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-funcoes-prontas">As funções prontas</a></li>
+                  <li class="guia-sumario__n3"><a href="#ler-um-texto">Ler um texto</a></li>
+                  <li class="guia-sumario__n3"><a href="#e-os-acentos">E os acentos?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quantas-caixas-quantas-letras">1. Quantas caixas, quantas letras?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-ache-os-quatro-erros">2. Ache os quatro erros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-letra-ou-numero">3. Letra ou número?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-percorrer">Percorrer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-teste-de-mesa">4. Teste de mesa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-palavra-que-quebra-o-laco">5. A palavra que quebra o laço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-senha">6. Senha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-trocar-o-ponto-pela-virgula">7. Trocar o ponto pela vírgula</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-comparar-e-juntar">Comparar e juntar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quem-vem-antes">8. Quem vem antes?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-conta-das-caixas">9. A conta das caixas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-na-ordem-errada">10. Na ordem errada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-letras-e-contas">Letras e contas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-segredo">11. O segredo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-formato-da-placa">12. O formato da placa</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-funcao-que-saiu-da-linguagem">1. A função que saiu da linguagem</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-tem-tamanho-2">2. &quot;😄&quot; tem tamanho 2</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-nome-das-pessoas-nao-cabe-na-sua-regra">3. O nome das pessoas não cabe na sua regra</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Este capítulo usa só o que os capítulos 1 a 4 ensinaram.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um texto, ou <strong>string</strong>, é um vetor de <code>char</code> que termina com <code>\0</code>.</li>
+<li>Reserve sempre uma caixa a mais, para o <code>\0</code>.</li>
+<li>Para comparar, copiar e juntar, use as funções de <code>string.h</code>, e não <code>==</code> e <code>=</code>.</li>
+<li>Para ler uma linha com espaços, use <code>fgets</code>. Nunca use <code>gets</code>.</li>
+</ul>
+<h3 id="uma-letra">Uma letra</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>char c = 'd';</code></pre></div>
+<p>Aspas simples, uma letra. Por dentro, o <code>char</code> guarda um <strong>número</strong>: cada letra tem o seu, numa tabela. O <code>printf</code> mostra a letra com <code>%c</code> e o número com <code>%d</code>.</p>
+<p>Não decore a tabela. Basta saber que, nos computadores de hoje, as letras de <code>a</code> a <code>z</code> vêm em ordem e juntas, assim como as de <code>A</code> a <code>Z</code>. Para os algarismos, a linguagem garante. Por isso funcionam:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Uma letra: Expressão, Resultado" tabindex="0"><table>
+<thead><tr><th scope="col">Expressão</th><th scope="col">Resultado</th></tr></thead>
+<tbody>
+<tr><td><code>c &gt;= 'a' &amp;&amp; c &lt;= 'z'</code></td><td>é uma letra minúscula?</td></tr>
+<tr><td><code><span class="guia-inteiro">c - 'a'</span></code></td><td>quantas letras depois do <code>a</code></td></tr>
+<tr><td><code><span class="guia-inteiro">'7' - '0'</span></code></td><td>o número 7</td></tr>
+</tbody></table></div>
+<p>O caractere <code>'7'</code> e o número 7 são diferentes. O primeiro é um desenho na tela.</p>
+<p><code>ctype.h</code> traz isso pronto: <code>isdigit</code>, <code>isalpha</code>, <code>toupper</code> e <code>tolower</code>. Elas não aceitam número negativo, e uma letra com acento pode ser guardada assim. Por isso, escreva <code>tolower((unsigned char) c)</code>: o tipo entre parênteses converte o valor.</p>
+<h3 id="um-texto">Um texto</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>char s[6] = &quot;sol&quot;;</code></pre></div>
+<p>Aspas duplas, um texto. As caixas ficam <code>s</code>, <code>o</code>, <code>l</code>, <code>\0</code>, <code>\0</code>, <code>\0</code>.</p>
+<p>O <code>\0</code> é <strong>um</strong> caractere só, e marca o fim. O vetor tem 6 caixas, e o texto tem 3 letras. É o <code>\0</code> que separa uma coisa da outra.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um texto: Forma, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td><code>char <span class="guia-inteiro">s[6]</span> = &quot;sol&quot;;</code></td><td>cabe, e sobra</td></tr>
+<tr><td><code>char <span class="guia-inteiro">s[]</span> = &quot;sol&quot;;</code></td><td>o compilador conta: 4 caixas</td></tr>
+<tr><td><code>char <span class="guia-inteiro">s[6]</span> = &quot;&quot;;</code></td><td>texto vazio</td></tr>
+<tr><td><code>char <span class="guia-inteiro">s[3]</span> = &quot;sol&quot;;</code></td><td>compila, mas fica <strong>sem o <code>\0</code></strong></td></tr>
+</tbody></table></div>
+<p>O <code>=</code> com aspas duplas só vale na criação. Depois, <code>s = &quot;lua&quot;;</code> não compila.</p>
+<p><code>'a'</code> é uma letra. <code>&quot;a&quot;</code> é um texto, com duas caixas: <code>a</code> e <code>\0</code>.</p>
+<h4 id="percorrer">Percorrer</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 0; s[i] != '\0'; i++) {
+    printf(&quot;%c\n&quot;, s[i]);
+}</code></pre></div>
+<p>A pergunta mudou. No capítulo 4, era &quot;a posição é menor que o tamanho?&quot;. Aqui, é &quot;já chegou ao fim?&quot;. Por isso, uma função que recebe um texto não precisa receber o tamanho para ler.</p>
+<h3 id="as-funcoes-prontas">As funções prontas</h3>
+<p>Ponha <code>#include &lt;string.h&gt;</code> no alto.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As funções prontas: Função, O que faz" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>strlen(s)</code></td><td>quantas letras, sem contar o <code>\0</code></td></tr>
+<tr><td><code>strcmp(a, b)</code></td><td><strong>0</strong> se são iguais</td></tr>
+<tr><td><code>strcpy(destino, origem)</code></td><td>copia, com o <code>\0</code></td></tr>
+<tr><td><code>strcat(destino, origem)</code></td><td>põe a origem no fim do destino</td></tr>
+</tbody></table></div>
+<p>O destino vem primeiro, como em <code>destino = origem</code>.</p>
+<h4 id="comparar">Comparar</h4>
+<p><code>if (a == b)</code> compila, mas pergunta se são <strong>o mesmo vetor</strong>, e não se têm as mesmas letras. O certo é <code>if (strcmp(a, b) == 0)</code>.</p>
+<p>Quando o resultado não é 0, o sinal diz a ordem: negativo, <code>a</code> vem antes; positivo, <code>b</code> vem antes. Vale a ordem da tabela de letras, e nela <strong>todas as maiúsculas vêm antes das minúsculas</strong>. &quot;Zebra&quot; vem antes de &quot;abelha&quot;.</p>
+<h4 id="caber">Caber</h4>
+<p><code>strcpy</code> e <code>strcat</code> não sabem o tamanho do destino. Se não couber, passam do fim do vetor, o erro do capítulo 4. Antes de juntar, faça a conta: letras do primeiro, mais letras do segundo, <strong>mais um</strong>.</p>
+<h3 id="ler-um-texto">Ler um texto</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ler um texto: Forma, Lê, Cuidado" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">Lê</th><th scope="col">Cuidado</th></tr></thead>
+<tbody>
+<tr><td><code>scanf(&quot;%5s&quot;, s)</code></td><td>uma palavra, até 5 letras</td><td>para no espaço</td></tr>
+<tr><td><code>fgets(s, 6, stdin)</code></td><td>uma linha, até 5 letras</td><td>o Enter vem junto</td></tr>
+<tr><td><code>gets(s)</code></td><td>uma linha, sem limite</td><td><strong>nunca use</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li>No <code>scanf</code>, o nome do vetor vai <strong>sem <code>&amp;</code></strong>. O número no <code>%5s</code> é uma letra a menos que o vetor. Sem ele, quem digita demais estraga a memória.</li>
+<li>No <code>fgets</code>, o número é o do vetor inteiro: ele mesmo guarda lugar para o <code>\0</code>. <code>stdin</code> é o teclado.</li>
+<li><code>gets</code> saiu da linguagem em 2011. Aparece em livros e aulas mais antigos.</li>
+</ul>
+<h4 id="tirar-o-enter">Tirar o Enter</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>int n = strlen(s);
+if (n &gt; 0 &amp;&amp; s[n - 1] == '\n') {
+    s[n - 1] = '\0';
+}</code></pre></div>
+<p>A pergunta <code>n &gt; 0</code> vem antes: num texto vazio, <code>n - 1</code> seria −1. E a segunda é necessária porque, se a linha for comprida, o Enter não chega a entrar.</p>
+<h4 id="um-numero-e-depois-um-texto">Um número e depois um texto</h4>
+<p>Depois de <code>scanf(&quot;%d&quot;, &amp;idade)</code>, o Enter continua na fila. O <code>fgets</code> seguinte lê esse Enter e devolve uma linha vazia. Leia o resto daquela linha antes de pedir o texto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char resto[80] = &quot;&quot;;
+scanf(&quot;%d&quot;, &amp;idade);
+fgets(resto, 80, stdin);</code></pre></div>
+<p>Há quem ponha um espaço depois do <code>%d</code>. O Enter some, mas o <code>scanf</code> fica esperando a pessoa digitar outra coisa, e o próximo pedido aparece atrasado.</p>
+<h3 id="e-os-acentos">E os acentos?</h3>
+<p>Um <code>char</code> ocupa um byte, e um byte não dá para todas as letras do mundo. Em muitos computadores, <code>é</code> ocupa <strong>duas</strong> caixas. Aí, <code>strlen(&quot;pé&quot;)</code> responde 3, e <code>toupper</code> não muda o <code>é</code>.</p>
+<p>Neste capítulo, os textos lidos não têm acento. Programas de verdade usam bibliotecas feitas para isso.</p>
+<p>A <a href="/laboratorio/strings">demonstração</a> mostra cada letra lida e mudada.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Quantas caixas, no mínimo, precisa ter um vetor para guardar &quot;programa&quot;?</li>
+<li>O que está errado em <code>if (strcmp(a, b))</code>, se a ideia é perguntar se são iguais?</li>
+<li>Por que <code>fgets(s, 10, stdin)</code> lê no máximo 9 letras?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>9: são 8 letras e o <code>\0</code>.</li>
+<li>Quando são iguais, o <code>strcmp</code> devolve 0, que é <strong>não</strong>. Falta o <code>== 0</code>.</li>
+<li>Porque a décima caixa é do <code>\0</code>.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>senha.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>As linhas soltas ficam dentro do <code>main</code>, com <code>stdio.h</code>, <code>string.h</code> e <code>ctype.h</code> no alto.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-quantas-caixas-quantas-letras">1. Quantas caixas, quantas letras?</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char s[10] = &quot;mar&quot;;
+printf(&quot;%d\n&quot;, (int) strlen(s));
+s[1] = '\0';
+printf(&quot;%d\n&quot;, (int) strlen(s));
+printf(&quot;%s\n&quot;, s);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>3
+1
+m</samp></pre>
+<p><strong>Resolução.</strong> O vetor tem sempre 10 caixas. O texto tem 3 letras no começo. Com o <code>\0</code> na posição 1, ele acaba ali, e o <code>r</code> continua na memória, sem ser visto.</p>
+<p>O <code>(int)</code> está ali porque <code>strlen</code> devolve um tipo próprio para tamanhos, e o <code>%d</code> pede um <code>int</code>. Guardar em <code>int n = strlen(s);</code> faz o mesmo.</p>
+</div></details>
+<h4 id="exercicios-2-ache-os-quatro-erros">2. Ache os quatro erros</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char s[4] = &quot;nuvem&quot;;
+char c = &quot;n&quot;;
+s = &quot;lua&quot;;
+scanf(&quot;%s&quot;, &amp;s);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>São 5 letras e o <code>\0</code> para 4 caixas.</li>
+<li><code>&quot;n&quot;</code> é um texto. Uma letra é <code>'n'</code>.</li>
+<li>Depois da criação, um texto não é trocado com <code>=</code>. O certo é <code>strcpy(s, &quot;lua&quot;);</code>.</li>
+<li>O vetor vai sem <code>&amp;</code>, e falta o limite: <code>scanf(&quot;%3s&quot;, s)</code>.</li>
+</ol>
+</div></details>
+<h4 id="exercicios-3-letra-ou-numero">3. Letra ou número?</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char c = '4';
+int n = c - '0';
+printf(&quot;%c %d %d\n&quot;, c, n, n + 1);
+c = c + 1;
+printf(&quot;%c\n&quot;, c);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>4 4 5
+5</samp></pre>
+<p><strong>Resolução.</strong> <code>c</code> é o desenho do 4. Tirar <code>'0'</code> dá o número 4. Somar 1 ao caractere leva ao desenho seguinte.</p>
+</div></details>
+<h3 id="exercicios-percorrer">Percorrer</h3>
+<h4 id="exercicios-4-teste-de-mesa">4. Teste de mesa</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char s[7] = &quot;cinema&quot;;
+for (int i = 0; s[i] != '\0'; i = i + 2) {
+    printf(&quot;%c&quot;, s[i]);
+}
+printf(&quot;\n&quot;);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>cnm</samp></pre>
+<p><strong>Resolução.</strong> As posições lidas são 0, 2 e 4. A próxima é a 6, que tem o <code>\0</code>, e o laço para.</p>
+</div></details>
+<h4 id="exercicios-5-a-palavra-que-quebra-o-laco">5. A palavra que quebra o laço</h4>
+<p><strong>Enunciado.</strong> No exercício 4, o que acontece com <code>char s[8] = &quot;abacate&quot;</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> São 7 letras, e o <code>\0</code> está na posição 7. O laço olha 0, 2, 4, 6 e depois 8: <strong>pula o <code>\0</code></strong> e sai do vetor.</p>
+<p><strong>Resposta:</strong> ele passa do fim. Quem anda de 2 em 2 precisa de outra pergunta, como <code>i &lt; n</code>, com <code>int n = strlen(s);</code> antes do laço.</p>
+</div></details>
+<h4 id="exercicios-6-senha">6. Senha</h4>
+<p><strong>Enunciado.</strong> Aceite uma senha só se ela tiver 8 letras ou mais e pelo menos um algarismo. Quando é possível parar de olhar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> No primeiro algarismo já se sabe que tem. O &quot;não tem&quot; só vale depois do <code>\0</code>. É a busca do capítulo 4: o <code>return 1</code> fica dentro do laço, e o <code>return 0</code>, depois dele.</p>
+<p><strong>Resposta:</strong> programa <code>senha.c</code>. Use senhas inventadas: ela aparece na tela enquanto é digitada.</p>
+</div></details>
+<h4 id="exercicios-7-trocar-o-ponto-pela-virgula">7. Trocar o ponto pela vírgula</h4>
+<p><strong>Enunciado.</strong> Mude <code>&quot;19.90&quot;</code> para <code>&quot;19,90&quot;</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char preco[8] = &quot;19.90&quot;;
+for (int i = 0; preco[i] != '\0'; i++) {
+    if (preco[i] == '.') {
+        preco[i] = ',';
+    }
+}
+printf(&quot;%s\n&quot;, preco);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>19,90</samp></pre>
+<p><strong>Resolução.</strong> Trocar uma letra por outra não muda o tamanho, e o <code>\0</code> fica no lugar.</p>
+</div></details>
+<h3 id="exercicios-comparar-e-juntar">Comparar e juntar</h3>
+<h4 id="exercicios-8-quem-vem-antes">8. Quem vem antes?</h4>
+<p><strong>Enunciado.</strong> Diga se o resultado de cada <code>strcmp</code> é zero, negativo ou positivo:</p>
+<ol>
+<li><code>strcmp(&quot;casa&quot;, &quot;casa&quot;)</code></li>
+<li><code>strcmp(&quot;bola&quot;, &quot;casa&quot;)</code></li>
+<li><code>strcmp(&quot;sol&quot;, &quot;solar&quot;)</code></li>
+<li><code>strcmp(&quot;Zebra&quot;, &quot;abelha&quot;)</code></li>
+</ol>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> No 3, as três primeiras letras são iguais. Depois, &quot;sol&quot; tem o <code>\0</code>, que é o menor de todos. No 4, as maiúsculas vêm antes na tabela.</p>
+<p><strong>Resposta:</strong> zero, negativo, negativo, negativo. Programa <code>ordem.c</code>.</p>
+</div></details>
+<h4 id="exercicios-9-a-conta-das-caixas">9. A conta das caixas</h4>
+<p><strong>Enunciado.</strong> O nome e o sobrenome têm até 20 letras cada. Que tamanho precisa ter o vetor para <code>nome.sobrenome</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> 20 do nome, 1 do ponto, 20 do sobrenome e 1 do <code>\0</code>.</p>
+<p><strong>Resposta:</strong> 42. Programa <code>usuario.c</code>.</p>
+</div></details>
+<h4 id="exercicios-10-na-ordem-errada">10. Na ordem errada</h4>
+<p><strong>Enunciado.</strong> A ideia era escrever &quot;guarda-chuva&quot;. O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char s[20] = &quot;&quot;;
+strcat(s, &quot;chuva&quot;);
+strcpy(s, &quot;guarda-&quot;);
+printf(&quot;%s\n&quot;, s);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>guarda-</samp></pre>
+<p><strong>Resolução.</strong> O <code>strcpy</code> começa sempre da posição 0, e apagou o que havia. Copie primeiro e junte depois.</p>
+</div></details>
+<h3 id="exercicios-letras-e-contas">Letras e contas</h3>
+<h4 id="exercicios-11-o-segredo">11. O segredo</h4>
+<p><strong>Enunciado.</strong> Ande 3 letras para a frente em cada letra minúscula. Depois do <code>z</code>, volte para o <code>a</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> São três passos: tire <code>'a'</code>, para ter um número de 0 a 25; some 3 e use <code>% 26</code>, para dar a volta; some <code>'a'</code>, para voltar a ser letra. Com <code>y</code>: 24 + 3 = 27, 27 % 26 = 1, que é o <code>b</code>.</p>
+<p>Para desfazer, ande 23: 3 + 23 = 26, a volta completa.</p>
+<p><strong>Resposta:</strong> programa <code>segredo.c</code>. É um jogo antigo, e não protege nada: são só 25 tentativas.</p>
+</div></details>
+<h4 id="exercicios-12-o-formato-da-placa">12. O formato da placa</h4>
+<p><strong>Enunciado.</strong> As placas novas de carro, no Brasil, têm três letras, um número, uma letra e dois números. Confira o formato sem escrever sete <code>if</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Guarde o formato num texto, <code>&quot;LLLNLNN&quot;</code>, e percorra os dois juntos, com o mesmo <code>i</code>. Confira antes se os tamanhos são iguais.</p>
+<p><strong>Resposta:</strong> programa <code>placa.c</code>. Ele confere só o formato, e não se a placa existe.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-a-funcao-que-saiu-da-linguagem">1. A função que saiu da linguagem</h3>
+<p><code>gets</code> lê uma linha e não pergunta o tamanho do vetor. Não há como usá-la com segurança: quem digita é que decide quantas letras chegam, e as que não cabem são gravadas depois do fim.</p>
+<p>O manual do Linux é direto: nunca use essa função. Conta que ela já serviu para quebrar a segurança de computadores, e manda usar <code>fgets</code>. A linguagem C a retirou no padrão de 2011.</p>
+<p>É a diferença entre <code>gets(s)</code> e <code>fgets(s, 7, stdin)</code>: um número.</p>
+<p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man3/gets.3.html" target="_blank" rel="noopener noreferrer">manual do Linux, gets(3)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-tem-tamanho-2">2. &quot;😄&quot; tem tamanho 2</h3>
+<p>No JavaScript, <code>&quot;😄&quot;.length</code> responde 2. O <code>length</code> conta as unidades que guardam o texto, e não o que a pessoa vê. Contando por caracteres, o resultado é 1.</p>
+<p>É a mesma surpresa do <code>strlen(&quot;pé&quot;)</code>. Antes de limitar um campo a 20 &quot;letras&quot;, pergunte: letras na tela ou caixas na memória?</p>
+<p>A comparação com o C é nossa.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length" target="_blank" rel="noopener noreferrer">MDN, String: length<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-nome-das-pessoas-nao-cabe-na-sua-regra">3. O nome das pessoas não cabe na sua regra</h3>
+<p>O W3C, que cuida dos padrões da web, tem um guia sobre nomes. Entre os conselhos:</p>
+<ul>
+<li>fazer campos compridos o bastante;</li>
+<li>aceitar hífen e apóstrofo;</li>
+<li>perguntar se é mesmo preciso separar nome e sobrenome.</li>
+</ul>
+<p>O programa <code>usuario.c</code> faz o contrário: pede um nome e um sobrenome, sem acento, com até 20 letras cada. Serve para treinar <code>strcat</code>. Num cadastro de verdade, deixaria gente de fora.</p>
+<p><strong>Fonte:</strong> <a href="https://www.w3.org/International/questions/qa-personal-names" target="_blank" rel="noopener noreferrer">W3C, Personal names around the world<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos/vetores"><span>Anterior:</span> Vetores</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos/matrizes"><span>Próximo:</span> Matrizes</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

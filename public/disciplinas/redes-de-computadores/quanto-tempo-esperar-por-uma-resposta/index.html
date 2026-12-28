@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quanto tempo esperar por uma resposta | Redes de Computadores | learnTECH</title>
+    <meta name="description" content="Como o TCP decide a hora de desistir e mandar de novo, e como pôr tempo máximo nos seus programas." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/redes-de-computadores/quanto-tempo-esperar-por-uma-resposta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quanto tempo esperar por uma resposta | Redes de Computadores | learnTECH" />
+    <meta property="og:description" content="Como o TCP decide a hora de desistir e mandar de novo, e como pôr tempo máximo nos seus programas." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/redes-de-computadores/quanto-tempo-esperar-por-uma-resposta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/redes-de-computadores">Redes de Computadores</a></li>
+            <li><span aria-current="page">Quanto tempo esperar por uma resposta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Redes de Computadores: capítulo 1 de 9</p>
+        <h1>Quanto tempo esperar por uma resposta</h1>
+        <p class="faixa__resumo">Como o TCP decide a hora de desistir e mandar de novo, e como pôr tempo máximo nos seus programas.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quanto-tempo-esperar-por-uma-resposta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-media-nao-basta">A ideia central: a média não basta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-cinco-medidas">Exemplo completo: cinco medidas</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-que-e-feito-esse-tempo">De que é feito esse tempo</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-o-relogio-toca">Quando o relógio toca</a></li>
+                  <li class="guia-sumario__n3"><a href="#duas-maneiras-de-estimar">Duas maneiras de estimar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-tempo-maximo-no-seu-programa">Passo a passo: tempo máximo no seu programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-a-conta">Fazer a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-primeira-medida">1. A primeira medida</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-segunda-medida">2. A segunda medida</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-tres-toques-seguidos">3. Três toques seguidos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repetir-sem-piorar">Repetir sem piorar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-tempo-sorteado">4. O tempo sorteado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-que-pode-repetir">5. O que pode repetir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-limite">Escolher o limite</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dois-segundos-por-ser-redondo">6. Dois segundos, por ser redondo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quarenta-e-cinco-milissegundos">7. Quarenta e cinco milissegundos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-cinco-milissegundos-depois">8. Cinco milissegundos depois</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-relogio-que-contava-a-coisa-errada">1. O relógio que contava a coisa errada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-pagamento-em-dobro">2. O pagamento em dobro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-servico-que-nao-levanta">3. O serviço que não levanta</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Você mandou uma mensagem e nada voltou. Ela se perdeu, ou a resposta está a caminho? Quem desiste cedo manda tudo duas vezes. Quem espera demais fica parado. O TCP resolve isso milhares de vezes por segundo, com uma conta que cabe em três linhas.</p>
+<p><strong>Antes de começar:</strong> o que é um pacote, em <a href="/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote">O caminho de um pacote</a>.</p>
+<h3 id="a-ideia-central-a-media-nao-basta">A ideia central: a média não basta</h3>
+<p>A internet <strong>perde pacotes</strong>, e não avisa. Quem envia liga um relógio. Se a confirmação não chega a tempo, manda de novo.</p>
+<p>O tempo de ida e volta (<strong>RTT</strong>) muda o tempo todo. A conta guarda duas coisas:</p>
+<ul>
+<li>a <strong>média</strong>, em que cada medida nova pesa um oitavo;</li>
+<li>o <strong>desvio</strong>: quanto as medidas costumam fugir da média. A nova pesa um quarto.</li>
+</ul>
+<blockquote><p>espera = média + 4 × desvio</p></blockquote>
+<p>Rede estável, espera curta. Rede nervosa, espera folgada. É a <a href="https://www.rfc-editor.org/rfc/rfc6298.html" target="_blank" rel="noopener noreferrer">RFC 6298<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="exemplo-completo-cinco-medidas">Exemplo completo: cinco medidas</h3>
+<p>Na primeira, a média é a própria medida, e o desvio é metade dela.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: cinco medidas: Medida (ms), Média, Desvio, Espera" tabindex="0"><table>
+<thead><tr><th scope="col">Medida (ms)</th><th scope="col">Média</th><th scope="col">Desvio</th><th scope="col">Espera</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>100,0</td><td>50,0</td><td>300,0</td></tr>
+<tr><td>120</td><td>102,5</td><td>42,5</td><td>272,5</td></tr>
+<tr><td>80</td><td>99,7</td><td>37,5</td><td>249,7</td></tr>
+<tr><td>300</td><td>124,7</td><td>78,2</td><td>437,5</td></tr>
+<tr><td>110</td><td>122,9</td><td>62,3</td><td>372,2</td></tr>
+</tbody></table></div>
+<p>Confira a segunda linha: desvio = 0,75 × 50 + 0,25 × 20 = 42,5. Média = 0,875 × 100 + 0,125 × 120 = 102,5.</p>
+<p>Agora a quarta. Quando aquele pacote saiu, a conta dava 249,7, e a resposta levou <strong>300</strong>. Se a espera fosse essa, o relógio tocaria à toa, e o pacote seria repetido sem necessidade.</p>
+<p>É por isso que a norma pede um <strong>mínimo de 1 segundo</strong>. Com ele, o relógio não tocou, o pacote não foi repetido, e a medida de 300 entra na conta: a espera calculada sobe para 437,5. Sistemas de hoje costumam usar um mínimo menor, por conta própria.</p>
+<h3 id="de-que-e-feito-esse-tempo">De que é feito esse tempo</h3>
+<p>A rede tem uma <strong>borda</strong>, onde estão os celulares e os servidores, e um <strong>núcleo</strong>, de roteadores ligados entre si. A cada parada, o pacote gasta tempo de quatro jeitos. As distâncias e velocidades são inventadas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: De que é feito esse tempo: Atraso, O que é, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Atraso</th><th scope="col">O que é</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>processamento</td><td>o roteador lê e decide</td><td>quase nada</td></tr>
+<tr><td><strong>fila</strong></td><td>esperar a vez de sair</td><td>de zero a muito</td></tr>
+<tr><td>transmissão</td><td>pôr todos os bits no fio</td><td>12.000 bits a 10 milhões por segundo: 1,2 ms</td></tr>
+<tr><td>propagação</td><td>o sinal viajar</td><td>2.000 km a 200 mil km por segundo: 10 ms</td></tr>
+</tbody></table></div>
+<p>Internet mais rápida diminui a <strong>transmissão</strong>. A propagação continua: ninguém encurta a distância. E o que varia de uma medida para outra é quase sempre a <strong>fila</strong>. É ela que o desvio está medindo.</p>
+<h3 id="quando-o-relogio-toca">Quando o relógio toca</h3>
+<ol>
+<li>Mande de novo.</li>
+<li><strong>Dobre</strong> a espera: de 372 para 744, e depois para 1.489. Com o mínimo da norma, de 1 segundo para 2, e depois para 4. Se a rede está cheia, insistir piora.</li>
+<li>Não use a medida de um pacote repetido. Quando a resposta chega, não dá para saber a qual dos dois envios ela responde. É a regra de <strong>Karn</strong>.</li>
+</ol>
+<p>A <a href="/laboratorio/quanto-tempo-esperar-por-uma-resposta">demonstração</a> mostra a espera subir e descer conforme as respostas chegam.</p>
+<h3 id="duas-maneiras-de-estimar">Duas maneiras de estimar</h3>
+<p>Uma regra mais simples seria &quot;espere o dobro da média&quot;. Compare depois de vinte medidas de 100:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Duas maneiras de estimar: Espera, Uma medida de 300 depois" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Espera</th><th scope="col">Uma medida de 300 depois</th></tr></thead>
+<tbody>
+<tr><th scope="row">dobro da média</th><td>200</td><td>250</td></tr>
+<tr><th scope="row">média e desvio</th><td><strong>101</strong></td><td><strong>325,6</strong></td></tr>
+</tbody></table></div>
+<p>Na calma, a segunda percebe a perda na metade do tempo. No susto, reage mais. Só que 101 é apertado demais: qualquer atraso a dispara. Lá está, de novo, o motivo do mínimo.</p>
+<h3 id="passo-a-passo-tempo-maximo-no-seu-programa">Passo a passo: tempo máximo no seu programa</h3>
+<ol>
+<li>Todo pedido pela rede tem tempo máximo. Sem exceção.</li>
+<li>Meça o normal: a mediana e o que 99 em 100 pedidos não passam.</li>
+<li>Ponha o limite acima desse segundo número, com folga.</li>
+<li>Repita poucas vezes, dobrando a espera e somando um tempo <strong>sorteado</strong>.</li>
+<li>Só repita o que pode ser feito duas vezes sem estrago.</li>
+<li>Se quem chama você espera 5 segundos, a soma das suas tentativas tem de caber em 5.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Procure no seu projeto uma chamada pela rede sem tempo máximo. Ponha um.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Tenha à mão a conta do capítulo: espera = média + 4 × desvio.</p>
+<h3 id="exercicios-fazer-a-conta">Fazer a conta</h3>
+<h4 id="exercicios-1-a-primeira-medida">1. A primeira medida</h4>
+<p><strong>Enunciado.</strong> A primeira medida é 200 ms. Qual é a espera, sem o mínimo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O desvio é metade da medida: 200 + 4 × 100 = <strong>600</strong> ms.</p>
+</div></details>
+<h4 id="exercicios-2-a-segunda-medida">2. A segunda medida</h4>
+<p><strong>Enunciado.</strong> A medida seguinte também é 200 ms. Para quanto vai a espera?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Desvio 75, média 200: <strong>500</strong> ms.</p>
+</div></details>
+<h4 id="exercicios-3-tres-toques-seguidos">3. Três toques seguidos</h4>
+<p><strong>Enunciado.</strong> A espera é 300, e o relógio toca três vezes seguidas. Quanto se esperou ao todo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 300 + 600 + 1.200 = <strong>2.100</strong> ms.</p>
+</div></details>
+<h3 id="exercicios-repetir-sem-piorar">Repetir sem piorar</h3>
+<h4 id="exercicios-4-o-tempo-sorteado">4. O tempo sorteado</h4>
+<p><strong>Enunciado.</strong> Por que somar um tempo sorteado à espera antes de repetir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Mil clientes que caíram juntos voltariam juntos, a cada dobra. O sorteio os espalha.</p>
+</div></details>
+<h4 id="exercicios-5-o-que-pode-repetir">5. O que pode repetir</h4>
+<p><strong>Enunciado.</strong> Pode repetir sem medo? Ler um cadastro; somar 10 ao saldo; gravar &quot;saldo = 50&quot;.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Ler e gravar um valor fixo, sim. Somar, não: repetido, soma 20.</p>
+</div></details>
+<h3 id="exercicios-escolher-o-limite">Escolher o limite</h3>
+<h4 id="exercicios-6-dois-segundos-por-ser-redondo">6. Dois segundos, por ser redondo</h4>
+<p><strong>Enunciado.</strong> O limite foi posto em 2 segundos porque &quot;é um número redondo&quot;. O normal é 40 ms. Qual é o problema?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada falha segura a pessoa, e uma conexão, por cinquenta vezes o normal. Meça e aproxime.</p>
+</div></details>
+<h4 id="exercicios-7-quarenta-e-cinco-milissegundos">7. Quarenta e cinco milissegundos</h4>
+<p><strong>Enunciado.</strong> E se o limite, no mesmo sistema, for posto em 45 ms?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Qualquer variação vira repetição, e a repetição aumenta a carga. Olhe os 99 em 100.</p>
+</div></details>
+<h4 id="exercicios-8-cinco-milissegundos-depois">8. Cinco milissegundos depois</h4>
+<p><strong>Enunciado.</strong> Um pacote foi repetido, e a confirmação chega 5 ms depois. O RTT é 5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Provavelmente não: ela é do primeiro envio. Por isso essa medida não entra na conta.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-relogio-que-contava-a-coisa-errada">1. O relógio que contava a coisa errada</h3>
+<p>Um engenheiro da Amazon conta como a equipe dele escolhe o tempo máximo: mede quanto o serviço demora e decide quantos avisos falsos aceita, por exemplo 1 em cada 1.000. O limite fica no tempo que só esse 1 passa.</p>
+<p>Numa vez, o limite de 20 ms falhava logo depois de cada publicação. O relógio contava também o tempo de abrir a conexão segura. A saída foi abrir as conexões antes de receber pedidos.</p>
+<p>Outro número do texto: cinco camadas, cada uma com três tentativas, chegam a multiplicar por <strong>243</strong> a carga de um banco que já está mal.</p>
+<p><strong>Fonte:</strong> <a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" target="_blank" rel="noopener noreferrer">AWS, tempo máximo, repetição e espera sorteada<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-pagamento-em-dobro">2. O pagamento em dobro</h3>
+<p><strong>Exemplo nosso.</strong> O pedido passou, a resposta se perdeu, e o aplicativo mandou de novo. A cliente pagou duas vezes. Agora cada compra leva um número único, e o servidor que já viu aquele número devolve a resposta antiga.</p>
+<h3 id="usos-praticos-3-o-servico-que-nao-levanta">3. O serviço que não levanta</h3>
+<p><strong>Exemplo nosso.</strong> Um serviço fica lento. Todos os programas repetem ao mesmo tempo, e ele cai de vez. Cada volta recebe a mesma pancada. O conserto foi dobrar a espera e sortear um pouco, para os pedidos chegarem espalhados.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Redes de Computadores do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/redes-de-computadores/nao-espere-na-porta"><span>Próximo:</span> Não espere na porta</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

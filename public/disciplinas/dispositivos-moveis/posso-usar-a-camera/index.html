@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Posso usar a câmera? | Programação para Dispositivos Móveis em Android | learnTECH</title>
+    <meta name="description" content="Permissões, posição, foto e avisos: a pergunta tem hora." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/posso-usar-a-camera" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Posso usar a câmera? | Programação para Dispositivos Móveis em Android | learnTECH" />
+    <meta property="og:description" content="Permissões, posição, foto e avisos: a pergunta tem hora." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/dispositivos-moveis/posso-usar-a-camera" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/dispositivos-moveis">Programação para Dispositivos Móveis em Android</a></li>
+            <li><span aria-current="page">Posso usar a câmera?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação para Dispositivos Móveis em Android: capítulo 7 de 10</p>
+        <h1>Posso usar a câmera?</h1>
+        <p class="faixa__resumo">Permissões, posição, foto e avisos: a pergunta tem hora.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/posso-usar-a-camera">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-pergunta-tem-hora">A ideia central: a pergunta tem hora</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-que-fazer-com-cada-resposta">Exemplo completo: o que fazer com cada resposta</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-posicao-perto-nao-e-em-cima">A posição: perto não é em cima</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-foto-conta-mais-do-que-mostra">A foto conta mais do que mostra</a></li>
+                  <li class="guia-sumario__n3"><a href="#avisos-peca-por-ultimo">Avisos: peça por último</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-pedir-direito">Passo a passo: pedir direito</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-sim-e-o-nao">O sim e o não</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-bete-tocou-e-nada">1. A Bete tocou, e nada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-por-que-nao-pedir-logo">2. Por que não pedir logo?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-dada-na-semana-passada">3. Dada na semana passada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pedir-menos">Pedir menos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-convidar-amigos">4. Convidar amigos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-sem-a-precisa-nada-feito">5. Sem a precisa, nada feito</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-frase-do-pedido">6. A frase do pedido</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-posicao">A posição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-vinte-e-cinco-metros">7. Vinte e cinco metros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-margens-maiores">8. Margens maiores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-arredondar-onde">9. Arredondar onde?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-so-as-fotos-escolhidas">1. Só as fotos escolhidas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-perto-ja-basta">2. Perto já basta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-papel-do-estacionamento">3. O papel do estacionamento</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Na primeira abertura, o app pediu câmera, microfone, localização, contatos e avisos. Cinco perguntas seguidas, antes de mostrar um pássaro. A Bete, nova no grupo, negou todas e disse: &quot;Nem me apresentei, e ele já quer meus contatos.&quot; Depois, tocou em &quot;fotografar&quot;, e nada aconteceu. Nem um recado.</p>
+<p><strong>Para quem é.</strong> Quem vai usar câmera, posição ou avisos.</p>
+<h3 id="a-ideia-central-a-pergunta-tem-hora">A ideia central: a pergunta tem hora</h3>
+<p>Câmera, microfone, posição e contatos são da <strong>pessoa</strong>. O sistema só entrega ao app com a permissão dela, e ela pode retirar quando quiser. Três regras:</p>
+<ul>
+<li><strong>Peça na hora do uso.</strong> Quem tocou em &quot;fotografar&quot; entende por que o app pede a câmera.</li>
+<li><strong>Peça o mínimo.</strong> Dá para fazer com menos? Então faça.</li>
+<li><strong>Funcione sem.</strong> Um &quot;não&quot; tira um recurso. Não tira o app.</li>
+</ul>
+<p>É também o que diz o <a href="https://developer.android.com/training/permissions/requesting" target="_blank" rel="noopener noreferrer">guia do Android<span class="sr-only"> (abre em nova aba)</span></a>: pedir no contexto, não bloquear a pessoa e, se ela negar, seguir com o que dá.</p>
+<h3 id="exemplo-completo-o-que-fazer-com-cada-resposta">Exemplo completo: o que fazer com cada resposta</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>function proximoPasso(situacao, { jaExpliquei = false } = {}) {
+  switch (situacao) {
+    case 'concedida': return 'abrir a câmera';
+    case 'nunca pedida': return 'pedir';
+    case 'negada': return jaExpliquei ? 'seguir sem foto' : 'explicar e oferecer pedir de novo';
+    case 'negada de vez': return 'seguir sem foto e mostrar o caminho das configurações';
+    default: throw new Error(`situação desconhecida: ${situacao}`);
+  }
+}
+for (const s of ['nunca pedida', 'concedida', 'negada', 'negada de vez']) console.log(`${s} → ${proximoPasso(s)}`);
+console.log('negada, já explicada →', proximoPasso('negada', { jaExpliquei: true }));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>nunca pedida → pedir
+concedida → abrir a câmera
+negada → explicar e oferecer pedir de novo
+negada de vez → seguir sem foto e mostrar o caminho das configurações
+negada, já explicada → seguir sem foto</samp></pre>
+<p>A última situação surpreende quem testa pouco. No Android, se a pessoa nega a mesma permissão <strong>mais de uma vez</strong>, o sistema deixa de mostrar a pergunta. O app pede, e nada aparece. A Bete só tinha negado uma vez: o silêncio que ela viu foi do próprio app, que não tratava o &quot;não&quot;.</p>
+<blockquote><p><strong>React Native não executado aqui.</strong> Só para Android; no iPhone, a permissão se pede por outro caminho. Ela também precisa estar declarada no projeto, e quem usa o Expo segue o guia dele.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function pedirCamera() {
+  const r = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
+  if (r === PermissionsAndroid.RESULTS.GRANTED) return 'concedida';
+  if (r === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) return 'negada de vez';
+  return 'negada';
+}</code></pre></div>
+<p>Os três resultados estão no <a href="https://reactnative.dev/docs/permissionsandroid" target="_blank" rel="noopener noreferrer">manual do React Native<span class="sr-only"> (abre em nova aba)</span></a>. E <strong>confira</strong> toda vez antes de usar, com o <code>check</code>, que consulta o sistema sem abrir pergunta: a pessoa pode ter retirado a permissão ontem, nas configurações.</p>
+<h3 id="a-posicao-perto-nao-e-em-cima">A posição: perto não é em cima</h3>
+<p>O Android separa duas precisões. A <a href="https://developer.android.com/training/location/permissions" target="_blank" rel="noopener noreferrer">aproximada<span class="sr-only"> (abre em nova aba)</span></a> dá uma área de uns 3 quilômetros quadrados. A precisa aponta o lugar. A pessoa pode conceder só a primeira, e o app tem de aceitar.</p>
+<p>Para &quot;que aves há nesta região&quot;, a aproximada basta. Para &quot;em que árvore está o ninho&quot;, não. E aqui há outra pergunta: o ninho de uma ave rara deve ir para um mapa público?</p>
+<p>O GPS também erra. Cada posição vem com uma <strong>margem</strong>, em metros. No Android, ela é o raio em que o aparelho está com <a href="https://developer.android.com/reference/android/location/Location" target="_blank" rel="noopener noreferrer">68% de confiança<span class="sr-only"> (abre em nova aba)</span></a>, e não uma garantia. Juntar posições exige medir a distância e respeitar a margem:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function metros(a, b) {
+  const rad = (g) =&gt; g * Math.PI / 180, R = 6371000;
+  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const mesmoLugar = (a, b) =&gt; metros(a, b) &lt;= a.margem + b.margem;
+const lago = { lat: -10.7612, lon: -50.3524, margem: 8 };   // coordenadas inventadas
+const banco = { lat: -10.7613, lon: -50.3525, margem: 10 };
+const portao = { lat: -10.7632, lon: -50.3524, margem: 8 };
+for (const [nome, p] of [['banco', banco], ['portão', portao]])
+  console.log(`lago → ${nome}: ${Math.round(metros(lago, p))} m, ${mesmoLugar(lago, p) ? 'pode ser o mesmo lugar' : 'provavelmente outro lugar'}`);
+const publico = (p) =&gt; ({ lat: Number(p.lat.toFixed(2)), lon: Number(p.lon.toFixed(2)) });
+console.log('para o mapa público:', publico(lago), `(a ${Math.round(metros(lago, publico(lago)))} m do lago)`);
+console.log('e o portão:', publico(portao));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>lago → banco: 16 m, pode ser o mesmo lugar
+lago → portão: 222 m, provavelmente outro lugar
+para o mapa público: { lat: -10.76, lon: -50.35 } (a 294 m do lago)
+e o portão: { lat: -10.76, lon: -50.35 }</samp></pre>
+<p><code>publico</code> arredonda para duas casas: o lago e o portão viram o mesmo ponto, longe dos dois. Quem lê o mapa sabe a região, e não a árvore. O que chega ao servidor é o arredondado, e o que não foi enviado não vaza.</p>
+<h3 id="a-foto-conta-mais-do-que-mostra">A foto conta mais do que mostra</h3>
+<p>Uma foto pode levar dentro dela a posição, a hora e o modelo do aparelho. Tire isso <strong>no celular, antes de enviar</strong>. Senão, a posição arredondada vai no texto, e o lugar exato do ninho vai dentro da foto. E pode haver <strong>gente</strong> no fundo: o observador fotografou o tucano, e também a criança no balanço.</p>
+<h3 id="avisos-peca-por-ultimo">Avisos: peça por último</h3>
+<p>Aviso bom é o que a pessoa <strong>escolheu</strong>: &quot;avise quando alguém vir uma ave rara&quot;. Peça depois que ela tocar nisso. Aviso para &quot;sentimos sua falta&quot; ensina a desligar todos.</p>
+<h3 id="passo-a-passo-pedir-direito">Passo a passo: pedir direito</h3>
+<ol>
+<li>Liste as permissões. Para cada uma, escreva <strong>para quê</strong>, numa frase que a pessoa entenda.</li>
+<li>Risque as que têm outro jeito.</li>
+<li>Ligue cada pedido a um toque.</li>
+<li>Escreva a tela do &quot;não&quot;: o que continua funcionando.</li>
+<li>Trate a negação de vez, com o caminho das configurações.</li>
+<li>Para posição, comece pela aproximada.</li>
+<li>Decida o que <strong>não</strong> sobe para o servidor.</li>
+<li>Teste negando tudo.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Abra as permissões do seu celular. Retire três que você não lembra por que deu.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Pedir na hora do uso, pedir o mínimo e funcionar com o “não”.</p>
+<h3 id="exercicios-o-sim-e-o-nao">O sim e o não</h3>
+<h4 id="exercicios-1-a-bete-tocou-e-nada">1. A Bete tocou, e nada</h4>
+<p><strong>Enunciado.</strong> A Bete negou a câmera uma vez. Depois toca em “fotografar”, e o app não mostra nada. O que faltou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Ela negou uma vez só: o app ainda pode explicar e oferecer o pedido de novo.</p>
+<p><strong>Resposta:</strong> <strong>faltou uma resposta na tela</strong>: a foto está desligada, e dá para anotar sem ela.</p>
+</div></details>
+<h4 id="exercicios-2-por-que-nao-pedir-logo">2. Por que não pedir logo?</h4>
+<p><strong>Enunciado.</strong> A pessoa acabou de negar a câmera. Por que não mostrar a mesma pergunta em seguida?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> No Android, quem nega a mesma permissão mais de uma vez deixa de ver a pergunta.</p>
+<p><strong>Resposta:</strong> <strong>a segunda negação pode ser a última</strong>. Explique primeiro e deixe a pessoa escolher.</p>
+</div></details>
+<h4 id="exercicios-3-dada-na-semana-passada">3. Dada na semana passada</h4>
+<p><strong>Enunciado.</strong> A pessoa liberou a câmera na semana passada. O app precisa conferir hoje?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Ela pode ter mudado de ideia nas configurações, sem avisar o app.</p>
+<p><strong>Resposta:</strong> <strong>sim, confira toda vez antes de usar</strong>. Conferir não abre pergunta nenhuma.</p>
+</div></details>
+<h3 id="exercicios-pedir-menos">Pedir menos</h3>
+<h4 id="exercicios-4-convidar-amigos">4. Convidar amigos</h4>
+<p><strong>Enunciado.</strong> O app pede todos os contatos para a pessoa “convidar amigos”. Existe um jeito que peça menos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Ela só quer mandar um convite a alguém que ela mesma escolhe.</p>
+<p><strong>Resposta:</strong> <strong>abrir o compartilhar do sistema, com um link</strong>. O app não lê contato nenhum.</p>
+</div></details>
+<h4 id="exercicios-5-sem-a-precisa-nada-feito">5. Sem a precisa, nada feito</h4>
+<p><strong>Enunciado.</strong> O colega quer bloquear a tela de quem só liberou a posição aproximada. Dê uma saída melhor.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Quase tudo funciona com a aproximada. Só marcar o ponto exato precisa de mais.</p>
+<p><strong>Resposta:</strong> <strong>deixe a pessoa tocar num mapa ou digitar o nome do lugar</strong>, e use a aproximada no resto.</p>
+</div></details>
+<h4 id="exercicios-6-a-frase-do-pedido">6. A frase do pedido</h4>
+<p><strong>Enunciado.</strong> Escreva a frase que aparece antes do pedido da câmera, no app dos pássaros.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Ela precisa dizer para que serve e o que acontece com o “não”.</p>
+<p><strong>Resposta:</strong> <strong>“Para juntar uma foto à anotação. Sem ela, você ainda anota a espécie e a quantidade.”</strong></p>
+</div></details>
+<h3 id="exercicios-a-posicao">A posição</h3>
+<h4 id="exercicios-7-vinte-e-cinco-metros">7. Vinte e cinco metros</h4>
+<p><strong>Enunciado.</strong> Duas posições estão a 25 m uma da outra, com margens de 8 m e 10 m. Podem ser o mesmo lugar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Some as margens: 8 + 10 = 18. A distância é maior.</p>
+<p><strong>Resposta:</strong> <strong>provavelmente não: 25 é mais que 18</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-margens-maiores">8. Margens maiores</h4>
+<p><strong>Enunciado.</strong> As mesmas duas posições, a 25 m, agora têm margens de 15 m cada. E então?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> 15 + 15 = 30, e a distância cabe dentro.</p>
+<p><strong>Resposta:</strong> <strong>pode ser o mesmo lugar</strong>. A conta não diz que é: diz que não dá para separar.</p>
+</div></details>
+<h4 id="exercicios-9-arredondar-onde">9. Arredondar onde?</h4>
+<p><strong>Enunciado.</strong> Para proteger o ninho, a posição será arredondada. É melhor fazer isso no celular ou no servidor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Se o servidor arredonda, ele recebeu o lugar exato antes.</p>
+<p><strong>Resposta:</strong> <strong>no celular: o lugar exato nem sai dele</strong>. O servidor não pode perder o que não recebeu.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-so-as-fotos-escolhidas">1. Só as fotos escolhidas</h3>
+<p>O Android tem um seletor de fotos pronto. Com ele, a pessoa dá ao app acesso só às imagens e aos vídeos que escolheu, e não à galeria inteira.</p>
+<p><strong>O que fazer:</strong> para trocar a foto do perfil, use o seletor. Não peça a galeria.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.android.com/training/data-storage/shared/photopicker" target="_blank" rel="noopener noreferrer">Android, seletor de fotos<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-perto-ja-basta">2. Perto já basta</h3>
+<p>O guia do Android diz que o app deve continuar funcionando quando a pessoa libera só a posição aproximada. Ela indica uma área de cerca de 3 quilômetros quadrados.</p>
+<p><strong>O que fazer:</strong> teste o app com a posição aproximada. Se algo parar, veja se aquilo precisa mesmo do ponto exato.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.android.com/training/location/permissions" target="_blank" rel="noopener noreferrer">Android, permissão de localização<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-papel-do-estacionamento">3. O papel do estacionamento</h3>
+<p><strong>Exemplo nosso:</strong> o app do estacionamento lê o código do papel com a câmera. Quem nega a permissão fica preso, sem ter como pagar. A equipe pôs um campo para digitar o número, e ele serve também a quem está com o papel amassado.</p>
+<p><strong>O que fazer:</strong> para cada permissão, crie o caminho de quem diz “não”. Ele costuma ajudar mais gente do que se espera.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Programação para Dispositivos Móveis em Android do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/dispositivos-moveis/quando-o-sinal-volta"><span>Anterior:</span> Quando o sinal volta</a>
+          <a class="passar__depois" href="/disciplinas/dispositivos-moveis/o-segredo-nao-mora-no-aplicativo"><span>Próximo:</span> O segredo não mora no aplicativo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

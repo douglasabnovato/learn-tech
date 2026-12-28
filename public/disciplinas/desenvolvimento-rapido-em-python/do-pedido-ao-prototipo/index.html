@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do pedido ao protótipo | Desenvolvimento Rápido em Python | learnTECH</title>
+    <meta name="description" content="Três voltas com quem vai usar, a troca do papel pelo programa e o relato." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-rapido-em-python/do-pedido-ao-prototipo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Do pedido ao protótipo | Desenvolvimento Rápido em Python | learnTECH" />
+    <meta property="og:description" content="Três voltas com quem vai usar, a troca do papel pelo programa e o relato." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-rapido-em-python/do-pedido-ao-prototipo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-rapido-em-python">Desenvolvimento Rápido em Python</a></li>
+            <li><span aria-current="page">Do pedido ao protótipo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento Rápido em Python: capítulo 7 de 7</p>
+        <h1>Do pedido ao protótipo</h1>
+        <p class="faixa__resumo">Três voltas com quem vai usar, a troca do papel pelo programa e o relato.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/do-pedido-ao-prototipo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-do-rabisco-ao-programa">A ideia central: do rabisco ao programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#antes-de-desenhar-descobrir-o-que-e-preciso">Antes de desenhar: descobrir o que é preciso</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-desenho-antes-da-tela">O desenho antes da tela</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-as-tres-voltas-do-caderno">Exemplo completo: as três voltas do caderno</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-mudanca-do-antigo-para-o-novo">A mudança do antigo para o novo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-o-relato-do-projeto">Passo a passo: o relato do projeto</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escutar">Escutar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-gostei">1. Gostei</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quantas-pessoas">2. Quantas pessoas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-quer-outro-nao">3. Um quer, outro não</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escrever-e-escolher">Escrever e escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-deve-ser-rapido">4. Deve ser rápido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quinze-itens">5. Quinze itens</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-cpf-por-garantia">6. O CPF por garantia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-medir-e-entregar">Medir e entregar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quanto-se-ganha">7. Quanto se ganha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-vou-embora">8. Vou embora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-foi-uma-planilha">9. Foi uma planilha</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-papel-ainda-serve">1. O papel ainda serve</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-uma-tarefa-que-a-pessoa-reconhece">2. Uma tarefa que a pessoa reconhece</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-as-pecas-na-prateleira-errada">3. As peças na prateleira errada</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O programa funciona. Agora, a parte que decide se ele vai ser usado: três voltas com quem vai usar. Este capítulo serve também de roteiro para um trabalho de extensão, em que o programa é feito com alguém da comunidade.</p>
+<h3 id="a-ideia-central-do-rabisco-ao-programa">A ideia central: do rabisco ao programa</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: do rabisco ao programa: Nível, O que é, Responde, Custa mudar" tabindex="0"><table>
+<thead><tr><th scope="col">Nível</th><th scope="col">O que é</th><th scope="col">Responde</th><th scope="col">Custa mudar</th></tr></thead>
+<tbody>
+<tr><td>rabisco</td><td>papel e lápis</td><td>é esta a tarefa?</td><td>um minuto</td></tr>
+<tr><td>esqueleto (<em>wireframe</em>)</td><td>caixas e textos, sem cor</td><td>está na ordem certa?</td><td>alguns minutos</td></tr>
+<tr><td>protótipo</td><td>dá para clicar</td><td>a pessoa consegue sozinha?</td><td>horas</td></tr>
+<tr><td>programa</td><td>guarda dados de verdade</td><td>aguenta o dia a dia?</td><td>dias</td></tr>
+</tbody></table></div>
+<p>Comece no nível mais barato que responde à pergunta. Ninguém critica à vontade uma tela que parece pronta; um rabisco, todo mundo risca.</p>
+<h3 id="antes-de-desenhar-descobrir-o-que-e-preciso">Antes de desenhar: descobrir o que é preciso</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Antes de desenhar: descobrir o que é preciso: Jeito, Bom para, Cuidado" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Bom para</th><th scope="col">Cuidado</th></tr></thead>
+<tbody>
+<tr><td>conversa</td><td>entender a dor</td><td>a pessoa conta o ideal, e não o real</td></tr>
+<tr><td>observar</td><td>ver o que ela faz sem notar</td><td>peça licença e explique para quê</td></tr>
+<tr><td>oficina com todos (<em>JAD</em>)</td><td>acertar regras entre quem discorda</td><td>uma pessoa falante não é o grupo</td></tr>
+<tr><td>olhar o papel atual</td><td>achar os dados</td><td>há campo que ninguém usa</td></tr>
+</tbody></table></div>
+<p>Escreva cada pedido de um jeito que dê para conferir:</p>
+<blockquote><p><strong>Procurar um livro.</strong> Digitando parte do nome, a voluntária vê com quem ele está, em menos de 10 segundos.</p></blockquote>
+<p>&quot;O sistema deve ser fácil&quot; não se confere.</p>
+<h3 id="o-desenho-antes-da-tela">O desenho antes da tela</h3>
+<p>Duas perguntas, em papel, evitam refazer o banco na volta 2:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O desenho antes da tela: Pergunta, No caderno, Desenho" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">No caderno</th><th scope="col">Desenho</th></tr></thead>
+<tbody>
+<tr><td>quem faz o quê?</td><td>a voluntária empresta, devolve e procura</td><td>casos de uso</td></tr>
+<tr><td>de que coisas se fala?</td><td>livro, pessoa, empréstimo</td><td>entidades e relações</td></tr>
+</tbody></table></div>
+<p>Se há uma tarefa que ninguém pede, ela sai do desenho. O segundo desenho está no capítulo 2 de Banco de Dados.</p>
+<h3 id="exemplo-completo-as-tres-voltas-do-caderno">Exemplo completo: as três voltas do caderno</h3>
+<p><em>As pessoas e os tempos são inventados.</em></p>
+<p><strong>Volta 1 · procurar.</strong> Rabisco na segunda; janela com um campo na quinta. Dona Célia digita &quot;iracema&quot;, sem maiúscula, e a tela diz que não achou.</p>
+<ul>
+<li><em>Aprendemos:</em> ninguém digita como está no cadastro.</li>
+<li><em>Mudou:</em> a busca ignora maiúsculas e aceita um pedaço do nome.</li>
+</ul>
+<p><strong>Volta 2 · emprestar e devolver.</strong> Ela preenche o livro e procura o campo da data.</p>
+<ul>
+<li><em>Aprendemos:</em> no caderno de papel, a data vem primeiro. E é sempre hoje.</li>
+<li><em>Mudou:</em> o programa põe a data e <strong>mostra</strong> o dia da volta.</li>
+</ul>
+<p><strong>Volta 3 · um sábado de verdade.</strong> O papel e o programa rodam juntos. Oito empréstimos, um esquecido no programa, porque a fila cresceu.</p>
+<ul>
+<li><em>Aprendemos:</em> na hora da fila, o papel é mais rápido.</li>
+<li><em>Mudou:</em> nada no código. Combinamos anotar no papel durante a fila e passar no fim.</li>
+</ul>
+<p>A solução da volta 3 não foi programar. <strong>Perceber isso também é o trabalho.</strong></p>
+<h3 id="a-mudanca-do-antigo-para-o-novo">A mudança do antigo para o novo</h3>
+<ol>
+<li>Copie os empréstimos abertos. Só eles.</li>
+<li>Conte: quantos no papel, quantos no programa?</li>
+<li>Rode os dois por uma semana e compare todo dia.</li>
+<li>Combine o dia em que o papel para, e guarde-o.</li>
+<li>Ensine <strong>duas</strong> pessoas, e deixe uma folha com as três tarefas.</li>
+<li>Mostre onde está a cópia de segurança e <strong>restaure uma</strong> na frente delas.</li>
+</ol>
+<h3 id="passo-a-passo-o-relato-do-projeto">Passo a passo: o relato do projeto</h3>
+<ol>
+<li>Quem foi atendido, sem nome, e qual era a dor.</li>
+<li>Como era antes, com um número: &quot;dez minutos para achar um livro&quot;.</li>
+<li>O que foi feito em cada volta, e o que se aprendeu.</li>
+<li>Como ficou, com o mesmo número medido de novo.</li>
+<li>O que não deu certo.</li>
+<li>O que a pessoa consegue fazer sem você.</li>
+</ol>
+<p>Peça autorização antes de publicar foto, nome ou dado de alguém.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Mostrei um rabisco a alguém, pedi uma tarefa e fiquei calado enquanto a pessoa tentava.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Três voltas com quem vai usar: mostrar, observar calado e mudar uma coisa.</p>
+<h3 id="exercicios-escutar">Escutar</h3>
+<h4 id="exercicios-1-gostei">1. Gostei</h4>
+<p><strong>Enunciado.</strong> A pessoa viu a tela e disse “gostei”. O que fazer com isso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Agradeça, e não pare aí. Elogio não mostra se ela consegue usar.</p>
+<p><strong>Resposta:</strong> <strong>peça uma tarefa e observe calado</strong>: “me mostre como você emprestaria este livro”.</p>
+</div></details>
+<h4 id="exercicios-2-quantas-pessoas">2. Quantas pessoas?</h4>
+<p><strong>Enunciado.</strong> Quantas pessoas chamar para testar em cada volta, num projeto pequeno?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Uma que faça o trabalho de verdade já mostra muito. Com três, dá para separar o geral do gosto.</p>
+<p><strong>Resposta:</strong> <strong>de uma a três</strong>, desde que façam aquele trabalho.</p>
+</div></details>
+<h4 id="exercicios-3-um-quer-outro-nao">3. Um quer, outro não</h4>
+<p><strong>Enunciado.</strong> Dois voluntários querem coisas opostas na mesma tela. O que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Procure o caso por trás de cada pedido. Muitas vezes são situações diferentes, e as duas cabem.</p>
+<p><strong>Resposta:</strong> <strong>entenda os dois casos</strong>. Se não couberem, decide quem responde pela biblioteca, e você anota o motivo.</p>
+</div></details>
+<h3 id="exercicios-escrever-e-escolher">Escrever e escolher</h3>
+<h4 id="exercicios-4-deve-ser-rapido">4. Deve ser rápido</h4>
+<p><strong>Enunciado.</strong> Reescreva o pedido “o sistema deve ser rápido” de um jeito que dê para conferir.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Falta quem faz, o que faz e com que medida.</p>
+<p><strong>Resposta:</strong> <strong>por exemplo: “com 2 mil livros, a voluntária procura pelo nome e vê a resposta em até 1 segundo”</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-quinze-itens">5. Quinze itens</h4>
+<p><strong>Enunciado.</strong> A lista de pedidos deixados para depois tem 15 itens. Como escolher o próximo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Para cada um, pergunte quantas vezes por semana dói e quanto custa fazer.</p>
+<p><strong>Resposta:</strong> <strong>comece pelo que dói muito e custa pouco</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-o-cpf-por-garantia">6. O CPF por garantia</h4>
+<p><strong>Enunciado.</strong> O programa pede o CPF “por garantia”, e nada o usa. Deve continuar pedindo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada dado pessoal guardado precisa de um motivo e de alguém que o proteja.</p>
+<p><strong>Resposta:</strong> <strong>não: tire o campo</strong>, e apague o que já foi guardado.</p>
+</div></details>
+<h3 id="exercicios-medir-e-entregar">Medir e entregar</h3>
+<h4 id="exercicios-7-quanto-se-ganha">7. Quanto se ganha</h4>
+<p><strong>Enunciado.</strong> Cada busca caiu de 10 minutos para 1. São 6 buscas por sábado. Quanto tempo se ganha em 4 sábados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> (10 − 1) × 6 = 54 minutos por sábado. Depois, 54 × 4 = 216 minutos.</p>
+<p><strong>Resposta:</strong> <strong>3 horas e 36 minutos</strong> em quatro sábados.</p>
+</div></details>
+<h4 id="exercicios-8-vou-embora">8. Vou embora</h4>
+<p><strong>Enunciado.</strong> O projeto acabou, e você vai embora. O que deixar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Pense no dia em que algo parar, sem você por perto.</p>
+<p><strong>Resposta:</strong> <strong>o programa, o código, a folha de uso, o lugar da cópia de segurança e o que fazer se parar</strong>. Esse último pode ser só: “voltem ao papel, que está na gaveta”.</p>
+</div></details>
+<h4 id="exercicios-9-foi-uma-planilha">9. Foi uma planilha</h4>
+<p><strong>Enunciado.</strong> A melhor solução acabou sendo uma planilha. O projeto falhou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O problema foi resolvido com o que a pessoa já sabe usar.</p>
+<p><strong>Resposta:</strong> <strong>não falhou</strong>. Conte como chegou lá: é a parte mais valiosa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-papel-ainda-serve">1. O papel ainda serve</h3>
+<p>Para o manual britânico, protótipo vai do rabisco no papel ao que se clica como um site. O rabisco serve para discutir as primeiras ideias com os colegas; o que se clica mostra melhor como a pessoa usa. O conselho é usar o que atende à necessidade do momento.</p>
+<p><strong>O que fazer:</strong> antes de abrir o editor, desenhe três versões da mesma tela em papel e fique com uma. Depois, faça uma que se clique, para testar com quem usa.</p>
+<p><strong>Fonte:</strong> <a href="https://www.gov.uk/service-manual/design/making-prototypes" target="_blank" rel="noopener noreferrer">GOV.UK, como fazer protótipos<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-uma-tarefa-que-a-pessoa-reconhece">2. Uma tarefa que a pessoa reconhece</h3>
+<p>O manual sugere, quando der, ajustar a tarefa à vida de quem testa: “você contou que sua filha vai para a creche; pode escolher uma que sirva para ela?”. As instruções continuam neutras, sem contar onde clicar.</p>
+<p><strong>O que fazer:</strong> troque “teste o cadastro” por um caso da pessoa: “registre aqui o último empréstimo que você anotou no papel”.</p>
+<p><strong>Fonte:</strong> <a href="https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing" target="_blank" rel="noopener noreferrer">GOV.UK, teste de uso com acompanhamento<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-as-pecas-na-prateleira-errada">3. As peças na prateleira errada</h3>
+<p><strong>Exemplo nosso:</strong> o dono da oficina pediu um sistema de estoque. Um dia de observação mostrou que as peças não faltavam: estavam no lugar errado. Etiquetas resolveram.</p>
+<p><strong>O que fazer:</strong> antes de aceitar um pedido de sistema, passe meio dia vendo o trabalho. Leve papel, e não o computador.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Desenvolvimento Rápido de Aplicações em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/desenvolvimento-rapido-em-python/o-cadastro-inteiro"><span>Anterior:</span> O cadastro inteiro</a>
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-rapido-em-python"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

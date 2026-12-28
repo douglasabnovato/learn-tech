@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quando cai um fio | Comunicação entre Aplicações | learnTECH</title>
+    <meta name="description" content="Fila, estrela, anel e malha: o desenho dos cabos decide quem cai junto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/comunicacao-entre-aplicacoes/quando-cai-um-fio" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quando cai um fio | Comunicação entre Aplicações | learnTECH" />
+    <meta property="og:description" content="Fila, estrela, anel e malha: o desenho dos cabos decide quem cai junto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/comunicacao-entre-aplicacoes/quando-cai-um-fio" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/comunicacao-entre-aplicacoes">Comunicação entre Aplicações</a></li>
+            <li><span aria-current="page">Quando cai um fio</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Comunicação entre Aplicações: capítulo 1 de 5</p>
+        <h1>Quando cai um fio</h1>
+        <p class="faixa__resumo">Fila, estrela, anel e malha: o desenho dos cabos decide quem cai junto.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quando-cai-um-fio">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-desenho-decide-quem-cai-junto">A ideia central: o desenho decide quem cai junto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-cortar-cada-fio-um-por-vez">Exemplo completo: cortar cada fio, um por vez</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-achar-o-ponto-fraco">Passo a passo: achar o ponto fraco</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-riscar-um-cabo">Riscar um cabo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-corte-na-fila">1. O corte na fila</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-mesa-7">2. A mesa 7</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-centro-queimou">3. O centro queimou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-dois-cortes-no-anel">4. Dois cortes no anel</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-desenhar-melhor">Desenhar melhor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-seis-pontos-todos-com-todos">5. Seis pontos, todos com todos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-um-cabo-a-mais">6. Um cabo a mais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-dois-cabos-para-garantir">7. Dois cabos para garantir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-que-alcance-tem">Que alcance tem?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-fone-sem-fio">8. O fone sem fio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-duas-filiais">9. Duas filiais</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-telefone-ja-estava-pronto">1. O telefone já estava pronto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-anel-duplo">2. O anel duplo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-as-luzes-de-natal">3. As luzes de Natal</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A Pousada do Ipê tem recepção, cozinha, quatro chalés e uma piscina gelada. Numa noite de feriado, uma cabra roeu o cabo entre os chalés 1 e 2.</p>
+<p>Os chalés 2, 3 e 4 ficaram sem internet. O 1, não.</p>
+<p>— Uma cabra — disse o Seu Anselmo. — Um fio. Três chalés.</p>
+<p>— É que a rede é um varal — respondeu a Tainá, que cuida dos computadores. — Cortou no meio, cai o que está pendurado dali em diante.</p>
+<p><strong>Para quem é.</strong> Para quem já usou uma rede e nunca olhou o desenho dela. <strong>Para ir mais fundo:</strong> quem fala primeiro num fio dividido, em <a href="/disciplinas/redes-de-computadores/falar-um-de-cada-vez-e-perceber-o-ruido">Falar um de cada vez, e perceber o ruído</a>.</p>
+<h3 id="a-ideia-central-o-desenho-decide-quem-cai-junto">A ideia central: o desenho decide quem cai junto</h3>
+<p><strong>Topologia</strong> é o desenho das ligações. Cada linha é um cabo; cada ponto, um aparelho.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o desenho decide quem cai junto: Desenho, Como é, Se um cabo cai, Custo" tabindex="0"><table>
+<thead><tr><th scope="col">Desenho</th><th scope="col">Como é</th><th scope="col">Se um cabo cai</th><th scope="col">Custo</th></tr></thead>
+<tbody>
+<tr><td><strong>barramento</strong></td><td>todos pendurados no mesmo cabo</td><td>a rede inteira pode parar</td><td>pouco cabo</td></tr>
+<tr><td><strong>fila</strong></td><td>um ligado ao próximo</td><td>perde-se dali em diante</td><td>pouco cabo</td></tr>
+<tr><td><strong>anel</strong></td><td>uma fila que se fecha</td><td>dá para ir pelo outro lado, se os aparelhos souberem</td><td>um cabo a mais</td></tr>
+<tr><td><strong>estrela</strong></td><td>cada um ligado ao centro</td><td>cai só aquele</td><td>mais cabo, e o centro vira ponto fraco</td></tr>
+<tr><td><strong>malha</strong></td><td>vários caminhos entre todos</td><td>quase nada</td><td>muito cabo</td></tr>
+</tbody></table></div>
+<p>A maioria das redes com cabo, hoje, é uma <strong>estrela</strong>, ou estrelas ligadas entre si. O centro é o comutador (<em>switch</em>).</p>
+<p>Atenção: o desenho dos <strong>cabos</strong> pode ser um, e o caminho dos <strong>dados</strong>, outro. Já houve redes com cabos em estrela e dados andando <a href="https://en.wikipedia.org/wiki/Network_topology" target="_blank" rel="noopener noreferrer">em anel<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="exemplo-completo-cortar-cada-fio-um-por-vez">Exemplo completo: cortar cada fio, um por vez</h3>
+<p>A Tainá desenhou três jeitos de ligar os quatro chalés à recepção, e cortou cada cabo no papel.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const R = 'recepção';
+const desenhos = {
+  fila:    [[R, '1'], ['1', '2'], ['2', '3'], ['3', '4']],
+  estrela: [[R, '1'], [R, '2'], [R, '3'], [R, '4']],
+  anel:    [[R, '1'], ['1', '2'], ['2', '3'], ['3', '4'], ['4', R]],
+};
+function alcanca(fios) {                         // quem a recepção ainda alcança?
+  const vistos = new Set([R]);
+  for (let mudou = true; mudou;) {
+    mudou = false;
+    for (const [a, b] of fios) if (vistos.has(a) !== vistos.has(b)) { vistos.add(a).add(b); mudou = true; }
+  }
+  return vistos.size - 1;
+}
+for (const [nome, fios] of Object.entries(desenhos)) {
+  const caem = fios.map((_, i) =&gt; 4 - alcanca(fios.filter((_, j) =&gt; j !== i)));
+  console.log(`${nome}: ${fios.length} cabos; chalés que caem, por cabo cortado: ${caem.join(' ')}`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>fila: 4 cabos; chalés que caem, por cabo cortado: 4 3 2 1
+estrela: 4 cabos; chalés que caem, por cabo cortado: 1 1 1 1
+anel: 5 cabos; chalés que caem, por cabo cortado: 0 0 0 0 0</samp></pre>
+<ul>
+<li>Na <strong>fila</strong>, tudo depende de qual cabo a cabra escolhe.</li>
+<li>Na <strong>estrela</strong>, no máximo um chalé.</li>
+<li>No <strong>anel</strong>, nenhum. Com um porém: a conta diz que <strong>existe</strong> outro caminho. Os aparelhos precisam saber usá-lo. Num comutador comum, sem a proteção certa, o anel faz um aviso rodar para sempre e derruba a rede.</li>
+</ul>
+<p>E se quem cai é o <strong>aparelho</strong> do meio? Na estrela, a queda do centro leva todos. Por isso se cuida bem dele: energia de reserva, lugar fechado e um igual guardado no armário.</p>
+<h4 id="quantos-cabos-numa-malha">Quantos cabos numa malha?</h4>
+<p>Ligar todos com todos cresce depressa: com <em>n</em> pontos, são n × (n − 1) ÷ 2 cabos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (const n of [4, 10, 50]) console.log(`${n} pontos: ${n * (n - 1) / 2} cabos na malha, ${n - 1} na estrela que usa um deles como centro`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4 pontos: 6 cabos na malha, 3 na estrela que usa um deles como centro
+10 pontos: 45 cabos na malha, 9 na estrela que usa um deles como centro
+50 pontos: 1225 cabos na malha, 49 na estrela que usa um deles como centro</samp></pre>
+<p>Por isso a malha completa fica para poucos pontos importantes, como os prédios de uma operadora. No resto, usa-se a malha <strong>parcial</strong>: um caminho a mais onde a queda dói.</p>
+<h4 id="do-pulso-a-cidade">Do pulso à cidade</h4>
+<p>As redes também se separam pelo alcance:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Do pulso à cidade: Nome, Alcance, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">Alcance</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>PAN</strong></td><td>uma pessoa</td><td>relógio e telefone</td></tr>
+<tr><td><strong>LAN</strong></td><td>casa, prédio, terreno</td><td>os cabos da pousada</td></tr>
+<tr><td><strong>MAN</strong></td><td>cidade</td><td>as unidades de uma prefeitura</td></tr>
+<tr><td><strong>WAN</strong></td><td>regiões e países</td><td>a ligação entre filiais; a internet é a maior</td></tr>
+</tbody></table></div>
+<p><strong>WLAN</strong> é a LAN sem fio. Na LAN, os cabos são seus. Na WAN, em geral você aluga a ligação de uma operadora.</p>
+<h3 id="passo-a-passo-achar-o-ponto-fraco">Passo a passo: achar o ponto fraco</h3>
+<ol>
+<li>Desenhe os aparelhos e os cabos, inclusive tomadas e o que vem da rua.</li>
+<li>Risque um cabo por vez. Quem cai?</li>
+<li>Risque um <strong>aparelho</strong> por vez. Quem cai?</li>
+<li>Marque o que derruba quem não pode parar.</li>
+<li>Para cada marca, escolha: outro caminho, peça de reserva ou aceitar e escrever o porquê.</li>
+<li>Confira se os dois caminhos não passam pelo mesmo buraco.</li>
+<li>Etiquete as duas pontas de cada cabo. Hoje.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Desenhe a rede da sua casa e risque um cabo por vez. Qual risco deixa mais gente sem internet?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Desenhe a rede num papel e risque os cabos. A pousada tem uma recepção e quatro chalés, numerados de 1 a 4.</p>
+<h3 id="exercicios-riscar-um-cabo">Riscar um cabo</h3>
+<h4 id="exercicios-1-o-corte-na-fila">1. O corte na fila</h4>
+<p><strong>Enunciado.</strong> Os chalés estão em fila: a recepção liga no 1, o 1 no 2, e assim por diante. Cortou-se o cabo entre o 2 e o 3. Quem fica sem rede?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O 1 e o 2 ainda têm caminho até a recepção. Do corte em diante, não há outro caminho.</p>
+<p><strong>Resposta:</strong> <strong>os chalés 3 e 4</strong> ficam sem rede.</p>
+</div></details>
+<h4 id="exercicios-2-a-mesa-7">2. A mesa 7</h4>
+<p><strong>Enunciado.</strong> Um escritório tem 20 mesas, cada uma com o seu cabo até o centro. O cabo da mesa 7 quebrou. Quem para?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> É uma estrela. Nenhuma outra mesa usa aquele cabo.</p>
+<p><strong>Resposta:</strong> <strong>só a mesa 7</strong> para. E já se sabe que cabo olhar.</p>
+</div></details>
+<h4 id="exercicios-3-o-centro-queimou">3. O centro queimou</h4>
+<p><strong>Enunciado.</strong> No mesmo escritório de 20 mesas, quem queimou foi o comutador, no centro. Quem para?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Os cabos estão inteiros. Mas todos os caminhos passavam por ele.</p>
+<p><strong>Resposta:</strong> <strong>as 20 mesas</strong> param. O centro é o ponto fraco da estrela.</p>
+</div></details>
+<h4 id="exercicios-4-dois-cortes-no-anel">4. Dois cortes no anel</h4>
+<p><strong>Enunciado.</strong> Um anel aguenta um corte. O que acontece quando dois cabos são cortados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com um corte, dá para ir pelo outro lado. Com dois, sobram dois pedaços sem ligação entre si.</p>
+<p><strong>Resposta:</strong> <strong>a rede se parte em dois pedaços</strong>. Só continua quem ficou no pedaço da recepção.</p>
+</div></details>
+<h3 id="exercicios-desenhar-melhor">Desenhar melhor</h3>
+<h4 id="exercicios-5-seis-pontos-todos-com-todos">5. Seis pontos, todos com todos</h4>
+<p><strong>Enunciado.</strong> Quantos cabos tem uma malha completa com 6 pontos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Cada ponto se liga a outros 5: 6 × 5 = 30. Cada cabo foi contado duas vezes, uma em cada ponta: 30 ÷ 2.</p>
+<p><strong>Resposta:</strong> <strong>15 cabos</strong>, contra 5 numa estrela que usa um dos pontos como centro.</p>
+</div></details>
+<h4 id="exercicios-6-um-cabo-a-mais">6. Um cabo a mais</h4>
+<p><strong>Enunciado.</strong> A pousada está em fila e só tem dinheiro para mais um cabo. Onde ele ajuda mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O chalé 4 é o que mais depende dos outros. Um cabo dele até a recepção fecha a volta. Num comutador comum, esse laço derruba a rede: por isso a proteção vem antes do cabo.</p>
+<p><strong>Resposta:</strong> <strong>do último chalé à recepção</strong>: a fila vira anel. Ligue a proteção contra laços antes de ligar o cabo. Passando de 100 metros, use fibra.</p>
+</div></details>
+<h4 id="exercicios-7-dois-cabos-para-garantir">7. Dois cabos para garantir</h4>
+<p><strong>Enunciado.</strong> Alguém ligou dois comutadores com dois cabos, “para garantir”. É uma boa ideia?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Dois caminhos formam um laço. Sem proteção, o aviso a todos roda sem parar e enche a rede.</p>
+<p><strong>Resposta:</strong> <strong>só com a configuração certa</strong>: a proteção contra laços, ou os dois cabos juntos num só caminho lógico.</p>
+</div></details>
+<h3 id="exercicios-que-alcance-tem">Que alcance tem?</h3>
+<h4 id="exercicios-8-o-fone-sem-fio">8. O fone sem fio</h4>
+<p><strong>Enunciado.</strong> Um fone sem fio está ligado ao telefone, no bolso da mesma pessoa. Que nome tem uma rede desse alcance?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O alcance é o de uma pessoa, menor que o de uma casa.</p>
+<p><strong>Resposta:</strong> <strong>PAN</strong>, a rede de uma pessoa só.</p>
+</div></details>
+<h4 id="exercicios-9-duas-filiais">9. Duas filiais</h4>
+<p><strong>Enunciado.</strong> Duas filiais, em estados diferentes, são ligadas por uma operadora. Essa ligação é LAN ou WAN?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Ela atravessa estados, e o cabo é alugado. Dentro de cada filial, os cabos são da empresa.</p>
+<p><strong>Resposta:</strong> <strong>a ligação entre elas é WAN</strong>. Dentro de cada filial, há uma LAN.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-telefone-ja-estava-pronto">1. O telefone já estava pronto</h3>
+<p>Quando a rede passou a usar par trançado, muitos prédios de escritório já tinham esse fio, por causa do telefone. O desenho também já era o do telefone: uma estrela, com cada sala ligada ao centro. As redes Ethernet anteriores pediam um cabo comum.</p>
+<p><strong>O que fazer:</strong> antes de passar cabo novo, veja que dutos e quadros o prédio já tem. Eles costumam decidir o desenho.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Ethernet over twisted pair</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-anel-duplo">2. O anel duplo</h3>
+<p>Algumas redes usam dois anéis, em sentidos opostos. Quando um cabo se rompe, os dados voltam pelo outro anel, e cada ponto continua com um caminho.</p>
+<p><strong>O que fazer:</strong> se um trecho não pode parar, procure aparelhos que façam essa volta sozinhos. Depois, desligue um cabo num dia calmo e veja se a volta acontece.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Ring_network" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Ring network</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-as-luzes-de-natal">3. As luzes de Natal</h3>
+<p><strong>Exemplo nosso:</strong> no pisca-pisca antigo, uma lâmpada queimada apagava todas. No varal de lâmpadas da feira, cada uma tem a sua ligação, e só aquela apaga.</p>
+<p><strong>O que fazer:</strong> para cada peça da sua rede, pergunte de qual dos dois tipos ela é. Comece pelas que apagam todas.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Comunicação entre Aplicações do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/comunicacao-entre-aplicacoes/sete-andares-para-um-recado"><span>Próximo:</span> Sete andares para um recado</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

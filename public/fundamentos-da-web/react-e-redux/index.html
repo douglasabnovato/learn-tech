@@ -161,7 +161,7 @@ createRoot(document.getElementById(&quot;root&quot;)).render(&lt;App /&gt;);</co
 <tr><td><code>for=&quot;nome&quot;</code></td><td><code>htmlFor=&quot;nome&quot;</code></td></tr>
 <tr><td><code>onclick=&quot;...&quot;</code></td><td><code>onClick={funcao}</code></td></tr>
 <tr><td><code>style=&quot;color: red&quot;</code></td><td><code>style={{ color: &quot;red&quot; }}</code></td></tr>
-<tr><td><code>&lt;br&gt;</code></td><td><code>&lt;br /&gt;</code></td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td><code><span class="guia-inteiro">&lt;br /&gt;</span></code></td></tr>
 </tbody></table></div>
 <p>Entre chaves vai qualquer expressão. Texto digitado por alguém aparece como texto, nunca como HTML.</p>
 <h3 id="componentes">Componentes</h3>
@@ -185,7 +185,7 @@ createRoot(document.getElementById(&quot;root&quot;)).render(&lt;App /&gt;);</co
 <div class="guia-tabela" role="region" aria-label="Tabela: Estado: Quero, Escreva" tabindex="0"><table>
 <thead><tr><th scope="col">Quero</th><th scope="col">Escreva</th></tr></thead>
 <tbody>
-<tr><td>pôr na lista</td><td><code>setItens([...itens, novo])</code></td></tr>
+<tr><td>pôr na lista</td><td><code><span class="guia-inteiro">setItens([...itens,</span> novo])</code></td></tr>
 <tr><td>tirar</td><td><code>setItens(itens.filter((i) =&gt; i.id !== id))</code></td></tr>
 <tr><td>mudar um item</td><td><code>setItens(itens.map((i) =&gt; (i.id === id ? { ...i, feito: true } : i)))</code></td></tr>
 <tr><td>mudar um campo</td><td><code>setPessoa({ ...pessoa, cidade: &quot;Natal&quot; })</code></td></tr>

@@ -1,0 +1,324 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pôr em ordem, uma caixa por vez | Algoritmos e Complexidade | learnTECH</title>
+    <meta name="description" content="Bolha, seleção e inserção, e o que acontece com os empates." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/por-em-ordem-uma-caixa-por-vez" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Pôr em ordem, uma caixa por vez | Algoritmos e Complexidade | learnTECH" />
+    <meta property="og:description" content="Bolha, seleção e inserção, e o que acontece com os empates." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/por-em-ordem-uma-caixa-por-vez" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos-e-complexidade">Algoritmos e Complexidade</a></li>
+            <li><span aria-current="page">Pôr em ordem, uma caixa por vez</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos e Complexidade: capítulo 5 de 10</p>
+        <h1>Pôr em ordem, uma caixa por vez</h1>
+        <p class="faixa__resumo">Bolha, seleção e inserção, e o que acontece com os empates.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/por-em-ordem-uma-caixa-por-vez">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-uma-parte-pronta-que-cresce">A ideia central: uma parte pronta que cresce</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-os-tres-contando">Exemplo completo: os três, contando</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-empata-em-que-ordem-fica">Quem empata, em que ordem fica?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-por-em-ordem-de-verdade">Passo a passo: pôr em ordem de verdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-seguir-os-tres-metodos">Seguir os três métodos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-uma-volta-da-selecao">1. Uma volta da seleção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-uma-passada-da-bolha">2. Uma passada da bolha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-duas-voltas-da-insercao">3. Duas voltas da inserção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-as-contas-da-selecao">4. As contas da seleção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-duzentas-ao-contrario">5. Duzentas ao contrário</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-e-testar">Escolher e testar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-uma-palavra-a-mais">6. Uma palavra a mais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quando-gravar-custa-caro">7. Quando gravar custa caro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-teste-que-passa-enganado">8. O teste que passa enganado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-chegaram-tres">9. Chegaram três</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-teste-passou-e-os-empates-se-misturaram">1. O teste passou, e os empates se misturaram</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-insercao-ainda-trabalha">2. A inserção ainda trabalha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-10-que-veio-antes-do-9">3. O 10 que veio antes do 9</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Chegaram seis caixas, cada uma com os dias que faltam para vencer. Dalva quer a que vence primeiro na frente. Três voluntários, três jeitos: um troca vizinhas, outro procura sempre a menor, e o terceiro encaixa cada caixa no lugar.</p>
+<p><strong>Para quem é.</strong> Quem quer entender o que uma ordenação faz antes de chamar <code>sort</code>. <strong>Para ir mais fundo:</strong> os mesmos métodos em C++, com números de listas sorteadas, em <a href="/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao">Introdução à ordenação</a>.</p>
+<h3 id="a-ideia-central-uma-parte-pronta-que-cresce">A ideia central: uma parte pronta que cresce</h3>
+<p>Os três jeitos têm a mesma forma: há uma parte <strong>já em ordem</strong>, e cada volta aumenta essa parte em uma caixa. O que muda é onde está o trabalho:</p>
+<ul>
+<li><strong>bolha:</strong> compara vizinhas e troca; a maior vai parar no fim;</li>
+<li><strong>seleção:</strong> procura a menor do que falta e põe na frente;</li>
+<li><strong>inserção:</strong> pega a próxima e abre espaço entre as que já estão em ordem.</li>
+</ul>
+<h3 id="exemplo-completo-os-tres-contando">Exemplo completo: os três, contando</h3>
+<p>Contamos duas coisas: <strong>comparações</strong> e <strong>gravações</strong> na lista. Uma troca são duas gravações.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function bolha(l, antes, c) {
+  for (let fim = l.length - 1, trocou = true; trocou &amp;&amp; fim &gt; 0; fim--) {
+    trocou = false;
+    for (let i = 0; i &lt; fim; i++) {
+      c.comparou++;
+      if (antes(l[i + 1], l[i])) { [l[i], l[i + 1]] = [l[i + 1], l[i]]; c.gravou += 2; trocou = true; }
+    }
+  }
+}
+function selecao(l, antes, c) {
+  for (let i = 0; i &lt; l.length - 1; i++) {
+    let menor = i;
+    for (let j = i + 1; j &lt; l.length; j++) { c.comparou++; if (antes(l[j], l[menor])) menor = j; }
+    if (menor !== i) { [l[i], l[menor]] = [l[menor], l[i]]; c.gravou += 2; }
+  }
+}
+function insercao(l, antes, c) {
+  for (let i = 1; i &lt; l.length; i++) {
+    const caixa = l[i];
+    let j = i;
+    while (j &gt; 0) {
+      c.comparou++;
+      if (!antes(caixa, l[j - 1])) break;
+      l[j] = l[j - 1]; c.gravou++; j--;
+    }
+    if (j !== i) { l[j] = caixa; c.gravou++; }
+  }
+}
+const metodos = { bolha, selecao, insercao };
+function medir(entrada) {
+  for (const [nome, metodo] of Object.entries(metodos)) {
+    const lista = [...entrada], c = { comparou: 0, gravou: 0 };
+    metodo(lista, (a, b) =&gt; a &lt; b, c);
+    const certo = lista.every((x, i) =&gt; i === 0 || lista[i - 1] &lt;= x);
+    console.log(nome, c.comparou, c.gravou, certo ? 'em ordem' : 'ERRADO');
+  }
+}
+medir([40, 12, 33, 5, 27, 18]);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>bolha 14 20 em ordem
+selecao 15 8 em ordem
+insercao 13 15 em ordem</samp></pre>
+<p>Agora, 200 caixas em três situações: já em ordem, ao contrário e em ordem com a última fora do lugar.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const emOrdem = Array.from({ length: 200 }, (_, i) =&gt; i + 1);
+console.log('já em ordem'); medir(emOrdem);
+console.log('ao contrário'); medir([...emOrdem].reverse());
+console.log('só a última fora'); medir([...emOrdem.slice(1), 1]);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>já em ordem
+bolha 199 0 em ordem
+selecao 19900 0 em ordem
+insercao 199 0 em ordem
+ao contrário
+bolha 19900 39800 em ordem
+selecao 19900 200 em ordem
+insercao 19900 20099 em ordem
+só a última fora
+bolha 19900 398 em ordem
+selecao 19900 398 em ordem
+insercao 397 200 em ordem</samp></pre>
+<p>O que os números contam:</p>
+<ul>
+<li>A <strong>seleção</strong> compara sempre 19.900 vezes, n(n − 1)/2, chegue a lista como chegar. Em troca, grava pouco.</li>
+<li>A <strong>inserção</strong> é a melhor quando falta pouco: 397 comparações com uma caixa fora do lugar.</li>
+<li>A <strong>bolha</strong> percebe a lista pronta numa passada só. Mas uma caixa pequena no fim anda <strong>uma casa por passada</strong>, e ela se perde: mesmo com uma só fora do lugar, compara 19.900 vezes.</li>
+</ul>
+<p>Os números contam só as comparações entre caixas. No pior caso, os três são da ordem de n². O melhor da bolha e o da inserção é n. O da seleção é n² também.</p>
+<h3 id="quem-empata-em-que-ordem-fica">Quem empata, em que ordem fica?</h3>
+<p>Duas caixas vencem no mesmo dia. A que chegou primeiro deveria sair primeiro. Um método é <strong>estável</strong> quando mantém a ordem de chegada entre iguais.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const caixas = [{ dia: 20, de: 'Ana' }, { dia: 20, de: 'Beto' }, { dia: 7, de: 'Cida' }];
+for (const [nome, metodo] of Object.entries(metodos)) {
+  const lista = [...caixas];
+  metodo(lista, (a, b) =&gt; a.dia &lt; b.dia, { comparou: 0, gravou: 0 });
+  console.log(nome, lista.map((c) =&gt; c.de).join(', '));
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>bolha Cida, Ana, Beto
+selecao Cida, Beto, Ana
+insercao Cida, Ana, Beto</samp></pre>
+<p>A seleção levou a Cida para a frente <strong>trocando de lugar com a Ana</strong>, que pulou por cima do Beto. A troca de longe é o que tira a estabilidade.</p>
+<p>Estabilidade serve para ordenar por dois campos: primeiro por quem doou, depois por dia. Com um método estável, dentro de cada dia, os nomes continuam em ordem.</p>
+<h3 id="passo-a-passo-por-em-ordem-de-verdade">Passo a passo: pôr em ordem de verdade</h3>
+<ol>
+<li>Diga por qual campo, e em que sentido.</li>
+<li>Diga o que fazer no empate.</li>
+<li>A lista original pode mudar? Se não, copie antes.</li>
+<li>Use a ordenação da linguagem, com a comparação escrita.</li>
+<li>Teste: vazia, um item, iguais, em ordem, ao contrário.</li>
+<li>Confira duas coisas: está em ordem <strong>e</strong> tem os mesmos itens de antes.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ponha sete cartas em ordem na mesa. Qual dos três jeitos você usou sem pensar?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Salvo quando houver outra lista, use as seis caixas do capítulo: 40, 12, 33, 5, 27 e 18.</p>
+<h3 id="exercicios-seguir-os-tres-metodos">Seguir os três métodos</h3>
+<h4 id="exercicios-1-uma-volta-da-selecao">1. Uma volta da seleção</h4>
+<p><strong>Enunciado.</strong> Faça a primeira volta da seleção na lista 40, 12, 33, 5, 27, 18. Como ela fica?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A seleção procura a menor de todas, que é o 5, e troca com a que está na frente, o 40. As outras não se mexem.</p>
+<p><strong>Resposta:</strong> fica <strong>5, 12, 33, 40, 27, 18</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-uma-passada-da-bolha">2. Uma passada da bolha</h4>
+<p><strong>Enunciado.</strong> Faça a primeira passada da bolha na mesma lista: 40, 12, 33, 5, 27, 18. Como ela fica?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O 40 é maior que cada vizinha da direita. Ele troca com 12, 33, 5, 27 e 18, e chega ao fim.</p>
+<p><strong>Resposta:</strong> fica <strong>12, 33, 5, 27, 18, 40</strong>, com a maior no lugar.</p>
+</div></details>
+<h4 id="exercicios-3-duas-voltas-da-insercao">3. Duas voltas da inserção</h4>
+<p><strong>Enunciado.</strong> Faça as duas primeiras voltas da inserção na mesma lista: 40, 12, 33, 5, 27, 18. Como ela fica?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Na primeira, o 12 entra antes do 40. Na segunda, o 33 entra entre o 12 e o 40. O resto ainda não foi visto.</p>
+<p><strong>Resposta:</strong> fica <strong>12, 33, 40, 5, 27, 18</strong>, com três em ordem.</p>
+</div></details>
+<h4 id="exercicios-4-as-contas-da-selecao">4. As contas da seleção</h4>
+<p><strong>Enunciado.</strong> Quantas comparações a seleção faz com 6 caixas? O número muda se a lista já estiver em ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Na primeira volta, compara a da frente com as outras 5. Depois, com 4, 3, 2 e 1. Ela não percebe que a lista está pronta.</p>
+<p><strong>Resposta:</strong> são 5 + 4 + 3 + 2 + 1 = <strong>15 comparações, sempre</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-duzentas-ao-contrario">5. Duzentas ao contrário</h4>
+<p><strong>Enunciado.</strong> Por que a inserção faz 19.900 comparações quando 200 caixas chegam na ordem contrária?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Cada caixa nova é menor que todas as anteriores e passa por todas elas. A segunda compara 1 vez, a terceira, 2, e a última, 199.</p>
+<p><strong>Resposta:</strong> porque 1 + 2 + … + 199 = 199 × 200 ÷ 2 = <strong>19.900 comparações</strong>.</p>
+</div></details>
+<h3 id="exercicios-escolher-e-testar">Escolher e testar</h3>
+<h4 id="exercicios-6-uma-palavra-a-mais">6. Uma palavra a mais</h4>
+<p><strong>Enunciado.</strong> Na inserção, alguém trocou a pergunta &quot;é menor que a anterior?&quot; por &quot;é menor ou igual à anterior?&quot;. O que se perde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A lista ainda sai em ordem. Mas, no empate, a caixa nova passa à frente da que já estava lá.</p>
+<p><strong>Resposta:</strong> perde-se a <strong>ordem de chegada</strong> entre iguais: o método deixa de ser estável.</p>
+</div></details>
+<h4 id="exercicios-7-quando-gravar-custa-caro">7. Quando gravar custa caro</h4>
+<p><strong>Enunciado.</strong> Num aparelho, gravar é muito caro, e comparar é barato. Qual dos três métodos simples você escolheria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A bolha e a inserção podem mexer em muitas caixas a cada volta. A seleção faz, no máximo, uma troca por volta.</p>
+<p><strong>Resposta:</strong> a <strong>seleção</strong>: são no máximo n − 1 trocas para n caixas.</p>
+</div></details>
+<h4 id="exercicios-8-o-teste-que-passa-enganado">8. O teste que passa enganado</h4>
+<p><strong>Enunciado.</strong> Um teste só confere se a lista que saiu está em ordem. Por que isso não basta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Uma função que devolve sempre <code>[1, 1, 1]</code> passaria no teste, mesmo recebendo <code>[3, 1, 2]</code>. A saída está em ordem, e as caixas sumiram.</p>
+<p><strong>Resposta:</strong> falta conferir se os itens <strong>são os mesmos de antes</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-chegaram-tres">9. Chegaram três</h4>
+<p><strong>Enunciado.</strong> A lista tem 5 mil caixas, já em ordem, e chegam mais 3. É melhor encaixar as três ou reordenar tudo com a seleção?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Encaixar custa, no máximo, umas 5 mil comparações por caixa nova: cerca de 15 mil. A seleção compara quase 5 mil vezes 5 mil, dividido por 2.</p>
+<p><strong>Resposta:</strong> <strong>encaixar as três</strong>. Reordenar custaria mais de 12 milhões de comparações.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-teste-passou-e-os-empates-se-misturaram">1. O teste passou, e os empates se misturaram</h3>
+<p>Alguns motores de JavaScript já usaram um método estável para listas curtas e outro, não estável, para as longas. Quem testava com poucos itens via os empates na ordem certa. Com a lista de verdade, eles podiam se misturar.</p>
+<p>A história terminou com a estabilidade virando regra da linguagem JavaScript.</p>
+<p><strong>A lição para os seus testes:</strong> quando a ordem dos empates importa, teste com uma lista comprida e com valores repetidos.</p>
+<p><strong>Fonte:</strong> <a href="https://v8.dev/features/stable-sort" target="_blank" rel="noopener noreferrer">V8, Stable Array.prototype.sort<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-insercao-ainda-trabalha">2. A inserção ainda trabalha</h3>
+<p>Os métodos rápidos dividem a lista em pedaços cada vez menores. Num pedaço bem pequeno, a organização custa mais do que o serviço, e a inserção, que é simples, ganha.</p>
+<p>Por isso, ela continua dentro de ordenações famosas. O texto sobre a ordenação do V8 conta que o método antigo mudava para a inserção quando o pedaço tinha até 10 itens.</p>
+<p><strong>A ideia que se leva:</strong> um método &quot;pior&quot; no papel pode ser o melhor para o tamanho que você tem.</p>
+<p><strong>Fonte:</strong> <a href="https://v8.dev/blog/array-sort" target="_blank" rel="noopener noreferrer">V8, Getting things sorted in V8<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-10-que-veio-antes-do-9">3. O 10 que veio antes do 9</h3>
+<p><strong>Exemplo nosso.</strong> Uma tela mostrava os andares de um prédio nesta ordem: 1, 10, 2, 9. O código era só <code>andares.sort()</code>.</p>
+<p>Sem outra instrução, o JavaScript compara como <strong>texto</strong>. No texto, &quot;10&quot; vem antes de &quot;2&quot;, porque &quot;1&quot; vem antes de &quot;2&quot;. A MDN avisa.</p>
+<p>Para números, diga como comparar: <code>andares.sort((a, b) =&gt; a - b)</code>. O resultado negativo põe o <code>a</code> na frente; o positivo, o <code>b</code>; e zero deixa os dois como estavam.</p>
+<p><strong>Para conferir:</strong> <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" target="_blank" rel="noopener noreferrer">MDN, Array.prototype.sort<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Algoritmos e Complexidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos-e-complexidade/jogar-metade-fora"><span>Anterior:</span> Jogar metade fora</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos-e-complexidade/por-em-ordem-em-pedacos"><span>Próximo:</span> Pôr em ordem, em pedaços</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

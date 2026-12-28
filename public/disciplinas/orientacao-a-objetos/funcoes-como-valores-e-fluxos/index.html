@@ -1,0 +1,385 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Funções como valores e fluxos | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Passar uma função adiante e escolher, transformar e agrupar itens sem escrever o laço." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/funcoes-como-valores-e-fluxos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Funções como valores e fluxos | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Passar uma função adiante e escolher, transformar e agrupar itens sem escrever o laço." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/funcoes-como-valores-e-fluxos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Funções como valores e fluxos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 8 de 11</p>
+        <h1>Funções como valores e fluxos</h1>
+        <p class="faixa__resumo">Passar uma função adiante e escolher, transformar e agrupar itens sem escrever o laço.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/funcoes-como-valores-e-fluxos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#lambda">Lambda</a></li>
+                  <li class="guia-sumario__n3"><a href="#fluxo">Fluxo</a></li>
+                  <li class="guia-sumario__n3"><a href="#agrupar">Agrupar</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-resposta-que-pode-nao-existir">Uma resposta que pode não existir</a></li>
+                  <li class="guia-sumario__n3"><a href="#fluxo-ou-laco">Fluxo ou laço?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-funcoes-e-fluxos">Funções e fluxos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-escolher-a-interface">1. Escolher a interface</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-nomes-com-b">2. Nomes com B</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-soma-dos-quadrados-dos-impares">3. A soma dos quadrados dos ímpares</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-do-laco-para-o-fluxo">4. Do laço para o fluxo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quantos-foram-olhados">5. Quantos foram olhados?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-agrupar-e-responder">Agrupar e responder</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-palavras-por-tamanho">6. Palavras por tamanho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-menor-que-talvez-nao-exista">7. O menor que talvez não exista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-listas-dentro-de-listas">8. Listas dentro de listas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cuidados">Cuidados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-que-nao-compila">9. O que não compila?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-o-ponto-de-partida-da-conta">10. O ponto de partida da conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-a-ordem-dos-descontos">11. A ordem dos descontos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-aprovados-e-reprovados">12. Aprovados e reprovados</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-procurar-num-arquivo-que-nao-cabe-na-memoria">1. Procurar num arquivo que não cabe na memória</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-relatorio-por-cidade-ou-por-departamento">2. Um relatório por cidade ou por departamento</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-aviso-sobre-mudar-coisas-de-dentro-do-fluxo">3. O aviso sobre mudar coisas de dentro do fluxo</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma <strong>lambda</strong> é uma função guardada numa variável, para outra pessoa chamar depois.</li>
+<li>Por trás, ela é um objeto que cumpre uma <strong>interface de um método só</strong>.</li>
+<li>Um <strong>fluxo</strong> passa os itens por etapas: escolher, transformar, juntar.</li>
+<li>Nada anda até alguém pedir o <strong>resultado</strong>, e cada fluxo serve uma vez.</li>
+</ul>
+<h3 id="lambda">Lambda</h3>
+<p>Você já entregou uma função a alguém no <a href="/disciplinas/orientacao-a-objetos/colecoes-e-genericos">capítulo 6</a>: <code>livros.removeIf(l -&gt; l.getPaginas() &lt; 100)</code>. Quem percorre é a lista. Quem decide é a sua função.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>v -&gt; v.centavos() &gt; 1000            // recebe uma venda, responde sim ou não
+(a, b) -&gt; a + b                     // recebe duas coisas
+() -&gt; System.out.println(&quot;Oi&quot;)      // não recebe nada</code></pre></div>
+<p>Com mais de uma linha, entram as chaves e o <code>return</code>.</p>
+<h4 id="o-tipo-vem-de-uma-interface">O tipo vem de uma interface</h4>
+<p>A lambda não tem tipo sozinha. Ela cumpre uma interface que tenha <strong>um método sem corpo</strong>, a interface funcional. O Java já traz as mais usadas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O tipo vem de uma interface: Interface, Recebe e devolve, Método, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Interface</th><th scope="col">Recebe e devolve</th><th scope="col">Método</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>Predicate&lt;T&gt;</code></td><td>um T, e devolve sim ou não</td><td><code>test</code></td><td><code>v <span class="guia-inteiro">-&gt;</span> v.centavos() &gt; 1000</code></td></tr>
+<tr><td><code>Function&lt;T, R&gt;</code></td><td>um T, e devolve um R</td><td><code>apply</code></td><td><code>v <span class="guia-inteiro">-&gt;</span> v.produto()</code></td></tr>
+<tr><td><code>Consumer&lt;T&gt;</code></td><td>um T, e não devolve nada</td><td><code>accept</code></td><td><code>v <span class="guia-inteiro">-&gt;</span> System.out.println(v)</code></td></tr>
+<tr><td><code>Supplier&lt;T&gt;</code></td><td>nada, e devolve um T</td><td><code>get</code></td><td><code>() <span class="guia-inteiro">-&gt;</span> new ArrayList&lt;&gt;()</code></td></tr>
+</tbody></table></div>
+<p>E você pode escrever a sua. O <code>@FunctionalInterface</code> faz o Java conferir que há um método só:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@FunctionalInterface
+public interface Desconto {
+    int aplicar(int centavos);
+
+    default Desconto depois(Desconto outro) {
+        return centavos -&gt; outro.aplicar(aplicar(centavos));
+    }
+}</code></pre></div>
+<p>O <code>depois</code> recebe uma função e devolve outra. É como encaixar peças: <code>Desconto.porcentagem(10).depois(Desconto.fixo(100))</code>.</p>
+<h4 id="quando-ja-existe-um-metodo-com-nome">Quando já existe um método com nome</h4>
+<p><code>v -&gt; v.produto()</code> só chama um método. Dá para citar o método: <code>Venda::produto</code>. É o mesmo valor, com menos símbolos.</p>
+<h4 id="o-que-a-lambda-leva-junto">O que a lambda leva junto</h4>
+<p>Ela pode usar uma variável de fora, mas leva uma <strong>cópia</strong>. Por isso, o Java exige que essa variável receba valor uma vez só. Se você precisa somar, não mude uma variável de fora: peça a soma ao fluxo.</p>
+<h3 id="fluxo">Fluxo</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>List&lt;String&gt; caros = vendas.stream()
+        .filter(v -&gt; v.centavos() &gt; 1000)   // escolher
+        .map(Venda::produto)                // transformar
+        .sorted()
+        .toList();                          // o pedido</code></pre></div>
+<p>Leia de cima para baixo: das vendas, as de mais de 1000, delas o produto, em ordem, numa lista.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fluxo: Etapa, Exemplos, Faz andar?" tabindex="0"><table>
+<thead><tr><th scope="col">Etapa</th><th scope="col">Exemplos</th><th scope="col">Faz andar?</th></tr></thead>
+<tbody>
+<tr><td>do meio</td><td><code>filter</code>, <code>map</code>, <code>distinct</code>, <code>sorted</code>, <code>limit</code></td><td>não: só anota</td></tr>
+<tr><td>final</td><td><code>toList</code>, <code>count</code>, <code>sum</code>, <code>max</code>, <code>findFirst</code>, <code>forEach</code>, <code>collect</code></td><td>sim</td></tr>
+</tbody></table></div>
+<p>Três consequências:</p>
+<ul>
+<li><strong>É preguiçoso.</strong> Cada item faz o caminho até o fim antes do próximo. Se o <code>findFirst</code> achou, o resto nem é olhado.</li>
+<li><strong>É de uma vez só.</strong> Depois da etapa final, peça outro à lista.</li>
+<li><strong>Não muda a origem.</strong> E você também não deve mudá-la durante a passada.</li>
+</ul>
+<p>A ordem das etapas conta. <code>limit(2)</code> antes do <code>filter</code> corta primeiro e escolhe depois.</p>
+<h4 id="numeros">Números</h4>
+<p><code>mapToInt</code> abre um fluxo de <code>int</code>, com <code>sum</code>, <code>average</code> e <code>max</code>. Sem ele, cada número seria um objeto <code>Integer</code>.</p>
+<h3 id="agrupar">Agrupar</h3>
+<p>O <code>groupingBy</code> monta um mapa. Ele tem três formas, e cada uma acrescenta uma parte:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Agrupar: Forma, O que sai" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">O que sai</th></tr></thead>
+<tbody>
+<tr><td><code>groupingBy(chave)</code></td><td>cada chave com a <strong>lista</strong> dos itens</td></tr>
+<tr><td><code>groupingBy(chave, oQueFazer)</code></td><td>cada chave com o resultado: contagem, soma, outro conjunto</td></tr>
+<tr><td><code>groupingBy(chave, ondeGuardar, oQueFazer)</code></td><td>o mesmo, no mapa que você escolher</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>vendas.stream().collect(Collectors.groupingBy(
+        Venda::loja, TreeMap::new, Collectors.summingInt(Venda::centavos)));
+// {Bairro=9300, Centro=1850}</code></pre></div>
+<p>Nas duas primeiras, a documentação não garante qual mapa vem. Se a ordem das chaves importa, use a terceira.</p>
+<p>Quando a pergunta é só sim ou não, o <code>partitioningBy</code> divide em dois: <code>true</code> e <code>false</code>. Os dois grupos sempre existem, mesmo vazios.</p>
+<h3 id="uma-resposta-que-pode-nao-existir">Uma resposta que pode não existir</h3>
+<p>Qual é a maior venda de uma lista vazia? O <code>max</code> devolve um <code>Optional</code>: uma caixa com um item ou sem nenhum.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>String nome = relatorio.maior().map(Venda::produto).orElse(&quot;nenhuma&quot;);</code></pre></div>
+<ul>
+<li><code>orElse</code>: a reserva. <code>orElseThrow</code>: uma exceção. <code>ifPresent</code>: só faz se houver.</li>
+<li>Use para a <strong>resposta</strong> de um método. Para um campo ou um parâmetro, não foi feito para isso.</li>
+<li>Evite o <code>get()</code>: ele falha quando a caixa está vazia, e o nome não avisa.</li>
+</ul>
+<h3 id="fluxo-ou-laco">Fluxo ou laço?</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fluxo ou laço?: Prefira o fluxo, Prefira o laço" tabindex="0"><table>
+<thead><tr><th scope="col">Prefira o fluxo</th><th scope="col">Prefira o laço</th></tr></thead>
+<tbody>
+<tr><td>escolher, transformar, somar, agrupar</td><td>parar no meio por mais de um motivo</td></tr>
+<tr><td>dá para ler as etapas em voz alta</td><td>cada volta muda várias coisas</td></tr>
+</tbody></table></div>
+<p>Os dois estão certos. Se a lambda passou de umas três linhas, dê um nome a ela: um método.</p>
+<p>A <a href="/laboratorio/funcoes-como-valores-e-fluxos">demonstração</a> mostra cada item andando pelo fluxo e os erros mais comuns.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que uma interface com dois métodos sem corpo não aceita uma lambda?</li>
+<li>Num fluxo com <code>filter</code> e <code>map</code>, mas sem etapa final, quantos itens são olhados?</li>
+<li>O que <code>groupingBy(Venda::loja)</code> devolve para uma loja sem vendas?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>O Java não saberia qual dos dois ela está escrevendo.</li>
+<li>Nenhum.</li>
+<li>Nada: a chave nem aparece no mapa. Só entra quem veio de algum item.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-funcoes-e-fluxos">Funções e fluxos</h3>
+<h4 id="exercicios-1-escolher-a-interface">1. Escolher a interface</h4>
+<p><strong>Enunciado.</strong> Que interface do Java serve para cada função, e o que ela responde? a) <code>n -&gt; n % 2 == 0</code>, com 7 b) <code>t -&gt; t.length()</code>, com &quot;fluxo&quot; c) <code>(a, b) -&gt; a &gt; b ? a : b</code>, com 3 e 9</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li>a) Recebe um e responde sim ou não: <code>Predicate&lt;Integer&gt;</code>. 7 é ímpar.</li>
+<li>b) Recebe um tipo e devolve outro: <code>Function&lt;String, Integer&gt;</code>.</li>
+<li>c) Recebe dois do mesmo tipo e devolve um deles: <code>BinaryOperator&lt;Integer&gt;</code>.</li>
+</ul>
+<p><strong>Resposta.</strong> <code>false</code>, 5 e 9.</p>
+</div></details>
+<h4 id="exercicios-2-nomes-com-b">2. Nomes com B</h4>
+<p><strong>Enunciado.</strong> De &quot;Bia&quot;, &quot;Ana&quot;, &quot;Caio&quot; e &quot;Beto&quot;, quero os que começam com B, em maiúsculas e em ordem alfabética.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> São três etapas do meio e uma final. Ordeno depois de escolher, para ordenar menos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>List&lt;String&gt; comB = nomes.stream()
+        .filter(n -&gt; n.startsWith(&quot;B&quot;))
+        .map(String::toUpperCase)
+        .sorted()
+        .toList();</code></pre></div>
+<p><strong>Resposta.</strong> <code>[BETO, BIA]</code>.</p>
+</div></details>
+<h4 id="exercicios-3-a-soma-dos-quadrados-dos-impares">3. A soma dos quadrados dos ímpares</h4>
+<p><strong>Enunciado.</strong> De 1 a 5, some os quadrados dos ímpares.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <code>IntStream.rangeClosed(1, 5)</code> dá os números, com o 5. Ímpares: 1, 3 e 5. Quadrados: 1, 9 e 25.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int soma = IntStream.rangeClosed(1, 5)
+        .filter(n -&gt; n % 2 != 0)
+        .map(n -&gt; n * n)
+        .sum();</code></pre></div>
+<p><strong>Resposta.</strong> 35.</p>
+</div></details>
+<h4 id="exercicios-4-do-laco-para-o-fluxo">4. Do laço para o fluxo</h4>
+<p><strong>Enunciado.</strong> Reescreva com um fluxo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>List&lt;String&gt; caros = new ArrayList&lt;&gt;();
+for (Venda v : vendas) {
+    if (v.centavos() &gt; 1000) {
+        caros.add(v.produto());
+    }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O <code>if</code> é um <code>filter</code>. O que entra na lista não é a venda, e sim o produto: um <code>map</code>. O <code>add</code> é a etapa final.</p>
+<p><strong>Resposta.</strong> <code>vendas.stream().filter(v -&gt; v.centavos() &gt; 1000).map(Venda::produto).toList()</code>. Há uma diferença: a lista do <code>toList</code> não aceita mudanças. Se precisar mudar depois, use <code>collect(Collectors.toCollection(ArrayList::new))</code>.</p>
+</div></details>
+<h4 id="exercicios-5-quantos-foram-olhados">5. Quantos foram olhados?</h4>
+<p><strong>Enunciado.</strong> De 3, 8, 12, 15 e 20, um fluxo faz <code>.filter(n -&gt; n &gt; 10).findFirst()</code>. Qual é a resposta, e quantos números passaram pelo filtro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O 3 e o 8 são olhados e recusados. O 12 passa, e o <code>findFirst</code> já tem o que queria.</p>
+<p><strong>Resposta.</strong> 12, com 3 números olhados. O 15 e o 20 ficaram de fora.</p>
+</div></details>
+<h3 id="exercicios-agrupar-e-responder">Agrupar e responder</h3>
+<h4 id="exercicios-6-palavras-por-tamanho">6. Palavras por tamanho</h4>
+<p><strong>Enunciado.</strong> Agrupe &quot;sol&quot;, &quot;mar&quot;, &quot;lua&quot;, &quot;nuvem&quot;, &quot;vento&quot; e &quot;céu&quot; pelo tamanho. Depois, troque as listas pela quantidade.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A chave é <code>String::length</code>. A primeira pergunta usa a forma mais simples. A segunda acrescenta o que fazer com o grupo: contar.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>palavras.stream().collect(Collectors.groupingBy(String::length));
+palavras.stream().collect(Collectors.groupingBy(String::length, Collectors.counting()));</code></pre></div>
+<p><strong>Resposta.</strong> Primeiro, 3 com [sol, mar, lua, céu] e 5 com [nuvem, vento]. Depois, 3 com 4 e 5 com 2.</p>
+</div></details>
+<h4 id="exercicios-7-o-menor-que-talvez-nao-exista">7. O menor que talvez não exista</h4>
+<p><strong>Enunciado.</strong> Escreva um método que devolve a menor nota abaixo de 7, ou -1 se todos passaram. Teste com 8, 5 e 10, e com nenhuma nota.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>min</code> de um fluxo de <code>int</code> devolve um <code>OptionalInt</code>. O <code>orElse</code> dá a reserva.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>static int menorAbaixoDeSete(int[] notas) {
+    return Arrays.stream(notas).filter(n -&gt; n &lt; 7).min().orElse(-1);
+}</code></pre></div>
+<p><strong>Resposta.</strong> 5 e -1. Se -1 pudesse ser uma nota, seria melhor devolver o próprio <code>OptionalInt</code>.</p>
+</div></details>
+<h4 id="exercicios-8-listas-dentro-de-listas">8. Listas dentro de listas</h4>
+<p><strong>Enunciado.</strong> Cada pedido tem uma lista de produtos: o primeiro tem &quot;caneta&quot; e &quot;lápis&quot;, o segundo não tem nada, e o terceiro tem &quot;caneta&quot;. Quais produtos foram pedidos, sem repetir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Um <code>map</code> daria três listas. O <code>flatMap</code> abre cada uma e põe os itens no mesmo fluxo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>pedidos.stream().flatMap(p -&gt; p.produtos().stream()).distinct().toList();</code></pre></div>
+<p><strong>Resposta.</strong> <code>[caneta, lápis]</code>. O pedido vazio não atrapalha.</p>
+</div></details>
+<h3 id="exercicios-cuidados">Cuidados</h3>
+<h4 id="exercicios-9-o-que-nao-compila">9. O que não compila?</h4>
+<p><strong>Enunciado.</strong> Qual destas o Java recusa? Por quê?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int limite = 10;
+Predicate&lt;Integer&gt; a = n -&gt; n &gt; limite;   // 1
+limite = 20;                              // 2
+Runnable b = () -&gt; System.out.println(1); // 3</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A lambda da linha 1 leva uma cópia do <code>limite</code>. Isso só é aceito se ele nunca mudar, e a linha 2 muda.</p>
+<p><strong>Resposta.</strong> O erro aparece na linha 1, e a culpa é da 2. A linha 3 está certa. Para consertar, crie outra variável em vez de mudar o <code>limite</code>.</p>
+</div></details>
+<h4 id="exercicios-10-o-ponto-de-partida-da-conta">10. O ponto de partida da conta</h4>
+<p><strong>Enunciado.</strong> Quanto dá, com 100 e 200: a) <code>reduce(0, Integer::sum)</code> b) <code>reduce(1000, Integer::sum)</code>? E c) um fluxo vazio, com <code>reduce(1, (x, y) -&gt; x * y)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro valor é de onde a conta parte. Ele deve ser neutro: 0 para somar, 1 para multiplicar. Com 1000, a resposta sai 1000 a mais. E, num fluxo dividido em partes para rodar em paralelo, os 1000 entrariam uma vez em cada parte.</p>
+<p><strong>Resposta.</strong> 300, 1300 e 1. A segunda está errada para uma soma.</p>
+</div></details>
+<h4 id="exercicios-11-a-ordem-dos-descontos">11. A ordem dos descontos</h4>
+<p><strong>Enunciado.</strong> Um produto custa R$ 100,00. Há 20% de desconto e um cupom de R$ 5,00. Quanto se paga em cada ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Em centavos: cupom primeiro, 10.000 - 500 = 9.500, e 80% disso é 7.600. Porcentagem primeiro, 8.000, e menos 500 dá 7.500.</p>
+<p><strong>Resposta.</strong> R$ 76,00 com o cupom antes, e R$ 75,00 com a porcentagem antes. O <code>depois</code> do capítulo deixa a ordem escrita no código, onde dá para conferir.</p>
+</div></details>
+<h4 id="exercicios-12-aprovados-e-reprovados">12. Aprovados e reprovados</h4>
+<p><strong>Enunciado.</strong> Ana tirou 8, Bia tirou 5 e Caio tirou 7. Separe os nomes de quem tem 7 ou mais dos outros.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> A pergunta é de sim ou não: <code>partitioningBy</code>. Quero os nomes, e não os alunos, então junto um <code>mapping</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Map&lt;Boolean, List&lt;String&gt;&gt; grupos = alunos.stream().collect(Collectors.partitioningBy(
+        a -&gt; a.nota() &gt;= 7, Collectors.mapping(Aluno::nome, Collectors.toList())));</code></pre></div>
+<p><strong>Resposta.</strong> <code>true</code> com [Ana, Caio] e <code>false</code> com [Bia]. Se todos passassem, o grupo <code>false</code> existiria, vazio.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-procurar-num-arquivo-que-nao-cabe-na-memoria">1. Procurar num arquivo que não cabe na memória</h3>
+<p>Um registro de servidor pode ter gigabytes. O <code>Files.lines</code> devolve um fluxo de linhas que lê o arquivo aos poucos, à medida que o fluxo anda. O <code>readAllLines</code> poria tudo numa lista.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try (Stream&lt;String&gt; linhas = Files.lines(Path.of(&quot;servidor.log&quot;))) {
+    long erros = linhas.filter(l -&gt; l.contains(&quot;ERRO&quot;)).count();
+}</code></pre></div>
+<p>Este fluxo segura um arquivo aberto. Por isso, ele fica dentro de um <code>try</code> com recurso, do <a href="/disciplinas/orientacao-a-objetos/excecoes">capítulo 5</a>. Um fluxo de lista não precisa disso.</p>
+<p><strong>Fontes:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html" target="_blank" rel="noopener noreferrer">Files.lines<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html" target="_blank" rel="noopener noreferrer">Stream<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-relatorio-por-cidade-ou-por-departamento">2. Um relatório por cidade ou por departamento</h3>
+<p>A documentação do Java usa dois casos que aparecem em qualquer empresa: funcionários por departamento e sobrenomes por cidade, com as cidades em ordem. O segundo usa a forma de três partes:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Map&lt;Cidade, Set&lt;String&gt;&gt; nomes = pessoas.stream().collect(
+        groupingBy(Pessoa::cidade, TreeMap::new, mapping(Pessoa::sobrenome, toSet())));</code></pre></div>
+<p>Se os dados estão num banco e são muitos, deixe o banco agrupar, com o <code>GROUP BY</code>. Trazer um milhão de linhas para somar aqui custa caro.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html" target="_blank" rel="noopener noreferrer">Collectors<span class="sr-only"> (abre em nova aba)</span></a>. O exemplo foi adaptado.</p>
+<h3 id="usos-praticos-3-o-aviso-sobre-mudar-coisas-de-dentro-do-fluxo">3. O aviso sobre mudar coisas de dentro do fluxo</h3>
+<p>A cena &quot;tirar da lista enquanto passa por ela&quot; está na documentação: a função que você entrega ao fluxo não deve mudar a origem dos dados. O mesmo texto desaconselha juntar resultados numa lista de fora, com <code>forEach(lista::add)</code>. Num fluxo dividido entre threads, itens podem se perder.</p>
+<p>O jeito certo é pedir a lista ao fluxo, com <code>toList()</code>.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html" target="_blank" rel="noopener noreferrer">java.util.stream<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/do-arquivo-ao-programa"><span>Anterior:</span> Do arquivo ao programa</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/threads"><span>Próximo:</span> Threads</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

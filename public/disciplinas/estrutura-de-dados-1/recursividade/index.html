@@ -1,0 +1,482 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recursividade | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Resolver um problema com uma versão menor dele: caso base, pilha de chamadas e quando evitar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/recursividade" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Recursividade | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Resolver um problema com uma versão menor dele: caso base, pilha de chamadas e quando evitar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/recursividade" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Recursividade</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 2 de 11</p>
+        <h1>Recursividade</h1>
+        <p class="faixa__resumo">Resolver um problema com uma versão menor dele: caso base, pilha de chamadas e quando evitar.</p>
+        <p class="faixa__meta"><span>15 min de leitura</span> <span>11 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/recursividade">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#recursividade">Recursividade</a></li>
+                  <li class="guia-sumario__n3"><a href="#condicao-de-parada">Condição de parada</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-pilha-de-execucao">A pilha de execução</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplos">Exemplos</a></li>
+                  <li class="guia-sumario__n3"><a href="#substituicao-de-iteracao-por-recorrencia">Substituição de iteração por recorrência</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-usar">Quando usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escrever-a-recursao">Escrever a recursão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-apertos-de-mao">1. Apertos de mão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-somar-algarismos-ate-sobrar-um">2. Somar algarismos até sobrar um</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantas-vezes-a-letra-aparece">3. Quantas vezes a letra aparece?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-caminhos-no-quarteirao">4. Caminhos no quarteirão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-inverter-sem-outro-vetor">5. Inverter sem outro vetor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-ponto-dos-milhares">6. O ponto dos milhares</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender-e-transformar">Entender e transformar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-dobrar-de-um-lado-cortar-do-outro">7. Dobrar de um lado, cortar do outro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quem-usa-mais-pilha">8. Quem usa mais pilha?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-do-laco-para-a-recursao">9. Do laço para a recursão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-para-ou-nao-para">10. Para ou não para?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-anotar-para-nao-refazer">11. Anotar para não refazer</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-pastas-dentro-de-pastas-no-git">1. Pastas dentro de pastas no Git</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-json-dentro-de-json">2. JSON dentro de JSON</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-erro-too-much-recursion-do-navegador">3. O erro &quot;too much recursion&quot; do navegador</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma função recursiva resolve um problema chamando a si mesma com um problema <strong>menor</strong>.</li>
+<li>O <strong>caso base</strong> é a pergunta tão pequena que já tem resposta. Sem ele, a função não para.</li>
+<li>Cada chamada espera numa pilha até a de cima responder.</li>
+<li>Recursão deixa muita coisa mais clara, mas gasta memória e pode repetir contas.</li>
+</ul>
+<h3 id="recursividade">Recursividade</h3>
+<p>Imagine uma fila de cinema. Você quer saber em que lugar está e não enxerga a frente. Pergunta à pessoa da sua frente em que lugar <strong>ela</strong> está e soma 1. Ela faz a mesma pergunta a quem está na frente dela. A primeira pessoa não precisa perguntar a ninguém: ela sabe que é a número 1. A resposta volta, de pessoa em pessoa, até você.</p>
+<p>A pergunta é sempre a mesma, a fila é cada vez menor, e a primeira pessoa é o caso base.</p>
+<h4 id="algoritmo-recursivo-generico">Algoritmo recursivo genérico</h4>
+<ol>
+<li>O problema é pequeno a ponto de a resposta ser conhecida? Responda.</li>
+<li>Se não, faça a mesma pergunta para um problema <strong>menor</strong>.</li>
+<li>Use a resposta recebida para montar a sua.</li>
+</ol>
+<p>Antes de escrever, responda a três perguntas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Algoritmo recursivo genérico: Pergunta, No fatorial" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">No fatorial</th></tr></thead>
+<tbody>
+<tr><td>Qual é o caso base?</td><td>0! = 1</td></tr>
+<tr><td>O que diminui a cada chamada?</td><td>n vira n − 1</td></tr>
+<tr><td>Como a resposta menor ajuda?</td><td>n! = n · (n − 1)!</td></tr>
+</tbody></table></div>
+<p>Se nada diminui, ou se a diminuição pode <strong>pular</strong> o caso base, a função não termina.</p>
+<h4 id="direta-e-indireta">Direta e indireta</h4>
+<p>Na recursão <strong>direta</strong>, a função chama a si mesma. Na <strong>indireta</strong>, A chama B, e B chama A. As regras são as mesmas.</p>
+<h3 id="condicao-de-parada">Condição de parada</h3>
+<p>O fatorial com <code>if (n == 0) return 1;</code> funciona para 0, 1, 2 e assim por diante. E para −1? O n vira −2, −3 e nunca passa por zero. Por isso, quem recebe um valor de fora precisa conferir antes de começar.</p>
+<h3 id="a-pilha-de-execucao">A pilha de execução</h3>
+<p>Cada chamada guarda os próprios parâmetros, as variáveis locais e o ponto para onde deve voltar. Esse conjunto se chama <strong>registro de ativação</strong>. Eles ficam empilhados:</p>
+<ul>
+<li>chamar põe um registro no topo;</li>
+<li>responder tira o registro do topo, e a chamada de baixo continua de onde parou.</li>
+</ul>
+<p>Para <code>fatorial(4)</code>, a pilha chega a <strong>5</strong> registros, de <code>fatorial(4)</code> a <code>fatorial(0)</code>. Só depois as multiplicações acontecem: 1, 1, 2, 6, 24.</p>
+<p>A pilha tem tamanho limitado. Quando ela acaba, o programa é interrompido: é o <strong>estouro de pilha</strong>. Ele acontece sem caso base e também com caso base, se o n for grande demais.</p>
+<p>A <a href="/laboratorio/recursividade">demonstração</a> mostra a pilha crescendo e diminuindo, chamada por chamada. A pilha dela tem só 6 lugares, para o estouro caber na tela.</p>
+<h3 id="exemplos">Exemplos</h3>
+<h4 id="potencia">Potência</h4>
+<p>Multiplicar x por ele mesmo n vezes faz n chamadas. Dá para cortar o problema <strong>ao meio</strong>:</p>
+<ul>
+<li>calcule x elevado à metade de n, sem a parte decimal, e multiplique o resultado por ele mesmo;</li>
+<li>se n é ímpar, multiplique por x mais uma vez.</li>
+</ul>
+<p>Para n = 1.000, são 11 chamadas em vez de 1.001. O cuidado é guardar a metade numa variável: chamar a função duas vezes desfaz o ganho.</p>
+<h4 id="maior-divisor-comum">Maior divisor comum</h4>
+<p>O método de Euclides troca o par (a, b) por (b, resto de a por b), até o resto ser zero:</p>
+<p>mdc(84, 30) → mdc(30, 24) → mdc(24, 6) → mdc(6, 0) = <strong>6</strong></p>
+<h4 id="fibonacci">Fibonacci</h4>
+<p>Cada termo é a soma dos dois anteriores: 1, 1, 2, 3, 5, 8, 13…</p>
+<p>A versão que copia a definição faz <strong>duas</strong> chamadas por vez e repete contas. No termo 5, a conta de <code>fibonacci(2)</code> se repete 3 vezes. O número de chamadas para o termo n é 2 · F(n) − 1:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fibonacci: Termo, Chamadas" tabindex="0"><table>
+<thead><tr><th scope="col">Termo</th><th scope="col">Chamadas</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>9</td></tr>
+<tr><td>10</td><td>109</td></tr>
+<tr><td>20</td><td>13.529</td></tr>
+<tr><td>30</td><td>1.664.079</td></tr>
+</tbody></table></div>
+<p>A saída é levar os dois últimos termos junto, como parâmetros. Aí são n chamadas. O problema não era a recursão, e sim refazer contas.</p>
+<h4 id="intervalo">Intervalo</h4>
+<p>A posição de uma linha em relação à chamada muda tudo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Intervalo: Mostrar…, Resultado de 1 a 3" tabindex="0"><table>
+<thead><tr><th scope="col">Mostrar…</th><th scope="col">Resultado de 1 a 3</th></tr></thead>
+<tbody>
+<tr><td><strong>antes</strong> de chamar</td><td>1 2 3</td></tr>
+<tr><td><strong>depois</strong> de chamar</td><td>3 2 1</td></tr>
+</tbody></table></div>
+<p>O que vem antes acontece na ida. O que vem depois acontece na volta, quando a pilha esvazia.</p>
+<h4 id="vetores">Vetores</h4>
+<p>Para achar o maior de n valores, compare o último com o maior dos outros n − 1. Um vetor de 1 posição é o caso base. A mesma forma serve para somar, contar e procurar.</p>
+<h3 id="substituicao-de-iteracao-por-recorrencia">Substituição de iteração por recorrência</h3>
+<p>Todo laço pode virar recursão:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Substituição de iteração por recorrência: No laço, Na recursão" tabindex="0"><table>
+<thead><tr><th scope="col">No laço</th><th scope="col">Na recursão</th></tr></thead>
+<tbody>
+<tr><td>variável que muda</td><td>parâmetro</td></tr>
+<tr><td>condição para continuar</td><td>contrário do caso base</td></tr>
+<tr><td><code>i++</code></td><td>chamada com <code><span class="guia-inteiro">i + 1</span></code></td></tr>
+</tbody></table></div>
+<p>O caminho de volta também existe. Às vezes, ele precisa de uma pilha feita à mão.</p>
+<h3 id="quando-usar">Quando usar</h3>
+<p><strong>Recursão ajuda</strong> quando o problema já é recursivo: pastas dentro de pastas, árvores, expressões com parênteses, dividir para conquistar.</p>
+<p><strong>Um laço é melhor</strong> quando há um caminho só e o n pode ser grande. Somar um milhão de números com um milhão de chamadas pode estourar a pilha. O laço usa sempre a mesma memória.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li><code>int f(int n) { return n == 0 ? 0 : 1 + f(n - 2); }</code> funciona para todo n positivo?</li>
+<li>Quantos registros a pilha chega a ter em <code>somatorio(10)</code>, com caso base no 0?</li>
+<li>Por que <code>fibonacci(40)</code> demora na versão ingênua, se a pilha dela nem passa de 39 registros?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Não. Com n ímpar, ele passa de 1 para −1, pula o zero e não para.</li>
+<li>11: do 10 ao 0.</li>
+<li>A pilha mede a <strong>altura</strong>, e não o total de chamadas. São mais de 200 milhões de chamadas, uma depois da outra.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os trechos em C++ desta página são curtos e não foram compilados.</p>
+<h3 id="exercicios-escrever-a-recursao">Escrever a recursão</h3>
+<h4 id="exercicios-1-apertos-de-mao">1. Apertos de mão</h4>
+<p><strong>Enunciado.</strong> Numa reunião com n pessoas, cada uma aperta a mão de todas as outras, uma vez só. Quantos apertos são? Responda com uma função recursiva.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Caso base: com 1 pessoa, são 0 apertos.</li>
+<li>O que diminui: imagine a reunião <strong>sem</strong> a última pessoa que chegou. São n − 1.</li>
+<li>Montagem: quem chegou por último aperta a mão das n − 1 que já estavam.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>int apertos(int n) {               // n &gt;= 1
+    if (n == 1) return 0;
+    return apertos(n - 1) + (n - 1);
+}</code></pre></div>
+<p><strong>Exemplo.</strong> Para 6 pessoas: 0 + 1 + 2 + 3 + 4 + 5 = <strong>15</strong>.</p>
+<p><strong>Sem recursão:</strong> n(n − 1)/2. Cada pessoa aperta n − 1 mãos, e cada aperto foi contado pelas duas. Para 30 pessoas, <strong>435</strong>.</p>
+<p><strong>A ideia que fica.</strong> Para montar a recursão, pergunte o que muda quando chega <strong>mais um</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-somar-algarismos-ate-sobrar-um">2. Somar algarismos até sobrar um</h4>
+<p><strong>Enunciado.</strong> Some os algarismos de um número. Se o resultado tiver mais de um algarismo, some de novo, até sobrar só um. Para 4072: 4 + 0 + 7 + 2 = 13, e 1 + 3 = <strong>4</strong>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> São duas recursões, uma dentro da outra.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int somaAlgarismos(int n) {        // n &gt;= 0
+    if (n &lt; 10) return n;
+    return somaAlgarismos(n / 10) + n % 10;
+}
+int reduzir(int n) {
+    if (n &lt; 10) return n;
+    return reduzir(somaAlgarismos(n));
+}</code></pre></div>
+<ul>
+<li>Na primeira, <code>n % 10</code> separa o último algarismo, e <code>n / 10</code> são os outros.</li>
+<li>Na segunda, o que diminui é o próprio número: a soma dos algarismos é sempre menor que um número de dois ou mais algarismos.</li>
+</ul>
+<p><strong>Exemplo longo.</strong> 999.999 → 54 → 9. Bastam duas somas.</p>
+<p><strong>E um número negativo?</strong> Ele é menor que 10 e voltaria como veio. Quem chama precisa recusar, ou tirar o sinal antes.</p>
+</div></details>
+<h4 id="exercicios-3-quantas-vezes-a-letra-aparece">3. Quantas vezes a letra aparece?</h4>
+<p><strong>Enunciado.</strong> Conte quantas vezes uma letra aparece num texto, sem usar laço. Em &quot;banana&quot;, o a aparece 3 vezes.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Caso base: quando a posição chega ao fim do texto, a conta é 0. O texto vazio já cai aqui.</li>
+<li>O que diminui: a parte do texto que falta olhar.</li>
+<li>Montagem: some 1 se a letra da posição é a procurada, mais a conta do resto.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>int quantas(const std::string&amp; texto, char letra, std::size_t i = 0) {
+    if (i == texto.size()) return 0;
+    return (texto[i] == letra ? 1 : 0) + quantas(texto, letra, i + 1);
+}</code></pre></div>
+<p><strong>Por que passar a posição, e não um texto menor?</strong> Criar um texto novo a cada chamada copiaria as letras que sobram: 5, 4, 3, 2, 1 e 0 em &quot;banana&quot;. Num texto de n letras, são n(n − 1)/2 letras copiadas. A posição custa um número só.</p>
+<p><strong>Altura da pilha:</strong> n + 1 registros. Para um texto de um milhão de letras, use um laço.</p>
+</div></details>
+<h4 id="exercicios-4-caminhos-no-quarteirao">4. Caminhos no quarteirão</h4>
+<p><strong>Enunciado.</strong> Numa grade de ruas, você começa na esquina de cima, à esquerda, e quer chegar à de baixo, à direita. Só anda para a direita ou para baixo. Quantos caminhos há numa grade de 3 × 3 esquinas? E de 4 × 4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Caso base: com uma linha ou uma coluna só, há <strong>um</strong> caminho, sempre reto.</li>
+<li>A última esquina é alcançada por cima ou pela esquerda.</li>
+<li>Montagem: some os caminhos até cada uma dessas duas.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>int caminhos(int linhas, int colunas) {   // as duas &gt;= 1
+    if (linhas == 1 || colunas == 1) return 1;
+    return caminhos(linhas - 1, colunas) + caminhos(linhas, colunas - 1);
+}</code></pre></div>
+<p><strong>A tabela dos resultados:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 4. Caminhos no quarteirão: Linhas, 1 coluna, 2 colunas, 3 colunas, 4 colunas" tabindex="0"><table>
+<thead><tr><th scope="col">Linhas</th><th scope="col">1 coluna</th><th scope="col">2 colunas</th><th scope="col">3 colunas</th><th scope="col">4 colunas</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>3</td><td>1</td><td>3</td><td><strong>6</strong></td><td>10</td></tr>
+<tr><td>4</td><td>1</td><td>4</td><td>10</td><td><strong>20</strong></td></tr>
+</tbody></table></div>
+<p>Cada número é a soma do de cima com o da esquerda.</p>
+<p><strong>Resposta:</strong> 6 e 20. O exercício 11 mostra por que esta versão fica lenta numa grade maior.</p>
+</div></details>
+<h4 id="exercicios-5-inverter-sem-outro-vetor">5. Inverter sem outro vetor</h4>
+<p><strong>Enunciado.</strong> Inverta um vetor com recursão, sem criar outro. {3, 8, 1, 9, 4} vira {4, 9, 1, 8, 3}.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Troque as duas pontas.</li>
+<li>O que sobra é o mesmo problema, com um trecho duas posições menor.</li>
+<li>Caso base: o trecho tem 0 ou 1 elemento.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>void inverter(int* v, int inicio, int fim) {
+    if (inicio &gt;= fim) return;
+    std::swap(v[inicio], v[fim]);
+    inverter(v, inicio + 1, fim - 1);
+}</code></pre></div>
+<p><strong>Por que <code>&gt;=</code>, e não <code>==</code>?</strong> Com quantidade ímpar, os dois se encontram no meio. Com quantidade par, eles se <strong>cruzam</strong> sem nunca ficar iguais. Com <code>==</code>, a função passaria direto e sairia do vetor.</p>
+<p><strong>Quantas chamadas?</strong> Para 5 elementos, 3: duas trocas e o caso base. Para 1.000, 501.</p>
+<p><strong>Vetor vazio:</strong> a chamada é com <code>inicio</code> 0 e <code>fim</code> −1. O caso base resolve.</p>
+</div></details>
+<h4 id="exercicios-6-o-ponto-dos-milhares">6. O ponto dos milhares</h4>
+<p><strong>Enunciado.</strong> Mostre um inteiro positivo com pontos entre os milhares: 1234567 aparece como 1.234.567.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Caso base: um número menor que 1.000 não tem ponto.</li>
+<li>Os três últimos algarismos são <code>n % 1000</code>. O resto do número é <code>n / 1000</code>.</li>
+<li>Mostre primeiro o resto do número, com a mesma função. Depois, o ponto e os três últimos.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>void mostrar(long long n) {
+    if (n &lt; 1000) { std::cout &lt;&lt; n; return; }
+    mostrar(n / 1000);
+    std::cout &lt;&lt; '.' &lt;&lt; std::setw(3) &lt;&lt; std::setfill('0') &lt;&lt; n % 1000;
+}</code></pre></div>
+<p><strong>A armadilha.</strong> Para 1002003, <code>n % 1000</code> vale 3. Sem completar com zeros, a tela mostra 1.2.3. O certo é <strong>1.002.003</strong>.</p>
+<p><strong>O zero continua ligado.</strong> O <code>setfill('0')</code> vale também depois da função. Para alinhar outra coisa com espaços, volte com <code>std::setfill(' ')</code>.</p>
+<p><strong>Por que a recursão combina?</strong> Os algarismos saem da conta do fim para o começo, e a tela precisa deles do começo para o fim. Mostrar <strong>depois</strong> da chamada inverte a ordem.</p>
+<p><strong>Quantas chamadas?</strong> Uma por grupo: 3 para 1234567.</p>
+</div></details>
+<h3 id="exercicios-entender-e-transformar">Entender e transformar</h3>
+<h4 id="exercicios-7-dobrar-de-um-lado-cortar-do-outro">7. Dobrar de um lado, cortar do outro</h4>
+<p><strong>Enunciado.</strong> O que esta função devolve para (7, 13)? E para dois números positivos quaisquer?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int f(int a, int b) {              // b &gt;= 0
+    if (b == 0) return 0;
+    int resto = f(2 * a, b / 2);
+    return b % 2 == 0 ? resto : resto + a;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Siga as chamadas e anote o <code>a</code> quando o <code>b</code> é ímpar:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Dobrar de um lado, cortar do outro: a, b, b é ímpar?, Entra na soma" tabindex="0"><table>
+<thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">b é ímpar?</th><th scope="col">Entra na soma</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>13</td><td>sim</td><td>7</td></tr>
+<tr><td>14</td><td>6</td><td>não</td><td>–</td></tr>
+<tr><td>28</td><td>3</td><td>sim</td><td>28</td></tr>
+<tr><td>56</td><td>1</td><td>sim</td><td>56</td></tr>
+<tr><td>112</td><td>0</td><td>caso base</td><td>0</td></tr>
+</tbody></table></div>
+<p>7 + 28 + 56 = <strong>91</strong>, que é 7 · 13.</p>
+<p><strong>Por que dá certo?</strong> Se b é par, a · b = 2a · (b/2). Se é ímpar, sobra um a, que entra na soma.</p>
+<p><strong>Quantas chamadas?</strong> O b cai pela metade: para 13, são 5. Para 1.000, são 11. Somar o a mil vezes faria 1.000 somas.</p>
+<p><strong>Resposta:</strong> o produto a · b.</p>
+</div></details>
+<h4 id="exercicios-8-quem-usa-mais-pilha">8. Quem usa mais pilha?</h4>
+<p><strong>Enunciado.</strong> Quantos registros cada função empilha, no máximo, com n = 10? E com n = 1.000.000?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a(int n) { return n &lt;= 0 ? 0 : 1 + a(n - 3); }
+int b(int n) { return n == 0 ? 0 : 1 + b(n / 2); }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Cada uma faz uma chamada só. A altura da pilha é o número de valores de n até o caso base, contando com ele.</p>
+<ul>
+<li><strong><code>a(10)</code>:</strong> 10, 7, 4, 1, −2. São <strong>5</strong>.</li>
+<li><strong><code>b(10)</code>:</strong> 10, 5, 2, 1, 0. Também são <strong>5</strong>.</li>
+</ul>
+<p>Com n = 10, elas empatam. Com um milhão:</p>
+<ul>
+<li><strong><code>a</code>:</strong> são 333.334 subtrações até passar de zero, e <strong>333.335</strong> registros.</li>
+<li><strong><code>b</code>:</strong> um milhão tem 20 algarismos em binário, e cada chamada tira um. São <strong>21</strong> registros.</li>
+</ul>
+<p><strong>A lição.</strong> Se cada registro ocupar 48 bytes, <code>a</code> precisa de 16 milhões de bytes, e muitos programas têm uma pilha de 1 a 8 milhões. A <code>b</code> usa cerca de mil.</p>
+<p><strong>E o que elas devolvem?</strong> O número de passos: 4 e 4 com n = 10.</p>
+</div></details>
+<h4 id="exercicios-9-do-laco-para-a-recursao">9. Do laço para a recursão</h4>
+<p><strong>Enunciado.</strong> Escreva sem laço uma função equivalente a esta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int g(int n) {
+    int v = 5;
+    for (int i = 0; i &lt; n; i++) v = 2 * v - 3;
+    return v;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Há dois caminhos.</p>
+<p><strong>Olhando para trás.</strong> O valor depois de n voltas é o de n − 1 voltas, com a conta aplicada mais uma vez:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int g(int n) { return n == 0 ? 5 : 2 * g(n - 1) - 3; }</code></pre></div>
+<p><strong>Levando a variável junto.</strong> O <code>v</code> do laço vira parâmetro, e a conta acontece antes da chamada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int g(int n, int v = 5) { return n == 0 ? v : g(n - 1, 2 * v - 3); }</code></pre></div>
+<p><strong>Conferindo com n = 4.</strong> As duas passam por 5, 7, 11, 19 e <strong>35</strong>. A primeira faz as contas na volta. A segunda, na ida.</p>
+<p><strong>Dá para fazer sem nenhum dos dois?</strong> Tire 3 de cada valor: 2, 4, 8, 16, 32. É 2ⁿ⁺¹, então a resposta é 2ⁿ⁺¹ + 3. Para n = 4, 32 + 3 = 35.</p>
+</div></details>
+<h4 id="exercicios-10-para-ou-nao-para">10. Para ou não para?</h4>
+<p><strong>Enunciado.</strong> Para quais inteiros n ≥ 1 cada função termina?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int p(int n) { return n == 10 ? 0 : 1 + p(n + 3); }
+int q(int n) { return n &lt;= 0 ? 0 : 1 + q(n - n / 2); }
+int r(int n) { return n == 1 ? 0 : 1 + r(n % 2 == 0 ? n / 2 : n - 1); }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Não basta ter um caso base. É preciso <strong>chegar</strong> nele.</p>
+<ul>
+<li><strong><code>p</code>:</strong> o n cresce de 3 em 3 e precisa cair exatamente em 10. Só 1, 4, 7 e 10 conseguem. O 2 passa por 5, 8 e 11, e segue.</li>
+<li><strong><code>q</code>:</strong> parece cortar pela metade. Mas, com n = 1, <code>n / 2</code> é 0, e 1 − 0 continua 1. Todo n positivo chega ao 1 e fica ali: ela <strong>nunca</strong> termina.</li>
+<li><strong><code>r</code>:</strong> o par vai para a metade, e o ímpar vira par. O valor sempre diminui e nunca pula o 1. Termina <strong>sempre</strong>. Para 12: 12, 6, 3, 2, 1.</li>
+</ul>
+<p><strong>Conserto da <code>q</code>:</strong> use <code>q(n / 2)</code>, que leva o 1 ao 0.</p>
+<p><strong>A pergunta que resolve.</strong> O valor diminui em <strong>toda</strong> chamada, inclusive na última antes do caso base?</p>
+<p><strong>Resposta:</strong> <code>p</code> só para 1, 4, 7 e 10. <code>q</code> para nenhum. <code>r</code> para todos.</p>
+</div></details>
+<h4 id="exercicios-11-anotar-para-nao-refazer">11. Anotar para não refazer</h4>
+<p><strong>Enunciado.</strong> A função do exercício 4 conta 48.620 caminhos numa grade de 10 × 10. Quantas chamadas ela faz? Como fazer cada conta uma vez só?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Cada caso base devolve 1, e o resultado é a soma deles. Então, há 48.620 casos base.</li>
+<li>Cada chamada que não é caso base junta duas respostas numa. Para juntar 48.620 em uma, são 48.619.</li>
+<li>Total: <strong>97.239</strong> chamadas.</li>
+</ol>
+<p>Mas só existem 100 pares diferentes de linhas e colunas. A mesma conta é refeita muitas vezes. A saída é <strong>anotar</strong> cada resposta numa tabela:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int caminhos(int l, int c, std::vector&lt;std::vector&lt;int&gt;&gt;&amp; feito) {
+    if (l == 1 || c == 1) return 1;
+    int&amp; resposta = feito[l][c];          // 0 quer dizer &quot;ainda não sei&quot;
+    if (resposta == 0)
+        resposta = caminhos(l - 1, c, feito) + caminhos(l, c - 1, feito);
+    return resposta;
+}</code></pre></div>
+<p>A tabela <code>feito</code> começa com l + 1 linhas e c + 1 colunas, tudo em zero.</p>
+<p><strong>Agora são quantas?</strong> Há 81 pares com as duas medidas maiores que 1. Cada um faz a soma uma vez e chama a função duas vezes. Com a primeira chamada, são 2 · 81 + 1 = <strong>163</strong>.</p>
+<p><strong>Por que 0 serve de aviso?</strong> Nenhuma resposta de verdade é 0. Se fosse possível, seria preciso outro sinal, como −1.</p>
+<p><strong>Resposta:</strong> 97.239 chamadas sem a tabela e 163 com ela.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-pastas-dentro-de-pastas-no-git">1. Pastas dentro de pastas no Git</h3>
+<p>O Git guarda cada pasta do projeto num objeto chamado <strong>tree</strong>. Cada linha dele aponta para um arquivo ou para <strong>outra tree</strong>, que é uma subpasta. A definição usa a si mesma.</p>
+<p>Para listar um projeto inteiro, a função mais natural é recursiva: mostre os arquivos desta pasta e faça o mesmo com cada subpasta. O caso base é a pasta sem subpastas.</p>
+<p><strong>Fonte:</strong> <a href="https://git-scm.com/book/en/v2/Git-Internals-Git-Objects" target="_blank" rel="noopener noreferrer">Pro Git, Git Objects<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-json-dentro-de-json">2. JSON dentro de JSON</h3>
+<p>O JSON é o formato de texto que muitos sites usam para trocar dados. Pela norma, um <strong>valor</strong> pode ser um número, um texto, uma lista ou um objeto. As listas e os objetos, por sua vez, têm valores. É uma definição recursiva, e os programas que leem JSON costumam seguir essa forma.</p>
+<p>Um arquivo com milhares de listas, uma dentro da outra, pode então estourar a pilha de quem lê. A norma permite que cada programa <strong>limite a profundidade</strong>. É um caso base a mais, para se defender.</p>
+<p><strong>Fonte:</strong> <a href="https://www.rfc-editor.org/rfc/rfc8259" target="_blank" rel="noopener noreferrer">RFC 8259, The JSON Data Interchange Format<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-erro-too-much-recursion-do-navegador">3. O erro &quot;too much recursion&quot; do navegador</h3>
+<p>Quando uma página chama funções demais, uma dentro da outra, o navegador interrompe o código. O Firefox avisa &quot;too much recursion&quot;, e o Chrome, &quot;Maximum call stack size exceeded&quot;.</p>
+<p>A documentação da MDN dá duas causas:</p>
+<ul>
+<li>faltou o caso base;</li>
+<li>o caso base existe, mas está longe demais. O exemplo dela só pararia depois de um trilhão de chamadas.</li>
+</ul>
+<p>É a última cena da <a href="/laboratorio/recursividade">demonstração</a>, com uma pilha bem maior.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Too_much_recursion" target="_blank" rel="noopener noreferrer">MDN, Too much recursion<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/introducao-e-complexidade"><span>Anterior:</span> Introdução ao C++ e complexidade</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/ponteiros"><span>Próximo:</span> Ponteiros e alocação dinâmica</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

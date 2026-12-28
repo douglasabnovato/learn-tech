@@ -1,0 +1,395 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estruturas | Algoritmos | learnTECH</title>
+    <meta name="description" content="Fichas que juntam valores diferentes da mesma coisa: criar, copiar, comparar e guardar várias num vetor." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/estruturas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Estruturas | Algoritmos | learnTECH" />
+    <meta property="og:description" content="Fichas que juntam valores diferentes da mesma coisa: criar, copiar, comparar e guardar várias num vetor." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/estruturas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos">Algoritmos</a></li>
+            <li><span aria-current="page">Estruturas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos: capítulo 7 de 7</p>
+        <h1>Estruturas</h1>
+        <p class="faixa__resumo">Fichas que juntam valores diferentes da mesma coisa: criar, copiar, comparar e guardar várias num vetor.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/estruturas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-uma-estrutura">Por que uma estrutura</a></li>
+                  <li class="guia-sumario__n3"><a href="#descrever-e-criar">Descrever e criar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usar-os-campos">Usar os campos</a></li>
+                  <li class="guia-sumario__n3"><a href="#fichas-dentro-de-fichas">Fichas dentro de fichas</a></li>
+                  <li class="guia-sumario__n3"><a href="#vetor-de-fichas">Vetor de fichas</a></li>
+                  <li class="guia-sumario__n3"><a href="#estrutura-e-funcao">Estrutura e função</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-voce-ja-sabe">O que você já sabe</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-mudou">1. Quem mudou?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-ache-os-quatro-erros">2. Ache os quatro erros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ficha-vetor-ou-matriz">3. Ficha, vetor ou matriz?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-uma-ficha">Uma ficha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-que-horas-acaba">4. Que horas acaba?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-esta-data-existe">5. Esta data existe?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-qual-vem-antes">6. Qual vem antes?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-somar-fracoes">7. Somar frações</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-vetor-de-fichas">Vetor de fichas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-teste-de-mesa">8. Teste de mesa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-lista-de-compras">9. Lista de compras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-procurar-um-nome">10. Procurar um nome</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-quem-esta-na-frente">11. Quem está na frente?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-ficha-nao-mudou">12. A ficha não mudou</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-ficha-de-um-arquivo">1. A ficha de um arquivo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-latitude-ou-longitude-primeiro">2. Latitude ou longitude primeiro?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-data-do-windows">3. A data do Windows</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Este capítulo usa só o que os capítulos 1 a 6 ensinaram.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma estrutura é uma ficha: junta, numa variável só, valores que andam juntos.</li>
+<li>Cada valor é um <strong>campo</strong>, com nome e tipo próprios: <code>a.hora</code>.</li>
+<li>O <code>=</code> copia a ficha inteira. O <code>==</code> não existe: compare campo por campo.</li>
+<li>Uma função recebe uma <strong>cópia</strong> da ficha. Para mudar a original, devolva a cópia mudada.</li>
+</ul>
+<h3 id="por-que-uma-estrutura">Por que uma estrutura</h3>
+<p>Uma hora do dia são dois números: 8 e 30. Com variáveis soltas, dois horários já pedem quatro nomes, e nada diz que <code>h1</code> e <code>m1</code> são do mesmo.</p>
+<p>Um vetor não resolve sempre. Nele, todas as caixas têm o mesmo tipo, e a posição não diz o que cada uma é. Um contato tem um nome, que é texto, e um ramal, que é número.</p>
+<h3 id="descrever-e-criar">Descrever e criar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>typedef struct {
+    int hora, minuto;
+} Hora;</code></pre></div>
+<p>Isto é a <strong>descrição</strong> da ficha, e ainda não cria nenhuma. Fica fora do <code>main</code>, no alto, para todas as funções conhecerem. Repare no <code>;</code> depois do nome.</p>
+<p>A partir daí, <code>Hora</code> é um tipo, como <code>int</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Descrever e criar: Forma, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">Hora a;</span></code></td><td>campos sem valor conhecido</td></tr>
+<tr><td><code>Hora a = {8, 30};</code></td><td>os valores, <strong>na ordem dos campos</strong></td></tr>
+<tr><td><code>Hora a = {8};</code></td><td>8 na hora, e <strong>zero</strong> no resto</td></tr>
+<tr><td><code>Hora a = {.minuto = 30, .hora = 8};</code></td><td>pelo nome, em qualquer ordem</td></tr>
+</tbody></table></div>
+<p>A última forma evita o erro de trocar dois campos do mesmo tipo.</p>
+<p>Há outra escrita, sem <code>typedef</code>: <code>struct Hora { ... };</code>. Com ela, o tipo se chama <code>struct Hora</code>, com as duas palavras.</p>
+<h3 id="usar-os-campos">Usar os campos</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>a.minuto = 45;
+printf(&quot;%d\n&quot;, a.hora);
+scanf(&quot;%d&quot;, &amp;a.hora);</code></pre></div>
+<p>Variável, ponto, campo. Um campo <code>int</code> é usado como qualquer <code>int</code>.</p>
+<p>Um campo de texto segue as regras do capítulo 5: <code>strcpy(c.nome, &quot;Rui&quot;)</code> para mudar, <code>strcmp(c.nome, &quot;Rui&quot;) == 0</code> para comparar, e sem <code>&amp;</code> no <code>scanf</code>.</p>
+<p>Não há <code>printf</code> de uma ficha inteira. Mostre campo por campo.</p>
+<h4 id="copiar-e-comparar">Copiar e comparar</h4>
+<p><code>b = a</code> copia todos os campos, até os vetores que estiverem dentro. Depois disso, mudar <code>b</code> não mexe em <code>a</code>.</p>
+<p><code>a == b</code> não compila. O que é &quot;igual&quot; depende do problema: dois contatos com o mesmo nome e ramais diferentes são o mesmo? Quem decide é você, campo por campo.</p>
+<h3 id="fichas-dentro-de-fichas">Fichas dentro de fichas</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>typedef struct {
+    int numero;
+    Hora saida;
+} Voo;</code></pre></div>
+<p><code>v.saida.hora</code> se lê da esquerda para a direita: o voo, a saída dele, a hora dela. A descrição de <code>Hora</code> precisa vir antes.</p>
+<h3 id="vetor-de-fichas">Vetor de fichas</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Item itens[20];
+itens[i].qtd = 5;</code></pre></div>
+<p><strong>Primeiro a posição, depois o campo.</strong> <code>itens[i]</code> é uma ficha, e <code>.qtd</code> é um campo dela.</p>
+<p>A comparação com a matriz ajuda: cada linha é uma ficha, e cada coluna é um campo. A diferença é que as colunas têm nome e podem ter tipos diferentes.</p>
+<p>Tudo o que você fez com vetores vale aqui: somar um campo, procurar por outro, achar a ficha com o maior valor.</p>
+<h3 id="estrutura-e-funcao">Estrutura e função</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Hora somar(Hora h, int minutos);</code></pre></div>
+<ul>
+<li>A função recebe uma <strong>cópia</strong>. Mudar <code>h</code> não muda a ficha de quem chamou.</li>
+<li>O <code>return</code> devolve a ficha inteira. É um jeito de uma função devolver mais de um valor.</li>
+<li>Quem chama guarda a resposta: <code>a = somar(a, 45);</code>.</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: Estrutura e função: O que vai para a função, É copiado?" tabindex="0"><table>
+<thead><tr><th scope="col">O que vai para a função</th><th scope="col">É copiado?</th></tr></thead>
+<tbody>
+<tr><td><code>int</code>, <code>double</code>, <code>char</code></td><td>sim</td></tr>
+<tr><td>estrutura</td><td>sim, inteira</td></tr>
+<tr><td>vetor, matriz ou texto</td><td><strong>não</strong>: a função mexe no original</td></tr>
+<tr><td>vetor de estruturas</td><td><strong>não</strong></td></tr>
+</tbody></table></div>
+<p>O C tem outro jeito de uma função mudar a ficha original: os ponteiros. Eles ficam fora desta trilha.</p>
+<p>A <a href="/laboratorio/estruturas">demonstração</a> mostra cada campo lido e mudado.</p>
+<h3 id="o-que-voce-ja-sabe">O que você já sabe</h3>
+<p>Este é o último capítulo. Dados, funções, decisões, laços, vetores, textos, matrizes e fichas bastam para escrever programas úteis. Um bom passo seguinte é juntar dois programas dos exercícios em um só.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>O que há em <code>Hora a = {7};</code>?</li>
+<li>Como se escreve o ramal do terceiro contato do vetor <code>agenda</code>?</li>
+<li>Uma função <code>void zerar(Hora h)</code> consegue zerar a variável de quem chamou?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>7 na hora e 0 no minuto.</li>
+<li><code>agenda[2].ramal</code>.</li>
+<li>Não. Ela zera a cópia. Precisa devolver a ficha, com <code>return</code>.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>horario.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>A descrição da ficha fica fora do <code>main</code>. As outras linhas soltas ficam dentro.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-quem-mudou">1. Quem mudou?</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>typedef struct {
+    int hora, minuto;
+} Hora;
+Hora a = {8, 30};
+Hora b = a;
+a.hora = 10;
+b.minuto = 0;
+printf(&quot;%d %d\n&quot;, a.hora, a.minuto);
+printf(&quot;%d %d\n&quot;, b.hora, b.minuto);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>10 30
+8 0</samp></pre>
+<p><strong>Resolução.</strong> O <code>=</code> copiou os valores daquele momento. Depois, cada ficha segue a sua vida.</p>
+</div></details>
+<h4 id="exercicios-2-ache-os-quatro-erros">2. Ache os quatro erros</h4>
+<p><strong>Enunciado.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>typedef struct {
+    char nome[21];
+    int ramal;
+} Contato
+
+Contato a = {&quot;Eva&quot;, 201};
+Contato b = {&quot;Rui&quot;, 305};
+a.nome = &quot;Lia&quot;;
+if (a == b) {
+    printf(&quot;%d\n&quot;, ramal);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>Falta o <code>;</code> depois de <code>} Contato</code>.</li>
+<li>Um texto não é trocado com <code>=</code>. O certo é <code>strcpy(a.nome, &quot;Lia&quot;);</code>.</li>
+<li>Não há <code>==</code> entre fichas. Compare os campos.</li>
+<li><code>ramal</code> sozinho não existe. De quem? O certo é <code>a.ramal</code>.</li>
+</ol>
+</div></details>
+<h4 id="exercicios-3-ficha-vetor-ou-matriz">3. Ficha, vetor ou matriz?</h4>
+<p><strong>Enunciado.</strong> Como você guardaria:</p>
+<ol>
+<li>a temperatura de cada hora de um dia;</li>
+<li>o título, o ano e a duração de um filme;</li>
+<li>os filmes de uma coleção;</li>
+<li>um tabuleiro de damas?</li>
+</ol>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>Vetor de 24 <code>double</code>: mesmo tipo, e a posição é a hora.</li>
+<li>Estrutura: tipos e significados diferentes.</li>
+<li>Vetor de estruturas.</li>
+<li>Matriz de 8 por 8.</li>
+</ol>
+</div></details>
+<h3 id="exercicios-uma-ficha">Uma ficha</h3>
+<h4 id="exercicios-4-que-horas-acaba">4. Que horas acaba?</h4>
+<p><strong>Enunciado.</strong> Um filme começa às 23:50 e dura 20 minutos. Escreva uma função que recebe a hora e a duração e devolve a hora do fim.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Somar direto nos minutos daria 70. Transforme tudo em minutos: 23 × 60 + 50 + 20 = 1450. O dia tem 1440: <code>1450 % 1440</code> é 10. Volte para horas e minutos: <code>10 / 60</code> é 0, e <code>10 % 60</code> é 10.</p>
+<p><strong>Resposta:</strong> 00:10. Programa <code>horario.c</code>. O <code>%02d</code> completa com zero à esquerda.</p>
+</div></details>
+<h4 id="exercicios-5-esta-data-existe">5. Esta data existe?</h4>
+<p><strong>Enunciado.</strong> Confira se uma data existe. Cuidado com 29 de fevereiro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Um vetor guarda os dias de cada mês. Fevereiro tem 29 quando o ano divide por 4. Os terminados em 00 são exceção: só valem os que dividem por 400. Assim, 2000 teve o dia 29, e 1900, não.</p>
+<p>Confira o <strong>mês primeiro</strong>. Ele vira posição do vetor, e um mês 13 passaria do fim. O <code>&amp;&amp;</code> para no primeiro &quot;não&quot;, e por isso a ordem protege.</p>
+<p><strong>Resposta:</strong> função <code>valida</code>, em <code>data.c</code>.</p>
+</div></details>
+<h4 id="exercicios-6-qual-vem-antes">6. Qual vem antes?</h4>
+<p><strong>Enunciado.</strong> Com duas datas válidas, diga qual vem antes.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Compare do campo que pesa mais para o que pesa menos: ano, mês, dia. Só olhe o seguinte quando o anterior empatar.</p>
+<p><strong>Resposta:</strong> função <code>vemAntes</code>, em <code>data.c</code>.</p>
+</div></details>
+<h4 id="exercicios-7-somar-fracoes">7. Somar frações</h4>
+<p><strong>Enunciado.</strong> Some 1/6 e 1/3 sem usar <code>double</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cruze: (1 × 3 + 1 × 6) / (6 × 3) = 9/18. Para simplificar, divida os dois pelo maior número que divide ambos, que é 9.</p>
+<p><strong>Resposta:</strong> 1/2. Programa <code>fracao.c</code>. A função devolve a ficha com os dois números.</p>
+</div></details>
+<h3 id="exercicios-vetor-de-fichas">Vetor de fichas</h3>
+<h4 id="exercicios-8-teste-de-mesa">8. Teste de mesa</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>typedef struct {
+    int codigo, qtd;
+} Item;
+Item v[3] = {{7, 3}, {9, 5}, {4, 8}};
+int m = 0;
+for (int i = 1; i &lt; 3; i++) {
+    if (v[i].codigo &lt; v[m].codigo) {
+        m = i;
+    }
+}
+printf(&quot;%d %d\n&quot;, v[m].codigo, v[m].qtd);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>4 8</samp></pre>
+<p><strong>Resolução.</strong> Acha o menor <strong>código</strong>, e não a menor quantidade. Como guarda a posição, tem a ficha inteira no fim.</p>
+</div></details>
+<h4 id="exercicios-9-lista-de-compras">9. Lista de compras</h4>
+<p><strong>Enunciado.</strong> Cada item tem código, quantidade e mínimo. Mostre quanto comprar de cada um para voltar ao mínimo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A conta de uma ficha vai para uma função: <code>falta(itens[i])</code>. O laço só percorre e mostra. Uma variável conta as compras, para avisar quando não há nenhuma.</p>
+<p><strong>Resposta:</strong> programa <code>estoque.c</code>.</p>
+</div></details>
+<h4 id="exercicios-10-procurar-um-nome">10. Procurar um nome</h4>
+<p><strong>Enunciado.</strong> Ache o ramal de uma pessoa pelo nome.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> É a busca do capítulo 4, com o <code>strcmp</code> do capítulo 5. A função devolve a posição, ou −1.</p>
+<p><strong>Resposta:</strong> programa <code>agenda.c</code>. Conferir o −1 vem antes de usar <code>agenda[onde]</code>.</p>
+</div></details>
+<h4 id="exercicios-11-quem-esta-na-frente">11. Quem está na frente?</h4>
+<p><strong>Enunciado.</strong> Cada time tem nome, pontos e saldo de gols. Ganha quem tem mais pontos. No empate, o de maior saldo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Uma função recebe dois times e devolve o melhor. O laço guarda o líder até agora e o compara com o seguinte.</p>
+<p><strong>Resposta:</strong> programa <code>placar.c</code>. A regra está num lugar só: para criar outro desempate, muda-se uma função.</p>
+</div></details>
+<h4 id="exercicios-12-a-ficha-nao-mudou">12. A ficha não mudou</h4>
+<p><strong>Enunciado.</strong> Era para aparecer 45. O que aparece, e como consertar?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>typedef struct {
+    int hora, minuto;
+} Hora;
+void atrasar(Hora h) {
+    h.minuto = h.minuto + 15;
+}
+int main(void) {
+    Hora a = {8, 30};
+    atrasar(a);
+    printf(&quot;%d\n&quot;, a.minuto);
+    return 0;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>30</samp></pre>
+<p><strong>Resolução.</strong> A função mudou a cópia. Troque <code>void</code> por <code>Hora</code>, termine com <code>return h;</code> e chame com <code>a = atrasar(a);</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-a-ficha-de-um-arquivo">1. A ficha de um arquivo</h3>
+<p>No Linux, tudo o que o sistema sabe sobre um arquivo cabe numa estrutura chamada <code>stat</code>. Entre os campos estão o tamanho, em <code>st_size</code>, e a hora da última mudança, em <code>st_mtim</code>.</p>
+<p>Esse segundo campo é, ele mesmo, uma estrutura: uma ficha dentro de outra, como o voo e a hora de saída.</p>
+<p>Um programa que lista os arquivos do maior para o menor é um vetor de fichas ordenado por um campo. O exemplo é nosso.</p>
+<p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man3/stat.3type.html" target="_blank" rel="noopener noreferrer">manual do Linux, stat(3type)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-latitude-ou-longitude-primeiro">2. Latitude ou longitude primeiro?</h3>
+<p>O GeoJSON é um formato comum para trocar pontos de um mapa. Nele, a posição é uma lista de números, sem nomes: <strong>primeiro a longitude, depois a latitude</strong>. Um terceiro número, opcional, é a altura em metros.</p>
+<p>Quem fala &quot;latitude e longitude&quot; tende a escrever ao contrário, e o ponto vai parar em outro lugar do mundo. É a cena &quot;valores na ordem errada&quot;.</p>
+<p>Dentro do programa, uma estrutura com os campos <code>longitude</code> e <code>latitude</code> deixa a troca visível. A sugestão é nossa.</p>
+<p><strong>Fonte:</strong> RFC 7946, <a href="https://datatracker.ietf.org/doc/html/rfc7946#section-3.1.1" target="_blank" rel="noopener noreferrer">seção 3.1.1<span class="sr-only"> (abre em nova aba)</span></a>, a ordem, e <a href="https://datatracker.ietf.org/doc/html/rfc7946#section-4" target="_blank" rel="noopener noreferrer">seção 4<span class="sr-only"> (abre em nova aba)</span></a>, a altura em metros</p>
+<h3 id="usos-praticos-3-a-data-do-windows">3. A data do Windows</h3>
+<p>O Windows entrega a data e a hora numa estrutura, a <code>SYSTEMTIME</code>, com oito campos: ano, mês, dia da semana, dia, hora, minuto, segundo e milésimos.</p>
+<p>A documentação avisa que ela <strong>não confere</strong> se a data existe. Nada impede de guardar 31 de abril.</p>
+<p>Descrever a ficha não basta: alguém precisa validar os campos. No programa <code>data.c</code>, é a função <code>valida</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-systemtime" target="_blank" rel="noopener noreferrer">Microsoft, SYSTEMTIME<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos/matrizes"><span>Anterior:</span> Matrizes</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

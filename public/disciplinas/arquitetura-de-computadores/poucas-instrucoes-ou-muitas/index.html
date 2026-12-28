@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poucas instruções ou muitas | Arquitetura de Computadores | learnTECH</title>
+    <meta name="description" content="CISC e RISC, o preço de ir à memória e por que um programa pronto não abre em outra máquina." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/poucas-instrucoes-ou-muitas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Poucas instruções ou muitas | Arquitetura de Computadores | learnTECH" />
+    <meta property="og:description" content="CISC e RISC, o preço de ir à memória e por que um programa pronto não abre em outra máquina." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/poucas-instrucoes-ou-muitas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/arquitetura-de-computadores">Arquitetura de Computadores</a></li>
+            <li><span aria-current="page">Poucas instruções ou muitas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Arquitetura de Computadores: capítulo 7 de 7</p>
+        <h1>Poucas instruções ou muitas</h1>
+        <p class="faixa__resumo">CISC e RISC, o preço de ir à memória e por que um programa pronto não abre em outra máquina.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/poucas-instrucoes-ou-muitas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quem-fica-com-o-trabalho-dificil">A ideia central: quem fica com o trabalho difícil?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-tres-pontos-para-o-time-a">Exemplo completo: três pontos para o time A</a></li>
+                  <li class="guia-sumario__n3"><a href="#onde-comeca-a-proxima">Onde começa a próxima?</a></li>
+                  <li class="guia-sumario__n3"><a href="#hoje-os-dois-se-misturam">Hoje, os dois se misturam</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-nao-roda-aqui">Passo a passo: &quot;não roda aqui&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-reconhecer-o-estilo">Reconhecer o estilo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-duas-pistas">1. Duas pistas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-que-esta-errado-na-frase">2. O que está errado na frase</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-muitos-registradores">3. Muitos registradores</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-as-idas-a-memoria">Contar as idas à memória</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-duas-somas-seguidas">4. Duas somas seguidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-partir-de-quantas-cestas">5. A partir de quantas cestas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-uma-por-batida">6. Uma por batida</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-no-dia-a-dia">No dia a dia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-javascript-no-arm">7. JavaScript no Arm</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-por-que-o-x86-nao-some">8. Por que o x86 não some</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-avisar-antes-de-instalar">9. Avisar antes de instalar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-trocar-a-lingua-sem-parar-os-programas">1. Trocar a língua sem parar os programas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-traduzir-enquanto-roda">2. Traduzir enquanto roda</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-conteiner-que-nao-sobe">3. O contêiner que não sobe</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O programa do placar funciona no notebook de Davi. Copiado para o mini, aparece <em>Exec format error</em>. O arquivo está inteiro, e o sistema é o mesmo. É que os dois processadores <strong>falam línguas diferentes</strong>. Este capítulo mostra os dois jeitos de inventar uma língua dessas, e o que cada um cobra.</p>
+<p><strong>Para quem é.</strong> Quem sabe que o processador segue instruções.</p>
+<h3 id="a-ideia-central-quem-fica-com-o-trabalho-dificil">A ideia central: quem fica com o trabalho difícil?</h3>
+<p>Imagine dois treinadores.</p>
+<ul>
+<li>O primeiro ensaiou 300 jogadas com nome. Grita &quot;47!&quot;, e o time faz tudo. Mandar é fácil. O time precisa saber as 300 de cor.</li>
+<li>O segundo só tem ordens de um movimento: &quot;passe&quot;, &quot;corra&quot;, &quot;chute&quot;. Mandar dá mais trabalho. O time responde na hora e nunca se atrapalha.</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quem fica com o trabalho difícil?: Muitas instruções (CISC), Poucas instruções (RISC)" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Muitas instruções (<strong>CISC</strong>)</th><th scope="col">Poucas instruções (<strong>RISC</strong>)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Uma instrução pode</th><td>buscar na memória, somar e guardar</td><td>fazer <strong>uma</strong> coisa</td></tr>
+<tr><th scope="row">Memória</th><td>quase qualquer instrução acessa</td><td>só duas: trazer e levar</td></tr>
+<tr><th scope="row">Tamanho</th><td>varia</td><td>igual, em geral</td></tr>
+<tr><th scope="row">Registradores</th><td>poucos, na origem</td><td>muitos</td></tr>
+<tr><th scope="row">O difícil fica com</th><td>o processador</td><td>o <strong>compilador</strong></td></tr>
+</tbody></table></div>
+<p>O &quot;reduzido&quot; do nome RISC é o trabalho de <strong>cada</strong> instrução, mais do que a contagem delas. O nome CISC veio depois, para chamar o que já existia. Exemplos: o <strong>x86</strong>, de muitos notebooks e servidores, nasceu CISC. O <strong>Arm</strong>, dos celulares, e o <a href="https://riscv.org/about/" target="_blank" rel="noopener noreferrer">RISC-V<span class="sr-only"> (abre em nova aba)</span></a>, aberto, seguem o RISC.</p>
+<h3 id="exemplo-completo-tres-pontos-para-o-time-a">Exemplo completo: três pontos para o time A</h3>
+<p>O programa diz <code>pontos = pontos + 3</code>, e <code>pontos</code> mora na memória.</p>
+<p><strong>Com uma instrução só,</strong> estilo CISC: <code>soma [pontos], 3</code>.</p>
+<p><strong>Com três,</strong> estilo RISC:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>traz  r1, [pontos]
+soma  r1, r1, 3
+leva  r1, [pontos]</code></pre></div>
+<p>Suponha, para comparar, que ir à memória custe 5 batidas do relógio e somar custe 1. A instrução que faz tudo leva 11. As três separadas também levam 11. Empate?</p>
+<p>Agora são várias cestas seguidas. O compilador do segundo estilo pode deixar <code>pontos</code> no registrador e levar só no fim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const MEMORIA = 5, CONTA = 1;
+const tudoJunto = (cestas) =&gt; cestas * (MEMORIA + CONTA + MEMORIA);
+const separado = (cestas) =&gt; MEMORIA + cestas * CONTA + MEMORIA;
+for (const n of [1, 2, 10]) console.log(`cestas: ${n}  tudo junto: ${tudoJunto(n)}  separado: ${separado(n)}`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>cestas: 1  tudo junto: 11  separado: 11
+cestas: 2  tudo junto: 22  separado: 12
+cestas: 10  tudo junto: 110  separado: 20</samp></pre>
+<p>O ganho não veio da soma. Veio de <strong>não voltar à memória</strong>. E quem percebeu isso foi o compilador, e não o processador. O estilo CISC também tem registradores, e um bom compilador faz o mesmo ali. O outro estilo só deixa isso <strong>obrigatório</strong>.</p>
+<h3 id="onde-comeca-a-proxima">Onde começa a próxima?</h3>
+<p>O tamanho das instruções parece detalhe, até você precisar ler várias de uma vez. Nestas duas línguas inventadas, a quarta instrução começa onde?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const fixo = { quarta: () =&gt; 3 * 4 };
+const variavel = [2, 0, 5, 0, 0, 0, 0, 1, 3, 0, 0, 2, 0]; // o primeiro byte de cada uma diz o tamanho
+let lugar = 0, leituras = 0;
+for (let i = 0; i &lt; 3; i++) { lugar += variavel[lugar]; leituras++; }
+console.log(`fixo: byte ${fixo.quarta()}, sem ler nenhuma antes`);
+console.log(`variável: byte ${lugar}, depois de ler ${leituras}`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>fixo: byte 12, sem ler nenhuma antes
+variável: byte 8, depois de ler 3</samp></pre>
+<p>Com tamanho fixo, a conta é direta, e dá para abrir quatro ao mesmo tempo. Com tamanho variável, é preciso passar pelas anteriores. Em troca, o variável <strong>ocupa menos</strong>: ali, a quarta começou no byte 8, e não no 12. Programa menor também é menos memória para buscar.</p>
+<h3 id="hoje-os-dois-se-misturam">Hoje, os dois se misturam</h3>
+<p>Os processadores x86 atuais recebem as instruções antigas e <a href="https://en.wikipedia.org/wiki/X86#Current_implementations" target="_blank" rel="noopener noreferrer">as quebram em operações pequenas<span class="sr-only"> (abre em nova aba)</span></a> antes de executar. Por fora, a língua de sempre, e os programas antigos continuam valendo. Por dentro, passos simples.</p>
+<p>Então &quot;qual é melhor?&quot; tem pouca graça. O consumo e a velocidade dependem do projeto, da fábrica e do programa. O que muda o seu dia é outra coisa: <strong>o arquivo compilado serve para uma família só.</strong></p>
+<h3 id="passo-a-passo-nao-roda-aqui">Passo a passo: &quot;não roda aqui&quot;</h3>
+<ol>
+<li>Descubra a família da máquina: <code>uname -m</code> no Linux e no Mac. <code>x86_64</code> e <code>amd64</code> são a mesma; <code>aarch64</code> e <code>arm64</code> também.</li>
+<li>Descubra para qual foi feito o programa. No Linux, <code>file nome-do-programa</code> diz.</li>
+<li>Diferentes? Procure a versão certa, ou compile de novo ali.</li>
+<li>Só há a errada? Veja se existe emulação, e meça: costuma ser mais lenta.</li>
+<li>Ao publicar, diga no nome do arquivo para qual família ele serve.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Rode <code>uname -m</code>, ou <code>node -p process.arch</code>, na sua máquina e no servidor que você usa. São da mesma família?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Na comparação das cestas, ir à memória custa 5 batidas do relógio, e somar custa 1.</p>
+<h3 id="exercicios-reconhecer-o-estilo">Reconhecer o estilo</h3>
+<h4 id="exercicios-1-duas-pistas">1. Duas pistas</h4>
+<p><strong>Enunciado.</strong> Numa máquina, todas as instruções têm 4 bytes. Em outra, uma instrução soma dois valores que estão na memória. Qual parece RISC, e qual parece CISC?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> No RISC, o tamanho costuma ser igual, e só trazer e levar mexem na memória. Fazer tudo numa instrução só é do outro estilo.</p>
+<p><strong>Resposta:</strong> a primeira parece <strong>RISC</strong>, e a segunda, <strong>CISC</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-o-que-esta-errado-na-frase">2. O que está errado na frase</h4>
+<p><strong>Enunciado.</strong> &quot;RISC é mais rápido porque o programa tem menos instruções.&quot; O que está errado nessa frase?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Para somar 3 pontos, o estilo RISC usou três instruções, e o outro, uma. O &quot;reduzido&quot; é o trabalho de cada instrução.</p>
+<p><strong>Resposta:</strong> o programa costuma ter <strong>mais instruções</strong>, e não menos. O que se busca é que cada uma seja simples e previsível.</p>
+</div></details>
+<h4 id="exercicios-3-muitos-registradores">3. Muitos registradores</h4>
+<p><strong>Enunciado.</strong> Por que ter muitos registradores, aqueles lugares dentro do processador, ajuda um programa a andar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Buscar na memória custa 5 batidas na nossa comparação, e somar custa 1. O que já está no registrador não paga a viagem.</p>
+<p><strong>Resposta:</strong> porque o que fica neles <strong>não precisa ser buscado de novo</strong> na memória.</p>
+</div></details>
+<h3 id="exercicios-contar-as-idas-a-memoria">Contar as idas à memória</h3>
+<h4 id="exercicios-4-duas-somas-seguidas">4. Duas somas seguidas</h4>
+<p><strong>Enunciado.</strong> O programa faz <code>a = a + 1</code> e depois <code>a = a + 2</code>. Quantas idas à memória há com <code>a</code> guardado no registrador? E sem guardar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Guardando, traz uma vez, soma duas e leva uma vez. Sem guardar, cada soma traz e leva: 2 × 2.</p>
+<p><strong>Resposta:</strong> são <strong>2 idas</strong> com o registrador e <strong>4 sem</strong> ele.</p>
+</div></details>
+<h4 id="exercicios-5-a-partir-de-quantas-cestas">5. A partir de quantas cestas</h4>
+<p><strong>Enunciado.</strong> Nas cestas, tudo junto custa 11 batidas por cesta. Separado custa 10, mais 1 por cesta. A partir de quantas cestas o separado ganha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Com 1 cesta: 11 e 11, empate. Com 2: 22 contra 12. Daí em diante, a distância só aumenta.</p>
+<p><strong>Resposta:</strong> a partir de <strong>2 cestas seguidas</strong>, com 12 batidas contra 22.</p>
+</div></details>
+<h4 id="exercicios-6-uma-por-batida">6. Uma por batida</h4>
+<p><strong>Enunciado.</strong> Uma linha de 5 etapas trabalha sem parar. Quantas instruções ela termina por batida, depois de cheia?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada instrução leva 5 batidas para atravessar. Mas há sempre cinco na linha, e sai uma atrás da outra.</p>
+<p><strong>Resposta:</strong> perto de <strong>1 instrução por batida</strong>, se nada fizer a linha esperar.</p>
+</div></details>
+<h3 id="exercicios-no-dia-a-dia">No dia a dia</h3>
+<h4 id="exercicios-7-javascript-no-arm">7. JavaScript no Arm</h4>
+<p><strong>Enunciado.</strong> Um programa escrito só em JavaScript precisa de uma versão própria para rodar num processador Arm?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O texto do programa não é língua de máquina. Quem o traduz é o Node ou o navegador, e esses, sim, são compilados para cada família.</p>
+<p><strong>Resposta:</strong> <strong>o programa não precisa</strong>; o Node ou o navegador, sim. Atenção aos pacotes que trazem pedaços já compilados.</p>
+</div></details>
+<h4 id="exercicios-8-por-que-o-x86-nao-some">8. Por que o x86 não some</h4>
+<p><strong>Enunciado.</strong> Famílias como o Arm e o RISC-V partem de línguas mais simples. Por que o x86, tão antigo, não desaparece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Há décadas de programas prontos para ele. Trocar de língua pede compilar de novo ou traduzir tudo.</p>
+<p><strong>Resposta:</strong> por causa dos <strong>programas que já existem</strong>. Uma língua vale também pelo que já foi escrito nela.</p>
+</div></details>
+<h4 id="exercicios-9-avisar-antes-de-instalar">9. Avisar antes de instalar</h4>
+<p><strong>Enunciado.</strong> Um pacote do seu projeto só funciona em processadores <code>x64</code>. Como avisar quem tentar instalar em outro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O arquivo <code>package.json</code> tem o campo <a href="https://docs.npmjs.com/cli/v11/configuring-npm/package-json" target="_blank" rel="noopener noreferrer"><code>cpu</code><span class="sr-only"> (abre em nova aba)</span></a>, com a lista das famílias aceitas. Fora da lista, o npm recusa instalar.</p>
+<p><strong>Resposta:</strong> com <strong><code>&quot;cpu&quot;: [&quot;x64&quot;]</code></strong> no <code>package.json</code>. É melhor parar na instalação do que falhar depois.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-trocar-a-lingua-sem-parar-os-programas">1. Trocar a língua sem parar os programas</h3>
+<p>Em 2020, a Apple começou a trocar os processadores Intel dos seus computadores pelos próprios, que falam outra língua. A maioria dos programas antigos continuou abrindo, porque o Rosetta os traduz para a língua nova.</p>
+<p>É uma ponte, e ela tem prazo. A mesma página avisa que a partir do macOS 28 isso muda, e que os programas precisam de uma versão nova.</p>
+<p><strong>O que fazer:</strong> se um programa seu só roda por tradução, anote até quando a ponte vai durar e procure a versão feita para a máquina nova.</p>
+<p><strong>Fonte:</strong> <a href="https://support.apple.com/en-us/102527" target="_blank" rel="noopener noreferrer">Apple, programas para Intel e o Rosetta<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-traduzir-enquanto-roda">2. Traduzir enquanto roda</h3>
+<p>O Windows em processadores Arm abre programas feitos para x86. Ele traduz um bloco de instruções por vez, com o programa já rodando, e guarda o que traduziu.</p>
+<p>Por isso a segunda vez pode ser mais rápida que a primeira: parte do trabalho já está pronta.</p>
+<p><strong>O que fazer:</strong> ao medir um programa traduzido, abra-o duas ou três vezes e anote cada tempo. A primeira medida, sozinha, engana.</p>
+<p><strong>Fonte:</strong> <a href="https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation" target="_blank" rel="noopener noreferrer">Microsoft, como a emulação funciona no Arm<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-conteiner-que-nao-sobe">3. O contêiner que não sobe</h3>
+<p>Uma equipe monta a imagem de um contêiner num notebook e manda para o servidor. Lá, ela não abre. A imagem foi feita para <code>amd64</code>, e o servidor é <code>arm64</code>.</p>
+<p>A documentação do Docker explica: sem emulação, um não roda no outro. A saída é publicar uma imagem com uma variante para cada família, e o Docker escolhe a certa.</p>
+<p><strong>O que fazer:</strong> confira a família dos dois lados <strong>antes</strong> de escolher o servidor mais barato. No Linux e no Mac, <code>uname -m</code> diz qual é: <code>x86_64</code> é o mesmo que <code>amd64</code>, e <code>aarch64</code> é o mesmo que <code>arm64</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.docker.com/build/building/multi-platform/" target="_blank" rel="noopener noreferrer">Docker, imagens para várias plataformas<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Arquitetura de Computadores do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/arquitetura-de-computadores/muitas-maos-no-mesmo-servico"><span>Anterior:</span> Muitas mãos no mesmo serviço</a>
+          <a class="passar__depois" href="/disciplinas/arquitetura-de-computadores"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

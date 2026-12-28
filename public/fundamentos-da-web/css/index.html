@@ -154,24 +154,24 @@ a { color: blue; font-size: 1rem; }</code></pre></div>
 <tr><td><code>.aviso</code></td><td>quem tem a classe <code>aviso</code></td></tr>
 <tr><td><code>#topo</code></td><td>o elemento com o id <code>topo</code></td></tr>
 <tr><td><code>*</code></td><td>todos</td></tr>
-<tr><td><code>h1, h2</code></td><td>os dois</td></tr>
+<tr><td><code><span class="guia-inteiro">h1, h2</span></code></td><td>os dois</td></tr>
 <tr><td><code>p.aviso</code></td><td>um <code>&lt;p&gt;</code> com a classe</td></tr>
-<tr><td><code>nav a</code></td><td>os links dentro do <code>&lt;nav&gt;</code>, em qualquer nível</td></tr>
-<tr><td><code>nav &gt; a</code></td><td>só os filhos diretos</td></tr>
-<tr><td><code>h2 + p</code></td><td>o <code>&lt;p&gt;</code> logo depois do <code>&lt;h2&gt;</code></td></tr>
-<tr><td><code>h2 ~ p</code></td><td>todos os <code>&lt;p&gt;</code> irmãos, depois do <code>&lt;h2&gt;</code></td></tr>
+<tr><td><code><span class="guia-inteiro">nav a</span></code></td><td>os links dentro do <code>&lt;nav&gt;</code>, em qualquer nível</td></tr>
+<tr><td><code><span class="guia-inteiro">nav &gt; a</span></code></td><td>só os filhos diretos</td></tr>
+<tr><td><code><span class="guia-inteiro">h2 + p</span></code></td><td>o <code>&lt;p&gt;</code> logo depois do <code>&lt;h2&gt;</code></td></tr>
+<tr><td><code><span class="guia-inteiro">h2 ~ p</span></code></td><td>todos os <code>&lt;p&gt;</code> irmãos, depois do <code>&lt;h2&gt;</code></td></tr>
 </tbody></table></div>
 <p>O espaço muda tudo: <code>p.aviso</code> é um parágrafo <strong>com</strong> a classe, e <code>p .aviso</code> é algo com a classe <strong>dentro</strong> de um parágrafo.</p>
 <h5 id="por-atributo">Por atributo</h5>
 <div class="guia-tabela" role="region" aria-label="Tabela: Por atributo: Seletor, O atributo" tabindex="0"><table>
 <thead><tr><th scope="col">Seletor</th><th scope="col">O atributo</th></tr></thead>
 <tbody>
-<tr><td><code>[href]</code></td><td>existe</td></tr>
-<tr><td><code>[type=&quot;email&quot;]</code></td><td>é igual</td></tr>
+<tr><td><code><span class="guia-inteiro">[href]</span></code></td><td>existe</td></tr>
+<tr><td><code><span class="guia-inteiro">[type=&quot;email&quot;]</span></code></td><td>é igual</td></tr>
 <tr><td><code>[class~=&quot;novo&quot;]</code></td><td>contém a palavra inteira</td></tr>
 <tr><td><code>[href^=&quot;https&quot;]</code></td><td>começa com</td></tr>
-<tr><td><code>[href$=&quot;.pdf&quot;]</code></td><td>termina com</td></tr>
-<tr><td><code>[href*=&quot;loja&quot;]</code></td><td>contém o trecho</td></tr>
+<tr><td><code><span class="guia-inteiro">[href$=&quot;.pdf&quot;]</span></code></td><td>termina com</td></tr>
+<tr><td><code><span class="guia-inteiro">[href*=&quot;loja&quot;]</span></code></td><td>contém o trecho</td></tr>
 </tbody></table></div>
 <h5 id="pseudo-classes-um-estado">Pseudo-classes: um estado</h5>
 <div class="guia-tabela" role="region" aria-label="Tabela: Pseudo-classes: um estado: Seletor, Quando" tabindex="0"><table>
@@ -179,10 +179,10 @@ a { color: blue; font-size: 1rem; }</code></pre></div>
 <tbody>
 <tr><td><code>:link</code>, <code>:visited</code></td><td>link não visitado, visitado</td></tr>
 <tr><td><code>:hover</code>, <code>:active</code></td><td>mouse em cima, sendo clicado</td></tr>
-<tr><td><code>:focus-visible</code></td><td>recebeu o foco, e o navegador julga útil mostrar</td></tr>
+<tr><td><code><span class="guia-inteiro">:focus-visible</span></code></td><td>recebeu o foco, e o navegador julga útil mostrar</td></tr>
 <tr><td><code>:checked</code>, <code>:disabled</code>, <code>:required</code></td><td>marcado, desligado, obrigatório</td></tr>
-<tr><td><code>:first-child</code>, <code>:last-child</code>, <code>:only-child</code></td><td>primeiro, último, único filho</td></tr>
-<tr><td><code>:nth-child(even)</code></td><td>filhos de número par</td></tr>
+<tr><td><code><span class="guia-inteiro">:first-child</span></code>, <code><span class="guia-inteiro">:last-child</span></code>, <code><span class="guia-inteiro">:only-child</span></code></td><td>primeiro, último, único filho</td></tr>
+<tr><td><code><span class="guia-inteiro">:nth-child(even)</span></code></td><td>filhos de número par</td></tr>
 <tr><td><code>:empty</code></td><td>sem nada dentro</td></tr>
 <tr><td><code>:not(.x)</code></td><td>não casa com <code>.x</code></td></tr>
 </tbody></table></div>
@@ -207,7 +207,7 @@ a { color: blue; font-size: 1rem; }</code></pre></div>
 <tr><td><code>*</code></td><td>0-0-0</td></tr>
 <tr><td><code>li</code></td><td>0-0-1</td></tr>
 <tr><td><code>li::marker</code></td><td>0-0-2</td></tr>
-<tr><td><code>.novo</code>, <code>[href]</code>, <code>:hover</code></td><td>0-1-0</td></tr>
+<tr><td><code>.novo</code>, <code><span class="guia-inteiro">[href]</span></code>, <code>:hover</code></td><td>0-1-0</td></tr>
 <tr><td><code>nav a.ativo</code></td><td>0-1-2</td></tr>
 <tr><td><code>#menu a:hover</code></td><td>1-1-1</td></tr>
 </tbody></table></div>
@@ -219,7 +219,7 @@ a { color: blue; font-size: 1rem; }</code></pre></div>
 <div class="guia-tabela" role="region" aria-label="Tabela: A herança: Passa para o filho, Não passa" tabindex="0"><table>
 <thead><tr><th scope="col">Passa para o filho</th><th scope="col">Não passa</th></tr></thead>
 <tbody>
-<tr><td><code>color</code>, <code>font-*</code>, <code>line-height</code>, <code>text-align</code></td><td><code>border</code>, <code>margin</code>, <code>padding</code>, <code>width</code>, <code>background</code></td></tr>
+<tr><td><code>color</code>, <code><span class="guia-inteiro">font-*</span></code>, <code><span class="guia-inteiro">line-height</span></code>, <code><span class="guia-inteiro">text-align</span></code></td><td><code>border</code>, <code>margin</code>, <code>padding</code>, <code>width</code>, <code>background</code></td></tr>
 </tbody></table></div>
 <p>O fundo <strong>parece</strong> passar porque o filho é transparente.</p>
 <p>Uma regra direta, por mais fraca que seja, ganha da herança. Por isso <code>a</code> não fica da cor do parágrafo: o navegador tem uma regra para links.</p>
@@ -238,8 +238,8 @@ a { color: blue; font-size: 1rem; }</code></pre></div>
 <div class="guia-tabela" role="region" aria-label="Tabela: As quatro partes: width: 300px, padding 20, borda 5, Conteúdo, Até a borda" tabindex="0"><table>
 <thead><tr><th scope="col"><code>width: 300px</code>, padding 20, borda 5</th><th scope="col">Conteúdo</th><th scope="col">Até a borda</th></tr></thead>
 <tbody>
-<tr><td><code>content-box</code> (padrão)</td><td>300</td><td>350</td></tr>
-<tr><td><code>border-box</code></td><td>250</td><td>300</td></tr>
+<tr><td><code><span class="guia-inteiro">content-box</span></code> (padrão)</td><td>300</td><td>350</td></tr>
+<tr><td><code><span class="guia-inteiro">border-box</span></code></td><td>250</td><td>300</td></tr>
 </tbody></table></div>
 <div class="guia-copiavel"><pre tabindex="0"><code>*, *::before, *::after { box-sizing: border-box; }</code></pre></div>
 <h4 id="um-a-quatro-valores">Um a quatro valores</h4>
@@ -247,7 +247,7 @@ a { color: blue; font-size: 1rem; }</code></pre></div>
 <thead><tr><th scope="col">Escreva</th><th scope="col">Vale para</th></tr></thead>
 <tbody>
 <tr><td><code>10px</code></td><td>os quatro lados</td></tr>
-<tr><td><code>10px 20px</code></td><td>topo e base, lados</td></tr>
+<tr><td><code><span class="guia-inteiro">10px 20px</span></code></td><td>topo e base, lados</td></tr>
 <tr><td><code>10px 20px 30px</code></td><td>topo, lados, base</td></tr>
 <tr><td><code>10px 20px 30px 40px</code></td><td>topo, direita, base, esquerda</td></tr>
 </tbody></table></div>
@@ -271,7 +271,7 @@ a { color: blue; font-size: 1rem; }</code></pre></div>
 <thead><tr><th scope="col">Unidade</th><th scope="col">É relativa a</th></tr></thead>
 <tbody>
 <tr><td><code>px</code></td><td>nada: é fixa, 1/96 de polegada do CSS</td></tr>
-<tr><td><code>em</code></td><td>a letra do próprio elemento. No <code>font-size</code>, a do pai</td></tr>
+<tr><td><code>em</code></td><td>a letra do próprio elemento. No <code><span class="guia-inteiro">font-size</span></code>, a do pai</td></tr>
 <tr><td><code>rem</code></td><td>a letra da página, em geral 16px</td></tr>
 <tr><td><code>%</code></td><td>em <code>width</code>, a largura da caixa de fora</td></tr>
 <tr><td><code>vw</code>, <code>vh</code></td><td>1% da largura ou da altura da janela</td></tr>

@@ -1,0 +1,319 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dois usuários ao mesmo tempo | Banco de Dados (ADS) | learnTECH</title>
+    <meta name="description" content="Por que um lugar é vendido duas vezes, e três consertos: condição, trava e versão." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/dois-usuarios-ao-mesmo-tempo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Dois usuários ao mesmo tempo | Banco de Dados (ADS) | learnTECH" />
+    <meta property="og:description" content="Por que um lugar é vendido duas vezes, e três consertos: condição, trava e versão." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/banco-de-dados-ads/dois-usuarios-ao-mesmo-tempo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/banco-de-dados-ads">Banco de Dados (ADS)</a></li>
+            <li><span aria-current="page">Dois usuários ao mesmo tempo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Banco de Dados (ADS): capítulo 7 de 8</p>
+        <h1>Dois usuários ao mesmo tempo</h1>
+        <p class="faixa__resumo">Por que um lugar é vendido duas vezes, e três consertos: condição, trava e versão.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/dois-usuarios-ao-mesmo-tempo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-que-cada-um-enxerga">A ideia central: o que cada um enxerga</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-ultimo-ingresso">Exemplo completo: o último ingresso</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-dar-nome-ao-problema">Dar nome ao problema</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-que-nome-tem-cada-cena">1. Que nome tem cada cena?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-impasse">2. O impasse</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-mensagem-de-conflito">3. A mensagem de conflito</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-conserto">Escolher o conserto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-check-teria-salvado">4. O CHECK teria salvado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-contador-que-perde-a-conta">5. O contador que perde a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dois-cliques-em-pagar">6. Dois cliques em pagar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-tamanho-da-transacao">O tamanho da transação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-voltar-so-um-pedaco">7. Voltar só um pedaço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-esperar-outro-site">8. Esperar outro site</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-um-comando-so">9. Um comando só</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-transferencia-que-o-saldo-esqueceu">1. A transferência que o saldo esqueceu</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-reservar-a-linha-em-python">2. Reservar a linha em Python</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-quando-um-arquivo-so-basta">3. Quando um arquivo só basta</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Sozinho, o programa funciona. Com duas pessoas clicando no mesmo segundo, o estoque fica errado. O começo sobre transações está em <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a>; aqui, o que acontece quando elas se cruzam.</p>
+<h3 id="a-ideia-central-o-que-cada-um-enxerga">A ideia central: o que cada um enxerga</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que cada um enxerga: O que pode dar errado, A cena" tabindex="0"><table>
+<thead><tr><th scope="col">O que pode dar errado</th><th scope="col">A cena</th></tr></thead>
+<tbody>
+<tr><td>leitura suja</td><td>li um valor que o outro ainda não confirmou, e ele desistiu</td></tr>
+<tr><td>leitura que não se repete</td><td>li duas vezes, e o valor mudou no meio</td></tr>
+<tr><td>linha fantasma</td><td>contei duas vezes, e apareceu uma linha nova</td></tr>
+<tr><td>atualização perdida</td><td>os dois leram 10, os dois gravaram 9</td></tr>
+</tbody></table></div>
+<p>O <strong>nível de isolamento</strong> diz o que o banco impede. No <a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener noreferrer">PostgreSQL<span class="sr-only"> (abre em nova aba)</span></a>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que cada um enxerga: Nível, Impede, O que pede de você" tabindex="0"><table>
+<thead><tr><th scope="col">Nível</th><th scope="col">Impede</th><th scope="col">O que pede de você</th></tr></thead>
+<tbody>
+<tr><td>Read Committed (o padrão)</td><td>leitura suja</td><td>cuidado com &quot;ler, decidir e gravar&quot;</td></tr>
+<tr><td>Repeatable Read</td><td>também a leitura que não se repete e a fantasma</td><td>repetir a transação quando ela falhar</td></tr>
+<tr><td>Serializable</td><td>qualquer resultado que não sairia de uma ordem, uma por vez</td><td>o mesmo, com mais falhas</td></tr>
+</tbody></table></div>
+<p>A tabela vale para o PostgreSQL. Outros bancos usam os mesmos nomes com outro padrão e outro comportamento: leia a documentação do seu.</p>
+<p>Subir o nível não é &quot;ligar a segurança&quot;: a transação pode ser recusada, e o programa precisa <strong>tentar de novo</strong>.</p>
+<h3 id="exemplo-completo-o-ultimo-ingresso">Exemplo completo: o último ingresso</h3>
+<p>Resta um ingresso. Ana e Beto compram juntos. O programa lê o estoque, decide e grava. Os comandos abaixo rodam em sequência, na ordem ruim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE sessao (id INTEGER PRIMARY KEY, livres INTEGER NOT NULL);
+CREATE TABLE compra (sessao_id INTEGER, pessoa VARCHAR(20));
+INSERT INTO sessao VALUES (1, 1);
+SELECT livres FROM sessao WHERE id = 1; -- Ana vê 1
+SELECT livres FROM sessao WHERE id = 1; -- Beto vê 1
+UPDATE sessao SET livres = 0 WHERE id = 1; -- Ana grava 1 - 1
+INSERT INTO compra VALUES (1, 'Ana');
+UPDATE sessao SET livres = 0 WHERE id = 1; -- Beto grava 1 - 1
+INSERT INTO compra VALUES (1, 'Beto');
+SELECT livres, (SELECT COUNT(*) FROM compra) FROM sessao;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1
+1
+linhas alteradas: 1
+linhas alteradas: 1
+0 | 2</samp></pre>
+<p>Dois ingressos vendidos para um lugar, sem erro nenhum na tela.</p>
+<p><strong>Conserto 1: decidir e gravar num comando só.</strong> A condição vai no <code>WHERE</code>, e o programa olha <strong>quantas linhas mudaram</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>DELETE FROM compra;
+UPDATE sessao SET livres = 1;
+UPDATE sessao SET livres = livres - 1 WHERE id = 1 AND livres &gt;= 1; -- Ana
+UPDATE sessao SET livres = livres - 1 WHERE id = 1 AND livres &gt;= 1; -- Beto</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>linhas alteradas: 2
+linhas alteradas: 1
+linhas alteradas: 1
+linhas alteradas: 0</samp></pre>
+<p>Beto recebeu <strong>zero</strong>: não há mais ingresso, e a compra dele não é gravada. Com os dois de verdade ao mesmo tempo, o PostgreSQL faz o segundo esperar o primeiro e testa a condição de novo, no valor já atualizado.</p>
+<p><strong>Conserto 2: reservar a linha.</strong> Quando a decisão precisa de várias contas, leia já com a trava. Este trecho é do PostgreSQL:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>BEGIN;
+SELECT livres FROM sessao WHERE id = 1 FOR UPDATE;
+-- o programa decide; quem pedir a mesma linha com FOR UPDATE espera
+UPDATE sessao SET livres = livres - 1 WHERE id = 1;
+COMMIT;</code></pre></div>
+<p><strong>Conserto 3: conferir a versão.</strong> Para uma tela que fica aberta por minutos, não se segura trava. Guarda-se a versão lida, e só se grava se ela ainda for a mesma:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE pagina (id INTEGER PRIMARY KEY, texto VARCHAR(80), versao INTEGER NOT NULL);
+INSERT INTO pagina VALUES (1, 'original', 1);
+UPDATE pagina SET texto = 'da Ana', versao = versao + 1 WHERE id = 1 AND versao = 1;
+UPDATE pagina SET texto = 'do Beto', versao = versao + 1 WHERE id = 1 AND versao = 1;
+SELECT texto, versao FROM pagina;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>linhas alteradas: 1
+linhas alteradas: 0
+da Ana | 2</samp></pre>
+<p>Beto recebe zero e vê o aviso: &quot;alguém alterou esta página&quot;. O texto da Ana não se perde.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Procure no código o trio <strong>ler, decidir, gravar</strong>.</li>
+<li>Cabe num <code>UPDATE</code> com condição? Faça assim e confira quantas linhas mudaram.</li>
+<li>Não cabe? Trave a linha com <code>FOR UPDATE</code>, numa transação curta.</li>
+<li>Há uma pessoa pensando no meio? Use a versão.</li>
+<li>Ponha também a regra na tabela: <code>CHECK (livres &gt;= 0)</code>.</li>
+<li>Nunca espere rede, e-mail ou pessoa com a transação aberta.</li>
+<li>Se a transação falhar por conflito, repita <strong>inteira</strong>, algumas vezes, e depois avise.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Achei um &quot;ler, decidir e gravar&quot; e passei a decisão para o <code>WHERE</code>.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Sozinho, o programa funciona. Os exercícios tratam do que acontece quando duas transações se cruzam.</p>
+<h3 id="exercicios-dar-nome-ao-problema">Dar nome ao problema</h3>
+<h4 id="exercicios-1-que-nome-tem-cada-cena">1. Que nome tem cada cena?</h4>
+<p><strong>Enunciado.</strong> (a) O relatório soma os pedidos, e a contagem no rodapé não bate, porque entrou um pedido no meio. (b) Vi o preço novo, e o outro desistiu da mudança.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Na primeira, apareceu uma linha que não estava lá. Na segunda, li um valor que nunca foi confirmado.</p>
+<p><strong>Resposta:</strong> (a) é <strong>linha fantasma</strong>; (b) é <strong>leitura suja</strong>, que o PostgreSQL não permite em nenhum nível.</p>
+</div></details>
+<h4 id="exercicios-2-o-impasse">2. O impasse</h4>
+<p><strong>Enunciado.</strong> Ana trava a linha 1 e pede a 2. Beto trava a 2 e pede a 1. O que o banco faz, e como evitar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Cada um espera pelo outro, para sempre. O PostgreSQL percebe e cancela uma das duas transações, sem prometer qual.</p>
+<p><strong>Resposta:</strong> <strong>cancela uma delas</strong>. Para evitar, todos travam na mesma ordem, por exemplo, do menor <code>id</code> para o maior.</p>
+</div></details>
+<h4 id="exercicios-3-a-mensagem-de-conflito">3. A mensagem de conflito</h4>
+<p><strong>Enunciado.</strong> O programa usa Repeatable Read e recebeu &quot;could not serialize access&quot;. Isso é um defeito do banco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Outra transação mudou a mesma linha, e o banco se recusa a gravar por cima de uma leitura velha.</p>
+<p><strong>Resposta:</strong> <strong>não é defeito</strong>, é o combinado desse nível. Repita a transação desde o começo, com leituras novas.</p>
+</div></details>
+<h3 id="exercicios-escolher-o-conserto">Escolher o conserto</h3>
+<h4 id="exercicios-4-o-check-teria-salvado">4. O CHECK teria salvado?</h4>
+<p><strong>Enunciado.</strong> Os dois programas leram 1 e gravaram o valor 0. Uma regra <code>CHECK (livres &gt;= 0)</code> teria evitado a venda dupla?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O valor 0 passa na regra, nas duas vezes. Ela só ajuda se a conta for feita no banco, com <code>livres - 1</code>: aí o segundo tentaria −1.</p>
+<p><strong>Resposta:</strong> <strong>não teria</strong>. O <code>CHECK</code> vê o valor gravado, e não o que o programa leu antes.</p>
+</div></details>
+<h4 id="exercicios-5-o-contador-que-perde-a-conta">5. O contador que perde a conta</h4>
+<p><strong>Enunciado.</strong> O programa lê quantas vezes um arquivo foi baixado, soma 1 e grava. Com muita gente, alguns downloads somem da conta. Como consertar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Entre a leitura e a gravação, outra pessoa baixou o arquivo. Deixe a conta dentro do banco:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE arquivo (id INTEGER PRIMARY KEY, baixados INTEGER NOT NULL);
+INSERT INTO arquivo VALUES (1, 0);
+UPDATE arquivo SET baixados = baixados + 1 WHERE id = 1;
+UPDATE arquivo SET baixados = baixados + 1 WHERE id = 1;
+SELECT baixados FROM arquivo;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2</samp></pre>
+<p><strong>Resposta:</strong> some <strong>dentro do próprio <code>UPDATE</code></strong>, com <code>baixados = baixados + 1</code>.</p>
+</div></details>
+<h4 id="exercicios-6-dois-cliques-em-pagar">6. Dois cliques em pagar</h4>
+<p><strong>Enunciado.</strong> A pessoa clicou duas vezes em &quot;pagar&quot;, e chegaram dois pedidos completos. A transação impede a cobrança dupla?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada pedido é uma transação correta. O banco não sabe que são o mesmo, até você contar. Crie um código no início da compra:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE pagamento (codigo VARCHAR(40) PRIMARY KEY, valor INTEGER);
+INSERT INTO pagamento VALUES ('compra-77', 5000);
+INSERT INTO pagamento VALUES ('compra-77', 5000);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>ERRO: UNIQUE constraint failed: pagamento.codigo</samp></pre>
+<p><strong>Resposta:</strong> <strong>não impede</strong>. Quem impede é um código único por compra.</p>
+</div></details>
+<h3 id="exercicios-o-tamanho-da-transacao">O tamanho da transação</h3>
+<h4 id="exercicios-7-voltar-so-um-pedaco">7. Voltar só um pedaço</h4>
+<p><strong>Enunciado.</strong> Numa transação, o pedido foi gravado, mas o brinde deu errado. Como desfazer o brinde e manter o pedido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>SAVEPOINT</code> marca um ponto de volta no meio da transação.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE pedido (id INTEGER PRIMARY KEY, situacao VARCHAR(20));
+BEGIN;
+INSERT INTO pedido VALUES (1, 'aberto');
+SAVEPOINT brinde;
+INSERT INTO pedido VALUES (2, 'brinde');
+ROLLBACK TO brinde;
+COMMIT;
+SELECT id, situacao FROM pedido;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | aberto</samp></pre>
+<p><strong>Resposta:</strong> com <strong><code>SAVEPOINT</code> antes do brinde</strong> e <code>ROLLBACK TO</code> se ele falhar.</p>
+</div></details>
+<h4 id="exercicios-8-esperar-outro-site">8. Esperar outro site</h4>
+<p><strong>Enunciado.</strong> O programa abre a transação, chama o site do cartão e espera a resposta para gravar. Qual é o risco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> As travas ficam presas durante a espera. Se o outro site demora, todo mundo que precisa da mesma linha espera junto.</p>
+<p><strong>Resposta:</strong> <strong>travar os outros usuários</strong>. Grave &quot;pendente&quot;, feche, chame o site e abra outra transação para o resultado.</p>
+</div></details>
+<h4 id="exercicios-9-um-comando-so">9. Um comando só</h4>
+<p><strong>Enunciado.</strong> Vou alterar os preços com um único <code>UPDATE</code>. Preciso abrir uma transação para ele valer inteiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Um comando sozinho já vale inteiro ou não vale. O <code>BEGIN</code> serve para juntar dois ou mais, ou para olhar o resultado antes de confirmar.</p>
+<p><strong>Resposta:</strong> <strong>não precisa</strong>, se for só para valer inteiro. Abra se quiser conferir antes do <code>COMMIT</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-transferencia-que-o-saldo-esqueceu">1. A transferência que o saldo esqueceu</h3>
+<p>A CWE, uma lista pública de fraquezas em programas, explica a condição de corrida com uma transferência entre contas. O programa lê o saldo, faz a conta e grava. Dois pedidos ao mesmo tempo leem o mesmo saldo, e a segunda gravação apaga a primeira: o dinheiro saiu duas vezes, e o saldo só mostra uma.</p>
+<p>É o caso do ingresso, com dinheiro.</p>
+<p><strong>O que fazer:</strong> no seu código, procure o trio ler, decidir e gravar. Em cada um, pergunte o que acontece se outro pedido passar no meio.</p>
+<p><strong>Fonte:</strong> <a href="https://cwe.mitre.org/data/definitions/362.html" target="_blank" rel="noopener noreferrer">CWE-362, condição de corrida<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-reservar-a-linha-em-python">2. Reservar a linha em Python</h3>
+<p>No Django, <code>select_for_update()</code> faz a consulta e trava as linhas até o fim da transação. É o <code>SELECT ... FOR UPDATE</code> deste capítulo, escrito em Python.</p>
+<p><strong>O que fazer:</strong> use a trava só quando a decisão não couber num <code>UPDATE</code> com condição. E solte logo: nada de esperar e-mail, rede ou pessoa com a linha presa.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.djangoproject.com/en/stable/ref/models/querysets/#select-for-update" target="_blank" rel="noopener noreferrer">Django, travar linhas<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-quando-um-arquivo-so-basta">3. Quando um arquivo só basta</h3>
+<p>O SQLite aceita quantos leitores vierem, mas só um gravando por vez. A própria documentação diz que, em muitos casos, isso não é problema: cada gravação é rápida, e as outras fazem fila.</p>
+<p>Ela também diz quando sair: se muita gente grava ao mesmo tempo, é hora de um banco com servidor.</p>
+<p><strong>O que fazer:</strong> conte quantas pessoas gravam no mesmo segundo, e não quantas usam o sistema. O segundo número costuma ser muito maior.</p>
+<p><strong>Fonte:</strong> <a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noopener noreferrer">SQLite, quando usar<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Banco de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/banco-de-dados-ads/perguntas-dentro-de-perguntas"><span>Anterior:</span> Perguntas dentro de perguntas</a>
+          <a class="passar__depois" href="/disciplinas/banco-de-dados-ads/o-postgresql-de-perto"><span>Próximo:</span> O PostgreSQL de perto</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

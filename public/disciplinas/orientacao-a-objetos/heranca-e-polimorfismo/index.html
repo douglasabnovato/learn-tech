@@ -1,0 +1,490 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Herança e polimorfismo | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Uma classe que começa com o que outra já tem, e a mesma chamada que roda métodos diferentes." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/heranca-e-polimorfismo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Herança e polimorfismo | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Uma classe que começa com o que outra já tem, e a mesma chamada que roda métodos diferentes." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/heranca-e-polimorfismo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Herança e polimorfismo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 3 de 11</p>
+        <h1>Herança e polimorfismo</h1>
+        <p class="faixa__resumo">Uma classe que começa com o que outra já tem, e a mesma chamada que roda métodos diferentes.</p>
+        <p class="faixa__meta"><span>12 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/heranca-e-polimorfismo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#heranca">Herança</a></li>
+                  <li class="guia-sumario__n3"><a href="#trocar-um-metodo">Trocar um método</a></li>
+                  <li class="guia-sumario__n3"><a href="#polimorfismo">Polimorfismo</a></li>
+                  <li class="guia-sumario__n3"><a href="#sobrecarga-um-nome-varios-metodos">Sobrecarga: um nome, vários métodos</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-cuidado-o-construtor">Um cuidado: o construtor</a></li>
+                  <li class="guia-sumario__n3"><a href="#subir-e-descer-de-tipo">Subir e descer de tipo</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-nao-herdar">Quando não herdar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-heranca">Herança</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-calcular-os-custos">1. Calcular os custos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-total-de-um-pedido">2. O total de um pedido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-construtor-que-falta">3. O construtor que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-ordem-das-mensagens">4. A ordem das mensagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-polimorfismo">Polimorfismo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-que-compila">5. O que compila?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-qual-metodo-roda">6. Qual método roda?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-campo-e-metodo">7. Campo e método</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-troca-que-nao-aconteceu">8. A troca que não aconteceu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-zero-no-construtor">9. O zero no construtor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-bem">Escolher bem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-e-um-ou-tem-um">10. É um ou tem um?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-consertar-a-pilha">11. Consertar a pilha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-tirar-o-instanceof">12. Tirar o instanceof</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-sobrecarga">Sobrecarga</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-quem-e-chamado">13. Quem é chamado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-a-moto-que-virou-entrega">14. A moto que virou entrega</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-compila-ou-nao">15. Compila ou não?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-site-em-java-que-responde-a-pedidos">1. Um site em Java que responde a pedidos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-uma-heranca-que-o-java-nao-recomenda-usar">2. Uma herança que o Java não recomenda usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-construtor-que-chama-cedo-demais">3. O construtor que chama cedo demais</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Com <strong>herança</strong>, uma classe nova começa com tudo o que outra já tem.</li>
+<li>A classe filha pode <strong>trocar</strong> um método da mãe.</li>
+<li>Com <strong>polimorfismo</strong>, a mesma chamada roda métodos diferentes, conforme o objeto.</li>
+<li>Herança só serve quando a filha <strong>é um</strong> tipo da mãe. Para o resto, use um campo.</li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>Uma loja tem quatro formas de entrega, e cada uma tem o seu preço. Sem herança, o cálculo vira uma escada:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (tipo == 1) total += 10 + peso;
+else if (tipo == 2) total += 25 + peso;
+else if (tipo == 3) total += 0;</code></pre></div>
+<p>Cada forma nova obriga a achar e mudar todas as escadas do programa.</p>
+<h3 id="heranca">Herança</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class Moto extends Entrega {
+    private final int km;
+}</code></pre></div>
+<p>A <code>Moto</code> tem o <code>km</code>, que é dela, e também tudo o que a <code>Entrega</code> tem. O objeto é <strong>um só</strong>, com os campos das duas classes.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Herança: Nome, Outros nomes, Aqui" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">Outros nomes</th><th scope="col">Aqui</th></tr></thead>
+<tbody>
+<tr><td>Classe mãe</td><td>superclasse, classe base</td><td><code>Entrega</code></td></tr>
+<tr><td>Classe filha</td><td>subclasse, classe derivada</td><td><code>Moto</code>, <code>Expressa</code>, <code>Retirada</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>Em Java, cada classe tem uma mãe só. Quem não diz qual é herda de <code>Object</code>.</li>
+<li>O campo <code>private</code> da mãe existe no objeto da filha, mas a filha não mexe nele direto. Usa os métodos da mãe.</li>
+<li>Construtores <strong>não</strong> são herdados.</li>
+</ul>
+<h4 id="a-ordem-dos-construtores">A ordem dos construtores</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>public Moto(int peso, int km) {
+    super(peso);
+    this.km = km;
+}</code></pre></div>
+<p>O <code>super(...)</code> chama o construtor da mãe e vem antes de usar o objeto. Até o Java 24, tinha de ser a primeira linha. Desde o Java 25, pode haver contas antes dele (<a href="https://openjdk.org/jeps/513" target="_blank" rel="noopener noreferrer">JEP 513<span class="sr-only"> (abre em nova aba)</span></a>). A parte da mãe fica pronta antes da parte da filha. Se você não escrever o <code>super</code>, o Java põe um <code>super()</code> sem parâmetros. Se a mãe não tiver esse construtor, o programa não compila.</p>
+<h3 id="trocar-um-metodo">Trocar um método</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>@Override
+public int custo() {
+    return super.custo() + 15;
+}</code></pre></div>
+<p>A <code>Expressa</code> troca o <code>custo</code> da mãe, e isso se chama <strong>sobrescrever</strong>. O <code>super.custo()</code> usa a conta da mãe. Se o preço básico mudar, a expressa acompanha.</p>
+<p>O <code>@Override</code> é um pedido ao Java: confira se estou mesmo trocando um método da mãe. Um nome com letra trocada ou um parâmetro a mais, e o programa não compila.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Trocar um método: Sobrescrever, Sobrecarregar" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Sobrescrever</th><th scope="col">Sobrecarregar</th></tr></thead>
+<tbody>
+<tr><th scope="row">O que é</th><td>trocar o método da mãe</td><td>ter outro método com o mesmo nome</td></tr>
+<tr><th scope="row">Parâmetros</th><td>iguais</td><td>diferentes</td></tr>
+<tr><th scope="row">Quem escolhe</th><td>o objeto, quando o programa roda</td><td>os tipos escritos no código, ao compilar</td></tr>
+</tbody></table></div>
+<h3 id="polimorfismo">Polimorfismo</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Entrega e = new Expressa(5);
+e.custo();   // 30</code></pre></div>
+<p>Há dois tipos nesta linha:</p>
+<ul>
+<li>o da <strong>variável</strong>, <code>Entrega</code>, diz o que dá para pedir;</li>
+<li>o do <strong>objeto</strong>, <code>Expressa</code>, diz qual método roda.</li>
+</ul>
+<p>A escolha acontece na hora da chamada. Por isso, chama-se <strong>ligação dinâmica</strong>. A escada de <code>if</code> some:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (Entrega e : entregas) {
+    total += e.custo();
+}</code></pre></div>
+<p>Para uma quinta forma de entrega, escreva uma classe nova. Este laço não muda.</p>
+<p>O contrário é a <strong>ligação estática</strong>: a escolha é feita ao compilar, pelos tipos escritos no código, e não muda mais. Em Java, ela vale para campos, para métodos <code>static</code> e <code>private</code> e para a escolha entre métodos de mesmo nome. Em C++, ela é o padrão: um método só segue o objeto se a classe mãe escrever <code>virtual</code>.</p>
+<h4 id="vale-dentro-da-mae-tambem">Vale dentro da mãe também</h4>
+<p>O <code>recibo()</code> foi escrito em <code>Entrega</code> e chama <code>custo()</code>. Num objeto <code>Expressa</code>, roda o <code>custo</code> da <code>Expressa</code>. A mãe usa um método que nem existia quando ela foi escrita.</p>
+<h4 id="o-que-nao-segue-o-objeto">O que não segue o objeto</h4>
+<p>Campos, métodos <code>static</code> e métodos <code>private</code> não são trocados. Se a filha repete o nome de um campo, o objeto fica com os dois.</p>
+<h3 id="sobrecarga-um-nome-varios-metodos">Sobrecarga: um nome, vários métodos</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>static String prazo(int dias) { return &quot;em &quot; + dias + &quot; dias&quot;; }
+static String prazo(String dia) { return &quot;na &quot; + dia; }</code></pre></div>
+<p>Os dois se chamam <code>prazo</code>, e o Java sabe qual usar pelos parâmetros: <code>prazo(5)</code> ou <code>prazo(&quot;sexta&quot;)</code>. O tipo de retorno não conta. Dois métodos que só diferem no retorno não compilam.</p>
+<h4 id="como-o-java-escolhe">Como o Java escolhe</h4>
+<p>Ele tenta em três rodadas e para na primeira que achar alguém:</p>
+<ol>
+<li>sem embrulhar nada. Um <code>int</code> pode virar <code>long</code>, e uma <code>Moto</code> serve onde se pede uma <code>Entrega</code>;</li>
+<li>trocando entre <code>int</code> e <code>Integer</code>, e os outros pares desse tipo;</li>
+<li>com os métodos que aceitam quantos valores vierem, como <code>int...</code>.</li>
+</ol>
+<p>Se dois servem na mesma rodada, ganha o mais específico. Se nenhum for mais específico, a chamada é <strong>ambígua</strong> e não compila.</p>
+<h4 id="o-tipo-que-vale-e-o-da-variavel">O tipo que vale é o da variável</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>static String quem(Entrega e) { return &quot;uma entrega&quot;; }
+static String quem(Moto m) { return &quot;uma moto&quot;; }
+
+Entrega e = new Moto(3, 8);
+quem(e);   // &quot;uma entrega&quot;</code></pre></div>
+<p>O objeto é uma <code>Moto</code>, mas a escolha é feita ao compilar, e ali só se sabe que <code>e</code> é uma <code>Entrega</code>. Se a resposta tem de seguir o objeto, ponha um método na <code>Entrega</code> e troque na <code>Moto</code>.</p>
+<h4 id="os-nomes-que-os-livros-usam">Os nomes que os livros usam</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os nomes que os livros usam: Tipo de polimorfismo, A ideia, Onde" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo de polimorfismo</th><th scope="col">A ideia</th><th scope="col">Onde</th></tr></thead>
+<tbody>
+<tr><td><strong>ad hoc</strong>, por sobrecarga</td><td>um nome para vários códigos, um por tipo</td><td>esta seção</td></tr>
+<tr><td><strong>ad hoc</strong>, por conversão</td><td>o valor é convertido para caber: <code>int</code> em <code>long</code></td><td>a primeira rodada</td></tr>
+<tr><td><strong>universal</strong>, por inclusão</td><td>um código serve a uma classe e a todas as filhas</td><td>o laço das entregas</td></tr>
+<tr><td><strong>universal</strong>, paramétrico</td><td>um código serve a qualquer tipo: <code>List&lt;T&gt;</code></td><td>capítulo 6</td></tr>
+</tbody></table></div>
+<p><em>Ad hoc</em> quer dizer &quot;feito para o caso&quot;: é preciso escrever um código para cada tipo. No universal, um código só serve para tipos que ainda nem existem.</p>
+<h3 id="um-cuidado-o-construtor">Um cuidado: o construtor</h3>
+<p>Não chame, no construtor, um método que a filha possa trocar. O construtor da mãe roda antes, quando os campos da filha ainda valem zero. O método da filha usa esses zeros e responde errado, sem nenhum aviso.</p>
+<p>No construtor, use só métodos <code>private</code>, <code>static</code> ou <code>final</code>. Desde o Java 25, a filha também pode dar valor aos próprios campos antes do <code>super(...)</code>, e aí o método não encontra zeros.</p>
+<h3 id="subir-e-descer-de-tipo">Subir e descer de tipo</h3>
+<ul>
+<li><strong>Subir</strong> é sempre seguro: toda <code>Moto</code> é uma <code>Entrega</code>. Não precisa escrever nada.</li>
+<li><strong>Descer</strong> precisa de conversão, e pode falhar: nem toda <code>Entrega</code> é uma <code>Moto</code>.</li>
+</ul>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (e instanceof Moto m) {
+    km += m.getKm();
+}</code></pre></div>
+<p>A pergunta e a conversão ficam juntas. Mas, se o programa tem muitos <code>instanceof</code>, talvez falte um método na classe mãe.</p>
+<h3 id="quando-nao-herdar">Quando não herdar</h3>
+<p>Faça a frase: <strong>uma Moto é uma Entrega?</strong> Se ela soa certa em qualquer situação, herança pode servir.</p>
+<p>Uma pilha é uma lista? Não: numa lista dá para pôr no meio, e numa pilha não. Se <code>Pilha</code> herda de <code>ArrayList</code>, ganha todos os métodos dele, também os que estragam a pilha. O certo é a pilha <strong>ter</strong> uma lista num campo <code>private</code> e mostrar só <code>empilhar</code> e <code>desempilhar</code>.</p>
+<p>A <a href="/laboratorio/heranca-e-polimorfismo">demonstração</a> mostra as entregas, a ordem dos construtores e os erros mais comuns.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Em <code>Entrega e = new Moto(3, 8)</code>, dá para chamar <code>e.getKm()</code>?</li>
+<li>O que o <code>@Override</code> muda no programa que está rodando?</li>
+<li>Por que o preço calculado no construtor da mãe pode sair zero?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Não. A variável é do tipo <code>Entrega</code>, que não tem esse método. Nem compila.</li>
+<li>Nada. Ele só faz o Java conferir na hora de compilar.</li>
+<li>Porque roda o método da filha antes de os campos dela receberem valor.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Os preços: a comum custa 10 mais o peso, a expressa custa 15 a mais, a retirada custa 0, e a moto custa 2 por quilômetro.</p>
+<h3 id="exercicios-heranca">Herança</h3>
+<h4 id="exercicios-1-calcular-os-custos">1. Calcular os custos</h4>
+<p><strong>Enunciado.</strong> Quanto custam: comum com 12 quilos, expressa com 2 quilos e moto com 4 quilos por 7 quilômetros?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Comum: 10 + 12 = 22. Expressa: 10 + 2 + 15 = 27. Moto: 2 · 7 = 14, e o peso não entra na conta.</p>
+<p><strong>Resposta:</strong> 22, 27 e 14.</p>
+</div></details>
+<h4 id="exercicios-2-o-total-de-um-pedido">2. O total de um pedido</h4>
+<p><strong>Enunciado.</strong> Um pedido tem uma comum com 1 quilo, duas expressas com 3 quilos cada e uma retirada com 9. Qual é o total?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 11 + 28 + 28 + 0.</p>
+<p><strong>Resposta:</strong> 67.</p>
+</div></details>
+<h4 id="exercicios-3-o-construtor-que-falta">3. O construtor que falta</h4>
+<p><strong>Enunciado.</strong> Por que isto não compila?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class Bicicleta extends Entrega {
+    public Bicicleta() { }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> Sem um <code>super</code> escrito, o Java põe <code>super()</code>. Mas <code>Entrega</code> só tem o construtor que recebe o peso. O conserto é receber o peso e passar para a mãe:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public Bicicleta(int peso) {
+    super(peso);
+}</code></pre></div>
+</div></details>
+<h4 id="exercicios-4-a-ordem-das-mensagens">4. A ordem das mensagens</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela com <code>new C()</code>?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class A { A() { System.out.print(&quot;A &quot;); } }
+class B extends A { B() { System.out.print(&quot;B &quot;); } }
+class C extends B { C() { System.out.print(&quot;C &quot;); } }</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Cada construtor começa com um <code>super()</code> que não está escrito. O de <code>C</code> chama o de <code>B</code>, que chama o de <code>A</code>. O primeiro a mostrar é o de <code>A</code>.</p>
+<p><strong>Resposta:</strong> <code>A B C</code>.</p>
+</div></details>
+<h3 id="exercicios-polimorfismo">Polimorfismo</h3>
+<h4 id="exercicios-5-o-que-compila">5. O que compila?</h4>
+<p><strong>Enunciado.</strong> Diga se compila: a) <code>Entrega e = new Moto(1, 1);</code> b) <code>Moto m = new Entrega(1);</code> c) <code>Entrega e = new Moto(1, 1); e.getKm();</code></p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) Sim: toda moto é uma entrega.</li>
+<li>b) Não: nem toda entrega é uma moto.</li>
+<li>c) Não: o tipo da variável é <code>Entrega</code>, e nele não há <code>getKm</code>.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-6-qual-metodo-roda">6. Qual método roda?</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Animal {
+    String som() { return &quot;...&quot;; }
+    String falar() { return &quot;Eu faço &quot; + som(); }
+}
+class Gato extends Animal {
+    @Override
+    String som() { return &quot;miau&quot;; }
+}
+// ...
+Animal a = new Gato();
+System.out.println(a.falar());</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <code>falar</code> só existe em <code>Animal</code>. Dentro dele, <code>som()</code> é pedido ao objeto, que é um <code>Gato</code>.</p>
+<p><strong>Resposta:</strong> <code>Eu faço miau</code>.</p>
+</div></details>
+<h4 id="exercicios-7-campo-e-metodo">7. Campo e método</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Base {
+    int n = 1;
+    int getN() { return n; }
+}
+class Filha extends Base {
+    int n = 2;
+    @Override
+    int getN() { return n; }
+}
+// ...
+Base b = new Filha();
+System.out.println(b.n + &quot; &quot; + b.getN());</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O campo segue o tipo da variável, <code>Base</code>. O método segue o objeto, <code>Filha</code>, e lê o <code>n</code> dela.</p>
+<p><strong>Resposta:</strong> <code>1 2</code>. Campos <code>private</code> evitam essa confusão.</p>
+</div></details>
+<h4 id="exercicios-8-a-troca-que-nao-aconteceu">8. A troca que não aconteceu</h4>
+<p><strong>Enunciado.</strong> O programa compila, e a expressa custa o preço comum. Qual é o erro?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class Expressa extends Entrega {
+    public Expressa(int peso) { super(peso); }
+    public int Custo() { return super.custo() + 15; }
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resposta.</strong> <code>Custo</code>, com letra maiúscula, é outro método. O Java separa maiúsculas de minúsculas. Com <code>@Override</code> em cima, ele não compilaria, e o erro apareceria na hora.</p>
+</div></details>
+<h4 id="exercicios-9-o-zero-no-construtor">9. O zero no construtor</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Base {
+    Base() { mostrar(); }
+    void mostrar() { System.out.print(&quot;base &quot;); }
+}
+class Filha extends Base {
+    int n = 7;
+    @Override
+    void mostrar() { System.out.print(n + &quot; &quot;); }
+}
+// ...
+new Filha().mostrar();</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O construtor de <code>Base</code> roda antes de o <code>n</code> receber 7. O <code>mostrar</code> que roda é o da <code>Filha</code>, e ele lê 0. Depois, com o objeto pronto, a segunda chamada lê 7.</p>
+<p><strong>Resposta:</strong> <code>0 7</code>.</p>
+</div></details>
+<h3 id="exercicios-escolher-bem">Escolher bem</h3>
+<h4 id="exercicios-10-e-um-ou-tem-um">10. É um ou tem um?</h4>
+<p><strong>Enunciado.</strong> Diga se é herança ou campo: a) carro e motor; b) quadrado e forma; c) gerente e funcionário; d) agenda e contato.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li>a) Campo: o carro tem um motor.</li>
+<li>b) Herança: o quadrado é uma forma.</li>
+<li>c) Em geral, herança. Mas, se um funcionário pode virar gerente e deixar de ser, um campo com o cargo é melhor: o objeto não troca de classe.</li>
+<li>d) Campo: a agenda tem contatos.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-11-consertar-a-pilha">11. Consertar a pilha</h4>
+<p><strong>Enunciado.</strong> Reescreva a pilha do exercício anterior sem herdar de <code>ArrayList</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public class Pilha {
+    private final List&lt;String&gt; itens = new ArrayList&lt;&gt;();
+
+    public void empilhar(String item) {
+        itens.add(item);
+    }
+
+    public String desempilhar() {
+        if (itens.isEmpty()) {
+            throw new IllegalStateException(&quot;a pilha está vazia&quot;);
+        }
+        return itens.remove(itens.size() - 1);
+    }
+}</code></pre></div>
+<p><strong>Resposta.</strong> Quem usa a pilha só enxerga dois métodos. Não há como pôr embaixo de tudo.</p>
+</div></details>
+<h4 id="exercicios-12-tirar-o-instanceof">12. Tirar o instanceof</h4>
+<p><strong>Enunciado.</strong> Este método precisa mudar a cada classe nova. Melhore.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>String prazo(Entrega e) {
+    if (e instanceof Moto) return &quot;hoje&quot;;
+    if (e instanceof Expressa) return &quot;amanhã&quot;;
+    return &quot;em 5 dias&quot;;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> O prazo depende só da entrega. Então o método mora nela: <code>Entrega.prazo()</code> responde &quot;em 5 dias&quot;, e <code>Moto</code> e <code>Expressa</code> trocam a resposta.</p>
+<p><strong>Resposta.</strong> Quem usa escreve <code>e.prazo()</code>. A classe nova traz o seu prazo, e o resto do programa não muda.</p>
+</div></details>
+<h3 id="exercicios-sobrecarga">Sobrecarga</h3>
+<h4 id="exercicios-13-quem-e-chamado">13. Quem é chamado?</h4>
+<p><strong>Enunciado.</strong> O que cada chamada devolve?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>static String f(long n) { return &quot;long&quot;; }
+static String f(Integer n) { return &quot;Integer&quot;; }
+static String f(int... n) { return &quot;vários&quot;; }</code></pre></div>
+<p>As chamadas são <code>f(5)</code>, <code>f(Integer.valueOf(5))</code>, <code>f(5, 6)</code> e <code>f()</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><code>f(5)</code>: na primeira rodada, o <code>int</code> cabe em <code>long</code>. O Java para aí e nem olha o <code>Integer</code>.</li>
+<li><code>f(Integer.valueOf(5))</code>: o <code>Integer</code> serve sem mudar nada.</li>
+<li><code>f(5, 6)</code> e <code>f()</code>: só o último aceita dois valores ou nenhum, na terceira rodada.</li>
+</ul>
+<p><strong>Resposta:</strong> <code>long</code>, <code>Integer</code>, <code>vários</code> e <code>vários</code>.</p>
+</div></details>
+<h4 id="exercicios-14-a-moto-que-virou-entrega">14. A moto que virou entrega</h4>
+<p><strong>Enunciado.</strong> Com os dois métodos <code>quem</code> do resumo, o que este laço mostra? Como fazer cada uma responder por si?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (Entrega e : List.of(new Entrega(5), new Moto(3, 8))) {
+    System.out.println(quem(e));
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Dentro do laço, <code>e</code> é do tipo <code>Entrega</code>. A escolha é uma só, feita ao compilar.</p>
+<p><strong>Resposta.</strong> Mostra &quot;uma entrega&quot; duas vezes. Para seguir o objeto, crie <code>String quem()</code> na classe <code>Entrega</code>, troque na <code>Moto</code> com <code>@Override</code> e chame <code>e.quem()</code>.</p>
+</div></details>
+<h4 id="exercicios-15-compila-ou-nao">15. Compila ou não?</h4>
+<p><strong>Enunciado.</strong> Quais destes casos não compilam?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int area(int lado) { ... }
+double area(int lado) { ... }        // caso A
+
+void g(int a, long b) { ... }
+void g(long a, int b) { ... }
+g(1, 1);                             // caso B
+g(1, 1L);                            // caso C</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> No A, os parâmetros são iguais, e o retorno não conta. No B, os dois <code>g</code> servem, cada um aumentando um valor diferente, e nenhum é mais específico. No C, o <code>1L</code> é <code>long</code> e não cabe em <code>int</code>: só o primeiro serve.</p>
+<p><strong>Resposta:</strong> não compilam o A e o B. O C chama <code>g(int, long)</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 25/12/2026.</p>
+<h3 id="usos-praticos-1-um-site-em-java-que-responde-a-pedidos">1. Um site em Java que responde a pedidos</h3>
+<p>Em servidores Java, uma página pode ser uma classe que herda de <code>HttpServlet</code>. A classe mãe recebe o pedido e descobre de que tipo ele é. A sua classe só troca o método que interessa: <code>doGet</code> para ler uma página, <code>doPost</code> para receber um formulário.</p>
+<p>O servidor chama o método sem conhecer a sua classe. É a ideia do <code>recibo()</code>: a mãe manda no roteiro, e a filha preenche uma parte. A documentação avisa que quase nunca há motivo para trocar o método <code>service</code>, que é o roteiro.</p>
+<p><strong>Fonte:</strong> Jakarta Servlet 6.0, <a href="https://jakarta.ee/specifications/servlet/6.0/apidocs/jakarta.servlet/jakarta/servlet/http/HttpServlet.html" target="_blank" rel="noopener noreferrer">HttpServlet<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-uma-heranca-que-o-java-nao-recomenda-usar">2. Uma herança que o Java não recomenda usar</h3>
+<p>A classe <code>Stack</code>, a pilha antiga do Java, herda de <code>Vector</code>, que é uma lista. Por isso, ela aceita pôr e tirar no meio, como numa das cenas da <a href="/laboratorio/heranca-e-polimorfismo">demonstração</a>. A documentação dela recomenda usar outra coisa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Deque&lt;Integer&gt; pilha = new ArrayDeque&lt;&gt;();</code></pre></div>
+<p>A <code>Stack</code> continua lá. Uma herança errada é difícil de desfazer: quem já usa a classe conta com todos os métodos dela.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Stack.html" target="_blank" rel="noopener noreferrer">Stack<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-construtor-que-chama-cedo-demais">3. O construtor que chama cedo demais</h3>
+<p>O cuidado com o construtor é uma regra do guia de segurança da Oracle, a 7-4: não chamar, no construtor, métodos que possam ser trocados. O objeto ainda não está pronto, e a referência para ele já saiu.</p>
+<p>A própria especificação da linguagem traz um exemplo em que o mesmo método mostra 0 na primeira vez e 3 na segunda, como no exercício 9.</p>
+<p><strong>Fonte:</strong> Oracle, <a href="https://www.oracle.com/java/technologies/javase/seccodeguide.html" target="_blank" rel="noopener noreferrer">Secure Coding Guidelines for Java SE<span class="sr-only"> (abre em nova aba)</span></a>, regra 7-4, e <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html" target="_blank" rel="noopener noreferrer">especificação do Java 21, parte 12.5<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos"><span>Anterior:</span> Objetos que trabalham juntos</a>
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/classes-abstratas-e-interfaces"><span>Próximo:</span> Classes abstratas e interfaces</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

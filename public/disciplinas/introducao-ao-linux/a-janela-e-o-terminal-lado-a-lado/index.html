@@ -1,0 +1,334 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A janela e o terminal, lado a lado | Introdução ao Linux | learnTECH</title>
+    <meta name="description" content="As pastas do Linux, os comandos do dia a dia e quando o terminal ganha do mouse." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/introducao-ao-linux/a-janela-e-o-terminal-lado-a-lado" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A janela e o terminal, lado a lado | Introdução ao Linux | learnTECH" />
+    <meta property="og:description" content="As pastas do Linux, os comandos do dia a dia e quando o terminal ganha do mouse." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/introducao-ao-linux/a-janela-e-o-terminal-lado-a-lado" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/introducao-ao-linux">Introdução ao Linux</a></li>
+            <li><span aria-current="page">A janela e o terminal, lado a lado</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Introdução ao Linux: capítulo 2 de 4</p>
+        <h1>A janela e o terminal, lado a lado</h1>
+        <p class="faixa__resumo">As pastas do Linux, os comandos do dia a dia e quando o terminal ganha do mouse.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-janela-e-o-terminal-lado-a-lado">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-tela-e-um-programa-como-outro">A ideia central: a tela é um programa como outro</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-modos-grafico-e-texto">Dois modos: gráfico e texto</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-arvore-so">Uma árvore só</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-mesmo-trabalho-dos-dois-jeitos">Exemplo completo: o mesmo trabalho, dos dois jeitos</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-o-terminal-ganha-renomear-em-lote">Quando o terminal ganha: renomear em lote</a></li>
+                  <li class="guia-sumario__n3"><a href="#instalar-programas">Instalar programas</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-janela-ou-terminal">Passo a passo: janela ou terminal?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-programas-e-aparelhos">Programas e aparelhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-receita-e-de-outra-familia">1. A receita é de outra família</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-letra-do-pendrive">2. A letra do pendrive</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-cp-reclamou">3. O cp reclamou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-programa-continua-velho">4. O programa continua velho</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-conferir-a-viagem">Conferir a viagem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quantos-arquivos-na-copia">5. Quantos arquivos na cópia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-copia-muda-junto">6. A cópia muda junto?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-programa">Escolher o programa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-nao-gostei-do-visual">7. Não gostei do visual</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-fora-da-loja">8. Fora da loja</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-maquina-que-ninguem-ve">1. A máquina que ninguém vê</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-suporte-por-mensagem">2. Suporte por mensagem</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-laboratorio-de-maquinas-velhas">3. O laboratório de máquinas velhas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Trocar o nome de uma foto: a janela ganha. Trocar o de trezentas: o terminal ganha, e não é por pouco. Os dois mexem nos <strong>mesmos</strong> arquivos. Aprender Linux não é largar o mouse. É saber quando soltar.</p>
+<p><strong>Antes de começar:</strong> onde você está e os sinais de apagar, em <a href="/disciplinas/sistemas-operacionais-if/onde-eu-estou">Onde eu estou?</a>.</p>
+<h3 id="a-ideia-central-a-tela-e-um-programa-como-outro">A ideia central: a tela é um programa como outro</h3>
+<p>No Linux, o ambiente gráfico é uma <strong>peça que se troca</strong>. Por isso dois computadores com Linux podem parecer sistemas diferentes.</p>
+<ul>
+<li><strong>GNOME:</strong> uma barra, uma busca, pouca coisa na tela. É o padrão do Ubuntu.</li>
+<li><strong>KDE Plasma:</strong> menu embaixo, muito para ajustar.</li>
+<li><strong>Xfce</strong> e parecidos: leves, para máquinas modestas.</li>
+</ul>
+<p>O curso de 2012 ensinava o <strong>Unity</strong>, com a barra à esquerda. Em 2017, o Ubuntu anunciou a volta ao GNOME. O nome mudou, e as ideias ficaram: <strong>lançador</strong>, <strong>busca</strong>, <strong>áreas de trabalho</strong> e <strong>configurações</strong>.</p>
+<p>Na maioria, a tecla do Windows abre a busca. Digite as primeiras letras do programa, e Enter.</p>
+<h3 id="dois-modos-grafico-e-texto">Dois modos: gráfico e texto</h3>
+<p>O <strong>modo gráfico</strong> tem janelas e mouse. O <strong>modo texto</strong> é a tela preta, só com letras: o <strong>console</strong>. Ele existe mesmo com a janela aberta, por trás dela.</p>
+<ul>
+<li><strong>Terminal:</strong> uma janela, dentro do modo gráfico. É o que se usa no dia a dia.</li>
+<li><strong>Console:</strong> a tela inteira, sem janela nenhuma. <strong>Ctrl+Alt+F3</strong> costuma abrir um, e pede nome e senha. Para voltar, Ctrl+Alt+F2 ou F1, conforme a distribuição.</li>
+</ul>
+<p>Os comandos são os mesmos nos dois. O console salva o dia quando a parte gráfica trava: entre por ele, encerre o programa que travou ou reinicie com calma. Um servidor vive só nele. O modo texto gasta pouco e serve à distância; o gráfico mostra as opções a quem ainda não sabe o nome delas.</p>
+<h3 id="uma-arvore-so">Uma árvore só</h3>
+<p>Não há C: e D:. Tudo sai de uma <strong>raiz</strong>, a barra: <code>/</code>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Uma árvore só: Pasta, O que tem, Você mexe?" tabindex="0"><table>
+<thead><tr><th scope="col">Pasta</th><th scope="col">O que tem</th><th scope="col">Você mexe?</th></tr></thead>
+<tbody>
+<tr><td><code>/home</code></td><td>as pastas pessoais, uma por conta</td><td><strong>sim</strong>, na sua</td></tr>
+<tr><td><code>/etc</code></td><td>configurações do sistema</td><td>com cuidado, e cópia antes</td></tr>
+<tr><td><code>/usr</code></td><td>programas e bibliotecas</td><td>não: quem mexe é o instalador</td></tr>
+<tr><td><code>/var</code></td><td>o que cresce: registros, filas</td><td>para ler</td></tr>
+<tr><td><code>/tmp</code></td><td>temporários</td><td>some sozinho</td></tr>
+<tr><td><code>/media</code>, <code>/mnt</code></td><td>pendrives e discos ligados</td><td>sim</td></tr>
+<tr><td><code>/dev</code></td><td>os aparelhos, como se fossem arquivos</td><td>não</td></tr>
+<tr><td><code>/boot</code></td><td>o que liga o sistema</td><td>não</td></tr>
+<tr><td><code>/root</code></td><td>a pasta do administrador</td><td>não</td></tr>
+</tbody></table></div>
+<p>Em distribuições atuais, <code>/bin</code>, <code>/sbin</code> e <code>/lib</code> são só <strong>atalhos</strong> para dentro de <code>/usr</code>.</p>
+<p><strong>Montar</strong> é ligar um aparelho a uma pasta. O pendrive aparece dentro de <code>/media</code>. Tire com <strong>ejetar</strong>: o que falta gravar é gravado.</p>
+<p>A sua pasta pessoal tem um apelido: <code>~</code>.</p>
+<h3 id="exemplo-completo-o-mesmo-trabalho-dos-dois-jeitos">Exemplo completo: o mesmo trabalho, dos dois jeitos</h3>
+<p>Organizar os arquivos de uma viagem.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>mkdir -p viagem/fotos viagem/recibos
+touch viagem/praia.jpg viagem/serra.jpg viagem/hotel.pdf viagem/notas.txt
+ls viagem</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>fotos
+hotel.pdf
+notas.txt
+praia.jpg
+recibos
+serra.jpg</samp></pre>
+<div class="guia-copiavel"><pre tabindex="0"><code>mv viagem/*.jpg viagem/fotos/
+mv viagem/hotel.pdf viagem/recibos/
+cp -R viagem copia
+find viagem -type f | sort</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>viagem/fotos/praia.jpg
+viagem/fotos/serra.jpg
+viagem/notas.txt
+viagem/recibos/hotel.pdf</samp></pre>
+<p>A <a href="/laboratorio/a-janela-e-o-terminal-lado-a-lado">demonstração</a> mostra o que cada comando muda nas pastas.</p>
+<p>O <code>*</code> quer dizer &quot;qualquer coisa&quot;: <code>*.jpg</code> são todos os que terminam assim. Ele <strong>não</strong> pega os ocultos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o mesmo trabalho, dos dois jeitos: Na janela, No terminal" tabindex="0"><table>
+<thead><tr><th scope="col">Na janela</th><th scope="col">No terminal</th></tr></thead>
+<tbody>
+<tr><td>abrir a pasta</td><td><code><span class="guia-inteiro">cd viagem</span></code></td></tr>
+<tr><td>ver onde estou, na barra de cima</td><td><code>pwd</code></td></tr>
+<tr><td>ver os ocultos: Ctrl+H</td><td><code><span class="guia-inteiro">ls -a</span></code></td></tr>
+<tr><td>nova pasta</td><td><code>mkdir nome</code></td></tr>
+<tr><td>Ctrl+C, Ctrl+V</td><td><code>cp</code>, e <code><span class="guia-inteiro">cp -R</span></code> para pastas</td></tr>
+<tr><td>arrastar, ou F2 para o nome</td><td><code>mv</code></td></tr>
+<tr><td>Delete: vai para a <strong>lixeira</strong></td><td><code>rm</code>: <strong>não há lixeira</strong></td></tr>
+<tr><td>ajuda</td><td><code><span class="guia-inteiro">man ls</span></code>; saia com <code>q</code></td></tr>
+<tr><td></td><td><code>clear</code> limpa a tela</td></tr>
+</tbody></table></div>
+<p><strong>A linha que mais importa é a do Delete.</strong> O <code>rm</code> <strong>não pergunta nada</strong>, com ou sem o <code>-r</code>, que leva a pasta inteira. Quem pergunta, um por um, é o <code>rm -i</code>. O <code>-f</code> cala até os avisos. Antes de apagar, ensaie com <code>echo</code> na frente:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>touch copia/a.tmp copia/b.tmp copia/tese.odt
+echo rm copia/*.tmp</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>rm copia/a.tmp copia/b.tmp</samp></pre>
+<p>Nada foi apagado. É a lista exata do que iria embora. A tese não está nela? Então tire o <code>echo</code>.</p>
+<p>Arquivo <strong>oculto</strong> é só o que começa com ponto. As configurações dos programas moram neles.</p>
+<h3 id="quando-o-terminal-ganha-renomear-em-lote">Quando o terminal ganha: renomear em lote</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>cd viagem/fotos
+for f in *.jpg; do mv &quot;$f&quot; &quot;2026-12-$f&quot;; done
+ls
+cd ../..</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2026-12-praia.jpg
+2026-12-serra.jpg</samp></pre>
+<p>Com duas fotos ou trezentas, a linha é a mesma. <strong>As aspas</strong> protegem nomes com espaço. Ensaie primeiro com <code>echo mv</code> no lugar de <code>mv</code>: mostra o que faria, e não faz.</p>
+<p>Lista comprida? <code>ls | less</code> mostra em páginas, e <code>q</code> sai. Tecla <strong>Tab</strong> completa nomes. Seta para cima repete o último comando.</p>
+<h3 id="instalar-programas">Instalar programas</h3>
+<p>No Linux, a regra é não sair procurando instalador em site. Há um <strong>repositório</strong>: um depósito da distribuição, com milhares de programas, verificados pela assinatura dela.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Instalar programas: Jeito, Como" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Como</th></tr></thead>
+<tbody>
+<tr><td><strong>a loja,</strong> com janela</td><td>busque, leia quem publica, instale</td></tr>
+<tr><td><strong>o terminal</strong></td><td><code>sudo apt update</code>, depois <code>sudo apt install nome</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>apt update</code> atualiza a <strong>lista</strong>. Não instala nada.</li>
+<li><code>apt upgrade</code> instala as versões novas do que você já tem.</li>
+<li><code>apt remove nome</code> tira o programa.</li>
+</ul>
+<p>É o <code>apt</code> no Ubuntu, no Debian e no Mint. No Fedora, é o <code>dnf</code>. Há ainda formatos que servem em várias distribuições, como o Flatpak e o Snap. No Ubuntu, alguns programas da loja, como o Firefox, vêm em Snap, e não no pacote comum do <code>apt</code>.</p>
+<p><strong>Chrome e Chromium não são o mesmo.</strong> O Chromium é o projeto aberto. O Chrome é o produto do Google, feito a partir dele.</p>
+<p><strong>Cuidado com a receita da internet.</strong> Uma linha com <code>sudo</code> roda com todos os poderes. Leia cada pedaço. Não entendeu? Não rode.</p>
+<h4 id="o-mesmo-pedido-nas-outras-familias">O mesmo pedido, nas outras famílias</h4>
+<p>Os comandos abaixo vêm da documentação de cada sistema. <strong>Não foram executados aqui.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O mesmo pedido, nas outras famílias: Família, Instalar um programa, Atualizar o sistema" tabindex="0"><table>
+<thead><tr><th scope="col">Família</th><th scope="col">Instalar um programa</th><th scope="col">Atualizar o sistema</th></tr></thead>
+<tbody>
+<tr><td>Fedora</td><td><code>sudo dnf install nome</code></td><td><code>sudo dnf upgrade</code></td></tr>
+<tr><td>openSUSE Leap</td><td><code>sudo zypper install nome</code></td><td><code>sudo zypper patch</code> (correções)</td></tr>
+<tr><td>openSUSE Tumbleweed</td><td><code>sudo zypper install nome</code></td><td><a href="https://doc.opensuse.org/documentation/tumbleweed/zypper/" target="_blank" rel="noopener noreferrer"><code>sudo zypper dup</code><span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><td>Arch Linux</td><td><code>sudo pacman <span class="guia-inteiro">-S</span> nome</code></td><td><code>sudo pacman <span class="guia-inteiro">-Syu</span></code></td></tr>
+</tbody></table></div>
+<p>No Arch, a <a href="https://wiki.archlinux.org/title/Pacman" target="_blank" rel="noopener noreferrer">documentação<span class="sr-only"> (abre em nova aba)</span></a> pede para atualizar o sistema <strong>inteiro</strong> (<code>-Syu</code>), e não só um pedaço: atualização parcial não tem suporte.</p>
+<p>O mesmo programa pode ter outro nome em cada família. Por isso, a receita de um site para Ubuntu nem sempre serve no Fedora.</p>
+<h3 id="passo-a-passo-janela-ou-terminal">Passo a passo: janela ou terminal?</h3>
+<ol>
+<li>É uma vez só, e quero ver? <strong>Janela.</strong></li>
+<li>É muita coisa igual, ou vou repetir? <strong>Terminal.</strong></li>
+<li>É em outra máquina, sem tela? <strong>Terminal.</strong></li>
+<li>Vai apagar? Liste antes.</li>
+<li>Vai repetir? Guarde a linha num arquivo, com um comentário.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha uma tarefa que você repete com o mouse. Qual comando faria a parte chata?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nos de comando, diga em voz alta o que a linha faz antes de abrir a resposta.</p>
+<h3 id="exercicios-programas-e-aparelhos">Programas e aparelhos</h3>
+<h4 id="exercicios-1-a-receita-e-de-outra-familia">1. A receita é de outra família</h4>
+<p><strong>Enunciado.</strong> O site manda rodar <code>sudo apt install</code>, e a máquina tem Fedora. O que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Trocar o <code>apt</code> pelo <strong><code>dnf</code></strong> e conferir o nome do programa no repositório do Fedora.</p>
+</div></details>
+<h4 id="exercicios-2-a-letra-do-pendrive">2. A letra do pendrive</h4>
+<p><strong>Enunciado.</strong> No Windows, o pendrive ganha uma letra. Espetei o pendrive no Linux. Que letra ele tem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Nenhuma.</strong> Aparece numa pasta, em geral dentro de <code>/media</code>.</p>
+</div></details>
+<h4 id="exercicios-3-o-cp-reclamou">3. O cp reclamou</h4>
+<p><strong>Enunciado.</strong> Rodei <code>cp fotos copia</code>, e o comando reclamou. O que faltou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O <code>-R</code>: é uma <strong>pasta</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-o-programa-continua-velho">4. O programa continua velho</h4>
+<p><strong>Enunciado.</strong> Rodei <code>sudo apt update</code>, sem erro nenhum, e o programa continua velho. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Só a lista foi atualizada. Falta <code>apt upgrade</code>.</p>
+</div></details>
+<h3 id="exercicios-conferir-a-viagem">Conferir a viagem</h3>
+<h4 id="exercicios-5-quantos-arquivos-na-copia">5. Quantos arquivos na cópia</h4>
+<p><strong>Enunciado.</strong> Quantos arquivos há na cópia da viagem, feita no exemplo do texto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Conte as linhas, sem os três arquivos do ensaio:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>find copia -type f ! -name &quot;*.tmp&quot; ! -name tese.odt | wc -l | tr -d ' '</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4</samp></pre>
+</div></details>
+<h4 id="exercicios-6-a-copia-muda-junto">6. A cópia muda junto?</h4>
+<p><strong>Enunciado.</strong> Os nomes na cópia mudaram quando renomeei as fotos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não: cópia é <strong>outra coisa</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>ls copia/fotos</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>praia.jpg
+serra.jpg</samp></pre>
+</div></details>
+<h3 id="exercicios-escolher-o-programa">Escolher o programa</h3>
+<h4 id="exercicios-7-nao-gostei-do-visual">7. Não gostei do visual</h4>
+<p><strong>Enunciado.</strong> Não gostei do visual do meu Linux. Preciso trocar de distribuição?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não. Dá para instalar <strong>outro ambiente gráfico</strong> e escolher na entrada.</p>
+</div></details>
+<h4 id="exercicios-8-fora-da-loja">8. Fora da loja</h4>
+<p><strong>Enunciado.</strong> O programa não está na loja nem no repositório. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Vá ao site de <strong>quem fez</strong>, veja se há instruções para a sua distribuição, e lembre que as correções dele podem não vir sozinhas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-maquina-que-ninguem-ve">1. A máquina que ninguém vê</h3>
+<p>Muitos projetos testam o próprio código a cada mudança. No GitHub, esse teste pode rodar numa máquina virtual com Ubuntu, criada só para aquele trabalho. Nela, o <code>sudo</code> não pede senha. Assim, o projeto instala sozinho o que precisa.</p>
+<p>Ninguém abre uma janela nessa máquina. O que ela faz está escrito num arquivo de texto, comando por comando, como os deste capítulo.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners" target="_blank" rel="noopener noreferrer">GitHub, máquinas que rodam os testes<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-suporte-por-mensagem">2. Suporte por mensagem</h3>
+<p><strong>Exemplo nosso.</strong> &quot;Cole esta linha e me mande o que apareceu&quot; cabe numa mensagem. &quot;Clique no terceiro ícone, depois na aba do meio&quot; depende de a tela ser igual.</p>
+<p>Quem recebe também tem um cuidado: ler cada pedaço da linha antes de rodar, ainda mais se ela tiver <code>sudo</code>.</p>
+<h3 id="usos-praticos-3-o-laboratorio-de-maquinas-velhas">3. O laboratório de máquinas velhas</h3>
+<p><strong>Exemplo nosso.</strong> Os computadores da escola ficaram lentos. Antes de trocar de distribuição, a equipe instala um ambiente gráfico leve, como o Xfce, num deles, e compara.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução ao Linux do Programa de Universalização da Informática da UFJF, em 2012. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/introducao-ao-linux/escolher-e-instalar-sem-perder-o-que-ja-existe"><span>Anterior:</span> Escolher e instalar, sem perder o que já existe</a>
+          <a class="passar__depois" href="/disciplinas/introducao-ao-linux/documento-planilha-e-apresentacao"><span>Próximo:</span> Documento, planilha e apresentação</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

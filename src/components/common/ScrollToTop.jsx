@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { IconeSetaCima } from "./IconesDaEntrada";
+import { IconeSetaCima } from "./IconeSetaCima";
 
 export const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);

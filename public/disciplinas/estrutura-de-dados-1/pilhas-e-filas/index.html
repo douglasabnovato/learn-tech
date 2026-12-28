@@ -1,0 +1,530 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pilhas e filas | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Duas listas com regra: na pilha, sai o último que entrou; na fila, o primeiro." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/pilhas-e-filas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Pilhas e filas | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Duas listas com regra: na pilha, sai o último que entrou; na fila, o primeiro." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/pilhas-e-filas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Pilhas e filas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 7 de 11</p>
+        <h1>Pilhas e filas</h1>
+        <p class="faixa__resumo">Duas listas com regra: na pilha, sai o último que entrou; na fila, o primeiro.</p>
+        <p class="faixa__meta"><span>15 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/pilhas-e-filas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#pilhas-e-filas">Pilhas e Filas</a></li>
+                  <li class="guia-sumario__n3"><a href="#pilhas">Pilhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#filas">Filas</a></li>
+                  <li class="guia-sumario__n3"><a href="#qual-representacao-escolher">Qual representação escolher</a></li>
+                  <li class="guia-sumario__n3"><a href="#aplicacoes">Aplicações</a></li>
+                  <li class="guia-sumario__n3"><a href="#na-biblioteca-do-c">Na biblioteca do C++</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-seguir-passo-a-passo">Seguir passo a passo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-que-falta-no-programa">1. O que falta no programa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quanto-tempo-cada-pessoa-espera">2. Quanto tempo cada pessoa espera</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-fotografia-de-uma-fila-circular">3. A fotografia de uma fila circular</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-pilha-fila-ou-nenhuma">4. Pilha, fila ou nenhuma?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender-e-consertar">Entender e consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-valor-que-sumiu">5. O valor que sumiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-descobrir-o-que-a-funcao-faz">6. Descobrir o que a função faz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-somar-sem-estragar">7. Somar sem estragar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-crescer-de-um-em-um-ou-dobrar">8. Crescer de um em um ou dobrar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-programar">Programar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-duas-portas-uma-catraca">9. Duas portas, uma catraca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-a-soma-das-ultimas-medidas">10. A soma das últimas medidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-em-que-posicao-esta-o-erro">11. Em que posição está o erro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-segundos-em-horas-minutos-e-segundos">12. Segundos em horas, minutos e segundos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-o-caminho-mais-curto-ate-a-pasta">13. O caminho mais curto até a pasta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-os-ultimos-arquivos-abertos">14. Os últimos arquivos abertos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-a-sala-de-espera">15. A sala de espera</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-pagina-que-trava">1. A página que trava</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-fila-circular-do-nucleo-do-linux">2. A fila circular do núcleo do Linux</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-uma-fila-com-limite-em-python">3. Uma fila com limite, em Python</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Pilhas e filas são listas com uma <strong>regra</strong> sobre quem sai.</li>
+<li>Na <strong>pilha</strong>, sai o último que entrou. Na <strong>fila</strong>, sai o primeiro.</li>
+<li>A regra tira opções de propósito: com menos operações, há menos jeitos de errar.</li>
+<li>Bem feitas, todas as operações custam O(1).</li>
+</ul>
+<h3 id="pilhas-e-filas">Pilhas e Filas</h3>
+<p>Empilhe os livros 7, 2 e 9. Para pegar um sem derrubar os outros, você pega o de cima: o 9. É uma <strong>pilha</strong>.</p>
+<p>Agora as pessoas 7, 2 e 9 chegam a um caixa, nessa ordem. Quem é atendido primeiro é o 7. É uma <strong>fila</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Pilhas e Filas: Pilha, Fila" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Pilha</th><th scope="col">Fila</th></tr></thead>
+<tbody>
+<tr><th scope="row">Quem sai</th><td>o último que entrou</td><td>o primeiro que entrou</td></tr>
+<tr><th scope="row">Sigla em inglês</th><td>LIFO (<em>last in, first out</em>)</td><td>FIFO (<em>first in, first out</em>)</td></tr>
+<tr><th scope="row">Pontas usadas</th><td>uma, o <strong>topo</strong></td><td>duas: entra no <strong>fim</strong> e sai no <strong>começo</strong></td></tr>
+<tr><th scope="row">Efeito na ordem</th><td>inverte</td><td>mantém</td></tr>
+</tbody></table></div>
+<p>A última linha explica quase todas as aplicações do capítulo. Precisa voltar pelo caminho por onde veio? Pilha. Precisa respeitar a ordem de chegada? Fila.</p>
+<h3 id="pilhas">Pilhas</h3>
+<p>São cinco operações: criar, <strong>empilhar</strong>, <strong>desempilhar</strong>, consultar o <strong>topo</strong> e perguntar se está <strong>vazia</strong>.</p>
+<p>Não existe &quot;ver o terceiro de baixo para cima&quot;. Quem precisa disso escolheu a estrutura errada.</p>
+<h4 id="representacao-por-contiguidade-dos-nos">Representação por contiguidade dos nós</h4>
+<p>Um vetor e a posição do topo. Empilhar grava na próxima casa. Desempilhar só recua o topo.</p>
+<p>O topo fica no <strong>fim</strong> da parte usada. Se ficasse na casa 0, cada operação moveria todos os valores.</p>
+<p>Há dois erros a tratar: desempilhar com a pilha vazia e empilhar com o vetor cheio.</p>
+<h4 id="representacao-por-encadeamento-dos-nos">Representação por encadeamento dos nós</h4>
+<p>O topo é o <strong>primeiro</strong> nó da lista. Empilhar e desempilhar são &quot;inserir no começo&quot; e &quot;remover do começo&quot;, do <a href="/disciplinas/estrutura-de-dados-1/listas">capítulo 6</a>: duas operações O(1).</p>
+<p>Por que não deixar o topo no último nó? Porque remover o último, numa lista simples, custa O(n).</p>
+<p>Não há limite fixo, só o da memória.</p>
+<h3 id="filas">Filas</h3>
+<p>Também são cinco operações: criar, <strong>entrar</strong>, <strong>sair</strong>, consultar o <strong>primeiro</strong> e perguntar se está <strong>vazia</strong>.</p>
+<h4 id="representacao-por-contiguidade-dos-nos-2">Representação por contiguidade dos nós</h4>
+<p>Agora as duas pontas andam: quem entra avança o <code>fim</code>, e quem sai avança o <code>comeco</code>.</p>
+<p>O problema aparece depois de algum uso. A fila inteira caminha para a direita e bate no fim do vetor, com casas livres <strong>atrás</strong> dela. É a cena &quot;Erro: a fila que anda até o fim do vetor&quot;, da <a href="/laboratorio/pilhas-e-filas">demonstração</a>.</p>
+<p>Há três saídas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Representação por contiguidade dos nós: Saída, Custo" tabindex="0"><table>
+<thead><tr><th scope="col">Saída</th><th scope="col">Custo</th></tr></thead>
+<tbody>
+<tr><td>Puxar todos para o começo a cada saída</td><td>O(n) em toda saída</td></tr>
+<tr><td>Puxar todos só quando o fim bater na parede</td><td>O(n) de vez em quando</td></tr>
+<tr><td>Fila circular</td><td>O(1) sempre</td></tr>
+</tbody></table></div>
+<h4 id="fila-circular">Fila circular</h4>
+<p>Depois da última casa vem a primeira. A conta é feita com o resto da divisão:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>fim = (fim + 1) % capacidade;</code></pre></div>
+<p>Num vetor de 4 casas, depois da 3 vem (3 + 1) % 4 = <strong>0</strong>.</p>
+<p><strong>A armadilha.</strong> Quando a fila enche, o <code>fim</code> dá a volta e para em cima do <code>comeco</code>. Quando ela esvazia, os dois também ficam juntos. Só com <code>comeco</code> e <code>fim</code>, cheia e vazia são <strong>iguais</strong>. Há duas soluções comuns:</p>
+<ul>
+<li>guardar também a quantidade;</li>
+<li>nunca usar a última casa livre. A fila cheia é aquela em que falta uma casa para o encontro.</li>
+</ul>
+<h4 id="representacao-por-encadeamento-dos-nos-2">Representação por encadeamento dos nós</h4>
+<p>Use a lista com descritor do <a href="/disciplinas/estrutura-de-dados-1/listas">capítulo 6</a>: sai pelo primeiro nó e entra depois do último. As duas operações são O(1).</p>
+<p><strong>Por que não ao contrário?</strong> Sair pelo último nó exigiria achar o penúltimo.</p>
+<p><strong>O caso que se esquece:</strong> quando sai o único nó, o <code>fim</code> também precisa virar <code>nullptr</code>. Senão, ele aponta para memória devolvida.</p>
+<h3 id="qual-representacao-escolher">Qual representação escolher</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Qual representação escolher: Vetor, Encadeada" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Vetor</th><th scope="col">Encadeada</th></tr></thead>
+<tbody>
+<tr><th scope="row">Limite de tamanho</th><td>fixo, ou exige crescer o vetor</td><td>a memória</td></tr>
+<tr><th scope="row">Memória por valor</th><td>só o valor</td><td>o valor e um ponteiro</td></tr>
+<tr><th scope="row">Quando combina</th><td>o máximo é conhecido</td><td>o tamanho varia muito</td></tr>
+</tbody></table></div>
+<p>Um limite também pode ser uma <strong>vantagem</strong>: uma fila com máximo avisa que os pedidos chegam mais depressa do que são atendidos.</p>
+<h3 id="aplicacoes">Aplicações</h3>
+<p><strong>Parênteses que combinam.</strong> Em <code>{[()]}</code>, o último que abriu é o primeiro que precisa fechar. É a regra da pilha. Só contar quantos abrem e fecham não basta: <code>([)]</code> tem a conta certa e está errado.</p>
+<p><strong>Número em binário.</strong> Dividir por 2 dá os algarismos de trás para a frente. A pilha desfaz a inversão.</p>
+<p><strong>A pilha de chamadas.</strong> No <a href="/disciplinas/estrutura-de-dados-1/recursividade">capítulo 2</a>, cada chamada de função esperava a de cima terminar. É uma pilha, mantida pelo próprio programa.</p>
+<p><strong>Atendimento.</strong> Pedidos a um servidor ou documentos para imprimir: quem chega primeiro sai primeiro.</p>
+<h3 id="na-biblioteca-do-c">Na biblioteca do C++</h3>
+<p><code>std::stack</code> e <code>std::queue</code> fazem esse trabalho. Uma diferença importante: nelas, <code>pop()</code> tira o valor, mas <strong>não o devolve</strong>. Primeiro se lê com <code>top()</code> ou <code>front()</code>. E chamar qualquer uma dessas operações com a estrutura vazia é um erro que o C++ não avisa. As nossas recusam com uma exceção.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Entram 1, 2 e 3 numa pilha. Tudo o que sai dela entra numa fila. Em que ordem sai da fila?</li>
+<li>Numa fila circular de 6 casas, o <code>fim</code> está em 5. Para onde ele vai depois de uma entrada?</li>
+<li>Por que <code>)(</code> não é aceito, se tem um de cada?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>3, 2, 1. A pilha inverte, e a fila mantém.</li>
+<li>Para a casa 0, pois (5 + 1) % 6 = 0.</li>
+<li>Porque o <code>)</code> chega com a pilha vazia: ainda não há nada aberto.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>Nos desenhos, a pilha é escrita do <strong>fundo para o topo</strong>, e a fila, do <strong>começo para o fim</strong>.</p>
+<h3 id="exercicios-seguir-passo-a-passo">Seguir passo a passo</h3>
+<h4 id="exercicios-1-o-que-falta-no-programa">1. O que falta no programa</h4>
+<p><strong>Enunciado.</strong> O programa mostrou 6 e depois 9. No fim, a pilha ficou com 4 e 1. Que valores estavam no lugar de X e de Y?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Pilha&lt;int&gt; p;
+p.empilhar(4);
+p.empilhar(X);
+std::cout &lt;&lt; p.desempilhar() &lt;&lt; '\n';
+p.empilhar(1);
+p.empilhar(Y);
+std::cout &lt;&lt; p.desempilhar() &lt;&lt; '\n';</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Cada <code>desempilhar</code> devolve o que entrou por último:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. O que falta no programa: Linha, Pilha, Na tela" tabindex="0"><table>
+<thead><tr><th scope="col">Linha</th><th scope="col">Pilha</th><th scope="col">Na tela</th></tr></thead>
+<tbody>
+<tr><td>empilhar 4</td><td>4</td><td></td></tr>
+<tr><td>empilhar X</td><td>4, X</td><td></td></tr>
+<tr><td>desempilhar</td><td>4</td><td>X</td></tr>
+<tr><td>empilhar 1</td><td>4, 1</td><td></td></tr>
+<tr><td>empilhar Y</td><td>4, 1, Y</td><td></td></tr>
+<tr><td>desempilhar</td><td>4, 1</td><td>Y</td></tr>
+</tbody></table></div>
+<p>A primeira saída é o X, e a segunda, o Y.</p>
+<p><strong>Resposta:</strong> X = 6 e Y = 9. O 4 e o 1 nunca saíram.</p>
+</div></details>
+<h4 id="exercicios-2-quanto-tempo-cada-pessoa-espera">2. Quanto tempo cada pessoa espera</h4>
+<p><strong>Enunciado.</strong> Um balcão atende uma pessoa por vez, em 3 minutos. Lia chega no minuto 0, Rui no 1, Eva no 2 e Ivo no 10. Quanto cada um espera?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> É uma fila: o atendimento segue a ordem de chegada. Cada um começa quando chega <strong>ou</strong> quando o anterior termina, o que vier depois.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Quanto tempo cada pessoa espera: Pessoa, Chega, Começa, Termina, Espera" tabindex="0"><table>
+<thead><tr><th scope="col">Pessoa</th><th scope="col">Chega</th><th scope="col">Começa</th><th scope="col">Termina</th><th scope="col">Espera</th></tr></thead>
+<tbody>
+<tr><td>Lia</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
+<tr><td>Rui</td><td>1</td><td>3</td><td>6</td><td>2</td></tr>
+<tr><td>Eva</td><td>2</td><td>6</td><td>9</td><td>4</td></tr>
+<tr><td>Ivo</td><td>10</td><td>10</td><td>13</td><td>0</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 0, 2, 4 e 0 minutos, com média de 1,5. O Ivo não espera: o balcão ficou parado do minuto 9 ao 10.</p>
+</div></details>
+<h4 id="exercicios-3-a-fotografia-de-uma-fila-circular">3. A fotografia de uma fila circular</h4>
+<p><strong>Enunciado.</strong> Um programa parou com o vetor abaixo, <code>comeco = 4</code> e <code>quantos = 3</code>. Quem está na fila? Onde entra o próximo? Como ficam as contas depois de duas saídas?</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. A fotografia de uma fila circular: Casa, 0, 1, 2, 3, 4, 5" tabindex="0"><table>
+<thead><tr><th scope="col">Casa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody>
+<tr><td>Valor</td><td>12</td><td>15</td><td>3</td><td>7</td><td>4</td><td>9</td></tr>
+</tbody></table></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>Na fila:</strong> três casas a partir da 4, dando a volta: 4, 5 e 0. São o <strong>4, o 9 e o 12</strong>.</li>
+<li><strong>Próxima entrada:</strong> (4 + 3) % 6 = <strong>1</strong>. O valor novo apaga o 15, que já não estava na fila.</li>
+<li><strong>Duas saídas:</strong> saem o 4 e o 9. O <code>comeco</code> vai para (4 + 2) % 6 = <strong>0</strong>, e <code>quantos</code>, para <strong>1</strong>.</li>
+</ul>
+<p><strong>O que confunde.</strong> O 15, o 3 e o 7 são restos de valores que já saíram. Sair da fila só muda as contas: ninguém limpa a casa.</p>
+</div></details>
+<h4 id="exercicios-4-pilha-fila-ou-nenhuma">4. Pilha, fila ou nenhuma?</h4>
+<p><strong>Enunciado.</strong> Escolha para cada caso: (a) o botão &quot;voltar&quot; do navegador; (b) as mensagens que esperam a internet voltar para serem enviadas; (c) os contatos do telefone, procurados pelo nome; (d) as caixas de uma mudança, umas sobre as outras.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Pergunte quem precisa sair primeiro.</p>
+<ul>
+<li><strong>(a) Pilha.</strong> A última página visitada é a primeira a voltar.</li>
+<li><strong>(b) Fila.</strong> Enviadas em outra ordem, as mensagens não fariam sentido.</li>
+<li><strong>(c) Nenhuma.</strong> Quem procura pelo nome precisa olhar o meio, e as duas só mostram uma ponta.</li>
+<li><strong>(d) Pilha.</strong> Só dá para pegar a de cima.</li>
+</ul>
+<p><strong>Resposta:</strong> pilha, fila, nenhuma e pilha.</p>
+</div></details>
+<h3 id="exercicios-entender-e-consertar">Entender e consertar</h3>
+<h4 id="exercicios-5-o-valor-que-sumiu">5. O valor que sumiu</h4>
+<p><strong>Enunciado.</strong> Nesta fila encadeada, entra o 5, ele sai, e entra o 8. Depois disso, a fila diz que está vazia. Onde está o erro?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void entrar(int valor) {
+    No* novo = new No{valor, nullptr};
+    if (fim == nullptr) comeco = novo;
+    else fim-&gt;atras = novo;
+    fim = novo;
+}
+
+int sair() {  // só é chamada com alguém na fila
+    No* velho = comeco;
+    int valor = velho-&gt;valor;
+    comeco = velho-&gt;atras;
+    delete velho;
+    return valor;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Siga os dois ponteiros:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 5. O valor que sumiu: Operação, comeco, fim" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">comeco</th><th scope="col">fim</th></tr></thead>
+<tbody>
+<tr><td>entra 5</td><td>nó do 5</td><td>nó do 5</td></tr>
+<tr><td>sai 5</td><td><code>nullptr</code></td><td>nó do 5, <strong>já devolvido</strong></td></tr>
+<tr><td>entra 8</td><td><code>nullptr</code></td><td>nó do 8</td></tr>
+</tbody></table></div>
+<p>Como <code>fim</code> não é nulo, o <code>entrar</code> acha que há alguém na fila. Ele escreve num nó devolvido, o que já é um erro grave, e nunca muda o <code>comeco</code>.</p>
+<p><strong>O conserto.</strong> Em <code>sair</code>, depois de mudar o <code>comeco</code>: <code>if (comeco == nullptr) fim = nullptr;</code>.</p>
+<p><strong>Para achar esse erro num teste:</strong> esvazie a fila e coloque mais um. Testes que só enchem e esvaziam uma vez não o mostram.</p>
+</div></details>
+<h4 id="exercicios-6-descobrir-o-que-a-funcao-faz">6. Descobrir o que a função faz</h4>
+<p><strong>Enunciado.</strong> O que esta função faz com a fila 1, 2, 3, 4, 5 e k = 3? E em geral?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Pilha&lt;int&gt; p;
+for (int i = 0; i &lt; k; i++) p.empilhar(f.sair());
+while (!p.vazia()) f.entrar(p.desempilhar());
+for (int i = f.tamanho() - k; i &gt; 0; i--) f.entrar(f.sair());</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Descobrir o que a função faz: Depois da linha, Fila, Pilha" tabindex="0"><table>
+<thead><tr><th scope="col">Depois da linha</th><th scope="col">Fila</th><th scope="col">Pilha</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>4, 5</td><td>1, 2, 3</td></tr>
+<tr><td>3</td><td>4, 5, 3, 2, 1</td><td>vazia</td></tr>
+<tr><td>4</td><td>3, 2, 1, 4, 5</td><td>vazia</td></tr>
+</tbody></table></div>
+<p>A linha 3 deixa os três primeiros invertidos, mas no fim da fila. A linha 4 leva o 4 e o 5 para trás deles.</p>
+<p><strong>Em geral:</strong> ela inverte só os k primeiros e mantém a ordem dos outros. Com k igual ao tamanho, inverte a fila toda. É a cena &quot;Inverter uma fila com uma pilha&quot;, da <a href="/laboratorio/pilhas-e-filas">demonstração</a>.</p>
+<p><strong>Resposta:</strong> função <code>virarComeco</code>. Ela recusa um k negativo ou maior que a fila.</p>
+</div></details>
+<h4 id="exercicios-7-somar-sem-estragar">7. Somar sem estragar</h4>
+<p><strong>Enunciado.</strong> É preciso somar os valores de uma pilha e deixá-la como estava. Compare: (a) copiar a pilha e esvaziar a cópia; (b) passar tudo para uma pilha de ajuda, somando, e passar de volta. Conte quantas vezes se empilha ou desempilha.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Com n valores:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Somar sem estragar: Parte, (a) copiar, (b) ida e volta" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">(a) copiar</th><th scope="col">(b) ida e volta</th></tr></thead>
+<tbody>
+<tr><td>ida para a ajuda</td><td>2n</td><td>2n, já somando</td></tr>
+<tr><td>volta</td><td>3n: sai uma vez e entra em duas pilhas</td><td>2n</td></tr>
+<tr><td>esvaziar a cópia</td><td>n</td><td>–</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>6n</strong></td><td><strong>4n</strong></td></tr>
+</tbody></table></div>
+<p>Com 1.000 valores, são 6.000 operações contra 4.000. As duas são O(n), mas a segunda faz menos trabalho e não precisa de lugar para a cópia.</p>
+<p><strong>Quando copiar vale a pena?</strong> Quando a cópia vai continuar existindo, como numa versão guardada.</p>
+<p><strong>Resposta:</strong> (b). A função <code>copiar</code> serve para o outro caso.</p>
+</div></details>
+<h4 id="exercicios-8-crescer-de-um-em-um-ou-dobrar">8. Crescer de um em um ou dobrar</h4>
+<p><strong>Enunciado.</strong> Uma pilha num vetor começa com 1 casa. Quando enche, cria um vetor maior e copia tudo. Quantas cópias acontecem ao empilhar 16 valores se o vetor cresce (a) uma casa por vez; (b) para o dobro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>(a)</strong> A cada valor novo, copia todos os anteriores: 1 + 2 + … + 15 = <strong>120</strong>.</li>
+<li><strong>(b)</strong> Copia só quando passa de 1, 2, 4 e 8 casas: 1 + 2 + 4 + 8 = <strong>15</strong>.</li>
+</ul>
+<p>Com 1.024 valores, seriam 523.776 contra 1.023.</p>
+<p><strong>A lição.</strong> Uma entrada isolada ainda pode custar O(n). Mas, dobrando, a <strong>média</strong> fica sempre abaixo de duas cópias por entrada.</p>
+<p><strong>O preço:</strong> logo depois de dobrar, quase metade das casas fica sem uso.</p>
+</div></details>
+<h3 id="exercicios-programar">Programar</h3>
+<h4 id="exercicios-9-duas-portas-uma-catraca">9. Duas portas, uma catraca</h4>
+<p><strong>Enunciado.</strong> Há uma fila em cada porta. A catraca chama um de cada, começando pela primeira porta. Quando uma fila acaba, a outra segue sozinha. Todos passam para uma fila circular, que tem limite.</p>
+<p><strong>Exemplo.</strong> Com 1, 3, 5, 7 numa porta e 2, 4 na outra, passam <strong>1, 2, 3, 4, 5, 7</strong>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Guarde de quem é a vez. Se a fila da vez estiver vazia, use a outra.</p>
+<p><strong>E se a fila de destino encher?</strong> Olhe o primeiro, coloque-o no destino e <strong>só depois</strong> tire-o da porta. Se o destino recusar, a pessoa continua onde estava. Na ordem contrária, ela sairia de uma fila sem entrar na outra.</p>
+<p><strong>Custo:</strong> O(n), com n pessoas nas duas portas.</p>
+<p><strong>Resposta:</strong> função <code>alternar</code>.</p>
+</div></details>
+<h4 id="exercicios-10-a-soma-das-ultimas-medidas">10. A soma das últimas medidas</h4>
+<p><strong>Enunciado.</strong> Um termômetro envia uma medida por minuto. A partir da terceira, informe a soma das <strong>3 últimas</strong>, sem somar tudo de novo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Guarde as medidas numa fila circular de 3 casas e mantenha a soma pronta. Quando chega uma medida:</p>
+<ol>
+<li>se a fila está cheia, tire a mais antiga e desconte-a da soma;</li>
+<li>coloque a nova e some-a;</li>
+<li>se a fila está cheia, informe a soma.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 10. A soma das últimas medidas: Chega, Sai, Fila, Soma" tabindex="0"><table>
+<thead><tr><th scope="col">Chega</th><th scope="col">Sai</th><th scope="col">Fila</th><th scope="col">Soma</th></tr></thead>
+<tbody>
+<tr><td>20</td><td></td><td>20</td><td></td></tr>
+<tr><td>22</td><td></td><td>20, 22</td><td></td></tr>
+<tr><td>27</td><td></td><td>20, 22, 27</td><td>69</td></tr>
+<tr><td>23</td><td>20</td><td>22, 27, 23</td><td>72</td></tr>
+<tr><td>30</td><td>22</td><td>27, 23, 30</td><td>80</td></tr>
+</tbody></table></div>
+<p>A média é a soma dividida por 3: 23, 24 e cerca de 26,7.</p>
+<p><strong>Custo:</strong> O(1) por medida, qualquer que seja o tamanho da janela. Somar tudo de novo custaria O(k).</p>
+<p><strong>Resposta:</strong> função <code>somasDaJanela</code>.</p>
+</div></details>
+<h4 id="exercicios-11-em-que-posicao-esta-o-erro">11. Em que posição está o erro?</h4>
+<p><strong>Enunciado.</strong> Um editor quer sublinhar o primeiro erro de <code>( )</code>, <code>[ ]</code> e <code>{ }</code>. Devolva a posição dele, contando a partir de 0, ou −1 se estiver tudo certo. Se sobrar algo aberto, aponte o último que ficou sem fechar.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Saber só se o texto está certo não basta. A pilha guarda a <strong>posição</strong> de cada abertura:</p>
+<ol>
+<li>abriu? Empilhe a posição;</li>
+<li>fechou? Tire uma posição e veja se a abertura combina. Se não combinar, ou se não houver nenhuma, o erro é <strong>aqui</strong>;</li>
+<li>o texto acabou? Se sobrou alguém na pilha, o erro é a posição do topo.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 11. Em que posição está o erro?: Texto, Resposta, Motivo" tabindex="0"><table>
+<thead><tr><th scope="col">Texto</th><th scope="col">Resposta</th><th scope="col">Motivo</th></tr></thead>
+<tbody>
+<tr><td><code>{[()]}</code></td><td>−1</td><td></td></tr>
+<tr><td><code><span class="guia-inteiro">a[i) = 2</span></code></td><td>3</td><td>veio <code>)</code>, mas o <code>[</code> pedia <code>]</code></td></tr>
+<tr><td><code>f(x))</code></td><td>4</td><td>não há nada aberto</td></tr>
+<tr><td><code><span class="guia-inteiro">(a + b</span></code></td><td>0</td><td>o <code>(</code> ficou sem par</td></tr>
+</tbody></table></div>
+<p><strong>Custo:</strong> O(n).</p>
+<p><strong>Resposta:</strong> função <code>primeiroErro</code>.</p>
+</div></details>
+<h4 id="exercicios-12-segundos-em-horas-minutos-e-segundos">12. Segundos em horas, minutos e segundos</h4>
+<p><strong>Enunciado.</strong> Escreva um número inteiro que não seja negativo em qualquer base. Depois, use a função para transformar 3.725 segundos em horas, minutos e segundos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Divida pela base e empilhe os restos. Eles nascem de trás para a frente, e a pilha desfaz a inversão.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 12. Segundos em horas, minutos e segundos: Conta, Resto, Pilha" tabindex="0"><table>
+<thead><tr><th scope="col">Conta</th><th scope="col">Resto</th><th scope="col">Pilha</th></tr></thead>
+<tbody>
+<tr><td>3.725 ÷ 60 = 62</td><td>5</td><td>5</td></tr>
+<tr><td>62 ÷ 60 = 1</td><td>2</td><td>5, 2</td></tr>
+<tr><td>1 ÷ 60 = 0</td><td>1</td><td>5, 2, 1</td></tr>
+</tbody></table></div>
+<p><strong>Resposta do exemplo:</strong> 1, 2, 5, ou seja, <strong>1 h 2 min 5 s</strong>.</p>
+<p><strong>Dois cuidados.</strong> O zero precisa dar um algarismo, e não nenhum: por isso o laço é <code>do … while</code>. E a base 1 nunca chegaria a zero: a função só aceita de 2 em diante.</p>
+<p><strong>Resposta:</strong> função <code>algarismos</code>. Com base 2, ela dá os mesmos algarismos de <code>binario</code>.</p>
+</div></details>
+<h4 id="exercicios-13-o-caminho-mais-curto-ate-a-pasta">13. O caminho mais curto até a pasta</h4>
+<p><strong>Enunciado.</strong> No caminho de um arquivo, <code>..</code> quer dizer &quot;volte uma pasta&quot;, e <code>.</code>, &quot;fique aqui&quot;. Simplifique <code>fotos/2013/../praia/./mar</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> Leia as partes, separadas por <code>/</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 13. O caminho mais curto até a pasta: Parte, O que fazer, Pilha" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">O que fazer</th><th scope="col">Pilha</th></tr></thead>
+<tbody>
+<tr><td><code>fotos</code></td><td>empilha</td><td>fotos</td></tr>
+<tr><td><code>2013</code></td><td>empilha</td><td>fotos, 2013</td></tr>
+<tr><td><code>..</code></td><td>desempilha</td><td>fotos</td></tr>
+<tr><td><code>praia</code></td><td>empilha</td><td>fotos, praia</td></tr>
+<tr><td><code>.</code></td><td>nada</td><td>fotos, praia</td></tr>
+<tr><td><code>mar</code></td><td>empilha</td><td>fotos, praia, mar</td></tr>
+</tbody></table></div>
+<p>No fim, a pilha entrega as pastas ao contrário. Cada uma entra <strong>na frente</strong> do texto já montado.</p>
+<p><strong>O que o enunciado não diz:</strong> e um <code>..</code> com a pilha vazia? Decidimos ignorar: não há pasta acima da primeira. Assim, <code>../mapa</code> dá <code>mapa</code>.</p>
+<p><strong>Resposta:</strong> <code>fotos/praia/mar</code>, com a função <code>simplificar</code>.</p>
+</div></details>
+<h4 id="exercicios-14-os-ultimos-arquivos-abertos">14. Os últimos arquivos abertos</h4>
+<p><strong>Enunciado.</strong> Um programa mostra os 3 últimos arquivos abertos, sem repetir. Abrir de novo um que já está na lista leva-o para o fim. Que lista resta depois de abrir A, B, C, A e D?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resolução.</strong> Use uma fila circular de 3 casas. Ao abrir um arquivo:</p>
+<ol>
+<li>dê uma <strong>volta completa</strong> na fila: tire cada um e devolva-o, menos o arquivo que está sendo aberto;</li>
+<li>se a fila ainda estiver cheia, tire o mais antigo;</li>
+<li>coloque o arquivo no fim.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 14. Os últimos arquivos abertos: Abre, Fila" tabindex="0"><table>
+<thead><tr><th scope="col">Abre</th><th scope="col">Fila</th></tr></thead>
+<tbody>
+<tr><td>A, B, C</td><td>A, B, C</td></tr>
+<tr><td>A</td><td>B, C, A</td></tr>
+<tr><td>D</td><td>C, A, D</td></tr>
+</tbody></table></div>
+<p><strong>A ordem dos passos importa.</strong> Tirar o mais antigo antes da volta faria perder um arquivo à toa quando o nome é repetido.</p>
+<p><strong>Resposta:</strong> C, A, D, com a função <code>abrir</code>.</p>
+</div></details>
+<h4 id="exercicios-15-a-sala-de-espera">15. A sala de espera</h4>
+<p><strong>Enunciado.</strong> Numa sala de espera, as pessoas chegam, são chamadas na ordem de chegada e podem desistir. Quando alguém desiste, informe quantas pessoas estavam na frente dela.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resolução.</strong> Uma fila só oferece as pontas, e quem desiste pode estar no meio. A saída é dar <strong>uma volta completa</strong>: cada pessoa sai e entra de novo no fim, menos quem desistiu. Quem saiu antes dela estava na frente. No fim da volta, a ordem dos outros é a mesma.</p>
+<p><strong>Exemplo.</strong> Chegam Ana, Bento, Cora e Davi.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 15. A sala de espera: Pedido, Resposta, Fila" tabindex="0"><table>
+<thead><tr><th scope="col">Pedido</th><th scope="col">Resposta</th><th scope="col">Fila</th></tr></thead>
+<tbody>
+<tr><td>Cora desiste</td><td>2 na frente</td><td>Ana, Bento, Davi</td></tr>
+<tr><td>chamar</td><td>Ana</td><td>Bento, Davi</td></tr>
+<tr><td>Bento desiste</td><td>0 na frente</td><td>Davi</td></tr>
+<tr><td>Bento desiste de novo</td><td>−1: não está na fila</td><td>Davi</td></tr>
+<tr><td>chamar</td><td>Davi</td><td>vazia</td></tr>
+</tbody></table></div>
+<p>A cena &quot;Sala de espera: quem está no meio desiste&quot;, da <a href="/laboratorio/pilhas-e-filas">demonstração</a>, mostra a volta.</p>
+<p><strong>Custo:</strong> O(1) para chamar e O(n) para desistir. A chegada também custa O(n) aqui, porque confere se o nome já está na fila.</p>
+<p><strong>Resposta:</strong> classe <code>SalaDeEspera</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-a-pagina-que-trava">1. A página que trava</h3>
+<p>Uma página da internet usa uma pilha e uma fila ao mesmo tempo:</p>
+<ul>
+<li>a <strong>pilha</strong> guarda as funções em andamento, como no <a href="/disciplinas/estrutura-de-dados-1/recursividade">capítulo 2</a>;</li>
+<li>a <strong>fila</strong> guarda as tarefas que esperam, como responder a um clique. Em geral, a primeira que chega é a primeira atendida.</li>
+</ul>
+<p>A próxima tarefa só sai da fila quando a pilha fica <strong>vazia</strong>. Por isso, uma função demorada trava tudo: os cliques continuam entrando na fila, mas ninguém os atende. O conselho da documentação é dividir o trabalho longo em tarefas menores.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model" target="_blank" rel="noopener noreferrer">MDN, JavaScript execution model<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-fila-circular-do-nucleo-do-linux">2. A fila circular do núcleo do Linux</h3>
+<p>O núcleo do Linux documenta filas circulares para quando um lado produz dados e o outro consome. São os nossos <code>fim</code> e <code>comeco</code>, com os nomes <code>head</code> e <code>tail</code>.</p>
+<p>Para separar cheia de vazia, ele usa a <strong>segunda solução</strong> do resumo: uma casa fica sempre sem uso.</p>
+<p>Há também um truque de velocidade. Se o tamanho é uma potência de 2, a conta da volta dispensa a divisão e usa só uma operação de bits, que é mais rápida.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.kernel.org/core-api/circular-buffers.html" target="_blank" rel="noopener noreferrer">The Linux Kernel, Circular Buffers<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-uma-fila-com-limite-em-python">3. Uma fila com limite, em Python</h3>
+<p>O módulo <code>queue</code> do Python serve para partes de um programa que trabalham ao mesmo tempo passarem tarefas umas às outras. Ele tem a fila comum e também uma versão em que sai o último que entrou, ou seja, uma pilha.</p>
+<p>Dá para definir um tamanho máximo. Com a fila cheia, quem tenta colocar mais uma tarefa <strong>espera</strong> abrir uma vaga. Assim, quem produz depressa não enche a memória de quem consome devagar.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/queue.html" target="_blank" rel="noopener noreferrer">Python, queue<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/listas"><span>Anterior:</span> Listas</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/arvores"><span>Próximo:</span> Árvores</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

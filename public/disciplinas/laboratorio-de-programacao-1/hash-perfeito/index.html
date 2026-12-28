@@ -1,0 +1,406 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hash perfeito | Laboratório de Programação I | learnTECH</title>
+    <meta name="description" content="Quando as chaves não mudam, escolher uma conta em que duas nunca caem no mesmo lugar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/hash-perfeito" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Hash perfeito | Laboratório de Programação I | learnTECH" />
+    <meta property="og:description" content="Quando as chaves não mudam, escolher uma conta em que duas nunca caem no mesmo lugar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/hash-perfeito" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-1">Laboratório de Programação I</a></li>
+            <li><span aria-current="page">Hash perfeito</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação I: capítulo 5 de 7</p>
+        <h1>Hash perfeito</h1>
+        <p class="faixa__resumo">Quando as chaves não mudam, escolher uma conta em que duas nunca caem no mesmo lugar.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/hash-perfeito">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-as-chaves-nao-mudam">Quando as chaves não mudam</a></li>
+                  <li class="guia-sumario__n3"><a href="#tentar-ate-achar">Tentar até achar</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanto-espaco-e-preciso">Quanto espaço é preciso</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-niveis">Dois níveis</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-comparacao-que-nao-pode-faltar">A comparação que não pode faltar</a></li>
+                  <li class="guia-sumario__n3"><a href="#com-palavras">Com palavras</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-usar">Quando usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tentar-no-papel">1. Tentar no papel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quantos-lugares">2. Quantos lugares?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-chance-com-cinco">3. A chance com cinco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-serve-ou-nao-serve">4. Serve ou não serve?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar">Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-nenhum-multiplicador-serve">5. Nenhum multiplicador serve</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-tabela-suja">6. A tabela suja</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-primo-pequeno-demais">7. O primo pequeno demais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-conta-que-nao-cabe">8. A conta que não cabe</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar">Usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-os-dias-da-semana">9. Os dias da semana</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-por-que-834">10. Por que 834?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-uma-chave-nova">11. Uma chave nova</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-como-testar">12. Como testar?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-tabela-pronta-antes-de-o-programa-rodar">1. A tabela pronta antes de o programa rodar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-milhoes-de-chaves-em-poucos-bits">2. Milhões de chaves em poucos bits</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-montar-devagar-para-ler-depressa">3. Montar devagar para ler depressa</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Numa <a href="/disciplinas/estrutura-de-dados-2/hashing-funcoes-e-colisoes">tabela hash</a>, uma conta feita com a chave diz em que lugar do vetor ela fica. Quando duas chaves caem no mesmo lugar, há uma <strong>colisão</strong>, e a tabela comum precisa procurar outro lugar ou fazer uma fila ali. Este capítulo mostra como não ter nenhuma.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Quando as chaves são conhecidas e não mudam, dá para <strong>escolher</strong> uma função sem nenhuma colisão.</li>
+<li>Essa função é um <strong>hash perfeito</strong>. A busca olha um lugar só, sempre.</li>
+<li>Para achar a função, o programa tenta uma, confere e, se não serviu, tenta outra.</li>
+<li>O trabalho é todo antes. Chave nova pode pedir uma função nova.</li>
+</ul>
+<h3 id="quando-as-chaves-nao-mudam">Quando as chaves não mudam</h3>
+<p>As palavras de uma linguagem de programação, os códigos dos estados e os nomes dos meses são listas prontas. O programa procura nelas milhões de vezes e quase nunca muda nada.</p>
+<p>Numa tabela hash comum, algumas buscas passam por várias chaves. Aqui, dá para fazer melhor: gastar um tempo uma vez, antes, e nunca mais tratar uma colisão.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando as chaves não mudam: Nome, O que garante" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">O que garante</th></tr></thead>
+<tbody>
+<tr><td>hash comum</td><td>poucas colisões, em média</td></tr>
+<tr><td>hash perfeito</td><td>nenhuma colisão entre as chaves da lista</td></tr>
+<tr><td>hash perfeito <strong>mínimo</strong></td><td>nenhuma colisão e nenhum lugar sobrando</td></tr>
+</tbody></table></div>
+<h3 id="tentar-ate-achar">Tentar até achar</h3>
+<h4 id="uma-familia-de-funcoes">Uma família de funções</h4>
+<p>Uma função só pode dar azar. Por isso, usamos uma conta com um número que pode mudar, o multiplicador <code>a</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>a * chave % PRIMO % m</code></pre></div>
+<p>Aqui, <code>m</code> é o número de lugares. Cada valor de <code>a</code> espalha as chaves de um jeito.</p>
+<p>O primo precisa ser <strong>maior que todas as chaves</strong>. Assim, depois do primeiro resto, duas chaves diferentes ainda são diferentes. Só o segundo resto pode juntá-las.</p>
+<p>Sem o primo, trocar o <code>a</code> não ajudaria. Com 5 lugares, o 7 e o 12 deixam o mesmo resto, e 7a e 12a também, com qualquer <code>a</code>.</p>
+<h4 id="o-laco">O laço</h4>
+<ol>
+<li>Limpe a tabela.</li>
+<li>Ponha cada chave no lugar que a conta der.</li>
+<li>Se o lugar já tem dono, desista deste <code>a</code> e tente o seguinte.</li>
+</ol>
+<p>O programa <code>procura.c</code> faz isso. Ele tem um limite de tentativas, porque pode não existir um <code>a</code> que sirva. E recusa chaves repetidas: iguais, elas vão juntas com qualquer conta.</p>
+<h3 id="quanto-espaco-e-preciso">Quanto espaço é preciso</h3>
+<p>A chance de ninguém colidir, com as chaves caindo em lugares sorteados:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto espaço é preciso: Chaves, Em n lugares, Em 10 × n, Em n × n" tabindex="0"><table>
+<thead><tr><th scope="col">Chaves</th><th scope="col">Em n lugares</th><th scope="col">Em 10 × n</th><th scope="col">Em n × n</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>0,04%</td><td>62,82%</td><td>62,82%</td></tr>
+<tr><td>23</td><td>quase 0</td><td>32,05%</td><td>61,56%</td></tr>
+<tr><td>1.000</td><td>quase 0</td><td>quase 0</td><td>60,67%</td></tr>
+</tbody></table></div>
+<p>Com n × n lugares, a chance passa de 50% para qualquer n. Então, em média, bastam perto de duas tentativas. O programa <code>chance.c</code> faz a conta.</p>
+<p>O problema é o espaço. Mil chaves pediriam 1 milhão de lugares.</p>
+<h3 id="dois-niveis">Dois níveis</h3>
+<p>A saída é aceitar as colisões na primeira conta e resolver cada grupo em separado:</p>
+<ol>
+<li><strong>Primeiro nível:</strong> separe as n chaves em n grupos. Colidir aqui só forma um grupo.</li>
+<li><strong>Segundo nível:</strong> um grupo com c chaves ganha c × c lugares só dele, e um multiplicador só dele.</li>
+</ol>
+<p>Como os grupos são pequenos, os quadrados também são:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Dois níveis: Chaves no grupo, 1, 1, 0, 2" tabindex="0"><table>
+<thead><tr><th scope="col">Chaves no grupo</th><th scope="col">1</th><th scope="col">1</th><th scope="col">0</th><th scope="col">2</th></tr></thead>
+<tbody>
+<tr><td>Lugares</td><td>1</td><td>1</td><td>0</td><td>4</td></tr>
+<tr><td>Começa em</td><td>0</td><td>1</td><td>2</td><td>2</td></tr>
+</tbody></table></div>
+<p>São 6 lugares para 4 chaves, e não 16. Com um primeiro nível bem espalhado, a soma fica abaixo de 4 × n em mais da metade das tentativas. Se passar disso, tente outro primeiro nível.</p>
+<p>A busca faz duas contas e uma comparação, com 4 chaves ou com 4 milhões:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int q = posicao(a, x, n);
+int h = g[q].comeco + posicao(g[q].a, x, g[q].lugares);</code></pre></div>
+<p>O programa <code>niveis.c</code> monta os dois níveis e procura.</p>
+<p>A conta dos n × n lugares e a dos dois níveis estão demonstradas nas notas de aula de Avrim Blum, da Universidade Carnegie Mellon, em inglês: <a href="https://www.cs.cmu.edu/~avrim/451f11/lectures/lect1004.pdf" target="_blank" rel="noopener noreferrer">Universal and Perfect Hashing<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="a-comparacao-que-nao-pode-faltar">A comparação que não pode faltar</h3>
+<p>A função é perfeita para as chaves da lista. Um valor <strong>de fora</strong> também recebe um lugar, e quase sempre é o de outra chave.</p>
+<p>Por isso, a busca sempre termina comparando a chave guardada com a procurada. É uma comparação só, mas sem ela a resposta está errada.</p>
+<h3 id="com-palavras">Com palavras</h3>
+<p>O programa <code>palavras.c</code> reconhece 8 palavras da linguagem C. A conta usa a primeira letra, a última e o tamanho:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>((s[0] - 'a') + p * (s[n - 1] - 'a') + n) % LUGARES</code></pre></div>
+<p>Com o peso <code>p</code> igual a 3 e 15 lugares, nenhuma colide. Com 8 a 13 lugares, nenhum peso serve para esta conta.</p>
+<p>Olhar só duas letras é rápido, mas limita a lista. &quot;for&quot; e &quot;fur&quot; têm a mesma primeira letra, a mesma última e o mesmo tamanho: nenhum peso separa as duas.</p>
+<h3 id="quando-usar">Quando usar</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando usar: Situação, O que usar" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">O que usar</th></tr></thead>
+<tbody>
+<tr><td>lista fixa, procurada muitas vezes</td><td>hash perfeito</td></tr>
+<tr><td>chaves que entram e saem</td><td>tabela hash comum</td></tr>
+<tr><td>lista de 5 itens</td><td>um laço simples</td></tr>
+<tr><td>precisa da ordem, ou de &quot;quem está entre 10 e 20&quot;</td><td>vetor ordenado ou árvore</td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/hash-perfeito">demonstração</a> mostra a troca do multiplicador, os dois níveis, a busca e três erros.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Por que o hash perfeito não elimina a comparação no fim da busca?</li>
+<li>Uma lista tem 100 chaves. Quantos lugares o segundo nível pede, no máximo, se aceitarmos até 4 × n?</li>
+<li>Chegou uma chave nova. O que pode acontecer?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Porque um valor de fora da lista também recebe um lugar, que pode ser o de outra chave.</li>
+<li>400, em vez dos 10.000 de uma tabela só.</li>
+<li>Ela pode cair num lugar com dono. Aí, é preciso procurar outro multiplicador, pelo menos para o grupo dela.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>procura.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam um programa pelo nome. O código inteiro dele entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As linhas soltas ficam dentro do <code>main</code>. As posições contam a partir de 0.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-tentar-no-papel">1. Tentar no papel</h4>
+<p><strong>Enunciado.</strong> As chaves são 12, 7 e 23, e há 5 lugares. A conta é <code>a * chave % 31 % 5</code>. Tente <code>a</code> igual a 1, 2 e 3. Qual serve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Tentar no papel: a, 12, 7, 23" tabindex="0"><table>
+<thead><tr><th scope="col"><code>a</code></th><th scope="col">12</th><th scope="col">7</th><th scope="col">23</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>2</td><td>3</td></tr>
+<tr><td>2</td><td>4</td><td>4</td><td>0</td></tr>
+<tr><td>3</td><td>0</td><td>1</td><td>2</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> o 3. Com 1 e com 2, o 12 e o 7 vão juntos.</p>
+</div></details>
+<h4 id="exercicios-2-quantos-lugares">2. Quantos lugares?</h4>
+<p><strong>Enunciado.</strong> Seis chaves formaram grupos de 3, 1, 0, 2, 0 e 0. Quantos lugares pede o segundo nível? E uma tabela só, com n × n?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Some os quadrados: 9 + 1 + 0 + 4 + 0 + 0 = 14.</p>
+<p><strong>Resposta:</strong> 14 lugares, contra 36.</p>
+</div></details>
+<h4 id="exercicios-3-a-chance-com-cinco">3. A chance com cinco</h4>
+<p><strong>Enunciado.</strong> Cinco chaves caem em lugares sorteados. Qual é a chance de ninguém colidir com 5 lugares? E com 25?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A primeira pode cair em qualquer um. Para cada chave seguinte, sobra um lugar livre a menos.</p>
+<ul>
+<li>Com 5: 5/5 × 4/5 × 3/5 × 2/5 × 1/5 = 0,0384.</li>
+<li>Com 25: 25/25 × 24/25 × 23/25 × 22/25 × 21/25 = 0,6529.</li>
+</ul>
+<p><strong>Resposta:</strong> 3,84% e 65,29%.</p>
+</div></details>
+<h4 id="exercicios-4-serve-ou-nao-serve">4. Serve ou não serve?</h4>
+<p><strong>Enunciado.</strong> Para quais listas você usaria um hash perfeito: as siglas dos estados, os contatos do telefone, as palavras de uma linguagem, os itens de um carrinho de compras?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Pergunte se a lista é conhecida antes e se ela muda.</p>
+<p><strong>Resposta:</strong> as siglas e as palavras da linguagem. Contatos e carrinho mudam o tempo todo: use uma tabela hash comum.</p>
+</div></details>
+<h3 id="exercicios-consertar">Consertar</h3>
+<h4 id="exercicios-5-nenhum-multiplicador-serve">5. Nenhum multiplicador serve</h4>
+<p><strong>Enunciado.</strong> Um colega tirou o primo da conta. Com 5 lugares, por que nenhum <code>a</code> separa o 7 do 12?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int serve = 0;
+for (int a = 1; a &lt;= 1000; a++) {
+    if (a * 7 % 5 != a * 12 % 5) {
+        serve++;
+    }
+}
+printf(&quot;%d\n&quot;, serve);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>0</samp></pre>
+<p><strong>Resolução.</strong> 12a é 7a + 5a. Somar um múltiplo de 5 não muda o resto por 5.</p>
+<p><strong>Resposta:</strong> use <code>a * chave % PRIMO % 5</code>, com um primo maior que todas as chaves. O primeiro resto quebra essa coincidência.</p>
+</div></details>
+<h4 id="exercicios-6-a-tabela-suja">6. A tabela suja</h4>
+<p><strong>Enunciado.</strong> O colega esqueceu de limpar a tabela entre uma tentativa e outra. O 3 servia. Por que ele foi recusado?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int k[3] = {12, 7, 23};
+int ocupado[5] = {0};
+int achou = 0;
+for (int a = 1; a &lt;= 3; a++) {
+    int livre = 1;
+    for (int i = 0; i &lt; 3; i++) {
+        int h = a * k[i] % 31 % 5;
+        if (ocupado[h] == 1) {
+            livre = 0;
+        }
+        ocupado[h] = 1;
+    }
+    if (livre == 1) {
+        achou = a;
+    }
+}
+printf(&quot;%d\n&quot;, achou);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>0</samp></pre>
+<p><strong>Resolução.</strong> As marcas das tentativas com 1 e 2 continuam lá. Na terceira, os lugares já parecem ocupados.</p>
+<p><strong>Resposta:</strong> declare <code>ocupado</code> <strong>dentro</strong> do laço do <code>a</code>, com <code>{0}</code>. Assim, ele nasce limpo em cada tentativa.</p>
+</div></details>
+<h4 id="exercicios-7-o-primo-pequeno-demais">7. O primo pequeno demais</h4>
+<p><strong>Enunciado.</strong> O primo é 31, e as chaves são 5 e 36. Dá para achar um multiplicador?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 36 é 5 + 31. As duas chaves deixam o mesmo resto por 31, com qualquer <code>a</code>.</p>
+<p><strong>Resposta:</strong> não. O primo precisa ser maior que a maior chave. Em <code>procura.c</code>, as chaves vão até 9.999, e o primo é 10.007.</p>
+</div></details>
+<h4 id="exercicios-8-a-conta-que-nao-cabe">8. A conta que não cabe</h4>
+<p><strong>Enunciado.</strong> Um colega aumentou as chaves para até 1.000.000 e trocou o primo por 1.000.003. O que falta mudar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O produto <code>a * chave</code> pode passar de 1.000.000.000.000. Um <code>int</code> comum vai até 2.147.483.647, e passar disso é um erro sem resultado definido.</p>
+<p><strong>Resposta:</strong> faça a conta em <code>long long</code>, que vai até perto de 9 × 10¹⁸: <code>(long long) a * chave % PRIMO % m</code>.</p>
+</div></details>
+<h3 id="exercicios-usar">Usar</h3>
+<h4 id="exercicios-9-os-dias-da-semana">9. Os dias da semana</h4>
+<p><strong>Enunciado.</strong> Em seg, ter, qua, qui, sex, sab e dom, a terceira letra nunca se repete. Qual é o menor número de lugares que separa as sete com <code>(letra - 'a') % m</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char letra[8] = &quot;graixbm&quot;;
+int menor = 0;
+for (int m = 7; m &lt;= 26 &amp;&amp; menor == 0; m++) {
+    int ocupado[26] = {0};
+    int livre = 1;
+    for (int i = 0; i &lt; 7; i++) {
+        int h = (letra[i] - 'a') % m;
+        if (ocupado[h] == 1) {
+            livre = 0;
+        }
+        ocupado[h] = 1;
+    }
+    if (livre == 1) {
+        menor = m;
+    }
+}
+printf(&quot;%d\n&quot;, menor);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>10</samp></pre>
+<p><strong>Resolução.</strong> O laço começa em 7, porque sete chaves não cabem em menos lugares. Ele para no primeiro tamanho sem colisão.</p>
+<p><strong>Resposta:</strong> 10 lugares, e três ficam vazios.</p>
+</div></details>
+<h4 id="exercicios-10-por-que-834">10. Por que 834?</h4>
+<p><strong>Enunciado.</strong> Em <code>procura.c</code>, com 12, 7 e 23 em 5 lugares, o primeiro multiplicador que serve é o 834. Por que nenhum menor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O primo é 10.007. Enquanto <code>12 * a</code> for menor que ele, o primeiro resto não muda nada, e o 12 e o 7 vão juntos, como no exercício 5. Isso vale até 833, porque 12 × 833 = 9.996.</p>
+<p><strong>Resposta:</strong> com 834, o produto é 10.008, e o resto passa a ser 1. Quem não quiser esse começo lento pode sortear o <code>a</code>, em vez de começar no 1.</p>
+</div></details>
+<h4 id="exercicios-11-uma-chave-nova">11. Uma chave nova</h4>
+<p><strong>Enunciado.</strong> A tabela de dois níveis está pronta, e chega mais uma chave. É preciso refazer tudo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Ache o grupo dela. O grupo passa de c para c + 1 chaves, e precisa de mais lugares e, talvez, de outro multiplicador.</p>
+<p><strong>Resposta:</strong> só o grupo precisa de uma função nova. Mas, com todos os grupos no mesmo vetor, os seguintes têm de ser empurrados. Se chegam chaves toda hora, use uma tabela hash comum.</p>
+</div></details>
+<h4 id="exercicios-12-como-testar">12. Como testar?</h4>
+<p><strong>Enunciado.</strong> Que testes você faria para uma tabela com hash perfeito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Pense em quem está na lista e em quem não está.</p>
+<p><strong>Resposta:</strong></p>
+<ol>
+<li>Procurar <strong>todas</strong> as chaves da lista: cada uma deve ser achada.</li>
+<li>Procurar valores de fora, inclusive os que caem num lugar ocupado.</li>
+<li>Uma lista de uma chave só, a menor e a maior chave permitidas.</li>
+<li>Uma chave repetida, que deve ser recusada sem travar.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-a-tabela-pronta-antes-de-o-programa-rodar">1. A tabela pronta antes de o programa rodar</h3>
+<p>A biblioteca <code>phf</code>, da linguagem Rust, monta tabelas com hash perfeito <strong>durante a compilação</strong>. O exemplo da documentação reconhece palavras de uma linguagem, como em <code>palavras.c</code>.</p>
+<p>O custo de procurar a função fica com quem compila. Quem usa o programa já recebe a tabela pronta.</p>
+<p><strong>Fonte:</strong> documentação da <a href="https://docs.rs/phf/latest/phf/" target="_blank" rel="noopener noreferrer">phf<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-milhoes-de-chaves-em-poucos-bits">2. Milhões de chaves em poucos bits</h3>
+<p>A biblioteca CMPH, em C, cria hashes perfeitos mínimos para listas grandes e fixas. Um dos métodos dela guarda a função com cerca de 2,07 bits por chave. Para 1 milhão de chaves, são perto de 260 mil bytes.</p>
+<p>Esse número é só da <strong>função</strong>. Para saber se um valor está na lista, ainda é preciso guardar as chaves e comparar.</p>
+<p><strong>Fonte:</strong> página da <a href="https://cmph.sourceforge.net/" target="_blank" rel="noopener noreferrer">CMPH<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-montar-devagar-para-ler-depressa">3. Montar devagar para ler depressa</h3>
+<p>O .NET tem um dicionário &quot;congelado&quot;, o <code>FrozenDictionary</code>. A documentação avisa que ele custa caro para criar e é muito rápido para ler. Serve para o que se monta uma vez, quando o programa abre, e não muda mais.</p>
+<p>A página não diz que ele usa hash perfeito. A troca é a mesma deste capítulo: trabalho antes, busca rápida depois. Ela também pede que as chaves venham de uma origem confiável, porque chaves escolhidas de propósito podem deixar a montagem lenta.</p>
+<p><strong>Fonte:</strong> Microsoft, <a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.frozen.frozendictionary-2" target="_blank" rel="noopener noreferrer">FrozenDictionary<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do material da disciplina de Laboratório de Programação I (DCC120) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-1/contagem-e-radix"><span>Anterior:</span> Contagem e radix</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-1/grafos-em-uso"><span>Próximo:</span> Grafos em uso</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

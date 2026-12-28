@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mostrar cedo, corrigir cedo | Desenvolvimento Rápido em Python | learnTECH</title>
+    <meta name="description" content="O que é RAD, as quatro fases, quando serve e quando não serve." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-rapido-em-python/mostrar-cedo-corrigir-cedo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Mostrar cedo, corrigir cedo | Desenvolvimento Rápido em Python | learnTECH" />
+    <meta property="og:description" content="O que é RAD, as quatro fases, quando serve e quando não serve." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-rapido-em-python/mostrar-cedo-corrigir-cedo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-rapido-em-python">Desenvolvimento Rápido em Python</a></li>
+            <li><span aria-current="page">Mostrar cedo, corrigir cedo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento Rápido em Python: capítulo 1 de 7</p>
+        <h1>Mostrar cedo, corrigir cedo</h1>
+        <p class="faixa__resumo">O que é RAD, as quatro fases, quando serve e quando não serve.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/mostrar-cedo-corrigir-cedo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-erro-custa-mais-no-fim">A ideia central: o erro custa mais no fim</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-primeira-conversa">Exemplo completo: a primeira conversa</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-serve-e-quando-nao">Quando serve, e quando não</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-python">Por que Python</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-a-primeira-semana">Passo a passo: a primeira semana</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-e-rapido">O que é rápido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-digitar-mais-depressa">1. Digitar mais depressa?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-freio-do-carro">2. O freio do carro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-prototipo-ou-versao-1">3. Protótipo ou versão 1?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-durante-a-volta">Durante a volta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-ninguem-para-testar">4. Ninguém para testar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-pedido-da-volta-2">5. O pedido da volta 2</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-codigo-confuso">6. O código confuso</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-comecar-e-terminar">Começar e terminar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-salao">7. O salão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-lista-completa">8. A lista completa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-ficou-lindo">9. Ficou lindo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-codigo-do-prototipo-nao-vai-direto-para-o-ar">1. O código do protótipo não vai direto para o ar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-quando-vale-arrumar-antes">2. Quando vale arrumar antes</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-pedido-por-mensagem">3. O pedido por mensagem</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Você passa três meses fazendo um programa, mostra a quem pediu e ouve: &quot;não era bem isso&quot;. O desenvolvimento rápido, ou <strong>RAD</strong> (<em>Rapid Application Development</em>), nasceu desse susto. A ideia é trocar uma entrega grande no fim por várias pequenas no caminho.</p>
+<p>Nesta disciplina, um programa só cresce capítulo a capítulo: o <strong>caderno de empréstimos</strong> de uma biblioteca de bairro.</p>
+<h3 id="a-ideia-central-o-erro-custa-mais-no-fim">A ideia central: o erro custa mais no fim</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o erro custa mais no fim: Tudo no fim, Em voltas curtas" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Tudo no fim</th><th scope="col">Em voltas curtas</th></tr></thead>
+<tbody>
+<tr><th scope="row">A pessoa vê</th><td>documentos, e depois o sistema pronto</td><td>um protótipo por volta</td></tr>
+<tr><th scope="row">O engano aparece</th><td>na entrega</td><td>na semana seguinte</td></tr>
+<tr><th scope="row">O que muda pouco</th><td>o plano</td><td>a data: cada volta tem prazo fixo (<em>timebox</em>)</td></tr>
+<tr><th scope="row">Precisa de</th><td>pedido claro desde o começo</td><td>alguém que use e responda toda semana</td></tr>
+</tbody></table></div>
+<p>A proposta de James Martin, de 1991, organiza o trabalho em quatro fases:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o erro custa mais no fim: Fase, Pergunta, No caderno" tabindex="0"><table>
+<thead><tr><th scope="col">Fase</th><th scope="col">Pergunta</th><th scope="col">No caderno</th></tr></thead>
+<tbody>
+<tr><td>1. Planejar os requisitos</td><td>o que dói, e até onde vamos?</td><td>&quot;não sei com quem está o livro&quot;</td></tr>
+<tr><td>2. Desenhar com quem usa</td><td>é assim que você faria?</td><td>papel, lápis e a voluntária ao lado</td></tr>
+<tr><td>3. Construir</td><td>funciona no seu dia?</td><td>gravar, listar, devolver</td></tr>
+<tr><td>4. Fazer a transição</td><td>dá para largar o antigo?</td><td>uma semana com o caderno e o programa juntos</td></tr>
+</tbody></table></div>
+<p>As fases 2 e 3 <strong>se repetem</strong>. Rápido não quer dizer sem cuidado: quer dizer que a resposta chega rápido.</p>
+<h3 id="exemplo-completo-a-primeira-conversa">Exemplo completo: a primeira conversa</h3>
+<p>Dona Célia cuida dos empréstimos num caderno de papel. Conversamos meia hora.</p>
+<ul>
+<li><strong>O pedido:</strong> &quot;quero um sistema de biblioteca&quot;.</li>
+<li><strong>O que dói:</strong> &quot;a pessoa pergunta por um livro, e eu folheio o caderno inteiro&quot;.</li>
+<li><strong>O caso de verdade:</strong> &quot;ontem procurei <em>Iracema</em> por dez minutos. Estava com o Beto&quot;.</li>
+</ul>
+<p>O pedido é grande. A dor é pequena. Então, a volta 1 responde a <strong>uma</strong> pergunta: <em>com quem está este livro?</em></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a primeira conversa: Entra na volta 1, Fica anotado para depois" tabindex="0"><table>
+<thead><tr><th scope="col">Entra na volta 1</th><th scope="col">Fica anotado para depois</th></tr></thead>
+<tbody>
+<tr><td>gravar livro, pessoa e dia</td><td>multa</td></tr>
+<tr><td>procurar pelo livro</td><td>cadastro completo de pessoas</td></tr>
+<tr><td>marcar a devolução</td><td>relatório do mês</td></tr>
+</tbody></table></div>
+<p>&quot;Fica para depois&quot; é uma lista escrita, à vista de Dona Célia. Nada é negado; tudo tem ordem.</p>
+<h3 id="quando-serve-e-quando-nao">Quando serve, e quando não</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando serve, e quando não: Serve, Não serve" tabindex="0"><table>
+<thead><tr><th scope="col">Serve</th><th scope="col">Não serve</th></tr></thead>
+<tbody>
+<tr><td>a tela e o uso são a parte difícil</td><td>uma falha machuca alguém ou derruba um serviço essencial</td></tr>
+<tr><td>equipe pequena, que pode decidir</td><td>cada mudança pede cinco assinaturas</td></tr>
+<tr><td>quem usa tem uma hora por semana</td><td>ninguém pode testar</td></tr>
+<tr><td>dá para dividir em pedaços</td><td>só tem valor inteiro</td></tr>
+</tbody></table></div>
+<h3 id="por-que-python">Por que Python</h3>
+<p>Escreve-se pouco para ver algo funcionando, e há muita coisa pronta. Para telas na web, as ferramentas prontas costumam vir em três tamanhos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Por que Python: Tipo, Traz, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Traz</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td>completa (<em>full-stack</em>)</td><td>cadastro, formulário, acesso e banco</td><td>um sistema inteiro, do jeito dela</td></tr>
+<tr><td>pequena (<em>microframework</em>)</td><td>receber o pedido e responder</td><td>poucas telas, ou um serviço</td></tr>
+<tr><td>assíncrona</td><td>muitas conexões esperando juntas</td><td>conversa ao vivo, muitos pedidos lentos</td></tr>
+</tbody></table></div>
+<p>Escolha pela tarefa e pelo que a equipe já conhece. Aprender uma ferramenta nova na semana da entrega não é rápido.</p>
+<h3 id="passo-a-passo-a-primeira-semana">Passo a passo: a primeira semana</h3>
+<ol>
+<li>Converse meia hora. Peça o último caso de verdade.</li>
+<li>Escreva a dor em uma frase, com as palavras da pessoa.</li>
+<li>Escolha a menor coisa que alivia a dor.</li>
+<li>Escreva a lista do que fica para depois.</li>
+<li>Desenhe em papel e peça: &quot;me mostre como você faria&quot;.</li>
+<li>Marque a próxima conversa antes de sair.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Perguntei a alguém qual foi a última vez que perdeu tempo com uma tarefa repetida, e anotei o caso.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>RAD é desenvolver em voltas curtas: a pessoa vê, responde, e a próxima volta corrige.</p>
+<h3 id="exercicios-o-que-e-rapido">O que é rápido</h3>
+<h4 id="exercicios-1-digitar-mais-depressa">1. Digitar mais depressa?</h4>
+<p><strong>Enunciado.</strong> No desenvolvimento rápido, “rápido” quer dizer programar mais depressa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Quem digita rápido a coisa errada só erra mais cedo. O ganho está em outro lugar: na resposta de quem usa.</p>
+<p><strong>Resposta:</strong> <strong>não: é saber mais depressa se está certo</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-o-freio-do-carro">2. O freio do carro</h4>
+<p><strong>Enunciado.</strong> O programa que controla o freio de um carro deve ser feito em voltas de protótipo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Uma falha machuca. Os requisitos precisam estar completos e provados antes.</p>
+<p><strong>Resposta:</strong> <strong>não como método principal</strong>. A tela do rádio do mesmo carro, talvez.</p>
+</div></details>
+<h4 id="exercicios-3-prototipo-ou-versao-1">3. Protótipo ou versão 1?</h4>
+<p><strong>Enunciado.</strong> O protótipo que você mostrou e a versão 1 são a mesma coisa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O protótipo responde a uma pergunta, e pode ir para o lixo. A versão 1 guarda dados de verdade.</p>
+<p><strong>Resposta:</strong> <strong>não são</strong>. O protótipo pode dar origem à versão 1, depois de refeito com cuidado e com cópia de segurança.</p>
+</div></details>
+<h3 id="exercicios-durante-a-volta">Durante a volta</h3>
+<h4 id="exercicios-4-ninguem-para-testar">4. Ninguém para testar</h4>
+<p><strong>Enunciado.</strong> A pessoa que vai usar não tem tempo de testar. O que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O método vive da resposta dela. Sem isso, perde a base.</p>
+<p><strong>Resposta:</strong> <strong>ache outra pessoa que faça o mesmo trabalho</strong>, ou combine quinze minutos fixos. Se não der, escolha outro caminho.</p>
+</div></details>
+<h4 id="exercicios-5-o-pedido-da-volta-2">5. O pedido da volta 2</h4>
+<p><strong>Enunciado.</strong> No meio da volta 2, pediram algo que não estava combinado. Você aceita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O prazo da volta não estica. O pedido vai para a lista e disputa lugar com o resto.</p>
+<p><strong>Resposta:</strong> <strong>não direto: só entra nesta volta se outro do mesmo tamanho sair</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-o-codigo-confuso">6. O código confuso</h4>
+<p><strong>Enunciado.</strong> Depois de três voltas rápidas, o código ficou confuso. É normal?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> É comum, e tem nome: dívida técnica. Ela cobra juros a cada mudança.</p>
+<p><strong>Resposta:</strong> <strong>é comum, e se paga aos poucos</strong>: reserve um pedaço de cada volta para arrumar.</p>
+</div></details>
+<h3 id="exercicios-comecar-e-terminar">Começar e terminar</h3>
+<h4 id="exercicios-7-o-salao">7. O salão</h4>
+<p><strong>Enunciado.</strong> Qual é a primeira volta de um sistema de horários para um salão?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Procure a menor coisa que alivia a dor. Clientes, pagamento e lembrete podem esperar.</p>
+<p><strong>Resposta:</strong> <strong>ver os horários de hoje e marcar um</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-a-lista-completa">8. A lista completa</h4>
+<p><strong>Enunciado.</strong> O chefe quer a lista completa do sistema antes de começar. O que oferecer no lugar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ele quer segurança, e não a lista. Dê algo com data.</p>
+<p><strong>Resposta:</strong> <strong>o que se sabe hoje, em ordem de importância, e o dia em que ele verá a primeira parte funcionando</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-ficou-lindo">9. Ficou lindo</h4>
+<p><strong>Enunciado.</strong> Como saber, no fim da semana, que uma volta deu certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> “Ficou lindo” não conta. Olhe o que a pessoa faz, e não o que diz.</p>
+<p><strong>Resposta:</strong> <strong>ela fez a tarefa sozinha</strong>, sem você explicar.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-codigo-do-prototipo-nao-vai-direto-para-o-ar">1. O código do protótipo não vai direto para o ar</h3>
+<p>O manual do governo britânico avisa: o código de um protótipo não precisa ser seguro nem aguentar muita gente. Por isso, não deve ser copiado como está para o serviço final.</p>
+<p><strong>O que fazer:</strong> escreva “protótipo” no nome da pasta. Quando a ideia passar no teste, decida com calma o que será refeito.</p>
+<p><strong>Fonte:</strong> <a href="https://www.gov.uk/service-manual/design/making-prototypes" target="_blank" rel="noopener noreferrer">GOV.UK, como fazer protótipos<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-quando-vale-arrumar-antes">2. Quando vale arrumar antes</h3>
+<p>Martin Fowler faz a conta da dívida técnica. Uma mudança levaria quatro dias num código limpo, e leva seis no confuso. Arrumar custa cinco. Para uma mudança só, não compensa. Se vêm mais duas parecidas, compensa arrumar primeiro.</p>
+<p><strong>O que fazer:</strong> antes de arrumar, pergunte quantas mudanças ainda vão passar por aquele pedaço. Arrume o que está no caminho.</p>
+<p><strong>Fonte:</strong> <a href="https://martinfowler.com/bliki/TechnicalDebt.html" target="_blank" rel="noopener noreferrer">Martin Fowler, <em>Technical Debt</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-pedido-por-mensagem">3. O pedido por mensagem</h3>
+<p><strong>Exemplo nosso:</strong> a dona da padaria queria um aplicativo com escolha de horário. Antes, recebeu pedidos por um formulário, durante duas semanas. O horário era opcional, e ninguém o preencheu. Foi uma tela a menos.</p>
+<p><strong>O que fazer:</strong> escolha a parte mais cara do seu projeto e invente um jeito de testá-la sem programar.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Desenvolvimento Rápido de Aplicações em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-rapido-em-python/ler-e-gravar-sem-perder"><span>Próximo:</span> Ler e gravar sem perder</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

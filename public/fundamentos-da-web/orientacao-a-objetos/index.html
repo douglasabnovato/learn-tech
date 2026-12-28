@@ -182,8 +182,8 @@ const d = structuredClone(a);  // cópia completa</code></pre></div>
 <div class="guia-tabela" role="region" aria-label="Tabela: Encapsulamento: Escreve-se, Usa-se" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">Escreve-se</th><th scope="col">Usa-se</th></tr></thead>
 <tbody>
-<tr><td>com <code>get</code> e <code>set</code></td><td><code>get saldo() { ... }</code></td><td><code>conta.saldo</code></td></tr>
-<tr><td>com métodos comuns</td><td><code>getSaldo() { ... }</code></td><td><code>conta.getSaldo()</code></td></tr>
+<tr><th scope="row">com <code>get</code> e <code>set</code></th><td><code>get saldo() { ... }</code></td><td><code>conta.saldo</code></td></tr>
+<tr><th scope="row">com métodos comuns</th><td><code>getSaldo() { ... }</code></td><td><code>conta.getSaldo()</code></td></tr>
 </tbody></table></div>
 <p>Não crie um <code>set</code> para tudo. Se qualquer um pode trocar qualquer valor, esconder não serviu para nada.</p>
 <p>O <code>#</code> protege contra enganos no código. Não guarda segredos: tudo o que vai para o navegador pode ser lido.</p>

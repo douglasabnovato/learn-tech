@@ -1,0 +1,318 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portas que somam | Arquitetura de Computadores | learnTECH</title>
+    <meta name="description" content="Encurtar uma regra sem quebrar, somar só com portas e guardar um bit." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/portas-que-somam" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Portas que somam | Arquitetura de Computadores | learnTECH" />
+    <meta property="og:description" content="Encurtar uma regra sem quebrar, somar só com portas e guardar um bit." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/arquitetura-de-computadores/portas-que-somam" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/arquitetura-de-computadores">Arquitetura de Computadores</a></li>
+            <li><span aria-current="page">Portas que somam</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Arquitetura de Computadores: capítulo 5 de 7</p>
+        <h1>Portas que somam</h1>
+        <p class="faixa__resumo">Encurtar uma regra sem quebrar, somar só com portas e guardar um bit.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/portas-que-somam">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-mesma-tabela-mesmo-circuito">A ideia central: mesma tabela, mesmo circuito</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-risquinho-de-baixo">Exemplo completo: o risquinho de baixo</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-somador">O somador</a></li>
+                  <li class="guia-sumario__n3"><a href="#portas-que-lembram">Portas que lembram</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-encurtar-sem-quebrar">Passo a passo: encurtar sem quebrar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-encurtar-uma-regra">Encurtar uma regra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-c-tanto-faz">1. O C tanto faz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-nao-que-sobra">2. O não que sobra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-nao-por-fora">3. Um não por fora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-parentese-importa">4. O parêntese importa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quando-e-melhor-contar-o-que-apaga">5. Quando é melhor contar o que apaga</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-somador">O somador</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-as-linhas-da-tabela">6. As linhas da tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-para-32-bits">7. Para 32 bits</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-conta-demorada">8. Uma conta demorada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lembrar-ou-nao">Lembrar ou não</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-dois-circuitos-do-placar">9. Dois circuitos do placar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-as-contas-ja-vem-prontas">1. As contas já vêm prontas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-condicao-que-nunca-acontece">2. A condição que nunca acontece</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-frete-que-nao-olhava-o-valor">3. O frete que não olhava o valor</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O número do placar é feito de sete risquinhos de luz. Para o de baixo, à esquerda, Davi escreveu a regra com 16 perguntas. A de Lia tem 3. As duas acendem igual. Num circuito, cada pergunta a menos é peça, energia e defeito a menos. Num programa, é uma condição que alguém consegue ler.</p>
+<p><strong>Para quem é.</strong> Quem leu o <a href="/disciplinas/arquitetura-de-computadores/sim-nao-e-ou">capítulo 4</a>. A receita &quot;da tabela para a expressão&quot; e as leis de De Morgan estão em <a href="/disciplinas/logica-computacional/da-frase-ao-circuito">Da frase ao circuito</a>. Elas dizem o que acontece quando o &quot;não&quot; entra num parêntese: o E vira OU, e o OU vira E.</p>
+<h3 id="a-ideia-central-mesma-tabela-mesmo-circuito">A ideia central: mesma tabela, mesmo circuito</h3>
+<p>Dois circuitos são equivalentes quando respondem igual em <strong>todos</strong> os casos. Como os casos são poucos, o computador confere:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function iguais(f, g, letras) {
+  for (let n = 0; n &lt; 2 ** letras; n++) {
+    const casos = Array.from({ length: letras }, (_, i) =&gt; (n &gt;&gt; (letras - 1 - i)) &amp; 1);
+    if (Boolean(f(...casos)) !== Boolean(g(...casos))) return `diferentes em ${casos.join('')}`;
+  }
+  return 'iguais';
+}
+console.log(iguais((a, b) =&gt; a || (a &amp;&amp; b), (a) =&gt; a, 2));
+console.log(iguais((a, b) =&gt; a || (!a &amp;&amp; b), (a, b) =&gt; a || b, 2));
+console.log(iguais((a, b, c) =&gt; (a &amp;&amp; b) || (!a &amp;&amp; c), (a, b, c) =&gt; b || c, 3));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>iguais
+iguais
+diferentes em 010</samp></pre>
+<p>As duas primeiras são regras que encurtam muito. A terceira é uma simplificação errada, e a resposta mostra <strong>onde</strong> ela falha: A = 0, B = 1, C = 0.</p>
+<p>As regras que mais ajudam:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: mesma tabela, mesmo circuito: Se aparece, Troque por, Em palavras" tabindex="0"><table>
+<thead><tr><th scope="col">Se aparece</th><th scope="col">Troque por</th><th scope="col">Em palavras</th></tr></thead>
+<tbody>
+<tr><td><code>A ou (A e B)</code></td><td><code>A</code></td><td>se A já basta, o resto sobra</td></tr>
+<tr><td><code>A ou (não A e B)</code></td><td><code><span class="guia-inteiro">A ou B</span></code></td><td>o &quot;não A&quot; é óbvio ali</td></tr>
+<tr><td><code>(A e B) ou (A e não B)</code></td><td><code>A</code></td><td>tanto faz o B</td></tr>
+<tr><td><code>A ou não A</code></td><td><code>1</code></td><td>sempre</td></tr>
+<tr><td><code><span class="guia-inteiro">A e não A</span></code></td><td><code>0</code></td><td>nunca</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-o-risquinho-de-baixo">Exemplo completo: o risquinho de baixo</h3>
+<p>O algarismo chega em quatro fios, D C B A, que valem 8, 4, 2 e 1. O risquinho de baixo, à esquerda, acende em <strong>0, 2, 6 e 8</strong>.</p>
+<p><strong>1. A receita.</strong> Uma linha para cada caso que acende. São quatro linhas com quatro letras: 16 perguntas.</p>
+<p><strong>2. Olhe o que não muda.</strong> Todos são pares: A é sempre 0. Dos pares, só o 4 fica de fora.</p>
+<p><strong>3. Os casos que não existem.</strong> De 10 a 15 nunca chegam ao placar, que só mostra de 0 a 9. Tanto faz o que o circuito responda. Isso dá <strong>liberdade</strong> para encurtar.</p>
+<p><strong>4. O desenho ajuda.</strong> Ponha os casos num quadro em que vizinhos mudam <strong>uma letra só</strong> (repare na ordem 00, 01, 11, 10). É o <strong>mapa de Karnaugh</strong>. O <code>x</code> é &quot;tanto faz&quot;:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o risquinho de baixo: D C \ B A, 00, 01, 11, 10" tabindex="0"><table>
+<thead><tr><th scope="col">D C \ B A</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>00</strong></th><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row"><strong>01</strong></th><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row"><strong>11</strong></th><td>x</td><td>x</td><td>x</td><td>x</td></tr>
+<tr><th scope="row"><strong>10</strong></th><td>1</td><td>0</td><td>x</td><td>x</td></tr>
+</tbody></table></div>
+<p>Junte vizinhos em grupos de 2, 4 ou 8. O quadro dá a volta: a primeira coluna é vizinha da última, e a primeira linha, da última.</p>
+<ul>
+<li>Coluna <code>10</code> inteira: A = 0 e B = 1. Fica <code>não A e B</code>.</li>
+<li>Os quatro cantos: A = 0 e C = 0. Fica <code>não A e não C</code>.</li>
+</ul>
+<p><strong>5. Resultado.</strong> <code>não A e (B ou não C)</code>. Três letras. Confira nos dez algarismos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const acende = (n) =&gt; { const A = n &amp; 1, B = (n &gt;&gt; 1) &amp; 1, C = (n &gt;&gt; 2) &amp; 1; return !A &amp;&amp; (B || !C); };
+console.log([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(acende).join(' '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>0 2 6 8</samp></pre>
+<h3 id="o-somador">O somador</h3>
+<p>Somar dois bits dá duas respostas: o que <strong>fica</strong> (XOR) e o que <strong>vai</strong> (E). É o meio somador. Para encadear, é preciso receber também o &quot;vai um&quot; da direita: é o <strong>somador completo</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function somador(a, b, vem) {
+  const meio = a ^ b;
+  return { fica: meio ^ vem, vai: (a &amp; b) | (meio &amp; vem) };
+}
+function somar4(x, y) {
+  let vem = 0, total = 0;
+  for (let i = 0; i &lt; 4; i++) {
+    const { fica, vai } = somador((x &gt;&gt; i) &amp; 1, (y &gt;&gt; i) &amp; 1, vem);
+    total |= fica &lt;&lt; i; vem = vai;
+  }
+  return total | (vem &lt;&lt; 4);
+}
+let erros = 0;
+for (let x = 0; x &lt; 16; x++) for (let y = 0; y &lt; 16; y++) if (somar4(x, y) !== x + y) erros++;
+console.log(somar4(9, 7), 'erros em 256 contas:', erros);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>16 erros em 256 contas: 0</samp></pre>
+<p>Dentro de <code>somador</code> há 5 portas. Nenhum <code>+</code> foi usado para somar os bits. Cada bit espera o &quot;vai um&quot; do vizinho, e por isso um somador comprido feito assim é lento. Muitos circuitos de verdade calculam o &quot;vai um&quot; adiantado.</p>
+<h3 id="portas-que-lembram">Portas que lembram</h3>
+<p>Até aqui, a saída depende só do que entra <strong>agora</strong>: é o circuito <strong>combinacional</strong>. Mas o placar lembra. Como, se só há portas?</p>
+<p>Ligando a saída de uma na entrada da outra, em círculo. Duas NÃO OU bastam para guardar 1 bit: um fio <strong>liga</strong>, outro <strong>apaga</strong>, e com os dois em 0 ele <strong>mantém</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const nor = (a, b) =&gt; (a || b ? 0 : 1);
+let q = 0, nq = 1;
+function guardar(liga, apaga) {
+  for (let i = 0; i &lt; 3; i++) { q = nor(apaga, nq); nq = nor(liga, q); }
+  return q;
+}
+console.log([[1, 0], [0, 0], [0, 0], [0, 1], [0, 0]].map(([l, a]) =&gt; guardar(l, a)).join(' '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 1 1 0 0</samp></pre>
+<p>Ligou, manteve, manteve, apagou, manteve. É o circuito <strong>sequencial</strong>: a resposta depende do que já aconteceu. Memória é isso, repetido milhões de vezes.</p>
+<h3 id="passo-a-passo-encurtar-sem-quebrar">Passo a passo: encurtar sem quebrar</h3>
+<ol>
+<li>Escreva a tabela, com os casos que não existem marcados.</li>
+<li>Procure o que não muda entre os casos que dão 1.</li>
+<li>Junte os que diferem em uma letra só.</li>
+<li>Compare a nova com a antiga em <strong>todos</strong> os casos.</li>
+<li>Ficou curta e difícil de explicar? Dê nome aos pedaços. Quem lê depois também conta.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache um <code>if</code> com três condições ou mais. Escreva a tabela. Alguma linha nunca acontece?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Duas regras são iguais quando respondem igual em todos os casos. O somador completo recebe dois bits e o &quot;vai um&quot; da direita, e usa 5 portas.</p>
+<h3 id="exercicios-encurtar-uma-regra">Encurtar uma regra</h3>
+<h4 id="exercicios-1-o-c-tanto-faz">1. O C tanto faz</h4>
+<p><strong>Enunciado.</strong> Encurte a regra <code>(A e B e C) ou (A e B e não C)</code> até sobrar só o que importa.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> As duas partes pedem A e B. Uma pede C, e a outra pede o contrário. Um dos dois sempre acontece.</p>
+<p><strong>Resposta:</strong> sobra <strong><code>A e B</code></strong>. O valor do C não muda nada.</p>
+</div></details>
+<h4 id="exercicios-2-o-nao-que-sobra">2. O não que sobra</h4>
+<p><strong>Enunciado.</strong> Encurte a regra <code>A e (não A ou B)</code>, pensando no que acontece quando A é 1.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Se A é 0, a regra inteira é 0. Se A é 1, o <code>não A</code> é 0, e o parêntese vale o mesmo que B.</p>
+<p><strong>Resposta:</strong> fica <strong><code>A e B</code></strong>, com duas letras em vez de três.</p>
+</div></details>
+<h4 id="exercicios-3-um-nao-por-fora">3. Um não por fora</h4>
+<p><strong>Enunciado.</strong> Encurte a regra <code>não (não (A e B) e não B)</code>, entrando com o &quot;não&quot; no parêntese.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O &quot;não&quot; de fora troca o E por OU e nega cada parte: <code>(A e B) ou B</code>. Se B é 1, dá 1. Se B é 0, dá 0.</p>
+<p><strong>Resposta:</strong> fica só <strong><code>B</code></strong>: o A não faz diferença nenhuma.</p>
+</div></details>
+<h4 id="exercicios-4-o-parentese-importa">4. O parêntese importa</h4>
+<p><strong>Enunciado.</strong> As regras <code>A ou (B e C)</code> e <code>(A ou B) e C</code> respondem igual em todos os casos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Procure um caso em que se separem. Com A = 1 e C = 0, a primeira dá 1, porque A basta. A segunda dá 0, porque falta o C.</p>
+<p><strong>Resposta:</strong> <strong>não são iguais</strong>. Um único caso diferente já basta para provar.</p>
+</div></details>
+<h4 id="exercicios-5-quando-e-melhor-contar-o-que-apaga">5. Quando é melhor contar o que apaga</h4>
+<p><strong>Enunciado.</strong> O risquinho do meio do número acende em 2, 3, 4, 5, 6, 8 e 9. Em quais algarismos ele apaga?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Tire esses sete dos dez algarismos: sobram 0, 1 e 7. São três casos em vez de sete.</p>
+<p><strong>Resposta:</strong> apaga em <strong>0, 1 e 7</strong>. Às vezes é mais fácil escrever a regra do que apaga e negar tudo.</p>
+</div></details>
+<h3 id="exercicios-o-somador">O somador</h3>
+<h4 id="exercicios-6-as-linhas-da-tabela">6. As linhas da tabela</h4>
+<p><strong>Enunciado.</strong> Quantas linhas tem a tabela com todos os casos de um somador completo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> São três entradas: os dois bits e o &quot;vai um&quot; que veio da direita. Cada entrada dobra os casos: 2 × 2 × 2.</p>
+<p><strong>Resposta:</strong> tem <strong>8 linhas</strong>, de 000 até 111.</p>
+</div></details>
+<h4 id="exercicios-7-para-32-bits">7. Para 32 bits</h4>
+<p><strong>Enunciado.</strong> Com um somador completo em cada coluna, quantos somadores tem um circuito que soma números de 32 bits? E quantas portas, com 5 em cada somador?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Um somador para cada coluna: 32. Multiplique pelas portas: 32 × 5.</p>
+<p><strong>Resposta:</strong> são <strong>32 somadores e 160 portas</strong>, um ao lado do outro.</p>
+</div></details>
+<h4 id="exercicios-8-uma-conta-demorada">8. Uma conta demorada</h4>
+<p><strong>Enunciado.</strong> No somador em que cada bit espera o vizinho, por que <code>1111</code> + <code>0001</code> está entre as contas mais demoradas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Na primeira coluna, 1 + 1 já manda &quot;vai um&quot;. Na segunda, o que chega encontra outro 1 e manda de novo. E assim até o fim.</p>
+<p><strong>Resposta:</strong> porque o <strong>&quot;vai um&quot; atravessa todas as colunas</strong>, uma de cada vez.</p>
+</div></details>
+<h3 id="exercicios-lembrar-ou-nao">Lembrar ou não</h3>
+<h4 id="exercicios-9-dois-circuitos-do-placar">9. Dois circuitos do placar</h4>
+<p><strong>Enunciado.</strong> Um circuito acende os risquinhos de um algarismo. Outro conta os gols. Qual deles precisa lembrar do que já aconteceu?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Para acender o 7, basta saber que chegou um 7. Para contar o próximo gol, é preciso saber quantos já foram.</p>
+<p><strong>Resposta:</strong> <strong>o que conta os gols</strong>: ele é sequencial. O dos risquinhos é combinacional.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-as-contas-ja-vem-prontas">1. As contas já vêm prontas</h3>
+<p>O circuito SN7447 recebe os quatro fios de um algarismo e acende os sete risquinhos do número. O SN74LS283 soma dois números de quatro bits, já com o &quot;vai um&quot; calculado antes, para não esperar coluna por coluna.</p>
+<p>São o placar e o somador deste capítulo, cada um numa pastilha.</p>
+<p><strong>O que fazer:</strong> antes de montar um circuito ou escrever uma função, procure a peça pronta. Saber fazer à mão serve para escolher bem e para achar o defeito.</p>
+<p><strong>Fontes:</strong> <a href="https://www.ti.com/lit/ds/symlink/sn54ls47.pdf" target="_blank" rel="noopener noreferrer">Texas Instruments, SN7447<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://www.ti.com/lit/ds/symlink/sn74ls283.pdf" target="_blank" rel="noopener noreferrer">SN74LS283<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-condicao-que-nunca-acontece">2. A condição que nunca acontece</h3>
+<p>O programa diz: se <code>a</code> ou <code>b</code>, faça uma coisa; senão, se <code>a</code>, faça outra. A segunda parte nunca roda. Se <code>a</code> fosse verdade, a primeira já teria resolvido.</p>
+<p>É a mesma ideia do capítulo: em <code>A ou (A e B)</code>, o resto sobra. A regra <code>no-dupe-else-if</code>, da ferramenta ESLint, acusa esse caso sem precisar rodar o programa.</p>
+<p><strong>O que fazer:</strong> ligue essa regra no projeto. Quando ela acusar, não apague a linha logo: descubra o que quem escreveu <strong>queria</strong> que acontecesse.</p>
+<p><strong>Fonte:</strong> <a href="https://eslint.org/docs/latest/rules/no-dupe-else-if" target="_blank" rel="noopener noreferrer">ESLint, no-dupe-else-if<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-frete-que-nao-olhava-o-valor">3. O frete que não olhava o valor</h3>
+<p><strong>Exemplo nosso:</strong> a regra do frete grátis era &quot;cliente e compra acima de 100, ou cliente e compra até 100, ou cupom&quot;. Com a tabela na mão, ela virou &quot;cliente ou cupom&quot;.</p>
+<p>A conta mostrou que o valor da compra não importava. A equipe foi perguntar, e era para importar: alguém tinha juntado duas promoções e trocado um sinal.</p>
+<p><strong>O que fazer:</strong> simplifique para <strong>entender</strong> a regra. Se um dado some da conta, pergunte se ele deveria estar lá.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Arquitetura de Computadores do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/arquitetura-de-computadores/sim-nao-e-ou"><span>Anterior:</span> Sim, não, e, ou</a>
+          <a class="passar__depois" href="/disciplinas/arquitetura-de-computadores/muitas-maos-no-mesmo-servico"><span>Próximo:</span> Muitas mãos no mesmo serviço</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

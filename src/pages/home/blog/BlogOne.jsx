@@ -1,14 +1,55 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FaArrowLeft, FaAnglesRight, FaClock, FaUser } from "react-icons/fa6";
 import blogLocal from "../../../constants/blogData";
 import { usePagina } from "../../../services/api";
 import { NotFound } from "../../error/not-found";
 import { Seo } from "../../../components/common/Seo";
+import { tirarCasca } from "../../../components/common/casca";
 import { JsonLd } from "../../../components/common/JsonLd";
 import { artigoJsonLd, dataPorExtenso } from "../../../services/dadosEstruturados";
 import { GaleriaFotos } from "../../../components/common/GaleriaFotos";
 import { useArtigo } from "../../../services/artigos";
+
+/* O topo do artigo: também vai pronto no HTML (casca), por isso é um componente à parte. */
+export const TopoDoArtigo = ({ post, emPreparacao = false }) => (
+  <div className="relative w-full aspect-[16/7] overflow-hidden">
+    <img src={post.img} alt={post.title} className="w-full h-full object-cover" />
+    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/40 to-neutral-950/10" />
+    <div className="absolute inset-0 flex flex-col justify-end md:px-16 sm:px-10 px-4 md:pb-14 pb-8">
+      <div className="max-w-3xl space-y-4">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors w-fit"
+        >
+          <FaArrowLeft /> Voltar para a Home
+        </Link>
+        <span className="inline-block w-fit text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 rounded-full px-3 py-1">
+          {post.tag}
+        </span>
+        <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight">{post.title}</h1>
+        {!emPreparacao && (
+          <div className="flex items-center gap-4 text-sm text-neutral-300">
+            <span className="flex items-center gap-1.5">
+              <FaUser size={12} /> {post.author}
+            </span>
+            <span>{dataPorExtenso(post.publishedAt)}</span>
+            <span className="flex items-center gap-1.5">
+              <FaClock size={12} /> {post.readingTime} de leitura
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+);
+
+/* O lide, no mesmo lugar do <article>. */
+export const LideDoArtigo = ({ lide }) => (
+  <div className="max-w-2xl mx-auto">
+    <p className="text-xl font-medium text-neutral-700 leading-relaxed">{lide}</p>
+  </div>
+);
 
 export const BlogOne = () => {
   const { itens: blogData } = usePagina("blog", { itens: blogLocal });
@@ -17,6 +58,11 @@ export const BlogOne = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+
+  /* A casca desta página (scripts/cascas-das-paginas.mjs) sai antes da 1ª pintura do conteúdo de verdade. */
+  useLayoutEffect(() => {
+    tirarCasca();
+  }, []);
 
   /* O card (título, capa e lide) desenha o topo na hora; o corpo do artigo chega sob demanda (D20). */
   const card = blogData.find((p) => p.id === id);
@@ -30,42 +76,12 @@ export const BlogOne = () => {
   const outros = blogData.filter((p) => p.id !== post.id);
   const relatedPosts = [...outros.filter((p) => p.tag === post.tag), ...outros.filter((p) => p.tag !== post.tag)].slice(0, 3);
 
-  const formattedDate = dataPorExtenso(post.publishedAt);
-
   return (
     <div className="w-full min-h-screen">
       <Seo titulo={post.title} descricao={post.lead || post.excerpt} caminho={`/blog/${post.id}`} />
       <JsonLd dados={artigoJsonLd(post)} />
       {/* HERO — 1 coluna, capa em largura total */}
-      <div className="relative w-full aspect-[16/7] overflow-hidden">
-        <img src={post.img} alt={post.title} className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/40 to-neutral-950/10" />
-        <div className="absolute inset-0 flex flex-col justify-end md:px-16 sm:px-10 px-4 md:pb-14 pb-8">
-          <div className="max-w-3xl space-y-4">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors w-fit"
-            >
-              <FaArrowLeft /> Voltar para a Home
-            </Link>
-            <span className="inline-block w-fit text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 rounded-full px-3 py-1">
-              {post.tag}
-            </span>
-            <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight">{post.title}</h1>
-            {!emPreparacao && (
-              <div className="flex items-center gap-4 text-sm text-neutral-300">
-                <span className="flex items-center gap-1.5">
-                  <FaUser size={12} /> {post.author}
-                </span>
-                <span>{formattedDate}</span>
-                <span className="flex items-center gap-1.5">
-                  <FaClock size={12} /> {post.readingTime} de leitura
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
+      <TopoDoArtigo post={post} emPreparacao={emPreparacao} />
 
       {erro ? (
         /* O corpo não baixou: é falha de conexão, e não artigo em preparação (learn-tech#173, Nielsen 9). O mesmo texto
@@ -115,9 +131,7 @@ export const BlogOne = () => {
           aria-busy={carregando || undefined}
         >
           {/* LIDE — 1 coluna, texto de abertura maior */}
-          <div className="max-w-2xl mx-auto">
-            <p className="text-xl font-medium text-neutral-700 leading-relaxed">{post.lead}</p>
-          </div>
+          <LideDoArtigo lide={post.lead} />
 
           {/* CORPO PRINCIPAL — 1 coluna, largura de leitura confortável */}
           <div className="max-w-2xl mx-auto space-y-5">

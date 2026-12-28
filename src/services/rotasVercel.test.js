@@ -16,11 +16,11 @@ const reescritas = rewrites.map((r) => paraRegExp(r.source));
 const atendida = (caminho) => caminho === "/" || reescritas.some((re) => re.test(caminho));
 
 /* Rotas do App.jsx, com cada parâmetro trocado por um valor de exemplo. */
-const rotas = [...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]).filter((p) => p !== "*");
+const rotas = [...app.matchAll(/^ {2}\["([^"]+)", \w+\],$/gm)].map((m) => m[1]).filter((p) => p !== "*");
 
 describe("vercel.json × rotas do React Router", () => {
   it("encontra as rotas do App.jsx", () => {
-    expect(rotas.length).toBeGreaterThan(15);
+    expect(rotas).toHaveLength(18);
   });
 
   it.each(rotas)("reescreve %s para a SPA", (rota) => {

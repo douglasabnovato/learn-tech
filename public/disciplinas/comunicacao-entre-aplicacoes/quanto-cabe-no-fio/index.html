@@ -1,0 +1,289 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quanto cabe no fio | Comunicação entre Aplicações | learnTECH</title>
+    <meta name="description" content="Sinal, ruído e faixa: por que gritar ajuda pouco e por que o cabo tem limite." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/comunicacao-entre-aplicacoes/quanto-cabe-no-fio" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quanto cabe no fio | Comunicação entre Aplicações | learnTECH" />
+    <meta property="og:description" content="Sinal, ruído e faixa: por que gritar ajuda pouco e por que o cabo tem limite." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/comunicacao-entre-aplicacoes/quanto-cabe-no-fio" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/comunicacao-entre-aplicacoes">Comunicação entre Aplicações</a></li>
+            <li><span aria-current="page">Quanto cabe no fio</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Comunicação entre Aplicações: capítulo 3 de 5</p>
+        <h1>Quanto cabe no fio</h1>
+        <p class="faixa__resumo">Sinal, ruído e faixa: por que gritar ajuda pouco e por que o cabo tem limite.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quanto-cabe-no-fio">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-sinal-chega-menor-e-mais-sujo">A ideia central: o sinal chega menor e mais sujo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-limite-que-ninguem-fura">Exemplo completo: o limite que ninguém fura</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-caminhos-para-o-mesmo-bit">Três caminhos para o mesmo bit</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-a-rede-lenta-sem-motivo">Passo a passo: a rede lenta sem motivo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-limite">O limite</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-um-megahertz">1. Um megahertz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-dobro-da-forca">2. O dobro da força</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-oito-niveis">3. Oito níveis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-mil-niveis">4. Mil níveis</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-perdas-e-tempos">Perdas e tempos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-seis-decibeis">5. Seis decibéis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-duzentos-e-cinquenta-megabytes">6. Duzentos e cinquenta megabytes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-cabo-da-pousada">O cabo da pousada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-cento-e-quarenta-metros">7. Cento e quarenta metros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-gritar-mais-alto">8. Gritar mais alto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-rede-que-cai-no-almoco">9. A rede que cai no almoço</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-luxo-de-nao-ouvir-nada">1. O luxo de não ouvir nada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-camera-sem-tomada">2. A câmera sem tomada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-conversa-na-festa">3. A conversa na festa</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Depois da cabra, o Seu Anselmo quis um cabo só para o chalé 4, direto da recepção. Puxou-o pessoalmente: 140 metros, bem esticados.</p>
+<p>A internet funcionava. Às vezes. De manhã, melhor; na chuva, não.</p>
+<p>— O cabo é bom — garantiu ele. — Custou caro.</p>
+<p>— O cabo é ótimo, Seu Anselmo. Ele só é comprido demais.</p>
+<p><strong>Para quem é.</strong> Para quem quer entender por que a rede fica lenta sem ninguém ter mexido nela. <strong>Para ir mais fundo:</strong> perceber o erro na chegada, em <a href="/disciplinas/redes-de-computadores/falar-um-de-cada-vez-e-perceber-o-ruido">Falar um de cada vez, e perceber o ruído</a>; o rádio em movimento, em <a href="/disciplinas/redes-de-computadores/o-endereco-que-anda">O endereço que anda</a>.</p>
+<h3 id="a-ideia-central-o-sinal-chega-menor-e-mais-sujo">A ideia central: o sinal chega menor e mais sujo</h3>
+<p>Um bit não viaja. O que viaja é um <strong>sinal</strong>: tensão no cobre, luz na fibra, onda no ar. Quem recebe olha o sinal e decide: isso é 0 ou 1? Três coisas atrapalham:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o sinal chega menor e mais sujo: Inimigo, O que faz, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Inimigo</th><th scope="col">O que faz</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>atenuação</strong></td><td>o sinal enfraquece no caminho</td><td>cabo longo, parede grossa</td></tr>
+<tr><td><strong>ruído</strong></td><td>outra coisa se mistura a ele</td><td>motor, raio, cabo vizinho</td></tr>
+<tr><td><strong>distorção</strong></td><td>partes do sinal chegam em tempos diferentes</td><td>o fim de um bit invade o próximo</td></tr>
+</tbody></table></div>
+<p>Duas palavras que se confundem:</p>
+<ul>
+<li><strong>largura de banda</strong>, em hertz: a faixa de frequências que o meio deixa passar;</li>
+<li><strong>taxa</strong>, em bits por segundo: quanto se transmite de fato.</li>
+</ul>
+<p>Na conversa do dia a dia, &quot;banda&quot; virou &quot;taxa&quot;. Aqui, separe as duas: a primeira ajuda a decidir a segunda.</p>
+<h3 id="exemplo-completo-o-limite-que-ninguem-fura">Exemplo completo: o limite que ninguém fura</h3>
+<p>Com pouco ruído, dá para usar <strong>mais níveis</strong> de sinal. Com dois níveis, cada um vale 1 bit. Com quatro, vale 2. Mas níveis próximos se confundem quando há ruído. O teorema de <a href="https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem" target="_blank" rel="noopener noreferrer">Shannon e Hartley<span class="sr-only"> (abre em nova aba)</span></a> diz o máximo:</p>
+<blockquote><p>taxa máxima = largura de banda × log₂(1 + sinal ÷ ruído)</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>const limite = (hertz, sinalPorRuido) =&gt; hertz * Math.log2(1 + sinalPorRuido);
+for (const [caso, hz, sr] of [
+  ['telefone antigo', 4000, 100],
+  ['dobro da faixa', 8000, 100],
+  ['dobro da força', 4000, 200],
+  ['ruído dez vezes maior', 4000, 10],
+]) console.log(`${caso}: ${(limite(hz, sr) / 1000).toFixed(1)} mil bits por segundo`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>telefone antigo: 26.6 mil bits por segundo
+dobro da faixa: 53.3 mil bits por segundo
+dobro da força: 30.6 mil bits por segundo
+ruído dez vezes maior: 13.8 mil bits por segundo</samp></pre>
+<p>Dobrar a <strong>faixa</strong>, com a mesma proporção entre sinal e ruído, dobrou o limite. Na prática ganha-se um pouco menos, porque a faixa maior também recolhe mais ruído. Dobrar a <strong>força</strong> deu só quase um bit a mais por hertz, uns 15% neste caso. Gritar ajuda pouco. É por isso que as redes novas procuram faixas maiores de frequência.</p>
+<p>A conta dá o <strong>teto</strong>, para um tipo ideal de ruído. Os aparelhos de verdade ficam abaixo.</p>
+<h4 id="decibeis-sem-susto">Decibéis, sem susto</h4>
+<p>Perdas se medem em <strong>decibéis</strong> (dB), porque eles se <strong>somam</strong>. A cada 3 dB, a potência cai mais ou menos à metade. A cada 10 dB, a um décimo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const sobra = (db) =&gt; 10 ** (-db / 10);
+for (const db of [3, 10, 20, 23]) console.log(`perdeu ${db} dB: sobra ${(sobra(db) * 100).toFixed(1)}% da potência`);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>perdeu 3 dB: sobra 50.1% da potência
+perdeu 10 dB: sobra 10.0% da potência
+perdeu 20 dB: sobra 1.0% da potência
+perdeu 23 dB: sobra 0.5% da potência</samp></pre>
+<p>Uma parede tira 10 e a distância tira 13? São 23 ao todo: sobra meio por cento. E o rádio ainda pode funcionar, porque o receptor é muito sensível.</p>
+<h3 id="tres-caminhos-para-o-mesmo-bit">Três caminhos para o mesmo bit</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três caminhos para o mesmo bit: Meio, Bom, Ruim, Na pousada" tabindex="0"><table>
+<thead><tr><th scope="col">Meio</th><th scope="col">Bom</th><th scope="col">Ruim</th><th scope="col">Na pousada</th></tr></thead>
+<tbody>
+<tr><td><strong>par trançado</strong> (cobre)</td><td>barato, fácil, leva energia junto</td><td>uns 100 metros por trecho; leva raio</td><td>dentro da recepção e da cozinha</td></tr>
+<tr><td><strong>fibra óptica</strong> (luz)</td><td>quilômetros; o vidro não sente motor nem raio</td><td>emenda pede ferramenta; não leva energia</td><td>da recepção aos chalés</td></tr>
+<tr><td><strong>rádio</strong> (ar)</td><td>sem cabo</td><td>dividido com todos; parede atrapalha</td><td>dentro de cada chalé</td></tr>
+</tbody></table></div>
+<p>O par é <strong>trançado</strong> de propósito. O ruído atinge os dois fios quase igual, e quem recebe olha a <strong>diferença</strong> entre eles. O que é igual nos dois some.</p>
+<p>Os 100 metros são o limite dos <a href="https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair" target="_blank" rel="noopener noreferrer">padrões de rede local em par trançado<span class="sr-only"> (abre em nova aba)</span></a>. Passar um pouco pode funcionar, e é o pior caso: falha só em certos dias, e ninguém desconfia do cabo.</p>
+<h3 id="passo-a-passo-a-rede-lenta-sem-motivo">Passo a passo: a rede lenta sem motivo</h3>
+<ol>
+<li>Teste com um cabo <strong>curto</strong>, perto do comutador. Melhorou? O problema é o caminho.</li>
+<li>Veja a velocidade combinada pela placa. Um cabo com defeito pode derrubar de 1.000 para 100.</li>
+<li>Olhe o contador de erros da porta. Ele sobe?</li>
+<li>Meça o comprimento: passou de 100 metros, com os rabichos das pontas?</li>
+<li>Procure motor, lâmpada e cabo de energia ao lado.</li>
+<li>Troque <strong>o conector</strong> antes de trocar o cabo.</li>
+<li>Entre prédios, use fibra, em cabo <strong>sem partes de metal</strong>: assim ele não leva raio de um para o outro.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Veja a que velocidade a sua placa de rede está ligada e compare com a do seu contrato.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O limite de Shannon e Hartley: largura de banda × log₂(1 + sinal ÷ ruído). Lembre: log₂(16) é 4, porque 2⁴ é 16.</p>
+<h3 id="exercicios-o-limite">O limite</h3>
+<h4 id="exercicios-1-um-megahertz">1. Um megahertz</h4>
+<p><strong>Enunciado.</strong> Um meio tem 1 milhão de hertz de faixa, e o sinal é 15 vezes maior que o ruído. Qual é o limite, em bits por segundo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 1 + 15 = 16, e log₂(16) = 4. São 4 bits por hertz: 1 milhão × 4.</p>
+<p><strong>Resposta:</strong> <strong>4 milhões de bits por segundo</strong>. É o teto, e os aparelhos ficam abaixo.</p>
+</div></details>
+<h4 id="exercicios-2-o-dobro-da-forca">2. O dobro da força</h4>
+<p><strong>Enunciado.</strong> No mesmo meio, o sinal passa de 15 para 31 vezes o ruído. Qual é o novo limite, e quanto se ganhou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 1 + 31 = 32, e log₂(32) = 5. São 5 milhões. Eram 4.</p>
+<p><strong>Resposta:</strong> <strong>5 milhões de bits por segundo</strong>. Pouco mais que o dobro da força rendeu só um quarto a mais.</p>
+</div></details>
+<h4 id="exercicios-3-oito-niveis">3. Oito níveis</h4>
+<p><strong>Enunciado.</strong> Um sinal usa oito níveis diferentes. Quantos bits vale cada nível?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Procure quantas vezes o 2 se multiplica até dar 8: 2 × 2 × 2.</p>
+<p><strong>Resposta:</strong> <strong>3 bits</strong> em cada nível, porque 2³ = 8.</p>
+</div></details>
+<h4 id="exercicios-4-mil-niveis">4. Mil níveis</h4>
+<p><strong>Enunciado.</strong> Se oito níveis valem 3 bits, por que não usar mil níveis e mandar muito mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com a mesma força, mil níveis ficam colados um no outro. O ruído empurra o sinal de um para o vizinho.</p>
+<p><strong>Resposta:</strong> <strong>porque um ruído pequeno já trocaria um pelo outro</strong>.</p>
+</div></details>
+<h3 id="exercicios-perdas-e-tempos">Perdas e tempos</h3>
+<h4 id="exercicios-5-seis-decibeis">5. Seis decibéis</h4>
+<p><strong>Enunciado.</strong> Um sinal perde 6 dB no caminho. Quanto da potência sobra, mais ou menos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> 6 dB são 3 mais 3. A cada 3, cai à metade: metade da metade.</p>
+<p><strong>Resposta:</strong> <strong>perto de um quarto</strong> da potência.</p>
+</div></details>
+<h4 id="exercicios-6-duzentos-e-cinquenta-megabytes">6. Duzentos e cinquenta megabytes</h4>
+<p><strong>Enunciado.</strong> Quanto tempo leva, no mínimo, um arquivo de 250 megabytes a 100 megabits por segundo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Passe para megabits: 250 × 8 = 2.000. Divida pela velocidade: 2.000 ÷ 100.</p>
+<p><strong>Resposta:</strong> <strong>20 segundos</strong>, sem contar etiquetas e esperas.</p>
+</div></details>
+<h3 id="exercicios-o-cabo-da-pousada">O cabo da pousada</h3>
+<h4 id="exercicios-7-cento-e-quarenta-metros">7. Cento e quarenta metros</h4>
+<p><strong>Enunciado.</strong> O chalé fica a 140 metros da recepção, e o cabo de cobre vai até uns 100. Que saídas existem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Fibra, em cabo sem partes de metal, alcança com folga e não leva raio de um prédio ao outro. Um comutador no meio também resolve a distância, mas pede energia, abrigo e proteção contra raio.</p>
+<p><strong>Resposta:</strong> <strong>fibra, em cabo sem metal, é a melhor saída entre prédios</strong>. O comutador no caminho é a segunda.</p>
+</div></details>
+<h4 id="exercicios-8-gritar-mais-alto">8. Gritar mais alto</h4>
+<p><strong>Enunciado.</strong> Aumentar a potência do Wi-Fi da recepção resolve a rede do chalé mais distante?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A conversa tem dois lados. O telefone do hóspede continua respondendo baixinho. E a lei limita a potência.</p>
+<p><strong>Resposta:</strong> <strong>em geral, não resolve</strong>. Leve o sinal para perto, por cabo ou fibra.</p>
+</div></details>
+<h4 id="exercicios-9-a-rede-que-cai-no-almoco">9. A rede que cai no almoço</h4>
+<p><strong>Enunciado.</strong> A rede funciona à noite e falha na hora do almoço. O que investigar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Pergunte o que muda ao meio-dia. Na cozinha, ligam motores e o forno de micro-ondas, que atrapalha o Wi-Fi de 2,4 GHz. E todos usam a rede juntos.</p>
+<p><strong>Resposta:</strong> <strong>o que liga no almoço, e quanta gente usa ao mesmo tempo</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-luxo-de-nao-ouvir-nada">1. O luxo de não ouvir nada</h3>
+<p>A fibra não sofre interferência elétrica e não pega o ruído do ambiente. Os sinais de um cabo também não se misturam aos do cabo vizinho.</p>
+<p><strong>O que fazer:</strong> onde o cabo passa perto de motor, elevador ou outro prédio, peça o preço da fibra antes de insistir no cobre.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Optical_fiber" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Optical fiber</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-camera-sem-tomada">2. A câmera sem tomada</h3>
+<p>Um padrão chamado PoE manda energia pelo mesmo cabo de rede. Na primeira versão, a porta fornece até 15,4 watts, e o aparelho só pode contar com 12,95, porque uma parte se perde no cabo.</p>
+<p><strong>O que fazer:</strong> some o que cada porta precisa fornecer, já com a perda no cabo, e compare com o total que o comutador aguenta. Deixe folga.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Power_over_Ethernet" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Power over Ethernet</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-conversa-na-festa">3. A conversa na festa</h3>
+<p><strong>Exemplo nosso:</strong> com o som alto, gritar ajuda pouco, porque todos gritam também. Quem quer conversar vai para a varanda. E, mesmo sem os outros, gritar o dobro rende pouco.</p>
+<p><strong>O que fazer:</strong> quando a rede sem fio falha, procure primeiro o ruído e a distância. Aumentar a potência fica por último.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Comunicação entre Aplicações do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/comunicacao-entre-aplicacoes/sete-andares-para-um-recado"><span>Anterior:</span> Sete andares para um recado</a>
+          <a class="passar__depois" href="/disciplinas/comunicacao-entre-aplicacoes/a-pousada-em-quatro-pedacos"><span>Próximo:</span> A pousada em quatro pedaços</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,573 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ponteiros e alocação dinâmica | Estrutura de Dados I | learnTECH</title>
+    <meta name="description" content="Guardar endereços, mudar variáveis de outra função, pedir memória com new e devolver com delete." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/ponteiros" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Ponteiros e alocação dinâmica | Estrutura de Dados I | learnTECH" />
+    <meta property="og:description" content="Guardar endereços, mudar variáveis de outra função, pedir memória com new e devolver com delete." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/estrutura-de-dados-1/ponteiros" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/estrutura-de-dados-1">Estrutura de Dados I</a></li>
+            <li><span aria-current="page">Ponteiros e alocação dinâmica</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Estrutura de Dados I: capítulo 3 de 11</p>
+        <h1>Ponteiros e alocação dinâmica</h1>
+        <p class="faixa__resumo">Guardar endereços, mudar variáveis de outra função, pedir memória com new e devolver com delete.</p>
+        <p class="faixa__meta"><span>19 min de leitura</span> <span>24 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/ponteiros">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#ponteiros">Ponteiros</a></li>
+                  <li class="guia-sumario__n3"><a href="#alocacao-dinamica-de-memoria">Alocação Dinâmica de Memória</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-parte-1-ponteiros">Parte 1 · Ponteiros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-desenhar-a-memoria">1. Desenhar a memória</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-verdadeiro-ou-falso">2. Verdadeiro ou falso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-endereco-que-nao-aparece">3. O endereço que não aparece</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-ler-em-voz-alta">4. Ler em voz alta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quem-e-ponteiro">5. Quem é ponteiro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-mesmo-valor-outro-lugar">6. Mesmo valor, outro lugar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-siga-o-ponteiro">7. Siga o ponteiro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-copia-ou-endereco">8. Cópia ou endereço?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-certo-ou-errado">9. Certo ou errado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-um-ponteiro-sem-destino">10. Um ponteiro sem destino</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-andar-pelo-vetor">11. Andar pelo vetor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-de-tras-para-a-frente">12. De trás para a frente</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-qual-texto-pode-mudar">13. Qual texto pode mudar?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-14-o-meio-da-palavra">14. O meio da palavra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-15-matriz-com-ponteiros">15. Matriz com ponteiros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-16-o-tamanho-que-some">16. O tamanho que some</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-17-um-vetor-de-textos">17. Um vetor de textos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-18-a-subida-mais-longa">18. A subida mais longa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-parte-2-alocacao-dinamica-de-memoria">Parte 2 · Alocação Dinâmica de Memória</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-19-o-vetor-que-ficou-pequeno">19. O vetor que ficou pequeno</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-20-quem-ficou-sem-devolver">20. Quem ficou sem devolver?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-21-emendar-dois-vetores">21. Emendar dois vetores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-22-guardar-um-texto-que-vai-mudar">22. Guardar um texto que vai mudar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-23-turmas-de-tamanhos-diferentes">23. Turmas de tamanhos diferentes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-24-trocar-duas-turmas-de-lugar">24. Trocar duas turmas de lugar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-seguranca-de-navegadores">1. Segurança de navegadores</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-as-listas-do-python">2. As listas do Python</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-ferramentas-que-acham-o-erro">3. Ferramentas que acham o erro</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Toda variável mora num endereço. Um ponteiro é uma variável que guarda um endereço.</li>
+<li>Com o endereço, uma função consegue mudar uma variável de quem a chamou.</li>
+<li><code>new</code> pede memória enquanto o programa roda, e <code>delete</code> devolve.</li>
+<li>Cada <code>new</code> precisa de um <code>delete</code>, do tipo certo e uma vez só. Quase todo erro do capítulo quebra essa regra.</li>
+</ul>
+<h3 id="ponteiros">Ponteiros</h3>
+<h4 id="introducao">Introdução</h4>
+<p>A memória é uma fila de bytes numerados. O número de cada byte é o seu <strong>endereço</strong>. Uma variável tem quatro coisas: nome, tipo, valor e endereço. O tipo diz quantos bytes ela ocupa. Nos computadores comuns, um <code>char</code> ocupa 1, um <code>int</code> e um <code>float</code> ocupam 4, e um <code>double</code>, 8.</p>
+<p>Dois operadores abrem o assunto:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Introdução: Escrita, Lê-se, O que dá" tabindex="0"><table>
+<thead><tr><th scope="col">Escrita</th><th scope="col">Lê-se</th><th scope="col">O que dá</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;idade</code></td><td>endereço de idade</td><td>onde a variável mora</td></tr>
+<tr><td><code>*p</code></td><td>conteúdo de p</td><td>o que está no endereço guardado em <code>p</code></td></tr>
+</tbody></table></div>
+<p>Um é o caminho de volta do outro: <code>*&amp;idade</code> é a própria <code>idade</code>.</p>
+<h4 id="exemplos">Exemplos</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>int idade = 20;
+int *p = &amp;idade;   // p guarda o endereço de idade
+*p = 21;           // muda idade</code></pre></div>
+<p>O asterisco tem dois papéis. Na declaração, diz que <code>p</code> é um ponteiro. Numa expressão, pede o conteúdo do endereço.</p>
+<p>Um ponteiro declarado sem valor guarda lixo. Gravar por meio dele é escrever num endereço qualquer. Se ainda não há para onde apontar, use <code>nullptr</code>, que significa &quot;nada&quot;.</p>
+<h4 id="aritmetica-de-ponteiros">Aritmética de ponteiros</h4>
+<p>Somar 1 a um ponteiro não soma 1 ao endereço. Ele avança <strong>um elemento</strong>:</p>
+<p><strong>endereço de p + n = endereço de p + n × tamanho do tipo</strong></p>
+<p>Se <code>p</code> é <code>double*</code> e guarda 2000, então <code>p + 3</code> é 2024. É por isso que o ponteiro precisa ter tipo.</p>
+<h4 id="vetores-e-funcoes">Vetores e funções</h4>
+<p>Na maioria das expressões, o nome de um vetor vira o endereço do primeiro elemento. Daí a igualdade que explica os colchetes:</p>
+<p><strong><code>v[i]</code> é o mesmo que <code>*(v + i)</code></strong></p>
+<p>O índice começa em 0 porque ele é uma distância: o primeiro elemento está a zero passos do começo.</p>
+<p>O nome do vetor, porém, <strong>não é</strong> uma variável ponteiro. Não dá para escrever <code>v = v + 1</code> nem <code>v++</code>.</p>
+<h5 id="passar-por-valor-e-passar-o-endereco">Passar por valor e passar o endereço</h5>
+<p>Uma função recebe <strong>cópias</strong>. Mudar a cópia não muda o original. Para mudar o original, passamos o endereço dele:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>void dobrar(int *n) { *n = *n * 2; }
+
+int total = 8;
+dobrar(&amp;total);    // total passa a ser 16</code></pre></div>
+<p>O mesmo recurso permite entregar mais de um resultado. Uma função <code>divisao</code>, por exemplo, recebe dois endereços e grava neles o quociente e o resto.</p>
+<p>Com vetores, a função sempre recebe o endereço do primeiro elemento. Disso saem duas consequências:</p>
+<ul>
+<li>a função pode mudar os valores do vetor original;</li>
+<li>ela <strong>não sabe o tamanho</strong>. É preciso passar o tamanho junto.</li>
+</ul>
+<h3 id="alocacao-dinamica-de-memoria">Alocação Dinâmica de Memória</h3>
+<h4 id="introducao-2">Introdução</h4>
+<p>A memória de um programa tem quatro áreas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Introdução: Área, O que guarda, Quando some" tabindex="0"><table>
+<thead><tr><th scope="col">Área</th><th scope="col">O que guarda</th><th scope="col">Quando some</th></tr></thead>
+<tbody>
+<tr><td>instruções</td><td>o programa compilado</td><td>no fim do programa</td></tr>
+<tr><td>estática</td><td>variáveis globais e <code>static</code></td><td>no fim do programa</td></tr>
+<tr><td><strong>pilha</strong></td><td>variáveis locais</td><td>no fim da função ou do bloco</td></tr>
+<tr><td><strong>heap</strong></td><td>o que veio de <code>new</code></td><td>quando alguém chama <code>delete</code></td></tr>
+</tbody></table></div>
+<p>A pilha se cuida sozinha, mas o tamanho de cada variável precisa ser conhecido antes. O heap aceita qualquer tamanho, decidido na hora. O preço é que a devolução passa a ser responsabilidade de quem programa.</p>
+<p>A <a href="/laboratorio/ponteiros">demonstração</a> mostra só a pilha e o heap, que são as áreas em que este capítulo mexe.</p>
+<h4 id="operadores-new-e-delete">Operadores new e delete</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>int *p = new int;    // pede lugar para um int
+*p = 7;
+delete p;            // devolve o lugar
+p = nullptr;         // p deixa de guardar um endereço vencido</code></pre></div>
+<p>O <code>delete</code> devolve <strong>o bloco</strong>, e não o ponteiro. A variável <code>p</code> continua existindo e ainda guarda o endereço antigo.</p>
+<h4 id="alocacao-dinamica-de-vetores-e-matrizes">Alocação dinâmica de vetores e matrizes</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>float *notas = new float[n];
+// ...
+delete[] notas;</code></pre></div>
+<p>Os colchetes fazem par. O que veio de <code>new[]</code> volta com <code>delete[]</code>, e o que veio de <code>new</code> volta com <code>delete</code>. Trocar os dois é um erro que o compilador normalmente aceita.</p>
+<p>Para uma matriz, há duas formas:</p>
+<ul>
+<li><strong>um bloco por linha</strong>, mais um vetor de ponteiros. Ao devolver, as linhas vêm primeiro;</li>
+<li><strong>um bloco só</strong> para os valores, mais um vetor de ponteiros para o começo de cada linha. São apenas dois pedidos, e a escrita <code>mat[i][j]</code> continua valendo. É a forma da versão revisada.</li>
+</ul>
+<p>O <a href="/disciplinas/estrutura-de-dados-1/matriz-esparsa">capítulo 5</a> mostra a matriz num vetor só, sem ponteiros para as linhas.</p>
+<h4 id="funcoes">Funções</h4>
+<p>Uma função pode criar um vetor e devolver o endereço dele. O cuidado é <strong>onde</strong> ele mora:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>float *errado() { float r[3]; return r; }           // r some no fim da função
+float *certo()  { float *r = new float[3]; return r; }</code></pre></div>
+<p>No primeiro caso, quem chama recebe o endereço de algo que já não existe. No segundo, o bloco continua vivo, e <strong>quem chama passa a ser responsável pelo <code>delete[]</code></strong>. Essa troca de dono precisa estar escrita no comentário da função.</p>
+<h4 id="os-cinco-erros-classicos">Os cinco erros clássicos</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os cinco erros clássicos: Erro, Como acontece, O que se vê" tabindex="0"><table>
+<thead><tr><th scope="col">Erro</th><th scope="col">Como acontece</th><th scope="col">O que se vê</th></tr></thead>
+<tbody>
+<tr><td>acesso fora do bloco</td><td>usar <code><span class="guia-inteiro">v[n]</span></code> num vetor de n posições</td><td>às vezes nada, às vezes outro dado estragado</td></tr>
+<tr><td>vazamento</td><td>perder o único endereço de um bloco</td><td>o programa usa cada vez mais memória</td></tr>
+<tr><td>ponteiro solto</td><td>usar o bloco depois do <code>delete</code></td><td>valores que mudam sozinhos</td></tr>
+<tr><td>devolver duas vezes</td><td>dois <code>delete</code> no mesmo bloco</td><td>falha, muitas vezes longe da causa</td></tr>
+<tr><td>par trocado</td><td><code>new</code> com <code><span class="guia-inteiro">delete[]</span></code>, ou <code><span class="guia-inteiro">new[]</span></code> com <code>delete</code></td><td>comportamento imprevisível</td></tr>
+</tbody></table></div>
+<p>O pior deles é o que <strong>parece funcionar</strong>. Imagine um laço que soma a chuva de 3 dias e dá uma volta a mais. Nos nossos testes, que vigiam cada acesso à memória, os 3 totais saem certos, e só um aviso mostra a gravação depois do fim do vetor. A cena &quot;Erro: gravar depois do fim do vetor&quot;, da <a href="/laboratorio/ponteiros">demonstração</a>, mostra um caso parecido. Em C++, não há aviso nem garantia: pode sair certo, sair errado ou falhar no <code>delete[]</code>.</p>
+<p>A <a href="/laboratorio/ponteiros">demonstração</a> mostra os quatro primeiros, linha por linha. O par trocado não tem cena, porque o estrago não aparece no desenho da memória: ele depende do compilador.</p>
+<h4 id="e-hoje">E hoje?</h4>
+<p>O C++ atual tem formas que devolvem a memória sozinhas:</p>
+<ul>
+<li><code>std::vector</code>, para vetores;</li>
+<li><code>std::unique_ptr</code>, para um objeto com um dono só.</li>
+</ul>
+<p>Os ponteiros não perderam o valor. Listas, árvores e grafos, dos próximos capítulos, são feitos deles. O que mudou é que raramente é preciso escrever <code>delete</code> à mão.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li><code>p</code> é um <code>int*</code> que guarda o endereço 3000. Quanto é <code>p + 5</code>?</li>
+<li>Por que uma função que recebe só <code>float *v</code> não consegue calcular a média de <code>v</code>?</li>
+<li>Depois de <code>int *a = new int; int *b = a; delete a;</code>, falta um <code>delete b</code>?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>3020, com <code>int</code> de 4 bytes.</li>
+<li>Porque o endereço não diz quantos valores existem. Falta o tamanho.</li>
+<li>Não. Existe um bloco só, com dois ponteiros para ele, e ele já foi devolvido. <code>delete b</code> seria devolver duas vezes.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-parte-1-ponteiros">Parte 1 · Ponteiros</h3>
+<h4 id="exercicios-1-desenhar-a-memoria">1. Desenhar a memória</h4>
+<p><strong>Enunciado.</strong> Desenhe a memória depois de <code>double preco = 4.5; double *p = &amp;preco; *p = 6.0;</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Com endereços inventados:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Desenhar a memória: Endereço, Nome, Valor" tabindex="0"><table>
+<thead><tr><th scope="col">Endereço</th><th scope="col">Nome</th><th scope="col">Valor</th></tr></thead>
+<tbody>
+<tr><td>1000</td><td><code>preco</code></td><td>6.0</td></tr>
+<tr><td>1008</td><td><code>p</code></td><td>1000</td></tr>
+</tbody></table></div>
+<p><code>p</code> tem o seu próprio endereço, e o valor dele é o endereço de <code>preco</code>. A última instrução mudou <code>preco</code> sem escrever o nome dele.</p>
+</div></details>
+<h4 id="exercicios-2-verdadeiro-ou-falso">2. Verdadeiro ou falso</h4>
+<p><strong>Enunciado.</strong> a) Dois ponteiros podem guardar o mesmo endereço. b) Um ponteiro também tem um endereço. c) Mudar <code>*p</code> muda o endereço guardado em <code>p</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta: verdadeiro, verdadeiro, falso.</strong> Mudar <code>*p</code> altera a variável apontada. Para apontar a outro lugar, a mudança é em <code>p</code>, sem o asterisco.</p>
+</div></details>
+<h4 id="exercicios-3-o-endereco-que-nao-aparece">3. O endereço que não aparece</h4>
+<p><strong>Enunciado.</strong> Com <code>int n = 5; char letra = 'x';</code>, <code>cout &lt;&lt; &amp;n;</code> mostra um endereço, mas <code>cout &lt;&lt; &amp;letra;</code> não. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta.</strong> O <code>cout</code> trata <code>char*</code> como texto: mostra letra por letra até achar um zero. Nada garante um zero logo depois de <code>letra</code>: a leitura pode passar do fim, e o resultado é indefinido. O certo é <code>cout &lt;&lt; (void*)&amp;letra;</code>.</p>
+</div></details>
+<h4 id="exercicios-4-ler-em-voz-alta">4. Ler em voz alta</h4>
+<p><strong>Enunciado.</strong> Diga com palavras o que faz cada linha, com <code>int idade = 20;</code>: <code>int *onde = &amp;idade;</code>, <code>*onde = 30;</code>, <code>idade = *onde + 1;</code> e <code>onde = nullptr;</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ul>
+<li><code>int *onde = &amp;idade;</code> cria um ponteiro para <code>int</code> e guarda nele o endereço de <code>idade</code>.</li>
+<li><code>*onde = 30;</code> grava 30 no lugar apontado. Agora <code>idade</code> vale 30.</li>
+<li><code>idade = *onde + 1;</code> lê o lugar apontado, soma 1 e grava em <code>idade</code>: 31.</li>
+<li><code>onde = nullptr;</code> faz o ponteiro não apontar para nada. <code>idade</code> continua 31.</li>
+</ul>
+</div></details>
+<h4 id="exercicios-5-quem-e-ponteiro">5. Quem é ponteiro?</h4>
+<p><strong>Enunciado.</strong> Nas declarações <code>int *a, b;</code>, <code>int* c, *d;</code> e <code>const int *e = &amp;b;</code>, quais nomes são ponteiros?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta: <code>a</code>, <code>c</code>, <code>d</code> e <code>e</code>.</strong> O asterisco vale só para o nome que vem logo depois, e o espaço não muda nada. Por isso, <code>b</code> é um <code>int</code> comum. O <code>const</code> diz que não se pode mudar <code>b</code> <strong>por meio de</strong> <code>e</code>. Por outro caminho, pode.</p>
+</div></details>
+<h4 id="exercicios-6-mesmo-valor-outro-lugar">6. Mesmo valor, outro lugar</h4>
+<p><strong>Enunciado.</strong> Com <code>int x = 3, y = 3; int *p = &amp;x, *q = &amp;y;</code>, são verdadeiras <code>p == q</code> e <code>*p == *q</code>? Quanto valem <code>x</code> e <code>y</code> depois de <code>q = p; *q = 8;</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resposta.</strong> <code>p == q</code> é falsa: são dois lugares. <code>*p == *q</code> é verdadeira: os dois guardam 3. Depois de <code>q = p</code>, os dois ponteiros vão para <code>x</code>. No fim, <code>x</code> vale <strong>8</strong> e <code>y</code> continua <strong>3</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-siga-o-ponteiro">7. Siga o ponteiro</h4>
+<p><strong>Enunciado.</strong> Quanto valem <code>a</code> e <code>b</code> no fim?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int a = 2, b = 9;
+int *p = &amp;a;
+*p = b;
+p = &amp;b;
+*p = *p + a;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li><code>*p = b</code>: <code>p</code> aponta para <code>a</code>, e <code>a</code> passa a valer 9.</li>
+<li><code>p = &amp;b</code>: muda o ponteiro. Nenhum número mudou.</li>
+<li><code>*p = *p + a</code>: agora é <code>b</code> que recebe 9 + 9.</li>
+</ol>
+<p><strong>Resposta:</strong> <code>a</code> vale <strong>9</strong> e <code>b</code> vale <strong>18</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-copia-ou-endereco">8. Cópia ou endereço?</h4>
+<p><strong>Enunciado.</strong> Com a função <code>void mexe(int n, int *m) { n = n + 5; *m = *m + n; }</code> e <code>int a = 1, b = 10;</code>, quanto valem <code>a</code> e <code>b</code> depois de <code>mexe(a, &amp;b);</code>? E depois de mais uma chamada, <code>mexe(b, &amp;b);</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Na primeira, <code>n</code> é uma cópia de <code>a</code> e vira 6. <code>b</code> recebe 10 + 6 = <strong>16</strong>, e <code>a</code> continua <strong>1</strong>.</li>
+<li>Na segunda, <code>n</code> é uma cópia de <code>b</code>, que vale 16, e vira 21. <code>b</code> recebe 16 + 21 = <strong>37</strong>.</li>
+</ol>
+<p>Só mudou o que entrou pelo endereço.</p>
+</div></details>
+<h4 id="exercicios-9-certo-ou-errado">9. Certo ou errado?</h4>
+<p><strong>Enunciado.</strong> <code>nota</code> é <code>float</code>, <code>n</code> é <code>int</code>, <code>p</code> é <code>float*</code> e <code>q</code> é <code>int*</code>. Os dois ponteiros já apontam para variáveis válidas. Quais instruções não compilam?</p>
+<ul>
+<li><code>p = &amp;nota;</code></li>
+<li><code>q = &amp;nota;</code></li>
+<li><code>*p = 7.5f;</code></li>
+<li><code>p = nota;</code></li>
+<li><code>*n = 4;</code></li>
+<li><code>n = *q;</code></li>
+</ul>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 9. Certo ou errado?: Instrução, Está certa?, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Instrução</th><th scope="col">Está certa?</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td><code>p = &amp;nota;</code></td><td>sim</td><td>endereço de <code>float</code> em <code>float*</code></td></tr>
+<tr><td><code>q = &amp;nota;</code></td><td><strong>não</strong></td><td>endereço de <code>float</code> em <code>int*</code></td></tr>
+<tr><td><code>*p = 7.5f;</code></td><td>sim</td><td>grava um <code>float</code> no lugar apontado</td></tr>
+<tr><td><code><span class="guia-inteiro">p = nota;</span></code></td><td><strong>não</strong></td><td>um valor no lugar de um endereço</td></tr>
+<tr><td><code><span class="guia-inteiro">*n = 4;</span></code></td><td><strong>não</strong></td><td><code>n</code> não é ponteiro</td></tr>
+<tr><td><code><span class="guia-inteiro">n = *q;</span></code></td><td>sim</td><td>copia o <code>int</code> apontado</td></tr>
+</tbody></table></div>
+</div></details>
+<h4 id="exercicios-10-um-ponteiro-sem-destino">10. Um ponteiro sem destino</h4>
+<p><strong>Enunciado.</strong> O trecho <code>int *p; *p = 5;</code> pode compilar. O que está errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resposta.</strong> <code>p</code> não recebeu endereço nenhum, e o 5 vai para um lugar qualquer. O programa pode parar, estragar outro dado ou parecer que funciona. Comece com <code>int *p = nullptr;</code> e confira antes de usar. Gravar num ponteiro nulo também é erro, mas dá para testar com <code>if (p != nullptr)</code>.</p>
+</div></details>
+<h4 id="exercicios-11-andar-pelo-vetor">11. Andar pelo vetor</h4>
+<p><strong>Enunciado.</strong> Com <code>int v[5] = {10, 20, 30, 40, 50}; int *p = v + 1;</code>, responda: a) quanto valem <code>*p</code>, <code>p[2]</code> e <code>*(p - 1)</code>? b) quanto dá <code>p - v</code>? c) por que <code>v = p;</code> não compila?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<p><strong>a)</strong> 20, 40 e 10. <code>p[2]</code> é <code>*(p + 2)</code>: conta a partir de <code>p</code>, e não do começo do vetor.</p>
+<p><strong>b)</strong> 1. A distância sai em <strong>elementos</strong>, e não em bytes.</p>
+<p><strong>c)</strong> <code>v</code> é o próprio vetor, e não uma variável que guarda o endereço dele. Não há onde pôr outro endereço.</p>
+</div></details>
+<h4 id="exercicios-12-de-tras-para-a-frente">12. De trás para a frente</h4>
+<p><strong>Enunciado.</strong> Mostre os valores de <code>int v[] = {2, 4, 8};</code> do último ao primeiro, usando só ponteiros.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int *p = v + 3; p != v; ) {
+    p--;
+    cout &lt;&lt; *p &lt;&lt; &quot; &quot;;
+}</code></pre></div>
+<ol>
+<li><code>v + 3</code> é a posição logo depois do fim. Ela pode ser guardada, mas <strong>não pode ser lida</strong>.</li>
+<li>Por isso, o laço volta um passo antes de ler.</li>
+<li>Ele para quando <code>p</code> chega ao começo, que já foi mostrado.</li>
+</ol>
+<p><strong>Resposta:</strong> 8, 4 e 2.</p>
+</div></details>
+<h4 id="exercicios-13-qual-texto-pode-mudar">13. Qual texto pode mudar?</h4>
+<p><strong>Enunciado.</strong> Há <code>char nome[] = &quot;Bia&quot;;</code> e <code>const char *fixo = &quot;Bia&quot;;</code>. Em qual dá para trocar a primeira letra por <code>L</code>? Quantas posições tem <code>nome</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resposta.</strong> Em <code>nome</code>, com <code>nome[0] = 'L';</code>. Ele é um <strong>vetor</strong> com cópia própria e tem 4 posições: as 3 letras e o zero final. <code>fixo</code> é um <strong>ponteiro</strong> para um texto que não pode ser alterado, e o <code>const</code> faz o compilador recusar a troca.</p>
+</div></details>
+<h4 id="exercicios-14-o-meio-da-palavra">14. O meio da palavra</h4>
+<p><strong>Enunciado.</strong> Com <code>const char *s = &quot;girassol&quot;;</code>, o que mostram <code>s + 4</code>, <code>*(s + 4)</code>, <code>s[7]</code> e <code>(void*)(s + 4)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 14</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 14. O meio da palavra: Expressão, O que aparece" tabindex="0"><table>
+<thead><tr><th scope="col">Expressão</th><th scope="col">O que aparece</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">s + 4</span></code></td><td><code>ssol</code></td></tr>
+<tr><td><code><span class="guia-inteiro">*(s + 4)</span></code></td><td><code>s</code></td></tr>
+<tr><td><code><span class="guia-inteiro">s[7]</span></code></td><td><code>l</code></td></tr>
+<tr><td><code>(void*)(s + 4)</code></td><td>o endereço do começo do texto mais 4</td></tr>
+</tbody></table></div>
+<p>O <code>cout</code> recebe um <code>char*</code> e mostra dali até o zero final. É por isso que o endereço pede a conversão para <code>void*</code>. Um <code>char</code> sozinho, criado com <code>new char</code>, não tem zero final: mande <code>*ponteiro</code>, e não o ponteiro.</p>
+</div></details>
+<h4 id="exercicios-15-matriz-com-ponteiros">15. Matriz com ponteiros</h4>
+<p><strong>Enunciado.</strong> Com <code>int mat[3][4];</code>, que elemento é <code>*(*(mat + 2) + 1)</code>? Quantos inteiros vêm antes dele na memória?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 15</span></summary><div>
+<p><strong>Resposta.</strong> É <code>mat[2][1]</code>: vai à linha 2, anda 1 posição e lê. Antes dele há duas linhas de 4 e mais 1: <strong>9</strong> inteiros.</p>
+</div></details>
+<h4 id="exercicios-16-o-tamanho-que-some">16. O tamanho que some</h4>
+<p><strong>Enunciado.</strong> Numa função <code>void mostra(int v[10])</code>, <code>sizeof(v)</code> dá o tamanho do vetor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 16</span></summary><div>
+<p><strong>Resposta: não.</strong> Num parâmetro, o vetor vira ponteiro, e o 10 é ignorado. O resultado é o tamanho de um ponteiro, que costuma ser 8 bytes. A função precisa receber a quantidade à parte.</p>
+</div></details>
+<h4 id="exercicios-17-um-vetor-de-textos">17. Um vetor de textos</h4>
+<p><strong>Enunciado.</strong> Com <code>const char *dias[] = {&quot;seg&quot;, &quot;ter&quot;, &quot;qua&quot;}; const char **p = dias;</code>, o que mostram <code>*p</code>, <code>*(p + 1)</code>, <code>**p</code> e <code>*(*(p + 2) + 1)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 17</span></summary><div>
+<p><strong>Resposta:</strong> <code>seg</code>, <code>ter</code>, <code>s</code> e <code>u</code>. O nome do vetor vira o endereço do primeiro elemento, que já é um ponteiro. Por isso, <code>p</code> é um ponteiro para ponteiro. Um asterisco chega ao texto, e dois chegam a uma letra.</p>
+</div></details>
+<h4 id="exercicios-18-a-subida-mais-longa">18. A subida mais longa</h4>
+<p><strong>Enunciado.</strong> Um vetor guarda a temperatura de cada hora. Uma única função deve dizer onde começa a subida mais longa e quantas horas ela tem. Uma subida é um trecho em que cada valor é maior que o anterior. No empate, vale a primeira.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 18</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>São duas respostas, e o <code>return</code> entrega uma. As duas saem por ponteiros, e o <code>return</code> diz se deu certo.</li>
+<li>Com o vetor vazio, não há subida. A função devolve <code>false</code> e <strong>não grava nada</strong> nos endereços recebidos.</li>
+<li>Guarde o começo do trecho atual. Quando um valor não é maior que o anterior, o trecho recomeça ali.</li>
+<li>Só troque a melhor resposta se o trecho atual for <strong>maior</strong> que ela. Com <code>&gt;=</code>, o empate ficaria com a última.</li>
+</ol>
+<p><strong>Exemplo.</strong> Em {3, 5, 4, 6, 9, 2}, a subida é 4, 6, 9: começa na posição <strong>2</strong> e tem <strong>3</strong> horas.</p>
+<p><strong>Cuidado.</strong> Um trecho de uma hora só também conta. Em {9, 7, 5}, a resposta é posição 0 e tamanho 1.</p>
+<p><strong>Resposta:</strong> função <code>maiorSubida</code>.</p>
+</div></details>
+<h3 id="exercicios-parte-2-alocacao-dinamica-de-memoria">Parte 2 · Alocação Dinâmica de Memória</h3>
+<h4 id="exercicios-19-o-vetor-que-ficou-pequeno">19. O vetor que ficou pequeno</h4>
+<p><strong>Enunciado.</strong> Um vetor reservado com <code>new float[n]</code> encheu. Crie uma função que o deixe maior, sem perder os valores.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 19</span></summary><div>
+<p><strong>Resolução.</strong> Não há como esticar um bloco: a memória logo depois dele pode ser de outro. É preciso mudar de lugar, nesta ordem:</p>
+<ol>
+<li>reservar o bloco novo, com zeros;</li>
+<li>copiar os n valores antigos;</li>
+<li>devolver o bloco antigo;</li>
+<li>guardar o endereço novo no ponteiro.</li>
+</ol>
+<p><strong>Por que não devolver antes?</strong> Se o passo 3 viesse primeiro, a cópia leria um bloco que já não é nosso. E, se faltasse memória, os valores estariam perdidos.</p>
+<p><strong>O parâmetro.</strong> A função muda o ponteiro de quem chamou. Por isso, recebe <code>float *&amp;v</code>, uma referência a ele. Com <code>float *v</code>, ela mudaria só uma cópia, e quem chamou ficaria com o endereço antigo, já devolvido.</p>
+<p><strong>Resposta:</strong> função <code>aumenta</code>. Se o tamanho novo for menor ou faltar memória, ela devolve <code>false</code> e deixa tudo como estava.</p>
+</div></details>
+<h4 id="exercicios-20-quem-ficou-sem-devolver">20. Quem ficou sem devolver?</h4>
+<p><strong>Enunciado.</strong> Para cada trecho, diga se está certo. Se não estiver, diga qual é o erro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>// (a)
+int *p = new int(5);
+p = new int(7);
+delete p;
+
+// (b)
+int *a = new int[3];
+int *b = a;
+delete[] a;
+b[0] = 1;
+
+// (c)
+int *q = nullptr;
+delete q;
+
+// (d)
+int *v = new int[3];
+v = v + 1;
+delete[] v;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 20</span></summary><div>
+<p><strong>Resolução.</strong> Conte os blocos e siga quem guarda cada endereço:</p>
+<ul>
+<li><strong>(a) Vaza.</strong> Foram dois blocos e uma devolução. O endereço do 5 se perdeu na segunda linha.</li>
+<li><strong>(b) Usa o que não é mais dele.</strong> Há um bloco só, com dois nomes. Devolver por <code>a</code> também vale para <code>b</code>.</li>
+<li><strong>(c) Certo.</strong> Devolver um ponteiro nulo não faz nada.</li>
+<li><strong>(d) Erro na devolução.</strong> O <code>delete[]</code> precisa do endereço que o <code>new[]</code> entregou. O <code>v</code> já aponta para o segundo valor.</li>
+</ul>
+<p><strong>Resposta:</strong> um vazamento, um uso depois da devolução, um certo e uma devolução com o endereço errado.</p>
+</div></details>
+<h4 id="exercicios-21-emendar-dois-vetores">21. Emendar dois vetores</h4>
+<p><strong>Enunciado.</strong> Um vetor tem as vendas da manhã, e outro, as da tarde. Devolva um vetor novo com todas, as da manhã primeiro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 21</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Os tamanhos podem ser diferentes. A função recebe os dois, porque um ponteiro não diz quantos valores há no bloco.</li>
+<li>Reserve <code>n + m</code> posições com <code>new</code>. Um vetor local sumiria no fim da função.</li>
+<li>Copie a manhã nas posições de 0 a n − 1.</li>
+<li>Copie a tarde a partir da posição <strong>n</strong>: o valor <code>j</code> da tarde vai para a posição <code>n + j</code>.</li>
+<li>Devolva o ponteiro. Quem chama faz o <code>delete[]</code>.</li>
+</ol>
+<p><strong>Exemplo.</strong> {10, 20, 30} e {5, 15} dão 10, 20, 30, 5, 15. O último vai para a posição 3 + 1 = 4, a última do bloco.</p>
+<p><strong>Se um dos dois estiver vazio,</strong> o resultado é uma cópia do outro. Com os dois vazios, a função devolve <code>nullptr</code>.</p>
+<p><strong>Resposta:</strong> função <code>emendar</code>.</p>
+</div></details>
+<h4 id="exercicios-22-guardar-um-texto-que-vai-mudar">22. Guardar um texto que vai mudar</h4>
+<p><strong>Enunciado.</strong> Um programa lê nomes sempre no mesmo vetor de letras. Guardar o endereço desse vetor não basta: no próximo nome, o texto muda. Crie uma função que devolva uma cópia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 22</span></summary><div>
+<p><strong>Resolução.</strong> O texto termina com um zero, que também ocupa um lugar. Para &quot;bolo&quot;, são 4 letras e <strong>5</strong> posições.</p>
+<ol>
+<li>Conte as letras até o zero.</li>
+<li>Reserve uma posição a mais que isso.</li>
+<li>Copie as letras <strong>e o zero</strong>.</li>
+</ol>
+<p><strong>O erro comum</strong> é reservar só o número de letras. A cópia do zero cai fora do bloco. O programa pode parecer certo e falhar bem depois.</p>
+<p><strong>Quem devolve?</strong> Quem chamou, com <code>delete[]</code>. Em código de todo dia, <code>std::string</code> cuida de tudo isso.</p>
+<p><strong>Resposta:</strong> função <code>copiaTexto</code>.</p>
+</div></details>
+<h4 id="exercicios-23-turmas-de-tamanhos-diferentes">23. Turmas de tamanhos diferentes</h4>
+<p><strong>Enunciado.</strong> Uma escola guarda as faltas de cada aluno. As turmas têm 3, 1 e 4 alunos. Reserve a tabela sem desperdiçar lugar, com tudo em zero, de um jeito que <code>faltas[t][a]</code> funcione.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 23</span></summary><div>
+<p><strong>Resolução.</strong> Uma tabela de 3 × 4 teria 12 lugares, e só 8 seriam usados. Em vez disso:</p>
+<ol>
+<li>reserve <strong>um bloco</strong> com a soma dos tamanhos, 3 + 1 + 4 = 8;</li>
+<li>reserve um vetor de ponteiros, um por turma;</li>
+<li>cada ponteiro começa onde a turma anterior termina: posições 0, 3 e 4 do bloco.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: 23. Turmas de tamanhos diferentes: Turma, Começa em, Alunos" tabindex="0"><table>
+<thead><tr><th scope="col">Turma</th><th scope="col">Começa em</th><th scope="col">Alunos</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>1</td><td>3</td><td>1</td></tr>
+<tr><td>2</td><td>4</td><td>4</td></tr>
+</tbody></table></div>
+<p><strong>Se o segundo pedido falhar,</strong> devolva o bloco antes de sair. Senão, ele vaza.</p>
+<p><strong>O que a tabela não sabe:</strong> quantos alunos cada turma tem. Guarde os tamanhos à parte.</p>
+<p><strong>Resposta:</strong> função <code>reservaTurmas</code>. Ela reserva um ponteiro a mais, e o próximo exercício mostra para quê.</p>
+</div></details>
+<h4 id="exercicios-24-trocar-duas-turmas-de-lugar">24. Trocar duas turmas de lugar</h4>
+<p><strong>Enunciado.</strong> Na tabela do exercício 23, troque as turmas 0 e 2 sem copiar as faltas. Depois, devolva a memória. O que pode dar errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 24</span></summary><div>
+<p><strong>Resolução.</strong> Basta trocar os dois ponteiros. São três atribuições, qualquer que seja o tamanho das turmas. Os valores não saem do lugar.</p>
+<p><strong>A armadilha.</strong> Antes da troca, <code>faltas[0]</code> era o começo do bloco, e <code>delete[] faltas[0]</code> funcionaria. Depois dela, <code>faltas[0]</code> aponta para a posição 4, no <strong>meio</strong> do bloco. Devolver por ele é um erro, como no item (d) do exercício 20.</p>
+<p><strong>A saída.</strong> Guarde o começo do bloco num lugar que a troca não alcança. É o ponteiro a mais: com 3 turmas, <code>faltas[3]</code> guarda esse endereço.</p>
+<p><strong>A ordem da devolução:</strong> primeiro o bloco, por <code>faltas[3]</code>, e depois o vetor de ponteiros. Na ordem contrária, o endereço do bloco se perderia.</p>
+<p><strong>Não esqueça</strong> de trocar também os tamanhos, guardados à parte.</p>
+<p><strong>Resposta:</strong> funções <code>trocaTurmas</code> e <code>liberaTurmas</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-seguranca-de-navegadores">1. Segurança de navegadores</h3>
+<p>Os erros deste capítulo não são só de iniciante. O projeto Chromium, base do Chrome, analisou 912 falhas de segurança graves ou críticas da versão estável, desde 2015. Cerca de <strong>70%</strong> eram problemas de memória, e metade desses era <strong>uso depois do <code>delete</code></strong>, o ponteiro solto da <a href="/laboratorio/ponteiros">demonstração</a>.</p>
+<p>O motivo é o que torna o erro difícil de achar: o programa parece funcionar. Quem ataca procura fazer o bloco devolvido ser ocupado por dados escolhidos por ele.</p>
+<p><strong>Fonte:</strong> <a href="https://www.chromium.org/Home/chromium-security/memory-safety/" target="_blank" rel="noopener noreferrer">Chromium, Memory safety<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-as-listas-do-python">2. As listas do Python</h3>
+<p>Uma lista do Python parece crescer sem limite, sem nenhum <code>new</code>. Por baixo, no interpretador CPython, ela é um <strong>vetor contínuo de referências</strong>, com o endereço do vetor e o tamanho guardados à parte. É o vetor dinâmico deste capítulo.</p>
+<p>Dois detalhes da documentação ligam os pontos:</p>
+<ul>
+<li>o custo de <code>lista[i]</code> não depende do tamanho da lista. É a conta do endereço: começo mais i passos;</li>
+<li>quando falta espaço, a lista reserva <strong>mais do que precisa</strong>. Assim, as próximas inclusões não pedem memória de novo.</li>
+</ul>
+<p>É a mesma ideia da folga da matriz esparsa, no <a href="/disciplinas/estrutura-de-dados-1/matriz-esparsa">capítulo 5</a>, mas com um limite que cresce.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/faq/design.html" target="_blank" rel="noopener noreferrer">Python, perguntas sobre o projeto da linguagem<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-ferramentas-que-acham-o-erro">3. Ferramentas que acham o erro</h3>
+<p>A <a href="/laboratorio/ponteiros">demonstração</a> avisa quando uma linha sai do bloco. Para programas de verdade, existe o <strong>AddressSanitizer</strong>. Basta compilar com <code>-fsanitize=address</code>, e o programa passa a acusar:</p>
+<ul>
+<li>acesso fora do bloco;</li>
+<li>uso depois do <code>delete</code>;</li>
+<li><code>delete</code> repetido ou inválido;</li>
+<li>vazamentos, recurso que a documentação do Clang ainda marca como experimental.</li>
+</ul>
+<p>O programa fica cerca de duas vezes mais lento, segundo a documentação. Por isso, a ferramenta serve para testes, e não para a versão entregue. É com ela que vale rodar os testes deste capítulo.</p>
+<p><strong>Fonte:</strong> <a href="https://clang.llvm.org/docs/AddressSanitizer.html" target="_blank" rel="noopener noreferrer">Clang, AddressSanitizer<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Estrutura de Dados I (DCC013) do curso de Ciência da Computação do Bacharelado da UFJF em 2013. Os títulos seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/estrutura-de-dados-1/recursividade"><span>Anterior:</span> Recursividade</a>
+          <a class="passar__depois" href="/disciplinas/estrutura-de-dados-1/tipos-abstratos-de-dados"><span>Próximo:</span> Tipos abstratos de dados</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

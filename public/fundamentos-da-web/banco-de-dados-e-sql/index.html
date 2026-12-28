@@ -219,9 +219,9 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Criar: Regra, Garante" tabindex="0"><table>
 <thead><tr><th scope="col">Regra</th><th scope="col">Garante</th></tr></thead>
 <tbody>
-<tr><td><code>NOT NULL</code></td><td>sempre tem valor</td></tr>
+<tr><td><code><span class="guia-inteiro">NOT NULL</span></code></td><td>sempre tem valor</td></tr>
 <tr><td><code>UNIQUE</code></td><td>não repete</td></tr>
-<tr><td><code>DEFAULT 0</code></td><td>valor de quem não disse</td></tr>
+<tr><td><code><span class="guia-inteiro">DEFAULT 0</span></code></td><td>valor de quem não disse</td></tr>
 <tr><td><code>CHECK (nota &gt;= 0)</code></td><td>uma condição</td></tr>
 <tr><td><code>PRIMARY KEY</code></td><td>identifica a linha</td></tr>
 <tr><td><code>FOREIGN KEY</code></td><td>aponta para algo que existe</td></tr>
@@ -275,9 +275,9 @@ JOIN emprestimos AS e ON e.leitor_id = p.id;</code></pre></div>
 <thead><tr><th scope="col">Tipo</th><th scope="col">Traz</th></tr></thead>
 <tbody>
 <tr><td><code>JOIN</code> ou <code>INNER JOIN</code></td><td>só os pares</td></tr>
-<tr><td><code>LEFT JOIN</code></td><td>todos da esquerda</td></tr>
+<tr><td><code><span class="guia-inteiro">LEFT JOIN</span></code></td><td>todos da esquerda</td></tr>
 <tr><td><code>RIGHT JOIN</code></td><td>todos da direita</td></tr>
-<tr><td><code>FULL JOIN</code></td><td>todos dos dois lados</td></tr>
+<tr><td><code><span class="guia-inteiro">FULL JOIN</span></code></td><td>todos dos dois lados</td></tr>
 </tbody></table></div>
 <p>Quem fica sem par vem com <code>NULL</code>. Esquecer a condição liga cada linha com todas as outras.</p>
 <p>A forma antiga, <code>FROM a, b WHERE a.id = b.a_id</code>, dá o mesmo que <code>JOIN</code>. Prefira <code>JOIN</code>: ele separa o que liga do que filtra.</p>
@@ -334,9 +334,9 @@ banco.prepare(&quot;SELECT * FROM contas WHERE nome = ?&quot;).all(nome);     //
 <thead><tr><th scope="col">Assunto</th><th scope="col">SQLite</th><th scope="col">MySQL</th></tr></thead>
 <tbody>
 <tr><td>numerar sozinho</td><td><code>INTEGER PRIMARY KEY</code></td><td><code>AUTO_INCREMENT</code></td></tr>
-<tr><td><code>7 / 2</code></td><td>3</td><td>3,5</td></tr>
-<tr><td><code>'a' = 'A'</code></td><td>falso</td><td>verdadeiro, na configuração comum</td></tr>
-<tr><td><code>FULL JOIN</code></td><td>sim, nas versões novas</td><td>não: junte um <code>LEFT JOIN</code> e um <code>RIGHT JOIN</code> com <code>UNION ALL</code>, e no segundo fique só com as linhas sem par, como no <a href="#exercicios-11-full-join-sem-full-join">exercício 11</a></td></tr>
+<tr><td><code><span class="guia-inteiro">7 / 2</span></code></td><td>3</td><td>3,5</td></tr>
+<tr><td><code><span class="guia-inteiro">'a' = 'A'</span></code></td><td>falso</td><td>verdadeiro, na configuração comum</td></tr>
+<tr><td><code><span class="guia-inteiro">FULL JOIN</span></code></td><td>sim, nas versões novas</td><td>não: junte um <code><span class="guia-inteiro">LEFT JOIN</span></code> e um <code>RIGHT JOIN</code> com <code><span class="guia-inteiro">UNION ALL</span></code>, e no segundo fique só com as linhas sem par, como no <a href="#exercicios-11-full-join-sem-full-join">exercício 11</a></td></tr>
 <tr><td>onde fica</td><td>num arquivo, dentro do programa</td><td>num servidor</td></tr>
 <tr><td>conferir chave estrangeira</td><td>precisa ligar; o módulo do Node já liga</td><td>sim</td></tr>
 </tbody></table></div>
@@ -427,7 +427,7 @@ ORDER BY mes;</code></pre></div>
 <tr><td>Injeção</td><td>OWASP, <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">SQL Injection Prevention<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Tamanhos no MySQL</td><td><a href="https://dev.mysql.com/doc/refman/8.0/en/storage-requirements.html" target="_blank" rel="noopener noreferrer">Storage Requirements<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html" target="_blank" rel="noopener noreferrer">DECIMAL<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Senha no MySQL</td><td><a href="https://dev.mysql.com/doc/refman/8.4/en/native-pluggable-authentication.html" target="_blank" rel="noopener noreferrer">Native Pluggable Authentication<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
-<tr><td><code>FULL JOIN</code> no MySQL</td><td><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html" target="_blank" rel="noopener noreferrer">JOIN Clause<span class="sr-only"> (abre em nova aba)</span></a>: a lista de junções não tem <code>FULL</code></td></tr>
+<tr><td><code><span class="guia-inteiro">FULL JOIN</span></code> no MySQL</td><td><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html" target="_blank" rel="noopener noreferrer">JOIN Clause<span class="sr-only"> (abre em nova aba)</span></a>: a lista de junções não tem <code>FULL</code></td></tr>
 <tr><td>MongoDB</td><td><a href="https://www.mongodb.com/docs/manual/replication/" target="_blank" rel="noopener noreferrer">Replication<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Grafos</td><td>Neo4j, <a href="https://neo4j.com/docs/getting-started/graph-database/" target="_blank" rel="noopener noreferrer">What is a graph database<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
 <tr><td>Chave e valor</td><td>Redis, <a href="https://redis.io/docs/latest/develop/data-types/" target="_blank" rel="noopener noreferrer">Data types<span class="sr-only"> (abre em nova aba)</span></a></td></tr>

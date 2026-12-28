@@ -1,0 +1,324 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Receber um formulário | Desenvolvimento Web (ADS) | learnTECH</title>
+    <meta name="description" content="GET e POST, conferir no servidor e devolver o que foi digitado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-web-ads/receber-um-formulario" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Receber um formulário | Desenvolvimento Web (ADS) | learnTECH" />
+    <meta property="og:description" content="GET e POST, conferir no servidor e devolver o que foi digitado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-web-ads/receber-um-formulario" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-web-ads">Desenvolvimento Web (ADS)</a></li>
+            <li><span aria-current="page">Receber um formulário</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento Web (ADS): capítulo 6 de 9</p>
+        <h1>Receber um formulário</h1>
+        <p class="faixa__resumo">GET e POST, conferir no servidor e devolver o que foi digitado.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/receber-um-formulario">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-get-pergunta-post-muda">A ideia central: GET pergunta, POST muda</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-aviso-novo">Exemplo completo: o aviso novo</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-material">Cuidado com o material</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pedir-e-mudar">Pedir e mudar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-get-ou-post">1. GET ou POST?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-campo-que-nao-chega">2. O campo que não chega</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-caixa-vazia">3. A caixa vazia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-conferir">Conferir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-de-um-a-dez">4. De um a dez</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-bairro-da-lista">5. O bairro da lista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-mensagem-boa">6. A mensagem boa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-pode-dar-errado">O que pode dar errado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-ja-foi-enviado">7. Já foi enviado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-formulario-do-vizinho">8. O formulário do vizinho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-pedir-o-endereco">9. Pedir o endereço?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-formulario-sem-method">1. O formulário sem method</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-obrigado-e-va-para-la">2. Obrigado, e vá para lá</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-inscricao-do-curso">3. A inscrição do curso</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<blockquote><p><strong>O que foi testado.</strong> O PHP deste capítulo <strong>não foi executado por nós</strong>. Ele foi escrito para o PHP 8.1 ou mais novo, com o <a href="https://www.php.net/manual/pt_BR/" target="_blank" rel="noopener noreferrer">manual oficial<span class="sr-only"> (abre em nova aba)</span></a> como fonte.</p></blockquote>
+<p>Alguém achou umas chaves e quer avisar. O formulário sai do navegador, onde <strong>a pessoa manda</strong>, e chega ao servidor, onde <strong>você</strong> manda.</p>
+<h3 id="a-ideia-central-get-pergunta-post-muda">A ideia central: GET pergunta, POST muda</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: GET pergunta, POST muda: GET, POST" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">GET</th><th scope="col">POST</th></tr></thead>
+<tbody>
+<tr><th scope="row">Serve para</th><td>procurar, abrir</td><td>gravar, apagar</td></tr>
+<tr><th scope="row">Os dados vão</th><td>no endereço</td><td>no corpo do pedido</td></tr>
+<tr><th scope="row">Dá para mandar o link</th><td>sim</td><td>não</td></tr>
+<tr><th scope="row">Recarregar</th><td>repete a pergunta, sem dano</td><td>pode gravar de novo</td></tr>
+<tr><th scope="row">No PHP</th><td><code>$_GET</code></td><td><code>$_POST</code></td></tr>
+</tbody></table></div>
+<p>Por que apagar nunca pode ser um link está em <a href="/disciplinas/linguagem-de-programacao/o-link-que-apaga">O link que apaga</a>.</p>
+<p>O POST <strong>não esconde</strong> nada: quem abre a aba Rede lê tudo. O que protege no caminho é o HTTPS.</p>
+<h3 id="exemplo-completo-o-aviso-novo">Exemplo completo: o aviso novo</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;form action=&quot;novo.php&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;nome&quot;&gt;O que você achou?&lt;/label&gt;
+  &lt;input id=&quot;nome&quot; name=&quot;nome&quot; required maxlength=&quot;80&quot;&gt;
+  &lt;label for=&quot;lugar&quot;&gt;Onde achou?&lt;/label&gt;
+  &lt;input id=&quot;lugar&quot; name=&quot;lugar&quot; required maxlength=&quot;80&quot;&gt;
+  &lt;label for=&quot;dia&quot;&gt;Em que dia?&lt;/label&gt;
+  &lt;input id=&quot;dia&quot; name=&quot;dia&quot; type=&quot;date&quot; required&gt;
+  &lt;button&gt;Avisar&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p>O <code>name</code> é a chave do outro lado. O <code>required</code> ajuda quem preenche, mas qualquer programa pode mandar o pedido sem passar pelo formulário. O servidor confere <strong>de novo</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;?php
+declare(strict_types=1);
+
+function campo(array $dados, string $nome): string
+{
+    $valor = $dados[$nome] ?? '';
+    if (!is_string($valor) || !mb_check_encoding($valor, 'UTF-8') || str_contains($valor, &quot;\0&quot;)) {
+        return '';
+    }
+    return trim($valor);
+}
+
+function conferir(string $nome, string $lugar, string $dia): array
+{
+    $erros = [];
+    if ($nome === '') {
+        $erros['nome'] = 'Escreva o que você achou.';
+    } elseif (mb_strlen($nome) &gt; 80) {
+        $erros['nome'] = 'Use um nome mais curto.';
+    }
+    if ($lugar === '' || mb_strlen($lugar) &gt; 80) {
+        $erros['lugar'] = 'Diga onde achou, em até 80 letras.';
+    }
+    $data = DateTimeImmutable::createFromFormat('!Y-m-d', $dia);
+    if ($data === false || $data-&gt;format('Y-m-d') !== $dia) {
+        $erros['dia'] = 'Escolha o dia no calendário.';
+    } elseif ($data &gt; new DateTimeImmutable('today')) {
+        $erros['dia'] = 'Esse dia ainda não chegou.';
+    }
+    return $erros;
+}
+
+$nome = campo($_POST, 'nome');
+$lugar = campo($_POST, 'lugar');
+$dia = campo($_POST, 'dia');
+$erros = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $erros = conferir($nome, $lugar, $dia);
+    if ($erros === []) {
+        // gravar: é o próximo capítulo
+        header('Location: index.php?aviso=gravado', true, 303);
+        exit;
+    }
+    http_response_code(422);
+}</code></pre></div>
+<p>Repare em seis escolhas:</p>
+<ul>
+<li><strong><code>campo</code></strong> aceita só texto bem formado. Um pedido com <code>nome[]=x</code> manda uma lista, e o <code>trim</code> quebraria. E uma letra mal codificada, gravada, derrubaria depois a busca em JSON de todo mundo.</li>
+<li><strong>A data é lida e escrita de volta.</strong> &quot;2026-02-31&quot; vira 3 de março, a comparação falha, e o erro aparece.</li>
+<li><strong><code>mb_strlen</code> conta letras.</strong> O <code>strlen</code> conta bytes, e &quot;Praça&quot; daria 6. Ele e o <code>mb_check_encoding</code> vêm da extensão <code>mbstring</code>, que precisa estar ligada no servidor.</li>
+<li><strong>Os erros se juntam.</strong> O script do curso para no primeiro, e a pessoa conserta um campo por vez.</li>
+<li><strong>303 depois de gravar.</strong> O navegador vai para o mural, e recarregar não grava de novo.</li>
+<li><strong><code>exit</code> depois do <code>header</code>.</strong> Sem ele, o resto do arquivo continua a rodar.</li>
+</ul>
+<p>Se houver erro, a página volta com o que a pessoa digitou e a mensagem ao lado:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>&lt;input id=&quot;nome&quot; name=&quot;nome&quot; value=&quot;&lt;?= e($nome) ?&gt;&quot; aria-describedby=&quot;erro-nome&quot;&gt;
+&lt;p id=&quot;erro-nome&quot;&gt;&lt;?= e($erros['nome'] ?? '') ?&gt;&lt;/p&gt;</code></pre></div>
+<p>O <code>e</code> é o do <a href="/disciplinas/desenvolvimento-web-ads/a-pagina-montada-no-servidor">capítulo 5</a>. Ele vale também dentro do <code>value</code>: umas aspas digitadas fechariam o atributo.</p>
+<h3 id="cuidado-com-o-material">Cuidado com o material</h3>
+<p>O texto da disciplina diz que o <code>method</code>, quando falta, vale POST. É o contrário: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form" target="_blank" rel="noopener noreferrer">o padrão é GET<span class="sr-only"> (abre em nova aba)</span></a>. Um formulário de senha sem <code>method</code> mandaria a senha <strong>no endereço</strong>, e ela ficaria no histórico. Escreva sempre.</p>
+<p>O teste de e-mail do material procura o <code>@</code> com <code>stripos</code> e nega o resultado com <code>!</code>. A posição 0 também conta como falsa, e um texto como <code>a@.</code> passa. Use o teste pronto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>$email = filter_var(campo($_POST, 'email'), FILTER_VALIDATE_EMAIL);</code></pre></div>
+<p>Ele devolve <code>false</code> quando o formato não serve. Saber se o endereço <strong>existe</strong>, só mandando uma mensagem.</p>
+<p>O material também apresenta o <code>$_REQUEST</code>, que mistura GET, POST e, conforme a configuração, cookies. Evite: não se sabe de onde o valor veio.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Decida: pergunta (GET) ou muda (POST)?</li>
+<li>Escreva o <code>method</code>, e um <code>name</code> em cada campo.</li>
+<li>No servidor, leia só os campos que você espera.</li>
+<li>Confira tipo, tamanho e sentido, e junte os erros.</li>
+<li>Com erro: 422, a mensagem e o que foi digitado.</li>
+<li>Sem erro: grave e mande para outra página, com 303.</li>
+<li>Mande um pedido torto, sem o formulário, e veja se o servidor aguenta.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Conferi se todo formulário meu tem <code>method</code>, e se todo campo tem <code>name</code>.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>No navegador, a pessoa manda. No servidor, manda você: confira de novo. O PHP desta página não foi executado por nós.</p>
+<h3 id="exercicios-pedir-e-mudar">Pedir e mudar</h3>
+<h4 id="exercicios-1-get-ou-post">1. GET ou POST?</h4>
+<p><strong>Enunciado.</strong> Escolha entre GET e POST: (a) fazer uma busca; (b) entrar com senha; (c) apagar um aviso; (d) ir à próxima página.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> GET pergunta, e POST muda ou manda algo reservado.</p>
+<p><strong>Resposta:</strong> <strong>(a) GET; (b) POST; (c) POST; (d) GET</strong>. Apagar por link é perigoso: um robô que segue links apagaria tudo.</p>
+</div></details>
+<h4 id="exercicios-2-o-campo-que-nao-chega">2. O campo que não chega</h4>
+<p><strong>Enunciado.</strong> O campo tem <code>id=&quot;email&quot;</code>, e o servidor não recebe o valor. O que falta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O <code>id</code> serve à página: rótulo, CSS e JavaScript.</p>
+<p><strong>Resposta:</strong> <strong>falta o <code>name</code></strong>: é ele que vai no envio.</p>
+</div></details>
+<h4 id="exercicios-3-a-caixa-vazia">3. A caixa vazia</h4>
+<p><strong>Enunciado.</strong> A caixa “aceito” não foi marcada. O que chega em <code>$_POST['aceito']</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O navegador não envia caixa desmarcada.</p>
+<p><strong>Resposta:</strong> <strong>nada: a chave nem existe</strong>. Teste com <code>isset($_POST['aceito'])</code>.</p>
+</div></details>
+<h3 id="exercicios-conferir">Conferir</h3>
+<h4 id="exercicios-4-de-um-a-dez">4. De um a dez</h4>
+<p><strong>Enunciado.</strong> A quantidade precisa ser de 1 a 10. O <code>filter_var</code> com <code>FILTER_VALIDATE_INT</code> devolve o número ou <code>false</code>. Por que comparar com <code>=== false</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Numa faixa que aceite o 0, ele também parece falso no <code>if</code>.</p>
+<p><strong>Resposta:</strong> <strong>para não confundir o número 0 com erro</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-o-bairro-da-lista">5. O bairro da lista</h4>
+<p><strong>Enunciado.</strong> O bairro vem de um <code>&lt;select&gt;</code>, com opções prontas. Precisa conferir no servidor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O pedido pode ser montado sem o formulário, com um bairro que não está na lista.</p>
+<p><strong>Resposta:</strong> <strong>precisa</strong>: veja se ele está na sua lista, com <code>in_array($bairro, $bairros, true)</code>.</p>
+</div></details>
+<h4 id="exercicios-6-a-mensagem-boa">6. A mensagem boa</h4>
+<p><strong>Enunciado.</strong> O formulário de achados pede o dia, e a pessoa deixou em branco. Escreva a mensagem.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> “Campo obrigatório” não diz qual nem como resolver.</p>
+<p><strong>Resposta:</strong> <strong>por exemplo: “Escolha o dia em que você achou.”</strong></p>
+</div></details>
+<h3 id="exercicios-o-que-pode-dar-errado">O que pode dar errado</h3>
+<h4 id="exercicios-7-ja-foi-enviado">7. Já foi enviado</h4>
+<p><strong>Enunciado.</strong> O PHP reclama: “headers already sent”. O que aconteceu?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O número da resposta e o <code>Location</code> vão antes do conteúdo. Algo saiu antes deles, às vezes uma linha em branco.</p>
+<p><strong>Resposta:</strong> <strong>a página já tinha começado a sair</strong>. Decida tudo no alto do arquivo e só depois mostre.</p>
+</div></details>
+<h4 id="exercicios-8-o-formulario-do-vizinho">8. O formulário do vizinho</h4>
+<p><strong>Enunciado.</strong> A pessoa entrou no seu site. Outro site pode mandar um formulário para o seu, em nome dela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O navegador dela pode levar o crachá junto. O ataque se chama CSRF.</p>
+<p><strong>Resposta:</strong> <strong>pode tentar</strong>. A defesa é um código secreto, sorteado por sessão, num campo escondido, e conferido no servidor.</p>
+</div></details>
+<h4 id="exercicios-9-pedir-o-endereco">9. Pedir o endereço?</h4>
+<p><strong>Enunciado.</strong> O mural deve pedir o endereço da casa de quem achou o objeto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Para devolver, basta combinar a retirada, num lugar público.</p>
+<p><strong>Resposta:</strong> <strong>não deve</strong>. Dado que não se pede não vaza.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-formulario-sem-method">1. O formulário sem method</h3>
+<p>O MDN diz que, quando o <code>method</code> falta, vale GET: os dados vão no endereço. Num formulário de entrada, a senha ficaria no histórico do navegador.</p>
+<p><strong>O que fazer:</strong> procure <code>&lt;form</code> no projeto. Todo formulário que muda algo ou leva senha precisa de <code>method=&quot;post&quot;</code>.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form" target="_blank" rel="noopener noreferrer">MDN, o elemento form<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-obrigado-e-va-para-la">2. Obrigado, e vá para lá</h3>
+<p>A resposta 303 manda o navegador buscar outro endereço, sempre com GET. O exemplo do MDN é de um formulário de inscrição: depois do POST, a pessoa vai para uma página de confirmação.</p>
+<p><strong>O que fazer:</strong> depois de gravar, responda 303 para uma página de leitura. Recarregue: nada pode ser gravado de novo.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/303" target="_blank" rel="noopener noreferrer">MDN, 303 See Other<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-inscricao-do-curso">3. A inscrição do curso</h3>
+<p><strong>Exemplo nosso:</strong> o formulário do curso tem doze campos e mostra um erro por vez. Quem errou quatro manda a página cinco vezes, e muita gente desiste na terceira.</p>
+<p><strong>O que fazer:</strong> confira tudo, junte os erros e devolva a página com o que a pessoa digitou e as mensagens ao lado dos campos.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Desenvolvimento Web em HTML5, CSS, JavaScript e PHP do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/desenvolvimento-web-ads/a-pagina-montada-no-servidor"><span>Anterior:</span> A página montada no servidor</a>
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-web-ads/php-e-o-banco"><span>Próximo:</span> PHP e o banco</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

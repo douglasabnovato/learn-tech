@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perguntar a poucos | Análise de Dados | learnTECH</title>
+    <meta name="description" content="Amostra, sorteio e viés: por que cem pessoas sorteadas valem mais que mil da página." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/perguntar-a-poucos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Perguntar a poucos | Análise de Dados | learnTECH" />
+    <meta property="og:description" content="Amostra, sorteio e viés: por que cem pessoas sorteadas valem mais que mil da página." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/analise-de-dados/perguntar-a-poucos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/analise-de-dados">Análise de Dados</a></li>
+            <li><span aria-current="page">Perguntar a poucos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Análise de Dados: capítulo 5 de 9</p>
+        <h1>Perguntar a poucos</h1>
+        <p class="faixa__resumo">Amostra, sorteio e viés: por que cem pessoas sorteadas valem mais que mil da página.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/perguntar-a-poucos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quem-entra-importa-mais-que-quantos">A ideia central: quem entra importa mais que quantos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-pesquisa-grande-e-a-pequena">Exemplo completo: a pesquisa grande e a pequena</a></li>
+                  <li class="guia-sumario__n3"><a href="#dez-milhoes-de-cartas">Dez milhões de cartas</a></li>
+                  <li class="guia-sumario__n3"><a href="#outros-jeitos-de-a-amostra-mentir">Outros jeitos de a amostra mentir</a></li>
+                  <li class="guia-sumario__n3"><a href="#como-sortear-de-verdade">Como sortear de verdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-pesquisa-pequena-e-honesta">Passo a passo: uma pesquisa pequena e honesta</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-ficou-de-fora">Quem ficou de fora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-ele-queria-e-quem-ele-alcancou">1. Quem ele queria e quem ele alcançou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-as-vinte-primeiras-do-balcao">2. As vinte primeiras do balcão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-por-que-voce-compra-aqui">3. Por que você compra aqui</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-setenta-por-cento-caladas">4. Setenta por cento caladas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-tamanho-da-amostra">O tamanho da amostra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-de-100-para-1-600">5. De 100 para 1.600</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-mil-na-pagina-ou-cem-sorteadas">6. Mil na página ou cem sorteadas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-tres-escolas-em-trinta">7. Três escolas em trinta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-pergunta-e-a-conta">A pergunta e a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-pergunta-que-ja-responde">8. Uma pergunta que já responde</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-outra-semente">9. Outra semente</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-os-avioes-que-voltaram">1. Os aviões que voltaram</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-sistema-aprovado-pela-equipe">2. O sistema aprovado pela equipe</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-programa-que-so-conhece-uma-cidade">3. O programa que só conhece uma cidade</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Fiz uma pesquisa&quot;, contou o Caio. &quot;Oito em cada dez clientes querem comprar pela internet.&quot; Ele perguntou na página da loja, na internet. A Dona Nair perguntou às vinte primeiras pessoas do balcão. Quatro queriam. As duas pesquisas erraram, e a menor errou menos.</p>
+<p><strong>Para quem é.</strong> Quem vai fazer uma pesquisa, ou decidir com base numa.</p>
+<h3 id="a-ideia-central-quem-entra-importa-mais-que-quantos">A ideia central: quem entra importa mais que quantos</h3>
+<p>Queremos saber algo de <strong>todos</strong> os clientes, a <strong>população</strong>. Perguntamos a alguns, a <strong>amostra</strong>. Há dois erros, muito diferentes:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quem entra importa mais que quantos: Erro, De onde vem, Mais respostas resolvem?" tabindex="0"><table>
+<thead><tr><th scope="col">Erro</th><th scope="col">De onde vem</th><th scope="col">Mais respostas resolvem?</th></tr></thead>
+<tbody>
+<tr><td><strong>acaso</strong></td><td>calhou de vir esta gente, e não aquela</td><td>sim</td></tr>
+<tr><td><strong>viés</strong></td><td>o jeito de escolher favorece um tipo de gente</td><td><strong>não</strong>: só dá mais certeza do número errado</td></tr>
+</tbody></table></div>
+<p>A cura do viés <strong>de escolha</strong> é o <strong>sorteio</strong>: cada pessoa da população tem uma chance conhecida, e maior que zero, de entrar. Ele não conserta lista incompleta, recusa nem pergunta torta. E não é &quot;perguntar a quem aparecer&quot;.</p>
+<h3 id="exemplo-completo-a-pesquisa-grande-e-a-pequena">Exemplo completo: a pesquisa grande e a pequena</h3>
+<p>Cinco mil clientes inventados, de uma loja bem maior que a da Dona Nair. Sabemos a resposta certa, porque nós os criamos:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function sorteador(semente) {                // sempre a mesma sequência, para você conferir
+  return () =&gt; {
+    semente = (semente + 0x6D2B79F5) | 0;
+    let t = Math.imul(semente ^ (semente &gt;&gt;&gt; 15), 1 | semente);
+    t = (t + Math.imul(t ^ (t &gt;&gt;&gt; 7), 61 | t)) ^ t;
+    return ((t ^ (t &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;
+  };
+}
+const acaso = sorteador(2025);
+const clientes = Array.from({ length: 5000 }, () =&gt; {
+  const segueNaInternet = acaso() &lt; 0.25;
+  return { segueNaInternet, querOnline: acaso() &lt; (segueNaInternet ? 0.8 : 0.2) };
+});
+const pct = (n) =&gt; `${(100 * n).toFixed(1)}%`;
+const parte = (l) =&gt; l.filter((c) =&gt; c.querOnline).length / l.length;
+function sortear(lista, n) {
+  const copia = [...lista];
+  for (let i = 0; i &lt; n; i++) { const j = i + Math.floor(acaso() * (copia.length - i)); [copia[i], copia[j]] = [copia[j], copia[i]]; }
+  return copia.slice(0, n);
+}
+const naPagina = clientes.filter((c) =&gt; c.segueNaInternet);
+console.log('todos os clientes    :', pct(parte(clientes)));
+console.log(`na página, ${naPagina.length} pessoas:`, pct(parte(naPagina)));
+console.log('sorteio de 100       :', pct(parte(sortear(clientes, 100))));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>todos os clientes    : 35.9%
+na página, 1319 pessoas: 80.8%
+sorteio de 100       : 33.0%</samp></pre>
+<p>Mais de mil respostas erraram feio. Cem, sorteadas, chegaram perto. Perguntar a mais gente na mesma página só repetiria o erro.</p>
+<p>Mas o sorteio de 100 teve sorte? Repita para ver:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (const n of [20, 100, 400]) {
+  const vezes = Array.from({ length: 1000 }, () =&gt; parte(sortear(clientes, n))).sort((a, b) =&gt; a - b);
+  console.log(`amostras de ${n}: 95% delas deram entre ${pct(vezes[25])} e ${pct(vezes[974])}`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>amostras de 20: 95% delas deram entre 15.0% e 55.0%
+amostras de 100: 95% delas deram entre 27.0% e 45.0%
+amostras de 400: 95% delas deram entre 31.3% e 40.5%</samp></pre>
+<p>Para cortar o erro do acaso pela <strong>metade</strong>, é preciso <strong>quadruplicar</strong> a amostra: de 100 para 400. É por isso que pesquisas param em alguns milhares.</p>
+<h3 id="dez-milhoes-de-cartas">Dez milhões de cartas</h3>
+<p>Em 1936, a revista americana <em>Literary Digest</em> mandou <a href="https://en.wikipedia.org/wiki/The_Literary_Digest" target="_blank" rel="noopener noreferrer">dez milhões de questionários<span class="sr-only"> (abre em nova aba)</span></a> e recebeu 2,38 milhões de volta. Anunciou a vitória de Landon. Roosevelt venceu com folga. A revista tinha escrito aos seus leitores e a listas de donos de carro e de telefone, gente com mais dinheiro que a média. E responder era voluntário: <a href="https://en.wikipedia.org/wiki/1936_United_States_presidential_election" target="_blank" rel="noopener noreferrer">estudos posteriores<span class="sr-only"> (abre em nova aba)</span></a> apontam que quem <strong>respondeu</strong> também era diferente de quem não respondeu. No mesmo ano, George Gallup acertou o vencedor com 50.000 pessoas, escolhidas por <strong>cotas</strong> (tantas de cada tipo), e não por sorteio.</p>
+<h3 id="outros-jeitos-de-a-amostra-mentir">Outros jeitos de a amostra mentir</h3>
+<ul>
+<li><strong>Só quem ficou.</strong> Pergunta-se aos clientes de hoje por que gostam da loja. Quem não gostou foi embora.</li>
+<li><strong>Só quem quer falar.</strong> Avaliações vêm de quem amou e de quem odiou.</li>
+<li><strong>A pergunta que empurra.</strong> &quot;Você não acha que a loja precisa de um site?&quot; leva ao sim.</li>
+<li><strong>A hora.</strong> Às dez da manhã, quem trabalha não está ali.</li>
+</ul>
+<h3 id="como-sortear-de-verdade">Como sortear de verdade</h3>
+<p>Precisa de uma lista. Sem lista de clientes, sorteie <strong>horas</strong>: marque ao acaso vinte horários na semana e pergunte à primeira pessoa que entrar depois de cada um. Isso sorteia <strong>visitas</strong>, e não clientes: quem vem sempre tem mais chance de cair. Pergunte quantas vezes a pessoa vem por mês, e diga esse limite. Anote também quem <strong>não</strong> quis responder. Se há públicos muito diferentes, sorteie dentro de cada um.</p>
+<h3 id="passo-a-passo-uma-pesquisa-pequena-e-honesta">Passo a passo: uma pesquisa pequena e honesta</h3>
+<ol>
+<li>Escreva quem é a população.</li>
+<li>Ache a lista, ou os horários.</li>
+<li>Sorteie. Não escolha.</li>
+<li>Escreva a pergunta e teste com três pessoas.</li>
+<li>Anote as recusas.</li>
+<li>Diga o tamanho, o jeito de escolher e a data, junto do resultado.</li>
+<li>Pergunte: quem não teve chance de entrar?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Ache uma pesquisa numa notícia. Procure quantas pessoas, como foram escolhidas e quando. Achou os três?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O Caio perguntou na página da loja quem compraria pela internet. Lá, 80,8% querem. Entre todos os 5.000 clientes, são 35,9%.</p>
+<h3 id="exercicios-quem-ficou-de-fora">Quem ficou de fora</h3>
+<h4 id="exercicios-1-quem-ele-queria-e-quem-ele-alcancou">1. Quem ele queria e quem ele alcançou</h4>
+<p><strong>Enunciado.</strong> O Caio queria saber dos clientes e perguntou na página. Qual é a população da pesquisa, e qual ele alcançou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> População é o grupo todo de que se quer falar. Quem responde só pode vir de onde a pergunta foi feita.</p>
+<p><strong>Resposta:</strong> queria <strong>todos os clientes</strong> e alcançou só <strong>quem segue a página</strong> da loja.</p>
+</div></details>
+<h4 id="exercicios-2-as-vinte-primeiras-do-balcao">2. As vinte primeiras do balcão</h4>
+<p><strong>Enunciado.</strong> As vinte primeiras pessoas do balcão servem como um sorteio dos clientes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Num sorteio, todos têm a mesma chance. Aqui, só entra quem chega cedo, e quem vem à tarde fica fora.</p>
+<p><strong>Resposta:</strong> <strong>não são um sorteio</strong>. Pode haver viés de horário. Nos números do capítulo, porém, o erro foi menor que o do Caio.</p>
+</div></details>
+<h4 id="exercicios-3-por-que-voce-compra-aqui">3. Por que você compra aqui</h4>
+<p><strong>Enunciado.</strong> Que viés há em perguntar &quot;por que você compra aqui?&quot; a quem está comprando?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Quem se aborreceu e foi embora não está na loja para responder. Só se ouve quem ficou.</p>
+<p><strong>Resposta:</strong> <strong>falta quem deixou de comprar</strong>, e essa pessoa talvez tenha a resposta mais útil.</p>
+</div></details>
+<h4 id="exercicios-4-setenta-por-cento-caladas">4. Setenta por cento caladas</h4>
+<p><strong>Enunciado.</strong> De 200 pessoas sorteadas, só 60 responderam. O que se deve dizer junto com o resultado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 60 ÷ 200 = 30% de resposta. As outras 140 podem pensar diferente, e o sorteio não conserta isso.</p>
+<p><strong>Resposta:</strong> que <strong>70% não responderam</strong>. Tente de novo com elas antes de aumentar o sorteio.</p>
+</div></details>
+<h3 id="exercicios-o-tamanho-da-amostra">O tamanho da amostra</h3>
+<h4 id="exercicios-5-de-100-para-1-600">5. De 100 para 1.600</h4>
+<p><strong>Enunciado.</strong> Uma amostra sorteada de 100 erra uns 9 pontos para cada lado. E uma de 1.600, numa população bem maior?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O erro cai com a raiz do tamanho. A amostra é 16 vezes maior, e a raiz de 16 é 4. Divida: 9 ÷ 4.</p>
+<p><strong>Resposta:</strong> erra <strong>pouco mais de 2 pontos</strong> para cada lado.</p>
+</div></details>
+<h4 id="exercicios-6-mil-na-pagina-ou-cem-sorteadas">6. Mil na página ou cem sorteadas</h4>
+<p><strong>Enunciado.</strong> O que é melhor para a papelaria: mil respostas na página ou cem pessoas sorteadas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Mais respostas diminuem o erro do acaso. O erro de escolha, de 44,9 pontos, não diminui com o tamanho.</p>
+<p><strong>Resposta:</strong> <strong>cem sorteadas</strong>. As mil dariam com muita certeza o número errado.</p>
+</div></details>
+<h4 id="exercicios-7-tres-escolas-em-trinta">7. Três escolas em trinta</h4>
+<p><strong>Enunciado.</strong> A loja tem 90% de clientes comuns e 10% de escolas. Num sorteio de 30, quantas escolas se esperam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 10% de 30 são 3. Com três respostas, não dá para falar das escolas.</p>
+<p><strong>Resposta:</strong> <strong>três escolas</strong>, e é pouco. Sorteie 30 de cada grupo e junte com os pesos certos.</p>
+</div></details>
+<h3 id="exercicios-a-pergunta-e-a-conta">A pergunta e a conta</h3>
+<h4 id="exercicios-8-uma-pergunta-que-ja-responde">8. Uma pergunta que já responde</h4>
+<p><strong>Enunciado.</strong> Conserte esta pergunta: &quot;Com que frequência você sofre com a falta de um site?&quot;</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ela já supõe que a pessoa sofre. Além disso, pede uma opinião vaga, e não algo que aconteceu.</p>
+<p><strong>Resposta:</strong> por exemplo: &quot;<strong>Nos últimos trinta dias</strong>, você quis comprar aqui e não pôde vir?&quot;</p>
+</div></details>
+<h4 id="exercicios-9-outra-semente">9. Outra semente</h4>
+<p><strong>Enunciado.</strong> A simulação do capítulo usa uma semente fixa para sortear. Se você mudar a semente para 7, os números mudam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A semente decide como são os clientes inventados e quais deles saem no sorteio. Outra semente, outra loja parecida, e um resultado um pouco diferente.</p>
+<p><strong>Resposta:</strong> mudam <strong>um pouco</strong>, e as conclusões não. Se elas mudassem, seriam obra do acaso.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 26/12/2026.</p>
+<h3 id="usos-praticos-1-os-avioes-que-voltaram">1. Os aviões que voltaram</h3>
+<p>Na Segunda Guerra, o estatístico Abraham Wald estudou os danos dos aviões que voltavam das missões. Só havia dados dos que sobreviveram. Dos derrubados, ninguém podia medir nada.</p>
+<p>O trabalho dele foi justamente tratar essa falta: estimar o quanto cada parte do avião era frágil, sabendo que a amostra só tinha quem escapou.</p>
+<p><strong>A pergunta para levar:</strong> quem não aparece nestes dados, e por que não aparece? Vale para clientes que saíram, alunos que desistiram e empresas que fecharam.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Survivorship_bias" target="_blank" rel="noopener noreferrer">Wikipedia, Survivorship bias<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-sistema-aprovado-pela-equipe">2. O sistema aprovado pela equipe</h3>
+<p><strong>Exemplo nosso:</strong> dez colegas testam a tela nova, e todos terminam a compra. No primeiro dia, os clientes ligam: não acham o botão de pagar. Os colegas sabiam onde ele ficava.</p>
+<p><strong>O que fazer:</strong> teste com gente de fora da equipe, mesmo que sejam poucas pessoas. Quem fez a tela não serve de amostra de quem vai usá-la.</p>
+<h3 id="usos-praticos-3-o-programa-que-so-conhece-uma-cidade">3. O programa que só conhece uma cidade</h3>
+<p><strong>Exemplo nosso:</strong> um programa aprende a reconhecer placas de rua com fotos de uma cidade só. Em outra, com placas de outra cor, ele erra muito. As fotos eram milhares, e isso não ajudou.</p>
+<p><strong>O que fazer:</strong> antes de juntar mais exemplos, liste de onde vieram os que você tem. Falta lugar, horário ou tipo de pessoa? Busque esses primeiro.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Análise de Dados do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/analise-de-dados/separar-antes-de-comparar"><span>Anterior:</span> Separar antes de comparar</a>
+          <a class="passar__depois" href="/disciplinas/analise-de-dados/quanto-pode-ser-sorte"><span>Próximo:</span> Quanto pode ser sorte</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

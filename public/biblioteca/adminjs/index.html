@@ -92,12 +92,12 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Ficha" tabindex="0"><table>
 <thead><tr><td></td><td></td></tr></thead>
 <tbody>
-<tr><td>O que faz</td><td>lista, busca, cria, edita e apaga registros, sem você desenhar as telas</td></tr>
-<tr><td>Licença</td><td>MIT: pode usar, mudar e vender, mantendo o aviso de autoria</td></tr>
-<tr><td>Versão vista</td><td>7.8.17, que pede Node 16 ou mais novo</td></tr>
-<tr><td>Site oficial</td><td><a href="https://docs.adminjs.co" target="_blank" rel="noopener noreferrer">docs.adminjs.co<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
-<tr><td>Bom para</td><td>equipe pequena, uso interno, dados simples</td></tr>
-<tr><td>Ruim para</td><td>a tela do cliente final, ou regras muito próprias</td></tr>
+<tr><th scope="row">O que faz</th><td>lista, busca, cria, edita e apaga registros, sem você desenhar as telas</td></tr>
+<tr><th scope="row">Licença</th><td>MIT: pode usar, mudar e vender, mantendo o aviso de autoria</td></tr>
+<tr><th scope="row">Versão vista</th><td>7.8.17, que pede Node 16 ou mais novo</td></tr>
+<tr><th scope="row">Site oficial</th><td><a href="https://docs.adminjs.co" target="_blank" rel="noopener noreferrer">docs.adminjs.co<span class="sr-only"> (abre em nova aba)</span></a></td></tr>
+<tr><th scope="row">Bom para</th><td>equipe pequena, uso interno, dados simples</td></tr>
+<tr><th scope="row">Ruim para</th><td>a tela do cliente final, ou regras muito próprias</td></tr>
 </tbody></table></div>
 <h2 id="a-ideia-central-o-painel-sai-do-desenho-dos-dados">A ideia central: o painel sai do desenho dos dados</h2>
 <p>Você já disse ao banco que um livro tem título, preço e estoque. Um painel comum repete isso em cada tela. O AdminJS lê o desenho e monta as telas.</p>
@@ -119,9 +119,9 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o painel de um sebo: livro: ver, livro: editar, livro: apagar, pessoa: ver, pessoa: editar" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">livro: ver</th><th scope="col">livro: editar</th><th scope="col">livro: apagar</th><th scope="col">pessoa: ver</th><th scope="col">pessoa: editar</th></tr></thead>
 <tbody>
-<tr><td>caixa</td><td>sim</td><td>não</td><td>não</td><td>não</td><td>não</td></tr>
-<tr><td>estoque</td><td>sim</td><td>sim</td><td>não</td><td>não</td><td>não</td></tr>
-<tr><td>dona</td><td>sim</td><td>sim</td><td>sim</td><td>sim</td><td>sim</td></tr>
+<tr><th scope="row">caixa</th><td>sim</td><td>não</td><td>não</td><td>não</td><td>não</td></tr>
+<tr><th scope="row">estoque</th><td>sim</td><td>sim</td><td>não</td><td>não</td><td>não</td></tr>
+<tr><th scope="row">dona</th><td>sim</td><td>sim</td><td>sim</td><td>sim</td><td>sim</td></tr>
 </tbody></table></div>
 <p><strong>A regra vira uma função pura</strong>, que se testa sem painel e sem banco:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>const REGRAS = {

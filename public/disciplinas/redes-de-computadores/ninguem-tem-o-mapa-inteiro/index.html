@@ -1,0 +1,311 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ninguém tem o mapa inteiro | Redes de Computadores | learnTECH</title>
+    <meta name="description" content="Como um pacote acha o caminho: faixas de endereço, tabelas, mapa ou boato, grupos e NAT." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/redes-de-computadores/ninguem-tem-o-mapa-inteiro" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Ninguém tem o mapa inteiro | Redes de Computadores | learnTECH" />
+    <meta property="og:description" content="Como um pacote acha o caminho: faixas de endereço, tabelas, mapa ou boato, grupos e NAT." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/redes-de-computadores/ninguem-tem-o-mapa-inteiro" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/redes-de-computadores">Redes de Computadores</a></li>
+            <li><span aria-current="page">Ninguém tem o mapa inteiro</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Redes de Computadores: capítulo 4 de 9</p>
+        <h1>Ninguém tem o mapa inteiro</h1>
+        <p class="faixa__resumo">Como um pacote acha o caminho: faixas de endereço, tabelas, mapa ou boato, grupos e NAT.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/ninguem-tem-o-mapa-inteiro">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-placa-mais-especifica-ganha">A ideia central: a placa mais específica ganha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-faixas-que-nao-terminam-no-ponto">Exemplo completo: faixas que não terminam no ponto</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-escreve-a-tabela-o-mapa">Quem escreve a tabela: o mapa</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-escreve-a-tabela-o-boato">Quem escreve a tabela: o boato</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-pacote-que-anda-em-circulos">O pacote que anda em círculos</a></li>
+                  <li class="guia-sumario__n3"><a href="#e-entre-empresas">E entre empresas?</a></li>
+                  <li class="guia-sumario__n3"><a href="#outro-jeito-de-fazer-combinar-o-caminho-antes">Outro jeito de fazer: combinar o caminho antes</a></li>
+                  <li class="guia-sumario__n3"><a href="#falar-com-todos-ou-so-com-um-grupo">Falar com todos, ou só com um grupo</a></li>
+                  <li class="guia-sumario__n3"><a href="#muitos-aparelhos-um-endereco-so">Muitos aparelhos, um endereço só</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-nao-chega-na-outra-rede">Passo a passo: &quot;não chega na outra rede&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-faixas">Faixas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-um-28-e-uma-etiqueta">1. Um /28 e uma etiqueta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-na-mesma-rede">2. Na mesma rede?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quatro-partes-iguais">3. Quatro partes iguais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tabelas-e-mapa">Tabelas e mapa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-qual-linha-ganha">4. Qual linha ganha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-fio-que-ficou-caro">5. O fio que ficou caro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-vinte-paradas">6. Vinte paradas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-grupo-e-volta">Grupo e volta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-radio-de-a">7. A rádio de A</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-resposta-que-nao-volta">8. A resposta que não volta</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-manha-em-que-o-caminho-errado-ganhou">1. A manhã em que o caminho errado ganhou</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-duas-redes-com-o-mesmo-endereco">2. Duas redes com o mesmo endereço</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-vpn-que-derruba-a-internet">3. A VPN que derruba a internet</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O seu pacote passa por dez, quinze máquinas de donos diferentes. Nenhuma conhece o caminho completo. Cada uma sabe só para que lado mandar. Como isso dá certo quase sempre? E o que acontece quando duas se enganam juntas?</p>
+<p><strong>Antes de começar:</strong> o que quer dizer <code>/24</code>, em <a href="/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote">O caminho de um pacote</a>.</p>
+<h3 id="a-ideia-central-a-placa-mais-especifica-ganha">A ideia central: a placa mais específica ganha</h3>
+<p>O roteador tem uma <strong>tabela</strong>: para tal faixa de endereços, saia por aqui. Várias linhas podem servir. Vale a <strong>mais específica</strong>, a de número maior depois da barra. É a regra da <a href="https://www.rfc-editor.org/rfc/rfc4632.html" target="_blank" rel="noopener noreferrer">RFC 4632<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a placa mais específica ganha: Faixa, Saída" tabindex="0"><table>
+<thead><tr><th scope="col">Faixa</th><th scope="col">Saída</th></tr></thead>
+<tbody>
+<tr><td><code>0.0.0.0/0</code></td><td>internet</td></tr>
+<tr><td><code>10.0.0.0/8</code></td><td>matriz</td></tr>
+<tr><td><code>10.20.0.0/16</code></td><td>filial</td></tr>
+<tr><td><code>10.20.30.0/24</code></td><td>laboratório</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>10.20.30.5</code> serve nas quatro. Vai ao <strong>laboratório</strong>.</li>
+<li><code>10.20.99.1</code> vai à <strong>filial</strong>.</li>
+<li><code>10.7.7.7</code>, à <strong>matriz</strong>.</li>
+<li><code>203.0.113.9</code> só serve na primeira: <strong>internet</strong>. Ela é o &quot;todo o resto&quot;.</li>
+</ul>
+<h3 id="exemplo-completo-faixas-que-nao-terminam-no-ponto">Exemplo completo: faixas que não terminam no ponto</h3>
+<p>Em <code>192.168.10.77/26</code>, que rede é essa?</p>
+<ol>
+<li>Sobram 32 − 26 = 6 bits: 2⁶ = <strong>64</strong> endereços por faixa.</li>
+<li>As faixas começam em múltiplos de 64: 0, 64, 128, 192.</li>
+<li>77 está entre 64 e 127. A rede é <code>192.168.10.64</code>, até <code>192.168.10.127</code>.</li>
+<li>O primeiro é o nome da rede, e o último, o aviso a todos. Cabem <strong>62</strong> aparelhos.</li>
+</ol>
+<p>Em <code>10.20.30.40/20</code>: 4.096 endereços, que são 16 blocos de 256. O terceiro número anda de 16 em 16, e 30 está entre 16 e 31. De <code>10.20.16.0</code> a <code>10.20.31.255</code>.</p>
+<h3 id="quem-escreve-a-tabela-o-mapa">Quem escreve a tabela: o mapa</h3>
+<p>Na primeira maneira, cada roteador conta a <strong>todos</strong> quem são seus vizinhos e o custo. Todos montam o mesmo mapa e calculam o caminho mais curto.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem escreve a tabela: o mapa: Fio, A–B, A–C, B–C, B–D, C–D, D–E" tabindex="0"><table>
+<thead><tr><th scope="col">Fio</th><th scope="col">A–B</th><th scope="col">A–C</th><th scope="col">B–C</th><th scope="col">B–D</th><th scope="col">C–D</th><th scope="col">D–E</th></tr></thead>
+<tbody>
+<tr><td>Custo</td><td>4</td><td>1</td><td>2</td><td>5</td><td>8</td><td>3</td></tr>
+</tbody></table></div>
+<p>Saindo de A, sempre pelo mais perto que falta:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem escreve a tabela: o mapa: Escolhe, Custo, Vem de" tabindex="0"><table>
+<thead><tr><th scope="col">Escolhe</th><th scope="col">Custo</th><th scope="col">Vem de</th></tr></thead>
+<tbody>
+<tr><td>C</td><td>1</td><td>A</td></tr>
+<tr><td>B</td><td>3</td><td>C</td></tr>
+<tr><td>D</td><td>8</td><td>B</td></tr>
+<tr><td>E</td><td>11</td><td>D</td></tr>
+</tbody></table></div>
+<p>O fio direto A–B custa 4, e dar a volta por C custa <strong>3</strong>. O caminho com menos paradas não é sempre o melhor. Este é o método de <strong>Dijkstra</strong>, passo a passo em <a href="/disciplinas/algoritmos-e-complexidade/o-caminho-mais-barato-e-a-volta-completa">Algoritmos e Complexidade, capítulo 10</a>.</p>
+<h3 id="quem-escreve-a-tabela-o-boato">Quem escreve a tabela: o boato</h3>
+<p>Aqui, cada um conta só aos <strong>vizinhos</strong> a que distância está de cada destino (método de <strong>Bellman-Ford</strong>). É simples, e tem um defeito famoso.</p>
+<p>A, B e C estão em linha, com custo 1 cada. O fio B–C cai. Mas A tinha dito: &quot;chego a C em 2&quot;. B acredita e anota 3. A ouve e anota 4. E assim vai: 5, 6, 7…</p>
+<p>Cada um acha que o outro sabe o caminho. O protocolo <a href="https://www.rfc-editor.org/rfc/rfc2453.html" target="_blank" rel="noopener noreferrer">RIP<span class="sr-only"> (abre em nova aba)</span></a> corta isso dizendo que <strong>16 é infinito</strong>. Aqui, são sete trocas até desistir, contando uma troca quando os dois já falaram. O remédio que evita este caso é não contar a um vizinho as rotas que você aprendeu <strong>com ele</strong>.</p>
+<h3 id="o-pacote-que-anda-em-circulos">O pacote que anda em círculos</h3>
+<p>Enquanto as tabelas discordam, um pacote pode rodar entre dois roteadores. Cada pacote leva um contador (<strong>TTL</strong>) que diminui a cada parada. No zero, é jogado fora, e quem o enviou é avisado. O <code>traceroute</code> usa isso: manda com 1, depois 2, depois 3, e lê quem reclamou.</p>
+<p>A <a href="/laboratorio/ninguem-tem-o-mapa-inteiro">demonstração</a> mostra a placa que ganha, o mapa e o boato, um passo por vez.</p>
+<h3 id="e-entre-empresas">E entre empresas?</h3>
+<p>Dentro de uma empresa, vale o menor custo. Entre provedores, vale o <strong>contrato</strong>: por quem se quer passar, e quem se aceita levar. Aí se usa outro protocolo, o BGP. Um anúncio errado de um provedor pode desviar o tráfego dos outros, porque a faixa mais específica ganha.</p>
+<h3 id="outro-jeito-de-fazer-combinar-o-caminho-antes">Outro jeito de fazer: combinar o caminho antes</h3>
+<p>Na internet, cada pacote leva o endereço completo e é decidido <strong>na hora</strong>, em cada roteador. Isso é a rede de <strong>datagramas</strong>. Dois pacotes seguidos podem ir por lados diferentes.</p>
+<p>Há a rede de <strong>circuito virtual</strong>. Antes do primeiro byte, marca-se o caminho, e cada roteador anota uma linha. Os pacotes levam só uma <strong>etiqueta</strong> curta, que muda a cada parada:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Outro jeito de fazer: combinar o caminho antes: Entra por, Etiqueta, Sai por, Nova etiqueta" tabindex="0"><table>
+<thead><tr><th scope="col">Entra por</th><th scope="col">Etiqueta</th><th scope="col">Sai por</th><th scope="col">Nova etiqueta</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>12</td><td>3</td><td>22</td></tr>
+<tr><td>2</td><td>12</td><td>3</td><td>18</td></tr>
+<tr><td>1</td><td>13</td><td>2</td><td>7</td></tr>
+</tbody></table></div>
+<p>As duas etiquetas 12 não se confundem: entram por fios diferentes. Por que trocar o número? Porque assim cada fio escolhe os seus, sem combinar com o mundo inteiro.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Outro jeito de fazer: combinar o caminho antes: Datagrama, Circuito virtual" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Datagrama</th><th scope="col">Circuito virtual</th></tr></thead>
+<tbody>
+<tr><th scope="row">antes de falar</th><td>nada</td><td>montar o caminho</td></tr>
+<tr><th scope="row">o roteador lembra</th><td>das redes</td><td>de cada conversa</td></tr>
+<tr><th scope="row">um roteador cai</th><td>os outros desviam</td><td>as conversas por ali caem</td></tr>
+<tr><th scope="row">reservar capacidade</th><td>difícil</td><td>natural</td></tr>
+</tbody></table></div>
+<p>A telefonia antiga reservava o fio inteiro. Se num fio cabem 5 conversas, eram 5 pessoas, e pronto. Mas quem usa um computador passa quase todo o tempo calado. Com 15 pessoas, cada uma ativa 10% do tempo, a chance de mais de 5 falarem juntas é de <strong>0,2%</strong>. A rede de pacotes atende o triplo. E as etiquetas não morreram: provedores as usam por dentro da própria rede. É o <a href="https://en.wikipedia.org/wiki/Multiprotocol_Label_Switching" target="_blank" rel="noopener noreferrer"><strong>MPLS</strong><span class="sr-only"> (abre em nova aba)</span></a>: a etiqueta da tabela acima vai <strong>por baixo</strong> do IP, entre ele e o enlace. O pacote IP viaja dentro, sem saber.</p>
+<p><strong>De onde veio isso.</strong> A rede de pacotes que deu na internet, a ARPANET, ligou as primeiras máquinas em <strong>1969</strong>. Em 1º de janeiro de <strong>1983</strong>, ela <a href="https://www.rfc-editor.org/rfc/rfc2235.html" target="_blank" rel="noopener noreferrer">trocou de protocolo<span class="sr-only"> (abre em nova aba)</span></a> e passou ao TCP/IP, que é o de hoje.</p>
+<h3 id="falar-com-todos-ou-so-com-um-grupo">Falar com todos, ou só com um grupo</h3>
+<p>Um pacote para <strong>todos</strong> os roteadores. Se cada um repassar por todos os fios, ele roda para sempre. A regra que corta: <strong>só repasse o que chegou pelo vizinho que você usaria para falar com a origem.</strong> O resto, jogue fora.</p>
+<p>No mapa acima, de A para todos, são <strong>8</strong> mensagens. Seguindo só os fios dos caminhos mais curtos, bastam 4, uma por roteador: é a <strong>árvore</strong>.</p>
+<p>Para um <strong>grupo</strong>, a árvore é podada: se só B quer ouvir, usam-se A–C e C–B, e nada vai a D e E. Um vídeo ao vivo passa <strong>uma vez</strong> em cada fio, e é copiado só onde o caminho se divide.</p>
+<p>O grupo tem um endereço próprio, de <a href="https://www.rfc-editor.org/rfc/rfc1112.html" target="_blank" rel="noopener noreferrer">224.0.0.0 a 239.255.255.255<span class="sr-only"> (abre em nova aba)</span></a>. O aparelho avisa ao roteador que quer entrar, por um protocolo chamado <a href="https://www.rfc-editor.org/rfc/rfc3376.html" target="_blank" rel="noopener noreferrer">IGMP<span class="sr-only"> (abre em nova aba)</span></a>. Quem envia não sabe quem ouve.</p>
+<p>Dentro de uma empresa ou de uma operadora de TV, funciona. Na internet aberta, quase não há: os provedores não repassam. Por isso os vídeos vêm de servidores espalhados, e os programas fazem a árvore por conta própria.</p>
+<h3 id="muitos-aparelhos-um-endereco-so">Muitos aparelhos, um endereço só</h3>
+<p>Os endereços do IPv4 têm 32 bits, e não bastam para todos. Em casa, os seus são particulares, e o roteador troca o remetente na saída. É o <a href="https://www.rfc-editor.org/rfc/rfc3022.html" target="_blank" rel="noopener noreferrer">NAT<span class="sr-only"> (abre em nova aba)</span></a>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Muitos aparelhos, um endereço só: Dentro, Fora" tabindex="0"><table>
+<thead><tr><th scope="col">Dentro</th><th scope="col">Fora</th></tr></thead>
+<tbody>
+<tr><td><code>192.168.0.5:5000</code></td><td><code>203.0.113.7:40001</code></td></tr>
+<tr><td><code>192.168.0.8:5000</code></td><td><code>203.0.113.7:40002</code></td></tr>
+<tr><td><code>192.168.0.5:5001</code></td><td><code>203.0.113.7:40003</code></td></tr>
+</tbody></table></div>
+<p>Quem distingue é a <strong>porta</strong>. A resposta que chega à 40002 vai ao <code>.8</code>. E a que chega a uma porta sem linha? Jogada fora. É por isso que ninguém de fora alcança o seu computador sem você abrir a porta, e por isso jogos e chamadas precisam de truques.</p>
+<p>Quem dá o endereço de dentro é o <a href="https://www.rfc-editor.org/rfc/rfc2131.html" target="_blank" rel="noopener noreferrer">DHCP<span class="sr-only"> (abre em nova aba)</span></a>: o aparelho grita &quot;alguém me dá um?&quot;, recebe uma oferta, aceita e ganha confirmação. É emprestado, por um prazo.</p>
+<p>O <a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener noreferrer">IPv6<span class="sr-only"> (abre em nova aba)</span></a> tem <strong>128 bits</strong>: endereço de sobra, sem essa troca. A proteção que o NAT dava por acaso passa a ser trabalho do firewall.</p>
+<h3 id="passo-a-passo-nao-chega-na-outra-rede">Passo a passo: &quot;não chega na outra rede&quot;</h3>
+<ol>
+<li>Calcule a faixa dos dois lados. São mesmo diferentes?</li>
+<li>Veja a tabela: <code>ip route</code> no Linux, <code>route print</code> no Windows.</li>
+<li>Qual linha ganha para aquele destino?</li>
+<li>E a <strong>volta</strong>? O outro lado sabe chegar a você?</li>
+<li>Rode o <code>traceroute</code> e veja onde para.</li>
+<li>As faixas se repetem? Duas redes <code>192.168.0.0/24</code> ligadas por VPN não se entendem.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Veja a tabela do seu computador. Ache a linha de &quot;todo o resto&quot; e a da sua rede.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Para as faixas, conte quantos bits sobram. Para os caminhos, use o mapa do capítulo.</p>
+<h3 id="exercicios-faixas">Faixas</h3>
+<h4 id="exercicios-1-um-28-e-uma-etiqueta">1. Um /28 e uma etiqueta</h4>
+<p><strong>Enunciado.</strong> Quantos endereços há num <code>/28</code>? E, na tabela de etiquetas, para onde vai a 12 que entra pelo fio 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 2⁴ = 16, com 14 para aparelhos. Sai pelo fio 3, com a etiqueta 18.</p>
+</div></details>
+<h4 id="exercicios-2-na-mesma-rede">2. Na mesma rede?</h4>
+<p><strong>Enunciado.</strong> <code>172.16.5.130/25</code> e <code>172.16.5.10/25</code> estão na mesma rede? E dois celulares da casa podem usar a mesma porta 5000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Não: a faixa tem 128, e um está de 128 a 255; o outro, de 0 a 127. Os celulares podem: por fora, cada um ganha uma porta diferente.</p>
+</div></details>
+<h4 id="exercicios-3-quatro-partes-iguais">3. Quatro partes iguais</h4>
+<p><strong>Enunciado.</strong> Como dividir a faixa <code>192.168.1.0/24</code> em quatro partes de tamanho igual?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Quatro <code>/26</code>: começam em 0, 64, 128 e 192.</p>
+</div></details>
+<h3 id="exercicios-tabelas-e-mapa">Tabelas e mapa</h3>
+<h4 id="exercicios-4-qual-linha-ganha">4. Qual linha ganha</h4>
+<p><strong>Enunciado.</strong> A tabela tem <code>10.0.0.0/8</code> → X e <code>10.1.0.0/16</code> → Y. Para onde vai <code>10.1.2.3</code>? E <code>10.2.2.3</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Y, por ser mais específica. X.</p>
+</div></details>
+<h4 id="exercicios-5-o-fio-que-ficou-caro">5. O fio que ficou caro</h4>
+<p><strong>Enunciado.</strong> No mapa, o fio B–C sobe de 2 para 9. Qual é o novo caminho de A a D?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Por B: 4 + 5 = 9. Por C: 1 + 8 = 9. Empate, e qualquer um serve.</p>
+</div></details>
+<h4 id="exercicios-6-vinte-paradas">6. Vinte paradas</h4>
+<p><strong>Enunciado.</strong> Por que o RIP não serve para uma rede com 20 paradas em linha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Porque 16 já quer dizer &quot;não chego&quot;.</p>
+</div></details>
+<h3 id="exercicios-grupo-e-volta">Grupo e volta</h3>
+<h4 id="exercicios-7-a-radio-de-a">7. A rádio de A</h4>
+<p><strong>Enunciado.</strong> Só B e E querem ouvir a rádio de A. Que fios do mapa ela usa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A–C, C–B, B–D e D–E. D não quer ouvir, mas está no caminho.</p>
+</div></details>
+<h4 id="exercicios-8-a-resposta-que-nao-volta">8. A resposta que não volta</h4>
+<p><strong>Enunciado.</strong> Você alcança o servidor, e a resposta não volta. Onde olhar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Na tabela do lado de lá, e no firewall. Ida e volta são caminhos separados.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-manha-em-que-o-caminho-errado-ganhou">1. A manhã em que o caminho errado ganhou</h3>
+<p>Em 24 de junho de 2019, um provedor pequeno dos Estados Unidos anunciou faixas <strong>mais específicas</strong> que as verdadeiras. Uma faixa <code>/20</code> da Cloudflare virou duas <code>/21</code>. O anúncio passou por um cliente e chegou a uma operadora enorme, que o repassou ao mundo.</p>
+<p>A regra deste capítulo fez o resto: a mais específica ganha. A Cloudflare conta que, no pior momento, perdeu cerca de <strong>15%</strong> do tráfego. Um limite de anúncios por vizinho, ou a conferência de quem é o dono da faixa, teria barrado.</p>
+<p><strong>Fonte:</strong> <a href="https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/" target="_blank" rel="noopener noreferrer">Cloudflare, o desvio de rotas de 2019<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-duas-redes-com-o-mesmo-endereco">2. Duas redes com o mesmo endereço</h3>
+<p><strong>Exemplo nosso.</strong> A empresa liga o escritório à nuvem, e nada conversa. Os dois lados usam <code>192.168.0.0/24</code>. Para o computador, o servidor da nuvem parece estar na mesa ao lado, e o pacote nem sai. Foi preciso mudar a faixa de um deles.</p>
+<h3 id="usos-praticos-3-a-vpn-que-derruba-a-internet">3. A VPN que derruba a internet</h3>
+<p><strong>Exemplo nosso.</strong> Ao ligar a VPN, os sites param. A tabela mostra o motivo: ela pôs uma nova linha para &quot;todo o resto&quot;, e a empresa não deixa passar. A equipe trocou por uma linha só para a faixa da empresa.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Redes de Computadores do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/redes-de-computadores/a-estrada-e-de-todos"><span>Anterior:</span> A estrada é de todos</a>
+          <a class="passar__depois" href="/disciplinas/redes-de-computadores/falar-um-de-cada-vez-e-perceber-o-ruido"><span>Próximo:</span> Falar um de cada vez, e perceber o ruído</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

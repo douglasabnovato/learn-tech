@@ -163,7 +163,7 @@
 <tbody>
 <tr><td>sem lista</td><td>de todo desenho</td></tr>
 <tr><td><code>[]</code></td><td>do primeiro</td></tr>
-<tr><td><code>[id]</code></td><td>do primeiro, e quando <code>id</code> mudar</td></tr>
+<tr><td><code><span class="guia-inteiro">[id]</span></code></td><td>do primeiro, e quando <code>id</code> mudar</td></tr>
 </tbody></table></div>
 <ul>
 <li>Ponha na lista tudo o que o efeito usa e pode mudar. Não esconda um item para o efeito rodar menos: ele passa a trabalhar com um valor velho.</li>
@@ -206,8 +206,8 @@ const relogio = useRef(null); // um valor que não aparece na tela</code></pre><
 <thead><tr><th scope="col">Ferramenta</th><th scope="col">O que guarda</th></tr></thead>
 <tbody>
 <tr><td><code>memo(Componente)</code></td><td>não desenha se as props forem as mesmas</td></tr>
-<tr><td><code>useMemo(() =&gt; conta(x), [x])</code></td><td>o resultado de uma conta</td></tr>
-<tr><td><code>useCallback(f, [x])</code></td><td>a própria função</td></tr>
+<tr><td><code>useMemo(() =&gt; conta(x), <span class="guia-inteiro">[x])</span></code></td><td>o resultado de uma conta</td></tr>
+<tr><td><code>useCallback(f, <span class="guia-inteiro">[x])</span></code></td><td>a própria função</td></tr>
 </tbody></table></div>
 <p>Um objeto ou função criado no desenho é sempre novo. Por isso, <code>memo</code> sozinho não adianta quando uma prop é uma função: junte <code>useCallback</code>. Experimente na página.</p>
 <p>Meça antes de usar. O <strong>React Compiler</strong>, uma ferramenta de build, faz boa parte disso sozinho.</p>

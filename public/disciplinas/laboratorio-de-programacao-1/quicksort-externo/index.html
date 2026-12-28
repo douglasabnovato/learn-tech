@@ -1,0 +1,419 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quicksort externo | Laboratório de Programação I | learnTECH</title>
+    <meta name="description" content="Ordenar o que não cabe na memória, sem gastar o espaço de uma cópia no disco." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/quicksort-externo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quicksort externo | Laboratório de Programação I | learnTECH" />
+    <meta property="og:description" content="Ordenar o que não cabe na memória, sem gastar o espaço de uma cópia no disco." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-1/quicksort-externo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-1">Laboratório de Programação I</a></li>
+            <li><span aria-current="page">Quicksort externo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação I: capítulo 7 de 7</p>
+        <h1>Quicksort externo</h1>
+        <p class="faixa__resumo">Ordenar o que não cabe na memória, sem gastar o espaço de uma cópia no disco.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quicksort-externo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-problema">O problema</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-passada">Uma passada</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-disco-inteiro">O disco inteiro</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanto-custa">Quanto custa</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-uma-passada-no-papel">1. Uma passada no papel</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quantos-ficam-prontos">2. Quantos ficam prontos?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-as-voltas">3. As voltas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-por-que-revezar">4. Por que revezar?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-consertar">Consertar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-dois-numeros-sumiram">5. Dois números sumiram</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-um-sinal-a-mais">6. Um sinal a mais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-area-de-um-lugar-so">7. Uma área de um lugar só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-os-empates-trocaram-de-lugar">8. Os empates trocaram de lugar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar">Usar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-os-tres-maiores">9. Os três maiores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-quanto-tempo-leva">10. Quanto tempo leva?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-qual-dos-dois">11. Qual dos dois?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-com-um-arquivo-de-verdade">12. Com um arquivo de verdade</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-banco-de-dados-que-vai-ao-disco">1. O banco de dados que vai ao disco</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-ordenar-um-arquivo-enorme-no-terminal">2. Ordenar um arquivo enorme no terminal</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-uma-fila-que-atende-pelas-duas-pontas">3. Uma fila que atende pelas duas pontas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O <a href="/disciplinas/estrutura-de-dados-2/quicksort-e-timsort">quicksort</a> escolhe um valor, o pivô, separa os menores dos maiores e repete em cada lado. Essa separação está em <a href="/disciplinas/laboratorio-de-programacao-1/so-os-k-primeiros-e-o-sorteio-justo">Só os k primeiros e o sorteio justo</a>. A outra forma de ordenar um disco é a <a href="/disciplinas/estrutura-de-dados-2/arvore-b-e-intercalacao-de-arquivos">intercalação</a>: ordena pedaços que cabem na memória e depois os junta.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Os números estão no disco, e só alguns cabem na memória.</li>
+<li>Leia das duas pontas. O pequeno volta para a esquerda, o grande, para a direita, e os do meio ficam na memória.</li>
+<li>No fim da passada, o meio está pronto. Repita em cada ponta.</li>
+<li>Não é preciso um segundo disco: cada número é gravado onde outro já foi lido.</li>
+</ul>
+<h3 id="o-problema">O problema</h3>
+<p>Um arquivo tem um milhão de números, e a memória do programa guarda dez mil. O quicksort comum não serve: ele troca números de lugares distantes, um a um, e cada troca pode custar uma ida ao disco.</p>
+<p>O que conta é <strong>quantas vezes o disco é lido</strong>. Comparar dois números na memória é quase de graça.</p>
+<h3 id="uma-passada">Uma passada</h3>
+<h4 id="a-area">A área</h4>
+<p>A memória guarda uma <strong>área</strong> com <code>m</code> números, sempre em ordem. Ela faz o papel do pivô. Em vez de um número só no meio, temos vários.</p>
+<h4 id="o-que-fazer-com-cada-numero-lido">O que fazer com cada número lido</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que fazer com cada número lido: O número lido, Aonde vai" tabindex="0"><table>
+<thead><tr><th scope="col">O número lido</th><th scope="col">Aonde vai</th></tr></thead>
+<tbody>
+<tr><td>é maior que o último que saiu para a direita</td><td>direto para a direita</td></tr>
+<tr><td>é menor que o último que saiu para a esquerda</td><td>direto para a esquerda</td></tr>
+<tr><td>nenhum dos dois</td><td>entra na área</td></tr>
+</tbody></table></div>
+<p>Se a área encheu, alguém precisa sair:</p>
+<ul>
+<li>sai o <strong>menor</strong>, para a esquerda, se a esquerda tem menos números ou empatou;</li>
+<li>senão, sai o <strong>maior</strong>, para a direita.</li>
+</ul>
+<p>Assim, os dois lados crescem juntos, enquanto os números deixam.</p>
+<blockquote><p><strong>Cuidado:</strong> só compare com &quot;o último que saiu&quot; depois que alguém saiu. Começar esse valor com 0 manda para a direita todo número positivo.</p></blockquote>
+<h4 id="um-exemplo-com-tres-lugares">Um exemplo com três lugares</h4>
+<p>O disco tem <code>6 2 9 4 1 8 5</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um exemplo com três lugares: Lido, O que acontece, Área depois" tabindex="0"><table>
+<thead><tr><th scope="col">Lido</th><th scope="col">O que acontece</th><th scope="col">Área depois</th></tr></thead>
+<tbody>
+<tr><td>6, da esquerda</td><td>entra</td><td>6</td></tr>
+<tr><td>5, da direita</td><td>entra</td><td>5 6</td></tr>
+<tr><td>2, da esquerda</td><td>entra, e a área enche: o 2 sai para a esquerda</td><td>5 6</td></tr>
+<tr><td>8, da direita</td><td>entra, e a área enche: o 8 sai para a direita</td><td>5 6</td></tr>
+<tr><td>9, da esquerda</td><td>é maior que 8: vai para a direita</td><td>5 6</td></tr>
+<tr><td>1, da direita</td><td>é menor que 2: vai para a esquerda</td><td>5 6</td></tr>
+<tr><td>4, da esquerda</td><td>entra, e a área enche: o 4 sai para a esquerda</td><td>5 6</td></tr>
+</tbody></table></div>
+<p>O disco ficou com <code>2 1 4</code>, depois <code>5 6</code>, depois <code>9 8</code>. O 5 e o 6 estão no lugar certo para sempre. As pontas ainda não estão em ordem.</p>
+<h4 id="de-que-ponta-ler">De que ponta ler</h4>
+<p>Em geral, reveze: uma vez da esquerda, outra da direita. Mas gravar só pode ser em cima do que já foi lido. Por isso, há uma regra antes:</p>
+<p><strong>Se uma ponta não tem lugar livre, leia dela.</strong></p>
+<p>Com pelo menos 2 lugares na área, essa regra garante que nenhum número é apagado antes de ser lido.</p>
+<h4 id="o-fim-da-passada">O fim da passada</h4>
+<p>Tudo foi lido, e sobraram até <code>m − 1</code> números na área. Grave-os no meio, em ordem. Esquecer essa gravação perde números.</p>
+<h3 id="o-disco-inteiro">O disco inteiro</h3>
+<p>Repita a passada na ponta esquerda e na ponta direita. Um trecho que cabe na área sai pronto de uma vez.</p>
+<p>O programa <code>externo.c</code> chama a função para a ponta <strong>menor</strong> e continua, no mesmo laço, com a maior. Com isso, nunca há mais de log₂ n chamadas à espera.</p>
+<h3 id="quanto-custa">Quanto custa</h3>
+<p>Cada <strong>volta</strong> lê e grava todos os trechos que faltam. Se as pontas saem do mesmo tamanho, 200 números com 20 lugares ficam assim: trechos de 200, depois de 91, de 36 e de 9. São no máximo 4 voltas.</p>
+<p>O disco entrega um <strong>bloco</strong> por vez, com muitos números. Com blocos de <code>b</code> números, cada volta lê n ÷ b blocos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quanto custa: Situação, Blocos lidos, mais ou menos" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Blocos lidos, mais ou menos</th></tr></thead>
+<tbody>
+<tr><td>tudo cabe na área</td><td>n ÷ b</td></tr>
+<tr><td>pontas parecidas</td><td>(n ÷ b) × log₂(n ÷ m)</td></tr>
+<tr><td>limite: em toda passada, quase tudo cai num lado só</td><td>(n ÷ b) × (n ÷ m)</td></tr>
+</tbody></table></div>
+<p>Uma passada sai torta quando os números vêm sempre crescendo <strong>na ordem de leitura</strong>. Um arquivo já em ordem não é esse caso, porque a leitura reveza as pontas.</p>
+<h4 id="contra-a-intercalacao">Contra a intercalação</h4>
+<p>O programa <code>custo.c</code> faz a conta dos dois métodos. Com um milhão de números, 10.000 na memória e blocos de 100:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Contra a intercalação: Quicksort externo, Intercalação" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Quicksort externo</th><th scope="col">Intercalação</th></tr></thead>
+<tbody>
+<tr><th scope="row">voltas no disco</th><td>7</td><td>3</td></tr>
+<tr><th scope="row">espaço a mais no disco</th><td>nenhum</td><td>o de uma cópia</td></tr>
+<tr><th scope="row">pontas desiguais</th><td>dá mais voltas</td><td>não acontece: são sempre 3</td></tr>
+</tbody></table></div>
+<p>A intercalação junta muitos arquivos de uma vez, e por isso dá menos voltas. É a mais usada. O quicksort externo vale a pena quando <strong>não há espaço para uma cópia</strong>.</p>
+<p>A <a href="/laboratorio/quicksort-externo">demonstração</a> mostra a área, a escolha da ponta, a passada e três erros.</p>
+<blockquote><p><strong>O disco deste capítulo é um vetor.</strong> Os programas leem e gravam posições dele, para dar para ver tudo. O exercício 12 diz o que muda com um arquivo de verdade.</p></blockquote>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>A área tem 50 lugares. Quantos números, no máximo, ficam prontos numa passada?</li>
+<li>O lado esquerdo não tem lugar livre, e era a vez da direita. De onde o programa lê?</li>
+<li>Por que a área guarda vários números, e não um pivô só?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>49. O que completa a área faz um sair na mesma hora.</li>
+<li>Da esquerda.</li>
+<li>Cada passada deixa todos eles prontos e diminui o que falta. Com mais lugares, são menos voltas no disco.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>externo.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam um programa pelo nome. O código inteiro dele entra nesta página quando terminar de ser compilado e testado.</p>
+<p>As linhas soltas ficam dentro do <code>main</code>. As posições contam a partir de 0.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-uma-passada-no-papel">1. Uma passada no papel</h4>
+<p><strong>Enunciado.</strong> O disco tem <code>5 3 9 1 8 2 7 6 4</code>, e a área tem 3 lugares. Como fica o disco depois de uma passada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A leitura reveza as pontas, e lê da que não tem lugar livre:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Uma passada no papel: Lido, Aonde vai" tabindex="0"><table>
+<thead><tr><th scope="col">Lido</th><th scope="col">Aonde vai</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>área</td></tr>
+<tr><td>4</td><td>área</td></tr>
+<tr><td>3</td><td>área, e o 3 sai para a esquerda</td></tr>
+<tr><td>6</td><td>área, e o 6 sai para a direita</td></tr>
+<tr><td>9</td><td>direita</td></tr>
+<tr><td>7</td><td>direita</td></tr>
+<tr><td>2</td><td>esquerda</td></tr>
+<tr><td>1</td><td>esquerda</td></tr>
+<tr><td>8</td><td>direita</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <code>3 2 1</code>, depois <code>4 5</code>, já no lugar, e depois <code>8 7 9 6</code>.</p>
+</div></details>
+<h4 id="exercicios-2-quantos-ficam-prontos">2. Quantos ficam prontos?</h4>
+<p><strong>Enunciado.</strong> O disco tem 40 números, e a área, 10 lugares. Quantos números já estão no lugar definitivo depois da primeira passada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Quando o décimo entra na área, um sai na mesma hora. No fim, sobram 9, e eles vão para o meio.</p>
+<p><strong>Resposta:</strong> 9 com certeza. Outros podem ter caído no lugar certo por acaso, mas o programa não sabe disso.</p>
+</div></details>
+<h4 id="exercicios-3-as-voltas">3. As voltas</h4>
+<p><strong>Enunciado.</strong> São 500 números, com 50 lugares na área. Se as pontas sempre saírem do mesmo tamanho, quantas voltas no disco são precisas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Em cada passada, 49 ficam prontos, e o resto se divide em dois, arredondando para cima:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. As voltas: Volta, Tamanho do maior trecho" tabindex="0"><table>
+<thead><tr><th scope="col">Volta</th><th scope="col">Tamanho do maior trecho</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>500</td></tr>
+<tr><td>2</td><td>226</td></tr>
+<tr><td>3</td><td>89</td></tr>
+<tr><td>4</td><td>20</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 4. O trecho de 20 cabe na área e sai pronto.</p>
+</div></details>
+<h4 id="exercicios-4-por-que-revezar">4. Por que revezar?</h4>
+<p><strong>Enunciado.</strong> Um colega quer ler sempre da esquerda, porque é mais simples. O que acontece quando um número grande aparece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O número grande tem de ser gravado na ponta direita. Mas nada foi lido de lá.</p>
+<p><strong>Resposta:</strong> ele apaga um número que ninguém leu. Só há lugar livre numa ponta depois de ler dela.</p>
+</div></details>
+<h3 id="exercicios-consertar">Consertar</h3>
+<h4 id="exercicios-5-dois-numeros-sumiram">5. Dois números sumiram</h4>
+<p><strong>Enunciado.</strong> O disco tinha 1, 2, 4, 6 e 7. Depois da passada, o 4 e o 6 sumiram. O que falta?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int disco[5] = {1, 2, 3, 9, 7};
+int area[2] = {4, 6};
+int gravaEsq = 2, na = 0;
+for (int i = 0; i &lt; na; i++) {
+    disco[gravaEsq + i] = area[i];
+}
+for (int i = 0; i &lt; 5; i++) {
+    printf(&quot;%d &quot;, disco[i]);
+}
+printf(&quot;\n&quot;);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>1 2 3 9 7 </samp></pre>
+<p><strong>Resolução.</strong> O laço que devolve a área existe, mas <code>na</code> diz que ela está vazia. O 3 e o 9 são restos de números que já foram para outro lugar.</p>
+<p><strong>Resposta:</strong> <code>na</code> tem de ser 2, a quantidade que sobrou na área. O disco fica <code>1 2 4 6 7</code>.</p>
+</div></details>
+<h4 id="exercicios-6-um-sinal-a-mais">6. Um sinal a mais</h4>
+<p><strong>Enunciado.</strong> Alguém trocou <code>x &gt; maior</code> por <code>x &gt;= maior</code>, em <code>externo.c</code>. O resultado continua certo, mas com 40 números iguais e 3 lugares o programa ficou muito mais lento. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Com <code>&gt;=</code>, todo número igual ao último que saiu vai direto para a direita. A esquerda para de crescer.</p>
+<p><strong>Resposta:</strong> as pontas ficam desiguais, e são precisas mais voltas: as leituras passam de 138 para 286. Com <code>&gt;</code>, o igual entra na área, e o lado que tem menos recebe o próximo.</p>
+</div></details>
+<h4 id="exercicios-7-uma-area-de-um-lugar-so">7. Uma área de um lugar só</h4>
+<p><strong>Enunciado.</strong> Por que os programas não aceitam <code>m</code> igual a 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro número lido enche a área e sai na mesma hora. Depois de cada leitura, há um lugar livre só, na ponta de onde se leu.</p>
+<p><strong>Resposta:</strong> se o número precisa ir para a outra ponta, não há lugar, e ele apaga um que não foi lido. Com 2 lugares na área, sempre há um livre de cada lado na hora de gravar.</p>
+</div></details>
+<h4 id="exercicios-8-os-empates-trocaram-de-lugar">8. Os empates trocaram de lugar</h4>
+<p><strong>Enunciado.</strong> As fichas têm nome e nota, e estavam em ordem de nome. Depois de ordenar por nota com o quicksort externo, quem empatou ficou fora da ordem dos nomes. É um erro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A ponta direita é gravada de trás para a frente. E a leitura vem das duas pontas, e não na ordem do arquivo.</p>
+<p><strong>Resposta:</strong> não é erro. O método <strong>não é estável</strong>. Se a ordem dos nomes importa, compare a nota e, no empate, o nome.</p>
+</div></details>
+<h3 id="exercicios-usar">Usar</h3>
+<h4 id="exercicios-9-os-tres-maiores">9. Os três maiores</h4>
+<p><strong>Enunciado.</strong> Muitos números chegam, um de cada vez, e só três cabem na memória. No fim, mostre os três maiores.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int chegam[8] = {4, 9, 1, 7, 7, 3, 8, 2};
+int area[3] = {0};
+int na = 0;
+for (int k = 0; k &lt; 8; k++) {
+    int x = chegam[k];
+    if (na &lt; 3 || x &gt; area[0]) {
+        int i = 0;
+        if (na &lt; 3) {
+            i = na;
+            na++;
+            while (i &gt; 0 &amp;&amp; area[i - 1] &gt; x) {
+                area[i] = area[i - 1];
+                i--;
+            }
+        } else {
+            while (i &lt; 2 &amp;&amp; area[i + 1] &lt; x) {
+                area[i] = area[i + 1];
+                i++;
+            }
+        }
+        area[i] = x;
+    }
+}
+printf(&quot;%d %d %d\n&quot;, area[0], area[1], area[2]);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>7 8 9</samp></pre>
+<p><strong>Resolução.</strong> A área guarda os três maiores até agora, em ordem. Um número só entra se for maior que o menor deles, e o menor sai.</p>
+<p><strong>Resposta:</strong> 7, 8 e 9. É a área do capítulo, com uma saída só. O disco inteiro é lido uma vez.</p>
+</div></details>
+<h4 id="exercicios-10-quanto-tempo-leva">10. Quanto tempo leva?</h4>
+<p><strong>Enunciado.</strong> São um milhão de números, com 10.000 na memória e blocos de 100. Ler ou gravar um bloco leva 10 milésimos de segundo. Quanto demora cada método?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> São 10.000 blocos. Cada volta lê e grava todos: 20.000 × 0,01 = 200 segundos. O programa <code>custo.c</code> diz as voltas.</p>
+<p><strong>Resposta:</strong> o quicksort externo, com 7 voltas, leva até 1.400 segundos, ou 23 minutos e 20 segundos. A intercalação, com 3, leva 600 segundos, ou 10 minutos.</p>
+</div></details>
+<h4 id="exercicios-11-qual-dos-dois">11. Qual dos dois?</h4>
+<p><strong>Enunciado.</strong> Escolha o método para cada caso:</p>
+<ol>
+<li>um arquivo de 80 gigabytes, num disco de 100, sem outro disco;</li>
+<li>o mesmo arquivo, com um disco vazio ao lado;</li>
+<li>um arquivo que cabe inteiro na memória.</li>
+</ol>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Olhe primeiro se há espaço para uma cópia.</p>
+<p><strong>Resposta:</strong></p>
+<ol>
+<li>Quicksort externo: sobram 20 gigabytes, e a cópia não cabe.</li>
+<li>Intercalação, que dá menos voltas.</li>
+<li>Nenhum dos dois: leia tudo, ordene na memória e grave.</li>
+</ol>
+</div></details>
+<h4 id="exercicios-12-com-um-arquivo-de-verdade">12. Com um arquivo de verdade</h4>
+<p><strong>Enunciado.</strong> O que muda em <code>externo.c</code> se o disco for um arquivo binário, e não um vetor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Só dois pontos tocam o disco: ler de uma posição e gravar numa posição. Troque cada um por uma função.</p>
+<p><strong>Resposta:</strong></p>
+<ul>
+<li>abra o arquivo com <code>&quot;r+b&quot;</code>, que permite ler e gravar;</li>
+<li>a posição <code>i</code> do vetor vira <code>i × sizeof(int)</code> bytes, com <code>fseek</code>;</li>
+<li>leia com <code>fread</code> e grave com <code>fwrite</code>, e confira se cada um devolveu a quantidade pedida;</li>
+<li>entre uma leitura e uma gravação no mesmo arquivo, o C exige um <code>fseek</code>;</li>
+<li>trabalhe com uma <strong>cópia</strong> do arquivo nos testes. Se o programa parar no meio, há números só na memória, e eles se perdem.</li>
+</ul>
+<p>Um número por vez já funciona, mas é lento. Para ganhar tempo, leia e grave blocos inteiros, com uma área separada para cada ponta.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-banco-de-dados-que-vai-ao-disco">1. O banco de dados que vai ao disco</h3>
+<p>No PostgreSQL, a configuração <code>work_mem</code> diz quanta memória uma ordenação pode usar. O valor de fábrica é 4 megabytes. Se não basta, o banco passa a usar arquivos temporários.</p>
+<p>Dá para ver o que aconteceu. Com <code>EXPLAIN ANALYZE</code>, o banco mostra o método da ordenação, e se ela foi na memória ou no disco. Se uma consulta está lenta, vale olhar essa linha antes de mudar o código.</p>
+<p><strong>Fontes:</strong> manual do PostgreSQL, <a href="https://www.postgresql.org/docs/current/runtime-config-resource.html" target="_blank" rel="noopener noreferrer">Resource Consumption<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener noreferrer">Using EXPLAIN<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-ordenar-um-arquivo-enorme-no-terminal">2. Ordenar um arquivo enorme no terminal</h3>
+<p>O comando <code>sort</code> do Linux ordena arquivos maiores que a memória. Três opções ajudam:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Ordenar um arquivo enorme no terminal: Opção, O que muda" tabindex="0"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">O que muda</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">-S 1G</span></code></td><td>quanta memória ele usa</td></tr>
+<tr><td><code><span class="guia-inteiro">-T</span> /outro/disco</code></td><td>onde ficam os arquivos temporários</td></tr>
+<tr><td><code><span class="guia-inteiro">--batch-size=20</span></code></td><td>quantos arquivos ele junta de cada vez</td></tr>
+</tbody></table></div>
+<p>Se o disco dos temporários enche no meio do trabalho, a opção <code>-T</code> resolve. É o espaço a mais que a intercalação pede, e o quicksort externo, não.</p>
+<p><strong>Fonte:</strong> manual do Linux, <a href="https://man7.org/linux/man-pages/man1/sort.1.html" target="_blank" rel="noopener noreferrer">sort<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-uma-fila-que-atende-pelas-duas-pontas">3. Uma fila que atende pelas duas pontas</h3>
+<p>A área do capítulo precisa entregar ora o menor, ora o maior. Uma estrutura assim se chama <strong>fila de prioridade de duas pontas</strong>. O quicksort externo é um dos usos conhecidos dela.</p>
+<p>A nossa é um vetor em ordem: tirar o menor empurra todos os outros. Com poucos lugares, não faz diferença. Com milhares, há estruturas próprias, feitas com dois heaps ou com uma árvore equilibrada.</p>
+<p><strong>Exemplo nosso:</strong> uma central guarda na memória só as chamadas do meio da fila. A mais urgente sai para o atendimento, e a menos urgente, para uma lista de espera no disco.</p>
+<p><strong>Fonte:</strong> Wikipédia em inglês, <a href="https://en.wikipedia.org/wiki/Double-ended_priority_queue" target="_blank" rel="noopener noreferrer">Double-ended priority queue<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do material da disciplina de Laboratório de Programação I (DCC120) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-1/grafos-em-uso"><span>Anterior:</span> Grafos em uso</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-1"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um número por segundo | Tópicos de Big Data em Python | learnTECH</title>
+    <meta name="description" content="Dados que não param: a hora do evento, as janelas, a espera e o silêncio que não é zero." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/um-numero-por-segundo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um número por segundo | Tópicos de Big Data em Python | learnTECH" />
+    <meta property="og:description" content="Dados que não param: a hora do evento, as janelas, a espera e o silêncio que não é zero." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/um-numero-por-segundo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/big-data-em-python">Tópicos de Big Data em Python</a></li>
+            <li><span aria-current="page">Um número por segundo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Tópicos de Big Data em Python: capítulo 7 de 9</p>
+        <h1>Um número por segundo</h1>
+        <p class="faixa__resumo">Dados que não param: a hora do evento, as janelas, a espera e o silêncio que não é zero.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-numero-por-segundo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-conta-que-nunca-termina">A ideia central: a conta que nunca termina</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-antena-que-caiu">Exemplo completo: a antena que caiu</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-conta-em-fluxo">Passo a passo: uma conta em fluxo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-janela-certa">A janela certa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-feita-as-10h09-chegou-as-10h21">1. Feita às 10h09, chegou às 10h21</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quando-a-janela-fecha">2. Quando a janela fecha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-silencio-total">3. Silêncio total</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-relogio-adiantado">4. O relógio adiantado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repetidas-e-filas">Repetidas e filas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-chave-que-joga-fora-demais">5. A chave que joga fora demais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-fila-que-nao-para-de-crescer">6. A fila que não para de crescer</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fluxo-ou-lote">Fluxo ou lote</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-conta-do-mes">7. A conta do mês</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-dois-totais-para-o-mesmo-dia">8. Dois totais para o mesmo dia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-onibus-que-nao-aparece">9. O ônibus que não aparece</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-caminhoes-fabricas-e-leitos">1. Caminhões, fábricas e leitos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-ate-quando-lembrar-das-repetidas">2. Até quando lembrar das repetidas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-geladeira-da-vacina">3. A geladeira da vacina</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Às 3h12 da madrugada, a Rute estava no plantão. O painel mostrou que o bairro Porto tinha parado de consumir água. Zero litro. Ela já ia chamar a equipe de rua quando, às 3h20, o número pulou sozinho para o valor de sempre.</p>
+<p>A água nunca tinha parado. Uma antena ficou fora do ar por dez minutos, e as leituras chegaram depois, todas juntas.</p>
+<p>— O painel não mentiu — disse o Davi, de manhã. — Ele só confundiu a hora em que a água passou com a hora em que a notícia chegou.</p>
+<p><strong>Para quem é.</strong> Para quem vai lidar com dados que não param de chegar.</p>
+<h3 id="a-ideia-central-a-conta-que-nunca-termina">A ideia central: a conta que nunca termina</h3>
+<p>Até aqui, o arquivo tinha fim. Isso é o processamento em <strong>lote</strong> (<em>batch</em>). Quando os dados chegam sem parar, fala-se em <strong>fluxo</strong> (<em>streaming</em>). Não dá para esperar o fim, então a conta é feita por <strong>janelas</strong> de tempo.</p>
+<p>Os medidores são parte da <strong>Internet das Coisas</strong> (IoT): objetos com sensor e rede. Três fatos valem para quase todos eles:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a conta que nunca termina: Fato, O que causa" tabindex="0"><table>
+<thead><tr><th scope="col">Fato</th><th scope="col">O que causa</th></tr></thead>
+<tbody>
+<tr><td>a mensagem <strong>atrasa</strong></td><td>a leitura das 3h10 chega às 3h20</td></tr>
+<tr><td>a mensagem <strong>se repete</strong></td><td>sem confirmação, o aparelho manda outra vez</td></tr>
+<tr><td>a mensagem <strong>some</strong></td><td>acabou a bateria, caiu a antena</td></tr>
+</tbody></table></div>
+<p>Por isso cada leitura carrega dois tempos: o <strong>do evento</strong>, quando a água passou, e o <strong>da chegada</strong>, quando a companhia soube. As contas usam o do evento.</p>
+<p>Resta decidir até quando esperar pelos atrasados. Esse limite se chama <strong>marca d'água</strong> (<em>watermark</em>). O nome não tem a ver com a companhia; é o termo usado pelas ferramentas.</p>
+<h3 id="exemplo-completo-a-antena-que-caiu">Exemplo completo: a antena que caiu</h3>
+<p>Janelas de dez minutos. Cada leitura traz a casa, o minuto do evento e os litros, e elas aparecem na ordem de chegada. Os minutos foram encurtados para caber na tela; os medidores de Serra Clara mandam de quinze em quinze.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const criarFluxo = (tamanho, espera) =&gt; {
+  const abertas = new Map(), vistas = new Set();
+  let maior = 0, repetidas = 0, tarde = 0;
+  return {
+    receber({ casa, minuto, litros }) {
+      const chave = `${casa}@${minuto}`;
+      if (vistas.has(chave)) { repetidas++; return []; }
+      vistas.add(chave);
+      const janela = Math.floor(minuto / tamanho) * tamanho;
+      if (janela + tamanho &lt;= maior - espera) { tarde++; return []; }
+      abertas.set(janela, (abertas.get(janela) ?? 0) + litros);
+      maior = Math.max(maior, minuto);
+      const fechadas = [...abertas].filter(([j]) =&gt; j + tamanho &lt;= maior - espera).sort((a, b) =&gt; a[0] - b[0]);
+      for (const [j] of fechadas) abertas.delete(j);
+      return fechadas;
+    },
+    resumo: () =&gt; ({ repetidas, tarde, abertas: abertas.size }),
+  };
+};
+const chegadas = [
+  { casa: 1, minuto: 1, litros: 5 }, { casa: 2, minuto: 4, litros: 5 },
+  { casa: 1, minuto: 12, litros: 5 }, { casa: 1, minuto: 12, litros: 5 },
+  { casa: 2, minuto: 8, litros: 7 }, { casa: 1, minuto: 23, litros: 5 },
+  { casa: 2, minuto: 14, litros: 5 }, { casa: 1, minuto: 36, litros: 5 },
+  { casa: 2, minuto: 6, litros: 9 },
+];
+for (const espera of [0, 5, 30]) {
+  const f = criarFluxo(10, espera);
+  const saiu = chegadas.flatMap((c) =&gt; f.receber(c));
+  console.log(`espera ${espera}:`, saiu.map(([j, l]) =&gt; `${j}-${j + 10}min=${l}`).join(' ') || '(nada fechou)', f.resumo());
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>espera 0: 0-10min=10 10-20min=5 20-30min=5 { repetidas: 1, tarde: 3, abertas: 1 }
+espera 5: 0-10min=17 10-20min=10 20-30min=5 { repetidas: 1, tarde: 1, abertas: 1 }
+espera 30: (nada fechou) { repetidas: 1, tarde: 0, abertas: 4 }</samp></pre>
+<p>São três respostas para os mesmos dados. <strong>Sem espera</strong>, o painel fala logo e perde os atrasados. <strong>Com cinco minutos</strong>, entram os dois que se atrasaram um pouco, e um fica de fora. <strong>Com trinta</strong>, nada se perde, e nenhuma janela fechou ainda.</p>
+<p>Não há valor certo para todos. Para cobrar a conta do mês, espere dias. Para avisar de um cano estourado, espere minutos e aceite corrigir depois. O importante é <strong>contar os que ficaram de fora</strong>, para saber quanto se está perdendo.</p>
+<p>Repare também no cuidado com a repetida: a chave é <em>casa e minuto</em>. No nosso exemplo, <code>vistas</code> cresce para sempre. Num sistema de verdade, chaves de janelas fechadas são jogadas fora, ou a memória acaba.</p>
+<h4 id="silencio-nao-e-zero">Silêncio não é zero</h4>
+<p>A história da abertura tem outra lição. &quot;Ninguém gastou água&quot; e &quot;ninguém me contou&quot; são coisas diferentes, e o painel mostrava as duas como zero.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const estado = (recebidas, esperadas, litros) =&gt; {
+  const parte = recebidas / esperadas;
+  if (!(parte &gt;= 0.5)) return `sem notícia (${recebidas} de ${esperadas} medidores)`;
+  return `${litros} L${parte &lt; 0.95 ? ' (parcial)' : ''}`;
+};
+console.log('Porto: ', estado(0, 900, 0));
+console.log('Lagoa: ', estado(880, 900, 4100));
+console.log('Morro: ', estado(700, 900, 2900));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Porto:  sem notícia (0 de 900 medidores)
+Lagoa:  4100 L
+Morro:  2900 L (parcial)</samp></pre>
+<h4 id="como-fica-em-pyspark">Como fica em PySpark</h4>
+<blockquote><p>O bloco abaixo <strong>não foi executado aqui</strong>. Ele mostra a forma, conferida com o guia do Spark. Os nomes das pastas são inventados.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>from pyspark.sql import SparkSession, functions as F
+
+spark = SparkSession.builder.appName(&quot;fluxo&quot;).getOrCreate()
+
+leituras = (
+    spark.readStream
+    .schema(&quot;casa INT, quando TIMESTAMP, litros INT&quot;)
+    .json(&quot;cru/chegando&quot;)
+)
+por_janela = (
+    leituras.withWatermark(&quot;quando&quot;, &quot;5 minutes&quot;)
+    .dropDuplicates([&quot;casa&quot;, &quot;quando&quot;])
+    .groupBy(F.window(&quot;quando&quot;, &quot;10 minutes&quot;))
+    .agg(F.sum(&quot;litros&quot;).alias(&quot;litros&quot;))
+)
+consulta = por_janela.writeStream.outputMode(&quot;append&quot;).format(&quot;console&quot;).start()
+consulta.awaitTermination()</code></pre></div>
+<p>É quase o mesmo código de um arquivo parado. Mudam a leitura, que pede o formato declarado, a marca d'água, a saída e o fato de que ele não termina. Com <code>append</code>, cada janela aparece uma vez só, depois de fechada.</p>
+<h3 id="passo-a-passo-uma-conta-em-fluxo">Passo a passo: uma conta em fluxo</h3>
+<ol>
+<li>Pergunte se precisa mesmo ser na hora. Um lote por hora é bem mais simples.</li>
+<li>Garanta que cada mensagem traz a hora do evento e uma chave.</li>
+<li>Escolha o tamanho da janela pela decisão que ela apoia.</li>
+<li>Escolha a espera e diga ao usuário que o número é parcial.</li>
+<li>Conte repetidas, atrasadas e ausentes. Mostre &quot;sem notícia&quot;, e não zero.</li>
+<li>Refaça o dia em lote, com tudo o que chegou, e compare.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Olhe um painel ou aplicativo que você usa e descubra: ele mostra a hora do dado ou a hora em que atualizou a tela?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A hora do evento, a espera e o que fazer quando ninguém manda nada.</p>
+<h3 id="exercicios-a-janela-certa">A janela certa</h3>
+<h4 id="exercicios-1-feita-as-10h09-chegou-as-10h21">1. Feita às 10h09, chegou às 10h21</h4>
+<p><strong>Enunciado.</strong> Uma leitura foi feita às 10h09 e chegou às 10h21. As janelas são de dez minutos. Em qual delas entra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A água passou às 10h09. A demora foi da mensagem.</p>
+<p><strong>Resposta:</strong> <strong>na das 10h00 às 10h10</strong>, porque vale a hora do evento.</p>
+</div></details>
+<h4 id="exercicios-2-quando-a-janela-fecha">2. Quando a janela fecha</h4>
+<p><strong>Enunciado.</strong> A espera é de cinco minutos. Quando fecha a janela das 10h00 às 10h10, no programa do capítulo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O programa olha o maior horário de evento que já viu. A janela termina às 10h10, e mais cinco dá 10h15.</p>
+<p><strong>Resposta:</strong> <strong>quando chegar uma leitura das 10h15 ou mais tarde</strong>. O relógio dele anda com os eventos.</p>
+</div></details>
+<h4 id="exercicios-3-silencio-total">3. Silêncio total</h4>
+<p><strong>Enunciado.</strong> E se, no programa do capítulo, nenhuma leitura nova chegar? O que acontece com a janela aberta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O relógio dele só anda quando chega um evento mais novo. Sem evento, ele para.</p>
+<p><strong>Resposta:</strong> <strong>a janela não fecha</strong>. É preciso um aviso separado para o silêncio.</p>
+</div></details>
+<h4 id="exercicios-4-o-relogio-adiantado">4. O relógio adiantado</h4>
+<p><strong>Enunciado.</strong> Um medidor está com o relógio um dia adiantado. Que estrago uma leitura dele causa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Ela vira o maior horário já visto. A marca d'água salta um dia, e todas as janelas de hoje fecham.</p>
+<p><strong>Resposta:</strong> <strong>fecha janelas antes da hora</strong>, e as leituras boas passam a chegar tarde. Recuse eventos do futuro.</p>
+</div></details>
+<h3 id="exercicios-repetidas-e-filas">Repetidas e filas</h3>
+<h4 id="exercicios-5-a-chave-que-joga-fora-demais">5. A chave que joga fora demais</h4>
+<p><strong>Enunciado.</strong> Para achar repetidas, alguém usou só o número da casa como chave. Que erro isso causa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A casa manda uma leitura boa a cada quinze minutos. Todas têm o mesmo número de casa.</p>
+<p><strong>Resposta:</strong> <strong>a segunda leitura boa seria descartada</strong>. A chave é a casa e a hora do evento.</p>
+</div></details>
+<h4 id="exercicios-6-a-fila-que-nao-para-de-crescer">6. A fila que não para de crescer</h4>
+<p><strong>Enunciado.</strong> Chegam 500 mensagens por segundo, e o programa trata 400. De quanto é a fila depois de uma hora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Sobram 100 por segundo, e uma hora tem 3.600 segundos. 100 × 3.600.</p>
+<p><strong>Resposta:</strong> <strong>360.000 mensagens</strong>. E continua crescendo enquanto entrar mais do que sai.</p>
+</div></details>
+<h3 id="exercicios-fluxo-ou-lote">Fluxo ou lote</h3>
+<h4 id="exercicios-7-a-conta-do-mes">7. A conta do mês</h4>
+<p><strong>Enunciado.</strong> A conta de água sai uma vez por mês. Precisa ser calculada em fluxo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O prazo é de dias, e a conta precisa estar completa, com os atrasados.</p>
+<p><strong>Resposta:</strong> <strong>não, basta um lote</strong>. Fluxo é para quando esperar custa caro.</p>
+</div></details>
+<h4 id="exercicios-8-dois-totais-para-o-mesmo-dia">8. Dois totais para o mesmo dia</h4>
+<p><strong>Enunciado.</strong> O fluxo somou 98.000 litros no dia. O lote, refeito à noite, deu 100.000. Qual dos dois está errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O lote viu tudo o que chegou. O fluxo fechou janelas no meio do caminho. A diferença é de 2.000 litros, ou 2%.</p>
+<p><strong>Resposta:</strong> <strong>talvez nenhum</strong>. Some os litros das leituras que chegaram tarde e veja se dão os 2.000.</p>
+</div></details>
+<h4 id="exercicios-9-o-onibus-que-nao-aparece">9. O ônibus que não aparece</h4>
+<p><strong>Enunciado.</strong> Um aplicativo mostra &quot;nenhum ônibus na linha&quot; quando o sinal dos ônibus cai. Que defeito ele esconde de quem espera no ponto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> &quot;Não há ônibus&quot; e &quot;não recebi a posição&quot; aparecem iguais. Quem lê a primeira vai embora a pé.</p>
+<p><strong>Resposta:</strong> <strong>a queda do próprio sinal</strong>. A tela devia dizer &quot;sem notícia desde&quot;, com a hora do último dado.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-caminhoes-fabricas-e-leitos">1. Caminhões, fábricas e leitos</h3>
+<p>A página do Kafka lista usos de dados que não param de chegar: acompanhar carros e cargas, ler sensores de fábricas e de parques eólicos, vigiar pacientes no hospital para perceber cedo uma mudança.</p>
+<p>Nos três, a resposta perde o valor se demorar. É isso que justifica o fluxo, e não a quantidade.</p>
+<p><strong>O que fazer:</strong> escreva quanto custa receber a resposta uma hora depois. Se não custar nada, faça um lote por hora e durma tranquilo.</p>
+<p><strong>Fonte:</strong> <a href="https://kafka.apache.org/intro" target="_blank" rel="noopener noreferrer">Kafka, introdução<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-ate-quando-lembrar-das-repetidas">2. Até quando lembrar das repetidas</h3>
+<p>Para tirar repetidas de um fluxo, o programa precisa lembrar do que já viu. O guia do Spark explica que, sem marca d'água, ele guarda <strong>tudo</strong>, porque uma repetida pode chegar a qualquer momento. Com ela, o que é antigo demais é esquecido, e a memória não cresce sem fim.</p>
+<p><strong>O que fazer:</strong> pergunte a quem envia por quanto tempo uma mensagem pode ser repetida. Use esse prazo como espera. Se ele for longo, lembre que as janelas também demoram mais a fechar, e compare com a pressa da decisão. Acompanhe a memória do programa por uma semana.</p>
+<p><strong>Fonte:</strong> <a href="https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html" target="_blank" rel="noopener noreferrer">Spark, guia de fluxo<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-geladeira-da-vacina">3. A geladeira da vacina</h3>
+<p><strong>Exemplo nosso:</strong> um posto recebe a temperatura da geladeira a cada cinco minutos. Numa sexta, o sensor ficou sem bateria. A tela continuou mostrando 5 graus, o último valor recebido, até segunda-feira.</p>
+<p><strong>O que fazer:</strong> mostre sempre a hora do último dado ao lado do valor. Passados três envios sem notícia, troque o número por &quot;sem notícia desde&quot; e avise alguém.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Tópicos de Big Data em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/big-data-em-python/a-tabela-na-mao"><span>Anterior:</span> A tabela na mão</a>
+          <a class="passar__depois" href="/disciplinas/big-data-em-python/do-dado-ao-aviso"><span>Próximo:</span> Do dado ao aviso</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

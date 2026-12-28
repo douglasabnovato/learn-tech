@@ -1,0 +1,308 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um arquivo em pedaços | Tópicos de Big Data em Python | learnTECH</title>
+    <meta name="description" content="Blocos, cópias e índice: guardar contando com a quebra, e por que cópia não é backup." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/um-arquivo-em-pedacos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um arquivo em pedaços | Tópicos de Big Data em Python | learnTECH" />
+    <meta property="og:description" content="Blocos, cópias e índice: guardar contando com a quebra, e por que cópia não é backup." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/big-data-em-python/um-arquivo-em-pedacos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/big-data-em-python">Tópicos de Big Data em Python</a></li>
+            <li><span aria-current="page">Um arquivo em pedaços</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Tópicos de Big Data em Python: capítulo 3 de 9</p>
+        <h1>Um arquivo em pedaços</h1>
+        <p class="faixa__resumo">Blocos, cópias e índice: guardar contando com a quebra, e por que cópia não é backup.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-arquivo-em-pedacos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-contar-com-a-quebra">A ideia central: contar com a quebra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-cinco-computadores-velhos">Exemplo completo: cinco computadores velhos</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher-onde-guardar">Passo a passo: escolher onde guardar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-contas-do-disco">As contas do disco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quantos-blocos">1. Quantos blocos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-tres-vezes-o-disco">2. Três vezes o disco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantas-podem-cair">3. Quantas podem cair</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-onde-fica-cada-coisa">Onde fica cada coisa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-as-tres-na-mesma-maquina">4. As três na mesma máquina</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-indice-parou">5. O índice parou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-um-milhao-de-miudezas">6. Um milhão de miudezas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-lugar-certo">Escolher o lugar certo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-telefone-novo-do-seu-olavo">7. O telefone novo do Seu Olavo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quem-viaja-ate-quem">8. Quem viaja até quem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-semana-de-zeros">9. A semana de zeros</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-indice-que-acorda-desconfiado">1. O índice que acorda desconfiado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-lixeira-que-esvazia-sozinha">2. A lixeira que esvazia sozinha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-as-fotos-da-formatura">3. As fotos da formatura</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Um ano de leituras cabe num disco. Foi o que a companhia fez: um computador na sala dos fundos, com um disco grande. Numa quinta-feira, o disco fez um clique e parou.</p>
+<p>— E a cópia? — perguntou a Iolanda.
+— Está no mesmo computador — disse a Rute. — Em outra pasta.</p>
+<p>Na sala, havia cinco computadores velhos que ninguém usava. O Davi olhou para eles.</p>
+<p>— E se cada um guardasse um pedaço? E se cada pedaço ficasse em três deles?</p>
+<p><strong>Para quem é.</strong> Para quem quer saber como se guarda o que é grande demais, ou importante demais, para um disco só.</p>
+<h3 id="a-ideia-central-contar-com-a-quebra">A ideia central: contar com a quebra</h3>
+<p>Um disco quebra de vez em quando. Com mil máquinas, alguma está sempre quebrada. O manual do <a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html" target="_blank" rel="noopener noreferrer">HDFS<span class="sr-only"> (abre em nova aba)</span></a>, o sistema de arquivos do Hadoop, parte daí: a falha é <strong>a regra, e não a exceção</strong>. Quatro escolhas saem dessa frase:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: contar com a quebra: Escolha, O que quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Escolha</th><th scope="col">O que quer dizer</th></tr></thead>
+<tbody>
+<tr><td><strong>blocos</strong></td><td>o arquivo é cortado em pedaços grandes, espalhados pelas máquinas</td></tr>
+<tr><td><strong>cópias</strong></td><td>cada bloco existe em mais de uma máquina; três é o caso mais comum</td></tr>
+<tr><td><strong>um índice</strong></td><td>uma máquina, o <em>NameNode</em>, sabe onde está cada bloco; as outras, os <em>DataNodes</em>, guardam</td></tr>
+<tr><td><strong>escrever uma vez</strong></td><td>o arquivo pronto só muda no fim; não se mexe no meio</td></tr>
+</tbody></table></div>
+<p>A quinta escolha é a que liga este capítulo ao anterior: <strong>mover a conta é mais barato que mover o dado</strong>. O programa pequeno viaja até o bloco grande.</p>
+<p>O <strong>Hadoop</strong> é o conjunto: o HDFS guarda, o MapReduce calcula, e o <a href="https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html" target="_blank" rel="noopener noreferrer">YARN<span class="sr-only"> (abre em nova aba)</span></a> reparte memória e processador entre os trabalhos. Em volta dele cresceram outros programas, como o <a href="https://hive.apache.org/" target="_blank" rel="noopener noreferrer">Hive<span class="sr-only"> (abre em nova aba)</span></a>, que aceita perguntas em SQL.</p>
+<h3 id="exemplo-completo-cinco-computadores-velhos">Exemplo completo: cinco computadores velhos</h3>
+<p>O arquivo de um mês tem 14 GB. Vamos cortá-lo em blocos de 128 MB, guardar três cópias de cada um e depois desligar máquinas.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const maquinas = ['m1', 'm2', 'm3', 'm4', 'm5'];
+const tamanhoMB = 14_000, blocoMB = 128, copias = 3;
+const quantos = Math.ceil(tamanhoMB / blocoMB);
+
+const indice = Array.from({ length: quantos }, (_, i) =&gt;
+  Array.from({ length: copias }, (_, c) =&gt; maquinas[(i + c * (1 + i % 2)) % 5]));
+
+console.log('blocos:', quantos, '| cópias ao todo:', indice.flat().length);
+console.log('ocupa', (tamanhoMB * copias / 1000), 'GB para guardar', tamanhoMB / 1000);
+for (const m of maquinas) console.log(m, 'guarda', indice.filter((b) =&gt; b.includes(m)).length, 'blocos');
+
+const perdidos = (...fora) =&gt; indice.filter((onde) =&gt; onde.every((m) =&gt; fora.includes(m))).length;
+console.log('cai m1:', perdidos('m1'), 'perdidos');
+console.log('caem m1 e m2:', perdidos('m1', 'm2'), 'perdidos');
+console.log('caem m1, m2 e m3 ao mesmo tempo:', perdidos('m1', 'm2', 'm3'), 'perdidos');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>blocos: 110 | cópias ao todo: 330
+ocupa 42 GB para guardar 14
+m1 guarda 66 blocos
+m2 guarda 66 blocos
+m3 guarda 66 blocos
+m4 guarda 66 blocos
+m5 guarda 66 blocos
+cai m1: 0 perdidos
+caem m1 e m2: 0 perdidos
+caem m1, m2 e m3 ao mesmo tempo: 11 perdidos</samp></pre>
+<p>Com três cópias, caem duas máquinas e nada se perde. Com três ao mesmo tempo, alguns blocos somem. Por isso o sistema se refaz sozinho: cada máquina manda um <strong>sinal de vida</strong> ao índice. Quando uma fica calada por um tempo (no HDFS, mais de dez minutos, se ninguém mudar o ajuste), o índice manda copiar de novo, nas que sobraram, o que ela guardava.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const refazer = (morta) =&gt; {
+  let feitas = 0;
+  for (const onde of indice) {
+    const i = onde.indexOf(morta);
+    if (i &lt; 0) continue;
+    onde[i] = maquinas.find((m) =&gt; m !== morta &amp;&amp; !onde.includes(m));
+    feitas++;
+  }
+  return feitas;
+};
+console.log('m1 calou; cópias refeitas:', refazer('m1'));
+console.log('blocos com 3 cópias:', indice.filter((b) =&gt; new Set(b).size === 3).length, 'de', quantos);
+console.log('agora caem m2 e m3:', perdidos('m2', 'm3'), 'perdidos');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>m1 calou; cópias refeitas: 66
+blocos com 3 cópias: 110 de 110
+agora caem m2 e m3: 0 perdidos</samp></pre>
+<h4 id="tres-copias-nao-sao-um-backup">Três cópias não são um backup</h4>
+<p>Se alguém mandar apagar o arquivo, as três cópias somem juntas. O HDFS pode ter uma lixeira, que segura o arquivo por um tempo; ela ajuda, e não substitui o backup. Se o programa gravar lixo, há três cópias do lixo. A cópia espalhada protege da <strong>máquina que quebra</strong>. Do <strong>engano</strong>, protege uma cópia de outro dia, guardada em outro lugar.</p>
+<h4 id="e-o-banco-de-dados">E o banco de dados?</h4>
+<p>Os dois guardam dados, e servem a trabalhos diferentes:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: E o banco de dados?: Banco relacional, HDFS" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Banco relacional</th><th scope="col">HDFS</th></tr></thead>
+<tbody>
+<tr><th scope="row">guarda</th><td>linhas em tabelas, com regras</td><td>arquivos, de qualquer tipo</td></tr>
+<tr><th scope="row">é bom em</th><td>achar e mudar <strong>uma</strong> linha, já</td><td>ler <strong>tudo</strong>, de ponta a ponta</td></tr>
+<tr><th scope="row">mudar no meio</th><td>sim, com transação</td><td>não; só acrescentar no fim</td></tr>
+<tr><th scope="row">quem confere o formato</th><td>o banco, ao gravar</td><td>o programa, ao ler</td></tr>
+<tr><th scope="row">em Serra Clara</th><td>cadastro das casas, contas a pagar</td><td>todas as leituras, desde o começo</td></tr>
+</tbody></table></div>
+<p>&quot;Qual o telefone do Seu Olavo?&quot; é pergunta para o banco. &quot;Qual foi a hora de maior consumo em cada mês, desde o começo?&quot; é leitura de ponta a ponta.</p>
+<h3 id="passo-a-passo-escolher-onde-guardar">Passo a passo: escolher onde guardar</h3>
+<ol>
+<li>Pergunte: vou buscar uma linha ou ler tudo?</li>
+<li>Pergunte: o dado muda depois de gravado?</li>
+<li>Uma linha que muda pede banco de dados. Muito dado que só cresce pede arquivo.</li>
+<li>Decida quantas máquinas podem cair sem perda. As cópias são esse número mais uma.</li>
+<li>Multiplique o tamanho pelas cópias antes de comprar disco.</li>
+<li>Guarde também um backup, em outro lugar e com data.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escolha um arquivo que você não pode perder e responda: em quantos lugares ele está, e algum deles sobrevive se você apagar o original por engano?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Blocos, cópias e índice, com as contas que se fazem antes de comprar disco.</p>
+<h3 id="exercicios-as-contas-do-disco">As contas do disco</h3>
+<h4 id="exercicios-1-quantos-blocos">1. Quantos blocos</h4>
+<p><strong>Enunciado.</strong> Um arquivo de 1.000 MB é cortado em blocos de 128 MB. Quantos blocos são?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 1.000 ÷ 128 = 7,8. Sete blocos ficam cheios, e o que sobra vai para mais um.</p>
+<p><strong>Resposta:</strong> <strong>oito blocos</strong>, e o último fica incompleto.</p>
+</div></details>
+<h4 id="exercicios-2-tres-vezes-o-disco">2. Três vezes o disco</h4>
+<p><strong>Enunciado.</strong> Um ano de leituras ocupa 168 GB. Quanto disco é preciso com três cópias de cada bloco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Multiplique o tamanho pelo número de cópias: 168 × 3.</p>
+<p><strong>Resposta:</strong> <strong>504 GB</strong>. Faça essa conta antes de comprar.</p>
+</div></details>
+<h4 id="exercicios-3-quantas-podem-cair">3. Quantas podem cair</h4>
+<p><strong>Enunciado.</strong> Com duas cópias de cada bloco, em máquinas diferentes, quantas podem cair ao mesmo tempo com a garantia de nada se perder?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Se cai uma, a outra cópia continua de pé. Se caem duas, somem os blocos que estavam só naquelas duas.</p>
+<p><strong>Resposta:</strong> <strong>uma, qualquer que seja</strong>. As cópias são as quedas que se aguenta, mais uma.</p>
+</div></details>
+<h3 id="exercicios-onde-fica-cada-coisa">Onde fica cada coisa</h3>
+<h4 id="exercicios-4-as-tres-na-mesma-maquina">4. As três na mesma máquina</h4>
+<p><strong>Enunciado.</strong> Por que não guardar as três cópias de um bloco na mesma máquina, em discos ou pastas diferentes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A companhia fez o caso mais fraco: outra pasta, no mesmo disco. Outro disco já protege do disco que quebra. Falta proteger da máquina que para, com todos os discos dentro.</p>
+<p><strong>Resposta:</strong> <strong>porque a máquina pode parar inteira</strong>. Só uma cópia em outra máquina protege disso.</p>
+</div></details>
+<h4 id="exercicios-5-o-indice-parou">5. O índice parou</h4>
+<p><strong>Enunciado.</strong> A máquina que guarda o índice parou, e as outras seguem ligadas. O que acontece com os blocos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Os blocos continuam nos discos. O que falta é saber que bloco é de qual arquivo e onde está.</p>
+<p><strong>Resposta:</strong> <strong>estão lá, e ninguém os acha</strong>. Por isso o índice também precisa de cópia e de uma máquina reserva.</p>
+</div></details>
+<h4 id="exercicios-6-um-milhao-de-miudezas">6. Um milhão de miudezas</h4>
+<p><strong>Enunciado.</strong> O que o HDFS prefere guardar: um milhão de arquivos de 1 KB, ou um arquivo de 1 GB?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O total é quase igual. A diferença está no índice, que guarda uma anotação para cada arquivo e cada bloco.</p>
+<p><strong>Resposta:</strong> <strong>um arquivo de 1 GB</strong>. As miudezas enchem o índice sem encher os discos.</p>
+</div></details>
+<h3 id="exercicios-escolher-o-lugar-certo">Escolher o lugar certo</h3>
+<h4 id="exercicios-7-o-telefone-novo-do-seu-olavo">7. O telefone novo do Seu Olavo</h4>
+<p><strong>Enunciado.</strong> O Seu Olavo mudou de telefone. Dá para corrigir só essa linha no meio de um arquivo do HDFS?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O arquivo pronto só cresce no fim. Para mudar o meio, seria preciso gravar outro arquivo inteiro.</p>
+<p><strong>Resposta:</strong> <strong>não dá</strong>. Cadastro que muda fica num banco de dados.</p>
+</div></details>
+<h4 id="exercicios-8-quem-viaja-ate-quem">8. Quem viaja até quem</h4>
+<p><strong>Enunciado.</strong> O arquivo está em blocos de 128 MB, e a soma de um bloco cabe em 20 caracteres. O que deve viajar pela rede?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Mandar o bloco até o programa gasta 128 milhões de caracteres. Mandar o programa até o bloco gasta pouco, e a volta são 20.</p>
+<p><strong>Resposta:</strong> <strong>o programa vai, e a soma volta</strong>. Mover a conta sai mais barato que mover o dado.</p>
+</div></details>
+<h4 id="exercicios-9-a-semana-de-zeros">9. A semana de zeros</h4>
+<p><strong>Enunciado.</strong> Um programa com defeito trocou uma semana de leituras por zeros. Há três cópias de cada bloco, em três máquinas. Dá para recuperar a semana?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O defeito gravou por cima, e as três cópias guardam os mesmos zeros. Nenhuma máquina quebrou, e por isso nada pareceu errado.</p>
+<p><strong>Resposta:</strong> <strong>só com um backup de antes do defeito</strong>, ou refazendo a partir do cru. As cópias protegem da quebra, e não do engano.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-indice-que-acorda-desconfiado">1. O índice que acorda desconfiado</h3>
+<p>Quando o índice do HDFS liga, ele entra num modo de segurança. Espera as máquinas dizerem que blocos têm e só sai depois que uma parte combinada deles foi confirmada, com mais trinta segundos de folga. Aí manda copiar o que estiver com cópias de menos.</p>
+<p><strong>O que fazer:</strong> depois de uma queda, não libere o sistema só porque ele ligou. Escreva uma lista do que precisa ser conferido antes de abrir a porta.</p>
+<p><strong>Fonte:</strong> <a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html" target="_blank" rel="noopener noreferrer">Hadoop, desenho do HDFS<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-lixeira-que-esvazia-sozinha">2. A lixeira que esvazia sozinha</h3>
+<p>No HDFS, se a lixeira estiver ligada, o arquivo apagado pelos comandos comuns vai para lá e pode ser recuperado por um tempo. Vencido o prazo, o índice apaga de vez, e os blocos são liberados.</p>
+<p><strong>O que fazer:</strong> descubra, no serviço que você usa, se existe lixeira, se ela está ligada e quantos dias guarda. Depois, recupere um arquivo de teste para ter certeza.</p>
+<p><strong>Fonte:</strong> <a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html" target="_blank" rel="noopener noreferrer">Hadoop, desenho do HDFS<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-as-fotos-da-formatura">3. As fotos da formatura</h3>
+<p><strong>Exemplo nosso:</strong> um fotógrafo guarda os trabalhos em dois discos, na mesma gaveta. A cópia protege do disco que quebra. Não protege do furto da gaveta nem da pasta apagada por engano e depois &quot;sincronizada&quot; nos dois.</p>
+<p><strong>O que fazer:</strong> leve uma das cópias para outro endereço, com data, e não a atualize no mesmo dia que a primeira. Uma vez por mês, abra uma foto de lá.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Tópicos de Big Data em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/big-data-em-python/dividir-a-conta-entre-muitos"><span>Anterior:</span> Dividir a conta entre muitos</a>
+          <a class="passar__depois" href="/disciplinas/big-data-em-python/o-lago-e-o-deposito"><span>Próximo:</span> O lago e o depósito</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

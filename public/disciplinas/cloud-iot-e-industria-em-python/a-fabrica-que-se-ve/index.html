@@ -1,0 +1,314 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A fábrica que se vê | Aplicações de Cloud, IoT e Indústria 4.0 em Python | learnTECH</title>
+    <meta name="description" content="Indústria 4.0 sem etiqueta: trocar antes de quebrar, conferir com câmera e respeitar quem trabalha." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/cloud-iot-e-industria-em-python/a-fabrica-que-se-ve" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A fábrica que se vê | Aplicações de Cloud, IoT e Indústria 4.0 em Python | learnTECH" />
+    <meta property="og:description" content="Indústria 4.0 sem etiqueta: trocar antes de quebrar, conferir com câmera e respeitar quem trabalha." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/cloud-iot-e-industria-em-python/a-fabrica-que-se-ve" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/cloud-iot-e-industria-em-python">Aplicações de Cloud, IoT e Indústria 4.0 em Python</a></li>
+            <li><span aria-current="page">A fábrica que se vê</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Aplicações de Cloud, IoT e Indústria 4.0 em Python: capítulo 7 de 9</p>
+        <h1>A fábrica que se vê</h1>
+        <p class="faixa__resumo">Indústria 4.0 sem etiqueta: trocar antes de quebrar, conferir com câmera e respeitar quem trabalha.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-fabrica-que-se-ve">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-maquina-conta-e-alguem-decide-melhor">A ideia central: a máquina conta, e alguém decide melhor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-trocar-antes-de-quebrar">Exemplo completo: trocar antes de quebrar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-o-primeiro-passo-numa-fabrica-pequena">Passo a passo: o primeiro passo numa fábrica pequena</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-que-manutencao-e-esta">Que manutenção é esta?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-filtro-do-calendario">1. O filtro do calendário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-filtro-entupido">2. O filtro entupido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quebra-de-900-reais">3. Quebra de 900 reais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-aviso">O aviso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-um-mes-em-silencio">4. Um mês em silêncio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-media-atrasa">5. A média atrasa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-trocaram-a-lampada">6. Trocaram a lâmpada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-perguntar-antes">Perguntar antes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-mofo-que-ninguem-mostrou">7. O mofo que ninguém mostrou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-maquina-4-0">8. A máquina 4.0</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-sensor-e-a-funcionaria">9. O sensor e a funcionária</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-ouvir-a-maquina-antes-da-quebra">1. Ouvir a máquina antes da quebra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-rotina-se-resolve-no-lugar">2. A rotina se resolve no lugar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-prensa-de-trinta-anos">3. A prensa de trinta anos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A queijaria cresceu. A prensa nova trouxe um folheto: &quot;pronta para a Indústria 4.0&quot;. A Dona Celeste leu em voz alta e perguntou o que era aquilo.</p>
+<p>— É a prensa contar o que está fazendo — disse o Ravi.
+— Eu já sei o que ela faz. Ela prensa.
+— A senhora sabe que ela está fazendo mais força que no mês passado?</p>
+<p>Ela não sabia. O rolamento estava no fim, e a prensa parou na véspera da feira.</p>
+<p><strong>Para quem é.</strong> Para quem ouviu &quot;Indústria 4.0&quot; e quer saber o que muda no chão da fábrica.</p>
+<h3 id="a-ideia-central-a-maquina-conta-e-alguem-decide-melhor">A ideia central: a máquina conta, e alguém decide melhor</h3>
+<p>Conta-se a história da indústria em quatro viradas: o vapor, a eletricidade, o computador e, agora, <strong>máquinas que trocam dados</strong>. O nome &quot;Indústria 4.0&quot; veio de <a href="https://en.wikipedia.org/wiki/Fourth_Industrial_Revolution" target="_blank" rel="noopener noreferrer">uma estratégia do governo alemão<span class="sr-only"> (abre em nova aba)</span></a>. Ele virou também etiqueta de venda, e por isso convém perguntar o que há por trás.</p>
+<p>Quatro princípios ajudam a separar uma coisa da outra:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a máquina conta, e alguém decide melhor: Princípio, A pergunta, Na queijaria" tabindex="0"><table>
+<thead><tr><th scope="col">Princípio</th><th scope="col">A pergunta</th><th scope="col">Na queijaria</th></tr></thead>
+<tbody>
+<tr><td><strong>conexão</strong></td><td>as máquinas trocam dados?</td><td>a prensa e a câmara publicam no mesmo lugar</td></tr>
+<tr><td><strong>informação clara</strong></td><td>dá para ver o que acontece?</td><td>a força da prensa num gráfico, ao lado do normal</td></tr>
+<tr><td><strong>ajuda a quem trabalha</strong></td><td>a pessoa decide melhor?</td><td>&quot;troque o rolamento esta semana&quot;</td></tr>
+<tr><td><strong>decisão perto da máquina</strong></td><td>o simples se resolve ali?</td><td>a prensa para sozinha se a força passar do limite, para poupar a máquina</td></tr>
+</tbody></table></div>
+<p>Se a máquina só tem uma tela bonita, ela é uma máquina com tela.</p>
+<h3 id="exemplo-completo-trocar-antes-de-quebrar">Exemplo completo: trocar antes de quebrar</h3>
+<p>Há três jeitos de cuidar de uma máquina. <strong>Corretiva</strong>: conserta quando quebra. <strong>Preventiva</strong>: troca por calendário. <strong>Preditiva</strong>: mede o estado e troca quando ele muda.</p>
+<p>A força da prensa varia todo dia. O que interessa é se ela saiu do <strong>costume</strong>. O programa aprende o costume nos trinta primeiros dias e avisa quando a média da semana se afasta demais.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>let semente = 9;
+const sorteio = () =&gt; (semente = (semente * 1103515245 + 12345) % 2147483648) / 2147483648;
+const forca = Array.from({ length: 90 }, (_, dia) =&gt; 50 + (sorteio() - 0.5) * 6 + (dia &gt; 55 ? (dia - 55) * 0.4 : 0));
+
+const media = (v) =&gt; v.reduce((s, x) =&gt; s + x, 0) / v.length;
+const desvio = (v) =&gt; { const m = media(v); return Math.sqrt(v.reduce((s, x) =&gt; s + (x - m) ** 2, 0) / (v.length - 1)); };
+const normal = forca.slice(0, 30), m = media(normal), d = desvio(normal);
+console.log(`costume: ${m.toFixed(1)}, variação ${d.toFixed(1)}`);
+
+const primeiroAviso = (janela, limite) =&gt; {
+  for (let dia = 30; dia &lt; 90; dia++) {
+    const v = media(forca.slice(dia - janela + 1, dia + 1));
+    if (v &gt; m + limite) return dia;
+  }
+  return null;
+};
+console.log('um dia só, 1 variação:  dia', primeiroAviso(1, d));
+console.log('um dia só, 3 variações: dia', primeiroAviso(1, 3 * d));
+console.log('média de 7, 1,5 variação: dia', primeiroAviso(7, 1.5 * d));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>costume: 49.7, variação 1.7
+um dia só, 1 variação:  dia 33
+um dia só, 3 variações: dia 62
+média de 7, 1,5 variação: dia 63</samp></pre>
+<p>O desgaste começa no dia 56. A primeira regra gritou antes disso: era só um dia ruim. As outras duas acertaram, cada uma no seu tempo. Olhar <strong>vários dias juntos</strong> permite um limite mais apertado sem alarme falso. Aqui, a média não ganhou tempo: ganhou sossego.</p>
+<p>E a conta que convence quem paga, com custos inventados:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const custos = { quebra: 9000, troca: 800, sensor: 600 };
+const ano = {
+  corretiva: 1.5 * custos.quebra,
+  preventiva: 6 * custos.troca + 0.2 * custos.quebra,
+  preditiva: 2 * custos.troca + 0.2 * custos.quebra + custos.sensor,
+};
+for (const [nome, v] of Object.entries(ano)) console.log(nome.padEnd(11), v.toFixed(0), 'reais por ano');
+console.log('com quebra barata (900):', (1.5 * 900).toFixed(0), 'contra', (2 * 800 + 0.2 * 900 + 600).toFixed(0));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>corretiva   13500 reais por ano
+preventiva  6600 reais por ano
+preditiva   4000 reais por ano
+com quebra barata (900): 1350 contra 2380</samp></pre>
+<p>A última linha é a que os folhetos esquecem. Se a quebra é barata <strong>e não machuca ninguém</strong>, esperar quebrar é a escolha certa. Ninguém põe sensor em lâmpada de corredor.</p>
+<h4 id="uma-camera-que-confere">Uma câmera que confere</h4>
+<p><strong>Visão de máquina</strong> é usar imagens para <a href="https://en.wikipedia.org/wiki/Machine_vision" target="_blank" rel="noopener noreferrer">inspecionar e separar peças<span class="sr-only"> (abre em nova aba)</span></a> de forma automática. Antes de pensar em rede neural, veja quanto se resolve com luz boa e uma conta. Aqui, um queijo visto de cima, em que <code>#</code> é queijo e <code>.</code> é mesa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const queijos = {
+  bom: ['..####..', '.######.', '.######.', '.######.', '..####..'],
+  rachado: ['..####..', '.##.###.', '.##..##.', '.###.##.', '..####..'],
+  torto: ['..###...', '.#####..', '.#####..', '..###...', '........'],
+};
+const medir = (img) =&gt; {
+  let area = 0, buracos = 0;
+  for (const linha of img) {
+    const a = linha.indexOf('#'), b = linha.lastIndexOf('#');
+    if (a &lt; 0) continue;
+    for (let x = a; x &lt;= b; x++) linha[x] === '#' ? area++ : buracos++;
+  }
+  return { area, buracos, veredito: buracos &gt; 1 ? 'separar: rachadura' : area &lt; 22 ? 'separar: pequeno' : 'passa' };
+};
+for (const [nome, img] of Object.entries(queijos)) console.log(nome, medir(img));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>bom { area: 26, buracos: 0, veredito: 'passa' }
+rachado { area: 22, buracos: 4, veredito: 'separar: rachadura' }
+torto { area: 16, buracos: 0, veredito: 'separar: pequeno' }</samp></pre>
+<p>Contar pontos resolve quando a mesa, a luz e a câmera <strong>não mudam</strong>. Quando o defeito tem mil formas, entra o aprendizado de máquina, com muitas fotos marcadas por quem entende. Nos dois casos, vale a separação do curso de Big Data: <a href="/disciplinas/big-data-em-python/do-dado-ao-aviso">precisão e cobertura</a>.</p>
+<h4 id="e-as-pessoas">E as pessoas?</h4>
+<p>A máquina que mede também pode vigiar. O mesmo sensor que mostra a prensa cansada mostra quanto tempo a funcionária parou. Combine antes <strong>para que</strong> o dado serve, conte a quem trabalha ali e não use para outra coisa. E a proteção das mãos de quem trabalha usa um dispositivo próprio para isso, e nunca só um programa de IoT. Quem conhece a máquina pelo barulho é a melhor pessoa para dizer se o aviso faz sentido.</p>
+<h3 id="passo-a-passo-o-primeiro-passo-numa-fabrica-pequena">Passo a passo: o primeiro passo numa fábrica pequena</h3>
+<ol>
+<li>Pergunte qual parada doeu mais no último ano.</li>
+<li>Ache um sinal que muda antes dela: força, calor, barulho, corrente.</li>
+<li>Meça por um mês sem avisar ninguém, só para aprender o costume.</li>
+<li>Escolha a janela e o limite, e veja quantos alarmes falsos dariam.</li>
+<li>Compare os custos: quebrar, trocar por calendário, medir.</li>
+<li>Mostre o aviso a quem opera e anote se ele estava certo.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Pense numa máquina que você usa e que já quebrou. Que sinal ela deu antes?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Cuidar da máquina, escolher o limite do aviso e saber para que o dado serve.</p>
+<h3 id="exercicios-que-manutencao-e-esta">Que manutenção é esta?</h3>
+<h4 id="exercicios-1-o-filtro-do-calendario">1. O filtro do calendário</h4>
+<p><strong>Enunciado.</strong> O filtro é trocado a cada três meses, esteja como estiver. Que tipo de manutenção é essa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Quem manda é o calendário. Ninguém olhou o filtro para decidir.</p>
+<p><strong>Resposta:</strong> <strong>preventiva, porque segue o calendário</strong> e não o estado do filtro.</p>
+</div></details>
+<h4 id="exercicios-2-o-filtro-entupido">2. O filtro entupido</h4>
+<p><strong>Enunciado.</strong> Agora o filtro é trocado quando a pressão antes dele sobe. Que tipo de manutenção é essa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A pressão sobe porque o filtro entupiu. A decisão vem de uma medida do estado, antes da quebra.</p>
+<p><strong>Resposta:</strong> <strong>preditiva, porque mede o estado</strong>. O filtro limpo fica, e o entupido sai.</p>
+</div></details>
+<h4 id="exercicios-3-quebra-de-900-reais">3. Quebra de 900 reais</h4>
+<p><strong>Enunciado.</strong> Cada quebra custa 900 reais. Esperando, há 1,5 quebra por ano. Pelo calendário, são 6 trocas de 800 reais e 0,2 quebra. Medindo, 2 trocas, 0,2 quebra e um sensor de 600. O que sai mais barato?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Esperar: 1,5 × 900 = 1.350. Pelo calendário: 6 × 800 + 0,2 × 900 = 4.980. Medir: 2 × 800 + 0,2 × 900 + 600 = 2.380.</p>
+<p><strong>Resposta:</strong> <strong>esperar quebrar, por 1.350 reais</strong>, contra 2.380 medindo e 4.980 pelo calendário. Isso só vale se a quebra não machucar ninguém.</p>
+</div></details>
+<h3 id="exercicios-o-aviso">O aviso</h3>
+<h4 id="exercicios-4-um-mes-em-silencio">4. Um mês em silêncio</h4>
+<p><strong>Enunciado.</strong> Por que medir a máquina por um mês antes de ligar os avisos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O aviso compara com o costume, e o costume é de cada máquina. Duas prensas iguais têm números diferentes.</p>
+<p><strong>Resposta:</strong> <strong>para saber o que é normal naquela máquina</strong>. Sem isso, o limite seria um palpite.</p>
+</div></details>
+<h4 id="exercicios-5-a-media-atrasa">5. A média atrasa</h4>
+<p><strong>Enunciado.</strong> A média de sete dias dá um aviso mais calmo, porém mais lento. Quando esse atraso é inaceitável?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Compare o atraso com a velocidade da falha. Um rolamento piora em semanas. Um motor sem óleo, em horas.</p>
+<p><strong>Resposta:</strong> <strong>quando a falha evolui em horas</strong>. Aí a janela tem de ser menor, ou é preciso outro sinal.</p>
+</div></details>
+<h4 id="exercicios-6-trocaram-a-lampada">6. Trocaram a lâmpada</h4>
+<p><strong>Enunciado.</strong> Trocaram a lâmpada da sala, e a câmera passou a recusar metade dos queijos. O que falhou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A conta de pontos supõe que a mesa, a luz e a câmera não mudam. Os queijos são os mesmos, e a luz mudou.</p>
+<p><strong>Resposta:</strong> <strong>a condição de a luz não mudar</strong>. Fixe a iluminação e confira a câmera todo dia com um queijo conhecido.</p>
+</div></details>
+<h3 id="exercicios-perguntar-antes">Perguntar antes</h3>
+<h4 id="exercicios-7-o-mofo-que-ninguem-mostrou">7. O mofo que ninguém mostrou</h4>
+<p><strong>Enunciado.</strong> O programa de visão mede área e buracos, e chega um queijo com mofo azul. O que ele diz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O programa não procura mofo. Se o queijo for grande e sem rachadura, as duas contas dão certo.</p>
+<p><strong>Resposta:</strong> <strong>ele diz que passa</strong>. O programa só vê o que mede, e nunca mediu a cor.</p>
+</div></details>
+<h4 id="exercicios-8-a-maquina-4-0">8. A máquina 4.0</h4>
+<p><strong>Enunciado.</strong> O vendedor diz que a máquina é 4.0. Que três perguntas fazer antes de pagar por isso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Tela bonita não basta. A máquina precisa dar dados, num formato que você consiga ler, para alguém decidir melhor.</p>
+<p><strong>Resposta:</strong> <strong>que dados ela dá, em que formato e quem vai decidir melhor com eles</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-o-sensor-e-a-funcionaria">9. O sensor e a funcionária</h4>
+<p><strong>Enunciado.</strong> O gerente quer usar o sensor da prensa para medir quanto tempo a funcionária parou. O que responder?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O sensor foi posto para cuidar do rolamento, e foi isso que se combinou. Vigiar pessoas é outra finalidade.</p>
+<p><strong>Resposta:</strong> <strong>que o dado foi combinado para outra coisa</strong>. Mudar o uso pede nova conversa, com quem é medido na mesa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-ouvir-a-maquina-antes-da-quebra">1. Ouvir a máquina antes da quebra</h3>
+<p>A manutenção preditiva usa vibração, som, óleo e calor para estimar a hora de mexer, em vez de seguir só o calendário.</p>
+<p><strong>O que fazer:</strong> pergunte a quem opera a máquina que sinal ela deu antes da última quebra. Barulho? Calor? Comece medindo esse.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Predictive_maintenance" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Predictive maintenance</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-rotina-se-resolve-no-lugar">2. A rotina se resolve no lugar</h3>
+<p>Um dos princípios da Indústria 4.0 é deixar que os sistemas decidam sozinhos o que é rotina. Só as exceções e os conflitos sobem para um nível acima.</p>
+<p><strong>O que fazer:</strong> liste as decisões de um dia na sua fábrica, ou no seu sistema. Marque as que são sempre iguais. Essas podem ficar perto da máquina, e o resto chama uma pessoa.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Fourth_Industrial_Revolution" target="_blank" rel="noopener noreferrer">Wikipédia em inglês, <em>Fourth Industrial Revolution</em><span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-prensa-de-trinta-anos">3. A prensa de trinta anos</h3>
+<p><strong>Exemplo nosso:</strong> a prensa antiga não tem saída de dados. Um sensor de corrente em forma de alicate, em volta de um dos fios do motor, já conta quando ela liga e dá uma ideia do esforço. Não corta fio nem mexe na mecânica.</p>
+<p><strong>O que fazer:</strong> antes de trocar a máquina, veja se dá para medi-la por fora. Quem instala é um eletricista, com a energia da máquina cortada.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Aplicações de Cloud, IoT e Indústria 4.0 em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2026. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/cloud-iot-e-industria-em-python/o-estado-combinado"><span>Anterior:</span> O estado combinado</a>
+          <a class="passar__depois" href="/disciplinas/cloud-iot-e-industria-em-python/errar-no-computador-primeiro"><span>Próximo:</span> Errar no computador primeiro</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

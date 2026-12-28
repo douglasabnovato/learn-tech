@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O programa e o banco | Desenvolvimento Rápido em Python | learnTECH</title>
+    <meta name="description" content="O sqlite3 com valores separados, transação e erro traduzido." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-rapido-em-python/o-programa-e-o-banco" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O programa e o banco | Desenvolvimento Rápido em Python | learnTECH" />
+    <meta property="og:description" content="O sqlite3 com valores separados, transação e erro traduzido." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/desenvolvimento-rapido-em-python/o-programa-e-o-banco" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/desenvolvimento-rapido-em-python">Desenvolvimento Rápido em Python</a></li>
+            <li><span aria-current="page">O programa e o banco</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Desenvolvimento Rápido em Python: capítulo 4 de 7</p>
+        <h1>O programa e o banco</h1>
+        <p class="faixa__resumo">O sqlite3 com valores separados, transação e erro traduzido.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-programa-e-o-banco">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quatro-momentos">A ideia central: quatro momentos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-emprestar-procurar-devolver">Exemplo completo: emprestar, procurar, devolver</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-valor-separado">O valor separado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-colar-o-texto">1. Colar o texto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-virgula-que-falta">2. A vírgula que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-nomes-no-lugar-do-sinal">3. Nomes no lugar do sinal</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-nome-da-tabela">4. O nome da tabela</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-confirmar-e-fechar">Confirmar e fechar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-os-dados-sumiram">5. Os dados sumiram</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-fechar-sempre">6. Fechar sempre</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-duas-juntas">7. Duas juntas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-outros-detalhes">Outros detalhes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-nome-da-coluna">8. O nome da coluna</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-livro-que-nao-existe">9. O livro que não existe</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-mesmo-texto-em-muitos-sites">1. O mesmo texto em muitos sites</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-banco-como-arquivo-do-programa">2. O banco como arquivo do programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-chave-do-salao-de-festas">3. A chave do salão de festas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O caderno em arquivo cresceu, e Dona Célia quer marcar a devolução. Mudar uma linha no meio de um arquivo é trabalhoso; para um banco, é a tarefa do dia. O desenho das tabelas e o SQL estão em Banco de Dados. Aqui, a conversa entre o Python e o banco.</p>
+<h3 id="a-ideia-central-quatro-momentos">A ideia central: quatro momentos</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quatro momentos: Momento, No sqlite3" tabindex="0"><table>
+<thead><tr><th scope="col">Momento</th><th scope="col">No <code>sqlite3</code></th></tr></thead>
+<tbody>
+<tr><td>conectar</td><td><code>banco = sqlite3.connect('caderno.db')</code></td></tr>
+<tr><td>pedir</td><td><code>banco.execute(comando, valores)</code></td></tr>
+<tr><td>receber</td><td><code>.fetchone()</code>, <code>.fetchall()</code> ou um <code>for</code></td></tr>
+<tr><td>confirmar ou desistir</td><td><code>with banco:</code></td></tr>
+</tbody></table></div>
+<p>O <code>sqlite3</code> vem com o Python, e o banco é um arquivo só. Outros bancos usam bibliotecas próprias, que seguem o mesmo jeito de usar, combinado na <a href="https://peps.python.org/pep-0249/" target="_blank" rel="noopener noreferrer">PEP 249<span class="sr-only"> (abre em nova aba)</span></a>. Muda a conexão e, às vezes, o sinal que marca o valor.</p>
+<p><strong>A regra que não se quebra:</strong> o valor nunca é colado dentro do comando. Vai separado, no lugar de um <code>?</code>.</p>
+<h3 id="exemplo-completo-emprestar-procurar-devolver">Exemplo completo: emprestar, procurar, devolver</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>import sqlite3
+
+banco = sqlite3.connect(':memory:')
+banco.execute('PRAGMA foreign_keys = ON')
+with banco:
+    banco.execute('CREATE TABLE livro (id INTEGER PRIMARY KEY, titulo TEXT NOT NULL UNIQUE)')
+    banco.execute('''CREATE TABLE emprestimo (
+        id INTEGER PRIMARY KEY,
+        livro_id INTEGER NOT NULL REFERENCES livro (id),
+        pessoa TEXT NOT NULL,
+        saiu TEXT NOT NULL,
+        voltou TEXT)''')
+    banco.execute('''CREATE UNIQUE INDEX um_por_vez
+        ON emprestimo (livro_id) WHERE voltou IS NULL''')
+    banco.executemany('INSERT INTO livro (titulo) VALUES (?)', [('Iracema',), ('Helena',)])
+print(banco.execute('SELECT COUNT(*) FROM livro').fetchone())</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>(2,)</samp></pre>
+<p>Usamos <code>':memory:'</code>, um banco que some ao fechar, para testar à vontade. No programa, vai o nome do arquivo. O índice <code>um_por_vez</code> garante uma regra do balcão: um livro não sai duas vezes sem voltar.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>def emprestar(banco, titulo, pessoa, dia):
+    livro = banco.execute('SELECT id FROM livro WHERE titulo = ?', (titulo,)).fetchone()
+    if livro is None:
+        raise ValueError(f'Não achei o livro &quot;{titulo}&quot;.')
+    try:
+        with banco:
+            banco.execute('INSERT INTO emprestimo (livro_id, pessoa, saiu) VALUES (?, ?, ?)',
+                          (livro[0], pessoa, dia))
+    except sqlite3.IntegrityError:
+        raise ValueError(f'&quot;{titulo}&quot; já está emprestado.') from None
+
+def com_quem_esta(banco, titulo):
+    linha = banco.execute('''SELECT e.pessoa FROM emprestimo e JOIN livro l ON l.id = e.livro_id
+        WHERE l.titulo = ? AND e.voltou IS NULL''', (titulo,)).fetchone()
+    return linha[0] if linha else None
+
+def devolver(banco, titulo, dia):
+    with banco:
+        mudou = banco.execute('''UPDATE emprestimo SET voltou = ?
+            WHERE voltou IS NULL AND livro_id = (SELECT id FROM livro WHERE titulo = ?)''', (dia, titulo))
+    return mudou.rowcount == 1
+
+emprestar(banco, 'Iracema', 'Beto', '2026-05-10')
+print(com_quem_esta(banco, 'Iracema'))
+try:
+    emprestar(banco, 'Iracema', 'Ana', '2026-05-11')
+except ValueError as erro:
+    print(erro)
+print(devolver(banco, 'Iracema', '2026-05-12'), devolver(banco, 'Iracema', '2026-05-12'))
+print(com_quem_esta(banco, 'Iracema'))</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Beto
+&quot;Iracema&quot; já está emprestado.
+True False
+None</samp></pre>
+<p>A pergunta de dez minutos agora tem resposta na hora. O <code>IntegrityError</code> é do banco; &quot;já está emprestado&quot; é da pessoa. <strong>Traduzir o erro</strong> é trabalho de quem programa.</p>
+<p><strong>Confirmar não é fechar.</strong> O <code>with banco:</code> confirma, ou desfaz se houver erro. A conexão continua aberta, e quem fecha é você:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>outro = sqlite3.connect(':memory:')
+with outro:
+    outro.execute('CREATE TABLE aviso (texto TEXT)')
+print(outro.execute('SELECT COUNT(*) FROM aviso').fetchone())
+outro.close()
+try:
+    outro.execute('SELECT 1')
+except sqlite3.ProgrammingError as erro:
+    print(erro)</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>(0,)
+Cannot operate on a closed database.</samp></pre>
+<p>Depois do <code>with</code>, a consulta ainda funcionou. Só o <code>close</code> encerrou.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Desenhe as tabelas no papel, com as regras.</li>
+<li>Crie o banco em memória e teste as funções nele.</li>
+<li>Escreva uma função para cada tarefa do balcão, com o nome da tarefa.</li>
+<li>Use <code>?</code> em todos os valores.</li>
+<li>Ponha cada mudança num <code>with banco:</code>.</li>
+<li>Traduza os erros esperados.</li>
+<li>Só então ligue a tela.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Procurei no meu código um comando SQL montado com texto e troquei por <code>?</code>.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O valor vai separado do comando, no lugar de um <code>?</code>. O <code>with banco:</code> confirma, ou desfaz se der erro.</p>
+<h3 id="exercicios-o-valor-separado">O valor separado</h3>
+<h4 id="exercicios-1-colar-o-texto">1. Colar o texto</h4>
+<p><strong>Enunciado.</strong> Por que não montar o comando assim: <code>f&quot;SELECT titulo FROM livro WHERE titulo = '{titulo}'&quot;</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Quem digitar <code>x' OR '1' = '1</code> muda o comando, e a busca traz todos os livros. Com <code>?</code>, é só um título esquisito, que não existe.</p>
+<p><strong>Resposta:</strong> <strong>porque o texto da pessoa viraria parte do comando</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-a-virgula-que-falta">2. A vírgula que falta</h4>
+<p><strong>Enunciado.</strong> <code>execute('SELECT id FROM livro WHERE titulo = ?', ('Iracema'))</code> reclama que chegaram 7 valores. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Parênteses com um texto só não fazem um grupo. O Python percorre as letras, e Iracema tem 7.</p>
+<p><strong>Resposta:</strong> <strong>falta a vírgula que faz o grupo de um valor</strong>: <code>('Iracema',)</code>.</p>
+</div></details>
+<h4 id="exercicios-3-nomes-no-lugar-do-sinal">3. Nomes no lugar do sinal</h4>
+<p><strong>Enunciado.</strong> O comando tem oito <code>?</code>, e você já trocou a ordem dos valores duas vezes. O que usar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O <code>sqlite3</code> aceita nomes: <code>:titulo</code> no comando e um dicionário com os valores.</p>
+<p><strong>Resposta:</strong> <strong>marcadores com nome</strong>, como <code>{'titulo': 'Helena'}</code>. A ordem deixa de importar.</p>
+</div></details>
+<h4 id="exercicios-4-o-nome-da-tabela">4. O nome da tabela</h4>
+<p><strong>Enunciado.</strong> Dá para usar <code>?</code> no lugar do nome de uma tabela ou de uma coluna?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Ele serve só para valores.</p>
+<p><strong>Resposta:</strong> <strong>não dá</strong>. Se a pessoa escolhe a ordem da lista, confira a escolha numa lista fixa de colunas permitidas.</p>
+</div></details>
+<h3 id="exercicios-confirmar-e-fechar">Confirmar e fechar</h3>
+<h4 id="exercicios-5-os-dados-sumiram">5. Os dados sumiram</h4>
+<p><strong>Enunciado.</strong> O programa fez um <code>INSERT</code>, fechou, e os dados sumiram. O que faltou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Um <code>INSERT</code> abre uma transação. Sem confirmação, ela se perde.</p>
+<p><strong>Resposta:</strong> <strong>faltou confirmar</strong>: ponha a mudança num <code>with banco:</code>.</p>
+</div></details>
+<h4 id="exercicios-6-fechar-sempre">6. Fechar sempre</h4>
+<p><strong>Enunciado.</strong> Como fechar a conexão mesmo se der erro no meio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O <code>with</code> da conexão confirma, e não fecha. Existe outro, da <code>contextlib</code>, que fecha.</p>
+<p><strong>Resposta:</strong> <strong><code>with closing(sqlite3.connect('caderno.db')) as banco:</code></strong> por fora, e <code>with banco:</code> por dentro.</p>
+</div></details>
+<h4 id="exercicios-7-duas-juntas">7. Duas juntas</h4>
+<p><strong>Enunciado.</strong> Dentro de um só <code>with banco:</code>, você insere Lucíola e depois Helena. Helena já existe, e o título não pode se repetir. O que fica gravado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O segundo comando dá erro. O <code>with</code> desfaz o que ainda não foi confirmado.</p>
+<p><strong>Resposta:</strong> <strong>nenhuma das duas mudanças</strong>: Lucíola também não fica, e a Helena antiga continua lá.</p>
+</div></details>
+<h3 id="exercicios-outros-detalhes">Outros detalhes</h3>
+<h4 id="exercicios-8-o-nome-da-coluna">8. O nome da coluna</h4>
+<p><strong>Enunciado.</strong> Você quer escrever <code>linha['titulo']</code>, e não <code>linha[1]</code>. O que ligar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A conexão tem uma opção que diz como cada linha chega.</p>
+<p><strong>Resposta:</strong> <strong><code>banco.row_factory = sqlite3.Row</code></strong>, escrito uma vez, antes da consulta.</p>
+</div></details>
+<h4 id="exercicios-9-o-livro-que-nao-existe">9. O livro que não existe</h4>
+<p><strong>Enunciado.</strong> O empréstimo aponta para um livro que não existe, e o SQLite não reclamou. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A conferência da chave estrangeira costuma vir desligada em cada conexão.</p>
+<p><strong>Resposta:</strong> <strong>falta <code>PRAGMA foreign_keys = ON</code></strong>, logo depois de conectar.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-mesmo-texto-em-muitos-sites">1. O mesmo texto em muitos sites</h3>
+<p>O registro da CWE sobre injeção de SQL lembra um caso de 2008: um mesmo texto de ataque funcionou contra muitos programas diferentes e atingiu um grande número de servidores. Ninguém precisou estudar cada site.</p>
+<p><strong>O que fazer:</strong> não conte com “meu programa é pequeno, ninguém vai olhar”. Procure hoje os comandos montados com texto e troque por marcadores.</p>
+<p><strong>Fonte:</strong> <a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank" rel="noopener noreferrer">CWE-89, injeção de SQL<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-banco-como-arquivo-do-programa">2. O banco como arquivo do programa</h3>
+<p>O SQLite sugere usar o banco no lugar de um formato inventado para salvar o trabalho. Uma vantagem: o programa carrega só o que a primeira tela precisa, em vez de ler o arquivo todo.</p>
+<p><strong>O que fazer:</strong> se o seu programa salva tudo num arquivo e demora a abrir, experimente um <code>.db</code> com as mesmas informações.</p>
+<p><strong>Fonte:</strong> <a href="https://www.sqlite.org/appfileformat.html" target="_blank" rel="noopener noreferrer">SQLite como formato de arquivo<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-chave-do-salao-de-festas">3. A chave do salão de festas</h3>
+<p><strong>Exemplo nosso:</strong> o condomínio anotava as reservas num caderno. Dois vizinhos marcaram o mesmo sábado, em páginas diferentes. Numa tabela com “um dia, uma reserva”, a segunda nem entraria.</p>
+<p><strong>O que fazer:</strong> escolha uma regra que hoje depende de alguém lembrar. Veja se o banco pode garanti-la com um <code>UNIQUE</code>.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Desenvolvimento Rápido de Aplicações em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/desenvolvimento-rapido-em-python/texto-que-veio-torto"><span>Anterior:</span> Texto que veio torto</a>
+          <a class="passar__depois" href="/disciplinas/desenvolvimento-rapido-em-python/uma-janela-que-espera"><span>Próximo:</span> Uma janela</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

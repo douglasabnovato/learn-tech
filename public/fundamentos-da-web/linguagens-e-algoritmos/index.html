@@ -138,11 +138,11 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Para o computador e para a gente: Baixo nível, Alto nível" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">Baixo nível</th><th scope="col">Alto nível</th></tr></thead>
 <tbody>
-<tr><td>Exemplo</td><td>Assembly</td><td>Python, JavaScript, Java</td></tr>
-<tr><td>Perto de</td><td>processador</td><td>linguagem humana</td></tr>
-<tr><td>O mesmo código em outro computador</td><td>em geral, precisa ser reescrito</td><td>em geral, funciona</td></tr>
-<tr><td>Controle fino do hardware</td><td>sim</td><td>pouco</td></tr>
-<tr><td>Escrever e corrigir</td><td>demora</td><td>é mais rápido</td></tr>
+<tr><th scope="row">Exemplo</th><td>Assembly</td><td>Python, JavaScript, Java</td></tr>
+<tr><th scope="row">Perto de</th><td>processador</td><td>linguagem humana</td></tr>
+<tr><th scope="row">O mesmo código em outro computador</th><td>em geral, precisa ser reescrito</td><td>em geral, funciona</td></tr>
+<tr><th scope="row">Controle fino do hardware</th><td>sim</td><td>pouco</td></tr>
+<tr><th scope="row">Escrever e corrigir</th><td>demora</td><td>é mais rápido</td></tr>
 </tbody></table></div>
 <p>O <strong>assembler</strong> (montador) traduz Assembly para código de máquina.</p>
 <h4 id="html-e-css-sao-linguagens-de-programacao">HTML e CSS são linguagens de programação?</h4>
@@ -152,9 +152,9 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: Compilar e interpretar: Compilar, Interpretar" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">Compilar</th><th scope="col">Interpretar</th></tr></thead>
 <tbody>
-<tr><td>Traduz</td><td>o programa todo, antes</td><td>durante a execução</td></tr>
-<tr><td>Erro de escrita na última linha</td><td>aparece antes de começar</td><td>pode aparecer no meio, se a leitura for linha a linha</td></tr>
-<tr><td>Para rodar em outra pessoa</td><td>vai o programa pronto</td><td>é preciso ter o interpretador</td></tr>
+<tr><th scope="row">Traduz</th><td>o programa todo, antes</td><td>durante a execução</td></tr>
+<tr><th scope="row">Erro de escrita na última linha</th><td>aparece antes de começar</td><td>pode aparecer no meio, se a leitura for linha a linha</td></tr>
+<tr><th scope="row">Para rodar em outra pessoa</th><td>vai o programa pronto</td><td>é preciso ter o interpretador</td></tr>
 </tbody></table></div>
 <p>Isto é uma escolha da <strong>ferramenta</strong>, e não da linguagem. Muitas misturam as duas coisas:</p>
 <ul>
@@ -167,9 +167,9 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: As três análises: Análise, Pergunta, Exemplo de erro" tabindex="0"><table>
 <thead><tr><th scope="col">Análise</th><th scope="col">Pergunta</th><th scope="col">Exemplo de erro</th></tr></thead>
 <tbody>
-<tr><td><strong>Léxica</strong></td><td>esta palavra existe?</td><td><code>total &lt;- 10 § 2</code></td></tr>
-<tr><td><strong>Sintática</strong></td><td>a frase está bem montada?</td><td><code>total &lt;- 10 2</code></td></tr>
-<tr><td><strong>Semântica</strong></td><td>a frase faz sentido?</td><td><code>total &lt;- 10 - &quot;2&quot;</code></td></tr>
+<tr><td><strong>Léxica</strong></td><td>esta palavra existe?</td><td><code>total <span class="guia-inteiro">&lt;-</span> 10 § 2</code></td></tr>
+<tr><td><strong>Sintática</strong></td><td>a frase está bem montada?</td><td><code>total <span class="guia-inteiro">&lt;-</span> 10 2</code></td></tr>
+<tr><td><strong>Semântica</strong></td><td>a frase faz sentido?</td><td><code>total <span class="guia-inteiro">&lt;-</span> 10 - &quot;2&quot;</code></td></tr>
 </tbody></table></div>
 <p><code>se professor = &quot;Ana&quot;</code> passa pelas duas primeiras. A semântica recusa, se <code>professor</code> nunca recebeu valor.</p>
 <h4 id="analise-e-sintese">Análise e síntese</h4>
@@ -188,7 +188,7 @@ código intermediário -&gt; otimização -&gt; geração do código final</code
 <tbody>
 <tr><td>número inteiro</td><td><code>7</code></td><td><code>int</code></td></tr>
 <tr><td>número com casas</td><td><code>7.5</code></td><td><code>float</code>, <code>double</code></td></tr>
-<tr><td>texto</td><td><code>&quot;bom dia&quot;</code></td><td><code>string</code></td></tr>
+<tr><td>texto</td><td><code><span class="guia-inteiro">&quot;bom dia&quot;</span></code></td><td><code>string</code></td></tr>
 <tr><td>um caractere</td><td><code>'a'</code></td><td><code>char</code>, em algumas</td></tr>
 <tr><td>lógico</td><td><code>verdadeiro</code>, <code>falso</code></td><td><code>bool</code></td></tr>
 </tbody></table></div>
@@ -198,9 +198,9 @@ código intermediário -&gt; otimização -&gt; geração do código final</code
 <div class="guia-tabela" role="region" aria-label="Tabela: Variáveis e tipos: Português, Python, JavaScript" tabindex="0"><table>
 <thead><tr><td></td><th scope="col">Português</th><th scope="col">Python</th><th scope="col">JavaScript</th></tr></thead>
 <tbody>
-<tr><td>guardar</td><td><code>x &lt;- 5</code></td><td><code>x = 5</code></td><td><code>x = 5</code></td></tr>
-<tr><td>comparar</td><td><code>x = 5</code></td><td><code>x == 5</code></td><td><code>x === 5</code></td></tr>
-<tr><td>diferente</td><td><code>x &lt;&gt; 5</code></td><td><code>x != 5</code></td><td><code>x !== 5</code></td></tr>
+<tr><th scope="row">guardar</th><td><code><span class="guia-inteiro">x &lt;- 5</span></code></td><td><code><span class="guia-inteiro">x = 5</span></code></td><td><code><span class="guia-inteiro">x = 5</span></code></td></tr>
+<tr><th scope="row">comparar</th><td><code><span class="guia-inteiro">x = 5</span></code></td><td><code><span class="guia-inteiro">x == 5</span></code></td><td><code><span class="guia-inteiro">x === 5</span></code></td></tr>
+<tr><th scope="row">diferente</th><td><code><span class="guia-inteiro">x &lt;&gt; 5</span></code></td><td><code><span class="guia-inteiro">x != 5</span></code></td><td><code><span class="guia-inteiro">x !== 5</span></code></td></tr>
 </tbody></table></div>
 <h4 id="operadores">Operadores</h4>
 <ul>
@@ -284,7 +284,7 @@ console.log(soma);</code></pre></div>
 <tr><td>sem nomes do seu projeto</td><td>não limitar a busca</td></tr>
 <tr><td><code>&quot;frase exata&quot;</code></td><td>só páginas com a frase</td></tr>
 <tr><td><code>site:developer.mozilla.org flexbox</code></td><td>um site só, sem espaço depois dos dois pontos</td></tr>
-<tr><td><code>-jquery</code></td><td>tirar um termo</td></tr>
+<tr><td><code><span class="guia-inteiro">-jquery</span></code></td><td>tirar um termo</td></tr>
 <tr><td><code>before:2021</code>, <code>after:2024</code></td><td>por data</td></tr>
 <tr><td><code>filetype:pdf</code></td><td>um tipo de arquivo</td></tr>
 </tbody></table></div>

@@ -1,0 +1,439 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listas: partir e ordenar | Laboratório de Programação II | learnTECH</title>
+    <meta name="description" content="Cortar uma lista em duas, ordenar mudando só as setas, tirar repetidos e descobrir se ela tem fim." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/listas-partir-e-ordenar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Listas: partir e ordenar | Laboratório de Programação II | learnTECH" />
+    <meta property="og:description" content="Cortar uma lista em duas, ordenar mudando só as setas, tirar repetidos e descobrir se ela tem fim." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/laboratorio-de-programacao-2/listas-partir-e-ordenar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/laboratorio-de-programacao-2">Laboratório de Programação II</a></li>
+            <li><span aria-current="page">Listas: partir e ordenar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Laboratório de Programação II: capítulo 4 de 6</p>
+        <h1>Listas: partir e ordenar</h1>
+        <p class="faixa__resumo">Cortar uma lista em duas, ordenar mudando só as setas, tirar repetidos e descobrir se ela tem fim.</p>
+        <p class="faixa__meta"><span>10 min de leitura</span> <span>13 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/listas-partir-e-ordenar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#partir">Partir</a></li>
+                  <li class="guia-sumario__n3"><a href="#ordenar">Ordenar</a></li>
+                  <li class="guia-sumario__n3"><a href="#tirar-os-repetidos">Tirar os repetidos</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-lista-tem-fim">A lista tem fim?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-partir">Partir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-achar-o-meio">1. Achar o meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-partir-num-valor">2. Partir num valor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-primeiro-e-o-que-nao-existe">3. O primeiro e o que não existe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-faltou-uma-linha">4. Faltou uma linha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ordenar">Ordenar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-intercalar">5. Intercalar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-ordenar-quatro-valores">6. Ordenar quatro valores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantas-comparacoes-no-maximo">7. Quantas comparações, no máximo?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-bolha-nas-duas-listas">8. A bolha nas duas listas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-trocar-valores-ou-mudar-setas">9. Trocar valores ou mudar setas?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repetidos-e-circulos">Repetidos e círculos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-tirar-os-repetidos">10. Tirar os repetidos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-sem-mudar-a-ordem">11. Sem mudar a ordem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-terceiro-a-partir-do-fim">12. O terceiro a partir do fim</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-13-um-circulo">13. Um círculo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-lista-pronta-do-c-faz-o-mesmo">1. A lista pronta do C++ faz o mesmo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-nucleo-do-linux-avisa-sobre-a-lista-de-origem">2. O núcleo do Linux avisa sobre a lista de origem</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-listas-dentro-de-um-banco-de-dados">3. Listas dentro de um banco de dados</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><strong>Antes de começar:</strong> nó, seta, descritor e o custo de cada operação estão no <a href="/disciplinas/estrutura-de-dados-1/listas">capítulo 6 de Estrutura de Dados I</a>. Este capítulo não repete essa parte.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Mudar um nó de lista custa uma seta. Nenhum valor é copiado.</li>
+<li>Dois ponteiros em velocidades diferentes acham o meio numa passada.</li>
+<li>Partir no meio e intercalar ordena uma lista sem nunca saltar para uma posição.</li>
+<li>Toda operação precisa deixar certos os três campos: <code>primeiro</code>, <code>ultimo</code> e a quantidade.</li>
+</ul>
+<h3 id="partir">Partir</h3>
+<h4 id="num-valor">Num valor</h4>
+<p>Partir a lista 4, 8, 9, 3, 7 no 9 dá duas listas: 4, 8 e 9, 3, 7.</p>
+<ol>
+<li>Andar até o 9, guardando <strong>quem vem antes</strong>.</li>
+<li>A lista nova começa no 9 e termina no antigo último.</li>
+<li>Cortar: a seta do 8 vira <code>nullptr</code>.</li>
+<li>O 8 passa a ser o último da lista antiga.</li>
+</ol>
+<p>Há dois casos especiais:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Num valor: Caso, Resultado" tabindex="0"><table>
+<thead><tr><th scope="col">Caso</th><th scope="col">Resultado</th></tr></thead>
+<tbody>
+<tr><td>o valor é o primeiro</td><td>ninguém vem antes: a lista antiga fica vazia</td></tr>
+<tr><td>o valor não existe</td><td>nada muda, e a lista nova é vazia</td></tr>
+</tbody></table></div>
+<p><strong>Esquecer o corte</strong> é o erro mais perigoso. As duas listas parecem certas, mas dividem nós. No fim, os dois destrutores devolvem os mesmos nós.</p>
+<h4 id="no-meio">No meio</h4>
+<p>Uma forma é contar os nós e andar metade. Outra usa <strong>dois ponteiros</strong> e uma passada só:</p>
+<ul>
+<li><code>lento</code> anda de 1 em 1;</li>
+<li><code>rapido</code> anda de 2 em 2.</li>
+</ul>
+<p>Quando <code>rapido</code> chega ao fim, <code>lento</code> está no meio.</p>
+<p>O detalhe está na partida. Com <code>rapido</code> saindo <strong>um nó à frente</strong>, <code>lento</code> para no último nó da primeira metade, que é o lugar do corte:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: No meio: Nós, Primeira metade, Segunda metade" tabindex="0"><table>
+<thead><tr><th scope="col">Nós</th><th scope="col">Primeira metade</th><th scope="col">Segunda metade</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>3</td><td>2</td></tr>
+<tr><td>4</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p>Se os dois saíssem juntos, uma lista de 2 nós ficaria com 2 e 0. A ordenação da próxima seção nunca terminaria.</p>
+<h3 id="ordenar">Ordenar</h3>
+<h4 id="por-que-nao-a-bolha">Por que não a bolha?</h4>
+<p>A bolha, do <a href="/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao">capítulo 11 de Estrutura de Dados I</a>, funciona numa lista: ela só compara vizinhos. Mas faz comparações demais. Já métodos que saltam entre posições, como o Shell, perdem a vantagem, porque chegar à posição k exige andar.</p>
+<h4 id="partir-e-intercalar">Partir e intercalar</h4>
+<p>Este método se chama <strong>Mergesort</strong>, ou ordenação por intercalação:</p>
+<ol>
+<li>uma lista de 0 ou 1 nó já está em ordem;</li>
+<li>senão, corte no meio;</li>
+<li>ordene cada metade, com o mesmo método;</li>
+<li>intercale as duas.</li>
+</ol>
+<p>Ele combina bem com listas, porque cortar e intercalar só andam para a frente. Num vetor, a intercalação comum precisa de um segundo vetor. Na lista, basta mudar as setas.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Partir e intercalar: Para 1.000 valores, Comparações entre valores" tabindex="0"><table>
+<thead><tr><th scope="col">Para 1.000 valores</th><th scope="col">Comparações entre valores</th></tr></thead>
+<tbody>
+<tr><td>bolha, sem parar cedo</td><td>499.500</td></tr>
+<tr><td>partir e intercalar</td><td>no máximo <strong>8.977</strong></td></tr>
+</tbody></table></div>
+<p>A cada nível, as partes caem pela metade: 1.000, 500, 250… São 10 níveis até chegar a 1, e cada nível faz menos de 1.000 comparações.</p>
+<p><strong>A pilha não preocupa.</strong> A altura da recursão cresce com o logaritmo: 100 mil valores pedem 18 chamadas abertas.</p>
+<h4 id="a-seta-que-recebe-o-proximo">A seta que recebe o próximo</h4>
+<p>Na intercalação, o primeiro nó costuma pedir um <code>if</code>, porque ainda não há lista pronta. O nosso código evita isso guardando o <strong>endereço da seta</strong> que vai receber o próximo nó:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>No* inicio = nullptr;
+No** fim = &amp;inicio;
+// a cada volta: *fim = menor;  fim = &amp;menor-&gt;prox;</code></pre></div>
+<p>No começo, a seta é o próprio <code>inicio</code>. Depois, é o <code>prox</code> do último nó pronto. A linha que liga é sempre a mesma.</p>
+<p><strong>Empates:</strong> quando os dois valores são iguais, sai primeiro o da primeira metade. Assim, iguais mantêm a ordem em que estavam. O método é <strong>estável</strong>.</p>
+<h4 id="depois-de-ordenar">Depois de ordenar</h4>
+<p>O <code>primeiro</code> e o <code>ultimo</code> mudaram. O primeiro sai da intercalação. O último precisa ser procurado, com uma passada. Quem esquece só descobre no próximo <code>anexar</code>.</p>
+<h3 id="tirar-os-repetidos">Tirar os repetidos</h3>
+<p>Com a lista em ordem, os iguais são vizinhos, e uma passada resolve:</p>
+<ul>
+<li>se o seguinte é igual, ele sai, e o ponteiro <strong>fica parado</strong>;</li>
+<li>se é diferente, o ponteiro anda.</li>
+</ul>
+<p>Andar sempre é o erro comum: em 8, 8, 8, sobraria um a mais.</p>
+<p>Sem ordem, cada valor teria de ser comparado com todos os outros. Para muitos valores, ordenar antes sai mais barato, mas a ordem original se perde.</p>
+<h3 id="a-lista-tem-fim">A lista tem fim?</h3>
+<p>Um defeito pode fazer a seta de um nó voltar para trás. Quem percorre a lista nunca mais para, e contar os nós também não funciona.</p>
+<p>Os dois ponteiros respondem, agora saindo <strong>juntos</strong> do primeiro nó:</p>
+<ul>
+<li>se <code>rapido</code> acha <code>nullptr</code>, a lista tem fim;</li>
+<li>se os dois se encontram, há um círculo.</li>
+</ul>
+<p>Eles se encontram com certeza. Depois que <code>lento</code> entra no círculo, a distância que falta para <code>rapido</code> alcançar <code>lento</code> diminui 1 a cada passo, até chegar a 0.</p>
+<p>A <a href="/laboratorio/listas-partir-e-ordenar">demonstração</a> mostra as setas em cada uma dessas operações, passo a passo.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Numa lista de 6 nós, com <code>rapido</code> saindo um à frente, onde <code>lento</code> para?</li>
+<li>Depois de <code>partirEm</code>, por que <code>ultimo</code> da lista antiga precisa mudar?</li>
+<li>A lista 3, 5, 3 passou por <code>tirarRepetidos</code> sem ser ordenada antes. O que sobra?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>No terceiro nó. Ficam 3 de cada lado.</li>
+<li>Porque o antigo último foi para a lista nova. Sem mudar, o próximo <code>anexar</code> ligaria o nó novo na lista errada.</li>
+<li>3, 5, 3. Os iguais não são vizinhos, e a função não os vê.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma função, uma classe ou uma operação pelo nome. O código inteiro delas entra nesta página quando terminar de ser compilado e testado.</p>
+<p>O maior degrau, os valores em comum, trocar de dois em dois e o empate na inserção em ordem já estão nos <a href="/disciplinas/estrutura-de-dados-1/listas#exercicios-resolvidos">exercícios do capítulo 6 de Estrutura de Dados I</a>.</p>
+<h3 id="exercicios-partir">Partir</h3>
+<h4 id="exercicios-1-achar-o-meio">1. Achar o meio</h4>
+<p><strong>Enunciado.</strong> Siga <code>acharMeio</code> com 5 nós: 4, 8, 1, 9, 3.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 1. Achar o meio: Momento, lento, rapido" tabindex="0"><table>
+<thead><tr><th scope="col">Momento</th><th scope="col"><code>lento</code></th><th scope="col"><code>rapido</code></th></tr></thead>
+<tbody>
+<tr><td>saída</td><td>4</td><td>8</td></tr>
+<tr><td>volta 1</td><td>8</td><td>9</td></tr>
+<tr><td>volta 2</td><td>1</td><td>passou do fim</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> para no 1. A primeira metade tem 3 nós, e a segunda, 2.</p>
+</div></details>
+<h4 id="exercicios-2-partir-num-valor">2. Partir num valor</h4>
+<p><strong>Enunciado.</strong> Parta 4, 8, 9, 3, 7 no valor 9. Diga os três campos de cada lista.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Partir num valor: Lista, primeiro, ultimo, Quantidade" tabindex="0"><table>
+<thead><tr><th scope="col">Lista</th><th scope="col"><code>primeiro</code></th><th scope="col"><code>ultimo</code></th><th scope="col">Quantidade</th></tr></thead>
+<tbody>
+<tr><td>antiga</td><td>4</td><td>8</td><td>2</td></tr>
+<tr><td>nova</td><td>9</td><td>7</td><td>3</td></tr>
+</tbody></table></div>
+<p>Função <code>partirEm</code>. O último da nova é o <strong>antigo</strong> último. Por isso, ele precisa ser lido antes de ser mudado.</p>
+</div></details>
+<h4 id="exercicios-3-o-primeiro-e-o-que-nao-existe">3. O primeiro e o que não existe</h4>
+<p><strong>Enunciado.</strong> O que acontece ao partir 4, 8: a) no 4; b) no 5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ul>
+<li><strong>a)</strong> Não há nó antes do 4. A lista antiga fica vazia, com <code>primeiro</code> e <code>ultimo</code> iguais a <code>nullptr</code>, e a nova leva tudo.</li>
+<li><strong>b)</strong> O ponteiro chega ao fim sem achar. A antiga não muda, e a nova é vazia.</li>
+</ul>
+<p>Fazer <code>anterior-&gt;prox = nullptr</code> sem conferir <code>anterior</code> derrubaria o programa no caso a.</p>
+</div></details>
+<h4 id="exercicios-4-faltou-uma-linha">4. Faltou uma linha</h4>
+<p><strong>Enunciado.</strong> Um programa parte a lista e mostra as duas. A antiga aparece inteira, com 5 valores, e a quantidade diz 2. O que faltou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A quantidade está certa, mas quem percorre segue as <strong>setas</strong>. A seta do 8 ainda leva ao 9.</p>
+<p><strong>Resposta:</strong> <code>anterior-&gt;prox = nullptr;</code>. Se nada for corrigido, o programa ainda vai devolver três nós duas vezes no fim.</p>
+</div></details>
+<h3 id="exercicios-ordenar">Ordenar</h3>
+<h4 id="exercicios-5-intercalar">5. Intercalar</h4>
+<p><strong>Enunciado.</strong> Intercale 2, 7 com 3, 5, 9. Quantas comparações?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 5. Intercalar: Compara, Sai, Pronta" tabindex="0"><table>
+<thead><tr><th scope="col">Compara</th><th scope="col">Sai</th><th scope="col">Pronta</th></tr></thead>
+<tbody>
+<tr><td>2 e 3</td><td>2</td><td>2</td></tr>
+<tr><td>7 e 3</td><td>3</td><td>2, 3</td></tr>
+<tr><td>7 e 5</td><td>5</td><td>2, 3, 5</td></tr>
+<tr><td>7 e 9</td><td>7</td><td>2, 3, 5, 7</td></tr>
+<tr><td>a primeira acabou</td><td>9</td><td>2, 3, 5, 7, 9</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <strong>4</strong> comparações. O que sobra entra sem comparar. Função <code>intercalar</code>.</p>
+</div></details>
+<h4 id="exercicios-6-ordenar-quatro-valores">6. Ordenar quatro valores</h4>
+<p><strong>Enunciado.</strong> Ordene 6, 2, 9, 4 partindo no meio.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<ol>
+<li>Partir: 6, 2 e 9, 4.</li>
+<li>Partir de novo: 6; 2; 9; 4.</li>
+<li>Intercalar: 2, 6 e 4, 9. São 2 comparações.</li>
+<li>Intercalar: 2, 4, 6, 9. São 3 comparações: 2 com 4, 6 com 4 e 6 com 9.</li>
+</ol>
+<p><strong>Resposta:</strong> 5 comparações. A bolha, sem parar cedo, faria 6. A diferença parece pequena, mas cresce depressa. Função <code>ordenar</code>.</p>
+</div></details>
+<h4 id="exercicios-7-quantas-comparacoes-no-maximo">7. Quantas comparações, no máximo?</h4>
+<p><strong>Enunciado.</strong> Para 8 valores, qual é o maior número de comparações?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Intercalar duas partes com m valores ao todo custa, no máximo, m − 1.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 7. Quantas comparações, no máximo?: Nível, Intercalações, Comparações" tabindex="0"><table>
+<thead><tr><th scope="col">Nível</th><th scope="col">Intercalações</th><th scope="col">Comparações</th></tr></thead>
+<tbody>
+<tr><td>de 1 para 2</td><td>4, com 2 valores</td><td>4 × 1 = 4</td></tr>
+<tr><td>de 2 para 4</td><td>2, com 4 valores</td><td>2 × 3 = 6</td></tr>
+<tr><td>de 4 para 8</td><td>1, com 8 valores</td><td>7</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> 4 + 6 + 7 = <strong>17</strong>. A bolha faria 28.</p>
+</div></details>
+<h4 id="exercicios-8-a-bolha-nas-duas-listas">8. A bolha nas duas listas</h4>
+<p><strong>Enunciado.</strong> Ordene pela bolha uma lista contígua e uma encadeada, trocando só os <strong>valores</strong> de lugar.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> As duas fazem as mesmas comparações e as mesmas trocas. Muda o jeito de andar:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 8. A bolha nas duas listas: Contígua, Encadeada" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Contígua</th><th scope="col">Encadeada</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vizinho</th><td><code><span class="guia-inteiro">v[i + 1]</span></code></td><td><code><span class="guia-inteiro">p-&gt;prox</span></code></td></tr>
+<tr><th scope="row">Fim da passada</th><td>índice que diminui</td><td>ponteiro para o nó onde a última parou</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>No* limite = nullptr;
+bool trocou = primeiro != nullptr;
+while (trocou) {
+    trocou = false;
+    No* p = primeiro;
+    while (p-&gt;prox != limite) {
+        if (p-&gt;valor &gt; p-&gt;prox-&gt;valor) {
+            std::swap(p-&gt;valor, p-&gt;prox-&gt;valor);
+            trocou = true;
+        }
+        p = p-&gt;prox;
+    }
+    limite = p;
+}</code></pre></div>
+<p>O <code>trocou</code> começa falso numa lista vazia, para não ler <code>primeiro-&gt;prox</code>.</p>
+<p>A bolha num vetor está no <a href="/disciplinas/estrutura-de-dados-1/introducao-a-ordenacao">capítulo 11 de Estrutura de Dados I</a>.</p>
+</div></details>
+<h4 id="exercicios-9-trocar-valores-ou-mudar-setas">9. Trocar valores ou mudar setas?</h4>
+<p><strong>Enunciado.</strong> Cada nó guarda a ficha inteira de um aluno. Qual das duas formas de ordenar é melhor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Trocar valores move a ficha inteira a cada troca. Mudar setas move só um endereço, seja a ficha grande ou pequena. Além disso, quem guardava o endereço de um nó continua com o <strong>mesmo aluno</strong>.</p>
+<p><strong>Resposta:</strong> mudar as setas, como faz <code>ordenar</code>.</p>
+</div></details>
+<h3 id="exercicios-repetidos-e-circulos">Repetidos e círculos</h3>
+<h4 id="exercicios-10-tirar-os-repetidos">10. Tirar os repetidos</h4>
+<p><strong>Enunciado.</strong> Tire os repetidos de 2, 2, 5, 8, 8, 8.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> O segundo 2 sai. O 5 é diferente, e o ponteiro anda. O primeiro 8 é diferente do 5, e o ponteiro anda. O segundo e o terceiro 8 saem.</p>
+<p><strong>Resposta:</strong> 2, 5, 8, com <strong>3</strong> nós a menos. Função <code>tirarRepetidos</code>.</p>
+<p><strong>Cuidado:</strong> se o último nó sai, <code>ultimo</code> precisa voltar para o ponteiro parado.</p>
+</div></details>
+<h4 id="exercicios-11-sem-mudar-a-ordem">11. Sem mudar a ordem</h4>
+<p><strong>Enunciado.</strong> Tire os repetidos de 3, 5, 3, 1, 5 sem ordenar. Fica a primeira aparição de cada um.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Para cada nó, percorra o <strong>resto</strong> da lista e tire os iguais a ele. São dois laços, e o custo cresce com o quadrado da quantidade.</p>
+<p><strong>Resposta:</strong> 3, 5, 1. Com um <code>std::unordered_set</code> para lembrar os valores já vistos, uma passada basta, ao preço de memória extra.</p>
+</div></details>
+<h4 id="exercicios-12-o-terceiro-a-partir-do-fim">12. O terceiro a partir do fim</h4>
+<p><strong>Enunciado.</strong> Ache o terceiro nó contando do fim, numa passada só e sem usar a quantidade.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Dois ponteiros na <strong>mesma</strong> velocidade, com distância fixa:</p>
+<ol>
+<li>o primeiro anda 3 nós sozinho;</li>
+<li>os dois andam juntos;</li>
+<li>quando o da frente chega a <code>nullptr</code>, o de trás está no terceiro a partir do fim.</li>
+</ol>
+<p><strong>Exemplo.</strong> Em 4, 8, 1, 9, 3, o resultado é o 1.</p>
+<p>Se o da frente acabar antes de andar os 3, a lista é curta demais.</p>
+</div></details>
+<h4 id="exercicios-13-um-circulo">13. Um círculo</h4>
+<p><strong>Enunciado.</strong> Na lista 4, 8, 1, 9, 3, a seta do 3 volta para o 1. Onde <code>lento</code> e <code>rapido</code> se encontram?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 13</span></summary><div>
+<p><strong>Resolução.</strong> Os dois saem do 4.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 13. Um círculo: Volta, lento, rapido" tabindex="0"><table>
+<thead><tr><th scope="col">Volta</th><th scope="col"><code>lento</code></th><th scope="col"><code>rapido</code></th></tr></thead>
+<tbody>
+<tr><td>1</td><td>8</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>3</td></tr>
+<tr><td>3</td><td>9</td><td>9</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> no <strong>9</strong>, na terceira volta. O lugar do encontro não é, necessariamente, onde o círculo começa. Função <code>temCiclo</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-a-lista-pronta-do-c-faz-o-mesmo">1. A lista pronta do C++ faz o mesmo</h3>
+<p>A <code>std::list</code> tem a própria função de ordenar. A <code>std::sort</code>, que serve para vetores, precisa saltar para qualquer posição, e uma lista não oferece isso.</p>
+<p>A documentação da <code>list::sort</code> traz as três marcas do nosso método:</p>
+<ul>
+<li>faz cerca de <strong>n log n</strong> comparações;</li>
+<li>mantém a ordem dos valores iguais;</li>
+<li>não invalida quem guardava o lugar de um nó.</li>
+</ul>
+<p>Outra função, a <code>splice</code>, passa nós de uma lista para outra <strong>sem copiar nem mover</strong> os valores. Só as setas mudam.</p>
+<p><strong>Fontes:</strong> cppreference, <a href="https://en.cppreference.com/w/cpp/container/list/sort" target="_blank" rel="noopener noreferrer">list::sort<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://en.cppreference.com/w/cpp/container/list/splice" target="_blank" rel="noopener noreferrer">list::splice<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-nucleo-do-linux-avisa-sobre-a-lista-de-origem">2. O núcleo do Linux avisa sobre a lista de origem</h3>
+<p>O <a href="/disciplinas/estrutura-de-dados-1/listas#usos-praticos-e-fontes">capítulo 6 de Estrutura de Dados I</a> mostra as listas do Linux. Elas têm uma função que despeja uma lista inteira dentro de outra, a <code>list_splice</code>.</p>
+<p>A documentação faz um alerta: ela <strong>não arruma a lista de origem</strong>. Quem percorrer a lista antiga depois disso entra num laço sem fim. Para quem ainda vai usá-la, existe a <code>list_splice_init</code>, que também esvazia a origem.</p>
+<p>É o parente da cena &quot;Erro: esquecer de cortar a seta&quot;, da <a href="/laboratorio/listas-partir-e-ordenar">demonstração</a>: os nós mudaram de dono, e o antigo não ficou sabendo.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.kernel.org/core-api/list.html" target="_blank" rel="noopener noreferrer">Linux, listas encadeadas<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-listas-dentro-de-um-banco-de-dados">3. Listas dentro de um banco de dados</h3>
+<p>O Redis é um banco de dados que trabalha na memória. Um dos tipos dele é a lista encadeada de textos, usada para pilhas, filas e tarefas que outro programa vai executar depois.</p>
+<p>O custo que a documentação informa é o das listas deste capítulo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Listas dentro de um banco de dados: Comando, O que faz, Custo" tabindex="0"><table>
+<thead><tr><th scope="col">Comando</th><th scope="col">O que faz</th><th scope="col">Custo</th></tr></thead>
+<tbody>
+<tr><td><code>LPUSH</code> e <code>RPUSH</code></td><td>põem um valor numa das pontas</td><td>constante</td></tr>
+<tr><td><code>LINDEX</code></td><td>lê pela posição</td><td>cresce com os nós percorridos</td></tr>
+<tr><td><code>LTRIM</code></td><td>tira valores das pontas</td><td>cresce com os que saem</td></tr>
+</tbody></table></div>
+<p><strong>Fonte:</strong> <a href="https://redis.io/docs/latest/develop/data-types/lists/" target="_blank" rel="noopener noreferrer">Redis, listas<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Laboratório de Programação II (DCC121) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/laboratorio-de-programacao-2/tads-que-cuidam-de-memoria"><span>Anterior:</span> TADs que cuidam de memória</a>
+          <a class="passar__depois" href="/disciplinas/laboratorio-de-programacao-2/pilhas-e-filas-em-uso"><span>Próximo:</span> Pilhas e filas em uso</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

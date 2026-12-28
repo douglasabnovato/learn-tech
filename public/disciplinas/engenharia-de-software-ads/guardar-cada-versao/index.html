@@ -1,0 +1,337 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guardar cada versão | Engenharia de Software (ADS) | learnTECH</title>
+    <meta name="description" content="Versões, volta atrás, número da versão, montagem e pedidos de mudança." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software-ads/guardar-cada-versao" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Guardar cada versão | Engenharia de Software (ADS) | learnTECH" />
+    <meta property="og:description" content="Versões, volta atrás, número da versão, montagem e pedidos de mudança." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software-ads/guardar-cada-versao" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/engenharia-de-software-ads">Engenharia de Software (ADS)</a></li>
+            <li><span aria-current="page">Guardar cada versão</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Engenharia de Software (ADS): capítulo 9 de 9</p>
+        <h1>Guardar cada versão</h1>
+        <p class="faixa__resumo">Versões, volta atrás, número da versão, montagem e pedidos de mudança.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/guardar-cada-versao">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-saber-o-que-esta-em-uso-e-poder-voltar">A ideia central: saber o que está em uso, e poder voltar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-consertar-a-versao-1-sem-parar-a-2">Exemplo completo: consertar a versão 1 sem parar a 2</a></li>
+                  <li class="guia-sumario__n3"><a href="#voltar-atras">Voltar atrás</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-numero-da-versao-conta-uma-historia">O número da versão conta uma história</a></li>
+                  <li class="guia-sumario__n3"><a href="#montar-igual-sempre">Montar igual, sempre</a></li>
+                  <li class="guia-sumario__n3"><a href="#pedir-decidir-mudar">Pedir, decidir, mudar</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-material">Cuidado com o material</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-organizar-um-projeto-que-ja-existe">Passo a passo: organizar um projeto que já existe</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-duas-versoes-ao-mesmo-tempo">Duas versões ao mesmo tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-so-na-nova">1. Só na nova</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-esqueci-da-outra">2. Esqueci da outra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-numero-da-versao">O número da versão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-botao-de-outra-cor">3. Um botão de outra cor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-funcao-que-saiu">4. A função que saiu</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-voltar-atras">Voltar atrás</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-desfazer-sem-apagar">5. Desfazer sem apagar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-mil-mudancas">6. Mil mudanças</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-montar-igual">Montar igual</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-na-minha-maquina-funciona">7. Na minha máquina funciona</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-duas-horas-para-montar">8. Duas horas para montar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-senha-no-git">9. A senha no Git</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-senha-que-entrou-no-historico">1. A senha que entrou no histórico</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-deixe-o-git-procurar-sozinho">2. Deixe o Git procurar sozinho</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-que-pecas-estao-em-uso">3. Que peças estão em uso?</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A versão 1 da agenda está no balcão. A versão 2 está pela metade no computador da Rita. No sábado, seu Nilo liga: &quot;a conta do oitavo dia está errada&quot;. Qual código você conserta?</p>
+<p>A próxima se chama 2, e não 1.1, porque muda o formato em que a agenda é gravada: a antiga não consegue ler.</p>
+<h3 id="a-ideia-central-saber-o-que-esta-em-uso-e-poder-voltar">A ideia central: saber o que está em uso, e poder voltar</h3>
+<p>O nome antigo disso é <strong>gerência de configuração</strong>. São cinco cuidados:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: saber o que está em uso, e poder voltar: Cuidado, Pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Cuidado</th><th scope="col">Pergunta</th></tr></thead>
+<tbody>
+<tr><td>Identificar</td><td>o que faz parte do sistema?</td></tr>
+<tr><td>Versões</td><td>qual é a de ontem, e a do balcão?</td></tr>
+<tr><td>Mudanças</td><td>quem pediu, por quê, e quem aceitou?</td></tr>
+<tr><td>Conferir</td><td>o que está no ar é o que combinamos?</td></tr>
+<tr><td>Contar</td><td>quem precisa saber, sabe?</td></tr>
+</tbody></table></div>
+<p>&quot;O que faz parte&quot; é mais do que o código: entram requisitos, testes, desenho do banco, instruções e <strong>as versões das ferramentas</strong>. Senhas ficam de fora, guardadas em outro lugar.</p>
+<p>Um ponto revisado e aceito se chama <strong>referência</strong>, ou <em>baseline</em>. Dali em diante, só se muda com registro.</p>
+<h3 id="exemplo-completo-consertar-a-versao-1-sem-parar-a-2">Exemplo completo: consertar a versão 1 sem parar a 2</h3>
+<p>A saída certa é consertar <strong>a versão que está em uso</strong>, entregar, e levar o mesmo conserto para a que está sendo feita. Com o Git, numa pasta de treino:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>mkdir treino-versoes &amp;&amp; cd treino-versoes
+git init -b main
+git config user.name &quot;Treino&quot; &amp;&amp; git config user.email &quot;treino@example.com&quot;
+
+echo &quot;cobra a partir do dia 9&quot; &gt; guarda.txt
+git add guarda.txt &amp;&amp; git commit -m &quot;Conta da guarda&quot;
+git tag v1.0.0
+
+echo &quot;aviso pelo celular&quot; &gt; aviso.txt
+git add aviso.txt &amp;&amp; git commit -m &quot;Começa o aviso&quot;
+
+git switch -c conserto-guarda v1.0.0
+echo &quot;cobra a partir do dia 8&quot; &gt; guarda.txt
+git commit -am &quot;Corrige o dia 8 da guarda&quot;
+git tag v1.0.1
+
+git switch main
+git cherry-pick conserto-guarda</code></pre></div>
+<p>Confira com <code>cat guarda.txt</code>: a <code>main</code> ganhou o conserto e continua com o aviso. E <code>git show v1.0.1:guarda.txt</code> mostra o que vai para o balcão, <strong>sem</strong> o aviso pela metade.</p>
+<p>O Git guarda uma cópia inteira da história em cada computador; por isso é chamado de <em>distribuído</em>. Sistemas <em>centralizados</em>, como o Subversion, têm um lugar só.</p>
+<h3 id="voltar-atras">Voltar atrás</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Voltar atrás: Situação, Comando, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Situação</th><th scope="col">Comando</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td>a mudança já foi entregue</td><td><code>git revert &lt;commit&gt;</code></td><td>cria um commit novo que desfaz o antigo; a história fica</td></tr>
+<tr><td>não sei qual mudança quebrou</td><td><code>git bisect</code></td><td>testa a do meio, corta pela metade, repete</td></tr>
+<tr><td>quero ver a versão do balcão</td><td><code>git switch <span class="guia-inteiro">--detach</span> v1.0.1</code></td><td>só olha; volte com <code>git switch main</code></td></tr>
+</tbody></table></div>
+<p>O <code>bisect</code> é rápido: entre 100 mudanças, bastam uns 7 testes. Com um teste que acusa o erro, ele anda sozinho:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>git bisect start v2-com-erro v1-boa
+git bisect run node ../teste-do-erro.mjs
+git bisect reset</code></pre></div>
+<p>O teste fica <strong>fora</strong> do repositório. Se ele foi gravado depois do erro, as versões antigas não o têm: <code>node --test</code> não acha nada para rodar, passa, e o Git culpa a mudança errada.</p>
+<h3 id="o-numero-da-versao-conta-uma-historia">O número da versão conta uma história</h3>
+<p>No <a href="https://semver.org/lang/pt-BR/" target="_blank" rel="noopener noreferrer">versionamento semântico<span class="sr-only"> (abre em nova aba)</span></a>, <code>2.4.1</code> é maior, menor e correção:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function proxima(versao, mudanca) {
+  const [maior, menor, correcao] = versao.split('.').map(Number);
+  if (mudanca === 'quebra') return `${maior + 1}.0.0`;
+  if (mudanca === 'novidade') return `${maior}.${menor + 1}.0`;
+  return `${maior}.${menor}.${correcao + 1}`;
+}
+console.log(proxima('1.0.0', 'conserto'));
+console.log(proxima('1.0.1', 'novidade'));
+console.log(proxima('1.9.3', 'novidade'));
+console.log(proxima('1.10.0', 'quebra'));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1.0.1
+1.1.0
+1.10.0
+2.0.0</samp></pre>
+<p>Depois de <code>1.9</code> vem <code>1.10</code>: são números separados por pontos, não casas decimais. E versão publicada <strong>não se mexe</strong>: qualquer mudança ganha outro número.</p>
+<h3 id="montar-igual-sempre">Montar igual, sempre</h3>
+<p><strong>Build</strong> é transformar o que está guardado em algo que roda. O alvo é um comando só, em qualquer computador limpo. Na <strong>integração contínua</strong>, um servidor faz isso a cada mudança: baixa, monta, testa e avisa.</p>
+<p>Para não refazer tudo, a ferramenta precisa saber o que mudou. Há dois jeitos: comparar a <strong>data</strong> do arquivo, ou comparar um <strong>resumo</strong> do conteúdo. O resumo precisa ser bem feito:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const soma = (texto) =&gt; [...texto].reduce((s, letra) =&gt; s + letra.codePointAt(0), 0);
+console.log(soma('dia 18'), soma('dia 81'), soma('dia 18') === soma('dia 81'));
+
+function resumo(texto) {
+  let r = 7;
+  for (const letra of texto) r = (r * 31 + letra.codePointAt(0)) % 1000003;
+  return r;
+}
+console.log(resumo('dia 18') === resumo('dia 81'));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>439 439 true
+false</samp></pre>
+<p>Somar as letras não vê a troca de <code>18</code> por <code>81</code>. O segundo olha também a posição. Ferramentas de verdade usam resumos fortes, como o SHA-256, em que achar dois textos com o mesmo resultado não é viável na prática.</p>
+<h3 id="pedir-decidir-mudar">Pedir, decidir, mudar</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Pedir, decidir, mudar: Passo, Na oficina" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">Na oficina</th></tr></thead>
+<tbody>
+<tr><td>Pedir</td><td>&quot;quero ver só os consertos de hoje&quot;, com o motivo</td></tr>
+<tr><td>Avaliar</td><td>o que isso toca? quanto custa? e se não fizermos?</td></tr>
+<tr><td>Decidir</td><td>aceito, recusado ou depois, com o porquê</td></tr>
+<tr><td>Fazer</td><td>numa cópia separada, com teste</td></tr>
+<tr><td>Entregar</td><td>número novo e uma nota do que mudou</td></tr>
+</tbody></table></div>
+<p>Erro de digitação não precisa de reunião. Quanto maior o estrago possível, mais gente olha antes.</p>
+<p>Uma <strong>entrega</strong> (<em>release</em>) leva mais que o programa: configuração, passos para instalar, o que mudou e como voltar.</p>
+<p>As ferramentas se dividem do mesmo jeito: guardar versões, acompanhar pedidos, montar e testar. Podem ser separadas e ligadas, ou um serviço só que faz as três. O material chama esse apoio de ferramentas <strong>CASE</strong>; escolha pelo cuidado que falta, não pela lista de recursos.</p>
+<h3 id="cuidado-com-o-material">Cuidado com o material</h3>
+<p>O material do curso diz que a soma de verificação identifica o arquivo <strong>exclusivamente</strong>. Com uma soma simples, dois textos diferentes dão o mesmo número, como você viu. Com um resumo forte, a coincidência existe em teoria, mas ninguém conta com ela.</p>
+<h3 id="passo-a-passo-organizar-um-projeto-que-ja-existe">Passo a passo: organizar um projeto que já existe</h3>
+<ol>
+<li>Ponha no Git o código, os testes e as instruções. Deixe senhas fora.</li>
+<li>Descubra o que está em uso hoje e marque com uma etiqueta.</li>
+<li>Escreva o comando único que monta e testa.</li>
+<li>Peça a outra pessoa que o rode num computador limpo.</li>
+<li>Faça esse comando rodar sozinho a cada mudança.</li>
+<li>Treine a volta numa <strong>cópia</strong> do sistema, com uma cópia dos dados. Só depois combine como fazer no balcão: o que a versão nova gravou, a antiga pode não saber ler.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Marquei com uma etiqueta a versão que está em uso de um projeto meu.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Duas perguntas guiam o capítulo: o que está em uso agora, e como voltar se der errado.</p>
+<h3 id="exercicios-duas-versoes-ao-mesmo-tempo">Duas versões ao mesmo tempo</h3>
+<h4 id="exercicios-1-so-na-nova">1. Só na nova</h4>
+<p><strong>Enunciado.</strong> A oficina usa a versão 1, que tem um erro. A versão 2 está pela metade. Por que não consertar só na 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O balcão ficaria com o erro até a 2 terminar. E a 2, pela metade, tem erros que ninguém conhece.</p>
+<p><strong>Resposta:</strong> <strong>porque a 1 é a que está em uso</strong>. Conserte a 1, entregue, e leve o conserto para a 2.</p>
+</div></details>
+<h4 id="exercicios-2-esqueci-da-outra">2. Esqueci da outra</h4>
+<p><strong>Enunciado.</strong> Você consertou a versão 1 e esqueceu de levar o conserto para a 2. O que vai acontecer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A 2 foi separada antes do conserto, e ainda tem o erro.</p>
+<p><strong>Resposta:</strong> <strong>o erro volta no dia em que a 2 for entregue</strong>. Um teste para esse erro, levado para a 2, avisa antes.</p>
+</div></details>
+<h3 id="exercicios-o-numero-da-versao">O número da versão</h3>
+<h4 id="exercicios-3-um-botao-de-outra-cor">3. Um botão de outra cor</h4>
+<p><strong>Enunciado.</strong> A versão em uso é a <code>1.4.2</code>. Você mudou a cor de um botão. Que número ela ganha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O último número é de conserto, e o do meio, de novidade.</p>
+<p><strong>Resposta:</strong> <strong><code>1.4.3</code>, se foi um conserto; <code>1.5.0</code>, se é uma novidade</strong>. O que não pode é continuar <code>1.4.2</code>.</p>
+</div></details>
+<h4 id="exercicios-4-a-funcao-que-saiu">4. A função que saiu</h4>
+<p><strong>Enunciado.</strong> A versão em uso é a <code>1.5.0</code>. Você tirou uma função que outros programas chamam. Que número vem agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Quem usa vai precisar mudar algo do lado de lá.</p>
+<p><strong>Resposta:</strong> <strong><code>2.0.0</code>, porque quebra quem usa</strong>. O primeiro número é o aviso para olhar antes de atualizar.</p>
+</div></details>
+<h3 id="exercicios-voltar-atras">Voltar atrás</h3>
+<h4 id="exercicios-5-desfazer-sem-apagar">5. Desfazer sem apagar</h4>
+<p><strong>Enunciado.</strong> Uma mudança ruim já foi entregue, e outras pessoas já a baixaram. Por que usar <code>git revert</code>, e não apagar o commit?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O <code>revert</code> cria um commit novo, que desfaz o antigo.</p>
+<p><strong>Resposta:</strong> <strong>porque os outros já têm aquela história</strong>. Assim, eles só recebem mais um passo, e o motivo fica escrito.</p>
+</div></details>
+<h4 id="exercicios-6-mil-mudancas">6. Mil mudanças</h4>
+<p><strong>Enunciado.</strong> Há 1.000 mudanças entre a versão boa e a ruim. Testando sempre a do meio, quantos testes são precisos para achar a culpada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada teste corta a lista pela metade, e 2 elevado a 10 é 1.024.</p>
+<p><strong>Resposta:</strong> <strong>uns 10 testes</strong>. Vale a pena ter um teste que rode sozinho.</p>
+</div></details>
+<h3 id="exercicios-montar-igual">Montar igual</h3>
+<h4 id="exercicios-7-na-minha-maquina-funciona">7. Na minha máquina funciona</h4>
+<p><strong>Enunciado.</strong> “Na minha máquina funciona.” O que falta guardar, além do código?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A outra máquina pode ter outra versão da linguagem, das peças ou das opções.</p>
+<p><strong>Resposta:</strong> <strong>o ambiente: as versões das ferramentas e as opções</strong>. Se um computador limpo monta, a frase some.</p>
+</div></details>
+<h4 id="exercicios-8-duas-horas-para-montar">8. Duas horas para montar</h4>
+<p><strong>Enunciado.</strong> Montar e testar tudo leva duas horas. Dá para fazer isso a cada mudança?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Nem todo teste precisa rodar toda vez.</p>
+<p><strong>Resposta:</strong> <strong>rode os rápidos a cada mudança, e o conjunto inteiro à noite</strong>. E meça para achar a parte mais lenta.</p>
+</div></details>
+<h4 id="exercicios-9-a-senha-no-git">9. A senha no Git</h4>
+<p><strong>Enunciado.</strong> A senha do banco foi parar no Git. Basta apagar o arquivo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O arquivo sai da versão de hoje, mas continua na história e nas cópias dos outros.</p>
+<p><strong>Resposta:</strong> <strong>não: troque a senha primeiro</strong>. Depois, tire do código e leia de um lugar protegido.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-senha-que-entrou-no-historico">1. A senha que entrou no histórico</h3>
+<p>O GitHub orienta: se o dado que vazou é uma senha ou uma chave, primeiro cancele ou troque. Depois disso, em geral, nem é preciso reescrever o histórico. Reescrever tem custo: quem tem uma cópia antiga pode trazer o dado de volta sem querer.</p>
+<p><strong>O que fazer:</strong> deixe escrito como trocar cada senha do projeto. No dia do vazamento, esse é o primeiro passo.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener noreferrer">GitHub, remover dados sensíveis<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-deixe-o-git-procurar-sozinho">2. Deixe o Git procurar sozinho</h3>
+<p>O comando <code>git bisect run</code> recebe um teste e procura a mudança que trouxe o defeito. O teste responde por um número: 0 quer dizer boa, 125 manda pular a versão que não dá para testar, e os outros, de 1 a 127, querem dizer ruim.</p>
+<p><strong>O que fazer:</strong> escreva um teste pequeno que falhe só com aquele defeito, e guarde-o fora do repositório: as versões antigas não teriam o teste. Marque uma versão boa e uma ruim, e deixe o comando trabalhar.</p>
+<p><strong>Fonte:</strong> <a href="https://git-scm.com/docs/git-bisect" target="_blank" rel="noopener noreferrer">Git, manual do bisect<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-que-pecas-estao-em-uso">3. Que peças estão em uso?</h3>
+<p>O DORA pede que a equipe consiga olhar qualquer ambiente e dizer, depressa e com precisão, a versão de cada peça usada para montá-lo. Sem isso, não dá para montar outro igual nem voltar ao anterior.</p>
+<p><strong>O que fazer:</strong> guarde junto do código o arquivo que trava as versões das peças. Anote também a versão da linguagem.</p>
+<p><strong>Fonte:</strong> <a href="https://dora.dev/capabilities/version-control/" target="_blank" rel="noopener noreferrer">DORA, controle de versão<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Engenharia de Software do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/engenharia-de-software-ads/medir-a-qualidade"><span>Anterior:</span> Medir a qualidade</a>
+          <a class="passar__depois" href="/disciplinas/engenharia-de-software-ads"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

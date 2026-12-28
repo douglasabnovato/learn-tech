@@ -1,0 +1,391 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Matrizes | Algoritmos | learnTECH</title>
+    <meta name="description" content="Tabelas com linhas e colunas: somar cada uma, seguir a diagonal, girar e olhar os vizinhos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/matrizes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Matrizes | Algoritmos | learnTECH" />
+    <meta property="og:description" content="Tabelas com linhas e colunas: somar cada uma, seguir a diagonal, girar e olhar os vizinhos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos/matrizes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos">Algoritmos</a></li>
+            <li><span aria-current="page">Matrizes</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos: capítulo 6 de 7</p>
+        <h1>Matrizes</h1>
+        <p class="faixa__resumo">Tabelas com linhas e colunas: somar cada uma, seguir a diagonal, girar e olhar os vizinhos.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/matrizes">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#criar">Criar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usar">Usar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passar-do-fim">Passar do fim</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-vizinhos">Os vizinhos</a></li>
+                  <li class="guia-sumario__n3"><a href="#matriz-e-funcao">Matriz e função</a></li>
+                  <li class="guia-sumario__n3"><a href="#mais-de-duas-medidas">Mais de duas medidas</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender">Entender</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-linha-e-coluna">1. Linha e coluna</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-ache-os-tres-erros">2. Ache os três erros</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-teste-de-mesa">3. Teste de mesa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-linhas-e-colunas">Linhas e colunas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-fila-mais-vazia">4. A fila mais vazia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-onde-vai-o-zero">5. Onde vai o zero?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-cidades-e-semanas">6. Cidades e semanas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-e-a-mesma-dos-dois-lados">7. É a mesma dos dois lados?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mudar-de-lugar">Mudar de lugar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-ponto-mais-alto">8. O ponto mais alto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-um-quarto-de-volta">9. Um quarto de volta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-vizinhos">Vizinhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-quantos-vizinhos">10. Quantos vizinhos?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-desfocar">11. Desfocar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-a-proxima-geracao">12. A próxima geração</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-os-efeitos-de-uma-foto">1. Os efeitos de uma foto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-altura-do-planeta">2. A altura do planeta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-jogo-da-vida">3. O Jogo da Vida</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Este capítulo usa só o que os capítulos 1 a 5 ensinaram.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Uma matriz é uma tabela: cada casa tem uma linha e uma coluna, contadas do 0.</li>
+<li>Primeiro a linha, depois a coluna: <code>m[linha][coluna]</code>.</li>
+<li>Para passar por tudo, um <code>for</code> dentro do outro. Para uma linha só, ou uma coluna só, basta um.</li>
+<li>Trocar os dois números não dá erro de compilação: dá outra casa.</li>
+</ul>
+<h3 id="criar">Criar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int m[2][3] = {
+    {5, 8, 2},
+    {1, 9, 4}
+};</code></pre></div>
+<p>São 2 linhas e 3 colunas: 6 casas. As linhas vão de 0 a 1, e as colunas, de 0 a 2.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Criar: Forma, O que acontece" tabindex="0"><table>
+<thead><tr><th scope="col">Forma</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td><code>int <span class="guia-inteiro">m[2][3];</span></code></td><td>6 casas sem valor conhecido</td></tr>
+<tr><td><code>int <span class="guia-inteiro">m[2][3]</span> = {{5}, {1}};</code></td><td>5 e 1 na primeira coluna, e <strong>zero</strong> no resto</td></tr>
+<tr><td><code>int <span class="guia-inteiro">m[2][3]</span> = {0};</code></td><td>tudo zero</td></tr>
+<tr><td><code>int <span class="guia-inteiro">m[][3]</span> = {{5, 8, 2}, {1, 9, 4}};</code></td><td>o compilador conta as linhas. As colunas, não: elas são obrigatórias</td></tr>
+</tbody></table></div>
+<p>Dê nome às duas medidas, com <code>#define</code>. <code>LINHAS</code> e <code>COLUNAS</code> nos laços mostram na hora se alguém trocou uma pela outra.</p>
+<h3 id="usar">Usar</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>m[1][2] = 7;
+scanf(&quot;%d&quot;, &amp;m[i][j]);</code></pre></div>
+<p>Um par de colchetes para cada número. A forma da matemática não serve: para o C, <code>m[1, 2]</code> é o mesmo que <code>m[2]</code>, uma linha inteira.</p>
+<h4 id="passar-por-tudo">Passar por tudo</h4>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 0; i &lt; LINHAS; i++) {
+    for (int j = 0; j &lt; COLUNAS; j++) {
+        printf(&quot;%4d&quot;, m[i][j]);
+    }
+    printf(&quot;\n&quot;);
+}</code></pre></div>
+<p>O <code>i</code> escolhe a linha e fica parado enquanto o <code>j</code> passa por todas as colunas. O <code>printf(&quot;\n&quot;)</code> está fora do laço de dentro: um por linha.</p>
+<p>O <code>%4d</code> reserva 4 lugares na tela para cada número, e as colunas ficam alinhadas.</p>
+<h4 id="so-uma-parte">Só uma parte</h4>
+<div class="guia-tabela" role="region" aria-label="Tabela: Só uma parte: O que olhar, O que fica fixo, Laços" tabindex="0"><table>
+<thead><tr><th scope="col">O que olhar</th><th scope="col">O que fica fixo</th><th scope="col">Laços</th></tr></thead>
+<tbody>
+<tr><td>uma linha</td><td>a linha: <code><span class="guia-inteiro">m[1][j]</span></code></td><td>um</td></tr>
+<tr><td>uma coluna</td><td>a coluna: <code><span class="guia-inteiro">m[i][0]</span></code></td><td>um</td></tr>
+<tr><td>a diagonal de uma quadrada</td><td>nada: <code><span class="guia-inteiro">m[i][i]</span></code></td><td>um</td></tr>
+<tr><td>a soma de <strong>cada</strong> linha</td><td></td><td>dois, com <code><span class="guia-inteiro">soma = 0</span></code> <strong>entre</strong> eles</td></tr>
+</tbody></table></div>
+<p>Na última, o lugar do <code>soma = 0</code> decide o resultado. Antes dos dois laços, a segunda linha começa com a soma da primeira.</p>
+<h3 id="passar-do-fim">Passar do fim</h3>
+<p>Valem os cuidados do capítulo 4, agora em duas direções. E há uma surpresa.</p>
+<p>As linhas ficam guardadas em seguida, uma depois da outra. Numa matriz de 2 por 3, <code>m[0][3]</code> não existe. Mas, na memória, ali costuma estar <code>m[1][0]</code>: o programa pega um valor da outra linha, e o erro não aparece.</p>
+<p>Continua sendo erro. A opção <code>-fsanitize=address,undefined</code> do <code>gcc</code> costuma apontar.</p>
+<h3 id="os-vizinhos">Os vizinhos</h3>
+<p>Muitos problemas olham as casas em volta. Os vizinhos da casa (<code>i</code>, <code>j</code>) têm linha de <code>i - 1</code> a <code>i + 1</code> e coluna de <code>j - 1</code> a <code>j + 1</code>.</p>
+<p>Nas bordas, alguns não existem. Pergunte <strong>antes</strong> de usar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>if (a &gt;= 0 &amp;&amp; a &lt; LINHAS &amp;&amp; b &gt;= 0 &amp;&amp; b &lt; COLUNAS) {
+    soma = soma + m[a][b];
+}</code></pre></div>
+<p>E não escreva o resultado na mesma matriz: as casas seguintes ainda precisam dos valores antigos. Use outra, ou mostre direto na tela.</p>
+<h3 id="matriz-e-funcao">Matriz e função</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>int livres(int sala[][LUGARES], int fila);</code></pre></div>
+<ul>
+<li>No parâmetro, o número de linhas pode faltar. <strong>O de colunas, não</strong>: sem ele, o compilador não sabe onde começa a linha seguinte.</li>
+<li>Na chamada, vai só o nome: <code>livres(sala, 1)</code>.</li>
+<li>Como o vetor, <strong>a matriz não é copiada</strong>. A função pode mudar o original.</li>
+<li>No capítulo 4, um <code>const</code> no parâmetro avisava que a função só ia ler. Com matriz, em C11, isso gera um aviso do compilador na chamada. Por isso os programas daqui não usam.</li>
+</ul>
+<h3 id="mais-de-duas-medidas">Mais de duas medidas</h3>
+<p><code>int livro[10][30][60]</code> pode ser página, linha e coluna. A ideia é a mesma, com um laço para cada medida.</p>
+<p>Um vetor de textos também é uma matriz: <code>char nomes[3][21]</code> guarda 3 nomes de até 20 letras, e <code>nomes[1]</code> é o segundo nome inteiro.</p>
+<p>A <a href="/laboratorio/matrizes">demonstração</a> mostra cada casa lida e mudada.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Em <code>int m[4][6]</code>, qual é a última casa?</li>
+<li>Para somar uma coluna, qual dos dois números anda?</li>
+<li>Por que o Jogo da Vida não pode escrever a resposta em cima do próprio tabuleiro?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li><code>m[3][5]</code>.</li>
+<li>O da linha, que é o primeiro.</li>
+<li>Porque a casa seguinte contaria vizinhos que já mudaram.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<p class="guia-aviso">Algumas respostas citam um programa pelo nome, como <code>plateia.c</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<div class="guia-acoes"></div>
+<p>As linhas soltas ficam dentro do <code>main</code>.</p>
+<h3 id="exercicios-entender">Entender</h3>
+<h4 id="exercicios-1-linha-e-coluna">1. Linha e coluna</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int m[2][3] = {{5, 8, 2}, {1, 9, 4}};
+printf(&quot;%d\n&quot;, m[0][2]);
+printf(&quot;%d\n&quot;, m[1][0] + m[1][1]);
+printf(&quot;%d\n&quot;, m[m[1][0]][2]);</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>2
+10
+4</samp></pre>
+<p><strong>Resolução.</strong> Na última, faça de dentro para fora: <code>m[1][0]</code> é 1, e <code>m[1][2]</code> é 4.</p>
+</div></details>
+<h4 id="exercicios-2-ache-os-tres-erros">2. Ache os três erros</h4>
+<p><strong>Enunciado.</strong> A matriz tem 2 linhas e 3 colunas.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int m[2][] = {{5, 8, 2}, {1, 9, 4}};
+m[2][1] = 7;
+m[0, 1] = 7;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resposta.</strong></p>
+<ol>
+<li>O número que pode faltar é o de linhas. O certo é <code>int m[][3]</code> ou <code>int m[2][3]</code>.</li>
+<li>As linhas são 0 e 1. A linha 2 não existe, e o compilador pode deixar passar.</li>
+<li>São dois pares de colchetes: <code>m[0][1] = 7;</code>.</li>
+</ol>
+</div></details>
+<h4 id="exercicios-3-teste-de-mesa">3. Teste de mesa</h4>
+<p><strong>Enunciado.</strong> O que aparece?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 4; j++) {
+        printf(&quot;%d&quot;, i * j);
+    }
+    printf(&quot;\n&quot;);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>0000
+0123
+0246</samp></pre>
+<p><strong>Resolução.</strong> Cada casa é a linha vezes a coluna. A linha 0 dá tudo zero. Aqui nem há matriz: os dois laços bastam para desenhar a tabela.</p>
+</div></details>
+<h3 id="exercicios-linhas-e-colunas">Linhas e colunas</h3>
+<h4 id="exercicios-4-a-fila-mais-vazia">4. A fila mais vazia</h4>
+<p><strong>Enunciado.</strong> Numa plateia de 3 filas e 5 lugares, 1 é ocupado e 0 é livre. Qual fila tem mais lugares livres?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Separe em dois problemas. Uma função conta os livres de <strong>uma</strong> fila, com um laço só. O <code>main</code> compara as filas, como quem acha o maior num vetor.</p>
+<p><strong>Resposta:</strong> programa <code>plateia.c</code>. No empate, fica a primeira.</p>
+</div></details>
+<h4 id="exercicios-5-onde-vai-o-zero">5. Onde vai o zero?</h4>
+<p><strong>Enunciado.</strong> Este trecho devia mostrar a soma de cada linha: 3 e 7. O que ele mostra, e como consertar?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int m[2][2] = {{1, 2}, {3, 4}};
+int soma = 0;
+for (int i = 0; i &lt; 2; i++) {
+    for (int j = 0; j &lt; 2; j++) {
+        soma = soma + m[i][j];
+    }
+    printf(&quot;%d\n&quot;, soma);
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resposta na tela:</strong></p>
+<pre class="guia-tela" tabindex="0"><samp>3
+10</samp></pre>
+<p><strong>Resolução.</strong> A segunda linha começou com o 3 da primeira. O <code>int soma = 0;</code> deve ficar dentro do primeiro laço e antes do segundo.</p>
+</div></details>
+<h4 id="exercicios-6-cidades-e-semanas">6. Cidades e semanas</h4>
+<p><strong>Enunciado.</strong> A chuva de 3 cidades em 4 semanas. Mostre o total de cada cidade e o de cada semana.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> São dois pares de laços. No primeiro, a cidade está fora e a semana, dentro. No segundo, é o contrário, e <code>chuva[i][j]</code> <strong>não muda</strong>: a cidade continua sendo o primeiro número.</p>
+<p><strong>Resposta:</strong> programa <code>chuva.c</code>.</p>
+</div></details>
+<h4 id="exercicios-7-e-a-mesma-dos-dois-lados">7. É a mesma dos dois lados?</h4>
+<p><strong>Enunciado.</strong> Numa tabela de distâncias entre cidades, ir de 0 a 2 tem de dar o mesmo que voltar de 2 a 0. Confira se a tabela está certa.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta em C:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int d[3][3] = {{0, 5, 9}, {5, 0, 4}, {9, 3, 0}};
+int erros = 0;
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; i; j++) {
+        if (d[i][j] != d[j][i]) {
+            printf(&quot;%d e %d\n&quot;, i, j);
+            erros++;
+        }
+    }
+}
+printf(&quot;%d erro\n&quot;, erros);</code></pre></div>
+<p>Na tela:</p>
+<pre class="guia-tela" tabindex="0"><samp>2 e 1
+1 erro</samp></pre>
+<p><strong>Resolução.</strong> O limite do segundo laço é <code>j &lt; i</code>: olha só o que está abaixo da diagonal. Com <code>j &lt; 3</code>, cada erro apareceria duas vezes.</p>
+</div></details>
+<h3 id="exercicios-mudar-de-lugar">Mudar de lugar</h3>
+<h4 id="exercicios-8-o-ponto-mais-alto">8. O ponto mais alto</h4>
+<p><strong>Enunciado.</strong> Ache a maior altura de um mapa e diga a linha e a coluna.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Como no capítulo 4, guarde a posição, e não só o valor. Agora são dois números. Comece pela casa (0, 0): com um valor inventado, como 0, um mapa todo abaixo do mar daria errado.</p>
+<p><strong>Resposta:</strong> programa <code>relevo.c</code>.</p>
+</div></details>
+<h4 id="exercicios-9-um-quarto-de-volta">9. Um quarto de volta</h4>
+<p><strong>Enunciado.</strong> Gire um desenho de 3 por 3 para a direita.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Siga uma casa. A linha de cima vira a <strong>coluna da direita</strong>. Quem estava na linha 0, coluna 0, vai para a linha 0, coluna 2. Quem estava na linha 0, coluna 2, vai para a linha 2, coluna 2.</p>
+<p>A coluna vira a linha. A linha, contada de trás para a frente, vira a coluna: <code>depois[j][2 - i] = antes[i][j]</code>.</p>
+<p><strong>Resposta:</strong> programa <code>girar.c</code>. Quatro giros devolvem o desenho.</p>
+</div></details>
+<h3 id="exercicios-vizinhos">Vizinhos</h3>
+<h4 id="exercicios-10-quantos-vizinhos">10. Quantos vizinhos?</h4>
+<p><strong>Enunciado.</strong> Numa matriz de 4 por 4, quantos vizinhos tem uma casa do canto? E da borda? E de dentro? Conte as diagonais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> Uma casa de dentro tem as 8 em volta. Na borda, falta um lado com 3. No canto, faltam dois lados, que têm uma casa em comum: 3 + 3 − 1 = 5.</p>
+<p><strong>Resposta:</strong> 3, 5 e 8.</p>
+</div></details>
+<h4 id="exercicios-11-desfocar">11. Desfocar</h4>
+<p><strong>Enunciado.</strong> Troque cada ponto de uma imagem pela média dele com os vizinhos. Um ponto de valor 90, sozinho no meio de zeros, vira quanto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong> Ele tem 8 vizinhos, todos zero: 90 / 9 = 10. O ponto espalhou, e é isso que se vê como desfoque. No canto, a conta divide por 4, porque só 4 casas existem.</p>
+<p><strong>Resposta:</strong> 10. Programa <code>desfocar.c</code>.</p>
+</div></details>
+<h4 id="exercicios-12-a-proxima-geracao">12. A próxima geração</h4>
+<p><strong>Enunciado.</strong> No Jogo da Vida, uma viva continua com 2 ou 3 vizinhas vivas, e uma morta nasce com 3. Escreva a condição com um <code>if</code> só.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resolução.</strong> Com 3, a casa fica viva de qualquer jeito. Com 2, só se já estava: <code>n == 3 || (n == 2 &amp;&amp; viva)</code>.</p>
+<p><strong>Resposta:</strong> programa <code>vida.c</code>. Ele lê um tabuleiro e mostra o seguinte sem mudar o primeiro.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 24/12/2026.</p>
+<h3 id="usos-praticos-1-os-efeitos-de-uma-foto">1. Os efeitos de uma foto</h3>
+<p>Uma imagem em tons de cinza é uma matriz de números. Muitos efeitos vêm de uma ideia só: combinar cada ponto com os vizinhos.</p>
+<p>A web tem uma peça pronta para isso, o <code>feConvolveMatrix</code>, do SVG. Uma matriz pequena diz quanto vale cada vizinho. Mudando os números dela, saem o desfoque, a nitidez, o contorno e o relevo.</p>
+<p>O programa <code>desfocar.c</code> é o caso mais simples: todos os vizinhos valem o mesmo.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feConvolveMatrix" target="_blank" rel="noopener noreferrer">MDN, feConvolveMatrix<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-altura-do-planeta">2. A altura do planeta</h3>
+<p>Em fevereiro de 2000, um ônibus espacial mediu com radar a altura de boa parte da Terra. O resultado é uma grade: cada casa tem a altura de um quadrado de uns 30 metros de lado.</p>
+<p>Com a grade, perguntas sobre o terreno viram laços:</p>
+<ul>
+<li>o ponto mais alto é o programa <code>relevo.c</code>;</li>
+<li>comparar uma casa com as vizinhas diz para onde a água desce;</li>
+<li>o lugar da casa na grade diz onde ela fica no mapa.</li>
+</ul>
+<p>Os três exemplos são nossos.</p>
+<p><strong>Fonte:</strong> <a href="https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1" target="_blank" rel="noopener noreferrer">USGS, SRTM 1 Arc-Second Global<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-jogo-da-vida">3. O Jogo da Vida</h3>
+<p>O matemático John Conway criou, em 1970, um jogo sem jogador. Num tabuleiro, cada casa está viva ou morta e olha os 8 vizinhos:</p>
+<ul>
+<li>uma viva continua viva com 2 ou 3 vizinhas vivas;</li>
+<li>uma morta nasce com exatamente 3;</li>
+<li>nos outros casos, fica morta.</li>
+</ul>
+<p>Com regras tão curtas, aparecem desenhos que piscam e desenhos que andam. O programa <code>vida.c</code> faz uma geração. A barra de três casas é um dos que piscam: em pé, deitada, em pé.</p>
+<p>O jogo original não tem bordas. O nosso tem, para caber numa matriz.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener noreferrer">Wikipedia, Conway's Game of Life<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Algoritmos (DCC119) do curso de Ciência da Computação do Bacharelado da UFJF. Os temas seguem o material da disciplina. O texto e os exemplos são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/algoritmos/strings"><span>Anterior:</span> Strings</a>
+          <a class="passar__depois" href="/disciplinas/algoritmos/estruturas"><span>Próximo:</span> Estruturas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

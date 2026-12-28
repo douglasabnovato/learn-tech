@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quem sabe onde fica esse nome? | Redes e Segurança | learnTECH</title>
+    <meta name="description" content="O DNS, a validade das respostas, o e-mail e por que alguns ainda veem o site antigo." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/redes-e-seguranca/quem-sabe-onde-fica-esse-nome" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quem sabe onde fica esse nome? | Redes e Segurança | learnTECH" />
+    <meta property="og:description" content="O DNS, a validade das respostas, o e-mail e por que alguns ainda veem o site antigo." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/redes-e-seguranca/quem-sabe-onde-fica-esse-nome" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/redes-e-seguranca">Redes e Segurança</a></li>
+            <li><span aria-current="page">Quem sabe onde fica esse nome?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Redes e Segurança: capítulo 4 de 4</p>
+        <h1>Quem sabe onde fica esse nome?</h1>
+        <p class="faixa__resumo">O DNS, a validade das respostas, o e-mail e por que alguns ainda veem o site antigo.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quem-sabe-onde-fica-esse-nome">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-ninguem-sabe-tudo-mas-todos-sabem-a-quem-perguntar">A ideia central: ninguém sabe tudo, mas todos sabem a quem perguntar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-achar-www-example-com">Exemplo completo: achar www.example.com</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-mais-a-lista-guarda">O que mais a lista guarda</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-viagem-de-um-e-mail">A viagem de um e-mail</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-mesma-ideia-nas-paginas">A mesma ideia nas páginas</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-o-site-mudou-mas-eu-vejo-o-antigo">Passo a passo: &quot;o site mudou, mas eu vejo o antigo&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-caminhada-do-nome">A caminhada do nome</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quem-responde">1. Quem responde?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-conte">2. Conte</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-validade">A validade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-pior-caso">3. O pior caso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-tarde-demais">4. Tarde demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-correio">O correio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-correio">5. O correio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-sumiram">6. Sumiram</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-tcp-ou-udp">7. TCP ou UDP?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-so-o-e-mail">8. Só o e-mail</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-prazo-que-voce-nao-escolheu">1. O prazo que você não escolheu</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-os-e-mails-da-loja-caem-no-lixo">2. Os e-mails da loja caem no lixo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-cartaz-com-o-endereco-errado">3. O cartaz com o endereço errado</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A padaria trocou de servidor na sexta. No sábado, metade da cidade via o site novo e metade via o antigo. Ninguém errou o endereço. O que aconteceu tem nome e tem prazo, e dava para ter evitado.</p>
+<p><strong>Antes de começar:</strong> o DNS, no básico, está em <a href="/fundamentos-da-web/sistemas-e-aplicacoes">Sistemas e aplicações</a>. O caminho do pacote está no <a href="/disciplinas/redes-e-seguranca/o-caminho-de-um-pacote">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-ninguem-sabe-tudo-mas-todos-sabem-a-quem-perguntar">A ideia central: ninguém sabe tudo, mas todos sabem a quem perguntar</h3>
+<p>Os computadores se acham por número, e as pessoas, por nome. Quem traduz é o <strong>DNS</strong>. Uma lista única, num lugar só, teria três problemas: se caísse, pararia tudo; ficaria longe de quase todo mundo; e mudaria a cada segundo.</p>
+<p>Por isso a lista é <strong>repartida</strong>. Cada servidor conhece só o pedaço dele e o próximo a quem perguntar.</p>
+<h3 id="exemplo-completo-achar-www-example-com">Exemplo completo: achar <code>www.example.com</code></h3>
+<p>O nome <code>example.com</code> é <a href="https://www.rfc-editor.org/rfc/rfc2606.html" target="_blank" rel="noopener noreferrer">reservado para exemplos, em inglês<span class="sr-only"> (abre em nova aba)</span></a>. Aqui, ele faz o papel do site da padaria. O número é inventado.</p>
+<p><strong>1.</strong> O seu computador pergunta a um servidor próximo, em geral o do provedor. É ele que faz a caminhada.</p>
+<p><strong>2. À raiz:</strong> &quot;onde fica <code>www.example.com</code>?&quot; Resposta: &quot;não sei, mas quem cuida de <code>.com</code> é este aqui&quot;.</p>
+<p><strong>3. Ao servidor do <code>.com</code>:</strong> &quot;quem cuida de <code>example.com</code> é este aqui&quot;. Num nome que termina em <code>.com.br</code>, quem responde é o servidor do <code>.br</code>. O <code>com.br</code> parece um degrau a mais, mas a mesma resposta já resolve os dois.</p>
+<p><strong>4. Ao servidor da padaria:</strong> &quot;é <code>203.0.113.10</code>, e pode confiar nisso por <strong>3.600 segundos</strong>&quot;.</p>
+<p><strong>5.</strong> O servidor próximo guarda a resposta e devolve. Foram três perguntas. A próxima pessoa que pedir o mesmo nome, dentro de uma hora, recebe na hora: <strong>zero</strong> perguntas.</p>
+<p>A raiz tem 13 nomes, de A a M. Atrás deles há cerca de duas mil máquinas pelo mundo.</p>
+<h4 id="por-que-metade-da-cidade-via-o-site-antigo">Por que metade da cidade via o site antigo</h4>
+<p>O prazo do passo 4 é a <strong>validade</strong>. A da padaria era de um dia. Quem tinha perguntado na sexta às 17h guardou o número antigo até sábado às 17h.</p>
+<p>A mudança sem susto:</p>
+<ol>
+<li><strong>Dias antes,</strong> baixe a validade para 5 minutos.</li>
+<li><strong>Espere a validade antiga vencer.</strong> Se era de um dia, espere um dia.</li>
+<li><strong>Troque</strong> o número. Em 5 minutos, quase todos veem o novo.</li>
+<li><strong>Mantenha o antigo no ar</strong> por um ou dois dias: alguns servidores guardam mais do que deviam.</li>
+<li>Deu certo? Suba a validade de novo.</li>
+</ol>
+<h3 id="o-que-mais-a-lista-guarda">O que mais a lista guarda</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que mais a lista guarda: Registro, Responde, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Registro</th><th scope="col">Responde</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>A</code> e <code>AAAA</code></td><td>qual o número (o segundo é o endereço novo, mais longo)</td><td><code>203.0.113.10</code></td></tr>
+<tr><td><code>CNAME</code></td><td>esse nome é um apelido deste outro</td><td><code>loja</code> → <code>www</code></td></tr>
+<tr><td><code>MX</code></td><td>quem recebe o e-mail daqui</td><td><code>10 correio1</code>, <code>20 correio2</code></td></tr>
+<tr><td><code>TXT</code></td><td>um texto livre</td><td>provar que o domínio é seu</td></tr>
+</tbody></table></div>
+<p>No <code>MX</code>, tenta-se primeiro o <strong>número menor</strong>. O outro é a reserva.</p>
+<h3 id="a-viagem-de-um-e-mail">A viagem de um e-mail</h3>
+<p>Ana escreve para Bia, da padaria, em <code>bia@example.com</code>:</p>
+<ol>
+<li>O programa da Ana entrega a mensagem ao servidor de correio <strong>dela</strong>. A língua é o SMTP.</li>
+<li>Esse servidor pergunta ao DNS o <code>MX</code> de <code>example.com</code>.</li>
+<li>Ele entrega ao servidor da padaria, também por SMTP. Se não conseguir, guarda e tenta de novo.</li>
+<li>Mais tarde, Bia lê. O programa dela busca a mensagem com o IMAP ou com o POP3.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: A viagem de um e-mail: IMAP, POP3" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">IMAP</th><th scope="col">POP3</th></tr></thead>
+<tbody>
+<tr><th scope="row">Onde a mensagem mora</th><td>no servidor</td><td>em geral, no aparelho que baixou</td></tr>
+<tr><th scope="row">Ler no celular e no computador</th><td>igual nos dois</td><td>cada um pode ver uma coisa</td></tr>
+</tbody></table></div>
+<p>O e-mail <strong>não precisa que os dois estejam ligados</strong>. Por isso ele aguenta falhas, e por isso ninguém garante que chegou na hora.</p>
+<blockquote><p><strong>O remetente é só um texto.</strong> O SMTP, sozinho, não confere quem escreveu. É como o verso de um envelope. Uma mensagem &quot;do banco&quot; pode ter saído de qualquer lugar. Hoje os servidores usam registros <code>TXT</code> para conferir, mas alguns enganos passam.</p></blockquote>
+<h3 id="a-mesma-ideia-nas-paginas">A mesma ideia nas páginas</h3>
+<p>O navegador também guarda: imagens, estilos, programas. Quem publica diz por quanto tempo. E o problema é igual ao da padaria: você muda o arquivo, e a pessoa continua vendo o antigo.</p>
+<p>A saída comum é <strong>mudar o nome</strong> a cada versão, como <code>estilo.8f3a.css</code>. Nome novo, pedido novo. A página que cita esse nome fica com validade curta.</p>
+<h3 id="passo-a-passo-o-site-mudou-mas-eu-vejo-o-antigo">Passo a passo: &quot;o site mudou, mas eu vejo o antigo&quot;</h3>
+<ol>
+<li>Abra numa janela anônima. Mudou? Era o navegador.</li>
+<li>Abra pelo celular, fora do Wi-Fi. Mudou? É o DNS da sua rede.</li>
+<li>Veja que número o nome devolve: <code>nslookup www.example.com</code>. Troque pelo nome do site que mudou.</li>
+<li>É o antigo? Confira a validade e espere.</li>
+<li>É o novo, e a página é velha? O problema está no servidor.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Rode <code>nslookup</code> com o nome de um site que você usa. Rode de novo com um nome inventado e compare as respostas.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Pergunte sempre: quem guardou esta resposta, e até quando ela vale?</p>
+<h3 id="exercicios-a-caminhada-do-nome">A caminhada do nome</h3>
+<h4 id="exercicios-1-quem-responde">1. Quem responde?</h4>
+<p><strong>Enunciado.</strong> Que servidor sabe o número de <code>www.example.com</code>, o site da padaria: a raiz, o do <code>.com</code> ou o da padaria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O da <strong>padaria</strong>. Os outros só indicam o próximo.</p>
+</div></details>
+<h4 id="exercicios-2-conte">2. Conte</h4>
+<p><strong>Enunciado.</strong> Cem pessoas do mesmo provedor pedem o mesmo nome dentro da mesma hora, com validade de 3.600. Quantas perguntas saem para o mundo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Três</strong>, na primeira vez. As outras 99 recebem o que está guardado.</p>
+</div></details>
+<h3 id="exercicios-a-validade">A validade</h3>
+<h4 id="exercicios-3-o-pior-caso">3. O pior caso</h4>
+<p><strong>Enunciado.</strong> A validade é de 4 horas, e o número muda às 10h. Até que horas alguém pode ver o antigo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Até <strong>14h</strong>, se perguntou logo antes das 10h.</p>
+</div></details>
+<h4 id="exercicios-4-tarde-demais">4. Tarde demais</h4>
+<p><strong>Enunciado.</strong> A validade é de um dia. Você a baixa para 5 minutos e troca o número logo depois. Adiantou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não. Quem já tinha guardado usa a validade <strong>antiga</strong>. Faltou esperar um dia.</p>
+</div></details>
+<h3 id="exercicios-o-correio">O correio</h3>
+<h4 id="exercicios-5-o-correio">5. O correio</h4>
+<p><strong>Enunciado.</strong> O domínio tem três registros MX: <code>20 reserva</code>, <code>10 principal</code>, <code>30 emergencia</code>. Em que ordem se tenta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Do menor número para o maior: principal, reserva, emergencia.</p>
+</div></details>
+<h4 id="exercicios-6-sumiram">6. Sumiram</h4>
+<p><strong>Enunciado.</strong> Bia baixou as mensagens no computador da loja e, no celular, a caixa está vazia. O que é provável?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O programa usa POP3 e apaga do servidor o que baixa. Troque para IMAP ou marque &quot;deixar cópia no servidor&quot;.</p>
+</div></details>
+<h4 id="exercicios-7-tcp-ou-udp">7. TCP ou UDP?</h4>
+<p><strong>Enunciado.</strong> Uma pergunta ao DNS costuma ir por UDP. Por que não há problema em perder uma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ela é curta, e basta perguntar de novo. Respostas grandes vão por TCP.</p>
+</div></details>
+<h4 id="exercicios-8-so-o-e-mail">8. Só o e-mail</h4>
+<p><strong>Enunciado.</strong> Depois da mudança, o site abre, mas ninguém recebe e-mail. Onde olhar primeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> No registro <strong>MX</strong>. É ele que diz quem recebe o e-mail, e é comum esquecê-lo ao mudar o <code>A</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-o-prazo-que-voce-nao-escolheu">1. O prazo que você não escolheu</h3>
+<p>Você cuida do domínio de uma loja na Cloudflare e quer baixar a validade antes de uma mudança. No registro do site, o campo mostra &quot;Auto&quot; e não deixa mudar.</p>
+<p>A documentação explica. Quando o tráfego passa pela Cloudflare, a validade é fixa: 300 segundos, ou cinco minutos. Quando ela só responde o nome, você escolhe o prazo. Então o primeiro passo da mudança é olhar em qual dos dois casos está cada registro. E a própria página avisa que o seu computador pode demorar mais do que isso para ver o novo.</p>
+<p><strong>Fonte:</strong> <a href="https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/" target="_blank" rel="noopener noreferrer">Cloudflare, validade dos registros, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-os-e-mails-da-loja-caem-no-lixo">2. Os e-mails da loja caem no lixo</h3>
+<p>Uma loja troca o programa que envia os avisos de pedido. As mensagens saem, e os clientes não as veem.</p>
+<p>O Gmail exige que quem envia prove que pode usar aquele nome. A prova fica no DNS, em registros <code>TXT</code>, com um de dois métodos: SPF, a lista de quem pode enviar, ou DKIM, uma assinatura. Quem manda mais de 5.000 mensagens por dia tem mais exigências. O programa novo não estava na lista. Bastou atualizar o registro e esperar a validade.</p>
+<p><strong>Fonte:</strong> <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener noreferrer">Google, regras para quem envia ao Gmail, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-cartaz-com-o-endereco-errado">3. O cartaz com o endereço errado</h3>
+<p><strong>Exemplo nosso.</strong> Um festival imprimiu 500 cartazes com o endereço <code>ingressos.festival.example</code>. Na véspera, a empresa que vendia os ingressos saiu do ar.</p>
+<p>O endereço do cartaz era do festival, e não da empresa: um apelido, <code>CNAME</code>, que apontava para ela. A equipe apontou o apelido para outra vendedora. A validade era de cinco minutos, porque alguém tinha pensado nisso antes. Nenhum cartaz foi trocado. O nome é seu. Para onde ele aponta pode mudar.</p>
+          </section>
+
+          <p class="atualizado">Capítulo 1: Conteúdo criado a partir do trabalho da disciplina de Redes de Computadores do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 2: Conteúdo criado a partir do estudo da disciplina de Segurança da Informação do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 3: Conteúdo criado a partir do trabalho da disciplina de Segurança da Informação do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. Capítulo 4: Conteúdo criado a partir do estudo da disciplina de Redes de Computadores do curso Técnico em Informática do nível técnico do IF Sudeste MG em 2017. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/redes-e-seguranca/uma-regra-que-da-para-cumprir"><span>Anterior:</span> Uma regra que dá para cumprir</a>
+          <a class="passar__depois" href="/disciplinas/redes-e-seguranca"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

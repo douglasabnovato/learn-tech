@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classes e objetos | Orientação a Objetos | learnTECH</title>
+    <meta name="description" content="Juntar os dados e as funções que cuidam deles, com construtor, referência e proteção." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/classes-e-objetos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Classes e objetos | Orientação a Objetos | learnTECH" />
+    <meta property="og:description" content="Juntar os dados e as funções que cuidam deles, com construtor, referência e proteção." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/orientacao-a-objetos/classes-e-objetos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/orientacao-a-objetos">Orientação a Objetos</a></li>
+            <li><span aria-current="page">Classes e objetos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Orientação a Objetos: capítulo 1 de 11</p>
+        <h1>Classes e objetos</h1>
+        <p class="faixa__resumo">Juntar os dados e as funções que cuidam deles, com construtor, referência e proteção.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/classes-e-objetos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-funcoes-soltas-para-objetos">De funções soltas para objetos</a></li>
+                  <li class="guia-sumario__n3"><a href="#criar-um-objeto">Criar um objeto</a></li>
+                  <li class="guia-sumario__n3"><a href="#referencias">Referências</a></li>
+                  <li class="guia-sumario__n3"><a href="#encapsulamento">Encapsulamento</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-e-da-classe">O que é da classe</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-conferir-se-entendeu">Para conferir se entendeu</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-classe-e-objeto">Classe e objeto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-separar-o-que-e-o-que">1. Separar o que é o quê</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-contar-objetos">2. Contar objetos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-seguir-as-referencias">3. Seguir as referências</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-construtor">Construtor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-construtor-que-sumiu">4. O construtor que sumiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-achar-o-erro">5. Achar o erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-metodos-e-regras">Métodos e regras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-saques-em-sequencia">6. Saques em sequência</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-mostrar-ou-devolver">7. Mostrar ou devolver</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-transferir-para-si-mesma">8. Transferir para si mesma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-ordem-importa">9. A ordem importa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-referencias-e-static">Referências e static</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-10-o-metodo-que-nao-troca">10. O método que não troca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-escrever-o-equals">11. Escrever o equals</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-static-no-lugar-errado">12. Static no lugar errado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-datas-que-nao-mudam">1. Datas que não mudam</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-classes-que-so-carregam-dados">2. Classes que só carregam dados</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-erro-que-diz-onde-esta-o-null">3. O erro que diz onde está o null</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Os exemplos estão em Java.</p>
+<h3 id="a-ideia-do-capitulo-em-quatro-linhas">A ideia do capítulo em quatro linhas</h3>
+<ul>
+<li>Um <strong>objeto</strong> junta os dados e as funções que cuidam deles.</li>
+<li>A <strong>classe</strong> é o molde: diz que dados e que funções cada objeto terá.</li>
+<li>Uma variável não guarda o objeto. Guarda uma <strong>referência</strong>, que diz onde ele está.</li>
+<li>Cada objeto protege os seus dados. Quem está fora pede, e não mexe.</li>
+</ul>
+<h3 id="de-funcoes-soltas-para-objetos">De funções soltas para objetos</h3>
+<p>Num programa em C, os dados ficam de um lado e as funções do outro. Qualquer função pode mudar qualquer dado que receba.</p>
+<p>Na orientação a objetos, os dois andam juntos. A conta guarda o saldo <strong>e</strong> sabe sacar. Quem usa a conta não faz a subtração: pede o saque.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: De funções soltas para objetos: Nome, O que é, Na conta" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">O que é</th><th scope="col">Na conta</th></tr></thead>
+<tbody>
+<tr><td>Classe</td><td>o molde</td><td><code>Conta</code></td></tr>
+<tr><td>Objeto</td><td>uma coisa feita com o molde</td><td>a conta da Ana</td></tr>
+<tr><td>Atributo, ou campo</td><td>um dado do objeto</td><td><code>titular</code>, <code>saldo</code></td></tr>
+<tr><td>Método</td><td>o que o objeto sabe fazer</td><td><code>depositar</code>, <code>sacar</code></td></tr>
+<tr><td>Mensagem</td><td>o pedido feito ao objeto</td><td><code>a.sacar(30)</code></td></tr>
+</tbody></table></div>
+<p>O primeiro jeito se chama <strong>programação procedural</strong>, e não está errado. Os dois jeitos facilitam mudanças diferentes. Com funções soltas, criar uma operação nova é escrever uma função, mas um tipo novo de dado obriga a mexer em todas. Com objetos é o contrário: um tipo novo é uma classe nova, mas uma operação nova pode mexer em todas as classes. O capítulo 3 mostra isso com as entregas.</p>
+<h3 id="criar-um-objeto">Criar um objeto</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Conta a = new Conta(&quot;Ana&quot;, 100);</code></pre></div>
+<p>São três coisas em uma linha: a variável <code>a</code>, o <code>new</code>, que cria o objeto, e o <strong>construtor</strong>, que põe os primeiros valores.</p>
+<h4 id="o-construtor">O construtor</h4>
+<p>Tem o nome da classe e não tem tipo de retorno, nem <code>void</code>. Ele roda uma vez para cada objeto criado.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public Conta(String titular, int saldo) {
+    this.titular = titular;
+    this.saldo = saldo;
+}</code></pre></div>
+<p>O <code>this</code> é a referência para o objeto que está sendo criado. Aqui ele separa o campo do parâmetro, porque os dois têm o mesmo nome. Sem o <code>this</code>, <code>saldo = saldo</code> copia o parâmetro nele mesmo, e o campo fica com zero.</p>
+<p>Se a classe não tem construtor nenhum, o Java cria um sem parâmetros. <strong>Se você escreve um, o de graça some.</strong> Com o construtor acima, <code>new Conta()</code> não compila.</p>
+<p>O construtor é também o lugar de recusar valores ruins. No código deste capítulo, uma conta não nasce com saldo negativo.</p>
+<h3 id="referencias">Referências</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>Conta b = a;</code></pre></div>
+<p>Isto <strong>não</strong> cria outra conta. Copia a referência, e as duas variáveis chegam no mesmo objeto. Um depósito feito por <code>b</code> aparece em <code>a</code>.</p>
+<h4 id="comparar">Comparar</h4>
+<ul>
+<li><code>a == b</code> pergunta: é o <strong>mesmo</strong> objeto?</li>
+<li><code>a.equals(b)</code> pergunta: são <strong>iguais</strong>? Quem escreve a classe decide o que isso quer dizer. Se ninguém escrever, vale o mesmo que <code>==</code>.</li>
+</ul>
+<p>A classe <code>String</code> já traz o seu <code>equals</code>, que compara as letras. Por isso, textos se comparam com <code>equals</code>. O <code>==</code> às vezes acerta, porque o Java reaproveita os textos escritos entre aspas no código. É um acerto que engana: com um texto lido do teclado, ele falha.</p>
+<h4 id="nenhum-objeto">Nenhum objeto</h4>
+<p><code>null</code> quer dizer que a variável não chega em objeto nenhum. Chamar um método nela para o programa com <code>NullPointerException</code>.</p>
+<h4 id="o-que-um-metodo-recebe">O que um método recebe</h4>
+<p>Recebe uma <strong>cópia da referência</strong>. Então ele pode mudar o objeto de quem chamou, mas não pode trocar a variável de quem chamou por outra conta.</p>
+<h4 id="quando-ninguem-chega-no-objeto">Quando ninguém chega no objeto</h4>
+<p>Se nenhuma variável leva mais a um objeto, a memória dele pode ser recolhida pelo Java. O momento é o Java que escolhe. Não há <code>delete</code>, como em C++.</p>
+<h3 id="encapsulamento">Encapsulamento</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>private int saldo;</code></pre></div>
+<p>Com <code>private</code>, só o código da classe <code>Conta</code> mexe no saldo. De fora, o único caminho são os métodos, e eles conferem a regra.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Encapsulamento: Palavra, Quem alcança" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">Quem alcança</th></tr></thead>
+<tbody>
+<tr><td><code>private</code></td><td>só a própria classe</td></tr>
+<tr><td>nenhuma</td><td>as classes do mesmo pacote</td></tr>
+<tr><td><code>protected</code></td><td>o mesmo pacote e as classes filhas</td></tr>
+<tr><td><code>public</code></td><td>todos</td></tr>
+</tbody></table></div>
+<ul>
+<li>Comece com <code>private</code> e abra só o que for preciso.</li>
+<li>Um <code>get</code> para cada campo é comum, mas não é obrigatório. Um <code>set</code> para cada campo quase desfaz a proteção. <code>sacar</code> e <code>depositar</code> dizem mais do que <code>setSaldo</code>.</li>
+<li>O <code>private</code> vale para a <strong>classe</strong>, e não para o objeto. Em <code>transferir</code>, uma conta mexe no saldo da outra, e isso compila.</li>
+<li><code>final</code> num campo quer dizer que ele recebe valor uma vez só. O titular não muda.</li>
+</ul>
+<h3 id="o-que-e-da-classe">O que é da classe</h3>
+<p>Com <code>static</code>, o campo ou o método é da classe, e não de cada objeto. Há um contador só para todas as contas: <code>Conta.getCriadas()</code>.</p>
+<p>Um método <code>static</code> não tem <code>this</code>. Por isso, ele não alcança o <code>saldo</code> sem receber uma conta. É o caso do <code>main</code>, que roda antes de existir qualquer objeto seu.</p>
+<h4 id="a-classe-tambem-e-um-objeto">A classe também é um objeto</h4>
+<p>Com o programa rodando, cada classe é representada por um objeto do tipo <code>Class</code>: <code>a.getClass()</code> e <code>Conta.class</code> chegam no mesmo. Ele sabe o nome da classe e os métodos dela. É o Java que cria esses objetos, e não você: <code>Class</code> não tem construtor público.</p>
+<p>Em Python, dá para ir além. A classe também é um objeto, feito por outra classe, chamada <code>type</code>. Quem escreve uma filha de <code>type</code> muda o jeito como as classes nascem. A classe de uma classe se chama <strong>metaclasse</strong>. Quase sempre há um jeito mais simples, como um decorador de classe. É bom saber o que é quando o nome aparece.</p>
+<p>A <a href="/laboratorio/classes-e-objetos">demonstração</a> mostra cada uma dessas ideias, com as variáveis e os objetos.</p>
+<h3 id="para-conferir-se-entendeu">Para conferir se entendeu</h3>
+<ol>
+<li>Depois de <code>Conta b = a;</code>, quantas contas existem?</li>
+<li>Por que <code>setSaldo</code> protege menos do que <code>sacar</code>?</li>
+<li>Um método recebe uma conta e faz <code>c = null</code>. O que muda para quem chamou?</li>
+</ol>
+<details class="guia-resposta"><summary>Respostas</summary><div>
+<ol>
+<li>Uma. São duas variáveis para o mesmo objeto.</li>
+<li>Porque aceita qualquer valor. O <code>sacar</code> confere se há saldo.</li>
+<li>Nada. Só a cópia da referência mudou.</li>
+</ol>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Algumas respostas citam uma classe ou um método pelo nome. O código inteiro deles entra nesta página quando terminar de ser compilado e testado.</p>
+<h3 id="exercicios-classe-e-objeto">Classe e objeto</h3>
+<h4 id="exercicios-1-separar-o-que-e-o-que">1. Separar o que é o quê</h4>
+<p><strong>Enunciado.</strong> Num sistema de ônibus há: <code>Onibus</code>, o ônibus 4021, a placa, e a ação de abrir a porta. O que é classe, objeto, atributo e método?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resposta.</strong> <code>Onibus</code> é a classe. O 4021 é um objeto. A placa é um atributo. Abrir a porta é um método.</p>
+</div></details>
+<h4 id="exercicios-2-contar-objetos">2. Contar objetos</h4>
+<p><strong>Enunciado.</strong> Quantas contas existem no fim? E quantas variáveis?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Conta a = new Conta(&quot;Ana&quot;, 10);
+Conta b = a;
+Conta c = new Conta(&quot;Ana&quot;, 10);
+Conta d = null;</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Só o <code>new</code> cria. Ele aparece duas vezes. A linha do <code>b</code> copia uma referência, e o <code>d</code> não chega em nada.</p>
+<p><strong>Resposta:</strong> 2 contas e 4 variáveis.</p>
+</div></details>
+<h4 id="exercicios-3-seguir-as-referencias">3. Seguir as referências</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Conta a = new Conta(&quot;Ana&quot;, 100);
+Conta b = new Conta(&quot;Bia&quot;, 20);
+Conta c = a;
+a = b;
+a.depositar(5);
+c.sacar(40);
+System.out.println(a.getSaldo() + &quot; &quot; + b.getSaldo() + &quot; &quot; + c.getSaldo());</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. Seguir as referências: Linha, Conta da Ana, Conta da Bia, Quem chega onde" tabindex="0"><table>
+<thead><tr><th scope="col">Linha</th><th scope="col">Conta da Ana</th><th scope="col">Conta da Bia</th><th scope="col">Quem chega onde</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">c = a</span></code></td><td>100</td><td>20</td><td><code>a</code> e <code>c</code> na Ana, <code>b</code> na Bia</td></tr>
+<tr><td><code><span class="guia-inteiro">a = b</span></code></td><td>100</td><td>20</td><td><code>c</code> na Ana, <code>a</code> e <code>b</code> na Bia</td></tr>
+<tr><td><code>a.depositar(5)</code></td><td>100</td><td>25</td><td>igual</td></tr>
+<tr><td><code>c.sacar(40)</code></td><td>60</td><td>25</td><td>igual</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> <code>25 25 60</code>.</p>
+</div></details>
+<h3 id="exercicios-construtor">Construtor</h3>
+<h4 id="exercicios-4-o-construtor-que-sumiu">4. O construtor que sumiu</h4>
+<p><strong>Enunciado.</strong> A classe tem <code>public Conta(String titular, int saldo)</code>. Por que <code>new Conta()</code> não compila?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resposta.</strong> O construtor sem parâmetros só vem de graça quando a classe não tem nenhum. Para <code>new Conta()</code> compilar, seria preciso escrever esse construtor. Aqui não faz sentido: toda conta precisa de um titular. O que faz sentido é um construtor só com o titular, para <code>new Conta(&quot;Ana&quot;)</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public Conta(String titular) {
+    this(titular, 0);
+}</code></pre></div>
+<p>Com ele, <code>new Conta()</code> continua sem compilar, e isso é bom. O <code>this(...)</code> chama o outro construtor da mesma classe, e a conferência dos valores fica num lugar só.</p>
+</div></details>
+<h4 id="exercicios-5-achar-o-erro">5. Achar o erro</h4>
+<p><strong>Enunciado.</strong> Qual é o saldo depois de <code>new Conta(&quot;Ana&quot;, 100)</code>?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>public Conta(String titular, int valor) {
+    this.titular = titular;
+    int saldo = valor;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> <code>int saldo</code> cria uma variável <strong>nova</strong>, que só existe dentro do construtor. O campo não foi tocado.</p>
+<p><strong>Resposta:</strong> 0. O certo é <code>this.saldo = valor;</code>.</p>
+</div></details>
+<h3 id="exercicios-metodos-e-regras">Métodos e regras</h3>
+<h4 id="exercicios-6-saques-em-sequencia">6. Saques em sequência</h4>
+<p><strong>Enunciado.</strong> A conta tem 100. São pedidos saques de 60, 60, 30 e 20, nesta ordem. O que cada um responde, e quanto sobra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 6. Saques em sequência: Pedido, Saldo antes, Resposta, Saldo depois" tabindex="0"><table>
+<thead><tr><th scope="col">Pedido</th><th scope="col">Saldo antes</th><th scope="col">Resposta</th><th scope="col">Saldo depois</th></tr></thead>
+<tbody>
+<tr><td>60</td><td>100</td><td><code>true</code></td><td>40</td></tr>
+<tr><td>60</td><td>40</td><td><code>false</code></td><td>40</td></tr>
+<tr><td>30</td><td>40</td><td><code>true</code></td><td>10</td></tr>
+<tr><td>20</td><td>10</td><td><code>false</code></td><td>10</td></tr>
+</tbody></table></div>
+<p><strong>Resposta:</strong> sobra 10.</p>
+</div></details>
+<h4 id="exercicios-7-mostrar-ou-devolver">7. Mostrar ou devolver</h4>
+<p><strong>Enunciado.</strong> Um método calcula o total e faz <code>System.out.println(total)</code>. Por que é melhor devolver o total com <code>return</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resposta.</strong> Quem recebe o valor decide o que fazer com ele: mostrar, somar com outro, gravar ou testar. Quem só mostra na tela serve para uma coisa só.</p>
+</div></details>
+<h4 id="exercicios-8-transferir-para-si-mesma">8. Transferir para si mesma</h4>
+<p><strong>Enunciado.</strong> Tire de <code>transferir</code> a conferência <code>destino == this</code>. A conta tem 100. O que acontece com <code>a.transferir(30, a)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O método calcula antes o saldo novo do destino: 100 + 30 = 130. Depois tira 30 da origem, que fica com 70. Por fim, grava 130 no destino, que é a mesma conta.</p>
+<p><strong>Resposta:</strong> o saldo vira 130. A conta ganhou 30 do nada.</p>
+</div></details>
+<h4 id="exercicios-9-a-ordem-importa">9. A ordem importa</h4>
+<p><strong>Enunciado.</strong> Por que <code>transferir</code> calcula o saldo novo do destino <strong>antes</strong> de tirar o dinheiro da origem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resposta.</strong> Essa soma pode falhar, se o resultado não couber num <code>int</code>. Feita antes, a falha acontece com as duas contas ainda como estavam. Feita depois, a origem já teria perdido o dinheiro.</p>
+</div></details>
+<h3 id="exercicios-referencias-e-static">Referências e static</h3>
+<h4 id="exercicios-10-o-metodo-que-nao-troca">10. O método que não troca</h4>
+<p><strong>Enunciado.</strong> O que aparece na tela?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>static void trocar(Conta x, Conta y) {
+    Conta guarda = x;
+    x = y;
+    y = guarda;
+}
+// ...
+trocar(ana, bia);
+System.out.println(ana.getTitular());</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
+<p><strong>Resolução.</strong> <code>x</code> e <code>y</code> são cópias das referências. O método trocou as cópias, e elas somem quando ele termina.</p>
+<p><strong>Resposta:</strong> <code>Ana</code>.</p>
+</div></details>
+<h4 id="exercicios-11-escrever-o-equals">11. Escrever o equals</h4>
+<p><strong>Enunciado.</strong> Duas contas são iguais quando têm o mesmo titular. Escreva o <code>equals</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
+<p><strong>Resolução.</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>@Override
+public boolean equals(Object outro) {
+    return outro instanceof Conta c &amp;&amp; titular.equals(c.titular);
+}
+
+@Override
+public int hashCode() {
+    return titular.hashCode();
+}</code></pre></div>
+<p>O parâmetro é <code>Object</code>, e não <code>Conta</code>. O <code>instanceof</code> responde <code>false</code> para <code>null</code>. Quem escreve o <code>equals</code> escreve também o <code>hashCode</code>: objetos iguais precisam ter o mesmo número, ou coleções como <code>HashSet</code> não os acham.</p>
+</div></details>
+<h4 id="exercicios-12-static-no-lugar-errado">12. Static no lugar errado</h4>
+<p><strong>Enunciado.</strong> Alguém escreveu <code>private static int saldo;</code>. O que acontece com as contas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
+<p><strong>Resposta.</strong> Passa a existir um saldo só, da classe. Criar a conta da Bia com 20 muda também o saldo da Ana. O <code>static</code> serve para o que é de todas, como o contador.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 25/12/2026.</p>
+<h3 id="usos-praticos-1-datas-que-nao-mudam">1. Datas que não mudam</h3>
+<p>O <code>LocalDate</code>, do Java, guarda uma data. Nenhum método dele altera o objeto: <code>plusDays</code> devolve <strong>outra</strong> data.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>LocalDate hoje = LocalDate.of(2026, 12, 25);
+hoje.plusDays(7);              // o resultado se perdeu
+LocalDate prazo = hoje.plusDays(7);</code></pre></div>
+<p>Objetos assim são chamados de imutáveis. Duas variáveis podem dividir a mesma data sem risco, porque ninguém consegue mudar nada nela. A documentação também manda comparar datas com <code>equals</code>. O <code>String</code> funciona do mesmo jeito.</p>
+<p><strong>Fonte:</strong> documentação do Java 21, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" target="_blank" rel="noopener noreferrer">LocalDate<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" target="_blank" rel="noopener noreferrer">String<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-classes-que-so-carregam-dados">2. Classes que só carregam dados</h3>
+<p>Muitas classes existem só para levar alguns valores juntos. Desde o Java 16, dá para escrever isso em uma linha:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>record Ponto(int x, int y) { }</code></pre></div>
+<p>O Java cria o construtor, um método de leitura para cada campo, o <code>equals</code>, o <code>hashCode</code> e o <code>toString</code>. Os campos são <code>final</code>. Para uma conta com regras, a classe comum continua sendo a escolha certa.</p>
+<p><strong>Fonte:</strong> <a href="https://openjdk.org/jeps/395" target="_blank" rel="noopener noreferrer">JEP 395: Records<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-erro-que-diz-onde-esta-o-null">3. O erro que diz onde está o null</h3>
+<p>O <code>NullPointerException</code> antigo só dizia a linha. Numa linha com vários pontos, era preciso adivinhar qual deles era nulo. A mensagem nova diz o que o programa tentou fazer e o que estava nulo. Um exemplo da própria proposta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Cannot read field &quot;c&quot; because &quot;a.b&quot; is null</code></pre></div>
+<p>Vale ler a mensagem inteira antes de procurar o erro no código.</p>
+<p><strong>Fonte:</strong> <a href="https://openjdk.org/jeps/358" target="_blank" rel="noopener noreferrer">JEP 358: Helpful NullPointerExceptions<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do trabalho da disciplina de Orientação a Objetos (DCC025) do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos"><span>Próximo:</span> Objetos que trabalham juntos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A mesma resposta, com menos contas | Algoritmos e Complexidade | learnTECH</title>
+    <meta name="description" content="Contar passos em vez de segundos, e guardar uma soma para não fazê-la de novo." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/a-mesma-resposta-com-menos-contas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A mesma resposta, com menos contas | Algoritmos e Complexidade | learnTECH" />
+    <meta property="og:description" content="Contar passos em vez de segundos, e guardar uma soma para não fazê-la de novo." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/algoritmos-e-complexidade/a-mesma-resposta-com-menos-contas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/algoritmos-e-complexidade">Algoritmos e Complexidade</a></li>
+            <li><span aria-current="page">A mesma resposta, com menos contas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Algoritmos e Complexidade: capítulo 1 de 10</p>
+        <h1>A mesma resposta, com menos contas</h1>
+        <p class="faixa__resumo">Contar passos em vez de segundos, e guardar uma soma para não fazê-la de novo.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-mesma-resposta-com-menos-contas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-conte-passos-e-nao-segundos">A ideia central: conte passos, e não segundos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-os-quilos-entre-dois-dias">Exemplo completo: os quilos entre dois dias</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-mais-se-pode-economizar">O que mais se pode economizar</a></li>
+                  <li class="guia-sumario__n3"><a href="#dividir-em-partes-sem-surpresa">Dividir em partes, sem surpresa</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-antes-de-otimizar">Passo a passo: antes de otimizar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-com-o-acumulado">Com o acumulado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-do-dia-0-ao-dia-3">1. Do dia 0 ao dia 3</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-dia-so">2. Um dia só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-partir-de-quantas-perguntas">3. A partir de quantas perguntas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-perguntas-de-tres-dias">4. Perguntas de três dias</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-uma-correcao-no-dia-2">5. Uma correção no dia 2</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-e-escolher">Contar e escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-maior-de-n-numeros">6. O maior de n números</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-maior-e-o-menor-juntos">7. O maior e o menor juntos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-sem-estragar-a-lista">8. Sem estragar a lista</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-cinco-por-cento-mais-rapido">9. Cinco por cento mais rápido</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-pedido-lento-segura-os-outros">1. Um pedido lento segura os outros</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-banco-de-dados-que-ordena-a-toa">2. O banco de dados que ordena à toa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-relatorio-do-mes">3. O relatório do mês</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O banco de alimentos do bairro recebe doações todo dia. Dalva cuida do depósito e quer saber: &quot;quantos quilos entraram entre o dia 2 e o dia 5?&quot; Renan fez um programa que responde certo. Com um ano de dados e mil perguntas por dia, ele começou a travar.</p>
+<p><strong>Para quem é.</strong> Quem já escreve laços e funções e nunca parou para contar o trabalho deles. <strong>Para ir mais fundo:</strong> a contagem linha a linha, em <a href="/disciplinas/estrutura-de-dados-1/introducao-e-complexidade">Introdução à análise de complexidade</a>.</p>
+<h3 id="a-ideia-central-conte-passos-e-nao-segundos">A ideia central: conte passos, e não segundos</h3>
+<p>O relógio muda com a máquina, com o que mais está aberto e até com a temperatura. O <strong>número de passos</strong> não muda. Por isso, para comparar dois jeitos de resolver, escolha uma operação que represente o trabalho e conte quantas vezes ela acontece.</p>
+<p>Que operação? A que mais se repete: uma soma, uma comparação, uma leitura no disco. Diga sempre qual você contou.</p>
+<h3 id="exemplo-completo-os-quilos-entre-dois-dias">Exemplo completo: os quilos entre dois dias</h3>
+<p>O jeito direto soma tudo de novo a cada pergunta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const quilos = [12, 30, 0, 45, 8, 22, 17];
+function somarDeNovo(lista, de, ate) {
+  let total = 0, contas = 0;
+  for (let dia = de; dia &lt;= ate; dia++) { total += lista[dia]; contas++; }
+  return { total, contas };
+}
+console.log(somarDeNovo(quilos, 2, 5));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ total: 75, contas: 4 }</samp></pre>
+<p>Os dias começam em 0, como as posições da lista. A resposta está certa. Agora, a outra ideia: guardar o <strong>acumulado</strong>. Na casa <code>d</code>, fica a soma de tudo o que entrou <strong>antes</strong> do dia <code>d</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function acumular(lista) {
+  const ate = [0];
+  for (const kg of lista) ate.push(ate[ate.length - 1] + kg);
+  return ate;
+}
+const acumulado = acumular(quilos);
+console.log(acumulado);
+const entre = (de, ate) =&gt; acumulado[ate + 1] - acumulado[de];
+console.log(entre(2, 5));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[
+   0, 12,  42,  42,
+  87, 95, 117, 134
+]
+75</samp></pre>
+<p>Uma subtração, qualquer que seja o tamanho do intervalo. O preço foi pago antes: sete somas e uma lista a mais na memória.</p>
+<p>Vale a pena? Depende de quantas perguntas vêm:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function trabalho(dias, perguntas) {
+  return { deNovo: dias * perguntas, comAcumulado: dias + perguntas };
+}
+console.log(trabalho(365, 1), trabalho(365, 1000));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ deNovo: 365, comAcumulado: 366 } { deNovo: 365000, comAcumulado: 1365 }</samp></pre>
+<p>Aqui, cada pergunta cobre o ano inteiro, que é o caso mais caro. Para uma pergunta só, o jeito direto ganha por uma conta. Para mil, perde de longe. <strong>Não existe o melhor algoritmo. Existe o melhor para um uso.</strong></p>
+<h3 id="o-que-mais-se-pode-economizar">O que mais se pode economizar</h3>
+<p>Tempo é um dos gastos. Há outros:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que mais se pode economizar: Gasto, Pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Gasto</th><th scope="col">Pergunta</th></tr></thead>
+<tbody>
+<tr><td>tempo</td><td>quantos passos?</td></tr>
+<tr><td>memória</td><td>quanto guarda a mais, além da entrada?</td></tr>
+<tr><td>leitura e escrita</td><td>quantas idas ao disco ou à rede?</td></tr>
+<tr><td>gente</td><td>alguém consegue entender e consertar?</td></tr>
+</tbody></table></div>
+<p>O acumulado troca memória por tempo. É uma das trocas mais comuns da programação.</p>
+<h3 id="dividir-em-partes-sem-surpresa">Dividir em partes, sem surpresa</h3>
+<p>Um programa grande se escreve de cima para baixo: primeiro as partes, depois o miolo de cada uma. Cada parte vira uma função, que recebe algo e devolve algo.</p>
+<p>O cuidado é com o que ela <strong>estraga</strong>. Em JavaScript, a função recebe uma cópia do número, mas, no caso da lista, recebe o acesso à <strong>mesma</strong> lista:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const chegada = [30, 12, 45];
+const maiorErrado = (lista) =&gt; lista.sort((a, b) =&gt; b - a)[0];
+console.log(maiorErrado(chegada), chegada);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>45 [ 45, 30, 12 ]</samp></pre>
+<p>A resposta saiu certa, e a ordem de chegada se perdeu. Quem pediu só o maior não esperava por isso. Além de estragar, ela trabalha demais: para achar o maior, uma passada basta.</p>
+<h3 id="passo-a-passo-antes-de-otimizar">Passo a passo: antes de otimizar</h3>
+<ol>
+<li>Escreva o jeito direto e teste. Ele será a sua régua.</li>
+<li>Escolha a operação e conte, com uma variável <code>contas</code>.</li>
+<li>Pergunte quantas vezes a função será chamada, e com que tamanho.</li>
+<li>Procure trabalho repetido. Dá para guardar?</li>
+<li>Escreva o segundo jeito e compare as <strong>respostas</strong> dos dois em muitos casos.</li>
+<li>Só então compare as contas.</li>
+<li>Se a diferença não importa para quem usa, fique com o mais fácil de ler.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escolha uma função sua, ponha uma variável <code>contas</code> no laço e rode com 10 e com 20 itens.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os quilos que entraram em sete dias foram 12, 30, 0, 45, 8, 22 e 17. O primeiro é o dia 0. O acumulado é 0, 12, 42, 42, 87, 95, 117 e 134.</p>
+<h3 id="exercicios-com-o-acumulado">Com o acumulado</h3>
+<h4 id="exercicios-1-do-dia-0-ao-dia-3">1. Do dia 0 ao dia 3</h4>
+<p><strong>Enunciado.</strong> Pelo acumulado, quantos quilos entraram do dia 0 ao dia 3, contando os dois?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> É o acumulado da casa seguinte ao último dia menos o da casa do primeiro: <code>acumulado[4] - acumulado[0]</code> = 87 − 0. Confira pela soma direta: 12 + 30 + 0 + 45.</p>
+<p><strong>Resposta:</strong> entraram <strong>87 quilos</strong> nesses quatro dias.</p>
+</div></details>
+<h4 id="exercicios-2-um-dia-so">2. Um dia só</h4>
+<p><strong>Enunciado.</strong> A mesma conta serve para um dia só. Use o acumulado para achar os quilos do dia 4.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O começo e o fim são o mesmo dia: <code>acumulado[5] - acumulado[4]</code> = 95 − 87.</p>
+<p><strong>Resposta:</strong> <strong>8 quilos</strong>, o mesmo número que está na lista.</p>
+</div></details>
+<h4 id="exercicios-3-a-partir-de-quantas-perguntas">3. A partir de quantas perguntas</h4>
+<p><strong>Enunciado.</strong> Uma lista tem 365 dias, e cada pergunta cobre o ano inteiro. A partir de quantas perguntas o acumulado faz menos contas do que somar de novo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Somar de novo custa 365 por pergunta. O acumulado custa 365 uma vez, mais 1 por pergunta. Com uma pergunta, são 365 contra 366. Com duas, 730 contra 367.</p>
+<p><strong>Resposta:</strong> o acumulado ganha <strong>a partir da segunda</strong> pergunta.</p>
+</div></details>
+<h4 id="exercicios-4-perguntas-de-tres-dias">4. Perguntas de três dias</h4>
+<p><strong>Enunciado.</strong> E se cada pergunta cobrir só 3 dias, na mesma lista de 365? Em quantas perguntas os dois jeitos se encontram?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O jeito direto gasta 3 por pergunta; o acumulado, 365 mais 1 por pergunta. Empatam quando 3p = 365 + p, ou seja, 2p = 365.</p>
+<p><strong>Resposta:</strong> empatam perto de <strong>183 perguntas</strong>. Com poucas perguntas pequenas, guardar não compensa.</p>
+</div></details>
+<h4 id="exercicios-5-uma-correcao-no-dia-2">5. Uma correção no dia 2</h4>
+<p><strong>Enunciado.</strong> Alguém corrigiu a doação do dia 2, depois de o acumulado estar pronto. O que acontece com ele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Cada casa do acumulado soma todos os dias anteriores. A correção entra, então, em todas as casas depois do dia 2.</p>
+<p><strong>Resposta:</strong> tudo dali em diante fica errado e <strong>precisa ser refeito</strong>. Quem guarda respostas precisa saber quando elas vencem.</p>
+</div></details>
+<h3 id="exercicios-contar-e-escolher">Contar e escolher</h3>
+<h4 id="exercicios-6-o-maior-de-n-numeros">6. O maior de n números</h4>
+<p><strong>Enunciado.</strong> Quantas comparações são precisas para achar o maior entre n números fora de ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada comparação tira um candidato da disputa. Para sobrar um só, é preciso tirar todos os outros.</p>
+<p><strong>Resposta:</strong> são <strong>n − 1 comparações</strong>, qualquer que seja a ordem.</p>
+</div></details>
+<h4 id="exercicios-7-o-maior-e-o-menor-juntos">7. O maior e o menor juntos</h4>
+<p><strong>Enunciado.</strong> Para achar o maior e o menor de 100 números, duas passadas gastam 2 × 99 = 198 comparações. Dá para fazer com menos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Compare os números em pares: são 50 comparações. O maior de cada par só disputa o maior, com mais 49. O menor só disputa o menor, com outras 49.</p>
+<p><strong>Resposta:</strong> sim, com 50 + 49 + 49 = <strong>148 comparações</strong>, cerca de 1,5 por número.</p>
+</div></details>
+<h4 id="exercicios-8-sem-estragar-a-lista">8. Sem estragar a lista</h4>
+<p><strong>Enunciado.</strong> Esta função devolve o maior, mas muda a ordem da lista de quem chamou: <code>(lista) =&gt; lista.sort((a, b) =&gt; b - a)[0]</code>. Como consertar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O <code>sort</code> mexe na própria lista. Para achar o maior, não é preciso ordenar: basta uma passada.</p>
+<p><strong>Resposta:</strong> use <code>(lista) =&gt; Math.max(...lista)</code>. Em <strong>listas enormes</strong>, de 1 milhão de itens, por exemplo, ele para com erro: ali, só o laço serve.</p>
+</div></details>
+<h4 id="exercicios-9-cinco-por-cento-mais-rapido">9. Cinco por cento mais rápido</h4>
+<p><strong>Enunciado.</strong> Um programa ficou 5% mais rápido, e agora ninguém da equipe entende o código. Valeu a pena?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Quem usa não percebe 5%, e o próximo conserto vai custar mais. A conta só muda quando 5% de um gasto gigante paga a dificuldade.</p>
+<p><strong>Resposta:</strong> <strong>quase nunca</strong> vale. Quando valer, deixe o motivo escrito no código.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 26/12/2026.</p>
+<h3 id="usos-praticos-1-um-pedido-lento-segura-os-outros">1. Um pedido lento segura os outros</h3>
+<p>Um programa em Node.js atende muita gente com uma fila só. Enquanto uma conta longa roda, os outros pedidos esperam, mesmo os mais simples.</p>
+<p>O guia oficial compara três exemplos: um que dá sempre os mesmos passos, um que dá n e um que dá n². Com n pequeno, todos respondem depressa. A diferença aparece quando a entrada cresce.</p>
+<p><strong>O que fazer:</strong> antes de publicar, pergunte quantos passos cada pedido dá e o que acontece com a maior entrada que alguém pode mandar.</p>
+<p><strong>Fonte:</strong> <a href="https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop" target="_blank" rel="noopener noreferrer">Node.js, Don't Block the Event Loop<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-banco-de-dados-que-ordena-a-toa">2. O banco de dados que ordena à toa</h3>
+<p>Você pede uma lista em ordem, e o banco de dados precisa entregá-la assim. Se não houver nada pronto nessa ordem, ele monta uma estrutura temporária só para ordenar, a cada consulta.</p>
+<p>O SQLite conta quando faz isso. Escreva <code>EXPLAIN QUERY PLAN</code> antes da consulta e procure a linha <code>USE TEMP B-TREE</code>. É o jeito de ele dizer &quot;fiz trabalho a mais&quot;. Um índice na mesma ordem é a versão do banco para &quot;guardar a resposta uma vez&quot;.</p>
+<p><strong>Fonte:</strong> <a href="https://www.sqlite.org/eqp.html" target="_blank" rel="noopener noreferrer">SQLite, EXPLAIN QUERY PLAN<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-relatorio-do-mes">3. O relatório do mês</h3>
+<p><strong>Exemplo nosso</strong>, com números inventados. Uma tela mostrava, para cada um dos 31 dias de dezembro, quanto a loja tinha vendido desde o começo do ano. Para cada linha, o programa somava tudo de novo.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 3. O relatório do mês: Jeito, Trabalho para as 31 linhas" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Trabalho para as 31 linhas</th></tr></thead>
+<tbody>
+<tr><td>somar de novo</td><td>perto de 350 por linha: mais de 10 mil</td></tr>
+<tr><td>lista acumulada</td><td>cerca de 365, uma vez, e 1 leitura por linha</td></tr>
+</tbody></table></div>
+<p>A tela ficou igual. O que mudou foi o trabalho escondido atrás dela.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Algoritmos e Complexidade do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/algoritmos-e-complexidade/o-que-acontece-quando-dobra"><span>Próximo:</span> O que acontece quando dobra</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Escolher e instalar, sem perder o que já existe | Introdução ao Linux | learnTECH</title>
+    <meta name="description" content="Que Linux escolher, como testar sem apagar nada, conferir o que baixou e instalar ao lado do Windows." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/introducao-ao-linux/escolher-e-instalar-sem-perder-o-que-ja-existe" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Escolher e instalar, sem perder o que já existe | Introdução ao Linux | learnTECH" />
+    <meta property="og:description" content="Que Linux escolher, como testar sem apagar nada, conferir o que baixou e instalar ao lado do Windows." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/introducao-ao-linux/escolher-e-instalar-sem-perder-o-que-ja-existe" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/introducao-ao-linux">Introdução ao Linux</a></li>
+            <li><span aria-current="page">Escolher e instalar, sem perder o que já existe</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Introdução ao Linux: capítulo 1 de 4</p>
+        <h1>Escolher e instalar, sem perder o que já existe</h1>
+        <p class="faixa__resumo">Que Linux escolher, como testar sem apagar nada, conferir o que baixou e instalar ao lado do Windows.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/escolher-e-instalar-sem-perder-o-que-ja-existe">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-nucleo-e-um-os-pacotes-sao-muitos">A ideia central: o núcleo é um, os pacotes são muitos</a></li>
+                  <li class="guia-sumario__n3"><a href="#como-escolher">Como escolher</a></li>
+                  <li class="guia-sumario__n3"><a href="#familias-de-linux-alem-do-ubuntu">Famílias de Linux, além do Ubuntu</a></li>
+                  <li class="guia-sumario__n3"><a href="#quatro-jeitos-de-ter-um-linux">Quatro jeitos de ter um Linux</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-do-arquivo-ao-teste">Exemplo completo: do arquivo ao teste</a></li>
+                  <li class="guia-sumario__n3"><a href="#instalar-ao-lado-do-windows">Instalar ao lado do Windows</a></li>
+                  <li class="guia-sumario__n3"><a href="#conta-comum-e-administrador">Conta comum e administrador</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-a-versao">Escolher a versão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-numero-da-versao">1. O número da versão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-versao-de-outubro">2. A versão de outubro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-conferir-e-gravar">Conferir e gravar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-soma-nao-bateu">3. A soma não bateu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-soma-bateu">4. A soma bateu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-pendrive-que-nao-inicia">5. O pendrive que não inicia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-testar-e-instalar">Testar e instalar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-sem-mexer-no-disco">6. Sem mexer no disco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-so-oferece-apagar-tudo">7. Só oferece apagar tudo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-dois-ritmos">8. Dois ritmos</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-empresa-escolhe-pela-data">1. A empresa escolhe pela data</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-conferir-o-que-se-baixa">2. Conferir o que se baixa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-computador-velho-da-biblioteca">3. O computador velho da biblioteca</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Qual é o melhor Linux?&quot; é a pergunta que mais trava quem começa. Melhor é perguntar: por quanto tempo ele recebe correção? Quem me ajuda? E posso experimentar sem apagar nada? As três têm resposta, e a última é sim.</p>
+<p><strong>Antes de começar:</strong> de onde o Linux veio, em <a href="/disciplinas/dos-unix-e-linux/dos-unix-e-linux-tres-decisoes-antigas-que-voce-usa-hoje">DOS, UNIX e Linux</a>.</p>
+<h3 id="a-ideia-central-o-nucleo-e-um-os-pacotes-sao-muitos">A ideia central: o núcleo é um, os pacotes são muitos</h3>
+<p><strong>Linux</strong> é o núcleo: fala com o aparelho e divide o processador. Sozinho, não tem tela nem programas. Uma <strong>distribuição</strong> junta o núcleo, os programas, um jeito de instalar e um jeito de corrigir. Ubuntu, Debian, Fedora e Mint são distribuições.</p>
+<p><strong>Livre</strong> quer dizer que se pode usar, estudar, mudar e passar adiante. Não quer dizer de graça: há quem venda suporte. E um programa grátis pode não ser livre.</p>
+<h3 id="como-escolher">Como escolher</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Como escolher: Pergunta, Por que importa" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Por que importa</th></tr></thead>
+<tbody>
+<tr><td>Até quando recebe <strong>correções de segurança</strong>?</td><td>sistema sem correção é porta aberta</td></tr>
+<tr><td>Quem usa perto de mim?</td><td>ajuda na hora vale mais que qualquer recurso</td></tr>
+<tr><td>Meu aparelho funciona nela?</td><td>rede sem fio, som e impressora</td></tr>
+<tr><td>Preciso do <strong>mais novo</strong> ou do <strong>mais estável</strong>?</td><td>quase nunca dá para ter os dois</td></tr>
+</tbody></table></div>
+<p>O Ubuntu mostra a troca com clareza. A cada dois anos sai uma versão <strong>LTS</strong>, com 5 anos de correções comuns. No meio, a cada seis meses, sai uma versão com só <strong>9 meses</strong>. Para trabalhar e estudar, LTS.</p>
+<p>O número é a data: 26.04 é de abril de 2026.</p>
+<h3 id="familias-de-linux-alem-do-ubuntu">Famílias de Linux, além do Ubuntu</h3>
+<p>Duas distribuições podem ter a mesma tela e se comportar de jeitos diferentes. A tela se troca. O que marca a família é <strong>como os programas chegam</strong> e <strong>em que ritmo</strong>. As famílias mais comuns nascem do Debian (Ubuntu e Mint), do Fedora, do openSUSE e do Arch Linux. Os comandos de cada uma estão no <a href="/disciplinas/introducao-ao-linux/a-janela-e-o-terminal-lado-a-lado">capítulo 2</a>.</p>
+<p><strong>Dois ritmos:</strong></p>
+<ul>
+<li><strong>por versão:</strong> o sistema fica quase parado, recebe correções e, de tempos em tempos, sai uma versão nova. É assim no <a href="https://en.wikipedia.org/wiki/OpenSUSE" target="_blank" rel="noopener noreferrer">openSUSE Leap<span class="sr-only"> (abre em nova aba)</span></a>, com uma por ano, e no Ubuntu;</li>
+<li><strong>contínuo</strong> (<em>rolling release</em>): não há versão grande; as novidades <a href="https://en.wikipedia.org/wiki/Rolling_release" target="_blank" rel="noopener noreferrer">chegam o tempo todo<span class="sr-only"> (abre em nova aba)</span></a>. É assim no Arch Linux e no openSUSE Tumbleweed.</li>
+</ul>
+<p>O contínuo traz o mais novo, e pede atenção em cada atualização.</p>
+<p><strong>Um caso brasileiro.</strong> O <a href="https://pt.wikipedia.org/wiki/Kurumin" target="_blank" rel="noopener noreferrer">Kurumin<span class="sr-only"> (abre em nova aba)</span></a> foi feito por Carlos E. Morimoto para uso próprio e cresceu quando ele o anunciou. Era voltado ao público brasileiro, baseado no Knoppix. Foi encerrado em 2008. A lição serve para qualquer escolha: olhe quem mantém a distribuição e até quando ela recebe correções.</p>
+<h3 id="quatro-jeitos-de-ter-um-linux">Quatro jeitos de ter um Linux</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quatro jeitos de ter um Linux: Jeito, O que muda no computador, Bom para" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">O que muda no computador</th><th scope="col">Bom para</th></tr></thead>
+<tbody>
+<tr><td><strong>pendrive de teste</strong></td><td>nada, se você só testar</td><td>ver se o som e a rede funcionam</td></tr>
+<tr><td><strong>dentro do Windows</strong> (WSL)</td><td>um recurso do Windows</td><td>aprender comandos</td></tr>
+<tr><td><strong>máquina virtual</strong></td><td>um arquivo grande</td><td>errar à vontade</td></tr>
+<tr><td><strong>instalar no disco</strong></td><td>muda as partições</td><td>usar todo dia</td></tr>
+</tbody></table></div>
+<p>O curso de 2012 usava o <strong>Wubi</strong>, que instalava o Ubuntu como um programa do Windows. Foi oficial até 2013. Se um tutorial mandar usá-lo, é velho.</p>
+<h3 id="exemplo-completo-do-arquivo-ao-teste">Exemplo completo: do arquivo ao teste</h3>
+<p><strong>1. Baixe a imagem,</strong> um arquivo .iso, do site oficial.</p>
+<p><strong>2. Confira se chegou inteira.</strong> O site publica uma <strong>soma</strong>: um número calculado com todos os bytes. Mude um byte, e a soma muda toda. Um ensaio, com um arquivo de mentira:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>printf 'sistema inteiro' &gt; imagem.iso
+sha256sum imagem.iso &gt; SOMAS.txt
+sha256sum -c SOMAS.txt</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>imagem.iso: OK</samp></pre>
+<p>Agora, um arquivo que chegou com um defeito:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>printf 'sistema inteirO' &gt; imagem.iso
+sha256sum -c SOMAS.txt 2&gt;/dev/null</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>imagem.iso: FAILED</samp></pre>
+<p>Na vida real, o arquivo de somas vem do <strong>site</strong>, e não do seu computador. (A mensagem muda com o idioma.) A soma diz que o arquivo é igual ao anunciado. Quem garante que o <strong>anúncio</strong> é verdadeiro é a assinatura, que algumas distribuições também publicam.</p>
+<p>A <a href="/laboratorio/escolher-e-instalar-sem-perder-o-que-ja-existe">demonstração</a> mostra quando a soma ajuda e quando ela engana.</p>
+<p><strong>3. Grave no pendrive,</strong> com um programa próprio. Copiar o arquivo não funciona. E a gravação <strong>apaga o pendrive</strong>.</p>
+<p><strong>4. Ligue por ele,</strong> escolhendo o pendrive no menu de início. Escolha <strong>experimentar</strong>.</p>
+<p><strong>5. Teste</strong> rede, som, câmera, tela, suspender e acordar. Dez minutos aqui valem um dia depois.</p>
+<h3 id="instalar-ao-lado-do-windows">Instalar ao lado do Windows</h3>
+<p>Antes de tocar no disco:</p>
+<ol>
+<li><strong>Cópia dos arquivos em outro aparelho.</strong> E abra um deles lá, para ver se veio mesmo.</li>
+<li><strong>O disco está cifrado?</strong> Muitos notebooks já vêm com o BitLocker, ou a &quot;criptografia do dispositivo&quot;, ligado, e a pessoa não sabe. Nesta ordem:
+<ul>
+<li><strong>guarde a chave de recuperação fora do computador</strong>, no papel ou em outro aparelho. Mexer nas partições ou no início pode fazer o Windows pedi-la;</li>
+<li>só então <strong>desligue</strong> a cifra, e espere terminar. Leva tempo;</li>
+<li>com ela ligada, o instalador do Ubuntu não consegue ficar ao lado.</li>
+</ul></li>
+<li><strong>Espaço.</strong> O Ubuntu pede ao menos 25 GB. Encolha a partição do Windows <strong>pelo próprio Windows</strong>, no Gerenciamento de Disco.</li>
+<li><strong>Desligue de verdade.</strong> A Inicialização rápida do Windows deixa o disco &quot;em uso&quot;. Desative-a, e use Desligar.</li>
+<li><strong>O modo de início.</strong> Máquinas atuais usam UEFI. Os dois sistemas têm de estar no <strong>mesmo</strong> modo. Se o Windows está em UEFI, inicie o pendrive em UEFI também.</li>
+<li><strong>Tomada.</strong> Nunca só na bateria.</li>
+</ol>
+<p><strong>Tem outro disco?</strong> Instale nele, e deixe o do Windows em paz. É a saída mais tranquila, e não pede encolher nada.</p>
+<p>No instalador, leia a tela <strong>duas vezes</strong>:</p>
+<ul>
+<li><strong>instalar ao lado:</strong> divide o disco, e um menu pergunta qual abrir;</li>
+<li><strong>apagar o disco:</strong> é a mais fácil, e leva <strong>tudo</strong> embora, com o Windows junto;</li>
+<li><strong>manual:</strong> para quem já sabe o que é cada partição.</li>
+</ul>
+<p>Dois discos? Confira o <strong>tamanho</strong> e o nome de cada um. É assim que se apaga o errado.</p>
+<h3 id="conta-comum-e-administrador">Conta comum e administrador</h3>
+<p>O <strong>root</strong> pode tudo. No Ubuntu você usa uma conta comum e pede o poder por um comando, com <code>sudo</code>. Isso limita o estrago de um erro. Quem pode ler, mudar e executar cada arquivo está em <a href="/disciplinas/sistemas-operacionais-if/quem-pode-o-que">Quem pode o quê</a>.</p>
+<p><strong>&quot;Linux não pega vírus&quot;</strong> é exagero. Programas maliciosos para Linux existem, e o golpe que chega por e-mail não depende do sistema. A permissão protege o sistema, mas os <strong>seus</strong> arquivos podem ser lidos e apagados por um programa que você mesmo abriu. O que protege é instalar do lugar certo, atualizar e ter cópia.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Para que vou usar? Que programas não posso perder?</li>
+<li>Eles existem no Linux, ou no navegador?</li>
+<li>LTS, de uma distribuição que alguém perto usa.</li>
+<li>Baixar, conferir a soma, gravar.</li>
+<li>Testar pelo pendrive.</li>
+<li>Cópia dos arquivos. Só então instalar.</li>
+<li>Primeiro ato: atualizar.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Descubra até quando o sistema do seu computador recebe correções.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Em cada um, pense primeiro no que dá para fazer sem perder nada.</p>
+<h3 id="exercicios-escolher-a-versao">Escolher a versão</h3>
+<h4 id="exercicios-1-o-numero-da-versao">1. O número da versão</h4>
+<p><strong>Enunciado.</strong> Alguém conta: &quot;Instalei o Linux 26.04.&quot; O que está impreciso nessa frase?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 26.04 é a versão do <strong>Ubuntu</strong>, a distribuição. O núcleo tem outro número.</p>
+</div></details>
+<h4 id="exercicios-2-a-versao-de-outubro">2. A versão de outubro</h4>
+<p><strong>Enunciado.</strong> Uma versão de outubro, comum, para o servidor da escola. Boa ideia?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Não</strong>: perde as correções em 9 meses. Use a LTS.</p>
+</div></details>
+<h3 id="exercicios-conferir-e-gravar">Conferir e gravar</h3>
+<h4 id="exercicios-3-a-soma-nao-bateu">3. A soma não bateu</h4>
+<p><strong>Enunciado.</strong> Você baixou a imagem, e a soma não bateu. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Não grave.</strong> Baixe de novo, do site oficial. Não bateu outra vez? Desconfie da origem.</p>
+</div></details>
+<h4 id="exercicios-4-a-soma-bateu">4. A soma bateu</h4>
+<p><strong>Enunciado.</strong> Você baixou a imagem, e a soma bateu. O arquivo é seguro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Ele é igual ao que o site anuncia. Se o <strong>site</strong> é falso, a soma também é.</p>
+</div></details>
+<h4 id="exercicios-5-o-pendrive-que-nao-inicia">5. O pendrive que não inicia</h4>
+<p><strong>Enunciado.</strong> Copiei o .iso para o pendrive, e o computador não inicia por ele.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Faltou <strong>gravar</strong> com um programa próprio.</p>
+</div></details>
+<h3 id="exercicios-testar-e-instalar">Testar e instalar</h3>
+<h4 id="exercicios-6-sem-mexer-no-disco">6. Sem mexer no disco</h4>
+<p><strong>Enunciado.</strong> Quero aprender comandos no computador da empresa, sem mexer no disco.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <strong>WSL</strong> ou pendrive de teste, com autorização de quem cuida das máquinas.</p>
+</div></details>
+<h4 id="exercicios-7-so-oferece-apagar-tudo">7. Só oferece apagar tudo</h4>
+<p><strong>Enunciado.</strong> O instalador só oferece apagar tudo. O que pode ser?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Entre outras coisas, o disco <strong>cifrado</strong>. Pare, saia e investigue. Não clique para ver no que dá.</p>
+</div></details>
+<h4 id="exercicios-8-dois-ritmos">8. Dois ritmos</h4>
+<p><strong>Enunciado.</strong> Um laboratório de escola precisa ficar igual o semestre inteiro. E quem quer testar todo mês o programa mais novo? Que ritmo serve a cada um?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ao laboratório, <strong>por versão</strong>, com as correções de segurança ligadas. A quem testa, o <strong>contínuo</strong> combina, se souber consertar o que quebrar e tiver cópia dos arquivos.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-empresa-escolhe-pela-data">1. A empresa escolhe pela data</h3>
+<p>O Ubuntu publica um calendário com o fim das correções de cada versão. A versão comum sai a cada seis meses e recebe 9 meses de atualizações. A LTS sai a cada dois anos e recebe 5 anos de correções comuns.</p>
+<p>A própria página recomenda a LTS para empresas, para sistemas em produção e para projetos longos. Quem cuida de um servidor marca a data do fim no calendário e planeja a troca antes dela.</p>
+<p><strong>Fonte:</strong> <a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">Ubuntu release cycle<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-conferir-o-que-se-baixa">2. Conferir o que se baixa</h3>
+<p><strong>Exemplo nosso.</strong> Uma técnica prepara dez computadores com o mesmo pendrive. Antes de gravar, ela confere a soma da imagem. Um arquivo com defeito daria o mesmo problema dez vezes, e ela o procuraria nas máquinas.</p>
+<h3 id="usos-praticos-3-o-computador-velho-da-biblioteca">3. O computador velho da biblioteca</h3>
+<p><strong>Exemplo nosso.</strong> O computador da consulta não recebe mais o Windows novo. Uma distribuição leve, testada primeiro pelo pendrive, dá a ele mais uns anos com correções.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução ao Linux do Programa de Universalização da Informática da UFJF, em 2012. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/introducao-ao-linux/a-janela-e-o-terminal-lado-a-lado"><span>Próximo:</span> A janela e o terminal, lado a lado</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
