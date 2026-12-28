@@ -229,10 +229,10 @@ console.log([[1, 0], [0, 0], [0, 0], [0, 1], [0, 0]].map(([l, a]) =&gt; guardar(
 <p><strong>Resposta:</strong> fica <strong><code>A e B</code></strong>, com duas letras em vez de três.</p>
 </div></details>
 <h4 id="exercicios-3-um-nao-por-fora">3. Um não por fora</h4>
-<p><strong>Enunciado.</strong> Encurte a regra <code>não (não (A e B) e não B)</code>, entrando com o &quot;não&quot; no parêntese.</p>
+<p><strong>Enunciado.</strong> Encurte a regra <code>não (A ou não (B ou A))</code>, entrando com o &quot;não&quot; no parêntese.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
-<p><strong>Resolução.</strong> O &quot;não&quot; de fora troca o E por OU e nega cada parte: <code>(A e B) ou B</code>. Se B é 1, dá 1. Se B é 0, dá 0.</p>
-<p><strong>Resposta:</strong> fica só <strong><code>B</code></strong>: o A não faz diferença nenhuma.</p>
+<p><strong>Resolução.</strong> O &quot;não&quot; de fora troca o OU por E e nega cada parte: <code>não A e (B ou A)</code>. Se A é 1, dá 0. Se A é 0, o parêntese vale o mesmo que B.</p>
+<p><strong>Resposta:</strong> fica <strong><code>não A e B</code></strong>: só dá 1 quando A é 0 e B é 1.</p>
 </div></details>
 <h4 id="exercicios-4-o-parentese-importa">4. O parêntese importa</h4>
 <p><strong>Enunciado.</strong> As regras <code>A ou (B e C)</code> e <code>(A ou B) e C</code> respondem igual em todos os casos?</p>
