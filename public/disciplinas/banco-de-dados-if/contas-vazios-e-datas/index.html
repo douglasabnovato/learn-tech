@@ -118,7 +118,7 @@
 <p>Uma escola tem 240 alunos no cadastro. A lista de quem mora em Juiz de Fora traz 150. A de quem mora em outra cidade, feita com <code>cidade &lt;&gt; 'Juiz de Fora'</code>, traz 62. Onde foram parar os outros <strong>28</strong>? Aqui, você refaz o engano com as nove exibições de uma rádio de bairro.</p>
 <p><strong>Antes de começar:</strong> <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a>. O vazio do banco se chama <code>NULL</code>, e para achá-lo se escreve <code>IS NULL</code>. O <code>BETWEEN</code> inclui as duas pontas. O <code>GROUP BY</code> reúne as linhas de mesmo valor, para contar ou somar cada grupo. O banco é o do fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo 2</a>. Para mudar dados sem susto, veja <a href="/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado">Mudar e perguntar com cuidado</a>.</p>
 <h3 id="a-ideia-central-vazio-quer-dizer-nao-sei">A ideia central: vazio quer dizer &quot;não sei&quot;</h3>
-<p>Numa das exibições da rádio, ninguém anotou de onde ela foi transmitida. Para o banco, a coluna está vazia, e &quot;não sei é diferente de Morro da Antena?&quot; responde &quot;não sei&quot;. Só entra na lista o que é <strong>verdadeiro</strong>.</p>
+<p>Numa das exibições da rádio, ninguém anotou de onde ela foi transmitida. Para o banco, a coluna está vazia, e &quot;não sei é diferente de Morro da Antena?&quot; responde &quot;não sei&quot;. Só entra na lista o que é <strong>verdadeiro</strong>. Em outra coluna, o vazio pode querer dizer &quot;não tem&quot;, como no <code>ramal</code> dos estúdios sem telefone interno. O banco trata os dois do mesmo jeito: quem cria a tabela é que precisa anotar o sentido.</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM exibicao WHERE transmitido = 'ANT';
 SELECT COUNT(*) FROM exibicao WHERE transmitido &lt;&gt; 'ANT';
 SELECT COUNT(*) FROM exibicao WHERE transmitido &lt;&gt; 'ANT' OR transmitido IS NULL;</code></pre></div>
@@ -173,7 +173,7 @@ SELECT COUNT(*) FROM exibicao WHERE dia || ' ' || hora &gt;= '2026-05-04' AND di
 <pre class="guia-tela" tabindex="0"><samp>3
 5</samp></pre>
 <p>O segundo jeito, <strong>do começo até antes do dia seguinte</strong>, serve com ou sem hora.</p>
-<p><strong>Somar tempo pode mudar o dia.</strong> O Plantão da Chuva, programa 3, começou às 23h40 e dura 45 minutos. Quando acabou?</p>
+<p><strong>Somar tempo pode mudar o dia.</strong> O Plantão da Chuva, programa 3, começou às 23h40 e dura 45 minutos. Quando acabou? A função <code>datetime</code> é do SQLite, e outros bancos têm as suas:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>SELECT datetime(dia || ' ' || hora, '+45 minutes') FROM exibicao WHERE programa = 3;</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>2026-05-06 00:25:00</samp></pre>
 <p><strong>Idade não é ano menos ano.</strong> A Rosa Melo mais nova faz anos em 5 de maio. No dia 4, ela ainda tem 16:</p>
@@ -226,7 +226,7 @@ Sol | NULL</samp></pre>
 <p><strong>Enunciado.</strong> Na tabela de participações, qual a diferença entre <code>WHERE minutos = 0</code> e <code>WHERE COALESCE(minutos, 0) = 0</code>?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
 <p><strong>Resolução.</strong> A primeira acha quem foi e não falou: 1 linha. A segunda inclui aquelas em que ninguém anotou o tempo: 3.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(minutos = 0), SUM(COALESCE(minutos, 0) = 0) FROM participacao;</code></pre></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(CASE WHEN minutos = 0 THEN 1 ELSE 0 END), SUM(CASE WHEN COALESCE(minutos, 0) = 0 THEN 1 ELSE 0 END) FROM participacao;</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>1 | 3</samp></pre>
 </div></details>
 <h4 id="exercicios-5-nota-media">5. Nota média</h4>
@@ -252,9 +252,9 @@ Trena</samp></pre>
 <h4 id="exercicios-8-ordem-estranha">8. Ordem estranha</h4>
 <p><strong>Enunciado.</strong> Uma lista de valores formatados como texto saiu assim: 1000, 220, 300. O que houve?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
-<p><strong>Resolução.</strong> Texto ordena letra por letra, e &quot;1&quot; vem antes de &quot;2&quot;. Ordene pelo número e formate só para mostrar.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY x;
-SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY CAST(x AS INTEGER);</code></pre></div>
+<p><strong>Resolução.</strong> Texto ordena letra por letra, e &quot;1&quot; vem antes de &quot;2&quot;. Ordene pelo número e formate só para mostrar. O nome <code>lista</code>, depois dos parênteses, é um apelido: o MySQL recusa a subconsulta sem ele.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY x;
+SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY CAST(x AS INTEGER);</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>1000
 220
 300
