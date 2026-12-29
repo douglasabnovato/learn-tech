@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Partir o problema e escolher o que importa | Pensamento Computacional | learnTECH</title>
+    <meta name="description" content="Decomposição, abstração e a parte que se esquece." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/pensamento-computacional/partir-o-problema" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Partir o problema e escolher o que importa | Pensamento Computacional | learnTECH" />
+    <meta property="og:description" content="Decomposição, abstração e a parte que se esquece." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/pensamento-computacional/partir-o-problema" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/pensamento-computacional">Pensamento Computacional</a></li>
+            <li><span aria-current="page">Partir o problema e escolher o que importa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Pensamento Computacional: capítulo 2 de 7</p>
+        <h1>Partir o problema e escolher o que importa</h1>
+        <p class="faixa__resumo">Decomposição, abstração e a parte que se esquece.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/partir-o-problema">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-menor-e-mais-simples">A ideia central: menor e mais simples</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-mutirao-da-praca">Exemplo completo: o mutirão da praça</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-partir">Partir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-mudar-de-casa">1. Mudar de casa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-ao-mesmo-tempo">2. Ao mesmo tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quarenta-partes">3. Quarenta partes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher-o-que-importa">Escolher o que importa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-troco">4. O troco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-religiao-na-matricula">5. Religião na matrícula</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-mapa-sem-horarios">6. O mapa sem horários</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contas-e-dependencias">Contas e dependências</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-latas-para-oito-bancos">7. Latas para oito bancos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-convite-e-a-data">8. O convite e a data</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-boneco-do-jogo">9. O boneco do jogo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-dia-ou-menos">1. Um dia ou menos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-para-todos-e-nao-so-para-programadores">2. Para todos, e não só para programadores</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-mapa-do-metro">3. O mapa do metrô</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Organizar a festa&quot; assusta. &quot;Contar quantas cadeiras temos&quot; não. Os dois primeiros pilares do pensamento computacional servem para sair do primeiro e chegar ao segundo.</p>
+<p><strong>Para quem é.</strong> Quem tem um problema grande na mão e não sabe por onde começar. Leia antes <a href="/disciplinas/pensamento-computacional/rapido-e-sem-juizo">Rápido e sem juízo</a>.</p>
+<h3 id="a-ideia-central-menor-e-mais-simples">A ideia central: menor e mais simples</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: menor e mais simples: Decomposição, Abstração" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Decomposição</th><th scope="col">Abstração</th></tr></thead>
+<tbody>
+<tr><th scope="row">Faz o quê</th><td>parte um problema em outros menores</td><td>deixa de fora o que não muda a resposta</td></tr>
+<tr><th scope="row">Pergunta</th><td>isto dá para dividir?</td><td>se eu ignorar isto, a resposta muda?</td></tr>
+<tr><th scope="row">Pare quando</th><td>cada parte couber na cabeça</td><td>só sobrar o que importa <strong>para esta pergunta</strong></td></tr>
+<tr><th scope="row">Erro comum</th><td>partes que dependem todas umas das outras</td><td>jogar fora algo que importava</td></tr>
+</tbody></table></div>
+<p>A pesquisadora Jeannette Wing, num <a href="https://www.cs.cmu.edu/~15110-s13/Wing06-ct.pdf" target="_blank" rel="noopener noreferrer">artigo de 2006<span class="sr-only"> (abre em nova aba)</span></a>, diz que essa forma de pensar é para todos, e não só para quem é da computação.</p>
+<h3 id="exemplo-completo-o-mutirao-da-praca">Exemplo completo: o mutirão da praça</h3>
+<p>Vinte vizinhos querem limpar a praça no sábado. Alguém disse &quot;é muita coisa&quot;.</p>
+<p><strong>Decompor.</strong> Primeiro corte, e depois o corte de um dos pedaços:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o mutirão da praça: Parte, Precisa esperar outra?, Pronta quando" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Precisa esperar outra?</th><th scope="col">Pronta quando</th></tr></thead>
+<tbody>
+<tr><td>1. Recolher o lixo</td><td>não</td><td>nenhum saco solto no chão</td></tr>
+<tr><td>2. Pintar os bancos</td><td>sim, a 1</td><td>seis bancos com duas demãos</td></tr>
+<tr><td>3. Podar as plantas baixas</td><td>não</td><td>caminho livre</td></tr>
+<tr><td>4. Lanche</td><td>não</td><td>20 porções às 10h</td></tr>
+</tbody></table></div>
+<p>&quot;Pintar os bancos&quot; ainda é grande. Então: lixar, primeira demão, esperar secar, segunda demão. <strong>Esperar</strong> também é uma parte, e quem a esquece se atrasa.</p>
+<p><strong>Abstrair.</strong> Quantas latas de tinta comprar?</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o mutirão da praça: O que se sabe dos bancos, Muda a resposta?" tabindex="0"><table>
+<thead><tr><th scope="col">O que se sabe dos bancos</th><th scope="col">Muda a resposta?</th></tr></thead>
+<tbody>
+<tr><td>são 6</td><td>sim</td></tr>
+<tr><td>cada um tem 1,5 m² para pintar</td><td>sim</td></tr>
+<tr><td>levam 2 demãos</td><td>sim</td></tr>
+<tr><td>foram doados em 1998</td><td>não</td></tr>
+<tr><td>um deles tem um coração riscado</td><td>não</td></tr>
+</tbody></table></div>
+<p>6 × 1,5 × 2 = 18 m². Se a lata cobre 10 m², são 1,8 lata. Compram-se <strong>2</strong>.</p>
+<p>O coração riscado não importa para a tinta. Para a festa de 30 anos da praça, talvez seja o que mais importa. <strong>A abstração depende da pergunta.</strong></p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva o problema em uma frase, com o resultado que se quer.</li>
+<li>Divida em três a cinco partes. Menos que isso não ajudou; mais que isso confunde.</li>
+<li>Em cada parte, escreva &quot;pronta quando…&quot;.</li>
+<li>Marque quem espera quem. O que não espera pode ser feito ao mesmo tempo.</li>
+<li>Divida de novo só o que ainda assusta.</li>
+<li>Para cada conta ou decisão, liste o que se sabe e risque o que não muda a resposta.</li>
+<li>Guarde o que foi riscado: outra pergunta pode precisar.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Dividi uma coisa que estou adiando e fiz a menor das partes.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Partes que cabem na cabeça, e só o que muda a resposta.</p>
+<h3 id="exercicios-partir">Partir</h3>
+<h4 id="exercicios-1-mudar-de-casa">1. Mudar de casa</h4>
+<p><strong>Enunciado.</strong> Divida “mudar de casa” em até cinco partes, cada uma com um fim claro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Pense no que dá para terminar e riscar da lista.</p>
+<p><strong>Resposta:</strong> <strong>separar e doar; encaixotar por cômodo; contratar o carreto; avisar os serviços e trocar o endereço; montar o essencial na casa nova</strong>. Outras divisões também servem.</p>
+</div></details>
+<h4 id="exercicios-2-ao-mesmo-tempo">2. Ao mesmo tempo</h4>
+<p><strong>Enunciado.</strong> Uma mudança tem estas partes: separar o que vai, encaixotar, contratar o carreto e avisar os serviços. O que pode andar ao mesmo tempo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Só se encaixota o que já foi separado. As outras duas não esperam ninguém.</p>
+<p><strong>Resposta:</strong> <strong>separar, contratar o carreto e avisar os serviços</strong>. Encaixotar espera separar.</p>
+</div></details>
+<h4 id="exercicios-3-quarenta-partes">3. Quarenta partes</h4>
+<p><strong>Enunciado.</strong> Dividi um trabalho em 40 partes, numa lista só, e me perdi. O que fazer com a lista?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Quarenta itens não cabem na cabeça. Quatro blocos com nome cabem.</p>
+<p><strong>Resposta:</strong> <strong>juntar em quatro ou cinco blocos e trabalhar um por vez</strong>. Dois níveis são melhores que uma lista comprida.</p>
+</div></details>
+<h3 id="exercicios-escolher-o-que-importa">Escolher o que importa</h3>
+<h4 id="exercicios-4-o-troco">4. O troco</h4>
+<p><strong>Enunciado.</strong> Para calcular um troco, temos a cor da nota, o valor pago, o nome do cliente e o preço. O que importa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Troque cada um por vários valores, bem diferentes, e veja se o troco muda. Um teste só pode enganar.</p>
+<p><strong>Resposta:</strong> <strong>só o valor pago e o preço importam</strong>. O nome pode servir a outra pergunta, como a da entrega.</p>
+</div></details>
+<h4 id="exercicios-5-religiao-na-matricula">5. Religião na matrícula</h4>
+<p><strong>Enunciado.</strong> Uma ficha de matrícula pede a religião do aluno. Esse dado é preciso para matricular?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A matrícula não muda com a resposta. E é um dado que a lei chama de sensível, com proteção maior.</p>
+<p><strong>Resposta:</strong> <strong>não: dado que não responde a nenhuma pergunta não se pede</strong>. Se a escola precisar dele para outra coisa, pergunta à parte e explica o motivo.</p>
+</div></details>
+<h4 id="exercicios-6-o-mapa-sem-horarios">6. O mapa sem horários</h4>
+<p><strong>Enunciado.</strong> Um mapa de ônibus mostra as linhas e os pontos, e não mostra os horários. É uma boa abstração?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Depende da pergunta de quem olha.</p>
+<p><strong>Resposta:</strong> <strong>sim para saber qual linha pegar, e não para saber quando sair</strong>. A abstração serve a uma pergunta.</p>
+</div></details>
+<h3 id="exercicios-contas-e-dependencias">Contas e dependências</h3>
+<h4 id="exercicios-7-latas-para-oito-bancos">7. Latas para oito bancos</h4>
+<p><strong>Enunciado.</strong> São 8 bancos, cada um com 1,5 m² para pintar, e 2 demãos. Uma lata cobre 10 m². Quantas latas comprar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 8 × 1,5 × 2 = 24 m². 24 ÷ 10 = 2,4.</p>
+<p><strong>Resposta:</strong> <strong>3 latas, porque não se vende 0,4 de lata</strong>. Aqui, arredonda-se para cima.</p>
+</div></details>
+<h4 id="exercicios-8-o-convite-e-a-data">8. O convite e a data</h4>
+<p><strong>Enunciado.</strong> Duas partes de uma festa: escrever o convite e escolher a data. Uma depende da outra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O convite leva a data escrita.</p>
+<p><strong>Resposta:</strong> <strong>sim, o convite espera a data</strong>. Ou se deixa um espaço em branco e se escreve o resto antes.</p>
+</div></details>
+<h4 id="exercicios-9-o-boneco-do-jogo">9. O boneco do jogo</h4>
+<p><strong>Enunciado.</strong> O boneco de um jogo representa uma pessoa, com posição, vida e velocidade. O que ficou de fora, e por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Fome, memória e família não mudam nada no jogo de corrida ou de salto.</p>
+<p><strong>Resposta:</strong> <strong>quase tudo, porque o jogo não pergunta por isso</strong>. Num jogo sobre sobreviver, a fome entraria.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 28/12/2026.</p>
+<h3 id="usos-praticos-1-um-dia-ou-menos">1. Um dia ou menos</h3>
+<p>O Guia do Scrum, usado por equipes de software, conta como elas planejam: os itens costumam ser partidos em pedaços de um dia ou menos.</p>
+<p><strong>O que fazer:</strong> pegue a tarefa que está parada há mais tempo na sua lista. Escreva um pedaço dela que termine hoje.</p>
+<p><strong>Fonte:</strong> <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener noreferrer">Guia do Scrum, edição de 2020 (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-para-todos-e-nao-so-para-programadores">2. Para todos, e não só para programadores</h3>
+<p>Em 2006, a pesquisadora Jeannette Wing defendeu que pensar assim é uma habilidade básica de todos, como ler e escrever.</p>
+<p><strong>O que fazer:</strong> num problema de casa, escreva duas listas: “muda a resposta” e “não muda”. Decida olhando só a primeira.</p>
+<p><strong>Fonte:</strong> <a href="https://www.cs.cmu.edu/~15110-s13/Wing06-ct.pdf" target="_blank" rel="noopener noreferrer">Jeannette Wing, Computational Thinking (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-mapa-do-metro">3. O mapa do metrô</h3>
+<p>Ele não mostra as ruas nem as distâncias de verdade. Mostra a ordem das estações e onde trocar de linha, que é o que o passageiro pergunta.</p>
+<p><strong>O que fazer:</strong> ao explicar um caminho, tire tudo o que a pessoa não vai usar para virar ou parar.</p>
+<p><strong>Exemplo nosso, inventado:</strong> um mapa de metrô qualquer.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Pensamento Computacional do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/pensamento-computacional/rapido-e-sem-juizo"><span>Anterior:</span> Rápido e sem juízo</a>
+          <a class="passar__depois" href="/disciplinas/pensamento-computacional/achar-o-que-se-repete"><span>Próximo:</span> Achar o que se repete e escrever o passo a passo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

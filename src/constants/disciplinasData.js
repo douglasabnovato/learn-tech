@@ -369,6 +369,13 @@ const disciplinasData = {
       "caminho": "/disciplinas/seguranca-da-informacao",
       "capitulos": 8,
       "exercicios": 72
+    },
+    {
+      "nome": "Pensamento Computacional",
+      "resumo": "Um robô ao pé da letra, uma praça, uma escala de limpeza e um desenho de pixels: pensar em passos, sem precisar saber programar.",
+      "caminho": "/disciplinas/pensamento-computacional",
+      "capitulos": 7,
+      "exercicios": 63
     }
   ]
 };
