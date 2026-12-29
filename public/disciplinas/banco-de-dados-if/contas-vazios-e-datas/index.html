@@ -78,7 +78,7 @@
                   <li class="guia-sumario__n3"><a href="#a-ideia-central-vazio-quer-dizer-nao-sei">A ideia central: vazio quer dizer &quot;não sei&quot;</a></li>
                   <li class="guia-sumario__n3"><a href="#tres-jeitos-de-contar">Três jeitos de contar</a></li>
                   <li class="guia-sumario__n3"><a href="#a-media-pula-os-vazios">A média pula os vazios</a></li>
-                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quanto-a-companhia-recebeu">Exemplo completo: quanto a companhia recebeu?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quanto-a-radio-recebeu">Exemplo completo: quanto a rádio recebeu?</a></li>
                   <li class="guia-sumario__n3"><a href="#a-virgula-que-virou-coluna">A vírgula que virou coluna</a></li>
                   <li class="guia-sumario__n3"><a href="#datas">Datas</a></li>
                   <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
@@ -92,7 +92,7 @@
                   <li class="guia-sumario__n4"><a href="#exercicios-2-no-armario-ou-emprestada">2. No armário ou emprestada?</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-vazio-e-zero">Vazio e zero</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-3-a-fruta-mais-barata-de-cada-banca">3. A fruta mais barata de cada banca</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-4-desconto-de-verdade">4. Desconto de verdade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-zero-de-verdade">4. Zero de verdade</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-5-nota-media">5. Nota média</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-datas-e-ordem">Datas e ordem</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-6-o-mes-de-marco">6. O mês de março</a></li>
@@ -115,85 +115,75 @@
         <article class="guia-corpo">
           <section class="guia-parte" aria-labelledby="resumo">
             <h2 id="resumo">Resumo</h2>
-<p>Uma escola tem 240 alunos no cadastro. A lista de quem mora em Juiz de Fora traz 150. A de quem mora em outra cidade, feita com <code>cidade &lt;&gt; 'Juiz de Fora'</code>, traz 62. Onde foram parar os outros <strong>28</strong>? Aqui, você refaz o engano com uma tabela pequena de aeroportos.</p>
+<p>Uma escola tem 240 alunos no cadastro. A lista de quem mora em Juiz de Fora traz 150. A de quem mora em outra cidade, feita com <code>cidade &lt;&gt; 'Juiz de Fora'</code>, traz 62. Onde foram parar os outros <strong>28</strong>? Aqui, você refaz o engano com as nove exibições de uma rádio de bairro.</p>
 <p><strong>Antes de começar:</strong> <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a>. O vazio do banco se chama <code>NULL</code>, e para achá-lo se escreve <code>IS NULL</code>. O <code>BETWEEN</code> inclui as duas pontas. O <code>GROUP BY</code> reúne as linhas de mesmo valor, para contar ou somar cada grupo. O banco é o do fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo 2</a>. Para mudar dados sem susto, veja <a href="/disciplinas/banco-de-dados-ads/mudar-e-perguntar-com-cuidado">Mudar e perguntar com cuidado</a>.</p>
 <h3 id="a-ideia-central-vazio-quer-dizer-nao-sei">A ideia central: vazio quer dizer &quot;não sei&quot;</h3>
-<p>Um aeroporto fora do Brasil não tem estado. Para o banco, a coluna está vazia, e &quot;não sei é diferente de MG?&quot; responde &quot;não sei&quot;. Só entra na lista o que é <strong>verdadeiro</strong>.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM aeroporto WHERE uf = 'MG';
-SELECT COUNT(*) FROM aeroporto WHERE uf &lt;&gt; 'MG';
-SELECT COUNT(*) FROM aeroporto WHERE uf &lt;&gt; 'MG' OR uf IS NULL;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>2
-3
-5</samp></pre>
-<p>São 7 aeroportos, e 2 + 3 não dá 7. <strong>Faça sempre essa soma:</strong> os &quot;sim&quot;, os &quot;não&quot; e os vazios têm de fechar o total.</p>
+<p>Numa das exibições da rádio, ninguém anotou de onde ela foi transmitida. Para o banco, a coluna está vazia, e &quot;não sei é diferente de Morro da Antena?&quot; responde &quot;não sei&quot;. Só entra na lista o que é <strong>verdadeiro</strong>. Em outra coluna, o vazio pode querer dizer &quot;não tem&quot;, como no <code>ramal</code> dos estúdios sem telefone interno. O banco trata os dois do mesmo jeito: quem cria a tabela é que precisa anotar o sentido.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM exibicao WHERE transmitido = 'ANT';
+SELECT COUNT(*) FROM exibicao WHERE transmitido &lt;&gt; 'ANT';
+SELECT COUNT(*) FROM exibicao WHERE transmitido &lt;&gt; 'ANT' OR transmitido IS NULL;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>6
+2
+3</samp></pre>
+<p>São 9 exibições, e 6 + 2 não dá 9. <strong>Faça sempre essa soma:</strong> os &quot;sim&quot;, os &quot;não&quot; e os vazios têm de fechar o total.</p>
 <h3 id="tres-jeitos-de-contar">Três jeitos de contar</h3>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*), COUNT(desconto), COUNT(DISTINCT desconto) FROM reserva;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>10 | 8 | 4</samp></pre>
+<p>Cada participação guarda quantos minutos a pessoa falou:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*), COUNT(minutos), COUNT(DISTINCT minutos) FROM participacao;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>11 | 9 | 7</samp></pre>
 <ul>
-<li><code>COUNT(*)</code> conta linhas: 10 reservas.</li>
-<li><code>COUNT(desconto)</code> conta as preenchidas: em 2, ninguém informou o desconto.</li>
-<li><code>COUNT(DISTINCT desconto)</code> conta valores diferentes: 0, 10, 20 e 50.</li>
+<li><code>COUNT(*)</code> conta linhas: 11 participações.</li>
+<li><code>COUNT(minutos)</code> conta as preenchidas: em 2, ninguém anotou o tempo.</li>
+<li><code>COUNT(DISTINCT minutos)</code> conta valores diferentes: 0, 10, 15, 20, 25, 30 e 40.</li>
 </ul>
 <h3 id="a-media-pula-os-vazios">A média pula os vazios</h3>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT AVG(desconto), SUM(desconto) * 1.0 / COUNT(*) FROM reserva;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>17.5 | 14</samp></pre>
-<p>17,5% é a média <strong>de quem tem desconto informado</strong>. 14% trata o vazio como zero. As duas contas são possíveis, e só o negócio sabe qual é a certa. Se vazio quer dizer &quot;sem desconto&quot;, a segunda. Se quer dizer &quot;esqueceram de anotar&quot;, a primeira.</p>
-<p>No banco da aula, 58 das 424 rotas estavam sem preço. A média era 781,48 ou 674,58, conforme a escolha.</p>
-<blockquote><p><code>COALESCE(desconto, 0)</code> troca o vazio por zero. É uma <strong>afirmação</strong>: &quot;vazio é zero&quot;. Só escreva se for verdade.</p></blockquote>
-<h3 id="exemplo-completo-quanto-a-companhia-recebeu">Exemplo completo: quanto a companhia recebeu?</h3>
-<p><strong>1. A conta por reserva.</strong> Preço menos o desconto:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, t.preco, r.desconto, t.preco * (100 - r.desconto) / 100.0 AS valor
-FROM reserva r
-JOIN passageiro p ON p.id = r.passageiro
-JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora
-JOIN rota t ON t.id = v.rota
-ORDER BY r.dia, r.hora, p.id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Ana Lima | 200 | 0 | 200
-Caio Lima | 200 | 50 | 100
-Eva Lima | 200 | 50 | 100
-Ana Lima | 220 | 0 | 220
-Beto Reis | 200 | NULL | NULL
-Ana Lima | 200 | 10 | 180
-Ana Lima | 3000 | 10 | 2700
-Beto Reis | 3000 | NULL | NULL
-Dora Luz | 800 | 0 | 800
-Beto Reis | NULL | 20 | NULL</samp></pre>
-<p>Três linhas sem valor: duas sem desconto informado e uma sem preço. Qualquer conta com um vazio dá vazio.</p>
-<p><strong>2. O total calado.</strong> <code>SUM</code> ignora essas três sem avisar:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(t.preco * (100 - r.desconto) / 100.0) FROM reserva r
-JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora JOIN rota t ON t.id = v.rota;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>4300</samp></pre>
-<p><strong>3. O total honesto.</strong> Aqui, a companhia confirmou que desconto vazio é zero. O preço que falta ninguém sabe. Então some e <strong>conte o que ficou de fora</strong>:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(t.preco * (100 - COALESCE(r.desconto, 0)) / 100.0) AS total, COUNT(*) - COUNT(t.preco) AS sem_preco FROM reserva r
-JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora JOIN rota t ON t.id = v.rota;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>7500 | 1</samp></pre>
-<p>R$ 7.500, mais uma passagem de preço desconhecido. São R$ 3.200 a mais que na versão calada.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT ROUND(AVG(minutos), 1), ROUND(SUM(minutos) * 1.0 / COUNT(*), 1) FROM participacao;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>22.2 | 18.2</samp></pre>
+<p>22,2 minutos é a média <strong>de quem teve o tempo anotado</strong>. 18,2 trata o vazio como zero. A certa depende do que o vazio quer dizer. Nesta rádio, ele quer dizer que ninguém anotou, e quem foi e não falou tem um 0: vale 22,2. Num banco que não é seu, pergunte antes.</p>
+<blockquote><p><code>COALESCE(minutos, 0)</code> troca o vazio por zero. É uma <strong>afirmação</strong>: &quot;vazio é zero&quot;. Só escreva se for verdade.</p></blockquote>
+<h3 id="exemplo-completo-quanto-a-radio-recebeu">Exemplo completo: quanto a rádio recebeu?</h3>
+<p><strong>1. A conta por anúncio.</strong> Quem vende o anúncio fica com 10%, e a rádio, com o resto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, a.loja, a.valor, a.valor * 90 / 100.0 AS da_radio
+FROM anuncio a JOIN programa p ON p.id = a.programa
+ORDER BY a.numero;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Café da Rua | Padaria | 50 | 45
+Café da Rua | Farmácia | 80 | 72
+Café da Rua | Feira | NULL | NULL
+Roda de Choro | Padaria | 30 | 27</samp></pre>
+<p>O anúncio da Feira ainda não tem valor combinado. Qualquer conta com um vazio dá vazio.</p>
+<p><strong>2. O total calado.</strong> <code>SUM</code> ignora essa linha sem avisar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(valor), SUM(valor * 90 / 100.0) FROM anuncio;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>160 | 144</samp></pre>
+<p>Quem lê &quot;R$ 160&quot; pensa que são os quatro anúncios. São três.</p>
+<p><strong>3. O total honesto.</strong> O valor que falta ninguém sabe. Então some e <strong>conte o que ficou de fora</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(valor) AS total, COUNT(*) - COUNT(valor) AS sem_valor FROM anuncio;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>160 | 1</samp></pre>
+<p>R$ 160, mais um anúncio de valor desconhecido. Com <code>SUM(COALESCE(valor, 0))</code>, o total também seria 160, só que afirmando uma coisa falsa: que o anúncio da Feira foi de graça.</p>
 <h3 id="a-virgula-que-virou-coluna">A vírgula que virou coluna</h3>
-<p>Para aumentar o preço em 25%, alguém escreve <code>preco * 1,25</code>, com a vírgula do português:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT id, preco * 1,25 FROM rota WHERE id = 1;
-SELECT id, preco * 1.25 FROM rota WHERE id = 1;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>1 | 200 | 25
-1 | 250</samp></pre>
-<p>Em SQL, a casa decimal é <strong>ponto</strong>. A vírgula separa colunas: a primeira consulta devolve o preço vezes 1 e, ao lado, o número 25. Sem erro nenhum.</p>
+<p>Para aumentar o valor em 25%, alguém escreve <code>valor * 1,25</code>, com a vírgula do português:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT numero, valor * 1,25 FROM anuncio WHERE numero = 1;
+SELECT numero, valor * 1.25 FROM anuncio WHERE numero = 1;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 50 | 25
+1 | 62.5</samp></pre>
+<p>Em SQL, a casa decimal é <strong>ponto</strong>. A vírgula separa colunas: a primeira consulta devolve o valor vezes 1 e, ao lado, o número 25. Sem erro nenhum.</p>
 <h3 id="datas">Datas</h3>
-<p><strong>Guarde no formato ano-mês-dia.</strong> <code>2026-03-01</code> funciona em qualquer país, e a ordem do texto é a ordem do tempo. <code>'05/ABR/97'</code>, com o mês em letras e o ano com dois algarismos, depende da configuração do banco e tem um problema extra: 97 é 1997 ou 2097?</p>
-<p><strong>O dia 2 inteiro.</strong> Se a coluna traz dia e hora, <code>BETWEEN</code> até <code>'2026-03-02'</code> para na meia-noite:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM voo WHERE dia || ' ' || hora BETWEEN '2026-03-01' AND '2026-03-02';
-SELECT COUNT(*) FROM voo WHERE dia || ' ' || hora &gt;= '2026-03-01' AND dia || ' ' || hora &lt; '2026-03-03';</code></pre></div>
+<p><strong>Guarde no formato ano-mês-dia.</strong> <code>2026-05-04</code> funciona em qualquer país, e a ordem do texto é a ordem do tempo. <code>'05/ABR/97'</code>, com o mês em letras e o ano com dois algarismos, depende da configuração do banco e tem um problema extra: 97 é 1997 ou 2097?</p>
+<p><strong>O dia 5 inteiro.</strong> Quantas exibições houve em 4 e 5 de maio? Se o valor traz dia e hora, <code>BETWEEN</code> até <code>'2026-05-05'</code> para na meia-noite em que o dia 5 começa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM exibicao WHERE dia || ' ' || hora BETWEEN '2026-05-04' AND '2026-05-05';
+SELECT COUNT(*) FROM exibicao WHERE dia || ' ' || hora &gt;= '2026-05-04' AND dia || ' ' || hora &lt; '2026-05-06';</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>3
 5</samp></pre>
 <p>O segundo jeito, <strong>do começo até antes do dia seguinte</strong>, serve com ou sem hora.</p>
-<p><strong>Somar tempo pode mudar o dia.</strong> O voo 50 sai às 23h30 e atrasa 380 minutos, que são 6h20:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT datetime(dia || ' ' || hora, '+380 minutes') FROM voo WHERE numero = 50;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>2026-03-05 05:50:00</samp></pre>
-<p><strong>Idade não é ano menos ano.</strong> Quem nasceu em agosto ainda não fez aniversário em março:</p>
+<p><strong>Somar tempo pode mudar o dia.</strong> O Plantão da Chuva, programa 3, começou às 23h40 e dura 45 minutos. Quando acabou? A função <code>datetime</code> é do SQLite, e outros bancos têm as suas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT datetime(dia || ' ' || hora, '+45 minutes') FROM exibicao WHERE programa = 3;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2026-05-06 00:25:00</samp></pre>
+<p><strong>Idade não é ano menos ano.</strong> A Rosa Melo mais nova faz anos em 5 de maio. No dia 4, ela ainda tem 16:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>SELECT nome, 2026 - substr(nascimento, 1, 4) AS errada,
-  2026 - substr(nascimento, 1, 4) - ('03-01' &lt; substr(nascimento, 6)) AS em_1_de_marco
-FROM passageiro WHERE id IN (2, 5, 7) ORDER BY id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Beto Reis | 50 | 49
-Ana Lima | 25 | 25
-Fábio Nunes | 68 | 68</samp></pre>
-<p>A comparação <code>'03-01' &lt; mês e dia do nascimento</code> vale 1 quando o aniversário ainda não chegou, e desconta esse ano. <strong>Este comando é do SQLite</strong>, que guarda a data como texto e aceita subtrair uma comparação. Bancos com um tipo próprio para datas costumam recusá-lo, e têm funções prontas para a idade.</p>
+  2026 - substr(nascimento, 1, 4) - ('05-04' &lt; substr(nascimento, 6)) AS em_4_de_maio
+FROM pessoa WHERE id IN (2, 3, 5) ORDER BY id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Tião Prado | 42 | 42
+Rosa Melo | 17 | 16
+Nair Cruz | 18 | 18</samp></pre>
+<p>A Nair nasceu em 4 de maio e faz 18 anos no próprio dia. A comparação <code>'05-04' &lt; mês e dia do nascimento</code> vale 1 quando o aniversário ainda não chegou, e desconta esse ano. <strong>Este comando foi escrito para o SQLite</strong>, que não tem um tipo próprio para datas: aqui, elas são texto. Outros bancos podem recusá-lo. Procure na documentação do seu as funções de data.</p>
 <h3 id="para-fazer-hoje">Para fazer hoje</h3>
 <p>Escolha uma coluna que aceita vazio. Conte total, preenchidos e vazios. Depois escreva, em uma frase, o que o vazio quer dizer.</p>
           </section>
@@ -232,12 +222,12 @@ INSERT INTO preco VALUES ('Lua', 'banana', 6), ('Lua', 'uva', 14), ('Mar', 'bana
 Mar | 5
 Sol | NULL</samp></pre>
 </div></details>
-<h4 id="exercicios-4-desconto-de-verdade">4. Desconto de verdade</h4>
-<p><strong>Enunciado.</strong> Qual a diferença entre <code>WHERE desconto = 0</code> e <code>WHERE COALESCE(desconto, 0) = 0</code>?</p>
+<h4 id="exercicios-4-zero-de-verdade">4. Zero de verdade</h4>
+<p><strong>Enunciado.</strong> Na tabela de participações, qual a diferença entre <code>WHERE minutos = 0</code> e <code>WHERE COALESCE(minutos, 0) = 0</code>?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
-<p><strong>Resolução.</strong> A segunda inclui quem não informou: 3 e 5.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(desconto = 0), SUM(COALESCE(desconto, 0) = 0) FROM reserva;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>3 | 5</samp></pre>
+<p><strong>Resolução.</strong> A primeira acha quem foi e não falou: 1 linha. A segunda inclui aquelas em que ninguém anotou o tempo: 3.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT SUM(CASE WHEN minutos = 0 THEN 1 ELSE 0 END), SUM(CASE WHEN COALESCE(minutos, 0) = 0 THEN 1 ELSE 0 END) FROM participacao;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 3</samp></pre>
 </div></details>
 <h4 id="exercicios-5-nota-media">5. Nota média</h4>
 <p><strong>Enunciado.</strong> Notas 8, 6, vazio e 4. Qual é a média? E se o vazio for uma falta que vale zero?</p>
@@ -246,7 +236,7 @@ Sol | NULL</samp></pre>
 </div></details>
 <h3 id="exercicios-datas-e-ordem">Datas e ordem</h3>
 <h4 id="exercicios-6-o-mes-de-marco">6. O mês de março</h4>
-<p><strong>Enunciado.</strong> Escreva a condição para &quot;março de 2026&quot; que funcione com hora.</p>
+<p><strong>Enunciado.</strong> Escreva a condição para &quot;março de 2026&quot; que funcione com hora. A coluna <code>quando</code> guarda dia e hora.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
 <p><strong>Resolução.</strong> <code>quando &gt;= '2026-03-01' AND quando &lt; '2026-04-01'</code>. Não é preciso lembrar que março tem 31 dias.</p>
 </div></details>
@@ -262,9 +252,9 @@ Trena</samp></pre>
 <h4 id="exercicios-8-ordem-estranha">8. Ordem estranha</h4>
 <p><strong>Enunciado.</strong> Uma lista de valores formatados como texto saiu assim: 1000, 220, 300. O que houve?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
-<p><strong>Resolução.</strong> Texto ordena letra por letra, e &quot;1&quot; vem antes de &quot;2&quot;. Ordene pelo número e formate só para mostrar.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY x;
-SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER BY CAST(x AS INTEGER);</code></pre></div>
+<p><strong>Resolução.</strong> Texto ordena letra por letra, e &quot;1&quot; vem antes de &quot;2&quot;. Ordene pelo número e formate só para mostrar. O nome <code>lista</code>, depois dos parênteses, é um apelido: o MySQL recusa a subconsulta sem ele.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY x;
+SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') lista ORDER BY CAST(x AS INTEGER);</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>1000
 220
 300
@@ -282,8 +272,8 @@ SELECT x FROM (SELECT '220' AS x UNION SELECT '1000' UNION SELECT '300') ORDER B
 <p>O manual do SQLite diz com clareza: <code>avg()</code> é a média dos valores <strong>não vazios</strong>. A conta está certa, e a leitura é que falhou. Ao lado de toda média, mostre <code>COUNT(nota)</code> e <code>COUNT(*)</code>: &quot;8,9, com 120 respostas de 900 atendimentos&quot;.</p>
 <p><strong>Fonte:</strong> <a href="https://www.sqlite.org/lang_aggfunc.html" target="_blank" rel="noopener noreferrer">SQLite, funções de agregação, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
 <h3 id="usos-praticos-2-o-fechamento-que-perde-o-ultimo-dia">2. O fechamento que perde o último dia</h3>
-<p><strong>Exemplo nosso.</strong> O relatório de março usa <code>BETWEEN '2026-03-01' AND '2026-03-31'</code>, e a coluna guarda dia e hora. As vendas do dia 31 depois da meia-noite ficam de fora, e a diferença só aparece na conferência com o caixa.</p>
-<p>Escreva do começo do mês até <strong>antes</strong> do começo do outro: <code>&gt;= '2026-03-01' AND &lt; '2026-04-01'</code>. A mesma forma serve para o dia, a semana e o ano.</p>
+<p><strong>Exemplo nosso.</strong> O relatório de março usa <code>BETWEEN '2026-03-01' AND '2026-03-31'</code>, e a coluna guarda dia e hora. O período acaba à zero hora do dia 31, e quase todas as vendas desse dia ficam de fora. Não há erro, e a diferença só aparece na conferência com o caixa.</p>
+<p>Escreva do começo do mês até <strong>antes</strong> do começo do outro: <code>quando &gt;= '2026-03-01' AND quando &lt; '2026-04-01'</code>. A mesma forma serve para o dia, a semana e o ano.</p>
 <h3 id="usos-praticos-3-nao-tem-ou-nao-perguntei">3. &quot;Não tem&quot; ou &quot;não perguntei&quot;?</h3>
 <p><strong>Exemplo nosso.</strong> Na ficha de uma excursão, o campo &quot;alergias&quot; está vazio em 12 das 40 fichas. A cozinha precisa saber: são 12 pessoas sem alergia, ou 12 que ninguém perguntou?</p>
 <p>O vazio não responde. Aqui vale ter dois campos: &quot;perguntamos?&quot;, com sim ou não, e &quot;quais alergias&quot;. Aí o vazio do segundo passa a ter um só sentido. A pergunta a fazer é sempre a mesma: o que acontece se eu entender errado?</p>
