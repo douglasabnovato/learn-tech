@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quanto dá em média | Probabilidade | learnTECH</title>
+    <meta name="description" content="A rifa, as figurinhas e o chapéu: cada valor pesado pela sua chance, e quando a média não basta." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/quanto-da-em-media" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quanto dá em média | Probabilidade | learnTECH" />
+    <meta property="og:description" content="A rifa, as figurinhas e o chapéu: cada valor pesado pela sua chance, e quando a média não basta." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/quanto-da-em-media" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/probabilidade">Probabilidade</a></li>
+            <li><span aria-current="page">Quanto dá em média</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Probabilidade: capítulo 4 de 10</p>
+        <h1>Quanto dá em média</h1>
+        <p class="faixa__resumo">A rifa, as figurinhas e o chapéu: cada valor pesado pela sua chance, e quando a média não basta.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quanto-da-em-media">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-valor-pesado-pela-chance">A ideia central: o valor pesado pela chance</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-rifa-e-as-figurinhas">Exemplo completo: a rifa e as figurinhas</a></li>
+                  <li class="guia-sumario__n3"><a href="#somar-e-sempre-permitido">Somar é sempre permitido</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-media-da-conta-nao-e-a-conta-da-media">A média da conta não é a conta da média</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-a-media-nao-basta">Quando a média não basta</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-esperanca">Passo a passo: uma esperança</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-medias-simples">Médias simples</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-um-dado">1. Um dado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-garantia">2. A garantia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-chutar-e-tentar">Chutar e tentar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-dez-perguntas-no-chute">3. Dez perguntas no chute</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-desconto-por-erro">4. O desconto por erro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-conexao-que-falha">5. A conexão que falha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-conta-e-a-media">A conta e a média</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-quadrado-sorteado">6. O quadrado sorteado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-as-repetidas">7. As repetidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-familia-media">8. A família média</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-mesmo-album-em-qualquer-tamanho">1. O mesmo álbum, em qualquer tamanho</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-frete-gratis">2. O frete grátis</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-seguro-da-bicicleta">3. O seguro da bicicleta</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Mil números de rifa a 5 reais. O prêmio vale 2.000. &quot;Alguém tem de ganhar.&quot; Se todos os números forem vendidos, tem mesmo. E, somando todo mundo, a sala inteira sai com 3.000 reais a menos.</p>
+<p><strong>Antes de começar:</strong> as chances do <a href="/disciplinas/probabilidade/vinte-e-tres-pessoas-numa-sala">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-o-valor-pesado-pela-chance">A ideia central: o valor pesado pela chance</h3>
+<p>Um número que depende do acaso, como o ganho na rifa, se chama <strong>variável aleatória</strong>. A <strong>esperança</strong> dela é a média que se teria repetindo muitas vezes. Multiplique cada valor pela sua chance e some.</p>
+<p>Ela não é o que se espera <strong>ver</strong>. A média de um dado é 3,5, e nenhum dado mostra 3,5.</p>
+<h3 id="exemplo-completo-a-rifa-e-as-figurinhas">Exemplo completo: a rifa e as figurinhas</h3>
+<p><strong>A rifa.</strong> Um número custa 5. Ganha-se 2.000 com chance de 1 em 1.000.</p>
+<blockquote><p>2.000 × 0,001 − 5 = <strong>−3 reais</strong> por número</p></blockquote>
+<p><strong>As figurinhas.</strong> Um pacote traz uma de 6 figurinhas, todas iguais em chance. Quantos pacotes, em média, para ter as seis?</p>
+<p>A primeira vem de graça. Quando faltam 5, a chance de vir uma nova é 5/6, e leva-se em média 6/5 de pacote. Quando falta <strong>uma</strong>, a chance é 1/6: seis pacotes.</p>
+<blockquote><p>6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = <strong>14,7 pacotes</strong></p></blockquote>
+<p>A última custa 6, quase metade do total. Num álbum de 50, com uma por pacote, são <strong>225</strong> no total. É por isso que se troca.</p>
+<p>A <a href="/laboratorio/quanto-da-em-media">demonstração</a> completa álbuns de 2 a 50 figurinhas, compra até mil números da rifa e sorteia nomes num chapéu.</p>
+<h3 id="somar-e-sempre-permitido">Somar é sempre permitido</h3>
+<p>A média da soma é a soma das médias. <strong>Sempre</strong>, mesmo que uma coisa dependa da outra. É uma das regras mais úteis da matéria.</p>
+<p>Vinte pessoas jogam o nome num chapéu e tiram um ao acaso. Quantas, em média, tiram o próprio? Cada uma tem 1/20 de chance. Vinte vezes 1/20: <strong>1</strong>. Com 200 pessoas: também 1. Não foi preciso pensar em como uma tirada afeta a outra.</p>
+<h3 id="a-media-da-conta-nao-e-a-conta-da-media">A média da conta não é a conta da média</h3>
+<p>Uma ida de 60 km a 30 km/h e a volta a 60 km/h. A média de velocidade não é 45. São 2 horas e 1 hora: 120 km em 3 horas, <strong>40 km/h</strong>.</p>
+<p>Trocar a ordem, primeiro a média e depois a conta, só funciona para somar e multiplicar por um número fixo. Com divisão, quadrado ou &quot;o maior de&quot;, faça a conta em cada caso e <strong>depois</strong> a média.</p>
+<h3 id="quando-a-media-nao-basta">Quando a média não basta</h3>
+<p>Um negócio dá 100 mil com chance de 1% e perde 500 nos outros 99%. A média é positiva: 505. Mas, se 500 é tudo o que você tem, a média de muitas vidas não ajuda a sua única. O <a href="/disciplinas/probabilidade/quanto-isso-balanca">capítulo 5</a> mede o balanço.</p>
+<h3 id="passo-a-passo-uma-esperanca">Passo a passo: uma esperança</h3>
+<ol>
+<li>Liste os resultados, com o valor de cada um. Inclua o custo.</li>
+<li>Escreva a chance de cada um. Somam 1?</li>
+<li>Multiplique e some.</li>
+<li>Parece difícil? Quebre em pedaços e some as médias.</li>
+<li>Dá para repetir muitas vezes? Só então a média é o que importa.</li>
+<li>Olhe também o pior caso.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pegue uma garantia ou um seguro que ofereceram a você. Faça a conta do exercício 2.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Liste os valores, escreva a chance de cada um, multiplique e some.</p>
+<h3 id="exercicios-medias-simples">Médias simples</h3>
+<h4 id="exercicios-1-um-dado">1. Um dado</h4>
+<p><strong>Enunciado.</strong> Um dado comum é jogado muitas vezes. Qual é a média dos valores?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A soma das seis faces, dividida por seis: 21 ÷ 6 = <strong>3,5</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-a-garantia">2. A garantia</h4>
+<p><strong>Enunciado.</strong> Uma garantia custa 90 reais. A chance de quebrar é 8%, e o conserto custa 600. Vale a pena?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 0,08 × 600 = <strong>48</strong>. Em média, a garantia custa mais. Vale se 600 de uma vez for um desastre para você.</p>
+</div></details>
+<h3 id="exercicios-chutar-e-tentar">Chutar e tentar</h3>
+<h4 id="exercicios-3-dez-perguntas-no-chute">3. Dez perguntas no chute</h4>
+<p><strong>Enunciado.</strong> Dez perguntas no chute, com cinco alternativas. Quantos acertos em média?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Cada uma rende 0,2 acerto: 10 × 0,2 = <strong>2</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-o-desconto-por-erro">4. O desconto por erro</h4>
+<p><strong>Enunciado.</strong> Na mesma prova, cada erro tira 1/4 de ponto. Quanto rende chutar uma questão?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 0,2 × 1 − 0,8 × 0,25 = <strong>0</strong>. A regra foi feita para isso.</p>
+</div></details>
+<h4 id="exercicios-5-a-conexao-que-falha">5. A conexão que falha</h4>
+<p><strong>Enunciado.</strong> A conexão falha em 25% das tentativas. Quantas tentativas em média, até dar certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> É 1 dividido pela chance de dar certo: 1 ÷ 0,75 = <strong>1,33</strong>.</p>
+</div></details>
+<h3 id="exercicios-a-conta-e-a-media">A conta e a média</h3>
+<h4 id="exercicios-6-o-quadrado-sorteado">6. O quadrado sorteado</h4>
+<p><strong>Enunciado.</strong> Um quadrado tem lado 1 ou 3, meio a meio. Qual é a área média?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> (1 + 9) ÷ 2 = <strong>5</strong>, e não 2² = 4.</p>
+</div></details>
+<h4 id="exercicios-7-as-repetidas">7. As repetidas</h4>
+<p><strong>Enunciado.</strong> Quantas figurinhas repetidas, em média, ao completar as seis?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Os pacotes, menos as seis que ficam: 14,7 − 6 = <strong>8,7</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-a-familia-media">8. A família média</h4>
+<p><strong>Enunciado.</strong> &quot;A família média tem 1,7 filho.&quot; Alguma família tem 1,7 filho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Nenhuma. É um resumo, e não um caso.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-mesmo-album-em-qualquer-tamanho">1. O mesmo álbum, em qualquer tamanho</h3>
+<p>O problema das figurinhas tem nome e página própria. Para 50 figurinhas, a média é de cerca de <strong>225</strong> sorteios. A regra vale para qualquer n: some 1 + 1/2 + 1/3 e assim por diante, até 1/n, e multiplique por n.</p>
+<p>A mesma conta aparece longe dos álbuns. Quantas vezes sortear um caso de teste, entre 50, até todos terem saído ao menos uma vez? Os mesmos 225. Percorrer a lista em ordem leva 50. O segundo exemplo é nosso.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Coupon_collector%27s_problem" target="_blank" rel="noopener noreferrer">Wikipedia, o problema do colecionador<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-frete-gratis">2. O frete grátis</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja cobrava 12 reais de frete e perdia clientes. Fez a conta por pedido <strong>iniciado</strong>, e não por pedido fechado: de cada 10, fechavam 4 com frete e 6 sem. Cada venda deixava 40 reais. Com frete cobrado, 4 × 40 = 160 a cada 10. Com frete grátis, é ela que paga os 12: 6 × 28 = 168. Quase igual, e com mais gente atendida.</p>
+<h3 id="usos-praticos-3-o-seguro-da-bicicleta">3. O seguro da bicicleta</h3>
+<p><strong>Exemplo nosso.</strong> O seguro custava 200 por ano, e a chance de furto, no bairro, era de 5% ao ano. A bicicleta valia 1.500. Na média, 75 contra 200. Quem trabalhava com ela fez o seguro assim mesmo: ficar sem a bicicleta custaria o mês. Quem passeava aos domingos, não.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo de Probabilidades I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/probabilidade/o-teste-deu-positivo"><span>Anterior:</span> O teste deu positivo</a>
+          <a class="passar__depois" href="/disciplinas/probabilidade/quanto-isso-balanca"><span>Próximo:</span> Quanto isso balança</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
