@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A conta do relógio | Teoria dos Números | learnTECH</title>
+    <meta name="description" content="Num relógio, 15 e 3 são o mesmo lugar. Fazer contas assim acha o último algarismo de um número gigante." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/a-conta-do-relogio" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A conta do relógio | Teoria dos Números | learnTECH" />
+    <meta property="og:description" content="Num relógio, 15 e 3 são o mesmo lugar. Fazer contas assim acha o último algarismo de um número gigante." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/a-conta-do-relogio" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/teoria-dos-numeros">Teoria dos Números</a></li>
+            <li><span aria-current="page">A conta do relógio</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Teoria dos Números: capítulo 7 de 10</p>
+        <h1>A conta do relógio</h1>
+        <p class="faixa__resumo">Num relógio, 15 e 3 são o mesmo lugar. Fazer contas assim acha o último algarismo de um número gigante.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-conta-do-relogio">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-iguais-a-menos-de-voltas">A ideia central: iguais, a menos de voltas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-ultimo-algarismo-de-7">Exemplo completo: o último algarismo de 7²²²</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-nao-se-pode">O que não se pode</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-classes-e-o-z">As classes e o Zₘ</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-criterios-em-uma-linha">Os critérios, em uma linha</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-conta-gigante">Passo a passo: uma conta gigante</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-restos-de-contas-grandes">Restos de contas grandes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-vezes-por-nove">1. Vezes, por nove</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-elevado-a-cem">2. Dois elevado a cem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-os-dois-ultimos">3. Os dois últimos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-classes">Classes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-um-de-cada-classe">4. Um de cada classe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-cinco-contas-para-todos">5. Cinco contas para todos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-quadrado-impossivel">6. O quadrado impossível</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-inverter-e-cortar">Inverter e cortar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-inverso-de-tres">7. O inverso de três</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-cortar-com-cuidado">8. Cortar com cuidado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-conta-que-se-confere-sozinha">1. A conta que se confere sozinha</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-noventa-dias-de-garantia">2. Noventa dias de garantia</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-contador-que-deu-a-volta">3. O contador que deu a volta</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>São 10 horas. Daqui a 5 horas serão 3. Então 10 + 5 = 3, e ninguém estranha. Num relógio, 15 e 3 são o mesmo lugar. Fazer contas assim, de propósito, resolve em uma linha perguntas sobre números que não cabem na tela.</p>
+<p><strong>Antes de começar:</strong> divisão com resto, do <a href="/disciplinas/teoria-dos-numeros/o-que-sobra">capítulo 2</a>.</p>
+<h3 id="a-ideia-central-iguais-a-menos-de-voltas">A ideia central: iguais, a menos de voltas</h3>
+<p><strong>a ≡ b (mod m)</strong> quer dizer: m divide a − b. Lê-se &quot;a é congruente a b, módulo m&quot;. É o mesmo que dizer que os dois deixam o <strong>mesmo resto</strong> por m.</p>
+<blockquote><p><code>29 ≡ 5 (mod 12)</code>, <code>-17 ≡ 3 (mod 5)</code> e <code>100 ≡ 2 (mod 7)</code></p></blockquote>
+<p>Funciona quase como igualdade. Se a ≡ b e c ≡ d, módulo m, então:</p>
+<ul>
+<li>a + c ≡ b + d, e a − c ≡ b − d;</li>
+<li>a·c ≡ b·d;</li>
+<li>aⁿ ≡ bⁿ, para n natural.</li>
+</ul>
+<p><strong>Pode-se trocar cada número pelo resto, a qualquer momento da conta.</strong></p>
+<h3 id="exemplo-completo-o-ultimo-algarismo-de-7">Exemplo completo: o último algarismo de 7²²²</h3>
+<p>O último algarismo é o resto por 10.</p>
+<blockquote><p><code>7^2 ≡ -1 (mod 10)</code></p></blockquote>
+<p>Então 7²²² = (7²)¹¹¹ ≡ (−1)¹¹¹ = −1 ≡ 9.</p>
+<blockquote><p><code>7^222 ≡ 9 (mod 10)</code></p></blockquote>
+<p>São 188 algarismos, e o último é <strong>9</strong>.</p>
+<h3 id="o-que-nao-se-pode">O que não se pode</h3>
+<p><strong>Cortar.</strong> 2 × 4 ≡ 2 × 1 (mod 6), porque 8 e 2 deixam o mesmo resto. Mas 4 e 1, não. O certo: se c·a ≡ c·b (mod m), então a ≡ b <strong>(mod m/d)</strong>, com d = mdc(c, m). Só se corta à vontade quando c e m são primos entre si.</p>
+<p><strong>Reduzir o expoente</strong> pelo mesmo m. 2⁵ não é congruente a 2², módulo 3: <code>2^5 ≡ 2 (mod 3)</code> e <code>2^2 ≡ 1 (mod 3)</code>. O expoente tem outra volta, a do <a href="/disciplinas/teoria-dos-numeros/potencias-que-voltam">capítulo 8</a>.</p>
+<p>A <a href="/laboratorio/a-conta-do-relogio">demonstração</a> acha o último algarismo de 7²²², compara duas linhas da tabela de seis e mostra um corte que engana.</p>
+<h3 id="as-classes-e-o-z">As classes e o Zₘ</h3>
+<p>Junte todos os que têm o mesmo resto: é uma <strong>classe residual</strong>. Módulo 3 há três: {…, −3, 0, 3, …}, {…, −2, 1, 4, …} e {…, −1, 2, 5, …}. O conjunto das classes é o <strong>Zₘ</strong>, com m elementos, e nele se soma e multiplica.</p>
+<p>Um <strong>sistema completo de resíduos</strong> tem um representante de cada classe: {0, 1, 2}, mas também {−1, 0, 1} ou {9, 4, 11}.</p>
+<p><strong>A tabela do vezes em Z₆:</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As classes e o Zₘ: ×, 0, 1, 2, 3, 4, 5" tabindex="0"><table>
+<thead><tr><th scope="col">×</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody>
+<tr><td><strong>2</strong></td><td>0</td><td>2</td><td>4</td><td>0</td><td>2</td><td>4</td></tr>
+<tr><td><strong>3</strong></td><td>0</td><td>3</td><td>0</td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td><strong>5</strong></td><td>0</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+</tbody></table></div>
+<p>Na linha do 2, 2 × 3 = 0, sem nenhum ser zero, e o 1 não aparece: o 2 <strong>não tem inverso</strong>. Na linha do 5, aparecem todos. Têm inverso os que são <strong>primos com m</strong>. Se m é primo, todos menos o 0.</p>
+<h3 id="os-criterios-em-uma-linha">Os critérios, em uma linha</h3>
+<p><code>10 ≡ 1 (mod 9)</code>. Então 10ⁿ ≡ 1, e cada algarismo vale ele mesmo: a <strong>soma</strong>. <code>10 ≡ -1 (mod 11)</code>: os sinais <strong>alternam</strong>. Para o 7, <code>10 ≡ 3 (mod 7)</code>: os pesos são 1, 3, 2, 6, 4, 5, e repetem. Existe critério. Só não é prático.</p>
+<h3 id="passo-a-passo-uma-conta-gigante">Passo a passo: uma conta gigante</h3>
+<ol>
+<li>Que módulo a pergunta pede? Último algarismo: 10. Dia da semana: 7.</li>
+<li>Troque a base pelo resto. Negativo pequeno também serve.</li>
+<li>Procure uma potência que dê 1 ou −1.</li>
+<li>Divida o expoente por ela.</li>
+<li>Reduza a cada multiplicação. Nunca deixe crescer.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Que dia da semana será daqui a 2¹⁰ dias? Sem calculadora.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas contas em destaque, <code>*</code> é vezes e <code>^</code> é elevado a. &quot;Módulo m&quot; quer dizer: só importa o resto por m.</p>
+<h3 id="exercicios-restos-de-contas-grandes">Restos de contas grandes</h3>
+<h4 id="exercicios-1-vezes-por-nove">1. Vezes, por nove</h4>
+<p><strong>Enunciado.</strong> Ache o resto de 1234 × 5678 por 9, sem multiplicar.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 1234 ≡ 1 e 5678 ≡ 8: <code>1234 * 5678 ≡ 8 (mod 9)</code>.</p>
+</div></details>
+<h4 id="exercicios-2-dois-elevado-a-cem">2. Dois elevado a cem</h4>
+<p><strong>Enunciado.</strong> Ache o resto de 2¹⁰⁰ por 7, sem calcular a potência.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <code>2^3 ≡ 1 (mod 7)</code>, e 100 = 33 × 3 + 1: <code>2^100 ≡ 2 (mod 7)</code>.</p>
+</div></details>
+<h4 id="exercicios-3-os-dois-ultimos">3. Os dois últimos</h4>
+<p><strong>Enunciado.</strong> Quais são os dois últimos algarismos de 7²²²? Use o módulo 100.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <code>7^4 ≡ 1 (mod 100)</code>, e 222 deixa 2: <code>7^222 ≡ 49 (mod 100)</code>.</p>
+</div></details>
+<h3 id="exercicios-classes">Classes</h3>
+<h4 id="exercicios-4-um-de-cada-classe">4. Um de cada classe</h4>
+<p><strong>Enunciado.</strong> O conjunto {5, 12, 7, 16, 9} é um sistema completo módulo 5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Restos 0, 2, 2, 1, 4: <strong>não</strong>. Falta o 3.</p>
+</div></details>
+<h4 id="exercicios-5-cinco-contas-para-todos">5. Cinco contas para todos</h4>
+<p><strong>Enunciado.</strong> Mostre que n⁵ − n é múltiplo de 5, para todo n.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Teste 0, 1, 2, −2 e −1: em todos, dá 0. Cinco contas provam <strong>todos</strong> os n.</p>
+</div></details>
+<h4 id="exercicios-6-o-quadrado-impossivel">6. O quadrado impossível</h4>
+<p><strong>Enunciado.</strong> A congruência x² ≡ 3 (mod 4) tem alguma solução inteira?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não: os quadrados são 0 ou 1. Então 4k + 3 nunca é quadrado.</p>
+</div></details>
+<h3 id="exercicios-inverter-e-cortar">Inverter e cortar</h3>
+<h4 id="exercicios-7-o-inverso-de-tres">7. O inverso de três</h4>
+<p><strong>Enunciado.</strong> Qual é o inverso de 3 em Z₇, e como conferir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> É o <strong>5</strong>, porque <code>3 * 5 ≡ 1 (mod 7)</code>.</p>
+</div></details>
+<h4 id="exercicios-8-cortar-com-cuidado">8. Cortar com cuidado</h4>
+<p><strong>Enunciado.</strong> De 6a ≡ 6b (mod 15), o que se pode concluir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O mdc de 6 e 15 é 3, então <strong>a ≡ b (mod 5)</strong>, e não módulo 15.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-a-conta-que-se-confere-sozinha">1. A conta que se confere sozinha</h3>
+<p>Em muitos países, uma conta de banco tem um código comprido, o IBAN, com dois algarismos de conferência. Para testar, mudam-se quatro casas de lugar, trocam-se letras por números, e se olha o resto por <strong>97</strong>. Tem de dar <strong>1</strong>.</p>
+<p>A conta percebe <strong>todo</strong> erro de um só caractere e quase toda troca de vizinhos. O número tem dezenas de algarismos, e não cabe numa variável comum. Não precisa: reduz-se o resto a cada pedaço, como neste capítulo.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/International_Bank_Account_Number" target="_blank" rel="noopener noreferrer">IBAN, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O último passo é explicação nossa.</p>
+<h3 id="usos-praticos-2-noventa-dias-de-garantia">2. Noventa dias de garantia</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja vendeu numa quarta e deu 90 dias de garantia. Cai em que dia da semana? 90 deixa resto 6 por 7. Seis dias depois de quarta, ou um antes: <strong>terça</strong>. A loja abre às terças, e ninguém precisou do calendário.</p>
+<h3 id="usos-praticos-3-o-contador-que-deu-a-volta">3. O contador que deu a volta</h3>
+<p><strong>Exemplo nosso.</strong> Um jogo guardava as moedas num espaço que ia até 65.535. Com 65.530, a pessoa ganhou 10 e ficou com 4. O contador anda em círculo, módulo 65.536. Trocaram o espaço por um maior e puseram um limite na tela.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução à Teoria dos Números do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/teoria-dos-numeros/troco-exato"><span>Anterior:</span> Troco exato</a>
+          <a class="passar__depois" href="/disciplinas/teoria-dos-numeros/potencias-que-voltam"><span>Próximo:</span> Potências que voltam</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

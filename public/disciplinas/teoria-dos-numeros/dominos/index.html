@@ -1,0 +1,247 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dominós | Teoria dos Números | learnTECH</title>
+    <meta name="description" content="Quatro contas e uma frase provam infinitos casos. As três formas da indução, e por que observar não basta." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/dominos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Dominós | Teoria dos Números | learnTECH" />
+    <meta property="og:description" content="Quatro contas e uma frase provam infinitos casos. As três formas da indução, e por que observar não basta." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/dominos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/teoria-dos-numeros">Teoria dos Números</a></li>
+            <li><span aria-current="page">Dominós</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Teoria dos Números: capítulo 1 de 10</p>
+        <h1>Dominós</h1>
+        <p class="faixa__resumo">Quatro contas e uma frase provam infinitos casos. As três formas da indução, e por que observar não basta.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/dominos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#observar-nao-e-provar">Observar não é provar</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-tres-formas-da-mesma-ideia">A ideia central: três formas da mesma ideia</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-os-selos">Exemplo completo: os selos</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-boa-ordenacao-em-acao-o-menor-culpado">A boa ordenação em ação: o menor culpado</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-prova-falsa">Uma prova falsa</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-inducao">Passo a passo: uma indução</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-passo">O passo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-somar-dobrando">1. Somar dobrando</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-potencia-ganha">2. A potência ganha</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-de-onde-se-comeca">De onde se começa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-fatorial-demora-a-passar">3. O fatorial demora a passar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-multiplo-de-tres">4. Múltiplo de três</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-apertos-de-mao">5. Apertos de mão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-outros-selos">6. Outros selos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-onde-vale">Onde vale</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-com-os-negativos">7. Com os negativos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-soma-de-potencias">8. Soma de potências</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-laco-que-se-prova">1. O laço que se prova</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-teste-que-parou-no-trinta">2. O teste que parou no trinta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-pagar-com-fichas">3. Pagar com fichas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Só há selos de 4 e de 5 reais. Dá para pagar qualquer valor inteiro a partir de 12? São infinitos valores, e ninguém vai testar todos. Mas dá para provar com quatro contas e uma frase.</p>
+<p><strong>Antes de começar:</strong> jeitos de provar e a indução mais simples, em <a href="/disciplinas/matematica-e-logica/por-que-e-sempre-assim">Por que é sempre assim?</a>.</p>
+<h3 id="observar-nao-e-provar">Observar não é provar</h3>
+<p><strong>Dedução</strong> vai do geral ao caso. <strong>Observar</strong> muitos casos e apostar no geral é outra coisa, e engana. A conta n² + n + 41 dá um número primo para n = 0, 1, 2… até 39. Quarenta acertos seguidos. Nas contas em destaque desta disciplina, <code>*</code> é vezes e <code>^</code> é elevado a. Em n = 40, <code>40^2 + 40 + 41</code> = <code>41 * 41</code>. Falhou.</p>
+<p>A <strong>indução matemática</strong> tem &quot;indução&quot; no nome, mas é dedução: prova todos.</p>
+<h3 id="a-ideia-central-tres-formas-da-mesma-ideia">A ideia central: três formas da mesma ideia</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: três formas da mesma ideia: Princípio, O que se prova" tabindex="0"><table>
+<thead><tr><th scope="col">Princípio</th><th scope="col">O que se prova</th></tr></thead>
+<tbody>
+<tr><td><strong>primeira forma</strong></td><td>vale no primeiro; e, se vale em k, vale em k + 1</td></tr>
+<tr><td><strong>segunda forma</strong></td><td>vale no primeiro; e, se vale em <strong>todos</strong> até k, vale em k + 1</td></tr>
+<tr><td><strong>boa ordenação</strong></td><td>todo conjunto não vazio de naturais tem um <strong>menor</strong> elemento</td></tr>
+</tbody></table></div>
+<p>A segunda serve quando o caso seguinte não depende só do vizinho.</p>
+<p><strong>As três são equivalentes:</strong> aceite uma, e as outras saem. Em círculo:</p>
+<ul>
+<li><strong>Da boa ordenação sai a segunda forma.</strong> Suponha que a afirmação falhe em algum lugar. O menor lugar em que falha não é o primeiro, já conferido. Em todos antes dele, vale. Então o passo diz que vale nele também. Contradição.</li>
+<li><strong>Da segunda sai a primeira.</strong> Quem prova o passo usando só o vizinho k também o prova quando pode usar todos até k.</li>
+<li><strong>Da primeira sai a boa ordenação.</strong> Seja A um conjunto de naturais <strong>sem</strong> menor elemento. Mostre, por indução, que nenhum número até n está em A. O 0 não está, ou seria o menor. Se nenhum até k está, k + 1 também não: seria o menor. Então A é vazio.</li>
+</ul>
+<h3 id="exemplo-completo-os-selos">Exemplo completo: os selos</h3>
+<p><strong>Primeiros casos.</strong> 12 = 4 + 4 + 4. 13 = 4 + 4 + 5. 14 = 4 + 5 + 5. 15 = 5 + 5 + 5.</p>
+<p><strong>O passo.</strong> Tome um valor n de 16 em diante, e suponha que todos de 12 até n − 1 dão certo. Então n − 4 dá certo, porque é pelo menos 12. Junte um selo de 4. Pronto: n dá certo.</p>
+<p>Foram precisos <strong>quatro</strong> primeiros casos, porque o passo volta quatro casas. Com um só, 13 ficaria sem apoio. E 11 não dá mesmo.</p>
+<p>A <a href="/laboratorio/dominos">demonstração</a> paga valores com selos de 4 e 5, derruba um palpite de quarenta acertos e acha o furo da prova dos cavalos.</p>
+<h3 id="a-boa-ordenacao-em-acao-o-menor-culpado">A boa ordenação em ação: o menor culpado</h3>
+<p>Suponha que a afirmação falhe em algum lugar. Então há um <strong>menor</strong> lugar em que falha. Mostre que isso é impossível, em geral achando um menor ainda.</p>
+<p><strong>A raiz de 2 não é fração.</strong> Se fosse a/b, então b·raiz(2) = a seria inteiro: o conjunto dos naturais b, a partir de 1, com essa propriedade não seria vazio. Tome o menor deles. Olhe c = b·raiz(2) − b. É inteiro, é maior que 0 e é <strong>menor</strong> que b, porque raiz(2) − 1 está entre 0 e 1. E c·raiz(2) = 2b − b·raiz(2), que é inteiro. Achamos um menor. Impossível.</p>
+<h3 id="uma-prova-falsa">Uma prova falsa</h3>
+<p>&quot;Todos os cavalos têm a mesma cor. Com um cavalo, é claro. Se vale para k, tome k + 1: tire um, e os k restantes têm a mesma cor; tire outro, idem. Logo, todos.&quot;</p>
+<p>O erro está em passar de <strong>1 para 2</strong>. Os dois grupos de um cavalo não têm nenhum em comum, e nada liga as cores. O passo tem de valer para <strong>todo</strong> k a partir do primeiro.</p>
+<h3 id="passo-a-passo-uma-inducao">Passo a passo: uma indução</h3>
+<ol>
+<li>Escreva a afirmação com n.</li>
+<li>Prove o primeiro caso. Qual é ele: 0, 1 ou 12?</li>
+<li>Suponha em k, ou em todos até k. Escreva o que isso dá.</li>
+<li>Escreva o que se quer em k + 1.</li>
+<li>Faça aparecer o caso anterior dentro do seguinte.</li>
+<li>Quantas casas o passo volta? Prove tantos primeiros casos.</li>
+<li>Teste o passo com o menor k.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha outro par de selos e ache o maior valor que não dá para pagar.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas contas em destaque, <code>*</code> é vezes e <code>^</code> é elevado a.</p>
+<h3 id="exercicios-o-passo">O passo</h3>
+<h4 id="exercicios-1-somar-dobrando">1. Somar dobrando</h4>
+<p><strong>Enunciado.</strong> Prove que 1 + 2 + 4 + … + 2ⁿ = 2ⁿ⁺¹ − 1, para todo natural n.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Em 0: 1 = 1. O passo: 2ᵏ⁺¹ − 1 + 2ᵏ⁺¹ = 2ᵏ⁺² − 1.</p>
+</div></details>
+<h4 id="exercicios-2-a-potencia-ganha">2. A potência ganha</h4>
+<p><strong>Enunciado.</strong> Prove que 2ⁿ &gt; n, para todo número natural n.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Em 0: 1 &gt; 0. O passo: 2ᵏ⁺¹ = 2ᵏ + 2ᵏ &gt; k + 1, porque 2ᵏ &gt; k e 2ᵏ ≥ 1.</p>
+</div></details>
+<h3 id="exercicios-de-onde-se-comeca">De onde se começa</h3>
+<h4 id="exercicios-3-o-fatorial-demora-a-passar">3. O fatorial demora a passar</h4>
+<p><strong>Enunciado.</strong> A partir de que n vale sempre n! &gt; 2ⁿ?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> De <strong>4</strong>: 24 &gt; 16. O passo multiplica um lado por k + 1 e o outro por 2.</p>
+</div></details>
+<h4 id="exercicios-4-multiplo-de-tres">4. Múltiplo de três</h4>
+<p><strong>Enunciado.</strong> Prove que n³ − n é sempre múltiplo de 3.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> (k + 1)³ − (k + 1) = (k³ − k) + 3(k² + k). Os dois pedaços são múltiplos de 3.</p>
+</div></details>
+<h4 id="exercicios-5-apertos-de-mao">5. Apertos de mão</h4>
+<p><strong>Enunciado.</strong> n pessoas, todas se cumprimentam uma vez. Quantos cumprimentos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> <strong>n(n − 1)/2</strong>. Quem chega depois das k cumprimenta k: k(k − 1)/2 + k = (k + 1)k/2.</p>
+</div></details>
+<h4 id="exercicios-6-outros-selos">6. Outros selos</h4>
+<p><strong>Enunciado.</strong> Com selos de 3 e 5, a partir de que valor tudo dá?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> De <strong>8</strong>: 8, 9 e 10 dão, e o passo volta 3. O 7 não dá.</p>
+</div></details>
+<h3 id="exercicios-onde-vale">Onde vale</h3>
+<h4 id="exercicios-7-com-os-negativos">7. Com os negativos</h4>
+<p><strong>Enunciado.</strong> Os números inteiros, com os negativos, têm a boa ordenação?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não: não há menor inteiro. As frações positivas também não têm.</p>
+</div></details>
+<h4 id="exercicios-8-soma-de-potencias">8. Soma de potências</h4>
+<p><strong>Enunciado.</strong> Prove que todo natural a partir de 1 é soma de potências de 2 diferentes.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Segunda forma: tire de n a maior potência que cabe. O resto é menor que ela, e já se sabe que é soma de potências menores. É a base 2, do <a href="/disciplinas/teoria-dos-numeros/o-mesmo-numero-outras-roupas">capítulo 3</a>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-laco-que-se-prova">1. O laço que se prova</h3>
+<p>Dafny é uma linguagem que confere o programa antes de ele rodar. Num laço, quem escreve diz o que é <strong>sempre verdade</strong>. A ferramenta então confere duas coisas: que a frase vale <strong>ao entrar</strong>, e que cada volta a <strong>conserva</strong>.</p>
+<p>É a indução deste capítulo, com o primeiro caso e o passo. Se uma das duas falha, o programa nem é aceito, e ninguém precisou testar volta por volta.</p>
+<p><strong>Fonte:</strong> <a href="https://dafny.org/latest/OnlineTutorial/guide" target="_blank" rel="noopener noreferrer">Dafny, guia de início<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A comparação com a indução é nossa.</p>
+<h3 id="usos-praticos-2-o-teste-que-parou-no-trinta">2. O teste que parou no trinta</h3>
+<p><strong>Exemplo nosso.</strong> Uma função de numerar notas funcionou nas 30 primeiras. A de número 100 saiu com um zero a menos. Todos tinham testado de 1 a 30, e a regra mudava quando o número ganhava uma casa. Passaram a testar as beiradas: 9, 10, 99 e 100.</p>
+<h3 id="usos-praticos-3-pagar-com-fichas">3. Pagar com fichas</h3>
+<p><strong>Exemplo nosso.</strong> Uma quermesse só tinha fichas de 3 e de 5 reais, e temia não conseguir cobrar alguns preços. Uma pessoa mostrou 8, 9 e 10. Dali em diante, basta juntar uma ficha de 3. Nenhum preço a partir de 8 precisou mudar.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução à Teoria dos Números do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/teoria-dos-numeros/o-que-sobra"><span>Próximo:</span> O que sobra</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
