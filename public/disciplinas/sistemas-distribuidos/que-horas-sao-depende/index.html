@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Que horas são? Depende | Sistemas Distribuídos | learnTECH</title>
+    <meta name="description" content="Cada computador tem um relógio diferente. Como saber o que veio antes sem olhar a hora." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/que-horas-sao-depende" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Que horas são? Depende | Sistemas Distribuídos | learnTECH" />
+    <meta property="og:description" content="Cada computador tem um relógio diferente. Como saber o que veio antes sem olhar a hora." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/que-horas-sao-depende" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a></li>
+            <li><span aria-current="page">Que horas são? Depende</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Distribuídos: capítulo 5 de 13</p>
+        <h1>Que horas são? Depende</h1>
+        <p class="faixa__resumo">Cada computador tem um relógio diferente. Como saber o que veio antes sem olhar a hora.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/que-horas-sao-depende">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-ordem-nao-precisa-de-hora">A ideia central: ordem não precisa de hora</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-ana-beto-e-caio">Exemplo completo: Ana, Beto e Caio</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-vetor-responde-o-resto">O vetor responde o resto</a></li>
+                  <li class="guia-sumario__n3"><a href="#acertar-o-relogio-de-verdade">Acertar o relógio de verdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#onde-esta-cada-um">Onde está cada um?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-ordem-no-seu-sistema">Passo a passo: ordem no seu sistema</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-numero">O número</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-sete-e-doze">1. Sete e doze</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-vinte-e-doze">2. Vinte e doze</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-cinco-e-nove">3. Cinco e nove</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-vetor">O vetor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-comparar-dois-vetores">4. Comparar dois vetores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-outros-dois-vetores">5. Outros dois vetores</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-hora-do-relogio">A hora do relógio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-ida-rapida-volta-lenta">6. Ida rápida, volta lenta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-menos-tres-segundos">7. Menos três segundos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-tamanho">O tamanho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-mil-participantes">8. Mil participantes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-segundo-a-mais-que-derrubou-consultas">1. O segundo a mais que derrubou consultas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-resposta-antes-da-pergunta">2. A resposta antes da pergunta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-uma-historia-em-quatro-arquivos">3. Uma história em quatro arquivos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O registro diz que a resposta chegou <strong>antes</strong> da pergunta. Ninguém adulterou nada: os dois computadores tinham relógios diferentes. Em sistemas distribuídos, &quot;depois&quot; não se decide olhando a hora.</p>
+<p><strong>Antes de começar:</strong> nada além de noções de rede.</p>
+<h3 id="a-ideia-central-ordem-nao-precisa-de-hora">A ideia central: ordem não precisa de hora</h3>
+<p>Relógios de verdade atrasam, adiantam e são acertados. Mas uma coisa é certa: ninguém recebe uma carta antes de ela ser enviada. Leslie Lamport construiu a ordem <a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf" target="_blank" rel="noopener noreferrer">em cima disso<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>A regra do <strong>relógio lógico</strong>:</p>
+<ol>
+<li>Cada um tem um número e soma 1 a cada acontecimento.</li>
+<li>A mensagem leva o número de quem enviou.</li>
+<li>Quem recebe fica com o <strong>maior</strong> dos dois e soma 1.</li>
+</ol>
+<h3 id="exemplo-completo-ana-beto-e-caio">Exemplo completo: Ana, Beto e Caio</h3>
+<p>Ana envia algo a Beto. Depois Beto envia a Caio.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: Ana, Beto e Caio: Acontecimento, O que é, Número, Vetor (Ana, Beto, Caio)" tabindex="0"><table>
+<thead><tr><th scope="col">Acontecimento</th><th scope="col">O que é</th><th scope="col">Número</th><th scope="col">Vetor (Ana, Beto, Caio)</th></tr></thead>
+<tbody>
+<tr><td>a1</td><td>Ana trabalha</td><td>1</td><td>1, 0, 0</td></tr>
+<tr><td>a2</td><td>Ana envia a Beto</td><td>2</td><td>2, 0, 0</td></tr>
+<tr><td>b1</td><td>Beto trabalha</td><td>1</td><td>0, 1, 0</td></tr>
+<tr><td>b2</td><td>Beto recebe</td><td>3</td><td>2, 2, 0</td></tr>
+<tr><td>b3</td><td>Beto envia a Caio</td><td>4</td><td>2, 3, 0</td></tr>
+<tr><td>c1</td><td>Caio trabalha</td><td>1</td><td>0, 0, 1</td></tr>
+<tr><td>c2</td><td>Caio recebe</td><td>5</td><td>2, 3, 2</td></tr>
+</tbody></table></div>
+<p>O b2 recebeu 2 e tinha 1: o maior é 2, mais 1 dá <strong>3</strong>.</p>
+<p><strong>O que o número garante:</strong> se um causou o outro, o número dele é menor. a2 (2) antes de b2 (3).</p>
+<p><strong>O que não garante:</strong> o contrário. c1 tem 1, e a2 tem 2. Mas Caio não sabia de nada de Ana. Ninguém influenciou ninguém.</p>
+<h3 id="o-vetor-responde-o-resto">O vetor responde o resto</h3>
+<p>No <strong>vetor</strong>, cada um guarda o que sabe de <strong>todos</strong>. Compare posição por posição:</p>
+<ul>
+<li>a1 <code>1, 0, 0</code> e c2 <code>2, 3, 2</code>: nenhum valor do primeiro é maior. a1 veio <strong>antes</strong>.</li>
+<li>c1 <code>0, 0, 1</code> e a2 <code>2, 0, 0</code>: um ganha numa posição, o outro, em outra. Aconteceram <strong>ao mesmo tempo</strong>: ninguém sabia do outro.</li>
+</ul>
+<p>&quot;Ao mesmo tempo&quot; é a resposta importante. Se os dois mudaram o mesmo cadastro, há <strong>conflito</strong>, e alguém precisa decidir. A hora do relógio escolheria um calada, e a outra mudança sumiria.</p>
+<p>A <a href="/laboratorio/que-horas-sao-depende">demonstração</a> marca os números de Ana, Beto e Caio, compara os vetores e acerta três relógios.</p>
+<h3 id="acertar-o-relogio-de-verdade">Acertar o relógio de verdade</h3>
+<p>Às vezes é preciso a hora mesmo. Pergunte a quem sabe, e desconte a viagem. Você perguntou, e a resposta levou 40 milésimos ao todo. Suponha metade para cada lado: a hora é a recebida <strong>mais 20</strong>, com erro de até <strong>20</strong>. O <a href="https://www.rfc-editor.org/rfc/rfc5905.html" target="_blank" rel="noopener noreferrer">NTP<span class="sr-only"> (abre em nova aba)</span></a> refina isso com várias perguntas.</p>
+<p>Se ninguém sabe a hora certa, combine uma. No método de <strong>Berkeley</strong>, três relógios marcam 10h00, 10h12 e 9h54. A média é 10h02. Cada um recebe a sua correção: <strong>+2</strong>, <strong>−10</strong> e <strong>+8</strong>. Para atrasar, não se volta o relógio: ele anda mais devagar até acertar.</p>
+<h3 id="onde-esta-cada-um">Onde está cada um?</h3>
+<p>A viagem da mensagem também diz a <strong>distância</strong>. Saber a distância até um marco põe você num círculo em volta dele. Com dois marcos, sobram dois pontos. Com três que não estejam em linha, um só.</p>
+<p>Os marcos ficam em (0, 0), (10, 0) e (0, 8), e as distâncias medidas são 5; 6,7082 e 6,4031. O nosso programa responde <strong>(4, 3)</strong>.</p>
+<p>No espaço, três marcos deixariam dois pontos, e um deles nem fica na Terra. Mesmo assim o GPS precisa de um <a href="https://en.wikipedia.org/wiki/Global_Positioning_System" target="_blank" rel="noopener noreferrer">quarto satélite<span class="sr-only"> (abre em nova aba)</span></a>. A distância sai do tempo, e o relógio do seu celular é ruim: um milionésimo de segundo errado são 300 metros. O quarto dá a conta que falta para acertar também o relógio.</p>
+<p>A mesma ideia serve à rede. Meça a demora até alguns marcos conhecidos e dê a cada computador uma <strong>posição</strong>. Aí se estima a demora entre dois que nunca conversaram, e se escolhe a cópia mais próxima. É uma estimativa: a rede tem atalhos que o mapa não mostra.</p>
+<h3 id="passo-a-passo-ordem-no-seu-sistema">Passo a passo: ordem no seu sistema</h3>
+<ol>
+<li>A ordem importa? Entre quais acontecimentos?</li>
+<li>Tudo passa por um banco? Use a numeração dele.</li>
+<li>Vários lugares mudam o mesmo dado? Guarde a versão que cada um tinha visto.</li>
+<li>Versões que não se conheciam: mostre o conflito ou junte com uma regra escrita.</li>
+<li>Horas: guarde em UTC e sincronize as máquinas.</li>
+<li>Para medir <strong>duração</strong>, use o relógio que só anda para a frente, e não a hora do dia.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Rode <code>git log --graph</code> num projeto com duas branches. Ache dois commits &quot;ao mesmo tempo&quot;.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nos de número, a regra é uma só: o maior dos dois, mais 1.</p>
+<h3 id="exercicios-o-numero">O número</h3>
+<h4 id="exercicios-1-sete-e-doze">1. Sete e doze</h4>
+<p><strong>Enunciado.</strong> Seu número é 7, e chega uma mensagem com 12. Qual é o novo número?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O maior é 12, mais 1: <strong>13</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-vinte-e-doze">2. Vinte e doze</h4>
+<p><strong>Enunciado.</strong> Seu número é 20, e chega uma mensagem com 12. Qual é o novo número?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O maior já é o seu, 20. Mais 1 dá <strong>21</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-cinco-e-nove">3. Cinco e nove</h4>
+<p><strong>Enunciado.</strong> Dois acontecimentos têm número 5 e 9. O de 5 causou o de 9?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não se sabe. Só se sabe que o de 9 não causou o de 5.</p>
+</div></details>
+<h3 id="exercicios-o-vetor">O vetor</h3>
+<h4 id="exercicios-4-comparar-dois-vetores">4. Comparar dois vetores</h4>
+<p><strong>Enunciado.</strong> Compare os vetores <code>2, 1, 0</code> e <code>2, 3, 0</code>. Qual veio antes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro veio antes: nenhum valor é maior, e um é menor.</p>
+</div></details>
+<h4 id="exercicios-5-outros-dois-vetores">5. Outros dois vetores</h4>
+<p><strong>Enunciado.</strong> Compare os vetores <code>3, 1, 0</code> e <code>2, 2, 0</code>. Qual veio antes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Ao mesmo tempo. Um ganha na primeira, o outro, na segunda.</p>
+</div></details>
+<h3 id="exercicios-a-hora-do-relogio">A hora do relógio</h3>
+<h4 id="exercicios-6-ida-rapida-volta-lenta">6. Ida rápida, volta lenta</h4>
+<p><strong>Enunciado.</strong> A ida leva 5 milésimos, e a volta, 35. Quanto se erra supondo metade?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Supõe-se 20 na volta, e foram 35: erro de <strong>15</strong>, dentro dos 20.</p>
+</div></details>
+<h4 id="exercicios-7-menos-tres-segundos">7. Menos três segundos</h4>
+<p><strong>Enunciado.</strong> Você mede uma tarefa pela hora do dia, e deu −3 segundos. Como?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O relógio foi acertado no meio. Use o relógio de duração, como <code>performance.now()</code>.</p>
+</div></details>
+<h3 id="exercicios-o-tamanho">O tamanho</h3>
+<h4 id="exercicios-8-mil-participantes">8. Mil participantes</h4>
+<p><strong>Enunciado.</strong> Com mil participantes, qual é o problema do vetor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ele tem mil números, e viaja em cada mensagem. Por isso se costuma guardar um por <strong>dado</strong> ou por servidor, e não por pessoa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-segundo-a-mais-que-derrubou-consultas">1. O segundo a mais que derrubou consultas</h3>
+<p>Na virada para 2017, o relógio do mundo ganhou um segundo. Num programa da Cloudflare, o tempo de resposta era a diferença entre duas leituras da hora. O relógio voltou um pouco, e a diferença saiu <strong>negativa</strong>.</p>
+<p>Esse número entrou num sorteio que só aceita positivos, e o programa parou com erro. No pior momento, cerca de <strong>0,2%</strong> das consultas de nomes foram afetadas. O conserto foi pequeno: conferir se a diferença é negativa. A lição é a do passo 6: para medir <strong>duração</strong>, use o relógio que só anda para a frente.</p>
+<p><strong>Fonte:</strong> <a href="https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/" target="_blank" rel="noopener noreferrer">Cloudflare, o segundo extra de 2017<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-a-resposta-antes-da-pergunta">2. A resposta antes da pergunta</h3>
+<p><strong>Exemplo nosso.</strong> No atendimento de uma loja, a resposta da vendedora aparecia acima da pergunta da cliente. O celular da cliente estava três minutos adiantado, e a lista era ordenada pela hora de cada aparelho. Agora quem dá a ordem é o servidor, com um número por conversa.</p>
+<h3 id="usos-praticos-3-uma-historia-em-quatro-arquivos">3. Uma história em quatro arquivos</h3>
+<p><strong>Exemplo nosso.</strong> Um pedido passa por quatro servidores, e cada um escreve o seu registro. Juntar pela hora embaralhava tudo. Passaram a criar um número na entrada e a levá-lo por todos. Hoje, uma busca por esse número conta a história.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Distribuídos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-distribuidos/quem-manda-quando-o-chefe-some"><span>Anterior:</span> Quem manda quando o chefe some</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-distribuidos/tres-copias-tres-opinioes"><span>Próximo:</span> Três cópias, três opiniões</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,287 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onde isso roda? | Modelagem de Sistemas em UML | learnTECH</title>
+    <meta name="description" content="Implantação: máquinas, arquivos, caminhos e o que cai junto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/onde-isso-roda" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Onde isso roda? | Modelagem de Sistemas em UML | learnTECH" />
+    <meta property="og:description" content="Implantação: máquinas, arquivos, caminhos e o que cai junto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/onde-isso-roda" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/modelagem-de-sistemas-em-uml">Modelagem de Sistemas em UML</a></li>
+            <li><span aria-current="page">Onde isso roda?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Modelagem de Sistemas em UML: capítulo 3 de 6</p>
+        <h1>Onde isso roda?</h1>
+        <p class="faixa__resumo">Implantação: máquinas, arquivos, caminhos e o que cai junto.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/onde-isso-roda">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-arquivo-dentro-de-maquina">A ideia central: arquivo dentro de máquina</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-que-cai-junto">Exemplo completo: o que cai junto</a></li>
+                  <li class="guia-sumario__n3"><a href="#ler-a-seguranca-no-desenho">Ler a segurança no desenho</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-tipo-ou-de-verdade">De tipo ou de verdade?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-o-desenho">Ler o desenho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-no-ou-artefato">1. Nó ou artefato?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-no-mesmo-cubo">2. No mesmo cubo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-atalho">3. O atalho</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fazer-a-conta">Fazer a conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-tres-em-fila">4. Três em fila</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-dois-servidores">5. Dois servidores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quem-dobrar-depois">6. Quem dobrar depois?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-preparar-o-sabado">Preparar o sábado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-mensagens-fora-do-ar">7. Mensagens fora do ar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-que-o-teste-nao-tinha">8. O que o teste não tinha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-copia-da-manha">9. A cópia da manhã</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-quantas-horas-cabem-em-99">1. Quantas horas cabem em 99%?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-teste-parecido-com-a-vida-real">2. O teste parecido com a vida real</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-desenho-que-caiu-junto">3. O desenho que caiu junto</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Sábado de feira, a internet da sede caiu. No balcão, vinte pessoas com sementes na mão, e a tela girando. O programa estava perfeito. Só que ele morava em outro lugar.</p>
+<p><strong>Antes de começar:</strong> os componentes, do <a href="/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir">capítulo 2</a>.</p>
+<h3 id="a-ideia-central-arquivo-dentro-de-maquina">A ideia central: arquivo dentro de máquina</h3>
+<p>O <strong>diagrama de implantação</strong> responde a uma pergunta: <a href="https://www.uml-diagrams.org/deployment-diagrams-overview.html" target="_blank" rel="noopener noreferrer">que arquivo vai para que lugar<span class="sr-only"> (abre em nova aba)</span></a>, e por onde eles conversam.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: arquivo dentro de máquina: Palavra, O que é, Na casa" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">O que é</th><th scope="col">Na casa</th></tr></thead>
+<tbody>
+<tr><td><strong>nó</strong></td><td>uma máquina, ou um programa que roda outros; desenha-se como um cubo</td><td>o servidor, o navegador</td></tr>
+<tr><td><strong>artefato</strong></td><td>o arquivo que se copia para lá</td><td><code><span class="guia-inteiro">casa-servidor.js</span></code>, <code>pagina.zip</code>, <code>casa.db</code></td></tr>
+<tr><td><strong>caminho</strong></td><td>a linha entre dois nós</td><td>HTTPS, na porta 443</td></tr>
+</tbody></table></div>
+<p>Um componente não vai direto para a máquina. Ele vira um <strong>artefato</strong>, e o artefato é que se instala. Dois componentes podem ir no mesmo arquivo.</p>
+<h3 id="exemplo-completo-o-que-cai-junto">Exemplo completo: o que cai junto</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o que cai junto: De, Para, Por onde" tabindex="0"><table>
+<thead><tr><th scope="col">De</th><th scope="col">Para</th><th scope="col">Por onde</th></tr></thead>
+<tbody>
+<tr><td>celular</td><td>servidor</td><td>HTTPS</td></tr>
+<tr><td>balcão</td><td>servidor</td><td>HTTPS</td></tr>
+<tr><td>servidor</td><td>banco</td><td>rede interna</td></tr>
+<tr><td>servidor</td><td>mensagens</td><td>HTTPS</td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/onde-isso-roda">demonstração</a> mostra o desenho e derruba uma parte por vez.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o que cai junto: Nó, Artefato, De quem é" tabindex="0"><table>
+<thead><tr><th scope="col">Nó</th><th scope="col">Artefato</th><th scope="col">De quem é</th></tr></thead>
+<tbody>
+<tr><td>celular</td><td>a página, no navegador</td><td>do sócio</td></tr>
+<tr><td>balcão</td><td>a mesma página</td><td>da horta</td></tr>
+<tr><td>servidor</td><td><code><span class="guia-inteiro">casa-servidor.js</span></code></td><td>alugado</td></tr>
+<tr><td>banco</td><td><code>casa.db</code></td><td>alugado</td></tr>
+<tr><td>mensagens</td><td>(nenhum nosso)</td><td>de outra empresa</td></tr>
+</tbody></table></div>
+<p><strong>1. Diga o que cada tarefa atravessa.</strong> Emprestar no balcão: balcão, servidor e banco. Avisar: servidor, banco e mensagens.</p>
+<p><strong>2. Derrube um de cada vez.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o que cai junto: Caiu, ver o catálogo pelo celular, emprestar no balcão, avisar da devolução" tabindex="0"><table>
+<thead><tr><th scope="col">Caiu</th><th scope="col">ver o catálogo pelo celular</th><th scope="col">emprestar no balcão</th><th scope="col">avisar da devolução</th></tr></thead>
+<tbody>
+<tr><td>celular</td><td>não</td><td>sim</td><td>sim</td></tr>
+<tr><td>balcão</td><td>sim</td><td>não</td><td>sim</td></tr>
+<tr><td>servidor</td><td>não</td><td>não</td><td>não</td></tr>
+<tr><td>banco</td><td>não</td><td>não</td><td>não</td></tr>
+<tr><td>mensagens</td><td>sim</td><td>sim</td><td>não</td></tr>
+</tbody></table></div>
+<p>O servidor e o banco derrubam tudo. E falta uma linha: &quot;a internet da sede&quot; não é nó, é <strong>caminho</strong>. Sem ele, o balcão fica como se o servidor tivesse caído.</p>
+<p><strong>3. A decisão.</strong> O que não pode parar no sábado? Emprestar. Então o balcão ganha dois artefatos novos: o programa que empresta e a <code>copia-do-dia.db</code>, com o catálogo, os sócios e os empréstimos abertos da manhã. Sem internet, ele empresta pela cópia, anota e manda depois. O catálogo do celular pode esperar.</p>
+<p><strong>4. O preço.</strong> Durante a queda, o balcão não vê o que foi emprestado fora dele. Se só o balcão empresta, tudo bem. Se houver dois balcões, o mesmo pacote pode sair duas vezes. Essa escolha é de <a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a>, e quem decide é a horta. As tabelas foram conferidas por um programa.</p>
+<h3 id="ler-a-seguranca-no-desenho">Ler a segurança no desenho</h3>
+<p>O desenho mostra também quem <strong>não</strong> fala com quem. Não há linha entre o celular e o banco. Se alguém puser uma, a senha do banco terá de ir para o celular de cada sócio. A linha que falta é uma regra. Escreva-a ao lado.</p>
+<h3 id="de-tipo-ou-de-verdade">De tipo ou de verdade?</h3>
+<ul>
+<li><strong>De tipo:</strong> &quot;um servidor, um banco&quot;. Serve para conversar.</li>
+<li><strong>De verdade:</strong> &quot;servidor <code>horta-1</code>, versão 3.2, 2 GB&quot;. Serve para o dia em que algo cai.</li>
+</ul>
+<p>Faça um para cada ambiente: teste e uso. A maior surpresa costuma estar na diferença entre os dois. E nunca ponha senha no desenho.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Liste as máquinas, inclusive as dos outros.</li>
+<li>Ponha em cada uma o arquivo que vai para lá.</li>
+<li>Ligue as que conversam. Escreva como: protocolo e porta.</li>
+<li>Escolha as três tarefas mais importantes e siga o caminho.</li>
+<li>Derrube um nó e um caminho de cada vez.</li>
+<li>Para o que não pode parar, decida: cópia, espera ou papel.</li>
+<li>Guarde o desenho <strong>fora</strong> da máquina que pode cair.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Desenhe as máquinas de um sistema que você usa. Derrube uma. O que ainda funciona?</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O sistema tem cinco nós: celular, balcão, servidor, banco e um serviço de mensagens de outra empresa. O balcão fica na sede da horta.</p>
+<h3 id="exercicios-ler-o-desenho">Ler o desenho</h3>
+<h4 id="exercicios-1-no-ou-artefato">1. Nó ou artefato?</h4>
+<p><strong>Enunciado.</strong> Diga se é nó ou artefato: o navegador, o arquivo <code>pagina.zip</code> e o tablet do balcão.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Nó é onde algo roda. Artefato é o arquivo que se copia para lá.</p>
+<p><strong>Resposta:</strong> <strong>o navegador é nó, <code>pagina.zip</code> é artefato, e o tablet é nó</strong>. O navegador conta como nó porque roda a página.</p>
+</div></details>
+<h4 id="exercicios-2-no-mesmo-cubo">2. No mesmo cubo</h4>
+<p><strong>Enunciado.</strong> O banco e o servidor estão na mesma máquina alugada. Isso é um erro? O que muda no plano para o dia da queda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> É mais barato e tem um caminho a menos. Mas uma queda leva os dois.</p>
+<p><strong>Resposta:</strong> <strong>não é erro, mas os dois caem juntos</strong>. A cópia de segurança precisa ficar em outra máquina.</p>
+</div></details>
+<h4 id="exercicios-3-o-atalho">3. O atalho</h4>
+<p><strong>Enunciado.</strong> Para “ficar mais rápido”, alguém ligou o celular do sócio direto ao banco. O limite de 3 pacotes é conferido no servidor. O que se perde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O pedido deixa de passar por quem confere. E a senha do banco vai parar em cada celular.</p>
+<p><strong>Resposta:</strong> <strong>perdem-se as regras, e a senha do banco fica exposta</strong>. A linha que não existe no desenho também é uma decisão.</p>
+</div></details>
+<h3 id="exercicios-fazer-a-conta">Fazer a conta</h3>
+<h4 id="exercicios-4-tres-em-fila">4. Três em fila</h4>
+<p><strong>Enunciado.</strong> Uma tarefa passa por três nós. Cada um funciona 99% do tempo, e um falha sem relação com o outro. Quanto do tempo a tarefa funciona? E quantas horas para em 30 dias?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 0,99 × 0,99 × 0,99 ≈ 0,970. Trinta dias têm 720 horas, e 3% disso é pouco mais de 21.</p>
+<p><strong>Resposta:</strong> <strong>cerca de 97% do tempo; para umas 21 horas em 30 dias</strong>. Um nó sozinho pararia 7,2 horas.</p>
+</div></details>
+<h4 id="exercicios-5-dois-servidores">5. Dois servidores</h4>
+<p><strong>Enunciado.</strong> Agora há dois servidores iguais, e basta um funcionar. Cada um funciona 99% do tempo, e um falha sem relação com o outro. O balcão e o banco continuam sozinhos, com 99% cada. Quanto a tarefa funciona?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O par só para se os dois pararem: 1 − 0,01 × 0,01 = 0,9999. A tarefa: 0,99 × 0,9999 × 0,99 ≈ 0,980.</p>
+<p><strong>Resposta:</strong> <strong>o par funciona 99,99% do tempo, e a tarefa, cerca de 98%</strong>. O banco e o balcão seguram o resultado.</p>
+</div></details>
+<h4 id="exercicios-6-quem-dobrar-depois">6. Quem dobrar depois?</h4>
+<p><strong>Enunciado.</strong> Já há dois servidores, que juntos funcionam 99,99% do tempo. O banco e o balcão têm 99% cada. A horta pode dobrar mais uma parte. Com dois bancos, a tarefa fica perto de quanto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Troque o 0,99 do banco por 0,9999: 0,99 × 0,9999 × 0,9999 ≈ 0,990.</p>
+<p><strong>Resposta:</strong> <strong>perto de 99%: agora quem limita é o balcão</strong>. Dois bancos também pedem cuidado: um precisa saber o que o outro gravou.</p>
+</div></details>
+<h3 id="exercicios-preparar-o-sabado">Preparar o sábado</h3>
+<h4 id="exercicios-7-mensagens-fora-do-ar">7. Mensagens fora do ar</h4>
+<p><strong>Enunciado.</strong> No sábado, o serviço de mensagens da outra empresa caiu. O empréstimo no balcão deve parar por causa disso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Emprestar passa por balcão, servidor e banco. O aviso não está nesse caminho.</p>
+<p><strong>Resposta:</strong> <strong>não: o aviso pode esperar numa fila</strong>. Se o empréstimo parar, o programa está esperando uma resposta de que não precisa.</p>
+</div></details>
+<h4 id="exercicios-8-o-que-o-teste-nao-tinha">8. O que o teste não tinha</h4>
+<p><strong>Enunciado.</strong> O desenho do ambiente de teste não tem o nó “mensagens”. O que pode dar errado no dia da entrega, e como evitar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A primeira mensagem de verdade seria também o primeiro teste dela.</p>
+<p><strong>Resposta:</strong> <strong>o envio nunca foi testado: ponha uma peça falsa no teste</strong>. E faça um envio real, para um número seu, antes do dia.</p>
+</div></details>
+<h4 id="exercicios-9-a-copia-da-manha">9. A cópia da manhã</h4>
+<p><strong>Enunciado.</strong> A cópia do balcão da sede é das 8h. Às 10h, numa feira do outro lado da cidade, outra atendente inscreve um sócio. A internet da sede cai às 11h, e ele chega às 11h20. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A cópia não tem quem se inscreveu depois dela.</p>
+<p><strong>Resposta:</strong> <strong>o balcão não o conhece: anote no papel e lance depois</strong>. O importante é a equipe combinar isso antes do sábado.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-quantas-horas-cabem-em-99">1. Quantas horas cabem em 99%?</h3>
+<p>O livro de operação do Google traz uma tabela pronta. Funcionar 99% do tempo permite 7,2 horas de parada por mês. Com 99,9%, são 43,2 minutos.</p>
+<p><strong>O que fazer:</strong> quando alguém prometer uma porcentagem, traduza em horas por mês. Depois, multiplique as partes por onde a tarefa passa: três de 99% em fila dão cerca de 97%.</p>
+<p><strong>Fonte:</strong> <a href="https://sre.google/sre-book/availability-table/" target="_blank" rel="noopener noreferrer">Google SRE, tabela de disponibilidade (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-teste-parecido-com-a-vida-real">2. O teste parecido com a vida real</h3>
+<p>O texto dos Doze Fatores pede que o ambiente de quem programa e o de quem usa sejam o mais parecidos possível. Um serviço diferente em cada lado faz o código passar no teste e falhar no uso.</p>
+<p><strong>O que fazer:</strong> desenhe os dois ambientes, um ao lado do outro. Marque cada diferença: versão do banco, serviço que falta, máquina menor. Comece por igualar o banco.</p>
+<p><strong>Fonte:</strong> <a href="https://12factor.net/pt_br/dev-prod-parity" target="_blank" rel="noopener noreferrer">Doze Fatores, paridade entre ambientes<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-desenho-que-caiu-junto">3. O desenho que caiu junto</h3>
+<p><strong>Exemplo nosso, inventado:</strong> o servidor parou, e o desenho com os nomes das máquinas estava numa página dentro dele. A equipe levou quarenta minutos só para lembrar a quem ligar.</p>
+<p><strong>O que fazer:</strong> guarde uma cópia do desenho e dos telefones fora do sistema, em papel ou em outro serviço. Não escreva senhas nela.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir"><span>Anterior:</span> Trocar sem abrir</a>
+          <a class="passar__depois" href="/disciplinas/modelagem-de-sistemas-em-uml/do-pedido-ao-modelo"><span>Próximo:</span> Do pedido ao modelo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

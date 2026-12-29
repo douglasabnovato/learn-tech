@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo X é um Y? | Paradigmas em Python | learnTECH</title>
+    <meta name="description" content="Herança, polimorfismo, classe abstrata e quando não herdar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/todo-x-e-um-y" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Todo X é um Y? | Paradigmas em Python | learnTECH" />
+    <meta property="og:description" content="Herança, polimorfismo, classe abstrata e quando não herdar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/todo-x-e-um-y" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/paradigmas-em-python">Paradigmas em Python</a></li>
+            <li><span aria-current="page">Todo X é um Y?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Paradigmas em Python: capítulo 6 de 8</p>
+        <h1>Todo X é um Y?</h1>
+        <p class="faixa__resumo">Herança, polimorfismo, classe abstrata e quando não herdar.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/todo-x-e-um-y">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quem-usa-nao-precisa-saber-qual-e">A ideia central: quem usa não precisa saber qual é</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-os-ingressos-do-cineclube">Exemplo completo: os ingressos do cineclube</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-combinado">O combinado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-classe-incompleta">1. Classe incompleta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-nome-que-sumiu">2. O nome que sumiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-radio-e-lampada">3. Rádio e lâmpada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quando-nao-e-um-caso">Quando não é um caso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-quadrado">4. O quadrado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-pinguim">5. O pinguim</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-carrinho-que-herda-de-lista">6. O carrinho que herda de lista</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-responde">Quem responde</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-perguntar-o-tipo">7. Perguntar o tipo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-fila-do-super">8. A fila do super</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-cortesia">9. A cortesia</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-heranca-que-muda-o-banco">1. A herança que muda o banco</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-escreva-dois-metodos-e-ganhe-o-resto">2. Escreva dois métodos e ganhe o resto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-aviso-que-vai-por-tres-caminhos">3. O aviso que vai por três caminhos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Herdar é dizer &quot;isto <strong>é um</strong> daquilo&quot;. Quando a frase não é verdadeira em todos os casos, a herança vira problema.</p>
+<h3 id="a-ideia-central-quem-usa-nao-precisa-saber-qual-e">A ideia central: quem usa não precisa saber qual é</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quem usa não precisa saber qual é: Palavra, O que quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">O que quer dizer</th></tr></thead>
+<tbody>
+<tr><td>herança</td><td>a classe filha recebe o que a mãe tem</td></tr>
+<tr><td>sobrescrever</td><td>a filha refaz um método do seu jeito</td></tr>
+<tr><td><code>super()</code></td><td>chama a versão do próximo da fila: com uma mãe só, é a da mãe</td></tr>
+<tr><td>polimorfismo</td><td>a mesma chamada, um comportamento por classe</td></tr>
+<tr><td>classe abstrata</td><td>um molde incompleto, que obriga as filhas a completar</td></tr>
+</tbody></table></div>
+<p>O ganho não é escrever menos. É acrescentar um caso novo <strong>sem mexer</strong> em quem usa.</p>
+<h3 id="exemplo-completo-os-ingressos-do-cineclube">Exemplo completo: os ingressos do cineclube</h3>
+<p>O preço inteiro é 2.000 centavos. A meia paga metade. O grupo paga por pessoa, com 10% de desconto a partir de dez.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>from abc import ABC, abstractmethod
+
+class Ingresso(ABC):
+    INTEIRO = 2000
+
+    @abstractmethod
+    def preco(self):
+        ...
+
+    def etiqueta(self):
+        return f'{type(self).__name__}: {self.preco()}'
+
+class Inteira(Ingresso):
+    def preco(self):
+        return self.INTEIRO
+
+class Meia(Ingresso):
+    def preco(self):
+        return self.INTEIRO // 2
+
+class Grupo(Ingresso):
+    def __init__(self, pessoas):
+        self.pessoas = pessoas
+
+    def preco(self):
+        total = self.INTEIRO * self.pessoas
+        return total * 90 // 100 if self.pessoas &gt;= 10 else total
+
+def fechar_caixa(ingressos):
+    return sum(i.preco() for i in ingressos)
+
+vendidos = [Inteira(), Meia(), Grupo(10)]
+print([i.etiqueta() for i in vendidos])
+print(fechar_caixa(vendidos))</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>['Inteira: 2000', 'Meia: 1000', 'Grupo: 18000']
+21000</samp></pre>
+<p><code>fechar_caixa</code> não pergunta o tipo de ninguém. Amanhã surge a cortesia: uma classe nova, com <code>preco</code> devolvendo 0, e nada mais muda. Compare com uma corrente de <code>if tipo == 'meia'</code> espalhada por cinco funções.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Diga em voz alta: &quot;todo X é um Y, em todos os casos&quot;. Hesitou? Use composição.</li>
+<li>Escreva primeiro quem <strong>usa</strong>: que métodos ele chama?</li>
+<li>Só esses métodos vão para a classe mãe.</li>
+<li>Na filha, ao refazer o <code>__init__</code>, chame <code>super().__init__(...)</code>.</li>
+<li>Teste cada filha com o mesmo teste da mãe. Se uma precisa de exceção, ela não é uma filha.</li>
+<li>Mais de dois níveis de herança: pare e reveja.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Peguei uma herança minha e testei a frase &quot;todo X é um Y, em todos os casos&quot;.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Diga em voz alta: “todo X é um Y, em todos os casos”. Se hesitou, não herde.</p>
+<h3 id="exercicios-o-combinado">O combinado</h3>
+<h4 id="exercicios-1-classe-incompleta">1. Classe incompleta</h4>
+<p><strong>Enunciado.</strong> <code>Forma</code> é abstrata e exige o método <code>area</code>. <code>Circulo</code> herda de <code>Forma</code>, mas não escreveu <code>area</code>. Quando o erro aparece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A classe abstrata é um molde incompleto. O Python confere se falta alguma parte antes de criar o objeto.</p>
+<p><strong>Resposta:</strong> <strong>ao criar o objeto, com <code>Circulo()</code></strong>: sai um <code>TypeError</code>, e não uma surpresa mais tarde.</p>
+</div></details>
+<h4 id="exercicios-2-o-nome-que-sumiu">2. O nome que sumiu</h4>
+<p><strong>Enunciado.</strong> Por que a última linha dá erro?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class Pessoa:
+    def __init__(self, nome):
+        self.nome = nome
+
+class Monitora(Pessoa):
+    def __init__(self, nome, turma):
+        self.turma = turma
+
+print(Monitora('Ana', 'B').nome)</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A filha refez o <code>__init__</code>, e o da mãe, que guardava o nome, não rodou.</p>
+<p><strong>Resposta:</strong> <strong>falta chamar <code>super().__init__(nome)</code></strong> na filha. Sem isso, sai um <code>AttributeError</code>.</p>
+</div></details>
+<h4 id="exercicios-3-radio-e-lampada">3. Rádio e lâmpada</h4>
+<p><strong>Enunciado.</strong> <code>Radio</code> e <code>Lampada</code> têm o método <code>ligar</code>, mas nenhuma mãe em comum. Dá para ligar as duas no mesmo laço?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O Python só procura o método no objeto, na hora da chamada.</p>
+<p><strong>Resposta:</strong> <strong>dá: basta que o método exista nas duas</strong>. A classe abstrata serve para dizer o combinado e avisar cedo quem não cumpre.</p>
+</div></details>
+<h3 id="exercicios-quando-nao-e-um-caso">Quando não é um caso</h3>
+<h4 id="exercicios-4-o-quadrado">4. O quadrado</h4>
+<p><strong>Enunciado.</strong> Uma função dobra a largura de uma forma e espera que a área dobre. Com um quadrado de lado 3 que herda de retângulo, a área fica quantas vezes maior?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Para continuar quadrado, ele muda também a altura. A área vai de 9 para 36.</p>
+<p><strong>Resposta:</strong> <strong>quatro vezes, e não duas</strong>. Use classes separadas, cada uma com a sua <code>area</code>.</p>
+</div></details>
+<h4 id="exercicios-5-o-pinguim">5. O pinguim</h4>
+<p><strong>Enunciado.</strong> A classe <code>Ave</code> tem o método <code>voar</code>. <code>Pinguim</code> herda e levanta “não suportado”. Isso é sinal de quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Quem usa uma ave espera poder chamar <code>voar</code>. O pinguim quebra a espera.</p>
+<p><strong>Resposta:</strong> <strong>de que ele não é um caso dessa mãe</strong>. Separe a capacidade de voar da ideia de ave.</p>
+</div></details>
+<h4 id="exercicios-6-o-carrinho-que-herda-de-lista">6. O carrinho que herda de lista</h4>
+<p><strong>Enunciado.</strong> Uma loja fez <code>Carrinho</code> herdar de <code>list</code> só para ganhar o <code>append</code>. O que vem junto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Vêm todos os métodos da lista. Ninguém confere o preço, e o carrinho pode ser virado de trás para a frente.</p>
+<p><strong>Resposta:</strong> <strong>um <code>append</code> sem a regra do preço, e métodos sem sentido, como <code>reverse</code></strong>. Guarde uma lista dentro do carrinho.</p>
+</div></details>
+<h3 id="exercicios-quem-responde">Quem responde</h3>
+<h4 id="exercicios-7-perguntar-o-tipo">7. Perguntar o tipo</h4>
+<p><strong>Enunciado.</strong> Para saber se um ingresso é uma meia, <code>isinstance(x, Meia)</code> ou <code>type(x) == Meia</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O <code>isinstance</code> aceita também as filhas de <code>Meia</code>. O <code>type</code> só aceita a classe exata.</p>
+<p><strong>Resposta:</strong> <strong><code>isinstance</code>, se precisar mesmo perguntar</strong>. Se a resposta decide o que fazer, talvez falte um método em cada classe.</p>
+</div></details>
+<h4 id="exercicios-8-a-fila-do-super">8. A fila do super</h4>
+<p><strong>Enunciado.</strong> <code>D</code> herda de <code>B</code> e <code>C</code>, e as duas herdam de <code>A</code>. Em <code>A</code>, o método <code>ola</code> responde <code>'A'</code>. Em <code>B</code> e em <code>C</code>, ele põe a sua letra na frente da resposta do <code>super()</code>, como em <code>return 'B' + super().ola()</code>. <code>D</code> não tem o método. O que sai em <code>D().ola()</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A fila é D, B, C, A. Em <code>B</code>, o <code>super()</code> chama <code>C</code>, o próximo da fila, e não <code>A</code>.</p>
+<p><strong>Resposta:</strong> <strong><code>BCA</code>: o <code>super()</code> quer dizer “o próximo da fila”</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-a-cortesia">9. A cortesia</h4>
+<p><strong>Enunciado.</strong> O cineclube criou o ingresso de cortesia, que custa 0. Quantas funções que já existem precisam mudar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> <code>fechar_caixa</code> só pede o preço a cada ingresso, sem perguntar o tipo.</p>
+<p><strong>Resposta:</strong> <strong>nenhuma: basta a classe nova, com <code>preco</code> devolvendo 0</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-heranca-que-muda-o-banco">1. A herança que muda o banco</h3>
+<p>No Django, há mais de um jeito de herdar. Com a classe mãe abstrata, só as filhas viram tabela, com os campos da mãe dentro. Com a herança de várias tabelas, cada classe tem a sua.</p>
+<p><strong>O que fazer:</strong> antes de herdar um modelo, responda: a mãe existe sozinha no cadastro? Se não existe, faça-a abstrata.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.djangoproject.com/en/stable/topics/db/models/#model-inheritance" target="_blank" rel="noopener noreferrer">Django, herança entre modelos (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-escreva-dois-metodos-e-ganhe-o-resto">2. Escreva dois métodos e ganhe o resto</h3>
+<p>O Python traz classes abstratas prontas para coleções. Quem herda de <code>Sequence</code> precisa escrever só dois métodos: pegar um item e dizer o tamanho. A busca, a repetição e a ordem inversa vêm da mãe.</p>
+<p><strong>O que fazer:</strong> se a sua classe se comporta como uma lista que não muda, herde de <code>collections.abc.Sequence</code>. Se esquecer um dos dois métodos, o erro aparece ao criar o objeto.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/collections.abc.html" target="_blank" rel="noopener noreferrer">Python, classes abstratas para coleções (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-aviso-que-vai-por-tres-caminhos">3. O aviso que vai por três caminhos</h3>
+<p>Um posto de saúde avisa a consulta por mensagem, por e-mail ou por ligação. O programa tem um <code>if</code> para cada caminho em cinco lugares diferentes, e alguém quer acrescentar o quarto.</p>
+<p><strong>O que fazer:</strong> crie uma classe por caminho, todas com o método <code>enviar</code>. Quem avisa chama <code>enviar</code>, sem perguntar qual é.</p>
+<p><strong>Exemplo nosso, inventado:</strong> o posto e os avisos.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Paradigmas de Linguagens de Programação em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/paradigmas-em-python/a-regra-na-porta"><span>Anterior:</span> A regra na porta</a>
+          <a class="passar__depois" href="/disciplinas/paradigmas-em-python/a-conta-longe-do-mundo"><span>Próximo:</span> A conta longe do mundo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

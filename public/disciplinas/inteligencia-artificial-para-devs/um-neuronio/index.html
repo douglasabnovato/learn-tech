@@ -1,0 +1,303 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um neurônio | Inteligência Artificial para Devs | learnTECH</title>
+    <meta name="description" content="Pesos, viés e ativação: a máquina que se ajusta quando erra." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/um-neuronio" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um neurônio | Inteligência Artificial para Devs | learnTECH" />
+    <meta property="og:description" content="Pesos, viés e ativação: a máquina que se ajusta quando erra." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/um-neuronio" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/inteligencia-artificial-para-devs">Inteligência Artificial para Devs</a></li>
+            <li><span aria-current="page">Um neurônio</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Inteligência Artificial para Devs: capítulo 6 de 10</p>
+        <h1>Um neurônio</h1>
+        <p class="faixa__resumo">Pesos, viés e ativação: a máquina que se ajusta quando erra.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/um-neuronio">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-somar-com-pesos-e-comparar">A ideia central: somar com pesos e comparar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-seco-e-limpo">Exemplo completo: seco e limpo</a></li>
+                  <li class="guia-sumario__n3"><a href="#ate-onde-um-neuronio-vai">Até onde um neurônio vai</a></li>
+                  <li class="guia-sumario__n3"><a href="#outras-ativacoes">Outras ativações</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-engano-que-se-repete">Um engano que se repete</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-neuronio-da-conta">Passo a passo: um neurônio dá conta?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-leia-os-pesos">Leia os pesos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-que-regra-e-essa">1. Que regra é essa?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-agora-com-vies">2. Agora com viés</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-contrario">3. O contrário</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-o-numero-quer-dizer">O que o número quer dizer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-peso-zero-e-peso-negativo">4. Peso zero e peso negativo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-noventa-e-oito-por-cento">5. Noventa e oito por cento?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-comecar-do-zero">6. Começar do zero</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-limite-de-uma-reta">O limite de uma reta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantos-ele-acerta">7. Quantos ele acerta?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-entrada-a-mais">8. Uma entrada a mais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-a-chuva">9. A chuva</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-uma-palavra-quase-basta">1. Uma palavra quase basta</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-mexer-numa-rede-sem-instalar-nada">2. Mexer numa rede sem instalar nada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-nota-de-prioridade">3. A nota de prioridade</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O comprador só leva o fardo se ele estiver seco <strong>e</strong> limpo. Fácil de escrever em regra. Mas Téo quer ver uma máquina chegar lá só com exemplos. Ela tem três números para mexer e uma instrução: errou, mexa um pouco.</p>
+<p><strong>Para quem é.</strong> Quem já ouviu &quot;rede neural&quot; e quer abrir a tampa. <strong>Para ir mais fundo:</strong> as tabelas de &quot;e&quot;, &quot;ou&quot; e &quot;ou exclusivo&quot;, feitas com peças, em <a href="/disciplinas/arquitetura-de-computadores/sim-nao-e-ou">Sim, não, e, ou</a>.</p>
+<h3 id="a-ideia-central-somar-com-pesos-e-comparar">A ideia central: somar com pesos e comparar</h3>
+<p>Um <strong>neurônio artificial</strong> faz três coisas:</p>
+<ol>
+<li>multiplica cada entrada por um <strong>peso</strong>, que diz o quanto ela importa e para que lado;</li>
+<li>soma tudo com um número fixo, o <strong>viés</strong>, que diz o quanto ele já é inclinado a responder sim;</li>
+<li>passa a soma por uma <strong>função de ativação</strong>, que decide o que sai.</li>
+</ol>
+<p>No <strong>perceptron</strong>, a ativação é um degrau: soma maior do que zero, sai 1; senão, 0. <strong>Aprender</strong> é achar os pesos e o viés.</p>
+<h3 id="exemplo-completo-seco-e-limpo">Exemplo completo: seco e limpo</h3>
+<p>A regra de ajuste é curta. Se devia sair 1 e saiu 0, some a entrada aos pesos. Se foi o contrário, tire. Se acertou, não mexa.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function treinar(exemplos, maximo) {
+  let pesos = [0, 0], vies = 0;
+  const erros = [];
+  for (let volta = 0; volta &lt; maximo; volta++) {
+    let errou = 0;
+    for (const [entrada, certo] of exemplos) {
+      const saiu = pesos[0] * entrada[0] + pesos[1] * entrada[1] + vies &gt; 0 ? 1 : 0;
+      const ajuste = certo - saiu;
+      pesos = pesos.map((p, i) =&gt; p + ajuste * entrada[i]);
+      vies += ajuste;
+      errou += Math.abs(ajuste);
+    }
+    erros.push(errou);
+    if (errou === 0) break;
+  }
+  return `pesos ${pesos.join(' e ')}, viés ${vies}, erros por volta: ${erros.join(' ')}`;
+}
+const e = [[[0, 0], 0], [[0, 1], 0], [[1, 0], 0], [[1, 1], 1]];
+console.log(treinar(e, 20));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>pesos 2 e 1, viés -2, erros por volta: 1 3 3 2 1 0</samp></pre>
+<p>Confira à mão. Seco e limpo: 2 + 1 − 2 = 1, maior do que zero, sai <strong>1</strong>. Só seco: 2 − 2 = 0, não é maior, sai <strong>0</strong>. Só limpo: 1 − 2 = −1, sai <strong>0</strong>. Nenhum: −2, sai <strong>0</strong>. Ninguém escreveu a regra.</p>
+<p>Repare que os erros <strong>subiram</strong> antes de cair. É normal: consertar um exemplo pode estragar outro.</p>
+<h3 id="ate-onde-um-neuronio-vai">Até onde um neurônio vai</h3>
+<p>Agora outra regra. Dois sensores vigiam a esteira, e o alarme deve tocar quando <strong>só um</strong> deles acende, sinal de que o outro quebrou:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const soUm = [[[0, 0], 0], [[0, 1], 1], [[1, 0], 1], [[1, 1], 0]];
+console.log(treinar(soUm, 12));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>pesos -1 e 0, viés 1, erros por volta: 2 3 4 4 4 4 4 4 4 4 4 4</samp></pre>
+<p>Nunca chega a zero, e mais voltas não ajudam. O motivo é um desenho. Ponha os quatro casos nos cantos de um quadrado: os dois &quot;sim&quot; ficam em cantos opostos. Um neurônio só sabe traçar <strong>uma reta</strong> e dizer &quot;deste lado, sim&quot;. Nenhuma reta separa cantos opostos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>  1 | sim     não
+    |
+  0 | não     sim
+    +-------------
+       0       1</code></pre></div>
+<p>Quando uma reta basta, o problema é <strong>linearmente separável</strong>, e há um teorema que garante: o perceptron acha a reta. Quando não basta, ele fica trocando de erro para sempre.</p>
+<h3 id="outras-ativacoes">Outras ativações</h3>
+<p>O degrau tem um defeito: errar por pouco e errar por muito dão a mesma saída. Por isso, há ativações suaves:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Outras ativações: Função, O que sai, Uso comum" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">O que sai</th><th scope="col">Uso comum</th></tr></thead>
+<tbody>
+<tr><td><strong>degrau</strong></td><td>0 ou 1</td><td>o perceptron original</td></tr>
+<tr><td><strong>sigmoide</strong></td><td>entre 0 e 1</td><td>última camada, resposta sim ou não</td></tr>
+<tr><td><strong>tangente hiperbólica</strong></td><td>entre −1 e 1</td><td>camadas do meio, redes de sequência</td></tr>
+<tr><td><strong>ReLU</strong></td><td>0 se negativo; senão, o próprio número</td><td>camadas do meio, redes profundas</td></tr>
+<tr><td><strong>linear</strong></td><td>o próprio número</td><td>última camada, quando a resposta é um número</td></tr>
+</tbody></table></div>
+<div class="guia-copiavel"><pre tabindex="0"><code>const sigmoide = (z) =&gt; 1 / (1 + Math.exp(-z));
+for (const z of [-4, -1, 0, 1, 4]) {
+  console.log(z, '|', z &gt; 0 ? 1 : 0, '|', sigmoide(z).toFixed(2), '|', Math.tanh(z).toFixed(2), '|', Math.max(0, z));
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>-4 | 0 | 0.02 | -1.00 | 0
+-1 | 0 | 0.27 | -0.76 | 0
+0 | 0 | 0.50 | 0.00 | 0
+1 | 1 | 0.73 | 0.76 | 1
+4 | 1 | 0.98 | 1.00 | 4</samp></pre>
+<p>A ativação <strong>não</strong> define os pesos. Os pesos vêm do treino. Ela define o que se faz com a soma.</p>
+<h3 id="um-engano-que-se-repete">Um engano que se repete</h3>
+<p>O neurônio de McCulloch e Pitts, de 1943, já fazia a conta, mas <strong>não aprendia</strong>: os valores eram fixados por alguém. O perceptron, de Frank Rosenblatt, é de 1957 e 1958, e aprende. E o limite que Minsky e Papert mostraram, em 1969, era o da rede de <strong>uma camada</strong>. A <a href="https://en.wikipedia.org/wiki/Perceptron" target="_blank" rel="noopener noreferrer">página sobre o perceptron<span class="sr-only"> (abre em nova aba)</span></a> lembra que os dois já sabiam que com mais camadas o &quot;só um&quot; era possível.</p>
+<h3 id="passo-a-passo-um-neuronio-da-conta">Passo a passo: um neurônio dá conta?</h3>
+<ol>
+<li>Escreva as entradas como números.</li>
+<li>Faça a tabela dos casos.</li>
+<li>Com duas entradas, desenhe os pontos. Uma reta separa?</li>
+<li>Treine e acompanhe os erros por volta.</li>
+<li>Não zerou? Primeiro, ponha as entradas em escalas parecidas e dê mais voltas: às vezes são dezenas. Se continuar, os rótulos têm erro, falta uma entrada ou falta uma camada.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escreva três pesos e um viés para decidir se você leva guarda-chuva. Teste com os últimos cinco dias.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Aceso vale 1, e apagado vale 0. O neurônio responde sim quando a soma passa de zero.</p>
+<h3 id="exercicios-leia-os-pesos">Leia os pesos</h3>
+<h4 id="exercicios-1-que-regra-e-essa">1. Que regra é essa?</h4>
+<p><strong>Enunciado.</strong> Um neurônio tem pesos 1 e 1 e viés 0. Que regra ele segue, com entradas 0 e 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Uma acesa: 1 + 0 + 0 = 1, sim. As duas: 2, sim. Nenhuma: 0, não.</p>
+<p><strong>Resposta:</strong> <strong>é a regra “ou”: basta uma acesa</strong>. Só o caso sem nada aceso fica de fora.</p>
+</div></details>
+<h4 id="exercicios-2-agora-com-vies">2. Agora com viés</h4>
+<p><strong>Enunciado.</strong> O que muda se o viés do mesmo neurônio for −1? Refaça os quatro casos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Uma acesa: 1 − 1 = 0, não. As duas: 1 + 1 − 1 = 1, sim. Nenhuma: −1, não.</p>
+<p><strong>Resposta:</strong> <strong>vira a regra “e”: precisa das duas</strong>. O viés mudou a regra sem mexer nos pesos.</p>
+</div></details>
+<h4 id="exercicios-3-o-contrario">3. O contrário</h4>
+<p><strong>Enunciado.</strong> Com uma entrada só, que peso e que viés fazem o neurônio responder o contrário dela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Tente peso −1 e viés 1. Com 0: 0 + 1 = 1, sim. Com 1: −1 + 1 = 0, não.</p>
+<p><strong>Resposta:</strong> <strong>peso −1 e viés 1, por exemplo</strong>. Outros pares também servem, como −2 e 1.</p>
+</div></details>
+<h3 id="exercicios-o-que-o-numero-quer-dizer">O que o número quer dizer</h3>
+<h4 id="exercicios-4-peso-zero-e-peso-negativo">4. Peso zero e peso negativo</h4>
+<p><strong>Enunciado.</strong> Num neurônio que prevê a venda de um fardo, o que dizem um peso zero e um peso negativo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O peso multiplica a entrada. Zero apaga; negativo puxa a soma para baixo.</p>
+<p><strong>Resposta:</strong> <strong>zero: não influi; negativo: puxa para o não</strong>. A umidade teria peso negativo: mais úmido, menos chance de vender.</p>
+</div></details>
+<h4 id="exercicios-5-noventa-e-oito-por-cento">5. Noventa e oito por cento?</h4>
+<p><strong>Enunciado.</strong> A sigmoide deu 0,98. Isso garante 98% de chance de a resposta estar certa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> É um número entre 0 e 1. Para ser chance, precisa ser conferido: dos casos com 0,98, uns 98 em cada 100 deram certo?</p>
+<p><strong>Resposta:</strong> <strong>não garante: é preciso conferir com dados</strong>. Modelos podem ser confiantes demais.</p>
+</div></details>
+<h4 id="exercicios-6-comecar-do-zero">6. Começar do zero</h4>
+<p><strong>Enunciado.</strong> Por que começar com todos os pesos em zero não atrapalha um neurônio sozinho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Há um só, e o primeiro erro já mexe nele.</p>
+<p><strong>Resposta:</strong> <strong>porque não há outro neurônio para ficar igual a ele</strong>. Com vários, começar iguais faz todos andarem juntos.</p>
+</div></details>
+<h3 id="exercicios-o-limite-de-uma-reta">O limite de uma reta</h3>
+<h4 id="exercicios-7-quantos-ele-acerta">7. Quantos ele acerta?</h4>
+<p><strong>Enunciado.</strong> Na regra “só um aceso”, quantos dos quatro casos um neurônio acerta, no máximo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Os quatro pediriam uma reta que separasse cantos opostos. Já “ou” erra só o caso das duas acesas.</p>
+<p><strong>Resposta:</strong> <strong>três dos quatro casos, no máximo</strong>. O treino do capítulo nem sempre para nos três.</p>
+</div></details>
+<h4 id="exercicios-8-uma-entrada-a-mais">8. Uma entrada a mais</h4>
+<p><strong>Enunciado.</strong> Acrescentei uma terceira entrada: “os dois acesos”. Com pesos 1, 1 e −2 e viés 0, o “só um” funciona?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Um aceso: 1, sim. Os dois: 1 + 1 − 2 = 0, não. Nenhum: 0, não.</p>
+<p><strong>Resposta:</strong> <strong>funciona nos quatro casos possíveis</strong>. Uma boa característica pode valer uma camada.</p>
+</div></details>
+<h4 id="exercicios-9-a-chuva">9. A chuva</h4>
+<p><strong>Enunciado.</strong> Três perguntas valem 1 ou 0: nuvem escura, previsão de chuva, vou de carro. Pesos 1, 2 e −2, viés −1. Levo guarda-chuva com nuvem e previsão, a pé? E de carro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> A pé: 1 + 2 − 1 = 2, passa de zero. De carro: 1 + 2 − 2 − 1 = 0, não passa.</p>
+<p><strong>Resposta:</strong> <strong>a pé, sim; de carro, não</strong>. O peso negativo do carro empatou a soma.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-uma-palavra-quase-basta">1. Uma palavra quase basta</h3>
+<p>Paul Graham conta que procurar só a palavra “click” pegava 79,7% das mensagens indesejadas da coleção dele, com 1,2% de alarmes falsos. Depois, ele passou a um filtro que junta as chances de várias palavras.</p>
+<p><strong>O que fazer:</strong> meça primeiro o sinal mais forte, sozinho. Só acrescente outro se o ganho aparecer no teste.</p>
+<p><strong>Fonte:</strong> <a href="https://www.paulgraham.com/spam.html" target="_blank" rel="noopener noreferrer">Paul Graham, um plano para o spam (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-mexer-numa-rede-sem-instalar-nada">2. Mexer numa rede sem instalar nada</h3>
+<p>O TensorFlow Playground é uma página em que se mexe numa rede neural pequena, no próprio navegador. Ela avisa: não dá para quebrar.</p>
+<p><strong>O que fazer:</strong> tire todas as camadas do meio e escolha o desenho em que as cores ficam em cantos opostos. Veja o que uma reta só consegue. Depois ponha uma camada.</p>
+<p><strong>Fonte:</strong> <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener noreferrer">TensorFlow Playground (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-nota-de-prioridade">3. A nota de prioridade</h3>
+<p><strong>Exemplo nosso, inventado:</strong> uma equipe somava pontos para ordenar chamados: 3 se o cliente parou, 2 se é antigo, 1 se já reclamou. Os pesos tinham sido escolhidos numa reunião. Com 500 chamados já resolvidos, puderam ser ajustados.</p>
+<p><strong>O que fazer:</strong> procure somas de pontos nas planilhas da sua equipe. Compare a ordem que elas dão com o que de fato era urgente.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Inteligência Artificial para Devs do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/inteligencia-artificial-para-devs/tentar-errar-e-ajustar"><span>Anterior:</span> Tentar, errar e ajustar</a>
+          <a class="passar__depois" href="/disciplinas/inteligencia-artificial-para-devs/varios-neuronios"><span>Próximo:</span> Vários neurônios</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

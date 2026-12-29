@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aprender com exemplos | Inteligência Artificial para Devs | learnTECH</title>
+    <meta name="description" content="Vizinhos parecidos, a escala das medidas e uma reta para prever números." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/aprender-com-exemplos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Aprender com exemplos | Inteligência Artificial para Devs | learnTECH" />
+    <meta property="og:description" content="Vizinhos parecidos, a escala das medidas e uma reta para prever números." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/aprender-com-exemplos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/inteligencia-artificial-para-devs">Inteligência Artificial para Devs</a></li>
+            <li><span aria-current="page">Aprender com exemplos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Inteligência Artificial para Devs: capítulo 2 de 10</p>
+        <h1>Aprender com exemplos</h1>
+        <p class="faixa__resumo">Vizinhos parecidos, a escala das medidas e uma reta para prever números.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/aprender-com-exemplos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-tarefa-experiencia-e-medida">A ideia central: tarefa, experiência e medida</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-os-tres-mais-parecidos">Exemplo completo: os três mais parecidos</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-a-resposta-e-um-numero">Quando a resposta é um número</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-outras-familias">As outras famílias</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-do-problema-aos-exemplos">Passo a passo: do problema aos exemplos</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-nome-ou-numero">Nome ou número?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quanto-vai-custar">1. Quanto vai custar?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-passa-de-mil">2. Passa de mil?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-rotulo-do-filtro">3. O rótulo do filtro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-reta">A reta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-vinte-sacos">4. Vinte sacos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-soma-dos-erros">5. A soma dos erros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-os-vizinhos">Os vizinhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-caco-de-ceramica">6. O caco de cerâmica</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-nove-vizinhos">7. Nove vizinhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-peso-em-quilos">8. O peso em quilos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-caderno-copiado">9. O caderno copiado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-reciclagem-que-nunca-para-de-rotular">1. A reciclagem que nunca para de rotular</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-olhar-os-dados-antes-de-tudo">2. Olhar os dados antes de tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-rotulo-que-todo-mundo-marcava">3. O rótulo que todo mundo marcava</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Um pote chega à esteira: 18 gramas, bem transparente. Téo não tem regra para potes. Mas tem um caderno com nove itens que Ivone já separou. &quot;Com quais ele mais se parece?&quot;, ela pergunta. É uma boa pergunta. É até um método.</p>
+<p><strong>Para quem é.</strong> Quem sabe usar listas e entendeu <a href="/disciplinas/inteligencia-artificial-para-devs/regra-escrita-ou-exemplo-mostrado">regra e exemplo</a>.</p>
+<h3 id="a-ideia-central-tarefa-experiencia-e-medida">A ideia central: tarefa, experiência e medida</h3>
+<p>Um programa <strong>aprende</strong> quando melhora numa tarefa, segundo uma medida, conforme ganha experiência. É a definição de Tom Mitchell, e ela serve de lista de conferência:</p>
+<ul>
+<li><strong>Tarefa:</strong> dizer o material do item.</li>
+<li><strong>Experiência:</strong> os nove itens do caderno.</li>
+<li><strong>Medida:</strong> quantos itens novos ele acerta.</li>
+</ul>
+<p>O que o programa olha são as <strong>características</strong> (peso, transparência). A resposta certa que vem junto é o <strong>rótulo</strong>. Quando os exemplos têm rótulo, o aprendizado é <strong>supervisionado</strong>. E a resposta pode ser de dois tipos:</p>
+<ul>
+<li>um <strong>nome</strong> numa lista fechada: é <strong>classificação</strong>;</li>
+<li>um <strong>número</strong>: é <strong>regressão</strong>.</li>
+</ul>
+<h3 id="exemplo-completo-os-tres-mais-parecidos">Exemplo completo: os três mais parecidos</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const caderno = [
+  { peso: 24, transp: 9, material: 'plástico' }, { peso: 31, transp: 8, material: 'plástico' },
+  { peso: 45, transp: 9, material: 'plástico' }, { peso: 13, transp: 0, material: 'alumínio' },
+  { peso: 15, transp: 0, material: 'alumínio' }, { peso: 17, transp: 1, material: 'alumínio' },
+  { peso: 190, transp: 8, material: 'vidro' }, { peso: 230, transp: 7, material: 'vidro' },
+  { peso: 410, transp: 9, material: 'vidro' },
+];
+function vizinhos(novo, quantos, regua) {
+  const distancia = (e) =&gt; Math.hypot((e.peso - novo.peso) / regua.peso, (e.transp - novo.transp) / regua.transp);
+  return [...caderno].sort((a, b) =&gt; distancia(a) - distancia(b)).slice(0, quantos).map((e) =&gt; e.material);
+}
+const pote = { peso: 18, transp: 9 };
+console.log(vizinhos(pote, 3, { peso: 1, transp: 1 }));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ 'plástico', 'alumínio', 'alumínio' ]</samp></pre>
+<p>Dois votos para alumínio. Um pote <strong>transparente</strong>! O que deu errado? O peso vai de 13 a 410; a transparência, anotada numa escala de 0 a 10, vai só até 9. Na conta da distância, os gramas engolem o resto. É preciso pôr as duas na mesma escala:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>console.log(vizinhos(pote, 3, { peso: 100, transp: 2 }));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ 'plástico', 'plástico', 'plástico' ]</samp></pre>
+<p>Agora são três votos para plástico. O método se chama <strong>k vizinhos mais próximos</strong>, e aqui k é 3. Repare que a escala não veio dos dados: Téo a escolheu. Um número que a pessoa escolhe antes, como o k e a régua, é um <strong>hiperparâmetro</strong>. O <a href="/disciplinas/inteligencia-artificial-para-devs/decorou-ou-aprendeu">próximo capítulo</a> mostra como escolher sem se enganar.</p>
+<h3 id="quando-a-resposta-e-um-numero">Quando a resposta é um número</h3>
+<p>Quantos quilos vêm num caminhão com 35 sacos? Há cinco viagens anotadas. A ideia é passar uma <strong>reta</strong> perto dos pontos: quilos = a × sacos + b. &quot;Perto&quot; quer dizer: a soma dos erros ao quadrado é a menor possível. Para uma reta, há fórmula pronta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const sacos = [10, 20, 30, 40, 50];
+const quilos = [62, 101, 163, 198, 251];
+const media = (lista) =&gt; lista.reduce((soma, v) =&gt; soma + v, 0) / lista.length;
+const mx = media(sacos), my = media(quilos);
+const a = sacos.reduce((s, x, i) =&gt; s + (x - mx) * (quilos[i] - my), 0) / sacos.reduce((s, x) =&gt; s + (x - mx) ** 2, 0);
+const b = my - a * mx;
+console.log('a =', a, 'b =', b);
+console.log('35 sacos:', a * 35 + b);
+console.log('erros:', sacos.map((x, i) =&gt; quilos[i] - (a * x + b)).join(' | '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>a = 4.75 b = 12.5
+35 sacos: 178.75
+erros: 2 | -6.5 | 8 | -4.5 | 1</samp></pre>
+<p>O <strong>a</strong> diz que cada saco traz uns 4,75 kg. E o <strong>b</strong>? Zero saco daria 12,5 kg, o que não existe. A reta só vale onde houve exemplo, de 10 a 50 sacos. Fora daí, é chute.</p>
+<h3 id="as-outras-familias">As outras famílias</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: As outras famílias: Família, O que recebe, Exemplo na cooperativa" tabindex="0"><table>
+<thead><tr><th scope="col">Família</th><th scope="col">O que recebe</th><th scope="col">Exemplo na cooperativa</th></tr></thead>
+<tbody>
+<tr><td>supervisionado</td><td>exemplos com resposta</td><td>item → material</td></tr>
+<tr><td>não supervisionado</td><td>exemplos sem resposta</td><td>juntar ruas parecidas (<a href="/disciplinas/inteligencia-artificial-para-devs/juntar-sem-ninguem-dizer-o-nome">capítulo 4</a>)</td></tr>
+<tr><td>semissupervisionado</td><td>poucos com resposta, muitos sem</td><td>50 fotos rotuladas e 5 mil sem rótulo</td></tr>
+<tr><td>por reforço</td><td>um prêmio depois de agir</td><td>escolher o melhor horário (<a href="/disciplinas/inteligencia-artificial-para-devs/tentar-errar-e-ajustar">capítulo 5</a>)</td></tr>
+</tbody></table></div>
+<p>Nenhuma é &quot;a melhor&quot;. Quem decide é o que você tem na mão.</p>
+<h3 id="passo-a-passo-do-problema-aos-exemplos">Passo a passo: do problema aos exemplos</h3>
+<ol>
+<li>Escreva tarefa, experiência e medida, uma linha cada.</li>
+<li>A resposta é nome ou número?</li>
+<li>Quem deu os rótulos? Duas pessoas concordariam?</li>
+<li>Olhe vinte exemplos com os próprios olhos.</li>
+<li>Ponha as características na mesma escala.</li>
+<li>Comece pelo método mais simples e anote o resultado.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Anote dez objetos da cozinha com peso aproximado e transparência. Peça a alguém um décimo primeiro e ache os três vizinhos.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O caderno tem nove itens, três de cada material. A segunda régua divide o peso por 100 e a transparência por 2.</p>
+<h3 id="exercicios-nome-ou-numero">Nome ou número?</h3>
+<h4 id="exercicios-1-quanto-vai-custar">1. Quanto vai custar?</h4>
+<p><strong>Enunciado.</strong> Prever quanto vai custar o conserto de uma prensa é classificação ou regressão?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Olhe a resposta: é um valor em reais, e não um nome numa lista.</p>
+<p><strong>Resposta:</strong> <strong>regressão, porque a resposta é um número</strong>. O tamanho do erro também se mede em reais.</p>
+</div></details>
+<h4 id="exercicios-2-passa-de-mil">2. Passa de mil?</h4>
+<p><strong>Enunciado.</strong> E se a pergunta for “o conserto passa de mil reais?”, o que muda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A resposta agora só pode ser sim ou não.</p>
+<p><strong>Resposta:</strong> <strong>vira classificação, com dois nomes possíveis</strong>. O mesmo dado serve às duas perguntas.</p>
+</div></details>
+<h4 id="exercicios-3-o-rotulo-do-filtro">3. O rótulo do filtro</h4>
+<p><strong>Enunciado.</strong> Num filtro de mensagens indesejadas, o que é o rótulo, e quem o dá?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O rótulo é a resposta certa que acompanha cada exemplo.</p>
+<p><strong>Resposta:</strong> <strong>“indesejada” ou “boa”, dado por quem leu a mensagem</strong>. Se essa pessoa errar, o programa aprende o erro.</p>
+</div></details>
+<h3 id="exercicios-a-reta">A reta</h3>
+<h4 id="exercicios-4-vinte-sacos">4. Vinte sacos</h4>
+<p><strong>Enunciado.</strong> Pela reta quilos = 4,75 × sacos + 12,5, quanto pesam 20 sacos? Vieram 101 kg: qual foi o erro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 4,75 × 20 + 12,5 = 107,5. O erro é o que veio menos o previsto: 101 − 107,5 = −6,5.</p>
+<p><strong>Resposta:</strong> <strong>previsão de 107,5 kg, com erro de −6,5 kg</strong>. A reta prometeu mais do que chegou.</p>
+</div></details>
+<h4 id="exercicios-5-a-soma-dos-erros">5. A soma dos erros</h4>
+<p><strong>Enunciado.</strong> Os cinco erros são 2; −6,5; 8; −4,5; 1. Quanto dá a soma, e o que isso ensina?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> 2 − 6,5 = −4,5; −4,5 + 8 = 3,5; 3,5 − 4,5 = −1; −1 + 1 = 0.</p>
+<p><strong>Resposta:</strong> <strong>zero, porque uns compensam os outros</strong>. Por isso se somam os quadrados, e não os erros puros.</p>
+</div></details>
+<h3 id="exercicios-os-vizinhos">Os vizinhos</h3>
+<h4 id="exercicios-6-o-caco-de-ceramica">6. O caco de cerâmica</h4>
+<p><strong>Enunciado.</strong> Um caco de cerâmica pesa 260 g e não é nada transparente. Com três vizinhos e a segunda régua, o que sai?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A distância até um alumínio de transparência 0 é uns 2,5. Até o vidro de 230 g, de transparência 7, passa de 3,5.</p>
+<p><strong>Resposta:</strong> <strong>alumínio, com três votos, e está errado</strong>. Não há cerâmica no caderno, e o método sempre responde alguma coisa.</p>
+</div></details>
+<h4 id="exercicios-7-nove-vizinhos">7. Nove vizinhos</h4>
+<p><strong>Enunciado.</strong> Por que ouvir os nove itens do caderno, com k = 9, seria inútil aqui?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> São três itens de cada material, e os nove votariam sempre.</p>
+<p><strong>Resposta:</strong> <strong>daria empate, qualquer que fosse o item</strong>. A resposta deixaria de depender da pergunta.</p>
+</div></details>
+<h4 id="exercicios-8-o-peso-em-quilos">8. O peso em quilos</h4>
+<p><strong>Enunciado.</strong> Medir o peso em quilos, sem régua nenhuma, resolveria o pote? E estragaria algo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Em quilos, 18 g viram 0,018. As diferenças de peso quase somem diante da transparência.</p>
+<p><strong>Resposta:</strong> <strong>resolve o pote e mistura vidro com plástico</strong>. Os dois são transparentes, e só o peso os separava.</p>
+</div></details>
+<h4 id="exercicios-9-o-caderno-copiado">9. O caderno copiado</h4>
+<p><strong>Enunciado.</strong> Dobrei o caderno copiando cada linha uma vez. O programa ficou melhor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Nenhum item novo entrou. E, com k = 3, dois dos votos podem vir do mesmo item.</p>
+<p><strong>Resposta:</strong> <strong>não: cópia não é experiência nova</strong>. O k de 3 passa a ouvir só dois itens diferentes.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-reciclagem-que-nunca-para-de-rotular">1. A reciclagem que nunca para de rotular</h3>
+<p>Uma empresa de robôs que separam recicláveis conta como faz: recolhe amostras das instalações o tempo todo, anota o que há nelas, junta à sua base e treina as redes de novo.</p>
+<p><strong>O que fazer:</strong> ponha no orçamento quem vai rotular depois da entrega. O material que chega muda, e o caderno de exemplos precisa mudar junto.</p>
+<p><strong>Fonte:</strong> <a href="https://spectrum.ieee.org/ai-guided-robots-are-ready-to-sort-your-recyclables" target="_blank" rel="noopener noreferrer">IEEE Spectrum, robôs que separam recicláveis (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-olhar-os-dados-antes-de-tudo">2. Olhar os dados antes de tudo</h3>
+<p>Na receita de Andrej Karpathy para treinar redes, o primeiro passo é não tocar em código de rede: é examinar os dados com calma. Ele conta que, assim, já achou exemplos repetidos e rótulos estragados.</p>
+<p><strong>O que fazer:</strong> abra vinte exemplos, um por um, e confira o rótulo de cada um. Depois procure linhas repetidas.</p>
+<p><strong>Fonte:</strong> <a href="https://karpathy.github.io/2019/04/25/recipe/" target="_blank" rel="noopener noreferrer">Andrej Karpathy, uma receita para treinar redes (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-rotulo-que-todo-mundo-marcava">3. O rótulo que todo mundo marcava</h3>
+<p><strong>Exemplo nosso, inventado:</strong> uma empresa queria prever chamados urgentes. O rótulo “urgente” era marcado por quem abria o chamado, e quase todo mundo marcava. O modelo aprendeu direitinho a achar tudo urgente.</p>
+<p><strong>O que fazer:</strong> pergunte quem deu o rótulo e o que essa pessoa ganhava com ele.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Inteligência Artificial para Devs do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/inteligencia-artificial-para-devs/regra-escrita-ou-exemplo-mostrado"><span>Anterior:</span> Regra escrita ou exemplo mostrado</a>
+          <a class="passar__depois" href="/disciplinas/inteligencia-artificial-para-devs/decorou-ou-aprendeu"><span>Próximo:</span> Decorou ou aprendeu?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

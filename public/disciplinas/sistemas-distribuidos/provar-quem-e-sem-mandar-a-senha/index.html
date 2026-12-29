@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Provar quem é sem mandar a senha | Sistemas Distribuídos | learnTECH</title>
+    <meta name="description" content="Um porteiro de confiança, bilhetes com validade e provas que não se repetem: a ideia por trás do Kerberos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/provar-quem-e-sem-mandar-a-senha" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Provar quem é sem mandar a senha | Sistemas Distribuídos | learnTECH" />
+    <meta property="og:description" content="Um porteiro de confiança, bilhetes com validade e provas que não se repetem: a ideia por trás do Kerberos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/provar-quem-e-sem-mandar-a-senha" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a></li>
+            <li><span aria-current="page">Provar quem é sem mandar a senha</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Distribuídos: capítulo 13 de 13</p>
+        <h1>Provar quem é sem mandar a senha</h1>
+        <p class="faixa__resumo">Um porteiro de confiança, bilhetes com validade e provas que não se repetem: a ideia por trás do Kerberos.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/provar-quem-e-sem-mandar-a-senha">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-tres-perguntas-em-cada-pedido">A ideia central: três perguntas em cada pedido</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-um-terceiro">Por que um terceiro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-bilhete">Exemplo completo: o bilhete</a></li>
+                  <li class="guia-sumario__n3"><a href="#quem-pode-o-que">Quem pode o quê</a></li>
+                  <li class="guia-sumario__n3"><a href="#falar-com-um-grupo">Falar com um grupo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-servico-novo-na-rede">Passo a passo: um serviço novo na rede</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-chaves-e-bilhetes">Chaves e bilhetes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-de-8-para-12">1. De 8 para 12</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-bilhete-copiado">2. O bilhete copiado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-numero-sorteado">3. O número sorteado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-repetir-e-cancelar">Repetir e cancelar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-provas-esquecidas">4. Provas esquecidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-caio-saiu">5. Caio saiu</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-conferir-sempre">Conferir sempre</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-botao-escondido">6. O botão escondido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-duas-mentirosas">7. Duas mentirosas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-rede-interna">8. A rede interna</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-cinco-minutos-de-diferenca-e-ninguem-entra">1. Cinco minutos de diferença, e ninguém entra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-botao-escondido-nao-protege">2. O botão escondido não protege</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-credencial-de-quem-saiu">3. A credencial de quem saiu</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Ana trabalha em oito bibliotecas. Terá oito senhas? E cada servidor vai guardar a senha dela? Há um jeito em que ela digita a senha <strong>uma</strong> vez, no próprio computador, e ela nunca passa pela rede. Quem garante é um terceiro, em quem todos confiam.</p>
+<p><strong>Antes de começar:</strong> segredo, assinatura e canal protegido, em <a href="/disciplinas/redes-de-computadores/combinar-um-segredo-em-voz-alta">Redes, capítulo 7</a>.</p>
+<h3 id="a-ideia-central-tres-perguntas-em-cada-pedido">A ideia central: três perguntas em cada pedido</h3>
+<ol>
+<li><strong>Quem é?</strong> Autenticação.</li>
+<li><strong>Pode?</strong> Autorização.</li>
+<li><strong>O pedido chegou inteiro, e só agora?</strong> Integridade e novidade.</li>
+</ol>
+<p>Num computador só, o sistema operacional responde às três. Entre vários, o pedido chega de uma rede em que qualquer um escreve. Quem recebe deve conferir <strong>em cada pedido</strong>. &quot;Veio de dentro da nossa rede&quot; não é resposta.</p>
+<p>A terceira pergunta tem uma parte que se esquece. Uma mensagem verdadeira, gravada e mandada <strong>de novo</strong> amanhã, continua inteira e assinada. É a <strong>repetição</strong>.</p>
+<h3 id="por-que-um-terceiro">Por que um terceiro</h3>
+<p>Se cada par combina uma chave, 40 participantes precisam de <code>40*39/2</code>, ou seja, 780 chaves. Quando entra mais um, são 40 novas. Com um <strong>porteiro</strong> em quem todos confiam (o nome técnico é <strong>centro de distribuição de chaves</strong>, KDC), cada um tem uma chave só, com ele: 40.</p>
+<p>O preço: o porteiro sabe tudo e, se parar, ninguém entra. Ele fica numa máquina só dele, com cópia reserva.</p>
+<h3 id="exemplo-completo-o-bilhete">Exemplo completo: o bilhete</h3>
+<p>Ana quer usar o serviço <strong>acervo</strong>. O porteiro tem uma chave com Ana e outra com o acervo. O nosso programa faz o caminho:</p>
+<ol>
+<li>Ana pede ao porteiro: &quot;sou Ana, quero o acervo&quot;, com um número sorteado.</li>
+<li>O porteiro cria uma chave <strong>nova</strong>, só para esta conversa, e devolve duas coisas:
+<ul>
+<li>a chave nova e o número sorteado, fechados com a chave <strong>de Ana</strong>;</li>
+<li>o <strong>bilhete</strong>: a chave nova, o nome &quot;Ana&quot; e a validade, fechados com a chave <strong>do acervo</strong>.</li>
+</ul></li>
+<li>Ana abre a parte dela. O número sorteado confere: a resposta é de agora. Mandar um número e cobrar que ele volte é o <strong>desafio-resposta</strong>. O bilhete ela não consegue abrir, nem mudar.</li>
+<li>Ana manda ao acervo o bilhete e uma <strong>prova</strong>: seu nome, a hora e um número sorteado novo, fechados com a chave nova.</li>
+<li>O acervo abre o bilhete, acha a chave nova e abre a prova com ela. Só Ana, ou o próprio porteiro, chegaria até aqui.</li>
+<li>O acervo anota o <strong>número</strong> da prova. Se ele voltar, é repetição.</li>
+</ol>
+<p>O que o serviço respondeu, em seis tentativas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Ana, com bilhete e prova -&gt; entra, Ana
+a mesma prova, de novo -&gt; recusado: prova repetida
+a mesma prova, com um espaço no fim -&gt; recusado: prova repetida
+Beto, com o bilhete copiado -&gt; recusado: não abre
+Ana, com prova de 2 minutos atrás -&gt; recusado: prova velha ou de outro
+Ana, 400 segundos depois -&gt; recusado: bilhete vencido</code></pre></div>
+<p><strong>Compare o conteúdo, e não o texto recebido.</strong> A primeira versão deste programa guardava o texto da prova. Um espaço a mais no fim, que o leitor de base64 ignora, e a repetida <strong>entrava</strong>. Agora ele guarda o número que está lá dentro. E esquece as provas velhas, que a hora já recusa.</p>
+<p>O bilhete do exemplo vale 300 segundos, e a prova, 60. A senha não viajou. O acervo nunca a viu.</p>
+<p>É a ideia do <a href="https://www.rfc-editor.org/rfc/rfc4120.txt" target="_blank" rel="noopener noreferrer">Kerberos<span class="sr-only"> (abre em nova aba)</span></a>, usado em redes de empresas. Nele, o bilhete chama-se <strong>tíquete</strong>, e o primeiro (o <strong>TGT</strong>) serve para pedir os outros: Ana digita a senha uma vez e trabalha o dia inteiro. E o serviço também pode provar quem é.</p>
+<p><strong>O programa é para estudar.</strong> Num sistema de verdade, use o que já existe.</p>
+<p><strong>O relógio virou parte da segurança.</strong> Se o do acervo estiver 10 minutos errado, ninguém entra. O texto do Kerberos fala em 5 minutos de folga, e pede que o acerto do relógio também seja protegido. Volte ao <a href="/disciplinas/sistemas-distribuidos/que-horas-sao-depende">capítulo 5</a>.</p>
+<p>A <a href="/laboratorio/provar-quem-e-sem-mandar-a-senha">demonstração</a> segue o bilhete de Ana, repete a prova e tenta entrar com o bilhete copiado.</p>
+<h3 id="quem-pode-o-que">Quem pode o quê</h3>
+<p>Uma tabela inventada: pessoas nas linhas, coisas nas colunas.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quem pode o quê: catálogo, multas" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">catálogo</th><th scope="col">multas</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Ana</strong></th><td>ler, gravar</td><td>ler, gravar</td></tr>
+<tr><th scope="row"><strong>Beto</strong></th><td>ler</td><td></td></tr>
+<tr><th scope="row"><strong>Caio</strong></th><td>ler</td><td>ler</td></tr>
+</tbody></table></div>
+<p>Ela é grande e quase vazia, e por isso se guarda cortada:</p>
+<ul>
+<li><strong>por coluna</strong>, junto da coisa: &quot;multas: Ana lê e grava, Caio lê&quot;. É a <strong>lista de acesso</strong>. Tirar alguém é fácil. Saber tudo o que Caio pode dá trabalho.</li>
+<li><strong>por linha</strong>, com a pessoa: &quot;Caio: ler catálogo, ler multas&quot;. É a <strong>credencial</strong> (ou <strong>capacidade</strong>). Ela precisa ser impossível de falsificar: assinada por quem a emite, ou guardada onde a pessoa não a altera. O serviço confere sem procurar em lista nenhuma. <strong>Tirar</strong> é que é difícil: ela já está na mão dele. Por isso tem validade curta.</li>
+</ul>
+<p>Com muita gente, use <strong>papéis</strong>: &quot;atendente&quot; pode isto; Beto é atendente. Os papéis estão, com exemplo, em <a href="/disciplinas/seguranca-da-informacao/a-porta-o-cracha-e-a-senha">A porta, o crachá e a senha</a>.</p>
+<p><strong>Passar adiante.</strong> Ana quer que o serviço de impressão leia <strong>uma</strong> lista por ela. Dar a senha seria dar tudo. Ela dá uma credencial menor: só ler, só esta lista, por dez minutos.</p>
+<h3 id="falar-com-um-grupo">Falar com um grupo</h3>
+<p>Oito cópias do catálogo dividem uma chave. Uma saiu do grupo: troque a chave, ou ela continua ouvindo.</p>
+<p>E se uma das cópias foi <strong>invadida</strong> e mente? Pergunte a mais de uma. Com 4 cópias e no máximo 1 mentirosa, espere 2 respostas <strong>iguais</strong>: uma delas é honesta. Isso supõe que as honestas respondam o mesmo: uma cópia atrasada também diverge. O caso mais difícil, em que as cópias precisam combinar algo entre si, está no <a href="/disciplinas/sistemas-distribuidos/quem-manda-quando-o-chefe-some">capítulo 4</a>.</p>
+<h3 id="passo-a-passo-um-servico-novo-na-rede">Passo a passo: um serviço novo na rede</h3>
+<ol>
+<li>Liste quem chama e o que cada um precisa. Comece com <strong>nada</strong> permitido.</li>
+<li>Canal protegido em tudo, também entre servidores.</li>
+<li>Autentique por um serviço pronto. Não crie outra tabela de senhas.</li>
+<li>Confira a permissão <strong>no serviço</strong>, e não só na tela.</li>
+<li>Toda credencial tem validade, e há como cancelar.</li>
+<li>Pedido que muda algo leva um número único, contra a repetição.</li>
+<li>Registre quem fez o quê, sem gravar chave nem senha no registro.</li>
+<li>Teste com a credencial de outro, a vencida e a repetida.</li>
+</ol>
+<p><strong>O que não foi executado:</strong> o Kerberos. O programa daqui é uma miniatura para estudo.</p>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Ache uma credencial do seu projeto. Ela vence? Você saberia cancelá-la agora?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Em cada pedido, faça as três perguntas: quem é, pode, e o pedido é de agora?</p>
+<h3 id="exercicios-chaves-e-bilhetes">Chaves e bilhetes</h3>
+<h4 id="exercicios-1-de-8-para-12">1. De 8 para 12</h4>
+<p><strong>Enunciado.</strong> Com chaves aos pares, as 8 bibliotecas viraram 12. Quantas chaves a mais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Eram <code>8*7/2</code>, ou seja, 28. São <code>12*11/2</code>, ou seja, 66. <strong>38</strong> a mais. Com o porteiro, 4.</p>
+</div></details>
+<h4 id="exercicios-2-o-bilhete-copiado">2. O bilhete copiado</h4>
+<p><strong>Enunciado.</strong> O bilhete foi copiado na rede. Por que não serve a quem copiou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Falta a chave nova, que veio fechada com a chave de Ana. Sem ela, não se faz a <strong>prova</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-o-numero-sorteado">3. O número sorteado</h4>
+<p><strong>Enunciado.</strong> No primeiro pedido ao porteiro, por que Ana manda um número sorteado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Para saber que a resposta é de agora, e não uma antiga que alguém gravou e mandou.</p>
+</div></details>
+<h3 id="exercicios-repetir-e-cancelar">Repetir e cancelar</h3>
+<h4 id="exercicios-4-provas-esquecidas">4. Provas esquecidas</h4>
+<p><strong>Enunciado.</strong> O serviço reiniciou e esqueceu as provas já vistas. Qual é o risco?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Uma prova dos últimos 60 segundos pode entrar de novo. Guarde-as em disco, ou recuse tudo no primeiro minuto.</p>
+</div></details>
+<h4 id="exercicios-5-caio-saiu">5. Caio saiu</h4>
+<p><strong>Enunciado.</strong> Caio saiu da biblioteca hoje. O que fazer em cada corte da tabela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Por coluna: tirar Caio de <strong>cada</strong> lista. Por linha: cancelar a credencial ou esperar a validade. Por papel: tirar o papel, uma vez.</p>
+</div></details>
+<h3 id="exercicios-conferir-sempre">Conferir sempre</h3>
+<h4 id="exercicios-6-o-botao-escondido">6. O botão escondido</h4>
+<p><strong>Enunciado.</strong> O botão &quot;perdoar multa&quot; fica escondido para Beto. Basta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Não.</strong> Ele pode mandar o pedido sem o botão. O serviço confere.</p>
+</div></details>
+<h4 id="exercicios-7-duas-mentirosas">7. Duas mentirosas</h4>
+<p><strong>Enunciado.</strong> Com 7 cópias e até 2 mentirosas, quantas respostas iguais bastam?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <code>2 + 1</code> dá <strong>3</strong>. Ao menos uma é honesta. E há 5 honestas para dar as 3, se estiverem em dia.</p>
+</div></details>
+<h4 id="exercicios-8-a-rede-interna">8. A rede interna</h4>
+<p><strong>Enunciado.</strong> &quot;A rede interna é segura, então os serviços não conferem nada.&quot; Responda.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Uma máquina invadida, e todas ficam abertas. Quem está dentro também precisa provar quem é.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-cinco-minutos-de-diferenca-e-ninguem-entra">1. Cinco minutos de diferença, e ninguém entra</h3>
+<p>Muitas empresas usam o Kerberos para a entrada no Windows. Há um ajuste para a diferença máxima entre o relógio do computador e o do servidor. De fábrica, são <strong>5 minutos</strong>, e a Microsoft recomenda ficar assim.</p>
+<p>O motivo é o deste capítulo: a hora dentro do pedido impede que alguém o grave e mande de novo. Com folga grande demais, a repetida passa. Com relógios desacertados, o pedido honesto é que parece velho. Antes de trocar a senha de quem &quot;não consegue entrar&quot;, olhe o relógio.</p>
+<p><strong>Fonte:</strong> <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/maximum-tolerance-for-computer-clock-synchronization" target="_blank" rel="noopener noreferrer">Microsoft, diferença máxima entre relógios<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-botao-escondido-nao-protege">2. O botão escondido não protege</h3>
+<p><strong>Exemplo nosso.</strong> Só a coordenação via o botão &quot;mudar nota&quot;. Um aluno curioso descobriu o endereço que o botão chamava e mandou o pedido direto. Funcionou. Agora o servidor confere o papel da pessoa em cada pedido, e o botão some só por gentileza.</p>
+<h3 id="usos-praticos-3-a-credencial-de-quem-saiu">3. A credencial de quem saiu</h3>
+<p><strong>Exemplo nosso.</strong> Uma pessoa deixou o projeto em março, e a credencial dela ainda abria o sistema em agosto. Não tinha validade, e ninguém sabia que existia. Todas passaram a valer por 90 dias, com uma lista de quem tem o quê, revista a cada mês.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Distribuídos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-distribuidos/a-pasta-que-mora-longe"><span>Anterior:</span> A pasta que mora longe</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-distribuidos"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

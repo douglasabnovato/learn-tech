@@ -1,0 +1,299 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cada coisa na sua gaveta | Modelagem de Sistemas em UML | learnTECH</title>
+    <meta name="description" content="Os 14 desenhos da UML, os pacotes e a volta escondida entre eles." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/cada-coisa-na-sua-gaveta" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Cada coisa na sua gaveta | Modelagem de Sistemas em UML | learnTECH" />
+    <meta property="og:description" content="Os 14 desenhos da UML, os pacotes e a volta escondida entre eles." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/cada-coisa-na-sua-gaveta" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/modelagem-de-sistemas-em-uml">Modelagem de Sistemas em UML</a></li>
+            <li><span aria-current="page">Cada coisa na sua gaveta</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Modelagem de Sistemas em UML: capítulo 1 de 6</p>
+        <h1>Cada coisa na sua gaveta</h1>
+        <p class="faixa__resumo">Os 14 desenhos da UML, os pacotes e a volta escondida entre eles.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/cada-coisa-na-sua-gaveta">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#o-mapa-dos-desenhos">O mapa dos desenhos</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-seta-diz-quem-quebra">A ideia central: a seta diz quem quebra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-volta-escondida">Exemplo completo: a volta escondida</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-vai-em-cada-gaveta">O que vai em cada gaveta</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-os-desenhos">Ler os desenhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-que-familia">1. Que família?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-risco-corre-ao-contrario">2. O risco corre ao contrário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-de-que-lado-se-olha">3. De que lado se olha?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-achar-a-volta">Achar a volta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-letra-de-fora">4. A letra de fora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-primeiro-da-fila">5. O primeiro da fila</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quem-conferir">6. Quem conferir?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decidir">Decidir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-gaveta-util">7. A gaveta “útil”</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-sem-gaveta-nova">8. Sem gaveta nova</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-por-tipo-ou-por-assunto">9. Por tipo ou por assunto?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-volta-que-chega-pela-metade">1. A volta que chega pela metade</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-linguagem-que-proibe">2. A linguagem que proíbe</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-mapa-na-primeira-semana">3. O mapa na primeira semana</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A horta comunitária abriu uma casa de sementes. O sócio leva um pacote, planta, colhe e devolve dois. O programa começou com 6 arquivos e chegou a 90. Mudaram o cadastro de sócios, e o catálogo parou. Ninguém sabia que um tinha a ver com o outro.</p>
+<p><strong>Antes de começar:</strong> classes, em <a href="/disciplinas/analise-de-sistemas-if/classes-quem-sabe-e-quem-faz">Análise de Sistemas do IF, capítulo 3</a>, e para que serve um modelo, em outra disciplina, Modelagem de Sistemas. A horta, os sócios e os números são inventados.</p>
+<h3 id="o-mapa-dos-desenhos">O mapa dos desenhos</h3>
+<p>A UML 2 tem <a href="https://en.wikipedia.org/wiki/Unified_Modeling_Language" target="_blank" rel="noopener noreferrer">14 tipos de diagrama<span class="sr-only"> (abre em nova aba)</span></a>, em <a href="https://www.uml-diagrams.org/uml-25-diagrams.html" target="_blank" rel="noopener noreferrer">duas famílias<span class="sr-only"> (abre em nova aba)</span></a>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O mapa dos desenhos: Família, Mostra, Diagramas" tabindex="0"><table>
+<thead><tr><th scope="col">Família</th><th scope="col">Mostra</th><th scope="col">Diagramas</th></tr></thead>
+<tbody>
+<tr><td><strong>estrutura</strong></td><td>o que existe</td><td>classes, objetos, <strong>pacotes</strong>, <strong>componentes</strong>, <strong>implantação</strong>, estrutura composta, perfil</td></tr>
+<tr><td><strong>comportamento</strong></td><td>o que acontece</td><td>casos de uso, atividades, estados, sequência, comunicação, tempo, visão geral da interação</td></tr>
+</tbody></table></div>
+<p>Ninguém usa os 14 num projeto. Os três em negrito são o assunto dos capítulos 1 a 3. Os mais comuns já estão explicados nos dois textos acima.</p>
+<p>E para quem se desenha? Philippe Kruchten propôs, em 1995, olhar o sistema por <a href="https://en.wikipedia.org/wiki/4%2B1_architectural_view_model" target="_blank" rel="noopener noreferrer">quatro lados, mais um<span class="sr-only"> (abre em nova aba)</span></a>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O mapa dos desenhos: Lado, Quem pergunta, Desenho que ajuda" tabindex="0"><table>
+<thead><tr><th scope="col">Lado</th><th scope="col">Quem pergunta</th><th scope="col">Desenho que ajuda</th></tr></thead>
+<tbody>
+<tr><td>lógico</td><td>quem usa: o que ele faz?</td><td>classes, estados</td></tr>
+<tr><td>de processo</td><td>quem cuida do desempenho: o que corre junto?</td><td>atividades, sequência</td></tr>
+<tr><td>de desenvolvimento</td><td>quem programa: onde fica cada parte?</td><td><strong>pacotes</strong>, <strong>componentes</strong></td></tr>
+<tr><td>físico</td><td>quem opera: em que máquina roda?</td><td><strong>implantação</strong></td></tr>
+<tr><td>+ cenários</td><td>todos: a história fecha?</td><td>casos de uso</td></tr>
+</tbody></table></div>
+<h3 id="a-ideia-central-a-seta-diz-quem-quebra">A ideia central: a seta diz quem quebra</h3>
+<p>Um <strong>pacote</strong> é uma gaveta com nome: guarda classes que mudam juntas. O desenho é uma pasta com aba. A <strong>seta tracejada</strong> vai de quem <strong>depende</strong> para quem é usado. Leia &quot;precisa de&quot;.</p>
+<p>O que importa é ler ao contrário: <strong>se o pacote na ponta da seta mudar, quem está no começo pode quebrar.</strong></p>
+<h3 id="exemplo-completo-a-volta-escondida">Exemplo completo: a volta escondida</h3>
+<p>Os cinco pacotes da casa, como estavam:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a volta escondida: Pacote, Precisa de" tabindex="0"><table>
+<thead><tr><th scope="col">Pacote</th><th scope="col">Precisa de</th></tr></thead>
+<tbody>
+<tr><td>telas</td><td>empréstimos, catálogo</td></tr>
+<tr><td>empréstimos</td><td>sócios, catálogo, avisos</td></tr>
+<tr><td>catálogo</td><td>empréstimos</td></tr>
+<tr><td>avisos</td><td>sócios</td></tr>
+<tr><td>sócios</td><td>(ninguém)</td></tr>
+</tbody></table></div>
+<p>A <a href="/laboratorio/cada-coisa-na-sua-gaveta">demonstração</a> mostra o desenho, com as setas.</p>
+<p><strong>1. Siga as setas.</strong> De empréstimos se vai a catálogo. De catálogo, a empréstimos. É uma <strong>volta</strong>. Um não se constrói, não se testa nem se entende sem o outro. São dois nomes para uma gaveta só.</p>
+<p><strong>2. Por que a seta de volta existe?</strong> A tela do catálogo mostra &quot;3 pacotes estão emprestados&quot;. Alguém fez o catálogo perguntar aos empréstimos.</p>
+<p><strong>3. O conserto.</strong> Quem precisa das duas coisas juntas é a <strong>consulta</strong>, e não o catálogo. Nasce um pacote <code>consultas</code>, que olha os dois. O catálogo deixa de conhecer os empréstimos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a volta escondida: Pacote, Passou a precisar de" tabindex="0"><table>
+<thead><tr><th scope="col">Pacote</th><th scope="col">Passou a precisar de</th></tr></thead>
+<tbody>
+<tr><td>telas</td><td>empréstimos, catálogo, consultas</td></tr>
+<tr><td>consultas</td><td>empréstimos, catálogo</td></tr>
+<tr><td>empréstimos</td><td>sócios, catálogo, avisos</td></tr>
+<tr><td>avisos</td><td>sócios</td></tr>
+<tr><td>catálogo e sócios</td><td>(ninguém)</td></tr>
+</tbody></table></div>
+<p><strong>4. O que se ganhou?</strong> Se cada um mudar, quem precisa ser conferido:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a volta escondida: Mudou, Antes, Depois" tabindex="0"><table>
+<thead><tr><th scope="col">Mudou</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
+<tbody>
+<tr><td>catálogo</td><td>empréstimos, telas</td><td>consultas, empréstimos, telas</td></tr>
+<tr><td>empréstimos</td><td>catálogo, telas</td><td>consultas, telas</td></tr>
+<tr><td>sócios</td><td>avisos, catálogo, empréstimos, telas</td><td>avisos, consultas, empréstimos, telas</td></tr>
+</tbody></table></div>
+<p>Os números quase não mudam, e isso é honesto. O ganho é outro: agora existe uma <strong>ordem</strong>. Sócios, catálogo, avisos, empréstimos, consultas, telas. Dá para construir e testar um de cada vez. E mexer em sócios não alcança mais o catálogo, que era a surpresa do começo.</p>
+<p>A regra tem nome: <a href="https://en.wikipedia.org/wiki/Acyclic_dependencies_principle" target="_blank" rel="noopener noreferrer">princípio das dependências acíclicas<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="o-que-vai-em-cada-gaveta">O que vai em cada gaveta</h3>
+<p>Duas pastas possíveis para o mesmo código:</p>
+<ul>
+<li><strong>por tipo:</strong> <code>telas</code>, <code>regras</code>, <code>banco</code>. Uma mudança em &quot;empréstimo&quot; abre as três.</li>
+<li><strong>por assunto:</strong> <code>sócios</code>, <code>catálogo</code>, <code>empréstimos</code>. Uma mudança em &quot;empréstimo&quot; abre uma.</li>
+</ul>
+<p>Prefira por assunto. A pergunta é: &quot;o que muda junto?&quot;.</p>
+<p>E cada gaveta tem uma parte <strong>pública</strong> e uma <strong>privada</strong>. O que está fora só usa a pública, que na UML leva <code>+</code>. Quanto menor a pública, menos gente quebra.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Liste as pastas que já existem no código.</li>
+<li>Para cada uma, anote de quais ela usa algo. Olhe os <code>import</code>.</li>
+<li>Desenhe as setas.</li>
+<li>Procure voltas. Um programa de dez linhas acha.</li>
+<li>Em cada volta, pergunte: &quot;que seta ninguém esperava?&quot;.</li>
+<li>Mova o que causa a seta, ou crie a gaveta que faltava.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Desenhe as pastas de um projeto seu, com as setas. Há alguma volta?</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O cenário é a casa de sementes: os pacotes são telas, empréstimos, catálogo, sócios, avisos e, depois do conserto, consultas. A seta sai de quem precisa.</p>
+<h3 id="exercicios-ler-os-desenhos">Ler os desenhos</h3>
+<h4 id="exercicios-1-que-familia">1. Que família?</h4>
+<p><strong>Enunciado.</strong> O diagrama de sequência mostra mensagens entre objetos, de cima para baixo. Ele é de estrutura ou de comportamento?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Estrutura mostra o que existe. Comportamento mostra o que acontece, e em que ordem.</p>
+<p><strong>Resposta:</strong> <strong>comportamento: mostra quem chama quem, e em que ordem</strong>. O de classes é de estrutura.</p>
+</div></details>
+<h4 id="exercicios-2-o-risco-corre-ao-contrario">2. O risco corre ao contrário</h4>
+<p><strong>Enunciado.</strong> No desenho, <code>relatórios</code> precisa de <code>sócios</code>. Mudaram os relatórios. Os sócios podem quebrar por causa disso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A seta sai de quem precisa. Quem muda atinge quem aponta para ele, e ninguém disse que sócios aponta para relatórios.</p>
+<p><strong>Resposta:</strong> <strong>não: o risco corre ao contrário da seta</strong>. Se mudassem os sócios, os relatórios precisariam de conferência.</p>
+</div></details>
+<h4 id="exercicios-3-de-que-lado-se-olha">3. De que lado se olha?</h4>
+<p><strong>Enunciado.</strong> A pergunta é: “o que acontece se faltar luz na sede?”. Qual dos lados de Kruchten responde: lógico, de processo, de desenvolvimento ou físico?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A dúvida é sobre máquinas e lugares, e não sobre classes nem pastas.</p>
+<p><strong>Resposta:</strong> <strong>o lado físico, com o diagrama de implantação</strong>. É o assunto do capítulo “Onde isso roda?”.</p>
+</div></details>
+<h3 id="exercicios-achar-a-volta">Achar a volta</h3>
+<h4 id="exercicios-4-a-letra-de-fora">4. A letra de fora</h4>
+<p><strong>Enunciado.</strong> A precisa de B, B precisa de C, C precisa de D, e D precisa de B. Onde está a volta? O A faz parte dela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Siga: B, C, D e outra vez B. Ninguém aponta para o A.</p>
+<p><strong>Resposta:</strong> <strong>a volta é B, C, D e B; o A está fora dela</strong>. Mas ele sofre com ela, porque precisa de B.</p>
+</div></details>
+<h4 id="exercicios-5-o-primeiro-da-fila">5. O primeiro da fila</h4>
+<p><strong>Enunciado.</strong> No desenho arrumado, sócios e catálogo não precisam de ninguém. Avisos precisa de sócios. Empréstimos precisa dos três. Que pacotes dá para testar sozinhos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Procure quem não tem seta saindo.</p>
+<p><strong>Resposta:</strong> <strong>sócios e catálogo, que não precisam de ninguém</strong>. Avisos vem depois de sócios.</p>
+</div></details>
+<h4 id="exercicios-6-quem-conferir">6. Quem conferir?</h4>
+<p><strong>Enunciado.</strong> No desenho arrumado, só empréstimos usa avisos. Consultas e telas usam empréstimos. Mudou o pacote <code>avisos</code>. Quantos pacotes conferir, além dele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Primeiro, quem o usa: empréstimos. Depois, quem usa empréstimos: consultas e telas.</p>
+<p><strong>Resposta:</strong> <strong>três pacotes: empréstimos, consultas e telas</strong>. Sócios e catálogo ficam de fora.</p>
+</div></details>
+<h3 id="exercicios-decidir">Decidir</h3>
+<h4 id="exercicios-7-a-gaveta-util">7. A gaveta “útil”</h4>
+<p><strong>Enunciado.</strong> O pacote <code>utilidades</code> tem 40 funções soltas, e todos os outros precisam dele. Qual é o problema, e o que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Mudar uma função ali pede conferir o sistema todo. As 40 não mudam juntas.</p>
+<p><strong>Resposta:</strong> <strong>reparta as funções pelos assuntos que as usam</strong>. A conta de datas de empréstimo vai para empréstimos.</p>
+</div></details>
+<h4 id="exercicios-8-sem-gaveta-nova">8. Sem gaveta nova</h4>
+<p><strong>Enunciado.</strong> Em vez de criar <code>consultas</code>, a própria tela pode perguntar aos empréstimos e ao catálogo, e juntar as respostas. Isso desfaz a volta? Quando não vale?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O catálogo deixa de conhecer os empréstimos, e a volta some. Mas a conta fica dentro da tela.</p>
+<p><strong>Resposta:</strong> <strong>desfaz, e vale se só uma tela precisa da conta</strong>. Se três precisam, ela aparece três vezes, e o pacote compensa.</p>
+</div></details>
+<h4 id="exercicios-9-por-tipo-ou-por-assunto">9. Por tipo ou por assunto?</h4>
+<p><strong>Enunciado.</strong> Um projeto tem as pastas <code>telas</code>, <code>regras</code> e <code>banco</code>. Outro tem <code>sócios</code>, <code>catálogo</code> e <code>empréstimos</code>. O prazo do empréstimo mudou na tela, na regra e na tabela. Quantas pastas cada projeto abre?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> No primeiro, há um pedaço do empréstimo em cada pasta. No segundo, os três pedaços moram juntos.</p>
+<p><strong>Resposta:</strong> <strong>três pastas no primeiro e uma no segundo</strong>. Por isso o capítulo prefere separar por assunto.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-volta-que-chega-pela-metade">1. A volta que chega pela metade</h3>
+<p>O manual do Node.js mostra dois arquivos que se chamam com <code>require</code>. Para não girar sem fim, o segundo recebe o primeiro ainda inacabado, com valores que vão mudar depois.</p>
+<p><strong>O que fazer:</strong> apareceu um valor vazio logo na partida do programa? Desenhe quem chama quem entre os arquivos. Se houver volta, leve a parte comum para um terceiro arquivo.</p>
+<p><strong>Fonte:</strong> <a href="https://nodejs.org/api/modules.html#cycles" target="_blank" rel="noopener noreferrer">Node.js, módulos e voltas (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-linguagem-que-proibe">2. A linguagem que proíbe</h3>
+<p>Na linguagem Go, a regra está na definição: um pacote não pode importar a si mesmo, nem direta nem indiretamente. Quem faz uma volta não consegue montar o programa.</p>
+<p><strong>O que fazer:</strong> se a sua linguagem não proíbe, ponha a regra no projeto. Um teste que lê os <code>import</code> e procura voltas avisa no mesmo dia, e não meses depois.</p>
+<p><strong>Fonte:</strong> <a href="https://go.dev/ref/spec#Import_declarations" target="_blank" rel="noopener noreferrer">Go, definição da linguagem (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-mapa-na-primeira-semana">3. O mapa na primeira semana</h3>
+<p><strong>Exemplo nosso, inventado:</strong> quem chegou à equipe pediu um desenho do sistema e recebeu um com 200 classes. Ninguém conseguiu explicá-lo. No dia seguinte, sete caixas e as setas bastaram.</p>
+<p><strong>O que fazer:</strong> para apresentar um projeto, comece pelos pacotes. Mostre as setas e diga qual é a pior delas. Abra uma caixa só quando alguém perguntar.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir"><span>Próximo:</span> Trocar sem abrir</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

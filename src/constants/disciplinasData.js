@@ -112,6 +112,13 @@ const disciplinasData = {
       "exercicios": 72
     },
     {
+      "nome": "Sistemas Distribuídos",
+      "resumo": "Como muitos computadores parecem um só: repetir sem estrago, escolher quem manda, concordar sobre a hora, guardar cópias e provar quem é.",
+      "caminho": "/disciplinas/sistemas-distribuidos",
+      "capitulos": 13,
+      "exercicios": 104
+    },
+    {
       "nome": "Algoritmos (IF)",
       "resumo": "Como descobrir que um programa está errado, sortear sem favorecer ninguém e ir do pedido ao código, com programas de quem estava aprendendo.",
       "caminho": "/disciplinas/algoritmos-if",
@@ -131,6 +138,20 @@ const disciplinasData = {
       "caminho": "/disciplinas/analise-de-sistemas-if",
       "capitulos": 4,
       "exercicios": 32
+    },
+    {
+      "nome": "Introdução à Análise de Sistemas",
+      "resumo": "O sistema depois de pronto e a empresa em volta dele: decidir com dados, escolher, atender, prometer, mudar, crescer e desenhar por onde a informação anda.",
+      "caminho": "/disciplinas/introducao-a-analise-de-sistemas",
+      "capitulos": 7,
+      "exercicios": 56
+    },
+    {
+      "nome": "Engenharia de Software",
+      "resumo": "Perguntas que aparecem depois do básico, respondidas com números: prazo com risco, tamanho, rastro, testes, revisão, padrões, código antigo e arquitetura.",
+      "caminho": "/disciplinas/engenharia-de-software",
+      "capitulos": 8,
+      "exercicios": 64
     },
     {
       "nome": "Aplicativos e Utilitários",
@@ -278,6 +299,55 @@ const disciplinasData = {
       "caminho": "/disciplinas/falar-e-escrever-no-trabalho",
       "capitulos": 5,
       "exercicios": 45
+    },
+    {
+      "nome": "Inteligência Artificial para Devs",
+      "resumo": "Uma cooperativa de reciclagem ensina o computador a separar, prever, juntar e responder, e descobre onde ele erra.",
+      "caminho": "/disciplinas/inteligencia-artificial-para-devs",
+      "capitulos": 10,
+      "exercicios": 90
+    },
+    {
+      "nome": "Matemática e Lógica",
+      "resumo": "Uma festa junina de rua ensina a contar, ler gráficos, achar argumentos furados e provar que algo vale sempre.",
+      "caminho": "/disciplinas/matematica-e-logica",
+      "capitulos": 7,
+      "exercicios": 63
+    },
+    {
+      "nome": "Padrões de Projeto em Java",
+      "resumo": "Uma brinquedoteca de bairro mostra os padrões clássicos pelo problema que cada um resolve, e quando é melhor não usar.",
+      "caminho": "/disciplinas/padroes-de-projeto-em-java",
+      "capitulos": 11,
+      "exercicios": 99
+    },
+    {
+      "nome": "Modelagem de Sistemas em UML",
+      "resumo": "Uma casa de sementes sai do pedido e chega ao programa: pacotes, peças, máquinas, casos de uso, classes, estados e mensagens.",
+      "caminho": "/disciplinas/modelagem-de-sistemas-em-uml",
+      "capitulos": 6,
+      "exercicios": 54
+    },
+    {
+      "nome": "Sistemas Operacionais (ADS)",
+      "resumo": "O computador de uma associação de bairro, com Linux: quem pode mexer, quem passa na frente, o que cabe na memória e onde o arquivo mora.",
+      "caminho": "/disciplinas/sistemas-operacionais-ads",
+      "capitulos": 10,
+      "exercicios": 90
+    },
+    {
+      "nome": "Paradigmas em Python",
+      "resumo": "Uma linguagem e três estilos de programar: a caderneta da cantina, a caixa d'água da escola, os ingressos do cineclube e um contador que erra.",
+      "caminho": "/disciplinas/paradigmas-em-python",
+      "capitulos": 8,
+      "exercicios": 72
+    },
+    {
+      "nome": "Segurança da Informação",
+      "resumo": "Uma clínica veterinária aprende a se defender: o que proteger, quem entra, que chave usar, quanto risco aceitar e o que fazer se tudo parar.",
+      "caminho": "/disciplinas/seguranca-da-informacao",
+      "capitulos": 8,
+      "exercicios": 72
     }
   ]
 };

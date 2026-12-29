@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deixe recado | Sistemas Distribuídos | learnTECH</title>
+    <meta name="description" content="Filas, avisos a um grupo, boatos e murais: como conversar com quem não está lá agora." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/deixe-recado" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Deixe recado | Sistemas Distribuídos | learnTECH" />
+    <meta property="og:description" content="Filas, avisos a um grupo, boatos e murais: como conversar com quem não está lá agora." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/deixe-recado" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a></li>
+            <li><span aria-current="page">Deixe recado</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Distribuídos: capítulo 9 de 13</p>
+        <h1>Deixe recado</h1>
+        <p class="faixa__resumo">Filas, avisos a um grupo, boatos e murais: como conversar com quem não está lá agora.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/deixe-recado">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quem-manda-e-quem-recebe-nao-precisam-estar-juntos">A ideia central: quem manda e quem recebe não precisam estar juntos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-fila-de-pedidos">Exemplo completo: a fila de pedidos</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-para-muitos">Um para muitos</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-boato">O boato</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-nao-pode-parar-o-fluxo">O que não pode parar: o fluxo</a></li>
+                  <li class="guia-sumario__n3"><a href="#coordenar-sem-se-conhecer">Coordenar sem se conhecer</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-chamada-ou-recado">Passo a passo: chamada ou recado?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-fila">A fila</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quantos-atendentes">1. Quantos atendentes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-tres-horas-depois">2. Três horas depois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-prazo-curto-demais">3. Prazo curto demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ordem-e-boato">Ordem e boato</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-1-2-5-e-4">4. 1, 2, 5 e 4</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quatro-rodadas">5. Quatro rodadas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fluxo-e-mural">Fluxo e mural</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-menor-reserva">6. A menor reserva</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-mesma-ordem">7. A mesma ordem?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ler-e-depois-tirar">8. Ler e depois tirar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-trinta-segundos-para-terminar">1. Trinta segundos para terminar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-certificado-que-travava-a-tela">2. O certificado que travava a tela</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-fila-que-ninguem-media">3. A fila que ninguém media</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Telefonar só funciona se o outro atender. Um bilhete espera. A biblioteca do Centro fecha às 18h, e os pedidos das 20h não precisam se perder: basta deixar recado. Metade dos sistemas distribuídos vive de recados.</p>
+<p><strong>Antes de começar:</strong> a chamada de longe, no <a href="/disciplinas/sistemas-distribuidos/chamar-de-longe">capítulo 8</a>.</p>
+<h3 id="a-ideia-central-quem-manda-e-quem-recebe-nao-precisam-estar-juntos">A ideia central: quem manda e quem recebe não precisam estar juntos</h3>
+<p>Há duas perguntas, e elas são independentes:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quem manda e quem recebe não precisam estar juntos: Guardado: o recado espera, Passageiro: se o outro não está, perdeu" tabindex="0"><table>
+<thead><tr><td></td><th scope="col"><strong>Guardado:</strong> o recado espera</th><th scope="col"><strong>Passageiro:</strong> se o outro não está, perdeu</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Quem manda segue em frente</strong></th><td>e-mail, fila</td><td>aviso por UDP</td></tr>
+<tr><th scope="row"><strong>Quem manda espera</strong></th><td>até a fila guardar</td><td>a chamada do capítulo 8</td></tr>
+</tbody></table></div>
+<p>Guardar o recado separa os dois <strong>no tempo</strong>. Quem manda também não precisa saber <strong>quem</strong> vai ler: isso os separa no espaço. É mais trabalho para montar, e muito menos para mudar depois.</p>
+<h3 id="exemplo-completo-a-fila-de-pedidos">Exemplo completo: a fila de pedidos</h3>
+<p>O Centro deixa os pedidos numa fila. Quem atende pega um, trabalha e <strong>confirma</strong>. Só com a confirmação o recado some.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>pôr Iracema -&gt; 1
+pôr Vidas Secas -&gt; 2
+pegar -&gt; 1 Iracema
+pegar -&gt; 2 Vidas Secas
+confirmar 1 -&gt; sim
+venceu 2 -&gt; volta
+pegar -&gt; 2 Vidas Secas
+confirmar 2 -&gt; sim
+pegar -&gt; vazia</code></pre></div>
+<p>Na sexta linha, quem pegou o 2 caiu no meio. O prazo venceu, e o recado voltou para a fila. Ninguém perdeu o pedido.</p>
+<p>O preço: e se ele tivesse <strong>terminado</strong>, e caído antes de confirmar? O 2 seria feito duas vezes. A fila promete <strong>pelo menos uma vez</strong>. Quem atende reconhece o repetido pelo número.</p>
+<p>O padrão <a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html" target="_blank" rel="noopener noreferrer">MQTT<span class="sr-only"> (abre em nova aba)</span></a>, usado por sensores, deixa escolher por recado: no máximo uma vez, pelo menos uma ou exatamente uma. Cada degrau custa mais mensagens.</p>
+<p><strong>O recado que nunca dá certo.</strong> Falhou, voltou, falhou, voltou. Depois de 5 vezes, tire-o do caminho, para uma fila à parte, e avise uma pessoa.</p>
+<h3 id="um-para-muitos">Um para muitos</h3>
+<p><strong>Multicast</strong> é mandar a um grupo. Por fora, parece uma mensagem só. Três graus de cuidado:</p>
+<ul>
+<li><strong>sem garantia:</strong> alguém pode não receber;</li>
+<li><strong>confiável:</strong> todos os vivos recebem, ou ninguém;</li>
+<li><strong>em ordem:</strong> e aí há três ordens.</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: Um para muitos: Ordem, Garante, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Ordem</th><th scope="col">Garante</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>de quem manda</strong> (FIFO)</td><td>as de cada um chegam na ordem em que ele mandou</td><td>&quot;abri&quot; antes de &quot;fechei&quot;</td></tr>
+<tr><td><strong>causal</strong></td><td>a resposta nunca chega antes da pergunta</td><td>&quot;sim&quot; depois de &quot;abrimos sábado?&quot;</td></tr>
+<tr><td><strong>total</strong></td><td><strong>todos</strong> recebem na mesma ordem, seja ela qual for</td><td>duas contas sobre a mesma multa</td></tr>
+</tbody></table></div>
+<p>A causal usa o vetor do <a href="/disciplinas/sistemas-distribuidos/que-horas-sao-depende">capítulo 5</a>: a mensagem leva o que quem mandou já tinha visto. Chega o &quot;sim&quot; de Beto, com &quot;já vi 1 de Ana&quot;? Se a de Ana ainda não chegou, o &quot;sim&quot; espera.</p>
+<p>A total, sozinha, não obriga as outras duas. Muitos sistemas juntam. E por que ela importa? A cópia 1 recebe &quot;multa de 10&quot; e depois &quot;dobre a multa&quot;: 20. A cópia 2 recebe ao contrário: 10. As mesmas mensagens, e duas verdades.</p>
+<p>Uma saída é um <strong>numerador</strong>. Tudo passa por ele, que dá um número. Cada um só entrega o seguinte, e guarda os adiantados:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>2 dobre a multa
+1 multa de 10
+4 avise a pessoa
+3 desconto de 5</code></pre></div>
+<p>Chegou assim, embaralhado. Entregou-se 1, 2, 3, 4. Se o 3 se perdesse, o 4 ficaria <strong>preso</strong>, até alguém reenviar o 3. Se o numerador cair, faz-se uma <a href="/disciplinas/sistemas-distribuidos/quem-manda-quando-o-chefe-some">eleição</a>. Sem numerador, dá para usar os números do <a href="/disciplinas/sistemas-distribuidos/que-horas-sao-depende">capítulo 5</a>, com mais mensagens.</p>
+<h3 id="o-boato">O boato</h3>
+<p>Contar uma novidade a cem computadores sem uma lista central. Cada um que sabe conta, a cada rodada, a <strong>um</strong> sorteado. Uma das corridas, com 100:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O boato: Rodada, 0, 3, 5, 6, 7, 8, 9, 10, 11, 12" tabindex="0"><table>
+<thead><tr><th scope="col">Rodada</th><th scope="col">0</th><th scope="col">3</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead>
+<tbody>
+<tr><td>Sabem</td><td>1</td><td>8</td><td>28</td><td>43</td><td>62</td><td>79</td><td>89</td><td>97</td><td>99</td><td><strong>100</strong></td></tr>
+</tbody></table></div>
+<p>No começo dobra. No fim, demora: quase todos os sorteados já sabem. Em mil corridas, a média foi de <strong>12,3</strong> rodadas. Com 1.000 computadores, em 300 corridas, <strong>18,1</strong>: dez vezes mais gente, e só 6 rodadas a mais.</p>
+<p>O preço são as mensagens repetidas: 556, em média, para 100. Uma lista central gastaria 99. Em troca, <strong>qualquer um</strong> pode cair no meio, e a novidade continua.</p>
+<p><strong>Contar ou perguntar?</strong> No que vimos, quem sabe <strong>conta</strong>. Dá para fazer o contrário: a cada rodada, cada um <strong>pergunta</strong> a um sorteado &quot;tem novidade?&quot;. Ou os dois. Em mil corridas, com 100 computadores:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O boato: Jeito, Rodadas, Depois da metade" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Rodadas</th><th scope="col">Depois da metade</th></tr></thead>
+<tbody>
+<tr><td>contar</td><td>12,3</td><td>5,4</td></tr>
+<tr><td>perguntar</td><td>9,8</td><td>2,8</td></tr>
+<tr><td>os dois</td><td><strong>6,5</strong></td><td>2,1</td></tr>
+</tbody></table></div>
+<p>No fim, quase todos sabem. Quem <strong>conta</strong> sorteia gente que já sabe. Quem ainda não sabe e <strong>pergunta</strong> quase sempre acerta. Em compensação, sem novidade nenhuma, as perguntas continuam. Duas cópias que se comparam e se igualam assim, de tempos em tempos, fazem <strong>anti-entropia</strong>.</p>
+<p><strong>Apagar é difícil.</strong> Você apaga um dado, e um atrasado conta de novo o boato antigo. O apagado volta. Por isso se espalha um boato <strong>de que foi apagado</strong>, com data.</p>
+<p>A <a href="/laboratorio/deixe-recado">demonstração</a> espalha um boato, faz uma fila crescer e escolhe a reserva de um áudio.</p>
+<h3 id="o-que-nao-pode-parar-o-fluxo">O que não pode parar: o fluxo</h3>
+<p>Áudio e vídeo são recados com hora marcada. Um pedaço atrasado vale tanto quanto um perdido. Combina-se a <strong>qualidade do serviço</strong>: quantos bits por segundo, quanto atraso, quanta <strong>variação</strong> no atraso.</p>
+<p>A variação se resolve com uma <strong>reserva</strong>: comece a tocar um pouco depois. Os pedaços levaram 50, 60, 110 e 55 ms. Com 100 ms de reserva, o terceiro chega tarde. Com 120, nenhum. Quem conversa ao vivo não aceita reserva grande; quem vê um filme, sim. O <a href="https://www.rfc-editor.org/rfc/rfc3550.txt" target="_blank" rel="noopener noreferrer">RTP<span class="sr-only"> (abre em nova aba)</span></a> leva, em cada pedaço, um número e a hora, para tocar na ordem e juntar som e imagem.</p>
+<h3 id="coordenar-sem-se-conhecer">Coordenar sem se conhecer</h3>
+<p><strong>Publicar e assinar.</strong> Quem tem a novidade publica. Quem quer, assina:</p>
+<ul>
+<li><strong>por assunto:</strong> &quot;livros/novos&quot;;</li>
+<li><strong>por conteúdo:</strong> &quot;livro novo, infantil, com mais de 3 exemplares&quot;. É mais útil, e mais caro: alguém compara cada publicação com cada assinatura.</li>
+</ul>
+<p><strong>O mural.</strong> Outra ideia é um lugar comum com fichas, o <strong>espaço de tuplas</strong>, da linguagem <a href="https://en.wikipedia.org/wiki/Linda_%28coordination_language%29" target="_blank" rel="noopener noreferrer">Linda<span class="sr-only"> (abre em nova aba)</span></a>. São três operações, e procura-se por um molde, em que <code>?</code> aceita qualquer coisa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>pôr pedido, Iracema, Centro
+pôr pedido, Vidas Secas, Norte
+ler pedido, ?, Norte -&gt; pedido, Vidas Secas, Norte
+tirar pedido, ?, ? -&gt; pedido, Iracema, Centro
+tirar pedido, ?, ? -&gt; pedido, Vidas Secas, Norte
+tirar pedido, ?, ? -&gt; nada</code></pre></div>
+<p><strong>Tirar</strong> é atômico: dois atendentes nunca tiram a mesma ficha. O mural vira uma fila, uma tranca e um quadro de avisos, sem que ninguém saiba quem está do outro lado. Com várias cópias do mural, tirar exige que elas concordem, e volta o <a href="/disciplinas/sistemas-distribuidos/tres-copias-tres-opinioes">capítulo 6</a>.</p>
+<h3 id="passo-a-passo-chamada-ou-recado">Passo a passo: chamada ou recado?</h3>
+<ol>
+<li>Quem pede precisa da resposta <strong>agora</strong>? Chamada.</li>
+<li>Pode ser depois? Recado guardado.</li>
+<li>Um ou muitos leem? Fila ou assinatura.</li>
+<li>A ordem importa? Entre quais recados? Quase nunca é entre todos.</li>
+<li>Quem lê reconhece o repetido?</li>
+<li>Para onde vai o que falhou 5 vezes?</li>
+<li>Meça o <strong>tamanho</strong> da fila. Se só cresce, falta quem atenda.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Procure algo no seu projeto que a pessoa espera, sem precisar. Daria para deixar recado?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Para as filas, compare quanto chega com quanto sai. Para as ordens, pergunte quem precisa concordar.</p>
+<h3 id="exercicios-a-fila">A fila</h3>
+<h4 id="exercicios-1-quantos-atendentes">1. Quantos atendentes</h4>
+<p><strong>Enunciado.</strong> Chegam 12 recados por minuto. Cada atendente faz 5. Quantos atendentes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> <code>12/5</code> dá 2,4: são <strong>3</strong>. Com 2, a fila cresce 2 por minuto.</p>
+</div></details>
+<h4 id="exercicios-2-tres-horas-depois">2. Três horas depois</h4>
+<p><strong>Enunciado.</strong> Com 2 atendentes, quantos recados esperam depois de 3 horas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> São <code>(12 - 2*5)*60*3</code>, e isso dá <strong>360</strong> recados.</p>
+</div></details>
+<h4 id="exercicios-3-prazo-curto-demais">3. Prazo curto demais</h4>
+<p><strong>Enunciado.</strong> O trabalho leva 40 s, e o prazo da fila é 30 s. O que se vê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Todo recado volta e é feito <strong>duas vezes</strong> ou mais, sem erro nenhum aparecer.</p>
+</div></details>
+<h3 id="exercicios-ordem-e-boato">Ordem e boato</h3>
+<h4 id="exercicios-4-1-2-5-e-4">4. 1, 2, 5 e 4</h4>
+<p><strong>Enunciado.</strong> Chegaram os números 1, 2, 5 e 4, nesta ordem. O que já foi entregue?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Só <strong>1 e 2</strong>. O 4 e o 5 esperam o 3.</p>
+</div></details>
+<h4 id="exercicios-5-quatro-rodadas">5. Quatro rodadas</h4>
+<p><strong>Enunciado.</strong> No boato, quantos podem saber depois de 4 rodadas, no máximo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Dobrando sempre: <code>2*2*2*2</code> dá <strong>16</strong>.</p>
+</div></details>
+<h3 id="exercicios-fluxo-e-mural">Fluxo e mural</h3>
+<h4 id="exercicios-6-a-menor-reserva">6. A menor reserva</h4>
+<p><strong>Enunciado.</strong> Os atrasos foram 80, 95, 130 e 90 ms. Qual é a menor reserva sem falha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <strong>130</strong> ms. Ou 95, aceitando perder um pedaço em quatro.</p>
+</div></details>
+<h4 id="exercicios-7-a-mesma-ordem">7. A mesma ordem?</h4>
+<p><strong>Enunciado.</strong> &quot;Multa de 10&quot; e &quot;avise a Ana sobre o evento&quot; precisam da mesma ordem em todas as cópias?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Não</strong>: uma não mexe na outra. Ordenar só o que se cruza sai mais barato.</p>
+</div></details>
+<h4 id="exercicios-8-ler-e-depois-tirar">8. Ler e depois tirar</h4>
+<p><strong>Enunciado.</strong> Dois atendentes usam &quot;ler&quot; e depois &quot;tirar&quot;. Qual é o erro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Entre os dois passos, o outro pode tirar a ficha. Use <strong>só tirar</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-trinta-segundos-para-terminar">1. Trinta segundos para terminar</h3>
+<p>Na fila da Amazon, a SQS, quem pega um recado o esconde dos outros por <strong>30 segundos</strong>, se nada for mudado. Terminou? Apague. Não apagou a tempo? Ele reaparece, e outro o pega. O prazo pode ir a 12 horas, e dá para renová-lo no meio do trabalho.</p>
+<p>O recado que sempre falha tem saída própria. Você escolhe quantas vezes ele pode ser recebido; depois disso, ele vai para uma <strong>fila à parte</strong>, onde uma pessoa olha. A página avisa: com o número em 1, uma falha à toa já tira o recado do caminho.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html" target="_blank" rel="noopener noreferrer">AWS, o prazo na fila<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html" target="_blank" rel="noopener noreferrer">a fila dos que falharam<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-certificado-que-travava-a-tela">2. O certificado que travava a tela</h3>
+<p><strong>Exemplo nosso.</strong> Ao terminar o curso, a pessoa esperava doze segundos pelo PDF. Ninguém precisa dele naquele instante. O pedido foi para uma fila, a tela diz &quot;enviamos por e-mail em instantes&quot;, e a pessoa segue a vida.</p>
+<h3 id="usos-praticos-3-a-fila-que-ninguem-media">3. A fila que ninguém media</h3>
+<p><strong>Exemplo nosso.</strong> Os avisos saíam com seis horas de atraso, e nenhum erro aparecia. A fila crescia desde segunda. Agora há um alarme para a <strong>idade</strong> do recado mais velho: passou de dez minutos, alguém é avisado.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Distribuídos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-distribuidos/chamar-de-longe"><span>Anterior:</span> Chamar de longe</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-distribuidos/quem-guarda-este-nome"><span>Próximo:</span> Quem guarda este nome?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

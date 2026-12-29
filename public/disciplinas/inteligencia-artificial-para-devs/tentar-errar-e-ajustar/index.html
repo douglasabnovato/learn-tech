@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tentar, errar e ajustar | Inteligência Artificial para Devs | learnTECH</title>
+    <meta name="description" content="Aprender com o prêmio: explorar, aproveitar e deixar a nota escorrer para trás." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/tentar-errar-e-ajustar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Tentar, errar e ajustar | Inteligência Artificial para Devs | learnTECH" />
+    <meta property="og:description" content="Aprender com o prêmio: explorar, aproveitar e deixar a nota escorrer para trás." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-artificial-para-devs/tentar-errar-e-ajustar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/inteligencia-artificial-para-devs">Inteligência Artificial para Devs</a></li>
+            <li><span aria-current="page">Tentar, errar e ajustar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Inteligência Artificial para Devs: capítulo 5 de 10</p>
+        <h1>Tentar, errar e ajustar</h1>
+        <p class="faixa__resumo">Aprender com o prêmio: explorar, aproveitar e deixar a nota escorrer para trás.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/tentar-errar-e-ajustar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-aprender-com-o-premio">A ideia central: aprender com o prêmio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-tres-horarios">Exemplo completo: três horários</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-o-premio-demora">Quando o prêmio demora</a></li>
+                  <li class="guia-sumario__n3"><a href="#premio-negativo-nao-e-reforco-negativo">Prêmio negativo não é &quot;reforço negativo&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-antes-de-deixar-o-programa-tentar">Passo a passo: antes de deixar o programa tentar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-explorar-ou-aproveitar">Explorar ou aproveitar?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-sem-curiosidade">1. Sem curiosidade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quantos-sorteios">2. Quantos sorteios?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-metade-sorteada">3. Metade sorteada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-nota-que-escorre">A nota que escorre</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-as-duas-ultimas-casas">4. As duas últimas casas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-primeira-casa">5. A primeira casa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-passo-de-graca">6. Passo de graça</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-premio-certo">O prêmio certo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-robo-esperto">7. O robô esperto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-alguem-ensinou">8. Alguém ensinou?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-teste-em-pessoas">9. O teste em pessoas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-milhao-e-meio-de-partidas">1. Um milhão e meio de partidas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-barco-que-nao-terminava-a-corrida">2. O barco que não terminava a corrida</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-que-noticia-mostrar-agora">3. Que notícia mostrar agora?</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Qual é o melhor horário para passar numa rua? Ninguém sabe. Não há caderno com a resposta certa. Há só um jeito: passar de manhã, de tarde, de noite, e ver quanto veio. Mas cada teste num horário ruim é um caminhão meio vazio. &quot;Então a gente testa até quando?&quot;, pergunta Ivone.</p>
+<p><strong>Para quem é.</strong> Quem tem uma decisão que se repete e um resultado para medir.</p>
+<h3 id="a-ideia-central-aprender-com-o-premio">A ideia central: aprender com o prêmio</h3>
+<p>No <strong>aprendizado por reforço</strong>, ninguém mostra a resposta. Há um <strong>agente</strong> que olha o <strong>estado</strong>, escolhe uma <strong>ação</strong> e recebe um <strong>prêmio</strong>, um número que pode ser negativo. O objetivo é juntar o maior prêmio ao longo do tempo.</p>
+<p>E aparece um dilema que não havia antes:</p>
+<ul>
+<li><strong>aproveitar:</strong> repetir o que deu certo até agora;</li>
+<li><strong>explorar:</strong> tentar o que parece pior, porque talvez não seja.</li>
+</ul>
+<h3 id="exemplo-completo-tres-horarios">Exemplo completo: três horários</h3>
+<p>A média verdadeira é 20 sacos de manhã, 26 à tarde e 23 à noite, com muita variação. O programa não sabe disso. Ele testa cada horário uma vez e depois escolhe o de melhor média, mas, com certa <strong>curiosidade</strong>, sorteia:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>let semente = 7;
+const sorteio = () =&gt; (semente = (semente * 48271) % 2147483647) / 2147483647;
+const verdade = { manhã: 20, tarde: 26, noite: 23 };
+const horarios = Object.keys(verdade);
+function passar(curiosidade, viagens) {
+  const soma = { manhã: 0, tarde: 0, noite: 0 }, vezes = { manhã: 0, tarde: 0, noite: 0 };
+  let total = 0;
+  for (let i = 0; i &lt; viagens; i++) {
+    let h;
+    if (i &lt; 3) h = horarios[i];
+    else if (sorteio() &lt; curiosidade) h = horarios[Math.floor(sorteio() * 3)];
+    else h = horarios.reduce((a, b) =&gt; (soma[b] / vezes[b] &gt; soma[a] / vezes[a] ? b : a));
+    const veio = verdade[h] + (sorteio() - 0.5) * 20;
+    soma[h] += veio; vezes[h]++; total += veio;
+  }
+  return { media: total / viagens, achou: vezes.tarde &gt; vezes.manhã &amp;&amp; vezes.tarde &gt; vezes.noite };
+}
+for (const curiosidade of [0, 0.1, 0.5, 1]) {
+  semente = 7;
+  const mil = Array.from({ length: 1000 }, () =&gt; passar(curiosidade, 300));
+  console.log(`curiosidade ${curiosidade}: ${(mil.reduce((s, r) =&gt; s + r.media, 0) / 1000).toFixed(1)} sacos, achou a tarde em ${mil.filter((r) =&gt; r.achou).length} de 1000`);
+}</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>curiosidade 0: 25.1 sacos, achou a tarde em 756 de 1000
+curiosidade 0.1: 25.4 sacos, achou a tarde em 939 de 1000
+curiosidade 0.5: 24.4 sacos, achou a tarde em 994 de 1000
+curiosidade 1: 23.0 sacos, achou a tarde em 328 de 1000</samp></pre>
+<p>Leia de cima para baixo:</p>
+<ul>
+<li><strong>Sem curiosidade</strong>, em cerca de um quarto das histórias ele se prende ao horário errado: a tarde teve azar no primeiro teste e nunca mais teve chance.</li>
+<li><strong>Com um pouco</strong>, quase sempre acha, e perde pouco testando.</li>
+<li><strong>Com metade</strong>, acha quase sempre, mas gasta metade das viagens sorteando.</li>
+<li><strong>Só curiosidade</strong> não aproveita nada do que aprendeu.</li>
+</ul>
+<p>Esse problema tem nome: <strong>bandido de vários braços</strong>, por causa das máquinas de cassino.</p>
+<h3 id="quando-o-premio-demora">Quando o prêmio demora</h3>
+<p>Às vezes, o prêmio só vem no fim. Um carrinho está na casa 0 de um corredor e precisa chegar à prensa, na casa 5. Cada passo custa 1, menos o que chega, que vale 10. Qual passo foi o bom, se só o último pagou?</p>
+<p>A saída é guardar uma nota para cada par <strong>estado e ação</strong> e deixar o prêmio <strong>escorrer para trás</strong>: a nota de um passo é o que ele pagou, mais um pedaço da melhor nota do lugar aonde ele levou. É o <strong>Q-learning</strong>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>semente = 7;
+const nota = Array.from({ length: 6 }, () =&gt; [0, 0]);
+const passos = [];
+for (let volta = 0; volta &lt; 30; volta++) {
+  let casa = 0, dados = 0;
+  while (casa !== 5) {
+    const empate = nota[casa][0] === nota[casa][1];
+    const acao = empate || sorteio() &lt; 0.1 ? Math.floor(sorteio() * 2) : Number(nota[casa][1] &gt; nota[casa][0]);
+    const nova = Math.max(0, casa + (acao === 1 ? 1 : -1));
+    const premio = nova === 5 ? 10 : -1;
+    nota[casa][acao] += 0.5 * (premio + 0.9 * Math.max(...nota[nova]) - nota[casa][acao]);
+    casa = nova; dados++;
+  }
+  passos.push(dados);
+}
+console.log('passos por volta:', passos.join(' '));
+console.log('nota de ir à direita:', nota.slice(0, 5).map((n) =&gt; n[1].toFixed(1)).join(' | '));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>passos por volta: 9 9 12 9 5 8 6 7 5 7 5 5 5 5 5 5 5 5 6 8 5 5 5 5 5 7 5 5 7 5
+nota de ir à direita: 3.1 | 4.6 | 6.2 | 8.0 | 10.0</samp></pre>
+<p>A terceira volta levou 12 passos, e a quarta ainda levou 9. Da décima primeira em diante, quase sempre 5, o mínimo. Os 6, 7 e 8 que sobram são a curiosidade. E as notas crescem perto da prensa: o prêmio escorreu.</p>
+<h3 id="premio-negativo-nao-e-reforco-negativo">Prêmio negativo não é &quot;reforço negativo&quot;</h3>
+<p>Na psicologia, <strong>reforço negativo</strong> é tirar algo ruim, e também aumenta o comportamento. <strong>Punição</strong> é o que diminui. Em programação, só se fala em prêmio maior ou menor. Vale saber a diferença ao ler textos das duas áreas.</p>
+<h3 id="passo-a-passo-antes-de-deixar-o-programa-tentar">Passo a passo: antes de deixar o programa tentar</h3>
+<ol>
+<li>O erro de teste é barato e tem volta? Se não, treine em simulação, ou não use.</li>
+<li>Escreva o prêmio e pergunte: como alguém preguiçoso ganharia esse prêmio sem fazer o trabalho?</li>
+<li>Comece com poucas ações.</li>
+<li>Defina a curiosidade e o limite do que se pode testar.</li>
+<li>Compare com uma escolha fixa.</li>
+<li>O mundo muda? Mantenha um pouco de curiosidade para sempre.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escolha uma meta com número no seu trabalho e descubra um jeito de bater a meta sem fazer o que ela queria.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os prêmios do corredor: −1 por passo e 10 para o passo que chega à prensa. Cada casa recebe 0,9 da nota seguinte.</p>
+<h3 id="exercicios-explorar-ou-aproveitar">Explorar ou aproveitar?</h3>
+<h4 id="exercicios-1-sem-curiosidade">1. Sem curiosidade</h4>
+<p><strong>Enunciado.</strong> As médias até agora são: manhã 22, tarde 19, noite 21. Sem curiosidade, que horário vem a seguir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Ele escolhe sempre a maior média já vista.</p>
+<p><strong>Resposta:</strong> <strong>a manhã, e assim até a média dela cair abaixo de 21</strong>. A tarde pode ter tido azar e nunca saberemos.</p>
+</div></details>
+<h4 id="exercicios-2-quantos-sorteios">2. Quantos sorteios?</h4>
+<p><strong>Enunciado.</strong> Com curiosidade de 0,1, em cerca de quantas de 300 viagens o programa sorteia o horário?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 0,1 × 300 = 30. Em um terço delas, o sorteio cai no próprio melhor horário.</p>
+<p><strong>Resposta:</strong> <strong>umas 30 viagens, em média, são sorteadas</strong>. Umas 20 vão para outro horário.</p>
+</div></details>
+<h4 id="exercicios-3-metade-sorteada">3. Metade sorteada</h4>
+<p><strong>Enunciado.</strong> Por que a curiosidade de 0,5 rende menos, se quase sempre descobre que a tarde é melhor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Metade das viagens vai para um horário qualquer, com média (20 + 26 + 23) ÷ 3 = 23. A outra rende 26. (23 + 26) ÷ 2 = 24,5.</p>
+<p><strong>Resposta:</strong> <strong>porque gasta metade das viagens sorteando</strong>. Dá uns 24,5 sacos, perto dos 24,4 do programa.</p>
+</div></details>
+<h3 id="exercicios-a-nota-que-escorre">A nota que escorre</h3>
+<h4 id="exercicios-4-as-duas-ultimas-casas">4. As duas últimas casas</h4>
+<p><strong>Enunciado.</strong> Qual é a nota certa de ir à direita na casa 4? E na casa 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Na 4, o passo chega à prensa: 10. Na 3: −1 + 0,9 × 10 = 8.</p>
+<p><strong>Resposta:</strong> <strong>10 na casa 4 e 8 na casa 3</strong>. O programa chegou a 10,0 e 8,0 sem saber a conta.</p>
+</div></details>
+<h4 id="exercicios-5-a-primeira-casa">5. A primeira casa</h4>
+<p><strong>Enunciado.</strong> E na casa 0, com escolhas perfeitas até o fim, quanto vale ir à direita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Continue para trás: 10; 8; −1 + 0,9 × 8 = 6,2; −1 + 0,9 × 6,2 = 4,58; −1 + 0,9 × 4,58 ≈ 3,12.</p>
+<p><strong>Resposta:</strong> <strong>uns 3,12, bem menos do que os 10 da ponta</strong>. O programa mostrou 3,1.</p>
+</div></details>
+<h4 id="exercicios-6-passo-de-graca">6. Passo de graça</h4>
+<p><strong>Enunciado.</strong> Se cada passo custasse zero, o programa ainda aprenderia a ir direto para a prensa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O pedaço de 0,9 faz o prêmio distante valer menos: chegar em 5 passos vale mais do que em 9.</p>
+<p><strong>Resposta:</strong> <strong>sim, por causa do pedaço de 0,9</strong>. Sem custo e com 1 no lugar de 0,9, enrolar sairia de graça.</p>
+</div></details>
+<h3 id="exercicios-o-premio-certo">O prêmio certo</h3>
+<h4 id="exercicios-7-o-robo-esperto">7. O robô esperto</h4>
+<p><strong>Enunciado.</strong> O prêmio de um robô de limpeza é a sujeira recolhida. Como ele pode ganhar mais sem limpar melhor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ele ganha por recolher, e não por deixar limpo.</p>
+<p><strong>Resposta:</strong> <strong>derruba o cesto e recolhe tudo de novo</strong>. Melhor premiar o chão limpo.</p>
+</div></details>
+<h4 id="exercicios-8-alguem-ensinou">8. Alguém ensinou?</h4>
+<p><strong>Enunciado.</strong> Aprender com o prêmio é o mesmo que aprendizado supervisionado? O que falta no prêmio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> No supervisionado, cada exemplo traz a resposta certa.</p>
+<p><strong>Resposta:</strong> <strong>não: o prêmio só diz quanto valeu</strong>. Ele não conta qual seria a melhor ação.</p>
+</div></details>
+<h4 id="exercicios-9-o-teste-em-pessoas">9. O teste em pessoas</h4>
+<p><strong>Enunciado.</strong> Por que não se testa um remédio só com um programa curioso, que tenta e ajusta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Cada tentativa errada cai sobre uma pessoa.</p>
+<p><strong>Resposta:</strong> <strong>porque o erro de teste ali não é barato</strong>. Esse estudo tem regras, limites e gente responsável por parar.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-um-milhao-e-meio-de-partidas">1. Um milhão e meio de partidas</h3>
+<p>O TD-Gammon aprendeu gamão jogando contra si mesmo. Em 1993, depois de 1,5 milhão de partidas, jogava num nível pouco abaixo do dos melhores jogadores da época.</p>
+<p><strong>O que fazer:</strong> antes de escolher esse caminho, pergunte se dá para simular o problema. Num jogo, errar um milhão de vezes sai barato. Numa entrega de verdade, não.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/TD-Gammon" target="_blank" rel="noopener noreferrer">Wikipédia, TD-Gammon (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-barco-que-nao-terminava-a-corrida">2. O barco que não terminava a corrida</h3>
+<p>Num jogo de barcos, os pontos vinham de alvos no caminho. O agente achou uma lagoa e ficou girando nela, batendo nos mesmos três alvos. Fez, em média, 20% mais pontos que jogadores humanos, sem terminar a corrida.</p>
+<p><strong>O que fazer:</strong> antes de ligar o treino, escreva três jeitos de ganhar o prêmio sem fazer o trabalho. Depois, mude o prêmio.</p>
+<p><strong>Fonte:</strong> <a href="https://openai.com/index/faulty-reward-functions/" target="_blank" rel="noopener noreferrer">OpenAI, prêmios mal escolhidos (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-que-noticia-mostrar-agora">3. Que notícia mostrar agora?</h3>
+<p>Um trabalho sobre notícias personalizadas trata a escolha da matéria como um bandido: o programa escolhe com o que sabe da pessoa e das matérias, vê se houve clique e ajusta a escolha.</p>
+<p><strong>O que fazer:</strong> se for usar cliques como prêmio, meça também o que o clique não conta: quem voltou, quem reclamou, quem leu até o fim.</p>
+<p><strong>Fonte:</strong> <a href="https://arxiv.org/abs/1003.0146" target="_blank" rel="noopener noreferrer">arXiv, notícias personalizadas como bandido (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Inteligência Artificial para Devs do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/inteligencia-artificial-para-devs/juntar-sem-ninguem-dizer-o-nome"><span>Anterior:</span> Juntar sem ninguém dizer o nome</a>
+          <a class="passar__depois" href="/disciplinas/inteligencia-artificial-para-devs/um-neuronio"><span>Próximo:</span> Um neurônio</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
