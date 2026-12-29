@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contar e deslocar | Circuitos Digitais | learnTECH</title>
+    <meta name="description" content="Dividir um ritmo e contar são o mesmo circuito. Passar o bit ao vizinho leva um byte por um fio só." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/contar-e-deslocar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Contar e deslocar | Circuitos Digitais | learnTECH" />
+    <meta property="og:description" content="Dividir um ritmo e contar são o mesmo circuito. Passar o bit ao vizinho leva um byte por um fio só." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/contar-e-deslocar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/circuitos-digitais">Circuitos Digitais</a></li>
+            <li><span aria-current="page">Contar e deslocar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Circuitos Digitais: capítulo 6 de 10</p>
+        <h1>Contar e deslocar</h1>
+        <p class="faixa__resumo">Dividir um ritmo e contar são o mesmo circuito. Passar o bit ao vizinho leva um byte por um fio só.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/contar-e-deslocar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quem-vira-pela-metade-divide-por-dois">A ideia central: quem vira pela metade divide por dois</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-7-mais-1-de-dois-jeitos">Exemplo completo: 7 mais 1, de dois jeitos</a></li>
+                  <li class="guia-sumario__n3"><a href="#contar-ate-dez">Contar até dez</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-baixo-e-a-partir-de-onde-quiser">Para baixo, e a partir de onde quiser</a></li>
+                  <li class="guia-sumario__n3"><a href="#deslocar">Deslocar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-contador">Passo a passo: um contador</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quantos-bits">Quantos bits</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-ate-noventa-e-nove">1. Até noventa e nove</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-sessenta-por-segundo">2. Sessenta por segundo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-se-ve-no-meio">O que se vê no meio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quinze-vira-zero">3. Quinze vira zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-de-cinco-para-seis">4. De cinco para seis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quando-o-terceiro-vira">5. Quando o terceiro vira</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fio-luz-e-sequencia">Fio, luz e sequência</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-que-letra-veio">6. Que letra veio?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-uma-luz-lenta">7. Uma luz lenta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-um-ciclo-curto">8. Um ciclo curto</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-dia-em-que-a-semana-voltou-a-zero">1. O dia em que a semana voltou a zero</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-teste-que-esperava-49-dias">2. O teste que esperava 49 dias</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-numero-que-nao-existia">3. O número que não existia</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Dentro de um relógio de pulso, um cristal treme 32.768 vezes por segundo. Número estranho? É 2 multiplicado por si mesmo 15 vezes. Quinze peças iguais, uma atrás da outra, e o tremor vira um tique por segundo.</p>
+<p><strong>Antes de começar:</strong> o flip-flop que vira, no <a href="/disciplinas/circuitos-digitais/na-hora-certa">capítulo 5</a>.</p>
+<h3 id="a-ideia-central-quem-vira-pela-metade-divide-por-dois">A ideia central: quem vira pela metade divide por dois</h3>
+<p>Um flip-flop que vira a cada subida repete o ciclo na <strong>metade</strong> do ritmo. Ligue outro na saída dele: um quarto. Olhando todos juntos, os bits formam um número que cresce. Dividir e contar são o mesmo circuito.</p>
+<p>O cristal do relógio treme a <a href="https://en.wikipedia.org/wiki/Quartz_clock" target="_blank" rel="noopener noreferrer">32.768 Hz<span class="sr-only"> (abre em nova aba)</span></a> por isso: 2¹⁵. Com 15 divisões, sobra 1 por segundo.</p>
+<h3 id="exemplo-completo-7-mais-1-de-dois-jeitos">Exemplo completo: 7 mais 1, de dois jeitos</h3>
+<p><strong>Em fila</strong> (ondulante): cada bit vira quando o anterior <strong>cai</strong>. De 7 para 8, os quatro bits mudam, um depois do outro. Quem olha no meio vê:</p>
+<p><code>7 6 4 0 8</code></p>
+<p><strong>Juntos</strong> (síncrono): o mesmo relógio chega a todos. Cada bit decide antes: &quot;viro se todos os de baixo estão em 1&quot;. Na subida, viram ao mesmo tempo: <code>7 8</code>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: 7 mais 1, de dois jeitos: Em fila, Juntos" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Em fila</th><th scope="col">Juntos</th></tr></thead>
+<tbody>
+<tr><th scope="row">peças a mais</th><td>nenhuma</td><td>uma porta E por bit</td></tr>
+<tr><th scope="row">números falsos no meio</th><td>sim</td><td>não, para quem lê na subida</td></tr>
+<tr><th scope="row">ritmo</th><td>cai com o número de bits</td><td>cai pouco</td></tr>
+</tbody></table></div>
+<p>Para dividir o tremor de um cristal, em fila serve. Para comparar com um número, não.</p>
+<p>A <a href="/laboratorio/contar-e-deslocar">demonstração</a> mostra os números falsos do contador em fila, a contagem para baixo e uma letra viajando por um fio.</p>
+<h3 id="contar-ate-dez">Contar até dez</h3>
+<p>Quatro bits vão até 15. Para parar em 9 há dois caminhos:</p>
+<ul>
+<li><strong>zerar ao ver o 10:</strong> o 10 aparece por um instante, e a piscada pode acionar algo;</li>
+<li><strong>ao ver o 9, preparar o zero:</strong> na próxima subida, vai de 9 a 0. Sem piscada.</li>
+</ul>
+<p>Prefira o segundo.</p>
+<h3 id="para-baixo-e-a-partir-de-onde-quiser">Para baixo, e a partir de onde quiser</h3>
+<p><strong>Para baixo, em fila:</strong> cada bit vira quando o anterior <strong>sobe</strong>. Basta ligar na outra saída do flip-flop. De 8 para 7:</p>
+<p><code>8 9 11 15 7</code></p>
+<p><strong>Nos dois sentidos, juntos:</strong> um fio de sentido escolhe a pergunta de cada bit: &quot;todos os de baixo estão em 1?&quot;, para subir, ou &quot;em 0?&quot;, para descer.</p>
+<p><strong>Com carga:</strong> um fio a mais manda copiar um número de fora. Ao ver o último, carregue o primeiro. De 3 a 7:</p>
+<p><code>3 4 5 6 7 3 4</code></p>
+<p>São 5 números, e o circuito divide por 5. Troque o número carregado, e a divisão muda sem mexer em fio nenhum.</p>
+<h3 id="deslocar">Deslocar</h3>
+<p>Em um <strong>registrador de deslocamento</strong>, cada flip-flop passa o seu bit ao vizinho. Entrando <code>1</code>, <code>0</code>, <code>1</code>, <code>1</code>, um por subida, depois de quatro subidas os quatro bits estão lado a lado: <code>1011</code>. Entrou em um fio e saiu em quatro. Na outra ponta, faz-se o contrário. É como um cabo fino leva um byte. Para carregar os quatro de uma vez e mandar em fila, há um mux na entrada de cada flip-flop: ou o dado de fora, ou o vizinho.</p>
+<p><strong>Como o outro lado sabe onde começa?</strong> No formato serial mais comum, o fio <a href="https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter" target="_blank" rel="noopener noreferrer">descansa em 1<span class="sr-only"> (abre em nova aba)</span></a>. Um <strong>0</strong> avisa que vem coisa, seguem os 8 bits, do menor para o maior, e um <strong>1</strong> fecha. A letra A, 65, vai assim:</p>
+<p><code>0100000101</code></p>
+<p>São 10 bits por byte. A 9.600 bits por segundo, <code>9600/10</code> dá 960 letras. Os dois lados precisam combinar o ritmo antes, porque o relógio não vai no fio. Um bit de paridade, do <a href="/disciplinas/circuitos-digitais/o-bit-que-denuncia">capítulo 2</a>, pode ir antes do fim.</p>
+<p>Deslocar para a esquerda também <strong>multiplica por dois</strong>.</p>
+<p>E, se o que entra for uma mistura dos próprios bits, sai uma sequência que parece sorteio. Com quatro bits, entrando o &quot;ou exclusivo&quot; dos dois mais altos:</p>
+<p><code>1 2 4 9 3 6 13 10 5 11 7 15 14 12 8</code></p>
+<p>São 15 números diferentes, e recomeça. O zero fica de fora: de zero, ele nunca sai. Isso se chama <a href="https://en.wikipedia.org/wiki/Linear-feedback_shift_register" target="_blank" rel="noopener noreferrer">LFSR<span class="sr-only"> (abre em nova aba)</span></a>. Serve para testar circuitos. <strong>Não</strong> serve para senha: quem vê um pedaço calcula o resto.</p>
+<h3 id="passo-a-passo-um-contador">Passo a passo: um contador</h3>
+<ol>
+<li>Até quanto? Ache os bits: 2ⁿ tem de ser maior que o maior número.</li>
+<li>Quem vai ler o número no meio? Se alguém, faça síncrono.</li>
+<li>Prepare a volta ao zero com um passo de antecedência.</li>
+<li>Diga o que fazer nos números que sobram, se um dia aparecerem.</li>
+<li>Diga em que valor começa.</li>
+<li>Teste a virada, e não só o meio.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Conte em binário nos dedos até 31, com uma mão. Que dedo se mexe mais?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>&quot;Em fila&quot; é o contador em que cada bit espera o anterior.</p>
+<h3 id="exercicios-quantos-bits">Quantos bits</h3>
+<h4 id="exercicios-1-ate-noventa-e-nove">1. Até noventa e nove</h4>
+<p><strong>Enunciado.</strong> Quantos flip-flops para contar de 0 a 99?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 2⁶ = 64 não chega, 2⁷ = 128 sim: <strong>7</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-sessenta-por-segundo">2. Sessenta por segundo</h4>
+<p><strong>Enunciado.</strong> A tomada dá 60 pulsos por segundo, e se quer 1. Contar até quanto, e com quantos bits?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> De 0 a <strong>59</strong>, com <strong>6</strong> bits.</p>
+</div></details>
+<h3 id="exercicios-o-que-se-ve-no-meio">O que se vê no meio</h3>
+<h4 id="exercicios-3-quinze-vira-zero">3. Quinze vira zero</h4>
+<p><strong>Enunciado.</strong> Um contador em fila, de 4 bits, vai de 15 para 0. O que se vê no caminho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Aparecem <code>15 14 12 8 0</code>, porque cada bit espera o anterior.</p>
+</div></details>
+<h4 id="exercicios-4-de-cinco-para-seis">4. De cinco para seis</h4>
+<p><strong>Enunciado.</strong> No mesmo contador em fila, o que se vê de 5 para 6?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> <code>5 4 6</code>. Mudam só dois bits.</p>
+</div></details>
+<h4 id="exercicios-5-quando-o-terceiro-vira">5. Quando o terceiro vira</h4>
+<p><strong>Enunciado.</strong> Num contador em que todos viram juntos, o bit 3 vira quando?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Quando os bits 0, 1 e 2 estão em 1: de 7 para 8 e de 15 para 0.</p>
+</div></details>
+<h3 id="exercicios-fio-luz-e-sequencia">Fio, luz e sequência</h3>
+<h4 id="exercicios-6-que-letra-veio">6. Que letra veio?</h4>
+<p><strong>Enunciado.</strong> O fio serial mostrou a sequência <code>0010000101</code>. Que letra veio nela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Tire o 0 do começo e o 1 do fim: <code>01000010</code>. O primeiro é o menor: 2 + 64 = 66, a letra <strong>B</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-uma-luz-lenta">7. Uma luz lenta</h4>
+<p><strong>Enunciado.</strong> Um relógio de 50 milhões de pulsos deve piscar uma luz: um segundo acesa, um apagada. Contar quantos pulsos por troca?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <strong>50 milhões</strong>, que pedem <strong>26</strong> bits.</p>
+</div></details>
+<h4 id="exercicios-8-um-ciclo-curto">8. Um ciclo curto</h4>
+<p><strong>Enunciado.</strong> Na sequência embaralhada, entrando o &quot;ou exclusivo&quot; do bit 3 e do bit 1, o ciclo tem 6 números. O que se aprende?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Que a escolha dos bits importa. Só algumas dão o ciclo cheio, de 15.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-dia-em-que-a-semana-voltou-a-zero">1. O dia em que a semana voltou a zero</h3>
+<p>O sinal do GPS diz em que <strong>semana</strong> se está, com <strong>dez bits</strong>. Dez bits vão até 1.023, e depois volta a zero: a cada 1.024 semanas, ou perto de 19,6 anos.</p>
+<p>Aconteceu em agosto de 1999 e em abril de 2019. O aparelho que não foi feito para isso pode parar, ou achar que voltou cerca de 20 anos no tempo. O contador não estragou. Ele deu a volta, como todo contador dá.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/GPS_week_number_rollover" target="_blank" rel="noopener noreferrer">A volta da semana do GPS, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-teste-que-esperava-49-dias">2. O teste que esperava 49 dias</h3>
+<p><strong>Exemplo nosso.</strong> Um aparelho contava milésimos de segundo em 32 bits, e dava a volta em 49 dias. Ninguém ia esperar isso na bancada. Mandaram o contador começar perto do fim, e a virada aconteceu em dez segundos. O defeito apareceu na primeira tarde.</p>
+<h3 id="usos-praticos-3-o-numero-que-nao-existia">3. O número que não existia</h3>
+<p><strong>Exemplo nosso.</strong> Um painel lia um contador em fila e disparava quando via 4. Às vezes disparava de 7 para 8. O 4 passava por ali, por um instante. Trocaram o contador por um em que todos os bits viram juntos.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Circuitos Digitais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/circuitos-digitais/na-hora-certa"><span>Anterior:</span> Na hora certa</a>
+          <a class="passar__depois" href="/disciplinas/circuitos-digitais/um-botao-so"><span>Próximo:</span> Um botão só</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

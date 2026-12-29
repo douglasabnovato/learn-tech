@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Na hora certa | Circuitos Digitais | learnTECH</title>
+    <meta name="description" content="A trava olha enquanto a porta está aberta; o flip-flop, só no instante da subida. Essa diferença evita a corrida." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/na-hora-certa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Na hora certa | Circuitos Digitais | learnTECH" />
+    <meta property="og:description" content="A trava olha enquanto a porta está aberta; o flip-flop, só no instante da subida. Essa diferença evita a corrida." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/na-hora-certa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/circuitos-digitais">Circuitos Digitais</a></li>
+            <li><span aria-current="page">Na hora certa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Circuitos Digitais: capítulo 5 de 10</p>
+        <h1>Na hora certa</h1>
+        <p class="faixa__resumo">A trava olha enquanto a porta está aberta; o flip-flop, só no instante da subida. Essa diferença evita a corrida.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/na-hora-certa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-aberto-nao-e-o-mesmo-que-agora">A ideia central: aberto não é o mesmo que agora</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-dentro-da-trava">Por dentro da trava</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-mesmo-sinal-duas-memorias">Exemplo completo: o mesmo sinal, duas memórias</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-corrida-do-jk">A corrida do JK</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-que-velocidade">A que velocidade?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-bit-bem-guardado">Passo a passo: um bit bem guardado</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-o-relogio">Ler o relógio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tarde-demais">1. Tarde demais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-pedido-para-ligar">2. Um pedido para ligar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-tres-viradas">3. Três viradas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-montar-e-cronometrar">Montar e cronometrar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-um-tipo-feito-com-outro">4. Um tipo feito com outro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quatro-passos">5. Quatro passos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-um-caminho-mais-curto">6. Um caminho mais curto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-guardar">Guardar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-trava-que-fala-ao-contrario">7. A trava que fala ao contrário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-preco-da-calma">8. O preço da calma</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-mesmo-pagamento-pedido-duas-vezes">1. O mesmo pagamento, pedido duas vezes</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-interruptor-que-contava-tres">2. O interruptor que contava três</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-valor-de-quando-se-liga">3. O valor de quando se liga</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Uma porta de banco com duas folhas: a segunda só abre depois que a primeira fecha. Parece exagero, até a fila inteira passar de uma vez. O bit também precisa das duas portas.</p>
+<p><strong>Antes de começar:</strong> a trava feita com duas portas, em <a href="/disciplinas/arquitetura-de-computadores/portas-que-somam">Portas que somam</a>, e as piscadas, do <a href="/disciplinas/circuitos-digitais/o-circuito-leva-tempo">capítulo 4</a>.</p>
+<h3 id="a-ideia-central-aberto-nao-e-o-mesmo-que-agora">A ideia central: aberto não é o mesmo que agora</h3>
+<p>Duas peças guardam um bit, e a diferença é <strong>quando</strong> elas olham:</p>
+<ul>
+<li>a <strong>trava</strong> (<em>latch</em>) deixa passar <strong>enquanto</strong> o relógio está em 1;</li>
+<li>o <strong>flip-flop</strong> olha só no <strong>instante</strong> em que o relógio sobe.</li>
+</ul>
+<h3 id="por-dentro-da-trava">Por dentro da trava</h3>
+<p>A trava mais simples é a <strong>SR</strong>, duas portas em círculo. Há duas versões, e elas falam ao contrário:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Por dentro da trava: Quero, Com NÃO OU: S, R, Com NÃO E: S', R'" tabindex="0"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Com NÃO OU: S, R</th><th scope="col">Com NÃO E: S', R'</th></tr></thead>
+<tbody>
+<tr><td>guardar</td><td>0, 0</td><td>1, 1</td></tr>
+<tr><td>ligar</td><td>1, 0</td><td>0, 1</td></tr>
+<tr><td>apagar</td><td>0, 1</td><td>1, 0</td></tr>
+<tr><td><strong>não faça</strong></td><td>1, 1</td><td>0, 0</td></tr>
+</tbody></table></div>
+<p>Na versão com NÃO E, as entradas valem em <strong>0</strong>. Na linha proibida, as duas saídas ficam iguais, 0 e 0 com NÃO OU, 1 e 1 com NÃO E, e a segunda deixa de ser o contrário da primeira. Se as entradas voltam a &quot;guardar&quot; juntas, ninguém sabe qual lado ganha.</p>
+<p>Dois passos levam até a trava deste capítulo:</p>
+<ol>
+<li><strong>SR com porteiro:</strong> um E em cada entrada, com o relógio. Fechado, chega 0, 0: guarda;</li>
+<li><strong>D transparente:</strong> S recebe o dado, e R, o contrário dele. A linha proibida não acontece mais.</li>
+</ol>
+<h3 id="exemplo-completo-o-mesmo-sinal-duas-memorias">Exemplo completo: o mesmo sinal, duas memórias</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o mesmo sinal, duas memórias: Instante, 0, 1, 2, 3, 4, 5, 6, 7" tabindex="0"><table>
+<thead><tr><th scope="col">Instante</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead>
+<tbody>
+<tr><td>relógio</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>dado</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td><strong>trava</strong></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td><strong>flip-flop</strong></td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>O dado mudou no meio do relógio, nos instantes 2 e 6. A trava foi atrás. O flip-flop ficou com o que viu na subida, nos instantes 1 e 5.</p>
+<p>Por dentro, um flip-flop comum são <strong>duas travas</strong>, com relógios opostos: uma fecha quando a outra abre. É a porta do banco.</p>
+<h3 id="a-corrida-do-jk">A corrida do JK</h3>
+<p>O tipo <strong>JK</strong> tem duas entradas: J liga, K desliga. Com as duas em 1, ele <strong>vira</strong>: o que era 0 fica 1.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A corrida do JK: J, K, Próximo" tabindex="0"><table>
+<thead><tr><th scope="col">J</th><th scope="col">K</th><th scope="col">Próximo</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>fica como está</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>o contrário</td></tr>
+</tbody></table></div>
+<p>Agora faça um JK com uma trava simples e deixe o relógio aberto por cinco passos, com J = K = 1:</p>
+<p><code>0 1 0 1 0 1</code></p>
+<p>Ele vira a cada passo, porque a saída volta para a entrada com a porta ainda aberta. O resultado depende de o relógio ter durado cinco passos ou quatro. É a <strong>corrida</strong>. Com subida de relógio, vira uma vez só.</p>
+<p>A <a href="/laboratorio/na-hora-certa">demonstração</a> manda o mesmo sinal a uma trava e a um flip-flop, e deixa o JK correr.</p>
+<h3 id="a-que-velocidade">A que velocidade?</h3>
+<p>Entre um flip-flop e o próximo há portas. O relógio tem de caber:</p>
+<blockquote><p>saída do flip-flop + caminho mais longo + tempo de o dado ficar quieto antes da subida</p></blockquote>
+<p>Com 2, 6 e 1 nanossegundos: 9 ns por volta. São <strong>111 milhões</strong> por segundo. Aqui está a utilidade de esperar: as piscadas do capítulo 4 acontecem <strong>entre</strong> as subidas, e ninguém olha.</p>
+<p>E se o dado muda exatamente na subida? O flip-flop pode ficar indeciso por um tempo. É a <a href="https://en.wikipedia.org/wiki/Metastability_%28electronics%29" target="_blank" rel="noopener noreferrer">metaestabilidade<span class="sr-only"> (abre em nova aba)</span></a>. Um botão, que não conhece o relógio, faz isso um dia. O costume é passar o sinal por <strong>dois</strong> flip-flops seguidos: o segundo só olha quando o primeiro já teve tempo de decidir. Não zera a chance, mas a deixa minúscula.</p>
+<h3 id="passo-a-passo-um-bit-bem-guardado">Passo a passo: um bit bem guardado</h3>
+<ol>
+<li>Um relógio só, para todos.</li>
+<li>Flip-flop, e não trava, salvo motivo escrito.</li>
+<li>Sinal de fora passa por dois flip-flops.</li>
+<li>Botão treme ao ser apertado: espere uns milissegundos antes de acreditar.</li>
+<li>Some o caminho mais longo e confira se cabe.</li>
+<li>Diga em que valor tudo começa ao ligar.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Num formulário seu, clique duas vezes bem rápido em &quot;Enviar&quot;. Quantas vezes gravou?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>&quot;Subida&quot; é o instante em que o relógio passa de 0 para 1.</p>
+<h3 id="exercicios-ler-o-relogio">Ler o relógio</h3>
+<h4 id="exercicios-1-tarde-demais">1. Tarde demais</h4>
+<p><strong>Enunciado.</strong> No sinal do capítulo, o relógio sobe no instante 5 e o dado vira 1 no 6. Por que o flip-flop não viu?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O relógio subiu no 5. No 6, já estava em 1.</p>
+</div></details>
+<h4 id="exercicios-2-um-pedido-para-ligar">2. Um pedido para ligar</h4>
+<p><strong>Enunciado.</strong> Um JK está em 0 e recebe J = 1 e K = 0. Quanto vale depois da subida?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Vale <strong>1</strong>: J pede para ligar, e K não pede nada.</p>
+</div></details>
+<h4 id="exercicios-3-tres-viradas">3. Três viradas</h4>
+<p><strong>Enunciado.</strong> Um JK está em 1 e recebe J = 1 e K = 1 por três subidas. Que valores aparecem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Ele vira a cada subida: 0, 1 e <strong>0</strong>.</p>
+</div></details>
+<h3 id="exercicios-montar-e-cronometrar">Montar e cronometrar</h3>
+<h4 id="exercicios-4-um-tipo-feito-com-outro">4. Um tipo feito com outro</h4>
+<p><strong>Enunciado.</strong> Como fazer um flip-flop do tipo D usando um JK?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> J = D e K = D'. Com D em 1, liga. Com D em 0, desliga.</p>
+</div></details>
+<h4 id="exercicios-5-quatro-passos">5. Quatro passos</h4>
+<p><strong>Enunciado.</strong> A corrida com o relógio aberto por 4 passos, começando em 0, termina em quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> <strong>0</strong>. Com 5, terminaria em 1.</p>
+</div></details>
+<h4 id="exercicios-6-um-caminho-mais-curto">6. Um caminho mais curto</h4>
+<p><strong>Enunciado.</strong> O relógio soma 2 ns de saída, 6 de caminho e 1 de espera. O caminho cai para 2. Que ritmo cabe agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> 2 + 2 + 1 = 5 ns: <strong>200 milhões</strong> por segundo.</p>
+</div></details>
+<h3 id="exercicios-guardar">Guardar</h3>
+<h4 id="exercicios-7-a-trava-que-fala-ao-contrario">7. A trava que fala ao contrário</h4>
+<p><strong>Enunciado.</strong> Uma trava com NÃO E está ligada. As entradas S', R' passam por 1,1, depois 1,0, depois 1,1. Como termina?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Apagada.</strong> 1,1 guarda; 1,0 apaga; 1,1 guarda o que ficou.</p>
+</div></details>
+<h4 id="exercicios-8-o-preco-da-calma">8. O preço da calma</h4>
+<p><strong>Enunciado.</strong> Dois flip-flops no sinal do botão. O que isso custa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Uma ou duas voltas de relógio de atraso. Para um dedo, não se nota.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-mesmo-pagamento-pedido-duas-vezes">1. O mesmo pagamento, pedido duas vezes</h3>
+<p>A internet caiu no meio de um pagamento. Foi ou não foi? Pedir de novo pode cobrar duas vezes. O serviço da Stripe aceita uma <strong>chave</strong> junto do pedido. Se o mesmo pedido chega outra vez com a mesma chave, ele não repete a cobrança: devolve a <strong>primeira resposta</strong>, guardada.</p>
+<p>As chaves podem ser apagadas depois de pelo menos 24 horas. É o mesmo cuidado do flip-flop: um aperto vale uma vez, por mais que ele seja visto.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">Stripe, pedidos que podem ser repetidos<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A comparação com o flip-flop é nossa.</p>
+<h3 id="usos-praticos-2-o-interruptor-que-contava-tres">2. O interruptor que contava três</h3>
+<p><strong>Exemplo nosso.</strong> Um contador de visitas usava um botão na porta. Cada pessoa valia três, às vezes quatro: o contato tremia. Passaram a esperar 20 milésimos de segundo com o sinal parado antes de contar. As contas voltaram a bater com as da portaria.</p>
+<h3 id="usos-praticos-3-o-valor-de-quando-se-liga">3. O valor de quando se liga</h3>
+<p><strong>Exemplo nosso.</strong> Uma máquina de café às vezes acordava com a bomba ligada. Ninguém tinha dito em que valor o bit começava, e ele escolhia sozinho. Uma linha a mais, &quot;ao ligar, tudo em 0&quot;, acabou com o susto.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Circuitos Digitais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/circuitos-digitais/o-circuito-leva-tempo"><span>Anterior:</span> O circuito leva tempo</a>
+          <a class="passar__depois" href="/disciplinas/circuitos-digitais/contar-e-deslocar"><span>Próximo:</span> Contar e deslocar</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
