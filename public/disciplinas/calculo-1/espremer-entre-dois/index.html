@@ -1,0 +1,271 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Espremer entre dois | Cálculo I | learnTECH</title>
+    <meta name="description" content="Preso entre duas funções que vão ao mesmo lugar: o confronto, os dois limites famosos, as assíntotas e o resto da tabela." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/espremer-entre-dois" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Espremer entre dois | Cálculo I | learnTECH" />
+    <meta property="og:description" content="Preso entre duas funções que vão ao mesmo lugar: o confronto, os dois limites famosos, as assíntotas e o resto da tabela." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/espremer-entre-dois" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-1">Cálculo I</a></li>
+            <li><span aria-current="page">Espremer entre dois</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo I: capítulo 10 de 12</p>
+        <h1>Espremer entre dois</h1>
+        <p class="faixa__resumo">Preso entre duas funções que vão ao mesmo lugar: o confronto, os dois limites famosos, as assíntotas e o resto da tabela.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/espremer-entre-dois">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-confronto">A ideia central: o confronto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-seno-perto-do-zero">Exemplo completo: o seno perto do zero</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-segundo-juros-sobre-juros">O segundo: juros sobre juros</a></li>
+                  <li class="guia-sumario__n3"><a href="#assintotas-a-reta-de-que-se-aproxima">Assíntotas: a reta de que se aproxima</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-derivadas-que-faltavam">As derivadas que faltavam</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-um-limite-teimoso">Passo a passo: um limite teimoso</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-limites">Limites</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-cosseno-perto-do-zero">1. O cosseno perto do zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-tangente-perto-do-zero">2. A tangente perto do zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-oscila-e-some">3. Oscila e some</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-triplo-dos-juros">4. O triplo dos juros</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-assintotas">Assíntotas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-duas-retas">5. Duas retas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-derivadas">Derivadas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-base-tres">6. Base três</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-arco-seno-por-fora">7. Arco-seno por fora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-hiperbolico-ao-quadrado">8. O hiperbólico ao quadrado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-numero-que-nasceu-dos-juros">1. O número que nasceu dos juros</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-uma-chance-em-mil-mil-tentativas">2. Uma chance em mil, mil tentativas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-os-12-que-rendem-12-68">3. Os 12% que rendem 12,68%</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Duas pessoas andam lado a lado, e você vai no meio. As duas entram na mesma porta. Onde você vai parar? Há limites que não se resolvem com álgebra, e se resolvem assim: prendendo a função entre duas mais simples.</p>
+<p><strong>Antes de começar:</strong> limite, do <a href="/disciplinas/calculo-1/perto-nao-e-igual">capítulo 2</a>, e as regras, do <a href="/disciplinas/calculo-1/as-regras-do-jogo">capítulo 5</a>.</p>
+<h3 id="a-ideia-central-o-confronto">A ideia central: o confronto</h3>
+<p>Se g(x) ≤ f(x) ≤ h(x) perto de um ponto, e g e h têm o <strong>mesmo</strong> limite ali, f também tem, e é o mesmo. É o <strong>teorema do confronto</strong>, ou do sanduíche.</p>
+<p><strong>Um caso rápido.</strong> x²·cos(5/x), em 0. O cosseno fica louco: oscila cada vez mais depressa. Mas nunca sai de −1 a 1. Então a função está entre −x² e x². As duas vão a 0. Ela também: <strong>0</strong>.</p>
+<h3 id="exemplo-completo-o-seno-perto-do-zero">Exemplo completo: o seno perto do zero</h3>
+<p>Num círculo de raio 1, com um ângulo x pequeno e positivo, compare três áreas: o triângulo de dentro, a fatia do círculo e o triângulo de fora.</p>
+<blockquote><p>sen(x)/2 &lt; x/2 &lt; tg(x)/2</p></blockquote>
+<p>Divida tudo por sen(x)/2 e vire as frações:</p>
+<blockquote><p>cos(x) &lt; sen(x)/x &lt; 1</p></blockquote>
+<p>Para x negativo vale o mesmo: as três são pares.</p>
+<p>O cosseno vai a 1. Preso no meio, o limite de <code>sen(x)/x</code> em 0 é <code>1</code>. É o <strong>primeiro limite fundamental</strong>. Só vale em radianos: é na fatia que o ângulo vira área.</p>
+<h3 id="o-segundo-juros-sobre-juros">O segundo: juros sobre juros</h3>
+<p>Um real a 100% ao ano. Rendendo uma vez, vira 2. Rendendo 50% duas vezes, 2,25. E se render o tempo todo?</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O segundo: juros sobre juros: Vezes no ano, Vira" tabindex="0"><table>
+<thead><tr><th scope="col">Vezes no ano</th><th scope="col">Vira</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2,00000</td></tr>
+<tr><td>10</td><td>2,59374</td></tr>
+<tr><td>100</td><td>2,70481</td></tr>
+<tr><td>1.000</td><td>2,71692</td></tr>
+<tr><td>1.000.000</td><td>2,71828</td></tr>
+</tbody></table></div>
+<p>Não explode: chega a <strong>e</strong>, 2,71828… O limite de (1 + 1/n)ⁿ, com n sem fim, é a definição desse número. Dele sai que o limite de <code>(exp(x) − 1)/x</code> em 0 é <code>1</code>, e é por isso que a exponencial é a própria derivada.</p>
+<h3 id="assintotas-a-reta-de-que-se-aproxima">Assíntotas: a reta de que se aproxima</h3>
+<ul>
+<li><strong>Em pé:</strong> onde a função foge. Em geral, o de baixo é zero e o de cima não.</li>
+<li><strong>Deitada:</strong> o limite muito longe é um número.</li>
+<li><strong>Inclinada:</strong> muito longe, a diferença até uma reta vai a zero.</li>
+</ul>
+<p>Em (2x² + 1)/(x² − 1): em pé, <strong>x = 1 e x = −1</strong>; deitada, <strong>y = 2</strong>. Em (x² + 1)/x = x + 1/x: em pé, x = 0; inclinada, <strong>y = x</strong>.</p>
+<p>Uma função <strong>pode</strong> cruzar a deitada. A proibição é lenda.</p>
+<h3 id="as-derivadas-que-faltavam">As derivadas que faltavam</h3>
+<p>Com os dois limites e as regras, sai o resto da tabela:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As derivadas que faltavam: Função, Derivada" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Derivada</th></tr></thead>
+<tbody>
+<tr><td><code>tg(x)</code></td><td><code>1/cos(x)²</code></td></tr>
+<tr><td><code>1/tg(x)</code></td><td><code>−1/sen(x)²</code></td></tr>
+<tr><td><code>1/cos(x)</code></td><td><code>sen(x)/cos(x)²</code></td></tr>
+<tr><td><code>1/sen(x)</code></td><td><code>−cos(x)/sen(x)²</code></td></tr>
+<tr><td><code>2ˣ</code></td><td><code>2ˣ · ln(2)</code></td></tr>
+<tr><td><code>ln(x)/ln(2)</code></td><td><code>1/(x · ln(2))</code></td></tr>
+<tr><td><code>arcsen(x)</code></td><td><code>1/raiz(1 − x²)</code></td></tr>
+<tr><td><code>arccos(x)</code></td><td><code>−1/raiz(1 − x²)</code></td></tr>
+<tr><td><code>senh(x)</code></td><td><code>cosh(x)</code></td></tr>
+<tr><td><code>cosh(x)</code></td><td><code>senh(x)</code></td></tr>
+<tr><td><code>tgh(x)</code></td><td><code>1/cosh(x)²</code></td></tr>
+<tr><td><code>argsenh(x)</code></td><td><code>1/raiz(x² + 1)</code></td></tr>
+</tbody></table></div>
+<p>A segunda, a terceira e a quarta são a <strong>cotangente</strong>, a <strong>secante</strong> e a <strong>cossecante</strong>. No geral, para a positivo: aˣ tem derivada aˣ·ln(a), e o logaritmo de base a (a diferente de 1), 1/(x·ln(a)).</p>
+<p><code>argsenh</code> é a inversa do seno hiperbólico. As inversas saem como no <a href="/disciplinas/calculo-1/uma-coisa-puxa-a-outra">capítulo 6</a>: derive a ligação.</p>
+<p><strong>x em cima e embaixo.</strong> Em x elevado a x, nenhuma das duas regras serve. Escreva como exp(x·ln(x)) e use a cadeia: <code>xˣ</code> tem derivada <code>xˣ · (ln(x) + 1)</code>.</p>
+<p>A <a href="/laboratorio/espremer-entre-dois">demonstração</a> espreme uma função que oscila, prende o seno entre dois vizinhos, rende juros cada vez mais vezes e segue uma curva até as retas de que ela se aproxima.</p>
+<h3 id="passo-a-passo-um-limite-teimoso">Passo a passo: um limite teimoso</h3>
+<ol>
+<li>Tente a álgebra do <a href="/disciplinas/calculo-1/perto-nao-e-igual">capítulo 2</a>.</li>
+<li>Há seno sobre x? Faça aparecer o primeiro fundamental.</li>
+<li>Há (1 + algo pequeno) elevado a algo grande? O segundo.</li>
+<li>Há algo limitado vezes algo que some? Confronto.</li>
+<li>Para usar o confronto, escreva as <strong>duas</strong> desigualdades.</li>
+<li>Confira com três valores.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Na calculadora, em radianos, faça sen(0,1)/0,1. Agora em graus. O que mudou?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os ângulos estão em radianos. &quot;Sem fim&quot; quer dizer com n crescendo sem parar.</p>
+<h3 id="exercicios-limites">Limites</h3>
+<h4 id="exercicios-1-o-cosseno-perto-do-zero">1. O cosseno perto do zero</h4>
+<p><strong>Enunciado.</strong> Qual é o limite de <code>(1 − cos(4x))/x²</code> em 0? Multiplique em cima e embaixo por 1 + cos(4x).</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Em cima sobra o quadrado do seno, e a divisão vira (sen(4x)/x)² vezes 1/(1 + cos(4x)). O primeiro vai a 4² = 16, e o segundo, a 1/2. O limite de <code>(1 − cos(4x))/x²</code> em 0 é <code>8</code>.</p>
+</div></details>
+<h4 id="exercicios-2-a-tangente-perto-do-zero">2. A tangente perto do zero</h4>
+<p><strong>Enunciado.</strong> Qual é o limite de <code>tg(5x)/(2x)</code> em 0? Use o primeiro limite fundamental.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> É sen(5x)/(2x) vezes 1/cos(5x). O primeiro vai a 5/2, e o segundo, a 1. O limite de <code>tg(5x)/(2x)</code> em 0 é <code>5/2</code>.</p>
+</div></details>
+<h4 id="exercicios-3-oscila-e-some">3. Oscila e some</h4>
+<p><strong>Enunciado.</strong> Qual é o limite de |x| vezes (3 + sen(1/x)), quando x vai a 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O seno não sai de −1 a 1, então o parêntese fica entre 2 e 4, e a conta, entre 2|x| e 4|x|. As duas vão a 0: <strong>0</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-o-triplo-dos-juros">4. O triplo dos juros</h4>
+<p><strong>Enunciado.</strong> Para onde vai (1 + 3/n)ⁿ, com n crescendo sem fim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> É o segundo limite fundamental, com 3 no lugar do 1: vai a e³, perto de <strong>20,09</strong>.</p>
+</div></details>
+<h3 id="exercicios-assintotas">Assíntotas</h3>
+<h4 id="exercicios-5-duas-retas">5. Duas retas</h4>
+<p><strong>Enunciado.</strong> Quais são as assíntotas da curva 2 + 1/(x − 3)?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Em pé, <strong>x = 3</strong>. Deitada, <strong>y = 2</strong>.</p>
+</div></details>
+<h3 id="exercicios-derivadas">Derivadas</h3>
+<h4 id="exercicios-6-base-tres">6. Base três</h4>
+<p><strong>Enunciado.</strong> Qual é a derivada de <code>3ˣ</code>, uma exponencial de base 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> É a própria função vezes o logaritmo da base: <code>3ˣ</code> tem derivada <code>3ˣ · ln(3)</code>.</p>
+</div></details>
+<h4 id="exercicios-7-arco-seno-por-fora">7. Arco-seno por fora</h4>
+<p><strong>Enunciado.</strong> Qual é a derivada de <code>arcsen(2x)</code>? Use a tabela e a regra da cadeia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A de dentro vale 2, e o quadrado de 2x é 4x². <code>arcsen(2x)</code> tem derivada <code>2/raiz(1 − 4x²)</code>.</p>
+</div></details>
+<h4 id="exercicios-8-o-hiperbolico-ao-quadrado">8. O hiperbólico ao quadrado</h4>
+<p><strong>Enunciado.</strong> Qual é a derivada de <code>senh(x)²</code>? Use a tabela e a regra da cadeia.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Por fora, um quadrado; por dentro, senh(x). <code>senh(x)²</code> tem derivada <code>2 · senh(x) · cosh(x)</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-numero-que-nasceu-dos-juros">1. O número que nasceu dos juros</h3>
+<p>Em 1683, Jacob Bernoulli estudava juros que rendem o tempo todo. Quis saber para onde vai (1 + 1/n)ⁿ, com n sem fim, e mostrou que o resultado fica entre 2 e 3. Segundo a página, foi a primeira vez que alguém definiu um número por um limite.</p>
+<p>O nome veio depois: a letra <strong>e</strong> aparece numa carta de Euler, de 1731. E a página desmente a lenda de que a letra foi tirada do nome dele.</p>
+<p><strong>Fonte:</strong> MacTutor, Universidade de St Andrews, em inglês: <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/e/" target="_blank" rel="noopener noreferrer">o número e<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="usos-praticos-2-uma-chance-em-mil-mil-tentativas">2. Uma chance em mil, mil tentativas</h3>
+<p><strong>Exemplo nosso.</strong> Um jogo dá o prêmio raro com chance de 1 em mil. &quot;Joguei mil vezes, então é certo que ganho.&quot; A chance de perder todas é 0,999 elevado a 1.000: 36,8%.</p>
+<p>Mais de um terço dos jogadores fica sem nada. É o segundo limite fundamental, com um sinal trocado: o resultado vai a 1/e. Com 1 em um milhão e um milhão de tentativas, dá quase o mesmo.</p>
+<h3 id="usos-praticos-3-os-12-que-rendem-12-68">3. Os 12% que rendem 12,68%</h3>
+<p><strong>Exemplo nosso.</strong> &quot;12% ao ano, capitalizados por mês&quot; quer dizer 1% a cada mês. No fim do ano, 1,01¹² dá 12,68%, e não 12%.</p>
+<p>E se rendesse por dia, ou por segundo? Não passa de 12,75%, que é o número e elevado a 0,12, menos 1. O teto existe, e está perto. Ao comparar duas propostas, ponha as duas na mesma base.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-1/toda-funcao-tem-volta"><span>Anterior:</span> Toda função tem volta?</a>
+          <a class="passar__depois" href="/disciplinas/calculo-1/por-que-vale"><span>Próximo:</span> Por que vale</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

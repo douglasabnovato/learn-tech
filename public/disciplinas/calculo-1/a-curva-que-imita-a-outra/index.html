@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A curva que imita a outra | Cálculo I | learnTECH</title>
+    <meta name="description" content="Um processador soma e multiplica, e mesmo assim sabe o seno: a fórmula de Taylor, o erro garantido e onde ela falha." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/a-curva-que-imita-a-outra" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A curva que imita a outra | Cálculo I | learnTECH" />
+    <meta property="og:description" content="Um processador soma e multiplica, e mesmo assim sabe o seno: a fórmula de Taylor, o erro garantido e onde ela falha." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/a-curva-que-imita-a-outra" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-1">Cálculo I</a></li>
+            <li><span aria-current="page">A curva que imita a outra</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo I: capítulo 12 de 12</p>
+        <h1>A curva que imita a outra</h1>
+        <p class="faixa__resumo">Um processador soma e multiplica, e mesmo assim sabe o seno: a fórmula de Taylor, o erro garantido e onde ela falha.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-curva-que-imita-a-outra">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-copie-mais-que-a-inclinacao">A ideia central: copie mais que a inclinação</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-exponencial">Exemplo completo: a exponencial</a></li>
+                  <li class="guia-sumario__n3"><a href="#mais-tres">Mais três</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanto-falta">Quanto falta?</a></li>
+                  <li class="guia-sumario__n3"><a href="#nem-sempre-mais-e-melhor">Nem sempre mais é melhor</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-imitar">Passo a passo: imitar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-imitar">Imitar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-exponencial-de-um-decimo">1. Exponencial de um décimo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-cosseno-de-dois-decimos">2. Cosseno de dois décimos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-raiz-de-um-e-pouco">3. A raiz de um e pouco</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quantos-termos">Quantos termos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-um-erro-de-um-milesimo">4. Um erro de um milésimo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-imitar-um-polinomio">5. Imitar um polinômio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-usar-a-imitacao">Usar a imitação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-um-limite-pela-imitacao">6. Um limite pela imitação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-termo-que-falta">7. O termo que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-um-seno-de-cem">8. Um seno de cem</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-seno-que-vem-na-biblioteca">1. O seno que vem na biblioteca</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-balanco-do-jogo">2. O balanço do jogo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-tirar-5-nao-e-dividir-por-1-05">3. Tirar 5% não é dividir por 1,05</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Um processador soma e multiplica. Como ele sabe quanto é o seno de 0,5? Uma resposta possível: com um polinômio que finge ser o seno. Com só dois termos, ele acerta três casas.</p>
+<p><strong>Antes de começar:</strong> a aproximação pela reta, do <a href="/disciplinas/calculo-1/a-reta-que-faz-conta-de-cabeca">capítulo 8</a>.</p>
+<h3 id="a-ideia-central-copie-mais-que-a-inclinacao">A ideia central: copie mais que a inclinação</h3>
+<p>A tangente copia o valor e a inclinação. E se copiar também a curvatura? E a mudança da curvatura? Cada derivada a mais é um grau a mais no polinômio. Perto de 0, a <strong>fórmula de Taylor</strong> diz:</p>
+<blockquote><p>f(0) + f'(0)·x + f''(0)·x²/2! + f'''(0)·x³/3! + …</p></blockquote>
+<p>O fatorial está ali porque derivar x³ três vezes deixa 6. A divisão o cancela, e cada derivada fica exatamente a que se queria. Perto de outro ponto a, use as derivadas em a, e (x − a) no lugar de x.</p>
+<h3 id="exemplo-completo-a-exponencial">Exemplo completo: a exponencial</h3>
+<p>Todas as derivadas de exp(x) em 0 valem 1. Então:</p>
+<blockquote><p>1 + x + x²/2 + x³/6 + x⁴/24 + …</p></blockquote>
+<p>Em x = 1, isso dá o número e:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a exponencial: Até o grau, Valor, Falta" tabindex="0"><table>
+<thead><tr><th scope="col">Até o grau</th><th scope="col">Valor</th><th scope="col">Falta</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2,0000</td><td>0,7183</td></tr>
+<tr><td>2</td><td>2,5000</td><td>0,2183</td></tr>
+<tr><td>3</td><td>2,6667</td><td>0,0516</td></tr>
+<tr><td>4</td><td>2,7083</td><td>0,0099</td></tr>
+<tr><td>5</td><td>2,7167</td><td>0,0016</td></tr>
+</tbody></table></div>
+<h3 id="mais-tres">Mais três</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Mais três: Função, Imitação perto de 0" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Imitação perto de 0</th></tr></thead>
+<tbody>
+<tr><td>sen(x)</td><td>x − x³/6 + x⁵/120 − …</td></tr>
+<tr><td>cos(x)</td><td>1 − x²/2 + x⁴/24 − …</td></tr>
+<tr><td>ln(1 + x)</td><td>x − x²/2 + x³/3 − …</td></tr>
+</tbody></table></div>
+<p>O seno é ímpar, e só tem potências ímpares. O cosseno, pares.</p>
+<p>Seno de 0,5, com dois termos: 0,5 − 0,125/6 = <strong>0,47917</strong>. De verdade: 0,47943. Em programa, cada termo sai do anterior, e não é preciso calcular fatorial:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function seno(x, termos) {
+  let termo = x, soma = 0;
+  for (let k = 1; k &lt;= termos; k++) {
+    soma += termo;
+    termo *= (-x * x) / ((2 * k) * (2 * k + 1)); // do x para o x³, do x³ para o x⁵
+  }
+  return soma;
+}
+console.log(seno(0.5, 2).toFixed(5)); // 0.47917
+console.log(seno(0.5, 4).toFixed(5)); // 0.47943</code></pre></div>
+<h3 id="quanto-falta">Quanto falta?</h3>
+<p>O erro ao parar no grau n parece com o termo seguinte, com a derivada num ponto <strong>entre</strong> 0 e x:</p>
+<blockquote><p>erro = f⁽ⁿ⁺¹⁾(c)·xⁿ⁺¹ ÷ (n + 1)!</p></blockquote>
+<p>Não se sabe quem é c. Não faz mal: basta saber até onde a derivada pode chegar. No seno, ela nunca passa de 1. E há um detalhe a favor: o termo de x⁴ do seno é <strong>zero</strong>. Então x − x³/6 é a imitação até o grau 3 e também até o <strong>grau 4</strong>. Use n = 4: com dois termos em 0,5, o erro não passa de 0,5⁵/120 = 0,00026. Isso é garantia, e não palpite. A fórmula do erro fica aqui sem prova. Com n = 0, a fórmula é o teorema do valor médio, do <a href="/disciplinas/calculo-1/por-que-vale">capítulo 11</a>.</p>
+<h3 id="nem-sempre-mais-e-melhor">Nem sempre mais é melhor</h3>
+<p>ln(1 + x) em x = 2 vale 1,0986. A imitação dá:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Nem sempre mais é melhor: Até o grau, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><th scope="col">Até o grau</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><td>Valor</td><td>2,000</td><td>0,000</td><td>2,667</td><td>−1,333</td></tr>
+</tbody></table></div>
+<p>Cada termo <strong>piora</strong>. Ela só serve de −1 a 1, sem o −1. A exponencial, o seno e o cosseno servem em toda parte, mas longe de 0 pedem muitos termos.</p>
+<p>A <a href="/laboratorio/a-curva-que-imita-a-outra">demonstração</a> aumenta o grau até a curva encostar no seno, soma o número e, mostra uma imitação que piora e tira voltas de um ângulo grande.</p>
+<h3 id="passo-a-passo-imitar">Passo a passo: imitar</h3>
+<ol>
+<li>Escolha o centro: perto de onde vai usar, e fácil.</li>
+<li>Calcule as derivadas ali.</li>
+<li>Divida cada uma pelo fatorial.</li>
+<li>Que erro você aceita? Prenda a derivada seguinte e ache o grau.</li>
+<li>Confira que o ponto está na região em que serve.</li>
+<li>Compare com um valor conhecido.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Some 1 + 1 + 1/2 + 1/6 + 1/24 + 1/120 na calculadora. Quantas casas de e você acertou?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>&quot;De verdade&quot; é o valor da calculadora. Os ângulos estão em radianos.</p>
+<h3 id="exercicios-imitar">Imitar</h3>
+<h4 id="exercicios-1-exponencial-de-um-decimo">1. Exponencial de um décimo</h4>
+<p><strong>Enunciado.</strong> Quanto é exp(0,1) pela imitação de grau 2? Compare com o valor de verdade.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A imitação é 1 + x + x²/2, e 1 + 0,1 + 0,005 dá <strong>1,105</strong>. De verdade: 1,10517.</p>
+</div></details>
+<h4 id="exercicios-2-cosseno-de-dois-decimos">2. Cosseno de dois décimos</h4>
+<p><strong>Enunciado.</strong> Quanto é o cosseno de 0,2 pela imitação de grau 2? Compare com o valor de verdade.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A imitação é 1 − x²/2, e 1 − 0,02 dá <strong>0,98</strong>. De verdade: 0,98007.</p>
+</div></details>
+<h4 id="exercicios-3-a-raiz-de-um-e-pouco">3. A raiz de um e pouco</h4>
+<p><strong>Enunciado.</strong> Escreva a imitação da raiz de 1 + x, até o grau 2, e use-a em 0,1.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> As derivadas em 0 são 1/2 e −1/4: <strong>1 + x/2 − x²/8</strong>. Em 0,1: 1,04875. De verdade: 1,04881.</p>
+</div></details>
+<h3 id="exercicios-quantos-termos">Quantos termos</h3>
+<h4 id="exercicios-4-um-erro-de-um-milesimo">4. Um erro de um milésimo</h4>
+<p><strong>Enunciado.</strong> Para achar o número e com erro menor que 0,001, sabendo que ele é menor que 3, que grau basta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 3 ÷ (n + 1)! &lt; 0,001. Com 5, 0,0042. Com <strong>6</strong>, 0,0006.</p>
+</div></details>
+<h4 id="exercicios-5-imitar-um-polinomio">5. Imitar um polinômio</h4>
+<p><strong>Enunciado.</strong> Qual é a imitação de 2x² − 3x + 1 perto de 0, até o grau 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> É <strong>ele mesmo</strong>: o valor e as duas derivadas em 0 já dizem tudo sobre ele.</p>
+</div></details>
+<h3 id="exercicios-usar-a-imitacao">Usar a imitação</h3>
+<h4 id="exercicios-6-um-limite-pela-imitacao">6. Um limite pela imitação</h4>
+<p><strong>Enunciado.</strong> Para onde vai (x − sen(x)) ÷ x³ quando x vai a 0? Use a imitação do seno.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> x − (x − x³/6 + …) = x³/6 − …: o limite é <strong>1/6</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-o-termo-que-falta">7. O termo que falta</h4>
+<p><strong>Enunciado.</strong> Por que a imitação do seno perto de 0 não tem o termo x²?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A segunda derivada é −sen(x), que vale <strong>0</strong> em 0.</p>
+</div></details>
+<h4 id="exercicios-8-um-seno-de-cem">8. Um seno de cem</h4>
+<p><strong>Enunciado.</strong> Como calcular o seno de 100 radianos com o polinômio, se ele só é bom perto de 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Tire voltas de 2π primeiro: sobram <strong>5,752</strong>. Ou, melhor, −0,531.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-seno-que-vem-na-biblioteca">1. O seno que vem na biblioteca</h3>
+<p>O código em C de uma biblioteca clássica de matemática, a fdlibm, está aberto. Para ângulos de até π/4, o seno é um polinômio de grau 13, só com potências ímpares. O comentário promete um erro relativo menor que 1 dividido por 2⁵⁸.</p>
+<p>O primeiro coeficiente é −0,1666666666666663, quase −1/6. Quase: os números foram ajustados para espalhar o erro pelo trecho todo, em vez de concentrar a precisão no zero. E, se o ângulo é minúsculo, a função devolve o próprio x: a reta deste curso.</p>
+<p><strong>Fonte:</strong> Netlib, <a href="https://www.netlib.org/fdlibm/k_sin.c" target="_blank" rel="noopener noreferrer">k_sin.c<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A explicação do ajuste é nossa.</p>
+<h3 id="usos-praticos-2-o-balanco-do-jogo">2. O balanço do jogo</h3>
+<p><strong>Exemplo nosso.</strong> Um jogo tem um balanço, e quem programou trocou sen(x) por x para poupar conta. Com 0,1 radiano, o erro é de 0,2%, e ninguém nota. Com 0,5 radiano, quase 29 graus, passa a 4,3%.</p>
+<p>Quando deixaram o personagem se balançar mais alto, o balanço ficou estranho. A imitação tem região. Ao mudar o uso, confira se ainda se está nela.</p>
+<h3 id="usos-praticos-3-tirar-5-nao-e-dividir-por-1-05">3. Tirar 5% não é dividir por 1,05</h3>
+<p><strong>Exemplo nosso.</strong> O preço com imposto de 5% é 100 reais. Qual era o preço sem ele? &quot;Tire 5%&quot;: 95. A conta certa é 100 ÷ 1,05, que dá 95,24.</p>
+<p>Trocar 1 ÷ (1 + x) por 1 − x é parar no grau 1. Com 5%, faltam 24 centavos. Com 30%, a reta diz 70, e o certo é 76,92. Com mais um termo, 1 − x + x², dá 79. Longe do zero, nem o segundo termo salva.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-1/por-que-vale"><span>Anterior:</span> Por que vale</a>
+          <a class="passar__depois" href="/disciplinas/calculo-1"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

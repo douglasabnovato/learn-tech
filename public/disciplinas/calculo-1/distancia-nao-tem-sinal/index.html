@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Distância não tem sinal | Cálculo I | learnTECH</title>
+    <meta name="description" content="Tolerância de uma peça, desigualdades e domínio: o módulo é uma distância, e quase tudo em Cálculo se escreve com ele." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/distancia-nao-tem-sinal" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Distância não tem sinal | Cálculo I | learnTECH" />
+    <meta property="og:description" content="Tolerância de uma peça, desigualdades e domínio: o módulo é uma distância, e quase tudo em Cálculo se escreve com ele." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/distancia-nao-tem-sinal" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-1">Cálculo I</a></li>
+            <li><span aria-current="page">Distância não tem sinal</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo I: capítulo 1 de 12</p>
+        <h1>Distância não tem sinal</h1>
+        <p class="faixa__resumo">Tolerância de uma peça, desigualdades e domínio: o módulo é uma distância, e quase tudo em Cálculo se escreve com ele.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/distancia-nao-tem-sinal">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-modulo-e-distancia">A ideia central: módulo é distância</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-tolerancia">Exemplo completo: a tolerância</a></li>
+                  <li class="guia-sumario__n3"><a href="#desigualdade-uma-armadilha-so">Desigualdade: uma armadilha só</a></li>
+                  <li class="guia-sumario__n3"><a href="#onde-a-funcao-existe">Onde a função existe</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-desigualdade">Passo a passo: uma desigualdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-modulo">Módulo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-cinco-do-zero">1. A cinco do zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-perto-do-tres">2. Perto do três</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-longe-do-tres">3. Longe do três</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-desigualdades">Desigualdades</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-um-quadrado-menor-que-nove">4. Um quadrado menor que nove</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-sinal-que-vira">5. O sinal que vira</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-onde-existe-e-como-escrever">Onde existe, e como escrever</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dentro-da-raiz">6. Dentro da raiz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-embaixo-da-fracao">7. Embaixo da fração</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-de-18-a-26-graus">8. De 18 a 26 graus</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-computador-que-nao-acha-0-3">1. O computador que não acha 0,3</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-alarme-do-freezer-que-nunca-tocava">2. O alarme do freezer que nunca tocava</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-ate-100-inclui-o-100">3. Até 100 inclui o 100?</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A peça tem de medir 50 cm, com tolerância de 0,2. Uma saiu com 49,7, e outra, com 50,3. Uma ficou curta e a outra, comprida. Para a fábrica, as duas têm o mesmo defeito: estão a 0,3 do lugar certo.</p>
+<p><strong>Antes de começar:</strong> o que é função, em <a href="/disciplinas/matematica-e-logica/uma-entrada-uma-saida">Uma entrada, uma saída</a>.</p>
+<h3 id="a-ideia-central-modulo-e-distancia">A ideia central: módulo é distância</h3>
+<p>Escreve-se |x|, e se lê &quot;módulo de x&quot;. É a distância até o zero, sempre positiva ou zero. O que mais serve é a versão com dois números:</p>
+<blockquote><p>|x − a| é a distância entre x e a</p></blockquote>
+<p>Quase tudo em Cálculo se escreve com essa frase. &quot;Chegar perto&quot; é fazer a distância ficar pequena.</p>
+<h3 id="exemplo-completo-a-tolerancia">Exemplo completo: a tolerância</h3>
+<p>&quot;A menos de 0,2 de 50, ou exatamente 0,2&quot; vira uma conta só:</p>
+<blockquote><p><code>|x − 50| ≤ 0,2</code> é o mesmo que <code>49,8 ≤ x ≤ 50,2</code></p></blockquote>
+<p><strong>Distância pequena é um trecho.</strong> Fica entre os dois lados.</p>
+<p><strong>Distância grande são dois pedaços.</strong> &quot;A peça ruim&quot; é <code>|x − 50| &gt; 0,2</code>, o mesmo que <code>x &lt; 49,8 ou x &gt; 50,2</code>. Escrever tudo numa linha só, <code>50,2 &lt; x &lt; 49,8</code>, não descreve número nenhum.</p>
+<h3 id="desigualdade-uma-armadilha-so">Desigualdade: uma armadilha só</h3>
+<p>Somar dos dois lados, pode. Multiplicar por positivo, pode. Multiplicar ou dividir por <strong>negativo</strong> vira o sinal: 2 &lt; 3, mas −2 &gt; −3.</p>
+<p><code>−2x &lt; 6</code> é o mesmo que <code>x &gt; −3</code>. Teste um número: x = 0 dá 0 &lt; 6, verdade. E 0 &gt; −3. Combinou.</p>
+<p><strong>Com produto, olhe os sinais.</strong> Quando <code>(x − 1) · (x − 4) &lt; 0</code>? O produto é negativo se os sinais forem diferentes. As trocas só acontecem em 1 e em 4:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Desigualdade: uma armadilha só: Trecho, x − 1, x − 4, produto" tabindex="0"><table>
+<thead><tr><th scope="col">Trecho</th><th scope="col">x − 1</th><th scope="col">x − 4</th><th scope="col">produto</th></tr></thead>
+<tbody>
+<tr><td>antes de 1</td><td>−</td><td>−</td><td>+</td></tr>
+<tr><td><strong>entre 1 e 4</strong></td><td>+</td><td>−</td><td><strong>−</strong></td></tr>
+<tr><td>depois de 4</td><td>+</td><td>+</td><td>+</td></tr>
+</tbody></table></div>
+<p><code>(x − 1) · (x − 4) &lt; 0</code> é o mesmo que <code>1 &lt; x &lt; 4</code>.</p>
+<h3 id="onde-a-funcao-existe">Onde a função existe</h3>
+<p>O <strong>domínio</strong> são as entradas permitidas. Com números reais, procure três proibições: dividir por zero, raiz quadrada de negativo e logaritmo de zero ou de negativo. Nas contas desta disciplina, <code>raiz(x)</code> é a raiz quadrada de x.</p>
+<p>A <a href="/laboratorio/distancia-nao-tem-sinal">demonstração</a> mede peças, monta o quadro de sinais, testa números numa desigualdade virada e separa os dois pedaços de uma distância grande.</p>
+<h3 id="passo-a-passo-uma-desigualdade">Passo a passo: uma desigualdade</h3>
+<ol>
+<li>Leve tudo para um lado, e deixe 0 do outro.</li>
+<li>Fatore, se der.</li>
+<li>Marque na reta onde cada pedaço troca de sinal ou não existe.</li>
+<li>Teste <strong>um</strong> número em cada trecho.</li>
+<li>Decida se as pontas entram.</li>
+<li>Confira com um número de dentro e um de fora.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha um limite que você conhece, como velocidade ou temperatura. Escreva com módulo.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As contas usam números reais. Confira cada resposta com um número de dentro e um de fora.</p>
+<h3 id="exercicios-modulo">Módulo</h3>
+<h4 id="exercicios-1-a-cinco-do-zero">1. A cinco do zero</h4>
+<p><strong>Enunciado.</strong> Que números estão a 5 do zero? Resolva a conta <code>|x| = 5</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Dois números estão a 5 do zero: <strong>5 e −5</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-perto-do-tres">2. Perto do três</h4>
+<p><strong>Enunciado.</strong> Que números estão a menos de 2 do número 3? Resolva <code>|x − 3| &lt; 2</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A distância até o 3 é menor que 2. Então <code>|x − 3| &lt; 2</code> é o mesmo que <code>1 &lt; x &lt; 5</code>.</p>
+</div></details>
+<h4 id="exercicios-3-longe-do-tres">3. Longe do três</h4>
+<p><strong>Enunciado.</strong> Que números estão a mais de 2 do número 3? Resolva <code>|x − 3| &gt; 2</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Distância grande são dois pedaços: <code>|x − 3| &gt; 2</code> é o mesmo que <code>x &lt; 1 ou x &gt; 5</code>.</p>
+</div></details>
+<h3 id="exercicios-desigualdades">Desigualdades</h3>
+<h4 id="exercicios-4-um-quadrado-menor-que-nove">4. Um quadrado menor que nove</h4>
+<p><strong>Enunciado.</strong> Para que valores de x o quadrado é menor que nove? Resolva <code>x² &lt; 9</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> <code>x² &lt; 9</code> é o mesmo que <code>−3 &lt; x &lt; 3</code>. Responder só &quot;x &lt; 3&quot; deixa passar o −10.</p>
+</div></details>
+<h4 id="exercicios-5-o-sinal-que-vira">5. O sinal que vira</h4>
+<p><strong>Enunciado.</strong> Resolva <code>10 − 3x ≥ 1</code>, com cuidado na hora de dividir por um número negativo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> −3x ≥ −9. Dividindo por −3, o sinal vira: <code>10 − 3x ≥ 1</code> é o mesmo que <code>x ≤ 3</code>.</p>
+</div></details>
+<h3 id="exercicios-onde-existe-e-como-escrever">Onde existe, e como escrever</h3>
+<h4 id="exercicios-6-dentro-da-raiz">6. Dentro da raiz</h4>
+<p><strong>Enunciado.</strong> Para que valores de x existe a conta <code>raiz(10 − 2x)</code>, com números reais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O que está dentro da raiz não pode ser negativo: <code>10 − 2x ≥ 0</code> é o mesmo que <code>x ≤ 5</code>.</p>
+</div></details>
+<h4 id="exercicios-7-embaixo-da-fracao">7. Embaixo da fração</h4>
+<p><strong>Enunciado.</strong> Para que valores de x existe a conta <code>1/(x² − 4)</code>, com números reais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Em todo número, menos <strong>2 e −2</strong>: neles, o de baixo é zero.</p>
+</div></details>
+<h4 id="exercicios-8-de-18-a-26-graus">8. De 18 a 26 graus</h4>
+<p><strong>Enunciado.</strong> &quot;A temperatura fica entre 18 e 26 graus.&quot; Escreva a mesma frase com um módulo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O meio é 22, e a distância, 4: <code>|x − 22| ≤ 4</code> é o mesmo que <code>18 ≤ x ≤ 26</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-computador-que-nao-acha-0-3">1. O computador que não acha 0,3</h3>
+<p>Em Python, <code>0.1 + 0.2 == 0.3</code> dá falso: os decimais são guardados com um erro minúsculo. Por isso, não se pergunta se dois números quebrados são iguais. Pergunta-se se estão <strong>perto</strong>.</p>
+<p>A biblioteca do Python tem a função <code>math.isclose</code>, que faz a conta deste capítulo: a distância entre os dois é menor ou igual a uma folga? Por padrão, a folga é um bilionésimo do maior dos dois, sem olhar o sinal. O manual avisa de uma armadilha: contra o zero, essa folga também encolhe, e nenhum outro número passa. Nesse caso, é preciso dar uma folga fixa.</p>
+<p><strong>Fonte:</strong> manual do Python, <a href="https://docs.python.org/3/library/math.html#math.isclose" target="_blank" rel="noopener noreferrer">math.isclose<span class="sr-only"> (abre em nova aba)</span></a>, em inglês.</p>
+<h3 id="usos-praticos-2-o-alarme-do-freezer-que-nunca-tocava">2. O alarme do freezer que nunca tocava</h3>
+<p><strong>Exemplo nosso.</strong> O freezer deve ficar entre −25 e −15 graus. O programa avisava quando a temperatura fosse &quot;menor que −25 <strong>e</strong> maior que −15&quot;. Número nenhum é as duas coisas, e o alarme nunca tocou.</p>
+<p>&quot;Fora da faixa&quot; são dois pedaços, e pede <strong>ou</strong>. Escrito com distância, não há como errar: o meio é −20, e o alarme toca se |t + 20| &gt; 5.</p>
+<h3 id="usos-praticos-3-ate-100-inclui-o-100">3. Até 100 inclui o 100?</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja anunciou &quot;frete grátis acima de 100 reais&quot;. Um pedido deu exatamente 100,00. O site cobrou o frete, e o cartaz da loja dizia &quot;a partir de 100&quot;.</p>
+<p>A diferença entre <code>&gt;</code> e <code>≥</code> é um ponto na reta. Na loja, é um cliente irritado por dia. Antes de programar, teste a ponta: 99,99, 100,00 e 100,01.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/calculo-1/perto-nao-e-igual"><span>Próximo:</span> Perto não é igual</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

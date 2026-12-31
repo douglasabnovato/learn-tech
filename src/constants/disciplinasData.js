@@ -378,6 +378,13 @@ const disciplinasData = {
       "exercicios": 63
     },
     {
+      "nome": "Cálculo I",
+      "resumo": "Medir o que muda: distância, limite, derivada, o melhor ponto, a reta que aproxima e a curva que imita outra.",
+      "caminho": "/disciplinas/calculo-1",
+      "capitulos": 12,
+      "exercicios": 96
+    },
+    {
       "nome": "Teoria dos Números",
       "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",
       "caminho": "/disciplinas/teoria-dos-numeros",
