@@ -63,7 +63,7 @@
         <p class="faixa__numero">Estrutura de Dados II: capítulo 2 de 10</p>
         <h1>Hashing: funções e colisões</h1>
         <p class="faixa__resumo">Achar uma chave sem procurar: a conta que dá a posição, o que fazer quando duas caem juntas e o sorteio da função.</p>
-        <p class="faixa__meta"><span>14 min de leitura</span> <span>15 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>15 min de leitura</span> <span>15 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/hashing-funcoes-e-colisoes">Abrir a demonstração</a></p>
       </header>
 
@@ -157,6 +157,7 @@
 <p>Cada letra é um número para o computador. Só somar não basta: AMOR, ROMA e MORA têm as mesmas letras e a mesma soma.</p>
 <p>A saída comum é fazer a <strong>posição</strong> da letra contar:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>h = h * 31 + letra;</code></pre></div>
+<p>Use um <code>h</code> sem sinal, de 32 bits, e leia cada letra como <code>unsigned char</code>. No fim, a posição é <code>h % tamanho</code>.</p>
 <p>Com 7 posições, AMOR vai para a 2, ROMA, para a 1, e MORA, para a 0.</p>
 <h3 id="sortear-a-funcao">Sortear a função</h3>
 <h4 id="hashing-universal">Hashing universal</h4>

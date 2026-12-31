@@ -174,7 +174,7 @@ scanf(&quot;%d&quot;, &amp;passos[i]);</code></pre></div>
 <p>O <code>gcc</code> tem uma opção que pega muitos desses erros, mas não todos: <code>-fsanitize=address,undefined</code>. O programa avisa e para na hora do erro.</p>
 <h3 id="quatro-jeitos-de-percorrer">Quatro jeitos de percorrer</h3>
 <h4 id="achar-o-maior">Achar o maior</h4>
-<p>Guarde a <strong>posição</strong> do maior até agora, e comece pela primeira caixa:</p>
+<p>Confira antes se há ao menos um valor. Guarde a <strong>posição</strong> do maior até agora, e comece pela primeira caixa:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>int m = 0;
 for (int i = 1; i &lt; n; i++) {
     if (v[i] &gt; v[m]) {

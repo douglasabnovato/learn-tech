@@ -189,6 +189,13 @@ const disciplinasData = {
       "exercicios": 64
     },
     {
+      "nome": "Gestão de Projetos",
+      "resumo": "Uma feira de trocas, do termo de abertura à prestação de contas: partir o trabalho, achar o caminho crítico, caber em três pessoas e medir o que está pronto.",
+      "caminho": "/disciplinas/gestao-de-projetos",
+      "capitulos": 5,
+      "exercicios": 40
+    },
+    {
       "nome": "Aplicativos e Utilitários",
       "resumo": "Como um jogo funciona por dentro e o que conferir antes de publicar o seu: regras, peças, licenças e teste com pessoas.",
       "caminho": "/disciplinas/aplicativos-e-utilitarios",

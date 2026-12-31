@@ -178,7 +178,7 @@
 <p>Entrar <strong>na frente de todos</strong> quebra a regra da fila, mas é útil. O papel travou no meio de uma impressão: o trabalho volta para a frente, e não para o fim.</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>novo-&gt;prox = ultimo-&gt;prox;
 ultimo-&gt;prox = novo;</code></pre></div>
-<p>São duas setas, com qualquer tamanho de fila. <strong>O(1)</strong>.</p>
+<p>São duas setas, com qualquer fila que já tenha alguém. <strong>O(1)</strong>. Na fila vazia, o nó novo aponta para ele mesmo e vira o <code>ultimo</code>.</p>
 <h4 id="entrar-no-fim">Entrar no fim</h4>
 <p>O nó novo ficou entre o último e o primeiro. Esse lugar é, ao mesmo tempo, a frente e o fim. Quem decide é o ponteiro:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>porNaFrente(valor);
