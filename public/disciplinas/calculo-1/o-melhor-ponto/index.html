@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O melhor ponto | Cálculo I | learnTECH</title>
+    <meta name="description" content="A velocidade que gasta menos, o preço de maior lucro e as pontas esquecidas: máximos, mínimos e o desenho da curva." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/o-melhor-ponto" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O melhor ponto | Cálculo I | learnTECH" />
+    <meta property="og:description" content="A velocidade que gasta menos, o preço de maior lucro e as pontas esquecidas: máximos, mínimos e o desenho da curva." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/o-melhor-ponto" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-1">Cálculo I</a></li>
+            <li><span aria-current="page">O melhor ponto</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo I: capítulo 7 de 12</p>
+        <h1>O melhor ponto</h1>
+        <p class="faixa__resumo">A velocidade que gasta menos, o preço de maior lucro e as pontas esquecidas: máximos, mínimos e o desenho da curva.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-melhor-ponto">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-no-topo-a-reta-e-deitada">A ideia central: no topo, a reta é deitada</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-van">Exemplo completo: a van</a></li>
+                  <li class="guia-sumario__n3"><a href="#desenhar-com-a-derivada">Desenhar com a derivada</a></li>
+                  <li class="guia-sumario__n3"><a href="#derivada-zero-nao-basta">Derivada zero não basta</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-achar-o-melhor">Passo a passo: achar o melhor</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-derivar-e-igualar-a-zero">Derivar e igualar a zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-fundo-da-parabola">1. O fundo da parábola</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-de-quantos-em-quantos">2. De quantos em quantos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-sobe-o-outro-desce">3. Um sobe, o outro desce</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-preco">Preço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-maior-receita">4. A maior receita</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-maior-lucro">5. O maior lucro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-topo-fundo-ou-nada">Topo, fundo ou nada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-antes-e-depois-do-cinco">6. Antes e depois do cinco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-segunda-derivada-zero">7. Segunda derivada zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-de-zero-a-seis">8. De zero a seis</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-pedido-de-tamanho-certo-em-1913">1. O pedido de tamanho certo, em 1913</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-teatro-de-60-lugares">2. O teatro de 60 lugares</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-fundo-que-nao-era-o-mais-fundo">3. O fundo que não era o mais fundo</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Uma van faz entregas. Devagar, a hora do motorista pesa. Depressa, o combustível pesa. No meio há uma velocidade que custa menos que todas, e a derivada a acha sem precisar testar nenhuma.</p>
+<p><strong>Antes de começar:</strong> as regras, do <a href="/disciplinas/calculo-1/as-regras-do-jogo">capítulo 5</a>.</p>
+<h3 id="a-ideia-central-no-topo-a-reta-e-deitada">A ideia central: no topo, a reta é deitada</h3>
+<p>Derivada positiva: sobe. Negativa: desce. Ao passar de uma para a outra, num lugar sem bico, ela é <strong>zero</strong>. Então o melhor ponto só pode estar em três lugares:</p>
+<ol>
+<li>onde a derivada é zero;</li>
+<li>onde ela não existe;</li>
+<li>nas <strong>pontas</strong> do trecho permitido.</li>
+</ol>
+<p>São candidatos, e não vencedores. Falta comparar.</p>
+<h3 id="exemplo-completo-a-van">Exemplo completo: a van</h3>
+<p>Os números são inventados. O combustível de cada quilômetro custa 0,02·v reais, com v em km/h. Cada <strong>hora</strong> do motorista e da van custa 128 reais.</p>
+<p><strong>O que se quer menor:</strong> o custo de um quilômetro, 0,02v + 128t, em que t é o tempo dele, em horas. <strong>O que prende:</strong> v·t = 1, porque é um quilômetro. Tire t da segunda e ponha na primeira. Sobra uma letra só:</p>
+<blockquote><p>custo = <code>0,02 · v + 128/v</code></p></blockquote>
+<p>Derivada: <code>0,02 − 128/v²</code>. Igualando a zero, v² = 6.400.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a van: Velocidade, Tempo de 1 km, Custo de 1 km" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Velocidade</th><th scope="col">Tempo de 1 km</th><th scope="col">Custo de 1 km</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>a melhor</strong></th><td>80 km/h</td><td>45,0 s</td><td>3,20 reais</td></tr>
+<tr><th scope="row">mais depressa</th><td>100 km/h</td><td>36,0 s</td><td>3,28 reais</td></tr>
+</tbody></table></div>
+<p>Na melhor, as duas parcelas são <strong>iguais</strong>: 1,60 de combustível e 1,60 de tempo. E ir a 100 custa só 2,5% a mais. Perto do melhor ponto, a curva é quase plana: errar um pouco custa quase nada. É uma das lições mais úteis do assunto.</p>
+<p>O modelo não sabe do limite da estrada, da subida nem do trânsito. Se o limite for 60, o melhor ponto está fora do trecho permitido, e vence a <strong>ponta</strong>: 60 km/h, a 3,33 reais.</p>
+<h3 id="desenhar-com-a-derivada">Desenhar com a derivada</h3>
+<p>Para <code>x³ − 6x²</code>:</p>
+<ul>
+<li>a derivada, <code>3x² − 12x</code>, é zero em <strong>0</strong> e em <strong>4</strong>. Sobe, desce, sobe;</li>
+<li>em 0 há um topo, de valor 0; em 4, um fundo, de valor <strong>−32</strong>;</li>
+<li>a segunda derivada, <code>6x − 12</code>, diz a <strong>curvatura</strong>: antes do 2, boca para baixo; depois, boca para cima. O 2 é o ponto de <strong>inflexão</strong>. Isso dá outro teste para um ponto de derivada zero: segunda derivada positiva, fundo; negativa, topo; <strong>zero, o teste não responde</strong>.</li>
+</ul>
+<p><strong>De −1 a 7,</strong> o maior valor não é o do topo. Em 7, ela vale <strong>49</strong>. Quem esquece as pontas perde o vencedor.</p>
+<h3 id="derivada-zero-nao-basta">Derivada zero não basta</h3>
+<p><code>x³</code> tem derivada zero em 0 e não tem topo nem fundo: descansa e continua subindo. Olhe sempre o sinal <strong>antes</strong> e <strong>depois</strong>.</p>
+<p>A <a href="/laboratorio/o-melhor-ponto">demonstração</a> testa cinco velocidades, percorre uma curva com topo e fundo, compara dois preços e para num ponto que não é topo nem fundo.</p>
+<h3 id="passo-a-passo-achar-o-melhor">Passo a passo: achar o melhor</h3>
+<ol>
+<li>O que se quer maior ou menor? Escreva a conta.</li>
+<li>O que prende as letras? Use para ficar com <strong>uma</strong>.</li>
+<li>Que valores são permitidos?</li>
+<li>Derive, iguale a zero e resolva.</li>
+<li>Junte as pontas e os bicos.</li>
+<li>Calcule a função em todos os candidatos. Compare.</li>
+<li>Quanto custa ficar um pouco fora? Talvez outra razão decida.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Ache uma escolha sua em que um custo sobe e outro desce. Escreva os dois como contas da mesma letra e procure o ponto em que a soma é menor.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Compare sempre todos os candidatos: derivada zero, bicos e pontas.</p>
+<h3 id="exercicios-derivar-e-igualar-a-zero">Derivar e igualar a zero</h3>
+<h4 id="exercicios-1-o-fundo-da-parabola">1. O fundo da parábola</h4>
+<p><strong>Enunciado.</strong> Qual é o menor valor de x² − 6x + 5, e em que x ele acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A derivada, 2x − 6, é zero em x = 3. Ali o valor é <strong>−4</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-de-quantos-em-quantos">2. De quantos em quantos</h4>
+<p><strong>Enunciado.</strong> Um programa grava os dados em lotes de x registros. Cada registro custa x + 400/x milissegundos, entre espera e gravação. Que x dá o menor custo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A derivada é 1 − 400/x², zero em x = 20, e troca de negativa para positiva ali. Lotes de <strong>20</strong>, a 40 milissegundos por registro.</p>
+</div></details>
+<h4 id="exercicios-3-um-sobe-o-outro-desce">3. Um sobe, o outro desce</h4>
+<p><strong>Enunciado.</strong> Para x positivo, qual é o menor valor de 3x + 48/x, e em que x ele acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A derivada, 3 − 48/x², é zero quando x² = 16: x = 4. Ali, 12 + 12 = <strong>24</strong>. As duas parcelas ficam iguais.</p>
+</div></details>
+<h3 id="exercicios-preco">Preço</h3>
+<h4 id="exercicios-4-a-maior-receita">4. A maior receita</h4>
+<p><strong>Enunciado.</strong> A um preço de x reais, vendem-se 100 − 2x unidades. Que preço dá a maior receita?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> x(100 − 2x): <strong>25 reais</strong>, e a receita é 1.250.</p>
+</div></details>
+<h4 id="exercicios-5-o-maior-lucro">5. O maior lucro</h4>
+<p><strong>Enunciado.</strong> Com a mesma venda, 100 − 2x unidades, e um custo de 10 reais por unidade, que preço dá o maior lucro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> (x − 10)(100 − 2x): <strong>30 reais</strong>, com lucro de 800. Não é o mesmo preço.</p>
+</div></details>
+<h3 id="exercicios-topo-fundo-ou-nada">Topo, fundo ou nada</h3>
+<h4 id="exercicios-6-antes-e-depois-do-cinco">6. Antes e depois do cinco</h4>
+<p><strong>Enunciado.</strong> A derivada é positiva antes do 5 e negativa depois. O que há no 5?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Um topo, se a função é contínua ali. Mesmo que haja um bico.</p>
+</div></details>
+<h4 id="exercicios-7-segunda-derivada-zero">7. Segunda derivada zero</h4>
+<p><strong>Enunciado.</strong> A função x⁴ tem segunda derivada zero em 0. Há uma inflexão ali?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Não</strong>: é um fundo. A curvatura é para cima dos dois lados, e não troca de sinal.</p>
+</div></details>
+<h4 id="exercicios-8-de-zero-a-seis">8. De zero a seis</h4>
+<p><strong>Enunciado.</strong> De 0 a 6, com as pontas, qual é o maior valor de x³ − 6x²?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Candidatos: 0, 4 e 6. Valores: 0, −32 e 0. O maior é <strong>0</strong>, nas duas pontas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-pedido-de-tamanho-certo-em-1913">1. O pedido de tamanho certo, em 1913</h3>
+<p>Pedir muito de uma vez enche o depósito. Pedir pouco paga frete toda hora. Em 1913, Ford W. Harris somou os dois custos e achou o fundo da curva: a raiz de 2 × demanda × custo do pedido ÷ custo de guardar. É a conta do <strong>lote econômico</strong>.</p>
+<p>No exemplo da página, o melhor lote é de 400 unidades, e pedir e guardar custam 2.000 por ano. Com 500 unidades, custam 2.050. Errar o lote em 25% custa 2,5% a mais. É a lição da van: perto do fundo, a curva é quase plana.</p>
+<p>O modelo supõe demanda constante e entrega inteira de uma vez. Sem isso, o fundo está em outro lugar.</p>
+<p><strong>Fonte:</strong> Wikipédia, em inglês: <a href="https://en.wikipedia.org/wiki/Economic_order_quantity" target="_blank" rel="noopener noreferrer">lote econômico<span class="sr-only"> (abre em nova aba)</span></a>. A página dá o custo com as compras; a separação e as porcentagens são nossas.</p>
+<h3 id="usos-praticos-2-o-teatro-de-60-lugares">2. O teatro de 60 lugares</h3>
+<p><strong>Exemplo nosso.</strong> A um preço de x reais, aparecem 180 − 2x pessoas. A receita x(180 − 2x) tem topo em 45 reais, com 90 pessoas e 4.050 reais. Só que o teatro tem 60 lugares.</p>
+<p>O trecho permitido começa em 60 reais, quando aparecem exatamente 60 pessoas. Dali em diante, a receita só cai. O melhor está na <strong>ponta</strong>: 60 × 60 = 3.600 reais. Quem parou na derivada zero vendeu 30 ingressos sem cadeira.</p>
+<h3 id="usos-praticos-3-o-fundo-que-nao-era-o-mais-fundo">3. O fundo que não era o mais fundo</h3>
+<p><strong>Exemplo nosso.</strong> Uma equipe ajusta um modelo descendo pela derivada. Ele para, e a derivada é zero. &quot;Achamos o melhor.&quot; Recomeçaram de outro ponto, e o erro final caiu pela metade.</p>
+<p>Derivada zero diz que ali perto não há nada melhor. Sobre longe, não diz nada. É o mesmo problema de <a href="/disciplinas/inteligencia-computacional/preso-no-morro-errado">parar no morro errado</a>.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-1/uma-coisa-puxa-a-outra"><span>Anterior:</span> Uma coisa puxa a outra</a>
+          <a class="passar__depois" href="/disciplinas/calculo-1/a-reta-que-faz-conta-de-cabeca"><span>Próximo:</span> A reta que faz conta de cabeça</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

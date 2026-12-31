@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perto não é igual | Cálculo I | learnTECH</title>
+    <meta name="description" content="Um ponto não responde, mas os vizinhos respondem: limite, os dois lados, muito longe, e a tabela que engana." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/perto-nao-e-igual" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Perto não é igual | Cálculo I | learnTECH" />
+    <meta property="og:description" content="Um ponto não responde, mas os vizinhos respondem: limite, os dois lados, muito longe, e a tabela que engana." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-1/perto-nao-e-igual" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-1">Cálculo I</a></li>
+            <li><span aria-current="page">Perto não é igual</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo I: capítulo 2 de 12</p>
+        <h1>Perto não é igual</h1>
+        <p class="faixa__resumo">Um ponto não responde, mas os vizinhos respondem: limite, os dois lados, muito longe, e a tabela que engana.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/perto-nao-e-igual">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-para-onde-a-vizinhanca-aponta">A ideia central: para onde a vizinhança aponta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-buraco">Exemplo completo: o buraco</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-nao-ha-limite">Quando não há limite</a></li>
+                  <li class="guia-sumario__n3"><a href="#muito-longe">Muito longe</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-regras">As regras</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-tabela-pode-mentir">A tabela pode mentir</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-achar-um-limite">Passo a passo: achar um limite</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-zero-sobre-zero">Zero sobre zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-fatorar-e-cancelar">1. Fatorar e cancelar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-fator-escondido">2. O fator escondido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-com-raiz">3. Com raiz</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-seno-de-tres-x">4. Seno de três x</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-muito-longe">Muito longe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-maior-grau-manda">5. O maior grau manda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-de-baixo-cresce-mais">6. O de baixo cresce mais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-dois-lados-e-um-ponto">Dois lados e um ponto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-modulo-sobre-x">7. Módulo sobre x</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-ponto-fora-do-lugar">8. O ponto fora do lugar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-subtracao-que-come-casas">1. A subtração que come casas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-nota-de-quem-ainda-nao-tem-nota">2. A nota de quem ainda não tem nota</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-dez-saem-mais-barato-que-nove">3. Dez saem mais barato que nove</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p><code>(x² − 4)/(x − 2)</code> não existe em x = 2: dá zero sobre zero. Mesmo assim, com 1,99 dá 3,99, e com 2,01 dá 4,01. Todo mundo em volta aponta para o 4. O ponto não respondeu, mas a vizinhança respondeu.</p>
+<p><strong>Antes de começar:</strong> distância e módulo, do <a href="/disciplinas/calculo-1/distancia-nao-tem-sinal">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-para-onde-a-vizinhanca-aponta">A ideia central: para onde a vizinhança aponta</h3>
+<p>O <strong>limite</strong> diz de que valor a função se aproxima quando a entrada se aproxima de um ponto. <strong>Não importa</strong> o que acontece <strong>no</strong> ponto. Pode ser buraco, pode ser outro valor.</p>
+<p>Com mais cuidado: o limite é L se dá para deixar a saída <strong>tão perto de L quanto se queira</strong>, bastando pôr a entrada perto o suficiente, sem ser o próprio ponto. Você escolhe a tolerância da saída, e alguém sempre acha uma tolerância para a entrada.</p>
+<h3 id="exemplo-completo-o-buraco">Exemplo completo: o buraco</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o buraco: x, 1,9, 1,99, 2, 2,01, 2,1" tabindex="0"><table>
+<thead><tr><th scope="col">x</th><th scope="col">1,9</th><th scope="col">1,99</th><th scope="col">2</th><th scope="col">2,01</th><th scope="col">2,1</th></tr></thead>
+<tbody>
+<tr><td>saída</td><td>3,9</td><td>3,99</td><td>não existe</td><td>4,01</td><td>4,1</td></tr>
+</tbody></table></div>
+<p>Por quê? Porque x² − 4 = (x − 2)(x + 2). <strong>Fora do 2</strong>, os (x − 2) se cancelam, e sobra x + 2.</p>
+<blockquote><p>limite de <code>(x² − 4)/(x − 2)</code> em 2 é <code>4</code></p></blockquote>
+<p>&quot;Zero sobre zero&quot; não é resposta: é o aviso de que falta conta.</p>
+<h3 id="quando-nao-ha-limite">Quando não há limite</h3>
+<p><strong>Os lados discordam.</strong> Entrega até 5 km custa 8 reais; acima, 12. Chegando ao 5 pela esquerda, 8. Pela direita, 12. Cada lado tem o seu, e o limite dos dois juntos não existe.</p>
+<p><strong>Cresce sem parar.</strong> <code>1/x²</code> perto de zero passa de qualquer número. Escreve-se &quot;infinito&quot;, que é um jeito de dizer <strong>como</strong> o limite falha.</p>
+<h3 id="muito-longe">Muito longe</h3>
+<p>Uma gráfica cobra 100 de preparo e 3 por cópia. O custo de <strong>cada</strong> cópia é (3x + 100)/x. Com 10 cópias, 13 reais. Com 1.000, 3,10. No infinito, <strong>3</strong>: o preparo se dilui.</p>
+<p>Em divisão de polinômios, só o maior grau conta lá longe.</p>
+<h3 id="as-regras">As regras</h3>
+<p>Se f vai a L e g vai a M no mesmo lugar, com L e M <strong>números</strong>:</p>
+<ul>
+<li>a soma vai a L + M, e a diferença, a L − M;</li>
+<li>o produto vai a L·M. Em especial, um número fixo sai para fora;</li>
+<li>a divisão vai a L/M, <strong>se M não é zero</strong>;</li>
+<li>potência e raiz: Lⁿ, e raiz(L) se L é positivo.</li>
+</ul>
+<p>Valem também muito longe. Lá, use que 1/x vai a 0: divida em cima e embaixo pelo maior grau. (3x + 100)/x = 3 + 100/x vai a 3 + 0.</p>
+<p>As regras <strong>não</strong> respondem quando um dos dois é infinito ou quando M é zero. Infinito menos infinito pode dar qualquer coisa.</p>
+<h3 id="a-tabela-pode-mentir">A tabela pode mentir</h3>
+<p>Um limite famoso: <code>sen(x)/x</code> em 0 é 1, com x em radianos. A tabela sugere, e o <a href="/disciplinas/calculo-1/espremer-entre-dois">capítulo 10</a> mostra. Mas veja <code>((5 + x²)² − 25)/x²</code>, cujo limite em 0 é 10:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A tabela pode mentir: x, o computador diz" tabindex="0"><table>
+<thead><tr><th scope="col">x</th><th scope="col">o computador diz</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>11,0000</td></tr>
+<tr><td>0,01</td><td>10,0001</td></tr>
+<tr><td>0,00000001</td><td><strong>0</strong></td></tr>
+</tbody></table></div>
+<p>No último, x² é tão pequeno que some ao lado de 5. A conta perdeu tudo. O nome disso é <strong>cancelamento catastrófico</strong>. A tabela <strong>sugere</strong>, e a álgebra <strong>mostra</strong>.</p>
+<p>A <a href="/laboratorio/perto-nao-e-igual">demonstração</a> chega ao buraco pelos dois lados, mostra dois lados que discordam, dilui um custo fixo e flagra uma tabela que mente.</p>
+<h3 id="passo-a-passo-achar-um-limite">Passo a passo: achar um limite</h3>
+<ol>
+<li>Ponha o ponto na conta. Deu um número, e a função é das comuns? Acabou.</li>
+<li>Deu 0/0? Fatore, ou multiplique pelo conjugado se houver raiz.</li>
+<li>Deu número sobre 0? Olhe os dois lados, com o sinal.</li>
+<li>Há módulo ou pedaços? Faça os dois lados.</li>
+<li>Longe? Divida tudo pelo maior grau.</li>
+<li>Confira com três valores próximos.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pegue um preço com taxa fixa. Quanto sai cada unidade com 1, com 10 e com 1.000?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>&quot;Muito longe&quot; quer dizer com x crescendo sem parar. O seno é sempre em radianos.</p>
+<h3 id="exercicios-zero-sobre-zero">Zero sobre zero</h3>
+<h4 id="exercicios-1-fatorar-e-cancelar">1. Fatorar e cancelar</h4>
+<p><strong>Enunciado.</strong> Qual é o limite de <code>(x² − 9)/(x − 3)</code> quando x se aproxima de 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Fatora e cancela: x + 3. O limite de <code>(x² − 9)/(x − 3)</code> em 3 é <code>6</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-fator-escondido">2. O fator escondido</h4>
+<p><strong>Enunciado.</strong> Em <code>(x² + x − 2)/(x − 1)</code>, com x indo a 1, dá zero sobre zero, e o fator não aparece. Qual é o limite?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Se deu 0/0 em 1, então (x − 1) é fator dos dois. O limite de <code>(x² + x − 2)/(x − 1)</code> em 1 é <code>3</code>.</p>
+</div></details>
+<h4 id="exercicios-3-com-raiz">3. Com raiz</h4>
+<p><strong>Enunciado.</strong> Qual é o limite de <code>(raiz(4x + 1) − 1)/x</code> quando x vai a 0? Use o conjugado.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Multiplique em cima e embaixo por raiz(4x + 1) + 1. Sobra 4/(raiz(4x + 1) + 1). O limite de <code>(raiz(4x + 1) − 1)/x</code> em 0 é <code>2</code>.</p>
+</div></details>
+<h4 id="exercicios-4-seno-de-tres-x">4. Seno de três x</h4>
+<p><strong>Enunciado.</strong> Qual é o limite de <code>sen(3x)/x</code> quando x se aproxima de 0, em radianos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> É 3 vezes sen(3x)/(3x). O limite de <code>sen(3x)/x</code> em 0 é <code>3</code>.</p>
+</div></details>
+<h3 id="exercicios-muito-longe">Muito longe</h3>
+<h4 id="exercicios-5-o-maior-grau-manda">5. O maior grau manda</h4>
+<p><strong>Enunciado.</strong> Para onde vai <code>(2x² + 5)/(x² − x)</code> quando x cresce sem parar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Só os x² contam, em cima e embaixo: vai a <strong>2</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-o-de-baixo-cresce-mais">6. O de baixo cresce mais</h4>
+<p><strong>Enunciado.</strong> Para onde vai <code>x/(x² + 1)</code> quando x cresce sem parar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O de baixo cresce mais depressa que o de cima: vai a <strong>0</strong>.</p>
+</div></details>
+<h3 id="exercicios-dois-lados-e-um-ponto">Dois lados e um ponto</h3>
+<h4 id="exercicios-7-modulo-sobre-x">7. Módulo sobre x</h4>
+<p><strong>Enunciado.</strong> Existe o limite de (3x + |x|)/x quando x se aproxima de 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Pela direita, 4x/x = 4. Pela esquerda, 2x/x = 2. <strong>Não existe</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-o-ponto-fora-do-lugar">8. O ponto fora do lugar</h4>
+<p><strong>Enunciado.</strong> Uma função vale 10 no 3, mas o limite dela em 3 é 7. Isso pode acontecer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Pode. O ponto está fora do lugar. É o assunto do <a href="/disciplinas/calculo-1/sem-tirar-o-lapis">capítulo 3</a>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-a-subtracao-que-come-casas">1. A subtração que come casas</h3>
+<p>Para um x bem pequeno, <code>exp(x) - 1</code> é quase 1 menos 1, e a conta perde quase todos os algarismos. É a mesma doença da tabela deste capítulo. O manual do Python mostra: com x igual a 0,00001, a subtração direta acerta 11 casas.</p>
+<p>A saída foi criar outra função, <code>math.expm1</code>, que calcula o mesmo valor sem passar pela subtração, com a precisão inteira. Quando uma linguagem tem uma função que parece repetida, procure um limite por trás.</p>
+<p><strong>Fonte:</strong> manual do Python, <a href="https://docs.python.org/3/library/math.html#math.expm1" target="_blank" rel="noopener noreferrer">math.expm1<span class="sr-only"> (abre em nova aba)</span></a>, em inglês.</p>
+<h3 id="usos-praticos-2-a-nota-de-quem-ainda-nao-tem-nota">2. A nota de quem ainda não tem nota</h3>
+<p><strong>Exemplo nosso.</strong> Um aplicativo mostra a média das avaliações de cada entregador. Quem começou hoje tem 0 pontos em 0 avaliações, e a tela mostrou <code>NaN</code>.</p>
+<p>Zero sobre zero não é zero, nem é cinco estrelas. Falta informação, e a conta não vai inventá-la. A equipe decidiu o que escrever nesse caso: &quot;novo por aqui&quot;.</p>
+<h3 id="usos-praticos-3-dez-saem-mais-barato-que-nove">3. Dez saem mais barato que nove</h3>
+<p><strong>Exemplo nosso.</strong> Uma papelaria cobra 10 reais por caderno. A partir de 10 cadernos, cobra 8 por <strong>todos</strong>. Nove custam 90 reais, e dez, 80.</p>
+<p>Chegando à fronteira pela esquerda, o total vai para perto de 100. Pela direita, começa em 80. Os lados discordam, e os clientes descobrem: ninguém compra nove. O conserto é dar o desconto só no que passa.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-1/distancia-nao-tem-sinal"><span>Anterior:</span> Distância não tem sinal</a>
+          <a class="passar__depois" href="/disciplinas/calculo-1/sem-tirar-o-lapis"><span>Próximo:</span> Sem tirar o lápis</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
