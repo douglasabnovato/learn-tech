@@ -205,7 +205,7 @@ COMMIT;</code></pre></div>
           <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
             <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
 <div class="guia-acoes"></div>
-<p>Cada fato mora num lugar só. Os exercícios usam as tabelas da oficina de bicicletas, antes de a última corrente ser vendida.</p>
+<p>Cada fato mora num lugar só. Os exercícios usam as tabelas da oficina de bicicletas, quase todos antes de a última corrente ser vendida, no conserto 4. O exercício 8 é depois.</p>
 <h3 id="exercicios-olhar-a-planilha">Olhar a planilha</h3>
 <h4 id="exercicios-1-tres-problemas">1. Três problemas</h4>
 <p><strong>Enunciado.</strong> Na planilha da oficina, cada linha repete cliente, bairro, peça e preço. Que três problemas isso traz?</p>
@@ -227,7 +227,7 @@ COMMIT;</code></pre></div>
 </div></details>
 <h3 id="exercicios-perguntar-as-tabelas">Perguntar às tabelas</h3>
 <h4 id="exercicios-4-contar-linhas-ou-consertos">4. Contar linhas ou consertos</h4>
-<p><strong>Enunciado.</strong> Quantos consertos cada cliente fez? Compare <code>COUNT(*)</code> com <code>COUNT(s.id)</code>.</p>
+<p><strong>Enunciado.</strong> No banco antes do conserto 4 do resumo, quantos consertos cada cliente fez? Se já gravou o 4, refaça as tabelas e pare antes dele. Compare <code>COUNT(*)</code> com <code>COUNT(s.id)</code>.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
 <p><strong>Resolução.</strong> O <code>LEFT JOIN</code> guarda a linha do Caio, com o conserto vazio.</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, COUNT(*), COUNT(s.id)
@@ -239,7 +239,7 @@ Caio | 1 | 0</samp></pre>
 <p><strong>Resposta:</strong> o certo é <strong><code>COUNT(s.id)</code></strong>. O <code>COUNT(*)</code> conta a linha do Caio, mesmo com o conserto vazio.</p>
 </div></details>
 <h4 id="exercicios-5-o-cliente-que-some">5. O cliente que some</h4>
-<p><strong>Enunciado.</strong> A consulta deveria listar todos os clientes, com os consertos desde 20 de março. Por que o Caio não aparece?</p>
+<p><strong>Enunciado.</strong> Antes do conserto 4 do resumo, a consulta deveria listar todos os clientes, com os consertos desde 20 de março. Por que o Caio não aparece?</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, s.dia
 FROM cliente c LEFT JOIN conserto s ON s.cliente_id = c.id
 WHERE s.dia &gt;= '2026-03-20' ORDER BY c.id;</code></pre></div>
@@ -262,7 +262,7 @@ Caio | NULL</samp></pre>
 <p><strong>Resposta:</strong> use <strong><code>IS NULL</code></strong>. A consulta certa traz o Caio.</p>
 </div></details>
 <h4 id="exercicios-7-mais-de-um-conserto">7. Mais de um conserto</h4>
-<p><strong>Enunciado.</strong> Quais clientes já fizeram mais de um conserto? Onde vai a condição?</p>
+<p><strong>Enunciado.</strong> Antes do conserto 4 do resumo, quais clientes já fizeram mais de um conserto? Onde vai a condição?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
 <p><strong>Resolução.</strong> O <code>WHERE</code> filtra linhas, antes de agrupar. Aqui a condição é sobre o grupo já contado.</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome FROM cliente c JOIN conserto s ON s.cliente_id = c.id
@@ -272,7 +272,7 @@ GROUP BY c.id, c.nome HAVING COUNT(*) &gt; 1;</code></pre></div>
 </div></details>
 <h3 id="exercicios-gravar-sem-estragar">Gravar sem estragar</h3>
 <h4 id="exercicios-8-a-corrente-acabou">8. A corrente acabou</h4>
-<p><strong>Enunciado.</strong> O estoque da corrente está em 0. Alguém grava um conserto com corrente, numa transação que também baixa o estoque. O que acontece?</p>
+<p><strong>Enunciado.</strong> Depois do conserto 4 do resumo, o estoque da corrente está em 0. Alguém grava outro conserto com corrente, numa transação que também baixa o estoque. O que acontece?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
 <p><strong>Resolução.</strong> O <code>UPDATE</code> levaria o estoque a −1, e o <code>CHECK (estoque &gt;= 0)</code> recusa. O programa faz <code>ROLLBACK</code>, e o conserto que já tinha entrado sai junto.</p>
 <p><strong>Resposta:</strong> <strong>nada fica gravado</strong>. Sem a transação, sobraria um conserto com uma peça que a oficina não tem.</p>
