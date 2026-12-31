@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O teste deu positivo | Probabilidade | learnTECH</title>
+    <meta name="description" content="Um teste bom, uma doença rara e um positivo que quase sempre é falso. A regra de Bayes, contando pessoas." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/o-teste-deu-positivo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O teste deu positivo | Probabilidade | learnTECH" />
+    <meta property="og:description" content="Um teste bom, uma doença rara e um positivo que quase sempre é falso. A regra de Bayes, contando pessoas." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/o-teste-deu-positivo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/probabilidade">Probabilidade</a></li>
+            <li><span aria-current="page">O teste deu positivo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Probabilidade: capítulo 3 de 10</p>
+        <h1>O teste deu positivo</h1>
+        <p class="faixa__resumo">Um teste bom, uma doença rara e um positivo que quase sempre é falso. A regra de Bayes, contando pessoas.</p>
+        <p class="faixa__meta"><span>4 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-teste-deu-positivo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-ordem-importa">A ideia central: a ordem importa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-conte-pessoas-e-nao-porcentagens">Exemplo completo: conte pessoas, e não porcentagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-conta-de-novo">A conta de novo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-bayes-sem-formula">Passo a passo: Bayes sem fórmula</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fraude">Fraude</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-alarme-tocou">1. O alarme tocou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-que-melhorar">2. O que melhorar?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-casos-extremos">Casos extremos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ninguem-esta-doente">3. Ninguém está doente</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-teste-que-so-diz-nao">4. O teste que só diz não</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-de-onde-veio">De onde veio?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-palavra-gratis">5. A palavra grátis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-perto-de-casa">6. Perto de casa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-endereco-errado">7. O endereço errado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-negativo-e-zero">8. O negativo é zero?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-bafometro-que-nunca-deixa-passar">1. O bafômetro que nunca deixa passar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-alarme-que-ninguem-mais-ouvia">2. O alarme que ninguém mais ouvia</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-peneira-das-mensagens">3. A peneira das mensagens</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Imagine um teste, com números inventados. Ele acerta 90% dos doentes e só dá alarme falso em 5% dos saudáveis. O de alguém deu positivo. A chance de essa pessoa ter a doença é… 15%. O teste não é ruim. A doença é que é rara.</p>
+<p><strong>Antes de começar:</strong> a chance condicional, do <a href="/disciplinas/probabilidade/sabendo-disso-muda">capítulo 2</a>.</p>
+<h3 id="a-ideia-central-a-ordem-importa">A ideia central: a ordem importa</h3>
+<p>&quot;Doente, dado que deu positivo&quot; e &quot;positivo, dado que está doente&quot; são perguntas diferentes. A segunda está na bula. A primeira é a que interessa a você. Ligar uma à outra é a <strong>regra de Bayes</strong>, e ela precisa de um terceiro número: <strong>quantos têm a doença antes do teste</strong>.</p>
+<h3 id="exemplo-completo-conte-pessoas-e-nao-porcentagens">Exemplo completo: conte pessoas, e não porcentagens</h3>
+<p>Números inventados. Dez mil pessoas fazem o teste, e 1% tem a doença.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: conte pessoas, e não porcentagens: Doentes, Saudáveis, Total" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Doentes</th><th scope="col">Saudáveis</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">pessoas</th><td>100</td><td>9.900</td><td>10.000</td></tr>
+<tr><th scope="row"><strong>deu positivo</strong></th><td>90</td><td>495</td><td><strong>585</strong></td></tr>
+<tr><th scope="row">deu negativo</th><td>10</td><td>9.405</td><td>9.415</td></tr>
+</tbody></table></div>
+<p>Dos 585 positivos, 90 estão doentes: 90 ÷ 585 = <strong>15,4%</strong>.</p>
+<p>São poucos doentes, e quase todos dão positivo. São muitos saudáveis, e um pedaço pequeno de muito é muito.</p>
+<p>E o negativo? 10 em 9.415: <strong>0,1%</strong> de estar doente. Para afastar a suspeita, este teste é ótimo.</p>
+<p>Em fórmula, com o que se sabia <strong>antes</strong>:</p>
+<blockquote><p>antes × acerto ÷ (antes × acerto + (1 − antes) × alarme falso)</p></blockquote>
+<p>A <a href="/laboratorio/o-teste-deu-positivo">demonstração</a> deixa você mudar quantos têm a doença, o alarme falso e o número de positivos seguidos.</p>
+<h3 id="a-conta-de-novo">A conta de novo</h3>
+<p>O segundo teste não começa em 1%: começa em 15,4%. Se for <strong>independente</strong> do primeiro e também der positivo, vai a <strong>76,6%</strong>. Cada indício atualiza o anterior.</p>
+<p>&quot;Independente&quot; pede cuidado. Se algo no seu corpo engana o teste, engana duas vezes. Por isso se confirma com um exame de <strong>outro tipo</strong>.</p>
+<p>E se o teste é feito só em quem tem sintomas, dos quais 20% estão doentes? O mesmo positivo vale <strong>81,8%</strong>. O número que muda tudo não está no aparelho: está em quem entrou na fila.</p>
+<p>Esquecer esse número tem nome: <a href="https://en.wikipedia.org/wiki/Base_rate_fallacy" target="_blank" rel="noopener noreferrer">falácia da taxa-base<span class="sr-only"> (abre em nova aba)</span></a>. Este capítulo ensina a conta. Para um resultado seu, quem interpreta é o profissional de saúde.</p>
+<h3 id="passo-a-passo-bayes-sem-formula">Passo a passo: Bayes sem fórmula</h3>
+<ol>
+<li>Imagine 10 mil casos.</li>
+<li>Separe os que têm e os que não têm, <strong>antes</strong> do teste.</li>
+<li>Aplique o acerto nos que têm.</li>
+<li>Aplique o alarme falso nos que não têm.</li>
+<li>Olhe só a linha do que você viu.</li>
+<li>Divida.</li>
+<li>Pergunte: esses 10 mil se parecem com o meu caso?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pense num alerta que você recebe sempre. De cada 100, quantos eram verdade?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os números são inventados. Em todos, imagine um número redondo de casos e conte.</p>
+<h3 id="exercicios-fraude">Fraude</h3>
+<h4 id="exercicios-1-o-alarme-tocou">1. O alarme tocou</h4>
+<p><strong>Enunciado.</strong> O detector de fraude pega 99% e dá alarme falso em 1%. Fraudes: 1 em 1.000. O alarme tocou. É fraude?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Em 100 mil: 100 fraudes, 99 pegas; 99.900 boas, 999 acusadas. 99 ÷ 1.098 = <strong>9,0%</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-o-que-melhorar">2. O que melhorar?</h4>
+<p><strong>Enunciado.</strong> Para subir esse número, o que ajuda mais: pegar 100% ou cair para 0,1% de alarme falso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O alarme falso. Passa de 9% para perto de <strong>50%</strong>. Pegar 100% quase não muda.</p>
+</div></details>
+<h3 id="exercicios-casos-extremos">Casos extremos</h3>
+<h4 id="exercicios-3-ninguem-esta-doente">3. Ninguém está doente</h4>
+<p><strong>Enunciado.</strong> Se ninguém tem a doença, quanto vale um resultado positivo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Zero. Não há doentes, e todos os positivos são falsos.</p>
+</div></details>
+<h4 id="exercicios-4-o-teste-que-so-diz-nao">4. O teste que só diz não</h4>
+<p><strong>Enunciado.</strong> Um teste que diz &quot;negativo&quot; para todos acerta quantos, com 1% de doentes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> <strong>99%</strong>. E não serve para nada. Acerto geral engana.</p>
+</div></details>
+<h3 id="exercicios-de-onde-veio">De onde veio?</h3>
+<h4 id="exercicios-5-a-palavra-gratis">5. A palavra grátis</h4>
+<p><strong>Enunciado.</strong> Metade dos e-mails é lixo. A palavra &quot;grátis&quot; está em 40% do lixo e em 2% dos bons. Um e-mail tem &quot;grátis&quot;. Qual é a chance de ser lixo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Em 200 mensagens, são 40 de lixo e 2 boas: 40 ÷ (40 + 2) = <strong>95%</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-perto-de-casa">6. Perto de casa</h4>
+<p><strong>Enunciado.</strong> &quot;90% dos acidentes são perto de casa. Perto de casa é mais perigoso.&quot; O que falta saber?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Falta saber quanto se dirige perto de casa. É a taxa de antes.</p>
+</div></details>
+<h4 id="exercicios-7-o-endereco-errado">7. O endereço errado</h4>
+<p><strong>Enunciado.</strong> Pelo aplicativo chegam 80% dos pedidos, e 1% deles tem o endereço errado. Por telefone chegam 20%, e 6% têm. Um pedido veio com o endereço errado. Por onde entrou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Em mil: 8 do aplicativo e 12 do telefone. <strong>60%</strong> de ser do telefone.</p>
+</div></details>
+<h4 id="exercicios-8-o-negativo-e-zero">8. O negativo é zero?</h4>
+<p><strong>Enunciado.</strong> No exemplo do capítulo, um negativo deixa 0,1% de chance. É zero?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não. Em 9.415 negativos, 10 estão doentes.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-bafometro-que-nunca-deixa-passar">1. O bafômetro que nunca deixa passar</h3>
+<p>A página dá um exemplo com números redondos. Um em cada mil motoristas bebeu. O aparelho <strong>sempre</strong> acusa quem bebeu, e acusa por engano 5% de quem não bebeu. A polícia para um carro ao acaso, e o aparelho acusa. Muita gente responde 95%. A conta dá cerca de <strong>2%</strong>.</p>
+<p>Em mil motoristas, há 1 acerto e uns 50 enganos. Repare no &quot;ao acaso&quot;. Se a polícia parou o carro porque ele andava em zigue-zague, a chance de antes já era outra, e o resultado também.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Base_rate_fallacy" target="_blank" rel="noopener noreferrer">Wikipedia, falácia da taxa-base<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-alarme-que-ninguem-mais-ouvia">2. O alarme que ninguém mais ouvia</h3>
+<p><strong>Exemplo nosso.</strong> O alarme de uma loja tocava 20 vezes por mês, e quase sempre era o gato. No dia do furto, ninguém se levantou. Trocaram o sensor por um que ignora bichos pequenos. Hoje toca uma vez por mês, e todos vão olhar.</p>
+<h3 id="usos-praticos-3-a-peneira-das-mensagens">3. A peneira das mensagens</h3>
+<p><strong>Exemplo nosso.</strong> Um filtro separava as mensagens suspeitas de uma ouvidoria. De cada 100 marcadas, 90 eram de gente de verdade. A equipe parou de apagar direto: o filtro só muda a ordem de leitura, e uma pessoa decide.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo de Probabilidades I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/probabilidade/sabendo-disso-muda"><span>Anterior:</span> Sabendo disso, muda?</a>
+          <a class="passar__depois" href="/disciplinas/probabilidade/quanto-da-em-media"><span>Próximo:</span> Quanto dá em média</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

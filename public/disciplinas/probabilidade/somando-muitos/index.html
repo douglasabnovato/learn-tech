@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Somando muitos | Probabilidade | learnTECH</title>
+    <meta name="description" content="A parte assenta, a conta não. A lei dos grandes números, a curva do sino e a margem de uma pesquisa." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/somando-muitos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Somando muitos | Probabilidade | learnTECH" />
+    <meta property="og:description" content="A parte assenta, a conta não. A lei dos grandes números, a curva do sino e a margem de uma pesquisa." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/somando-muitos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/probabilidade">Probabilidade</a></li>
+            <li><span aria-current="page">Somando muitos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Probabilidade: capítulo 8 de 10</p>
+        <h1>Somando muitos</h1>
+        <p class="faixa__resumo">A parte assenta, a conta não. A lei dos grandes números, a curva do sino e a margem de uma pesquisa.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/somando-muitos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-parte-assenta-a-conta-nao">A ideia central: a parte assenta, a conta não</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-curva-do-sino">A curva do sino</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-pesquisa">Exemplo completo: a pesquisa</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-nao-funciona">Quando não funciona</a></li>
+                  <li class="guia-sumario__n3"><a href="#simular-quando-a-conta-nao-sai">Simular quando a conta não sai</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-tirar-conclusao-de-uma-amostra">Passo a passo: tirar conclusão de uma amostra</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-moedas">Moedas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-depois-de-dez-caras">1. Depois de dez caras</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-margem-de-pesquisa">Margem de pesquisa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quatrocentas-pessoas">2. Quatrocentas pessoas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-margem-de-um-ponto">3. Margem de um ponto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-54-e-maioria">4. 54% é maioria?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-duzentos-mil-votos">5. Duzentos mil votos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-dobro-de-gente">6. O dobro de gente</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-poucos-e-muitos">Poucos e muitos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-linha-pequena">7. A linha pequena</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-cem-dados">8. Cem dados</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-dois-milhoes-de-respostas-e-o-vencedor-errado">1. Dois milhões de respostas, e o vencedor errado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-melhor-turma-da-rede">2. A melhor turma da rede</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-terca-feira-recorde">3. A terça-feira recorde</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Já deu cara demais, agora vai compensar.&quot; Não vai. A moeda não deve nada a ninguém. Mesmo assim, a proporção se aproxima de metade. As duas frases são verdade, e entender por quê é entender metade da estatística.</p>
+<p><strong>Antes de começar:</strong> o balanço da média, do <a href="/disciplinas/probabilidade/quanto-isso-balanca">capítulo 5</a>, e a normal, do <a href="/disciplinas/probabilidade/o-onibus-que-nunca-chega">capítulo 7</a>.</p>
+<h3 id="a-ideia-central-a-parte-assenta-a-conta-nao">A ideia central: a parte assenta, a conta não</h3>
+<p>Pela <strong>lei dos grandes números</strong>, a média de muitas repetições independentes se aproxima da esperança. Ela se aproxima porque o começo <strong>se dilui</strong>, e não porque é corrigido.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a parte assenta, a conta não: Moedas, Distância média até a metade, em caras, Em parte do total" tabindex="0"><table>
+<thead><tr><th scope="col">Moedas</th><th scope="col">Distância média até a metade, em caras</th><th scope="col">Em parte do total</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>4</td><td>4%</td></tr>
+<tr><td>10.000</td><td>40</td><td>0,4%</td></tr>
+<tr><td>1.000.000</td><td>399</td><td>0,04%</td></tr>
+</tbody></table></div>
+<p>A distância em caras <strong>cresce</strong>. A distância em parte <strong>encolhe</strong>. Quem aposta &quot;na compensação&quot; olha a coluna do meio, e ela vai para o outro lado.</p>
+<p>A <a href="/laboratorio/somando-muitos">demonstração</a> joga até cinco mil moedas, soma dez dados e aumenta uma pesquisa de cem em cem pessoas.</p>
+<h3 id="a-curva-do-sino">A curva do sino</h3>
+<p>Um dado é achatado: todas as faces iguais. Some dois: o 7 já é o mais comum. Some dez, e o desenho é quase uma normal.</p>
+<p>É o <strong>teorema central do limite</strong>: a soma de muitos efeitos independentes, nenhum mandando nos outros, tende à normal, <strong>seja qual for</strong> o formato de cada um.</p>
+<p>A conta para a soma de 10 dados ficar entre 30 e 40:</p>
+<ul>
+<li>exata, com todos os casos: <strong>68,7%</strong>;</li>
+<li>pela normal: <strong>69,2%</strong>, medindo de 29,5 a 40,5, porque a curva é contínua e a soma não é.</li>
+</ul>
+<p>Com dez dados, o atalho já erra só meio ponto.</p>
+<h3 id="exemplo-completo-a-pesquisa">Exemplo completo: a pesquisa</h3>
+<p>Perguntam a 1.000 pessoas sorteadas: &quot;aprova?&quot;. Dizem sim 52%. Quanto acreditar?</p>
+<p>O desvio de cada resposta é no máximo 0,5. O da média de 1.000 é 0,5 ÷ √1.000 = 1,58%. Com 95%, são 1,96 desvios: <strong>3,1 pontos</strong> para cada lado.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a pesquisa: Pessoas, Margem" tabindex="0"><table>
+<thead><tr><th scope="col">Pessoas</th><th scope="col">Margem</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>9,8</td></tr>
+<tr><td>1.000</td><td>3,1</td></tr>
+<tr><td>4.000</td><td>1,5</td></tr>
+</tbody></table></div>
+<p>De 48,9% a 55,1%. A pesquisa <strong>não</strong> garante que a maioria aprova.</p>
+<p>Cuidado com a leitura dos 95%. É a parte das pesquisas, feitas assim, cujo intervalo pega o valor real. Não é a chance de <strong>este</strong> intervalo estar certo.</p>
+<p>Repare no que não entrou: o tamanho do país. Mil pessoas bem sorteadas servem para uma cidade ou para um continente. E repare no <strong>bem sorteadas</strong>. Um milhão de respostas de quem quis clicar tem margem minúscula em volta do número errado. Tamanho não conserta escolha.</p>
+<h3 id="quando-nao-funciona">Quando não funciona</h3>
+<ul>
+<li><strong>Tudo ligado:</strong> se um vai, todos vão. Não há mil efeitos, há um.</li>
+<li><strong>Um gigante no meio:</strong> some a renda de cem pessoas com um bilionário, e a soma é ele.</li>
+<li><strong>Caudas pesadas demais:</strong> existem curvas sem média, como a de <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" target="_blank" rel="noopener noreferrer">Cauchy<span class="sr-only"> (abre em nova aba)</span></a>. Repetir não ajuda.</li>
+</ul>
+<h3 id="simular-quando-a-conta-nao-sai">Simular quando a conta não sai</h3>
+<p>Sorteie mil vezes e conte. O erro também cai com a raiz: cem vezes mais sorteios para mais uma casa decimal. Guarde a <strong>semente</strong> do sorteio, para outra pessoa repetir. As demonstrações desta disciplina fazem a conta exata, e por isso não precisam dela.</p>
+<h3 id="passo-a-passo-tirar-conclusao-de-uma-amostra">Passo a passo: tirar conclusão de uma amostra</h3>
+<ol>
+<li>Como foram escolhidos? Todos podiam entrar?</li>
+<li>Quantos responderam, e quantos se recusaram?</li>
+<li>Calcule a margem: para proporção, perto de 1 ÷ √n.</li>
+<li>Escreva o intervalo, e não só o número.</li>
+<li>A decisão muda dentro do intervalo? Então ainda não dá para decidir.</li>
+<li>Precisa da metade da margem? Quatro vezes mais gente.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Ache uma pesquisa na notícia. Quantas pessoas? Como foram escolhidas? Cabe um empate na margem?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas pesquisas, pergunte sempre duas coisas: quantas pessoas, e como foram escolhidas.</p>
+<h3 id="exercicios-moedas">Moedas</h3>
+<h4 id="exercicios-1-depois-de-dez-caras">1. Depois de dez caras</h4>
+<p><strong>Enunciado.</strong> Saíram dez caras seguidas. Nas próximas 1.000 jogadas, quantas caras esperar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 500. No total, 510 em 1.010: <strong>50,5%</strong>. Diluiu, sem compensar.</p>
+</div></details>
+<h3 id="exercicios-margem-de-pesquisa">Margem de pesquisa</h3>
+<h4 id="exercicios-2-quatrocentas-pessoas">2. Quatrocentas pessoas</h4>
+<p><strong>Enunciado.</strong> Qual é a margem de uma pesquisa com 400 pessoas sorteadas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 1,96 × 0,5 ÷ 20 = <strong>4,9 pontos</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-margem-de-um-ponto">3. Margem de um ponto</h4>
+<p><strong>Enunciado.</strong> Quantas pessoas é preciso sortear para ter margem de 1 ponto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Inverte-se a conta da margem: (0,98 ÷ 0,01)² = <strong>9.604</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-54-e-maioria">4. 54% é maioria?</h4>
+<p><strong>Enunciado.</strong> Uma pesquisa com 1.000 pessoas sorteadas deu 54% de sim. É maioria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> De 50,9% a 57,1%: o intervalo de 95% fica todo acima de 50%. É um bom sinal de que sim, se a amostra foi bem sorteada.</p>
+</div></details>
+<h4 id="exercicios-5-duzentos-mil-votos">5. Duzentos mil votos</h4>
+<p><strong>Enunciado.</strong> Um site recebeu 200 mil votos, com 80% a favor. O país é a favor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Não se sabe. Votou quem quis. A margem não mede isso.</p>
+</div></details>
+<h4 id="exercicios-6-o-dobro-de-gente">6. O dobro de gente</h4>
+<p><strong>Enunciado.</strong> Uma pesquisa dobrou o número de pessoas. A margem cai pela metade?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não: divide por √2, cai <strong>29%</strong>.</p>
+</div></details>
+<h3 id="exercicios-poucos-e-muitos">Poucos e muitos</h3>
+<h4 id="exercicios-7-a-linha-pequena">7. A linha pequena</h4>
+<p><strong>Enunciado.</strong> Uma linha de ônibus faz 10 viagens por dia, e outra, 100. Cada viagem atrasa com chance de 50%, uma sem depender da outra. Em qual há mais dias com 70% ou mais de atrasos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Na <strong>pequena</strong>: 17,2% dos dias, contra menos de 0,01%. São binomiais com p = 0,5: 7 ou mais em 10, e 70 ou mais em 100. A parte balança mais com menos casos.</p>
+</div></details>
+<h4 id="exercicios-8-cem-dados">8. Cem dados</h4>
+<p><strong>Enunciado.</strong> Somam-se 100 dados. Quais são a média e o desvio da soma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> 350 e √(100 × 2,92) = <strong>17,1</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-dois-milhoes-de-respostas-e-o-vencedor-errado">1. Dois milhões de respostas, e o vencedor errado</h3>
+<p>Em 1936, a revista Literary Digest consultou <strong>dez milhões</strong> de pessoas sobre a eleição dos Estados Unidos. Responderam 2,38 milhões. A previsão: Alfred Landon venceria com 57%. Franklin Roosevelt ganhou em todos os estados, menos dois.</p>
+<p>Os nomes vinham de listas de quem tinha carro, telefone ou assinatura da revista. E, segundo a página, pesou mais ainda <strong>quem quis responder</strong>: quem não gostava de Roosevelt respondia mais. George Gallup, com 50 mil pessoas, acertou o vencedor.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/The_Literary_Digest" target="_blank" rel="noopener noreferrer">Wikipedia, The Literary Digest<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-a-melhor-turma-da-rede">2. A melhor turma da rede</h3>
+<p><strong>Exemplo nosso.</strong> Uma rede de escolas premiava a turma com a maior média. Ganhava sempre uma turma de 8 alunos. As piores médias também eram de turmas de 8. Pararam de comparar turmas de tamanhos tão diferentes num ano só, e passaram a somar três anos.</p>
+<h3 id="usos-praticos-3-a-terca-feira-recorde">3. A terça-feira recorde</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja vendia 20 peças por dia, em média. Numa terça, vendeu 29, e a vitrine daquele dia virou modelo para todas. Na semana seguinte, 19. Agora só mudam a vitrine depois de comparar quatro semanas com quatro semanas.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo de Probabilidades I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/probabilidade/o-onibus-que-nunca-chega"><span>Anterior:</span> O ônibus que nunca chega</a>
+          <a class="passar__depois" href="/disciplinas/probabilidade/uma-familia-de-curvas"><span>Próximo:</span> Uma família de curvas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

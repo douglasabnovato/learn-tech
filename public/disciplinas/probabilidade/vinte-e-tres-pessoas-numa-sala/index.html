@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vinte e três pessoas numa sala | Probabilidade | learnTECH</title>
+    <meta name="description" content="Quantos casos, de quantos possíveis. As três regras que resolvem quase tudo e o aniversário que surpreende." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/vinte-e-tres-pessoas-numa-sala" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Vinte e três pessoas numa sala | Probabilidade | learnTECH" />
+    <meta property="og:description" content="Quantos casos, de quantos possíveis. As três regras que resolvem quase tudo e o aniversário que surpreende." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/vinte-e-tres-pessoas-numa-sala" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/probabilidade">Probabilidade</a></li>
+            <li><span aria-current="page">Vinte e três pessoas numa sala</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Probabilidade: capítulo 1 de 10</p>
+        <h1>Vinte e três pessoas numa sala</h1>
+        <p class="faixa__resumo">Quantos casos, de quantos possíveis. As três regras que resolvem quase tudo e o aniversário que surpreende.</p>
+        <p class="faixa__meta"><span>4 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/vinte-e-tres-pessoas-numa-sala">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quantos-casos-de-quantos-possiveis">A ideia central: quantos casos, de quantos possíveis</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-regras-que-resolvem-quase-tudo">Três regras que resolvem quase tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-aniversario">Exemplo completo: o aniversário</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-onde-vem-o-numero-da-chance">De onde vem o número da chance</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-uma-chance">Passo a passo: uma chance</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-casos">Contar casos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tres-dados">1. Três dados</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-caminhos">2. Dois caminhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-senha-sem-repetir">3. Senha sem repetir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-regras">As regras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-onibus-e-bicicleta">4. Ônibus e bicicleta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-ou-acontece-ou-nao">5. Ou acontece, ou não</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-aniversario">O aniversário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quantos-pares">6. Quantos pares?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-seu-dia">7. O seu dia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-dias-mais-cheios">8. Dias mais cheios</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-por-que-o-resumo-de-um-arquivo-e-tao-comprido">1. Por que o resumo de um arquivo é tão comprido</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-senha-da-fila">2. A senha da fila</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-dois-presentes-iguais">3. Dois presentes iguais</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Junte 23 pessoas. A chance de duas fazerem aniversário no mesmo dia passa de metade. Muita gente chuta que seriam precisas umas 180, metade do ano. O erro não está na conta: está na pergunta que a cabeça responde no lugar.</p>
+<p><strong>Antes de começar:</strong> conjuntos e contar sem listar, em Matemática e Lógica, capítulos <a href="/disciplinas/matematica-e-logica/quem-esta-em-cada-lista">1</a> e <a href="/disciplinas/matematica-e-logica/contar-sem-listar">2</a>.</p>
+<h3 id="a-ideia-central-quantos-casos-de-quantos-possiveis">A ideia central: quantos casos, de quantos possíveis</h3>
+<p>Liste tudo o que pode acontecer: é o <strong>espaço</strong>. Marque os casos que interessam: é o <strong>evento</strong>. Se todos os casos são <strong>igualmente</strong> prováveis, a chance é uma divisão.</p>
+<blockquote><p>chance = casos que interessam ÷ casos possíveis</p></blockquote>
+<p>O &quot;igualmente&quot; é onde se erra. Com dois dados, a soma vai de 2 a 12: são 11 resultados. A chance de dar 7 não é 1 em 11. Os casos iguais são os 36 pares, e 6 deles somam 7: <strong>1 em 6</strong>.</p>
+<h3 id="tres-regras-que-resolvem-quase-tudo">Três regras que resolvem quase tudo</h3>
+<ul>
+<li><strong>Tudo soma 1.</strong> Alguma coisa acontece.</li>
+<li><strong>O contrário:</strong> chance de não acontecer = 1 − chance de acontecer.</li>
+<li><strong>Um ou outro:</strong> some as duas chances e <strong>tire</strong> a dos dois juntos, que foi contada duas vezes.</li>
+</ul>
+<p>As leis de <strong>De Morgan</strong> ligam as duas últimas: não ter &quot;A ou B&quot; é não ter A <strong>e</strong> não ter B; não ter &quot;A e B&quot; é faltar <strong>pelo menos um</strong>.</p>
+<p>A regra do contrário é a mais útil. &quot;Pelo menos um&quot; quase sempre se calcula por &quot;nenhum&quot;.</p>
+<h3 id="exemplo-completo-o-aniversario">Exemplo completo: o aniversário</h3>
+<p>Suponha 365 dias, todos igualmente prováveis. A pergunta &quot;pelo menos um par igual&quot; tem casos demais. Vire: <strong>todos diferentes</strong>.</p>
+<p>A primeira pessoa tem qualquer dia. A segunda precisa de um dos 364 que sobram. A terceira, de um dos 363.</p>
+<blockquote><p>todos diferentes = 365/365 × 364/365 × 363/365 × …</p></blockquote>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o aniversário: Pessoas, Chance de haver par" tabindex="0"><table>
+<thead><tr><th scope="col">Pessoas</th><th scope="col">Chance de haver par</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>11,7%</td></tr>
+<tr><td>22</td><td>47,6%</td></tr>
+<tr><td><strong>23</strong></td><td><strong>50,7%</strong></td></tr>
+<tr><td>30</td><td>70,6%</td></tr>
+<tr><td>57</td><td>99,0%</td></tr>
+</tbody></table></div>
+<p>Por que surpreende? A cabeça responde a &quot;alguém faz aniversário no <strong>meu</strong> dia?&quot;. A pergunta era sobre <strong>qualquer</strong> par, e 23 pessoas formam 253 pares.</p>
+<p>A <a href="/laboratorio/vinte-e-tres-pessoas-numa-sala">demonstração</a> deixa você encher a sala, somar dois dados e ver um código de quatro números se repetir.</p>
+<h3 id="de-onde-vem-o-numero-da-chance">De onde vem o número da chance</h3>
+<ul>
+<li><strong>De contar</strong> casos iguais: dado, carta, sorteio.</li>
+<li><strong>De observar</strong> muitas vezes: a peça falha 2 em cada 1.000.</li>
+<li><strong>De um palpite</strong> informado: &quot;70% de chance de fechar o contrato&quot;.</li>
+</ul>
+<p>As contas são as mesmas. A confiança, não. Diga sempre de onde veio.</p>
+<h3 id="passo-a-passo-uma-chance">Passo a passo: uma chance</h3>
+<ol>
+<li>Escreva um caso possível, por extenso. Outro. Eles têm o mesmo peso?</li>
+<li>Conte quantos há.</li>
+<li>Conte os que interessam, ou os que <strong>não</strong> interessam, se for mais fácil.</li>
+<li>Divida.</li>
+<li>Deu menos que 0 ou mais que 1? Volte ao 1.</li>
+<li>Faça sentido: é muito, é pouco, como se imaginava?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Numa turma ou lista com 30 pessoas, procure dois aniversários iguais.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Antes de calcular, chute um número. Depois compare.</p>
+<h3 id="exercicios-contar-casos">Contar casos</h3>
+<h4 id="exercicios-1-tres-dados">1. Três dados</h4>
+<p><strong>Enunciado.</strong> Três dados. Chance de pelo menos dois mostrarem o mesmo número?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Todos diferentes: 6 × 5 × 4 = 120 em 216. Então <strong>96 em 216</strong>, 44,4%.</p>
+</div></details>
+<h4 id="exercicios-2-dois-caminhos">2. Dois caminhos</h4>
+<p><strong>Enunciado.</strong> Quatro pessoas escolhem, ao acaso, um de dois caminhos. Chance de ficarem duas em cada um?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> São 6 casos em 16, porque se escolhem as duas do primeiro caminho: <strong>37,5%</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-senha-sem-repetir">3. Senha sem repetir</h4>
+<p><strong>Enunciado.</strong> Uma senha de quatro algarismos é sorteada. Qual é a chance de todos serem diferentes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 10 × 9 × 8 × 7 = 5.040 em 10.000: <strong>50,4%</strong>.</p>
+</div></details>
+<h3 id="exercicios-as-regras">As regras</h3>
+<h4 id="exercicios-4-onibus-e-bicicleta">4. Ônibus e bicicleta</h4>
+<p><strong>Enunciado.</strong> De 40 pessoas, 25 usam ônibus, 12 usam bicicleta e 5 usam os dois. Chance de uma usar algum?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 25 + 12 − 5 = 32 em 40: <strong>80%</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-ou-acontece-ou-nao">5. Ou acontece, ou não</h4>
+<p><strong>Enunciado.</strong> &quot;Ou acontece, ou não acontece: 50%.&quot; O que há de errado nesta conta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Dois resultados possíveis não são dois casos de mesmo peso.</p>
+</div></details>
+<h3 id="exercicios-o-aniversario">O aniversário</h3>
+<h4 id="exercicios-6-quantos-pares">6. Quantos pares?</h4>
+<p><strong>Enunciado.</strong> Quantos pares de pessoas diferentes há em uma sala com 23?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada uma forma par com 22, e cada par foi contado duas vezes: 23 × 22 ÷ 2 = <strong>253</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-o-seu-dia">7. O seu dia</h4>
+<p><strong>Enunciado.</strong> Qual é a chance de alguém, entre outras 22 pessoas, fazer aniversário no mesmo dia que você?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 1 − (364/365)²²: <strong>5,9%</strong>. É a pergunta que a cabeça respondeu.</p>
+</div></details>
+<h4 id="exercicios-8-dias-mais-cheios">8. Dias mais cheios</h4>
+<p><strong>Enunciado.</strong> Os aniversários de verdade não se espalham por igual. A chance de par sobe ou desce?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Sobe: dias mais cheios facilitam a coincidência.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-por-que-o-resumo-de-um-arquivo-e-tao-comprido">1. Por que o resumo de um arquivo é tão comprido</h3>
+<p>Um programa pode resumir um arquivo inteiro num número de tamanho fixo. Com 64 bits, há mais de 18 bilhões de bilhões de resumos. Parece impossível que dois arquivos batam. Mas, para ter metade de chance de <strong>algum</strong> par igual, bastam cerca de <strong>5 bilhões</strong> de tentativas.</p>
+<p>É a sala deste capítulo: o que conta são os pares. A página ensina a regra: com um resumo de n bits, a metade da chance chega perto de 2 elevado à <strong>metade</strong> de n. Por isso, em assinaturas digitais, se usam resumos com o dobro do tamanho que pareceria bastar.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Birthday_attack" target="_blank" rel="noopener noreferrer">Wikipedia, ataque do aniversário<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-a-senha-da-fila">2. A senha da fila</h3>
+<p><strong>Exemplo nosso.</strong> Uma padaria dava, a cada cliente, uma senha de três algarismos sorteada na hora. &quot;São mil, nunca vai repetir.&quot; Com 38 clientes no mesmo dia, a chance de repetição já passa de metade. Trocaram o sorteio pela ordem de chegada, e o problema sumiu.</p>
+<h3 id="usos-praticos-3-dois-presentes-iguais">3. Dois presentes iguais</h3>
+<p><strong>Exemplo nosso.</strong> Numa festa com 12 convidados, cada um escolheu um livro da mesma estante de 100, sem avisar os outros. Dois levaram o mesmo título, e todos acharam estranho. Se as escolhas fossem ao acaso, isso aconteceria em quase metade das festas assim.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo de Probabilidades I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/probabilidade/sabendo-disso-muda"><span>Próximo:</span> Sabendo disso, muda?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

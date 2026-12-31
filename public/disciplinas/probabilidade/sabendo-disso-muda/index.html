@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sabendo disso, muda? | Probabilidade | learnTECH</title>
+    <meta name="description" content="A informação encolhe os casos. As três portas, os dois filhos e por que um conjunto de cem peças ótimas falha tanto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/sabendo-disso-muda" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Sabendo disso, muda? | Probabilidade | learnTECH" />
+    <meta property="og:description" content="A informação encolhe os casos. As três portas, os dois filhos e por que um conjunto de cem peças ótimas falha tanto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/sabendo-disso-muda" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/probabilidade">Probabilidade</a></li>
+            <li><span aria-current="page">Sabendo disso, muda?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Probabilidade: capítulo 2 de 10</p>
+        <h1>Sabendo disso, muda?</h1>
+        <p class="faixa__resumo">A informação encolhe os casos. As três portas, os dois filhos e por que um conjunto de cem peças ótimas falha tanto.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/sabendo-disso-muda">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-informacao-encolhe-a-sala">A ideia central: a informação encolhe a sala</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-as-tres-portas">Exemplo completo: as três portas</a></li>
+                  <li class="guia-sumario__n3"><a href="#pelo-menos-uma-nao-e-a-mais-velha">&quot;Pelo menos uma&quot; não é &quot;a mais velha&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#em-serie">Em série</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-com-condicao">Passo a passo: com condição</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-casos-que-sobram">Casos que sobram</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-dado-par">1. O dado par</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-ases">2. Dois ases</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-depois-de-dez-caras">3. Depois de dez caras</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-varios-juntos">Vários juntos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-dois-alarmes">4. Dois alarmes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-mesmo-sensor">5. O mesmo sensor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-independente-e-separado">6. Independente é separado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-dez-passos">7. Dez passos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cem-portas">Cem portas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-cem-portas">8. Cem portas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-dez-mil-cartas-contra-a-resposta-certa">1. Dez mil cartas contra a resposta certa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-as-duas-copias-no-mesmo-armario">2. As duas cópias no mesmo armário</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-pesquisa-que-so-chegou-a-quem-ficou">3. A pesquisa que só chegou a quem ficou</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Três portas, um carro. Você escolhe uma. Quem apresenta, que sabe onde está o carro, abre <strong>outra</strong>, vazia, e oferece: quer trocar? Quase todos dizem que tanto faz. Trocar <strong>dobra</strong> a chance.</p>
+<p><strong>Antes de começar:</strong> casos possíveis, do <a href="/disciplinas/probabilidade/vinte-e-tres-pessoas-numa-sala">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-a-informacao-encolhe-a-sala">A ideia central: a informação encolhe a sala</h3>
+<p><strong>Chance condicional</strong> é a chance dentro de um mundo menor: só com os casos que ainda são possíveis depois do que se soube.</p>
+<blockquote><p>chance de A, sabendo B = casos com os dois ÷ casos com B</p></blockquote>
+<p>Se saber B não muda a chance de A, os dois são <strong>independentes</strong>. A moeda não sabe o que deu antes: depois de cinco caras, a sexta é 50%.</p>
+<h3 id="exemplo-completo-as-tres-portas">Exemplo completo: as três portas</h3>
+<p>Escreva os casos. O carro está atrás de uma das três, com chance igual. Você escolheu a porta 1.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: as três portas: Carro em, Quem apresenta abre, Ficar, Trocar" tabindex="0"><table>
+<thead><tr><th scope="col">Carro em</th><th scope="col">Quem apresenta abre</th><th scope="col">Ficar</th><th scope="col">Trocar</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2 ou 3</td><td><strong>ganha</strong></td><td>perde</td></tr>
+<tr><td>2</td><td>só pode a 3</td><td>perde</td><td><strong>ganha</strong></td></tr>
+<tr><td>3</td><td>só pode a 2</td><td>perde</td><td><strong>ganha</strong></td></tr>
+</tbody></table></div>
+<p>Ficar ganha em 1 de 3. Trocar, em <strong>2 de 3</strong>. Em 100 mil partidas simuladas, trocar deu 66,6%, e ficar, 33,4%.</p>
+<p>O segredo está em <strong>como</strong> a porta foi aberta. A pessoa sabe onde está o carro, <strong>sempre</strong> abre uma porta vazia e <strong>sempre</strong> oferece a troca. Sem essas três regras, os 2/3 não valem. Se ela abrisse ao acaso, e por sorte estivesse vazia, seria mesmo meio a meio. A mesma porta aberta, outra informação. Este <a href="https://en.wikipedia.org/wiki/Monty_Hall_problem" target="_blank" rel="noopener noreferrer">problema<span class="sr-only"> (abre em nova aba)</span></a> ficou famoso em 1990.</p>
+<p>A <a href="/laboratorio/sabendo-disso-muda">demonstração</a> mostra os três casos das portas, aumenta o número delas até cem e põe até cem peças em série.</p>
+<h3 id="pelo-menos-uma-nao-e-a-mais-velha">&quot;Pelo menos uma&quot; não é &quot;a mais velha&quot;</h3>
+<p>Uma família tem dois filhos, com os quatro casos iguais: MM, MH, HM e HH. M é menina, H é menino, e a primeira letra é a pessoa mais velha.</p>
+<ul>
+<li>Sabe-se que <strong>a mais velha é menina</strong>: sobram MM e MH. Duas meninas: <strong>1 em 2</strong>.</li>
+<li>Sabe-se que <strong>há pelo menos uma menina</strong>: sobram MM, MH e HM. Duas meninas: <strong>1 em 3</strong>.</li>
+</ul>
+<p>Parecem a mesma frase. A segunda diz menos, então elimina menos casos.</p>
+<p>E importa <strong>como</strong> se soube. O 1 em 3 vale para quem perguntou &quot;há alguma menina?&quot; e ouviu &quot;sim&quot;. Se você viu uma das duas crianças, ao acaso, e era menina, a chance volta a <strong>1 em 2</strong>: famílias MM mostram menina com mais frequência.</p>
+<h3 id="em-serie">Em série</h3>
+<p>Para acontecer tudo, multiplique. Três peças, cada uma funciona 99% do tempo, e todas são necessárias: 0,99³ = <strong>97%</strong>. Com cem peças: <strong>36,6%</strong>. Cada uma é ótima, e o conjunto falha em quase duas de cada três vezes.</p>
+<p>Só vale multiplicar assim se forem <strong>independentes</strong>. Dois servidores na mesma tomada caem juntos.</p>
+<h3 id="passo-a-passo-com-condicao">Passo a passo: com condição</h3>
+<ol>
+<li>Escreva os casos <strong>antes</strong> da informação.</li>
+<li>Risque os que ela torna impossíveis.</li>
+<li>Como ela chegou até você? Alguém escolheu o que contar?</li>
+<li>Conte dentro do que sobrou.</li>
+<li>Vai multiplicar? Pergunte o que faria os dois falharem juntos.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Jogue as três portas com alguém, 20 vezes, sempre trocando. Anote.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Em cada um, escreva os casos antes da informação e risque os que ela elimina.</p>
+<h3 id="exercicios-casos-que-sobram">Casos que sobram</h3>
+<h4 id="exercicios-1-o-dado-par">1. O dado par</h4>
+<p><strong>Enunciado.</strong> Um dado deu número par. Chance de ser 6?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Sobram três casos, 2, 4 e 6, e um serve: <strong>1 em 3</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-dois-ases">2. Dois ases</h4>
+<p><strong>Enunciado.</strong> De um baralho de 52, saem duas cartas, sem devolver. Qual é a chance de dois ases?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A segunda conta já sabe da primeira: 4/52 × 3/51 = <strong>1 em 221</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-depois-de-dez-caras">3. Depois de dez caras</h4>
+<p><strong>Enunciado.</strong> Caiu cara dez vezes seguidas numa moeda honesta. Qual é a chance de cara na próxima?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <strong>50%</strong>. Se a moeda é mesmo honesta, é outra dúvida, e razoável.</p>
+</div></details>
+<h3 id="exercicios-varios-juntos">Vários juntos</h3>
+<h4 id="exercicios-4-dois-alarmes">4. Dois alarmes</h4>
+<p><strong>Enunciado.</strong> Dois sistemas de alarme independentes, cada um falha em 10% dos casos. Os dois falham?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Independentes, multiplicam-se: 0,1 × 0,1 = <strong>1%</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-o-mesmo-sensor">5. O mesmo sensor</h4>
+<p><strong>Enunciado.</strong> Os dois alarmes do exercício anterior usam o mesmo sensor. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Não dá para multiplicar. Se o sensor falha, falham os dois.</p>
+</div></details>
+<h4 id="exercicios-6-independente-e-separado">6. Independente é separado?</h4>
+<p><strong>Enunciado.</strong> &quot;A é independente de B&quot; quer dizer que não acontecem juntos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não. Se nunca acontecem juntos, saber de um muda tudo: o outro é impossível.</p>
+</div></details>
+<h4 id="exercicios-7-dez-passos">7. Dez passos</h4>
+<p><strong>Enunciado.</strong> Um processo tem dez passos, cada um certo em 99% das vezes, e todos são necessários. Qual é a chance de sair certo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Dez vezes 0,99, multiplicado: 0,99¹⁰ = <strong>90,4%</strong>.</p>
+</div></details>
+<h3 id="exercicios-cem-portas">Cem portas</h3>
+<h4 id="exercicios-8-cem-portas">8. Cem portas</h4>
+<p><strong>Enunciado.</strong> Cem portas, um carro. Você escolhe uma, e abrem 98 vazias, por quem sabe. Trocar ganha com que chance?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> <strong>99%</strong>: só perde se você tinha acertado de primeira.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-dez-mil-cartas-contra-a-resposta-certa">1. Dez mil cartas contra a resposta certa</h3>
+<p>Quem erra esta conta está em boa companhia. Em 1990, a revista Parade publicou que trocar é melhor e recebeu perto de <strong>10 mil</strong> cartas. A maioria reclamava do erro, e quase mil vinham de gente com doutorado. A coluna estava certa.</p>
+<p>Parte da briga é de regra, e não de conta. O resultado supõe um carro sorteado e alguém que sabe onde ele está, nunca abre a porta dele e oferece a troca em <strong>todo</strong> jogo. Se a oferta só viesse para quem acertou de primeira, trocar perderia sempre.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Monty_Hall_problem" target="_blank" rel="noopener noreferrer">Wikipedia, o problema de Monty Hall<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-as-duas-copias-no-mesmo-armario">2. As duas cópias no mesmo armário</h3>
+<p><strong>Exemplo nosso.</strong> Uma escola guardava as fotos em dois discos. Cada um tinha 5% de chance de falhar no ano, e a conta dava 1 em 400 para os dois. Ficavam no mesmo armário, embaixo de um cano. Molhou, e foram os dois. Agora um deles mora em outro prédio.</p>
+<h3 id="usos-praticos-3-a-pesquisa-que-so-chegou-a-quem-ficou">3. A pesquisa que só chegou a quem ficou</h3>
+<p><strong>Exemplo nosso.</strong> Uma academia perguntou aos alunos se gostavam das aulas: 9 em cada 10 disseram que sim. A pergunta foi feita em dezembro, a quem ainda estava lá. Quem não gostou tinha saído em março. Perguntar a quem sai mudou o horário de duas turmas.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo de Probabilidades I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/probabilidade/vinte-e-tres-pessoas-numa-sala"><span>Anterior:</span> Vinte e três pessoas numa sala</a>
+          <a class="passar__depois" href="/disciplinas/probabilidade/o-teste-deu-positivo"><span>Próximo:</span> O teste deu positivo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

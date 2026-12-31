@@ -95,6 +95,56 @@ export const icones = () => {
   };
 };
 
+/* O roteador sem as partes que o site não usa. O react-router vem num arquivo só, e o Rollup guarda nele três coisas
+   que aqui nunca rodam: o NavLink e o Form (criados com forwardRef e com nome dado depois, o que parece efeito), o
+   pré-carregamento de página do modo framework (só com <Link prefetch>) e o tratamento de erro de React Server
+   Components. Cada troca abaixo só permite que o Rollup as tire: o código que roda no site é o mesmo do pacote.
+   Se uma atualização do react-router mudar um desses trechos, ou o nome do arquivo, o build do site falha aqui, que é
+   o lado seguro (o build SSR da casca não vai para a rede, e não é conferido). O teste
+   scripts/roteador-enxuto.test.mjs falha se o código do site passar a usar uma dessas partes. */
+const semNome = (nome) => [
+  [new RegExp(String.raw`^var ${nome} = (React\d*\.forwardRef\()`, "m"), `var ${nome} = /* @__PURE__ */ $1`],
+  [new RegExp(String.raw`^${nome}\.displayName = "${nome}";$`, "m"), ""],
+];
+export const CORTES_DO_ROTEADOR = [
+  ...semNome("NavLink"),
+  ...semNome("Form"),
+  [
+    /return shouldPrefetch && !isAbsolute \? \/\* @__PURE__ \*\/ React\d*\.createElement\(React\d*\.Fragment, null, link, .*?PrefetchPageLinks, \{ page: href \}\)\) : link;/,
+    "return link;",
+  ],
+  [/if \(this\.context\) \{\s*return \/\* @__PURE__ \*\/ React\d*\.createElement\(RSCErrorHandler, \{ error \}, result\);\s*\}/, ""],
+];
+export const roteadorEnxuto = () => {
+  let trocados = 0;
+  let ssr = false;
+  return {
+    name: "roteador-enxuto",
+    apply: "build",
+    configResolved(config) {
+      ssr = Boolean(config.build.ssr);
+    },
+    buildStart() {
+      trocados = 0;
+    },
+    transform(codigo, id) {
+      if (!/react-router[\\/]dist[\\/]production[\\/]chunk-\w+\.mjs$/.test(id) || !codigo.includes("var NavLink = ")) return null;
+      let novo = codigo;
+      for (const [achar, por] of CORTES_DO_ROTEADOR) {
+        if (!achar.test(novo)) throw new Error(`roteador-enxuto: o react-router mudou, e este trecho não existe mais: ${achar}`);
+        novo = novo.replace(achar, por);
+      }
+      trocados++;
+      return { code: novo, map: null };
+    },
+    buildEnd(erro) {
+      if (!erro && !ssr && trocados !== 1) {
+        throw new Error(`roteador-enxuto: era para trocar 1 arquivo do react-router, e foram ${trocados} (o nome do arquivo mudou?)`);
+      }
+    },
+  };
+};
+
 export const composicaoDaEntrada = () => ({
   name: "composicao-da-entrada",
   apply: (_, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
@@ -183,6 +233,7 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     svgr(),
     icones(),
+    roteadorEnxuto(),
     preloadPorRota(),
     composicaoDaEntrada(),
     /* O relatório da composição dos pedaços só sob pedido (L2-08): `npm run analyze` (ANALYZE=1, só esse valor) gera o

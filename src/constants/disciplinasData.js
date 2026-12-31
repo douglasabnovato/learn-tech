@@ -343,6 +343,13 @@ const disciplinasData = {
       "exercicios": 80
     },
     {
+      "nome": "Probabilidade",
+      "resumo": "Contar casos, medir o que uma informação muda, tirar médias, ver o balanço e escolher a curva certa para cada história.",
+      "caminho": "/disciplinas/probabilidade",
+      "capitulos": 10,
+      "exercicios": 80
+    },
+    {
       "nome": "Padrões de Projeto em Java",
       "resumo": "Uma brinquedoteca de bairro mostra os padrões clássicos pelo problema que cada um resolve, e quando é melhor não usar.",
       "caminho": "/disciplinas/padroes-de-projeto-em-java",

@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O ônibus que nunca chega | Probabilidade | learnTECH</title>
+    <meta name="description" content="Por que se espera mais do que metade do intervalo. Chance como área, a espera sem memória e a curva normal." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/o-onibus-que-nunca-chega" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O ônibus que nunca chega | Probabilidade | learnTECH" />
+    <meta property="og:description" content="Por que se espera mais do que metade do intervalo. Chance como área, a espera sem memória e a curva normal." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/probabilidade/o-onibus-que-nunca-chega" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/probabilidade">Probabilidade</a></li>
+            <li><span aria-current="page">O ônibus que nunca chega</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Probabilidade: capítulo 7 de 10</p>
+        <h1>O ônibus que nunca chega</h1>
+        <p class="faixa__resumo">Por que se espera mais do que metade do intervalo. Chance como área, a espera sem memória e a curva normal.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-onibus-que-nunca-chega">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-chance-e-area">A ideia central: chance é área</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-curvas">Três curvas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-espera">Exemplo completo: a espera</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-exponencial-nao-lembra">A exponencial não lembra</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-normal-e-os-desvios">A normal e os desvios</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-medida-continua">Passo a passo: medida contínua</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-no-ponto">No ponto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-no-maximo-cinco-minutos">1. No máximo cinco minutos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-e-dezenove">2. Um e dezenove</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-sem-memoria">Sem memória</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-mais-de-vinte">3. Mais de vinte</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-no-maximo-cinco">4. No máximo cinco</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-normal-e-as-turmas">A normal e as turmas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-entre-162-e-178">5. Entre 162 e 178</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-acima-de-186">6. Acima de 186</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-turma-de-10-turma-de-50">7. Turma de 10, turma de 50</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-media-menor-que-o-desvio">8. A média menor que o desvio</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-os-seus-amigos-tem-mais-amigos-que-voce">1. Os seus amigos têm mais amigos que você</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-fila-que-parece-sempre-cheia">2. A fila que parece sempre cheia</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-pao-de-500-gramas">3. O pão de 500 gramas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A placa diz: um ônibus a cada 10 minutos, em média. Você chega a qualquer hora e pode esperar, em média, 10 minutos, e não 5. Depende de como os intervalos variam. A placa não mente, e você não tem azar. É mais fácil cair num intervalo grande do que num pequeno.</p>
+<p><strong>Antes de começar:</strong> média e balanço, dos capítulos <a href="/disciplinas/probabilidade/quanto-da-em-media">4</a> e <a href="/disciplinas/probabilidade/quanto-isso-balanca">5</a>.</p>
+<h3 id="a-ideia-central-chance-e-area">A ideia central: chance é área</h3>
+<p>Quando a medida é contínua, como tempo ou peso, a chance de dar <strong>exatamente</strong> 1.000,000… gramas é zero. Pergunta-se sempre por um <strong>trecho</strong>: entre 995 e 1.005.</p>
+<p>O desenho é uma curva, e a chance é a <strong>área</strong> embaixo dela naquele trecho. A área toda vale 1. A altura não é chance: ela diz onde os valores se amontoam. A curva se chama <strong>densidade</strong>. A área até um ponto, da esquerda até ele, é a <strong>acumulada</strong>: a chance de dar aquele valor ou menos.</p>
+<h3 id="tres-curvas">Três curvas</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Três curvas: Curva, Quando, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Curva</th><th scope="col">Quando</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>uniforme</strong></td><td>qualquer valor do trecho, por igual</td><td>hora em que você chega ao ponto</td></tr>
+<tr><td><strong>exponencial</strong></td><td>espera por algo que vem sem aviso</td><td>tempo até o próximo chamado</td></tr>
+<tr><td><strong>normal</strong></td><td>soma de muitos efeitos pequenos</td><td>erro de medida, peso do pacote</td></tr>
+</tbody></table></div>
+<p>Há muitas outras. A soma de várias esperas exponenciais segue a <strong>Gama</strong>. O que cresce por multiplicação, como renda e tamanho de arquivo, costuma lembrar a <strong>lognormal</strong>, de cauda comprida. Todas se leem do mesmo jeito: pela área. A família está no <a href="/disciplinas/probabilidade/uma-familia-de-curvas">capítulo 9</a>.</p>
+<h3 id="exemplo-completo-a-espera">Exemplo completo: a espera</h3>
+<p><strong>Ônibus de 10 em 10, certinhos.</strong> Você chega ao acaso: espera média de <strong>5 minutos</strong>.</p>
+<p><strong>Intervalos alternados de 5 e 15.</strong> A média continua 10. Mas em 20 minutos, 15 pertencem ao intervalo grande: você cai nele 3 vezes em 4.</p>
+<blockquote><p>3/4 × 7,5 + 1/4 × 2,5 = <strong>6,25 minutos</strong></p></blockquote>
+<p><strong>Totalmente sem padrão</strong> (exponencial, média 10). A espera sobe para <strong>10</strong>. Em 100 mil chegadas simuladas, deu 9,99.</p>
+<p>É o <a href="https://en.wikipedia.org/wiki/Renewal_theory" target="_blank" rel="noopener noreferrer">paradoxo da inspeção<span class="sr-only"> (abre em nova aba)</span></a>. A empresa mede por <strong>ônibus</strong>. Você mede por <strong>passageiro</strong>. Os dois dizem a verdade.</p>
+<p>A <a href="/laboratorio/o-onibus-que-nunca-chega">demonstração</a> muda os intervalos sem mudar a média, compara duas esperas e regula a máquina do pacote de 1 kg.</p>
+<h3 id="a-exponencial-nao-lembra">A exponencial não lembra</h3>
+<p>Na exponencial, a chance de passar de x é exp(−x ÷ média). Com x = 10 e média 10, é exp(−1) = <strong>36,8%</strong>. E, se você <strong>já esperou</strong> 10, a chance de esperar mais 10 é a mesma: 36,8%. O tempo gasto não conta.</p>
+<p>Vale para chamadas e para peças que falham por acidente. Não vale para o que <strong>gasta</strong>: pneu velho não é como novo.</p>
+<h3 id="a-normal-e-os-desvios">A normal e os desvios</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A normal e os desvios: Até, Dentro, Fora" tabindex="0"><table>
+<thead><tr><th scope="col">Até</th><th scope="col">Dentro</th><th scope="col">Fora</th></tr></thead>
+<tbody>
+<tr><td>1 desvio</td><td>68,3%</td><td>31,7%</td></tr>
+<tr><td>2 desvios</td><td>95,4%</td><td>4,6%</td></tr>
+<tr><td>3 desvios</td><td>99,7%</td><td>0,3%</td></tr>
+</tbody></table></div>
+<p>Um pacote diz 1 kg. A máquina enche com média de 1.012 g e desvio de 8. Quantos saem com menos de 1.000? É 1,5 desvio abaixo, só de um lado: <strong>6,7%</strong>. Para baixar a 1%, a média tem de ir a 2,33 desvios: <strong>1.018,6 g</strong>. Ou se compra uma máquina que balance menos.</p>
+<p>Só use a normal com motivo. Renda, tamanho de arquivo e tempo de resposta têm uma cauda comprida, e nela a normal erra feio.</p>
+<h3 id="passo-a-passo-medida-continua">Passo a passo: medida contínua</h3>
+<ol>
+<li>Que valores são possíveis? Pode ser negativo?</li>
+<li>Desenhe os dados antes de escolher a curva.</li>
+<li>Transforme a pergunta num trecho.</li>
+<li>Na normal: quantos desvios até o limite?</li>
+<li>Um lado ou os dois?</li>
+<li>Desconfie das pontas.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Cronometre três esperas suas. Compare com o que a placa, o aplicativo ou a central prometeu.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Transforme cada pergunta num trecho: de quanto a quanto?</p>
+<h3 id="exercicios-no-ponto">No ponto</h3>
+<h4 id="exercicios-1-no-maximo-cinco-minutos">1. No máximo cinco minutos</h4>
+<p><strong>Enunciado.</strong> Um ônibus passa certinho de 15 em 15 minutos, e você chega ao acaso. Qual é a chance de esperar 5 ou menos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> É a uniforme, e 5 minutos em 15 dão <strong>1 em 3</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-um-e-dezenove">2. Um e dezenove</h4>
+<p><strong>Enunciado.</strong> Os intervalos se alternam: 1 minuto e 19 minutos. Qual é a espera média?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Cada intervalo pesa pelo seu tamanho: (1 + 361) ÷ (2 × 20) = <strong>9,05</strong> minutos.</p>
+</div></details>
+<h3 id="exercicios-sem-memoria">Sem memória</h3>
+<h4 id="exercicios-3-mais-de-vinte">3. Mais de vinte</h4>
+<p><strong>Enunciado.</strong> A espera é exponencial, com média de 10 minutos. Qual é a chance de esperar mais de 20?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> São dois trechos de 10, um depois do outro: 0,368² = <strong>13,5%</strong>. Pela fórmula, exp(−20 ÷ 10) dá o mesmo.</p>
+</div></details>
+<h4 id="exercicios-4-no-maximo-cinco">4. No máximo cinco</h4>
+<p><strong>Enunciado.</strong> Na mesma espera, qual é a chance de esperar no máximo 5 minutos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> É o contrário de passar de 5 minutos: 1 − exp(−5 ÷ 10) = 1 − 0,607 = <strong>39,3%</strong>.</p>
+</div></details>
+<h3 id="exercicios-a-normal-e-as-turmas">A normal e as turmas</h3>
+<h4 id="exercicios-5-entre-162-e-178">5. Entre 162 e 178</h4>
+<p><strong>Enunciado.</strong> As alturas de um grupo seguem a normal, com média 170 e desvio 8. Que parte fica entre 162 e 178?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> É 1 desvio para cada lado da média: <strong>68,3%</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-acima-de-186">6. Acima de 186</h4>
+<p><strong>Enunciado.</strong> No mesmo grupo, que parte fica acima de 186?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> São 2 desvios, e só um dos lados: <strong>2,3%</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-turma-de-10-turma-de-50">7. Turma de 10, turma de 50</h4>
+<p><strong>Enunciado.</strong> Uma escola tem uma turma de 10 e outra de 50. Qual é o tamanho médio por turma? E por aluno?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 30 por turma. Por aluno: (10 × 10 + 50 × 50) ÷ 60 = <strong>43,3</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-a-media-menor-que-o-desvio">8. A média menor que o desvio</h4>
+<p><strong>Enunciado.</strong> O tempo de resposta tem média 200 ms e desvio 400. É normal?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não pode: a normal daria muitos tempos negativos. Há uma cauda longa.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-os-seus-amigos-tem-mais-amigos-que-voce">1. Os seus amigos têm mais amigos que você</h3>
+<p>Em 1991, Scott Feld mostrou que, em média, os amigos de uma pessoa têm mais amigos do que ela. É o ônibus deste capítulo: quem tem muitos amigos aparece em muitas listas, como o intervalo grande apanha mais passageiros.</p>
+<p>Serve para algo prático. Sorteie pessoas, peça a cada uma o nome de um amigo e acompanhe <strong>os amigos</strong>. Eles tendem a ter mais contatos. Segundo a página, um estudo de 2010 indicou que assim se poderia perceber um surto de gripe quase duas semanas antes.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Friendship_paradox" target="_blank" rel="noopener noreferrer">Wikipedia, o paradoxo da amizade<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-a-fila-que-parece-sempre-cheia">2. A fila que parece sempre cheia</h3>
+<p><strong>Exemplo nosso.</strong> O posto de saúde dizia: &quot;em média, 12 pessoas na sala&quot;. Quem ia lá dizia: &quot;são sempre umas 20&quot;. Os dois contaram certo. O posto contou por hora aberta. As pessoas contaram pela hora em que estavam, e há mais gente para contar nas horas cheias.</p>
+<h3 id="usos-praticos-3-o-pao-de-500-gramas">3. O pão de 500 gramas</h3>
+<p><strong>Exemplo nosso.</strong> Uma padaria regulou a máquina para 500 gramas e recebeu reclamações: metade dos pães saía com menos. Subiu a média um pouco e, no mês seguinte, trocou a peça que fazia o peso balançar. Voltou a gastar menos massa, e ninguém reclama.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo de Probabilidades I do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/probabilidade/quatro-moldes"><span>Anterior:</span> Quatro moldes</a>
+          <a class="passar__depois" href="/disciplinas/probabilidade/somando-muitos"><span>Próximo:</span> Somando muitos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
