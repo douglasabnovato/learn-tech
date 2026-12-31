@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>É, ou está sendo? | Modelagem de Sistemas | learnTECH</title>
+    <meta name="description" content="Herança é para a vida toda. O que muda com o tempo é papel ou estado, e o que só tem nome diferente é um campo." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas/e-ou-esta-sendo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="É, ou está sendo? | Modelagem de Sistemas | learnTECH" />
+    <meta property="og:description" content="Herança é para a vida toda. O que muda com o tempo é papel ou estado, e o que só tem nome diferente é um campo." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas/e-ou-esta-sendo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/modelagem-de-sistemas">Modelagem de Sistemas</a></li>
+            <li><span aria-current="page">É, ou está sendo?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Modelagem de Sistemas: capítulo 4 de 8</p>
+        <h1>É, ou está sendo?</h1>
+        <p class="faixa__resumo">Herança é para a vida toda. O que muda com o tempo é papel ou estado, e o que só tem nome diferente é um campo.</p>
+        <p class="faixa__meta"><span>4 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/e-ou-esta-sendo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-que-nunca-muda-e-o-que-muda">A ideia central: o que nunca muda e o que muda</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quatro-decisoes-da-loja">Exemplo completo: quatro decisões da loja</a></li>
+                  <li class="guia-sumario__n3"><a href="#tem-um-ou-e-feito-de">Tem um, ou é feito de?</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-tipo-que-nao-faz-diferenca">O tipo que não faz diferença</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-antes-de-herdar">Passo a passo: antes de herdar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tipo-papel-ou-estado">Tipo, papel ou estado?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-professor">1. Professor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-triangulo">2. Triângulo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-pago-e-enviado">3. Pago e enviado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-parte-ou-ligacao">Parte ou ligação?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-linhas-da-nota">4. Linhas da nota</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-lista-de-musicas">5. A lista de músicas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quando-a-regra-muda">Quando a regra muda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-infantil-sem-marcha">6. A infantil sem marcha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-marta-sai-da-oficina">7. Marta sai da oficina</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-categoria-de-carga">8. A categoria de carga</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-que-some-junto">1. O que some junto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-fornecedor-que-tambem-compra">2. O fornecedor que também compra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-vinte-classes-de-produto">3. Vinte classes de produto</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Marta é cliente da loja. Em março, a loja a contratou como mecânica. No sistema, Cliente e Mecânico são dois tipos de Pessoa, e, no programa, um objeto não muda de tipo. A saída foi cadastrar Marta de novo. Agora há duas Martas, com dois telefones, e um deles está velho.</p>
+<p><strong>Antes de começar:</strong> herança, em <a href="/disciplinas/orientacao-a-objetos/heranca-e-polimorfismo">Orientação a Objetos, capítulo 3</a>.</p>
+<h3 id="a-ideia-central-o-que-nunca-muda-e-o-que-muda">A ideia central: o que nunca muda e o que muda</h3>
+<p>&quot;É um&quot; parece fácil: Marta é cliente, então Cliente herda de Pessoa. Faltou uma palavra: ela é <strong>sempre</strong>? Herança diz algo para a vida toda. Quando é temporário, ou quando pode ser mais de um ao mesmo tempo, é <strong>papel</strong>.</p>
+<p>Três perguntas separam os casos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que nunca muda e o que muda: Pergunta, Se sim" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Se sim</th></tr></thead>
+<tbody>
+<tr><td>pode deixar de ser, e continuar existindo?</td><td>papel ou estado</td></tr>
+<tr><td>pode ser dois ao mesmo tempo?</td><td>papel</td></tr>
+<tr><td>a diferença é só um valor, como cor ou preço?</td><td>um campo</td></tr>
+</tbody></table></div>
+<p>Passou pelas três com &quot;não&quot;? Aí a herança é boa candidata.</p>
+<h3 id="exemplo-completo-quatro-decisoes-da-loja">Exemplo completo: quatro decisões da loja</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: quatro decisões da loja: Frase do dono, Sempre?, Um só?, Vira" tabindex="0"><table>
+<thead><tr><th scope="col">Frase do dono</th><th scope="col">Sempre?</th><th scope="col">Um só?</th><th scope="col">Vira</th></tr></thead>
+<tbody>
+<tr><td>&quot;bicicleta elétrica precisa de carga e tem outra revisão&quot;</td><td>sim</td><td>sim</td><td><strong>tipo</strong> (herança)</td></tr>
+<tr><td>&quot;Marta é cliente e mecânica&quot;</td><td>não</td><td>não</td><td><strong>papéis</strong> de Pessoa</td></tr>
+<tr><td>&quot;a bicicleta está em revisão&quot;</td><td>não</td><td>sim</td><td><strong>estado</strong></td></tr>
+<tr><td>&quot;temos bicicletas vermelhas&quot;</td><td>tanto faz</td><td>tanto faz</td><td><strong>campo</strong></td></tr>
+</tbody></table></div>
+<p>O desenho dos papéis: uma <strong>Pessoa</strong>, com nome e telefone, uma vez só. Ligados a ela, zero ou mais papéis: <strong>Cliente</strong>, com os aluguéis, e <strong>Mecânico</strong>, com as revisões. Marta ganha um papel em março e pode perdê-lo em agosto. O telefone continua um.</p>
+<p>A <a href="/laboratorio/e-ou-esta-sendo">demonstração</a> passa quatro frases pelas três perguntas, troca o telefone de Marta, apaga um aluguel e cria uma categoria nova.</p>
+<h3 id="tem-um-ou-e-feito-de">Tem um, ou é feito de?</h3>
+<p>Há dois jeitos de &quot;ter&quot;, e a diferença aparece na hora de apagar:</p>
+<ul>
+<li><strong>parte</strong> (composição): o Item do aluguel não vive sem o Aluguel. Some o Aluguel, somem os Itens. Um Item pode sair sem levar o Aluguel;</li>
+<li><strong>ligação</strong> comum: a Bicicleta continua existindo quando o Aluguel é apagado.</li>
+</ul>
+<p>O teste é a pergunta: &quot;se eu apagar este, o que acontece com aquele?&quot;. Existe ainda, na UML, um losango vazio no meio do caminho. Como cada pessoa o lê de um jeito, a ligação comum costuma bastar.</p>
+<h3 id="o-tipo-que-nao-faz-diferenca">O tipo que não faz diferença</h3>
+<p>Criaram <code>BicicletaInfantil</code>, <code>BicicletaUrbana</code> e <code>BicicletaDeTrilha</code>. As três têm os mesmos campos e fazem o mesmo. Só o nome muda. Isso é um campo, <code>categoria</code>. Um tipo se paga quando <strong>se comporta</strong> diferente.</p>
+<p>O contrário também engana: um campo <code>tipo</code> com um <code>if</code> em cada operação está pedindo classes. Veja <a href="/disciplinas/engenharia-de-software/solucoes-com-nome-proprio">Soluções com nome próprio</a>.</p>
+<h3 id="passo-a-passo-antes-de-herdar">Passo a passo: antes de herdar</h3>
+<ol>
+<li>Diga em voz alta: &quot;todo X é <strong>sempre</strong> um Y&quot;.</li>
+<li>Pergunte se pode deixar de ser.</li>
+<li>Pergunte se pode ser outro ao mesmo tempo.</li>
+<li>Liste o que ele faz de diferente. Nada? Use um campo.</li>
+<li>Tudo o que vale para Y vale para X? Se há exceção, não herde.</li>
+<li>Em dúvida, ligue em vez de herdar. É mais fácil desfazer.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Ache uma herança num código seu. Diga &quot;é sempre&quot;. Ainda é verdade?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Para cada frase, pergunte: é sempre? É um só? Muda o comportamento?</p>
+<h3 id="exercicios-tipo-papel-ou-estado">Tipo, papel ou estado?</h3>
+<h4 id="exercicios-1-professor">1. Professor</h4>
+<p><strong>Enunciado.</strong> &quot;Professor é uma Pessoa.&quot; Isso é tipo ou é papel?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Papel: pode deixar de ser, e pode ser aluno também.</p>
+</div></details>
+<h4 id="exercicios-2-triangulo">2. Triângulo</h4>
+<p><strong>Enunciado.</strong> &quot;Triângulo é uma Figura.&quot; Isso é tipo ou é papel?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Tipo. Um triângulo nunca deixa de ser figura.</p>
+</div></details>
+<h4 id="exercicios-3-pago-e-enviado">3. Pago e enviado</h4>
+<p><strong>Enunciado.</strong> &quot;Pedido pago&quot; e &quot;pedido enviado&quot; são dois tipos de pedido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não. São dois estados do mesmo pedido.</p>
+</div></details>
+<h3 id="exercicios-parte-ou-ligacao">Parte ou ligação?</h3>
+<h4 id="exercicios-4-linhas-da-nota">4. Linhas da nota</h4>
+<p><strong>Enunciado.</strong> Uma nota fiscal tem linhas. A linha é parte da nota ou só ligação?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Parte: linha sem nota não existe.</p>
+</div></details>
+<h4 id="exercicios-5-a-lista-de-musicas">5. A lista de músicas</h4>
+<p><strong>Enunciado.</strong> Uma lista de músicas tem músicas. A música é parte da lista ou só ligação?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Ligação comum: apagar a lista não apaga a música.</p>
+</div></details>
+<h3 id="exercicios-quando-a-regra-muda">Quando a regra muda</h3>
+<h4 id="exercicios-6-a-infantil-sem-marcha">6. A infantil sem marcha</h4>
+<p><strong>Enunciado.</strong> &quot;Toda bicicleta tem marcha; a infantil é uma bicicleta e não tem.&quot; O que fazer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A regra &quot;toda&quot; está errada, ou a infantil não deve herdar. Acerte a regra: <code>marchas</code> pode ser zero.</p>
+</div></details>
+<h4 id="exercicios-7-marta-sai-da-oficina">7. Marta sai da oficina</h4>
+<p><strong>Enunciado.</strong> Marta perde o papel de mecânica. As revisões que ela fez somem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não devem. Guarde o papel com início e fim, em vez de apagar.</p>
+</div></details>
+<h4 id="exercicios-8-a-categoria-de-carga">8. A categoria de carga</h4>
+<p><strong>Enunciado.</strong> Quantas classes mudam se surgir a categoria &quot;de carga&quot;, com o mesmo comportamento?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Com campo, <strong>nenhuma</strong>. Com herança, uma nova, e tudo o que cria bicicletas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-que-some-junto">1. O que some junto</h3>
+<p>O manual do PostgreSQL usa esta mesma pergunta para ensinar chave estrangeira. Quando a linha é um <strong>pedaço</strong> de outra e não existe sozinha, apagar em cascata faz sentido. Quando as duas são coisas independentes, o melhor é impedir.</p>
+<p>O exemplo de lá é um pedido com itens. Apagou o pedido, somem os itens. Mas um produto que está em algum pedido não pode ser apagado: o banco recusa.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener noreferrer">PostgreSQL, restrições<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-fornecedor-que-tambem-compra">2. O fornecedor que também compra</h3>
+<p><strong>Exemplo nosso.</strong> Um mercado tinha a tabela de clientes e a de fornecedores. Uma padaria estava nas duas, com endereços diferentes, e a cobrança foi para o velho. Fizeram uma tabela de empresas, com os papéis ao lado. O endereço passou a ser um.</p>
+<h3 id="usos-praticos-3-vinte-classes-de-produto">3. Vinte classes de produto</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja virtual tinha uma classe por tipo de produto: Camiseta, Caneca, Boné. Todas iguais por dentro. Cada produto novo pedia uma versão nova do programa. Viraram um campo, e cadastrar um boné passou a ser trabalho de quem vende.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/modelagem-de-sistemas/o-que-o-desenho-nao-diz"><span>Anterior:</span> O que o desenho não diz</a>
+          <a class="passar__depois" href="/disciplinas/modelagem-de-sistemas/a-vida-inteira-de-um-objeto"><span>Próximo:</span> A vida inteira de um objeto</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

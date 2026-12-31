@@ -168,6 +168,20 @@ const disciplinasData = {
       "exercicios": 56
     },
     {
+      "nome": "Modelagem de Sistemas",
+      "resumo": "Casos de uso, classes, estados, sequência e atividades: como conferir cada desenho, e todos juntos, antes de programar.",
+      "caminho": "/disciplinas/modelagem-de-sistemas",
+      "capitulos": 8,
+      "exercicios": 64
+    },
+    {
+      "nome": "Interface Humano-Computador",
+      "resumo": "Do erro de quem clicou à tela que serve a todos: observar, desenhar no papel, inspecionar, testar com gente, medir o tempo e o contraste.",
+      "caminho": "/disciplinas/interface-humano-computador",
+      "capitulos": 7,
+      "exercicios": 56
+    },
+    {
       "nome": "Engenharia de Software",
       "resumo": "Perguntas que aparecem depois do básico, respondidas com números: prazo com risco, tamanho, rastro, testes, revisão, padrões, código antigo e arquitetura.",
       "caminho": "/disciplinas/engenharia-de-software",
