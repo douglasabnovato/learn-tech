@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O computador arredonda | Cálculo Numérico | learnTECH</title>
+    <meta name="description" content="Por que dez vezes 0,1 não dá 1: números com casas que acabam, base 2, overflow, e as duas medidas de erro." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/o-computador-arredonda" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O computador arredonda | Cálculo Numérico | learnTECH" />
+    <meta property="og:description" content="Por que dez vezes 0,1 não dá 1: números com casas que acabam, base 2, overflow, e as duas medidas de erro." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/o-computador-arredonda" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-numerico">Cálculo Numérico</a></li>
+            <li><span aria-current="page">O computador arredonda</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo Numérico: capítulo 1 de 10</p>
+        <h1>O computador arredonda</h1>
+        <p class="faixa__resumo">Por que dez vezes 0,1 não dá 1: números com casas que acabam, base 2, overflow, e as duas medidas de erro.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-computador-arredonda">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-regua-tem-poucas-marcas">A ideia central: a régua tem poucas marcas</a></li>
+                  <li class="guia-sumario__n3"><a href="#converter-com-virgula">Converter com vírgula</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-uma-maquina-de-brinquedo">Exemplo completo: uma máquina de brinquedo</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-jeitos-de-medir-o-erro">Dois jeitos de medir o erro</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-jeitos-de-errar">Dois jeitos de errar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-desconfiar-de-um-numero">Passo a passo: desconfiar de um número</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-bases">Bases</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-treze-em-binario">1. Treze em binário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-menor-que-um">2. Menor que um</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-de-volta-para-a-base-10">3. De volta para a base 10</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-uma-soma-exata">4. Uma soma exata</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-medir-o-erro">Medir o erro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-erro-absoluto-e-relativo">5. Erro absoluto e relativo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-soma-que-some">6. A soma que some</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-cabe-e-o-que-nao-cabe">O que cabe e o que não cabe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-fracoes-com-fim">7. Frações com fim</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-dois-erros-numa-conta-so">8. Dois erros numa conta só</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-indice-que-derretia-sem-ninguem-vender">1. O índice que derretia sem ninguém vender</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-centavo-que-sobra">2. O centavo que sobra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-laco-que-passou-do-ponto">3. O laço que passou do ponto</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Some dez vezes 0,1 no computador. Dá 0,9999999999999999. Ele não está quebrado. Está fazendo o melhor que pode com um número de casas que acaba, numa base em que 0,1 não cabe. Quem sabe disso escreve programas que acertam. Quem não sabe procura o defeito no lugar errado.</p>
+<p><strong>Antes de começar:</strong> bases, em <a href="/disciplinas/teoria-dos-numeros/o-mesmo-numero-outras-roupas">Teoria dos Números</a>.</p>
+<h3 id="a-ideia-central-a-regua-tem-poucas-marcas">A ideia central: a régua tem poucas marcas</h3>
+<p>Entre 0 e 1 há infinitos números. O computador guarda alguns. Todo o resto vira o <strong>vizinho guardado mais próximo</strong>. É o <strong>arredondamento</strong>, e ele acontece em cada conta.</p>
+<p><strong>Inteiros</strong> são exatos, até o limite. Com 32 bits e sinal, o maior é 2.147.483.647. Somar 1 dá a volta para o negativo em algumas linguagens, e em outras dá erro.</p>
+<p><strong>Reais</strong> usam <strong>ponto flutuante</strong>: sinal, algarismos e expoente, como 6,02 × 10²³. A quantidade de algarismos é fixa, e o ponto anda.</p>
+<h3 id="converter-com-virgula">Converter com vírgula</h3>
+<p>A parte inteira se divide por 2. A de depois da vírgula se <strong>multiplica</strong> por 2, e o inteiro que aparece é o algarismo.</p>
+<p><strong>6,625:</strong> 6 é 110. Depois: 0,625 × 2 = <strong>1</strong>,25; 0,25 × 2 = <strong>0</strong>,5; 0,5 × 2 = <strong>1</strong>,0. Fica <strong>110,101</strong>.</p>
+<p><strong>0,1:</strong> 0,2; 0,4; 0,8; 1,6; 1,2; 0,4… Voltou. Dá <strong>0,000110011001100…</strong>, sem fim, como 1/3 na base 10. Cortado em algum lugar, já não é 0,1.</p>
+<h3 id="exemplo-completo-uma-maquina-de-brinquedo">Exemplo completo: uma máquina de brinquedo</h3>
+<p>Base 10, <strong>3 algarismos</strong>, com arredondamento.</p>
+<ul>
+<li>1/3 vira 0,333. E 2/3 vira 0,667.</li>
+<li>100 + 0,4 = 100,4, que vira <strong>100</strong>. O 0,4 sumiu.</li>
+<li>(100 + 0,4) + 0,4 = 100. Mas 100 + (0,4 + 0,4) = 100,8, que vira <strong>101</strong>.</li>
+</ul>
+<p>A soma deixou de ser associativa: <strong>a ordem muda o resultado</strong>. Some primeiro os pequenos.</p>
+<p><strong>Há também o maior e o menor.</strong> Uma máquina de ponto flutuante se descreve por quatro números, <strong>F(β, t, m, M)</strong>: a base, quantos algarismos, e o menor e o maior expoente. Cada número é ±0,d₁d₂…dₜ × βᵉ, com d₁ diferente de zero e e entre m e M.</p>
+<p>Em F(10, 3, −4, 4), o maior é 0,999 × 10⁴ = <strong>9.990</strong>, e o menor positivo é 0,100 × 10⁻⁴ = <strong>0,00001</strong>.</p>
+<ul>
+<li>Passou do maior: <strong>overflow</strong>. Muitas linguagens devolvem &quot;infinito&quot;.</li>
+<li>Ficou abaixo do menor: <strong>underflow</strong>. Vira zero, ou perde algarismos aos poucos.</li>
+</ul>
+<p>O padrão que quase todos seguem se chama <strong>IEEE 754</strong>. O número comum dele, o de 64 bits, é parecido com F(2, 53, −1021, 1024). Vai até cerca de 1,8 × 10³⁰⁸.</p>
+<p>Nele, os números têm 53 algarismos <strong>binários</strong>, cerca de 16 decimais. O equivalente ao 0,4 que some: 1 + 2⁻⁵³ dá 1. A distância de 1 até o próximo número guardado é o <strong>épsilon da máquina</strong>, 2⁻⁵², ou 2,2 × 10⁻¹⁶.</p>
+<h3 id="dois-jeitos-de-medir-o-erro">Dois jeitos de medir o erro</h3>
+<ul>
+<li><strong>Absoluto:</strong> |valor certo − valor obtido|. Tem unidade.</li>
+<li><strong>Relativo:</strong> o absoluto dividido pelo certo. Não tem unidade, e costuma vir em %.</li>
+</ul>
+<p>Errar 1 metro numa sala é um desastre. Numa estrada de 100 km, 0,001%.</p>
+<h3 id="dois-jeitos-de-errar">Dois jeitos de errar</h3>
+<ul>
+<li><strong>Arredondamento:</strong> da máquina, por ter poucas casas.</li>
+<li><strong>Truncamento:</strong> do método, por parar uma conta sem fim. Somar 5 termos de uma soma infinita, por exemplo.</li>
+</ul>
+<p><strong>A palavra tem dois usos.</strong> Truncar um <strong>número</strong> é cortar os algarismos que sobram, sem olhar para eles. Com três, 2/3 = 0,6666… truncado dá 0,666, e arredondado dá 0,667. O corte erra até uma unidade na última casa, e o arredondamento, até meia. Truncar um <strong>método</strong> é parar antes do fim.</p>
+<p>Há ainda o erro do dado, que foi medido, e o do modelo. Nenhum método conserta esses dois.</p>
+<p>A <a href="/laboratorio/o-computador-arredonda">demonstração</a> soma dez vezes 0,1, converte 0,1 para a base 2, muda a ordem de uma soma e procura o maior e o menor número da máquina de brinquedo.</p>
+<h3 id="passo-a-passo-desconfiar-de-um-numero">Passo a passo: desconfiar de um número</h3>
+<ol>
+<li>De onde veio o dado, e com quantas casas?</li>
+<li>Quantos algarismos do resultado têm sentido? Não mais que os do dado.</li>
+<li>Compare reais com <strong>tolerância</strong>, e nunca com igual.</li>
+<li>Muitos números de tamanhos diferentes? Some do menor para o maior.</li>
+<li>Dinheiro? Use centavos inteiros ou um tipo decimal.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>No console do navegador, faça 0.1 + 0.7. E 0.1 * 3. O que você esperava?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Onde o enunciado não disser, a base é 10. A máquina de brinquedo tem 3 algarismos e arredonda.</p>
+<h3 id="exercicios-bases">Bases</h3>
+<h4 id="exercicios-1-treze-em-binario">1. Treze em binário</h4>
+<p><strong>Enunciado.</strong> Escreva o número 13 na base 2, dividindo por 2 e guardando os restos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 13 = 8 + 4 + 1. Na base 2, fica <strong>1101</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-menor-que-um">2. Menor que um</h4>
+<p><strong>Enunciado.</strong> Escreva 0,375 na base 2, multiplicando por 2 a parte depois da vírgula.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Dobrando: 0,75; 1,5; 1,0. Os inteiros são 0, 1 e 1: <strong>0,011</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-de-volta-para-a-base-10">3. De volta para a base 10</h4>
+<p><strong>Enunciado.</strong> O número 101,01 está na base 2. Quanto ele vale na base 10?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 4 + 1 + 1/4 = <strong>5,25</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-uma-soma-exata">4. Uma soma exata</h4>
+<p><strong>Enunciado.</strong> Por que a soma 0,5 + 0,25 é exata no computador, e 0,1 + 0,2 não é?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 0,5 e 0,25 são potências de 2, e a soma cabe. Já 0,1 e 0,2 não têm fim na base 2: chegam arredondados.</p>
+</div></details>
+<h3 id="exercicios-medir-o-erro">Medir o erro</h3>
+<h4 id="exercicios-5-erro-absoluto-e-relativo">5. Erro absoluto e relativo</h4>
+<p><strong>Enunciado.</strong> O valor certo é 200, e a conta deu 198. Quais são os erros absoluto e relativo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O absoluto é <strong>2</strong>. O relativo é 2 ÷ 200, ou <strong>1%</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-a-soma-que-some">6. A soma que some</h4>
+<p><strong>Enunciado.</strong> Na máquina de brinquedo, com 3 algarismos, quanto dá 1.000 + 4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A soma, 1.004, tem 4 algarismos. Com 3, vira <strong>1.000</strong>: o 4 sumiu.</p>
+</div></details>
+<h3 id="exercicios-o-que-cabe-e-o-que-nao-cabe">O que cabe e o que não cabe</h3>
+<h4 id="exercicios-7-fracoes-com-fim">7. Frações com fim</h4>
+<p><strong>Enunciado.</strong> Que frações têm escrita finita, com fim, na base 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> As que, simplificadas, têm embaixo uma <strong>potência de 2</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-dois-erros-numa-conta-so">8. Dois erros numa conta só</h4>
+<p><strong>Enunciado.</strong> Alguém usou π = 3,14 e somou só 10 termos de uma série. Que erros são esses?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O π cortado é erro de <strong>arredondamento</strong>. A série parada no meio é erro de <strong>truncamento</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-indice-que-derretia-sem-ninguem-vender">1. O índice que derretia sem ninguém vender</h3>
+<p>Em janeiro de 1982, a bolsa de Vancouver, no Canadá, criou um índice que começou em 1.000. Ele era refeito cerca de 3.000 vezes por dia. Cada vez, o número era <strong>cortado</strong> na terceira casa. Nas contas da página, isso tirava perto de 25 pontos por mês.</p>
+<p>Em novembro de 1983, o índice fechou uma sexta-feira em 524,811. Corrigiram a conta no fim de semana, e ele passou a 1.098,892.</p>
+<p>A nossa conferência: um corte tira, em média, meio milésimo. Em 3.000 cortes, é 1,5 ponto por dia, e em 20 dias úteis, 30. É a mesma ordem de grandeza. O arredondamento erra para os dois lados, e muito se cancela. O corte erra sempre para o mesmo.</p>
+<p><strong>Fonte:</strong> Wikipedia, <a href="https://en.wikipedia.org/wiki/Vancouver_Stock_Exchange" target="_blank" rel="noopener noreferrer">Vancouver Stock Exchange<span class="sr-only"> (abre em nova aba)</span></a>, em inglês.</p>
+<h3 id="usos-praticos-2-o-centavo-que-sobra">2. O centavo que sobra</h3>
+<p><strong>Exemplo nosso.</strong> Três pessoas dividem 100 reais. O sistema cobra 33,33 de cada uma e recebe 99,99. No fim do mês, o caixa não fecha.</p>
+<p>Trabalhe em centavos inteiros: 10.000 centavos por 3 dão 3.333, com resto 1. O resto não é erro, é um dado. Escreva a regra: a primeira pessoa paga 33,34. O total volta a 100, e ninguém procura defeito onde não há.</p>
+<h3 id="usos-praticos-3-o-laco-que-passou-do-ponto">3. O laço que passou do ponto</h3>
+<p><strong>Exemplo nosso.</strong> Uma animação soma 0,1 a cada quadro e para quando o valor for <strong>igual</strong> a 1. Ela nunca para. Na décima soma, o valor é 0,9999999999999999, e na seguinte já passou de 1.</p>
+<p>Há dois consertos. Pare quando o valor for maior ou igual a 1 menos uma folga. Ou, melhor, conte os quadros com um inteiro, de 0 a 10, e divida por 10 só na hora de desenhar. O inteiro não erra.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo Numérico do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/calculo-numerico/quanto-erro-cabe-na-conta"><span>Próximo:</span> Quanto erro cabe na conta</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

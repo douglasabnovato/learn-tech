@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saltar até a raiz | Cálculo Numérico | learnTECH</title>
+    <meta name="description" content="Um ponto que não se mexe: iteração, Newton e a secante, a rapidez de cada um e os três jeitos de Newton falhar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/saltar-ate-a-raiz" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Saltar até a raiz | Cálculo Numérico | learnTECH" />
+    <meta property="og:description" content="Um ponto que não se mexe: iteração, Newton e a secante, a rapidez de cada um e os três jeitos de Newton falhar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/saltar-ate-a-raiz" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-numerico">Cálculo Numérico</a></li>
+            <li><span aria-current="page">Saltar até a raiz</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo Numérico: capítulo 5 de 10</p>
+        <h1>Saltar até a raiz</h1>
+        <p class="faixa__resumo">Um ponto que não se mexe: iteração, Newton e a secante, a rapidez de cada um e os três jeitos de Newton falhar.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/saltar-ate-a-raiz">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-um-ponto-que-nao-se-mexe">A ideia central: um ponto que não se mexe</a></li>
+                  <li class="guia-sumario__n3"><a href="#newton-raphson">Newton-Raphson</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quatro-passos">Exemplo completo: quatro passos</a></li>
+                  <li class="guia-sumario__n3"><a href="#ordem-de-convergencia">Ordem de convergência</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-newton-falha">Quando Newton falha</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-newton">Passo a passo: Newton</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-newton-a-mao">Newton à mão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-a-raiz-de-dois">1. A raiz de dois</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-tangente-e-a-propria-reta">2. A tangente é a própria reta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ponto-fixo">Ponto fixo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-por-tudo-de-um-lado">3. Pôr tudo de um lado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-cosseno-converge">4. O cosseno converge?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-dois-sobre-x">5. Dois sobre x</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-sem-raiz-um-passo-e-a-rapidez">Sem raiz, um passo e a rapidez</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-nao-ha-onde-parar">6. Não há onde parar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-um-passo-so">7. Um passo só</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-casas-que-dobram">8. Casas que dobram</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-planilha-que-pede-um-palpite">1. A planilha que pede um palpite</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-lado-do-terreno-sem-calculadora">2. O lado do terreno, sem calculadora</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-conta-que-nunca-voltava">3. A conta que nunca voltava</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A bisseção ganha uma casa a cada três passos, mais ou menos. Há um método em que as casas certas <strong>dobram</strong> a cada passo: 1, 3, 7, 14. Com quatro passos, acaba a precisão do computador. O preço: ele pode ir embora e nunca mais voltar.</p>
+<p><strong>Antes de começar:</strong> o <a href="/disciplinas/calculo-numerico/cercar-a-raiz">capítulo 4</a>, e a tangente, de <a href="/disciplinas/calculo-1/a-velocidade-de-agora">Cálculo I</a>.</p>
+<h3 id="a-ideia-central-um-ponto-que-nao-se-mexe">A ideia central: um ponto que não se mexe</h3>
+<p>Reescreva f(x) = 0 como x = g(x). Chute um x, calcule g(x), e use a resposta como novo x. Se a sequência para em algum lugar, ele é a raiz. É a <strong>iteração de ponto fixo</strong>.</p>
+<p>De x³ − x − 2 = 0 saem, entre outras:</p>
+<ul>
+<li>g(x) = raiz cúbica de (x + 2);</li>
+<li>g(x) = x³ − 2.</li>
+</ul>
+<p>As duas estão certas, e só uma serve. Com 1,5 na primeira: <strong>1,51829; 1,52094; 1,52132; 1,52137</strong>. Na segunda, foge.</p>
+<p><strong>O critério:</strong> converge se, perto da raiz, |g'(x)| <strong>não passa de um número menor que 1</strong>, e se o chute está perto o bastante. <strong>Por quê?</strong> Seja r a raiz: r = g(r). O erro novo é g(x) − g(r). Pelo <a href="/disciplinas/calculo-1/por-que-vale">valor médio</a>, isso é g'(c)·(x − r), com c entre os dois. Se |g'| não passa de K, menor que 1, cada passo multiplica o erro por K, no máximo, e o ponto não sai de perto. Na primeira, g' vale 0,144 na raiz. Na segunda, 6,9.</p>
+<h3 id="newton-raphson">Newton-Raphson</h3>
+<p>Siga a <strong>tangente</strong> até o zero:</p>
+<blockquote><p>x novo = x − f(x) ÷ f'(x)</p></blockquote>
+<p>É o ponto fixo em que g' vale <strong>0</strong> na raiz: por isso é tão rápido.</p>
+<h3 id="exemplo-completo-quatro-passos">Exemplo completo: quatro passos</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: quatro passos: Passo, Newton, de 1,5, Secante, de 1 e 2" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">Newton, de 1,5</th><th scope="col">Secante, de 1 e 2</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1,5217391304</td><td>1,3333333333</td></tr>
+<tr><td>2</td><td>1,5213798060</td><td>1,4626865672</td></tr>
+<tr><td>3</td><td>1,5213797068</td><td>1,5311694321</td></tr>
+<tr><td>4</td><td>1,5213797068</td><td>1,5209264205</td></tr>
+<tr><td>5</td><td>–</td><td>1,5213763167</td></tr>
+<tr><td>6</td><td>–</td><td>1,5213797080</td></tr>
+<tr><td>7</td><td>–</td><td>1,5213797068</td></tr>
+</tbody></table></div>
+<p>A <strong>secante</strong> troca a derivada pela inclinação entre os <strong>dois últimos</strong> pontos. Não pede derivada. É a mesma reta da falsa posição, mas sem cercar: joga fora sempre o mais velho.</p>
+<h3 id="ordem-de-convergencia">Ordem de convergência</h3>
+<p>Quanto o erro novo depende do velho? Diz-se que a ordem é <strong>p</strong> quando, perto da raiz:</p>
+<blockquote><p>erro novo ≈ C × (erro velho)ᵖ, sem os sinais</p></blockquote>
+<div class="guia-tabela" role="region" aria-label="Tabela: Ordem de convergência: Método, Ordem, O que quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">Ordem</th><th scope="col">O que quer dizer</th></tr></thead>
+<tbody>
+<tr><td>falsa posição, ponto fixo comum</td><td>1</td><td>o erro é multiplicado por um número menor que 1</td></tr>
+<tr><td>bisseção</td><td>1, em média</td><td>o trecho cai pela metade; o erro do meio pode até subir num passo</td></tr>
+<tr><td>secante</td><td>1,618</td><td>no meio</td></tr>
+<tr><td>Newton</td><td><strong>2</strong></td><td>o erro novo é parecido com o <strong>quadrado</strong> do velho</td></tr>
+</tbody></table></div>
+<p>As ordens ficam aqui sem prova. Valem perto de uma raiz <strong>simples</strong>. Em Newton, C = |f''/(2f')| na raiz: aqui, 0,768. O erro depois do passo 1 é 0,000359. A previsão para o passo 2 é 0,768 × 0,000359² = 0,000000099. Veio <strong>0,000000099</strong>.</p>
+<p>Numa raiz dupla, como a de (x − 1)², Newton só divide o erro por 2: de 2, vai a 1,5; 1,25; 1,125.</p>
+<h3 id="quando-newton-falha">Quando Newton falha</h3>
+<ul>
+<li><strong>Derivada zero ou quase:</strong> a tangente vai longe demais.</li>
+<li><strong>Volta em círculo:</strong> em x³ − 8x + 16, partindo de 0: vai a 2, volta a 0, vai a 2…</li>
+<li><strong>Chute ruim:</strong> acha outra raiz, que não era a que se queria.</li>
+</ul>
+<p><strong>O melhor dos dois:</strong> cerque com bisseção, e depois solte Newton. Se ele sair do trecho, volte a cortar. As bibliotecas boas fazem algo assim.</p>
+<p>A <a href="/laboratorio/saltar-ate-a-raiz">demonstração</a> escreve a mesma conta de dois jeitos, segue a tangente, põe três métodos para correr e mostra um chute que vai e volta sem chegar.</p>
+<h3 id="passo-a-passo-newton">Passo a passo: Newton</h3>
+<ol>
+<li>Isole a raiz.</li>
+<li>Chute dentro do trecho.</li>
+<li>Calcule f e f'. f' é quase zero? Outro chute.</li>
+<li>Ande. Saiu do trecho? Corte ao meio.</li>
+<li>Pare quando mudar pouco <strong>e</strong> f for pequena.</li>
+<li>Limite de 50 passos. Passou? Avise, e não devolva o último.</li>
+</ol>
+<div class="guia-copiavel"><pre tabindex="0"><code>function newton(f, derivada, x) {
+  for (let passo = 1; passo &lt;= 50; passo++) {
+    const novo = x - f(x) / derivada(x);
+    if (Math.abs(novo - x) &lt; 1e-12) return novo;
+    x = novo;
+  }
+  return null; // não chegou: avise
+}
+const f = (x) =&gt; x ** 3 - x - 2;
+const raiz = newton(f, (x) =&gt; 3 * x ** 2 - 1, 1.5);
+console.log(raiz.toFixed(10)); // 1.5213797068</code></pre></div>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Ache a raiz de 10 com lápis: chute 3 e use (x + 10/x)/2, duas vezes.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Em Newton, escreva f e f' antes de pôr os números.</p>
+<h3 id="exercicios-newton-a-mao">Newton à mão</h3>
+<h4 id="exercicios-1-a-raiz-de-dois">1. A raiz de dois</h4>
+<p><strong>Enunciado.</strong> Ache a raiz quadrada de 2 por Newton, em três passos, partindo de 1.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Use x novo = (x + 2/x) ÷ 2: 1,5; 1,41667; <strong>1,41422</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-a-tangente-e-a-propria-reta">2. A tangente é a própria reta</h4>
+<p><strong>Enunciado.</strong> Use Newton em 2x − 6, de qualquer ponto de partida. Quantos passos leva?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Um passo: <strong>3</strong>. A tangente é a própria reta.</p>
+</div></details>
+<h3 id="exercicios-ponto-fixo">Ponto fixo</h3>
+<h4 id="exercicios-3-por-tudo-de-um-lado">3. Pôr tudo de um lado</h4>
+<p><strong>Enunciado.</strong> Escreva a equação x = cos(x) na forma f(x) = 0.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Passe tudo para um lado: <strong>x − cos(x) = 0</strong>. Então f(x) é x − cos(x).</p>
+</div></details>
+<h4 id="exercicios-4-o-cosseno-converge">4. O cosseno converge?</h4>
+<p><strong>Enunciado.</strong> A iteração x = cos(x) converge? A raiz é perto de 0,739.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> |g'| = sen(0,739) = <strong>0,674</strong>: converge, devagar.</p>
+</div></details>
+<h4 id="exercicios-5-dois-sobre-x">5. Dois sobre x</h4>
+<p><strong>Enunciado.</strong> Use a iteração x = 2/x, partindo de 1, para achar a raiz de 2. Funciona?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> 1, 2, 1, 2…: <strong>não converge</strong>. |g'| vale 1.</p>
+</div></details>
+<h3 id="exercicios-sem-raiz-um-passo-e-a-rapidez">Sem raiz, um passo e a rapidez</h3>
+<h4 id="exercicios-6-nao-ha-onde-parar">6. Não há onde parar</h4>
+<p><strong>Enunciado.</strong> O que acontece quando se usa Newton em x² + 1, com números reais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não há raiz real: pula sem chegar, ou cai em 0, onde a derivada é zero. O limite de passos e o teste da derivada salvam.</p>
+</div></details>
+<h4 id="exercicios-7-um-passo-so">7. Um passo só</h4>
+<p><strong>Enunciado.</strong> Faça um passo de Newton em x² − 5, partindo de x = 2.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> f vale −1, e f' vale 4: 2 + 1/4 = <strong>2,25</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-casas-que-dobram">8. Casas que dobram</h4>
+<p><strong>Enunciado.</strong> O erro é 0,01, e a ordem é 2, com constante perto de 1. Qual é o erro depois de dois passos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Cada erro é o quadrado do anterior: 0,0001 no primeiro, e <strong>0,00000001</strong> no segundo.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-a-planilha-que-pede-um-palpite">1. A planilha que pede um palpite</h3>
+<p>A função de taxa interna de retorno do Excel, a TIR, aceita um segundo argumento: um palpite do resultado. Se você não der, ela parte de 10%. A partir dali, repete a conta até acertar com erro de 0,00001%. Se em 20 tentativas não chega, devolve o erro #NUM!, e o manual sugere tentar com outro palpite.</p>
+<p>Agora você sabe por quê. É um método que salta, e o ponto de partida decide se ele chega. O erro não diz que a taxa não existe.</p>
+<p><strong>Fonte:</strong> ajuda da Microsoft, <a href="https://support.microsoft.com/en-us/office/irr-function-64925eaa-9988-495b-b290-3ad0c163c1bc" target="_blank" rel="noopener noreferrer">função IRR<span class="sr-only"> (abre em nova aba)</span></a>, em inglês.</p>
+<h3 id="usos-praticos-2-o-lado-do-terreno-sem-calculadora">2. O lado do terreno, sem calculadora</h3>
+<p><strong>Exemplo nosso.</strong> Um terreno quadrado tem 200 metros quadrados. Quanto mede o lado? Chute 14, porque 14 × 14 = 196.</p>
+<p>Um passo de Newton é a média entre 14 e 200 ÷ 14. Dá 14,142857. O certo é 14,142136: o erro é menor que um milímetro. Bastou um passo, porque o chute era bom.</p>
+<h3 id="usos-praticos-3-a-conta-que-nunca-voltava">3. A conta que nunca voltava</h3>
+<p><strong>Exemplo nosso.</strong> Um simulador repetia Newton até a mudança ficar minúscula. Funcionou por um ano. Um dia, os dados de um cliente caíram no vai e vem deste capítulo: 0, 1, 0, 1. A página travou.</p>
+<p>Faltava uma linha: o limite de passos. Com ela, o programa para em 50 e <strong>avisa</strong> que não achou. Devolver o último valor, calado, seria pior que travar.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo Numérico do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-numerico/cercar-a-raiz"><span>Anterior:</span> Cercar a raiz</a>
+          <a class="passar__depois" href="/disciplinas/calculo-numerico/eliminar-sem-se-queimar"><span>Próximo:</span> Eliminar sem se queimar</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
