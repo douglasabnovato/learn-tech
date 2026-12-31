@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desfazer as regras | Cálculo II | learnTECH</title>
+    <meta name="description" content="Integrar é adivinhar a receita pelo bolo: a substituição desfaz a cadeia, e a integração por partes desfaz o produto." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/desfazer-as-regras" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Desfazer as regras | Cálculo II | learnTECH" />
+    <meta property="og:description" content="Integrar é adivinhar a receita pelo bolo: a substituição desfaz a cadeia, e a integração por partes desfaz o produto." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/desfazer-as-regras" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-2">Cálculo II</a></li>
+            <li><span aria-current="page">Desfazer as regras</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo II: capítulo 3 de 10</p>
+        <h1>Desfazer as regras</h1>
+        <p class="faixa__resumo">Integrar é adivinhar a receita pelo bolo: a substituição desfaz a cadeia, e a integração por partes desfaz o produto.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/desfazer-as-regras">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-duas-regras-ao-contrario">A ideia central: duas regras ao contrário</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-substituicao">Exemplo completo: substituição</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-por-partes">Exemplo completo: por partes</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-qual-usar">Passo a passo: qual usar?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-substituicao">Substituição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-potencia-de-uma-reta">1. Potência de uma reta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-seno-de-tres-x">2. Seno de três x</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quase-a-derivada-do-de-baixo">3. Quase a derivada do de baixo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-por-partes">Por partes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-com-cosseno">4. Com cosseno</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-logaritmo-com-um-atalho">5. O logaritmo, com um atalho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-duas-vezes-por-partes">6. Duas vezes por partes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-duas-respostas-e-as-pontas">Duas respostas e as pontas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quem-errou">7. Quem errou?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-com-as-pontas">8. Com as pontas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-programa-que-integra-por-partes">1. O programa que integra por partes</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-conta-de-luz-de-180">2. A conta de luz de 180</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-espera-media-que-saiu-baixa">3. A espera média que saiu baixa</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Derivar é seguir a receita. Integrar é provar o bolo e adivinhar a receita. Não há regra para o produto, nem para o quociente. O que há são dois jeitos de reconhecer que uma regra <strong>passou</strong> por ali.</p>
+<p><strong>Antes de começar:</strong> primitiva, do <a href="/disciplinas/calculo-2/o-atalho">capítulo 2</a>, e as <a href="/disciplinas/calculo-1/as-regras-do-jogo">regras de derivação</a>.</p>
+<h3 id="a-ideia-central-duas-regras-ao-contrario">A ideia central: duas regras ao contrário</h3>
+<ul>
+<li><strong>Substituição</strong> desfaz a regra da <strong>cadeia</strong>. Procure uma função <strong>e a derivada dela</strong>, multiplicando.</li>
+<li><strong>Por partes</strong> desfaz a regra do <strong>produto</strong>. Troca uma integral difícil por outra, que se espera mais fácil.</li>
+</ul>
+<h3 id="exemplo-completo-substituicao">Exemplo completo: substituição</h3>
+<p><code>(2x + 5) · cos(x² + 5x)</code>. Dentro do cosseno há x² + 5x, e do lado de fora está 2x + 5, a derivada dele. Chame u = x² + 5x. Então du = (2x + 5) dx, e sobra só o cosseno de u:</p>
+<blockquote><p><code>(2x + 5) · cos(x² + 5x)</code> tem primitiva <code>sen(x² + 5x)</code></p></blockquote>
+<p><strong>Falta um número?</strong> Pode acertar. Em <code>x³ · exp(−x⁴)</code>, a derivada de −x⁴ é −4x³, e só há x³. Multiplique e divida por −4:</p>
+<blockquote><p><code>x³ · exp(−x⁴)</code> tem primitiva <code>−exp(−x⁴)/4</code></p></blockquote>
+<p><strong>Falta um x?</strong> Não pode. <code>exp(−x²)</code> sozinha não sai assim. Ela não sai de jeito nenhum com as funções comuns.</p>
+<p><strong>Troque também as pontas.</strong> De 0 a 4, <code>x · raiz(x² + 9)</code>: com u = x² + 9, vai de 9 a 25. A integral de <code>x · raiz(x² + 9)</code> de 0 a 4 é <code>98/3</code>.</p>
+<h3 id="exemplo-completo-por-partes">Exemplo completo: por partes</h3>
+<p>Da regra do produto, passando um termo para o outro lado:</p>
+<blockquote><p>integral de u·v' = u·v − integral de u'·v</p></blockquote>
+<p>Em <code>x · exp(x)</code>, escolha u = x, que fica mais simples ao derivar, e v' = exp(x). Sobra a integral de exp(x):</p>
+<blockquote><p><code>x · exp(x)</code> tem primitiva <code>x · exp(x) − exp(x)</code></p></blockquote>
+<p>E se a escolha fosse a outra? Apareceria x²·exp(x)/2: pior que no começo. Piorou? Volte e troque.</p>
+<p><strong>Para u,</strong> prefira nesta ordem: logaritmo, arco-tangente, potência, seno ou cosseno, exponencial. É um conselho, e não uma lei.</p>
+<p>A <a href="/laboratorio/desfazer-as-regras">demonstração</a> acha a derivada de dentro, troca as pontas junto com a letra, compara duas escolhas por partes e explica duas respostas para a mesma conta.</p>
+<h3 id="passo-a-passo-qual-usar">Passo a passo: qual usar?</h3>
+<ol>
+<li>Está na tabela, ou quase? Use.</li>
+<li>Há algo e a derivada desse algo? Substituição.</li>
+<li>É um produto de famílias diferentes, como x e seno? Por partes.</li>
+<li>É um logaritmo sozinho? Por partes, com v' = 1.</li>
+<li>Nenhuma? Veja o <a href="/disciplinas/calculo-2/quando-nada-encaixa">capítulo 4</a>.</li>
+<li>Derive o resultado. Sempre.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha uma função qualquer e derive. Dê o resultado a alguém e peça a primitiva.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os ângulos são sempre em radianos. Confira cada primitiva derivando.</p>
+<h3 id="exercicios-substituicao">Substituição</h3>
+<h4 id="exercicios-1-potencia-de-uma-reta">1. Potência de uma reta</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>(2x + 1)⁴</code>, sem abrir a potência.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Com u = 2x + 1, sobra uma metade para fora: <code>(2x + 1)⁴</code> tem primitiva <code>(2x + 1)⁵/10</code>.</p>
+</div></details>
+<h4 id="exercicios-2-seno-de-tres-x">2. Seno de três x</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>sen(3x)</code>. Não esqueça a derivada do que está dentro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A derivada de dentro é 3, e é preciso dividir por ela: <code>sen(3x)</code> tem primitiva <code>−cos(3x)/3</code>.</p>
+</div></details>
+<h4 id="exercicios-3-quase-a-derivada-do-de-baixo">3. Quase a derivada do de baixo</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>x³/(x⁴ + 7)</code>. O de cima é quase a derivada do de baixo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Com u = x⁴ + 7, a derivada é 4x³, e falta só um 4: <code>x³/(x⁴ + 7)</code> tem primitiva <code>ln(x⁴ + 7)/4</code>.</p>
+</div></details>
+<h3 id="exercicios-por-partes">Por partes</h3>
+<h4 id="exercicios-4-com-cosseno">4. Com cosseno</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>(x + 2) · cos(x)</code>, usando a integração por partes.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Com u = x + 2 e v' = cos(x), sobra a integral do seno: <code>(x + 2) · cos(x)</code> tem primitiva <code>(x + 2) · sen(x) + cos(x)</code>.</p>
+</div></details>
+<h4 id="exercicios-5-o-logaritmo-com-um-atalho">5. O logaritmo, com um atalho</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>ln(x + 4)</code>. É um produto por 1, e o v pode ser x + 4.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Com u = ln(x + 4), v' = 1 e v = x + 4, que também tem derivada 1, sobra a integral de 1: <code>ln(x + 4)</code> tem primitiva <code>(x + 4) · ln(x + 4) − x</code>.</p>
+</div></details>
+<h4 id="exercicios-6-duas-vezes-por-partes">6. Duas vezes por partes</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>(x² + 3x) · exp(x)</code>, usando a integração por partes duas vezes.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada vez baixa um grau do polinômio: <code>(x² + 3x) · exp(x)</code> tem primitiva <code>(x² + x − 1) · exp(x)</code>.</p>
+</div></details>
+<h3 id="exercicios-duas-respostas-e-as-pontas">Duas respostas e as pontas</h3>
+<h4 id="exercicios-7-quem-errou">7. Quem errou?</h4>
+<p><strong>Enunciado.</strong> Para <code>1/(4x)</code>, com x positivo, uma pessoa achou ln(x)/4, e outra achou ln(4x)/4. Quem errou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ninguém. <code>1/(4x)</code> tem primitiva <code>ln(4x)/4</code>, e a outra também serve: elas diferem por <strong>ln(4)/4</strong>, que é uma constante.</p>
+</div></details>
+<h4 id="exercicios-8-com-as-pontas">8. Com as pontas</h4>
+<p><strong>Enunciado.</strong> Calcule a integral de <code>2x · exp(x²)</code>, de 0 a 1, com a troca u = x².</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> As pontas são 0 e 1, por acaso as mesmas. A integral de <code>2x · exp(x²)</code> de 0 a 1 é <code>exp(1) − 1</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-programa-que-integra-por-partes">1. O programa que integra por partes</h3>
+<p>O SymPy é uma biblioteca de Python que faz contas com letras. O manual dela mostra a integral de <code>x² · exp(x) · cos(x)</code> pedida numa linha só, e comenta que integrais assim também saem à mão, repetindo a integração por partes.</p>
+<p>A resposta vem comprida, e talvez numa forma diferente da sua. Não compare as duas letra por letra. Derive a resposta, ou ponha um número nas duas formas e olhe se a diferença é sempre a mesma.</p>
+<p><strong>Fonte:</strong> manual do SymPy, <a href="https://docs.sympy.org/latest/modules/integrals/integrals.html" target="_blank" rel="noopener noreferrer">integrais<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O jeito de conferir é nosso.</p>
+<h3 id="usos-praticos-2-a-conta-de-luz-de-180">2. A conta de luz de 180</h3>
+<p><strong>Exemplo nosso.</strong> Um forno de 2 quilowatts fica ligado por 1,5 hora. Gasta 3 quilowatts-hora. Alguém passou o programa para minutos, trocou as pontas para 0 e 90 e esqueceu o resto. O relatório disse 180.</p>
+<p>É uma substituição pela metade. Ao trocar horas por minutos, as pontas mudam, e a <strong>largura da fatia</strong> também: cada minuto é 1/60 de hora. Dividindo por 60, volta o 3.</p>
+<h3 id="usos-praticos-3-a-espera-media-que-saiu-baixa">3. A espera média que saiu baixa</h3>
+<p><strong>Exemplo nosso.</strong> Num balcão, a espera segue uma exponencial de média 5 minutos. O programa que confere a média somou x vezes a densidade, e parou em 10 minutos. Deu 2,97.</p>
+<p>Por partes, o que se acumula até 10 é 5 menos 15 vezes exp(−2). Falta justamente a parte de quem espera mais de 10 minutos. São só 13,5% das pessoas, mas elas trazem os números grandes. Cortar a ponta da conta corta a reclamação.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo II do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-2/o-atalho"><span>Anterior:</span> O atalho</a>
+          <a class="passar__depois" href="/disciplinas/calculo-2/quando-nada-encaixa"><span>Próximo:</span> Quando nada encaixa</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

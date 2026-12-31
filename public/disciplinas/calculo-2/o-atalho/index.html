@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O atalho | Cálculo II | learnTECH</title>
+    <meta name="description" content="Leitura final menos leitura inicial: a primitiva, o teorema que liga inclinação e área, e o buraco que faz o atalho mentir." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/o-atalho" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O atalho | Cálculo II | learnTECH" />
+    <meta property="og:description" content="Leitura final menos leitura inicial: a primitiva, o teorema que liga inclinação e área, e o buraco que faz o atalho mentir." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/o-atalho" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-2">Cálculo II</a></li>
+            <li><span aria-current="page">O atalho</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo II: capítulo 2 de 10</p>
+        <h1>O atalho</h1>
+        <p class="faixa__resumo">Leitura final menos leitura inicial: a primitiva, o teorema que liga inclinação e área, e o buraco que faz o atalho mentir.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-atalho">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-acumular-e-medir-a-taxa-sao-contrarios">A ideia central: acumular e medir a taxa são contrários</a></li>
+                  <li class="guia-sumario__n3"><a href="#as-primitivas-que-ja-se-conhecem">As primitivas que já se conhecem</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo">Exemplo completo</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-armadilha-do-buraco">A armadilha do buraco</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-calcular">Passo a passo: calcular</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-um-polinomio">Um polinômio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-achar-a-primitiva">1. Achar a primitiva</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-de-zero-a-dois">2. De zero a dois</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-da-tabela">As da tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-arco-do-cosseno">3. Um arco do cosseno</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-exponencial">4. A exponencial</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-logaritmo-como-area">5. O logaritmo como área</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-movimento-e-acumulo">Movimento e acúmulo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-pedra-em-tres-segundos">6. A pedra em três segundos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-derivada-da-area">7. A derivada da área</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-encheu-e-esvaziou">8. Encheu e esvaziou</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-contador-que-voltou-ao-zero">1. O contador que voltou ao zero</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-total-de-qualquer-periodo-sem-somar">2. O total de qualquer período, sem somar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-hidrometro-trocado-no-meio-do-mes">3. O hidrômetro trocado no meio do mês</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Somar mil fatias, para depois tomar o limite, é trabalho para a vida toda. Há um atalho: para saber quanto se andou, olhe o marcador no começo e no fim, e subtraia. Só isso. O difícil é ter o marcador.</p>
+<p><strong>Antes de começar:</strong> a integral, do <a href="/disciplinas/calculo-2/somar-fatias">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-acumular-e-medir-a-taxa-sao-contrarios">A ideia central: acumular e medir a taxa são contrários</h3>
+<p>Seja A(x) a área acumulada até x. Ande um pouquinho: entra uma fatia, de altura f(x). Então a taxa com que a área cresce <strong>é a altura</strong>: A' = f.</p>
+<p>Logo, para achar a área, procure uma função cuja derivada seja f. Ela se chama <strong>primitiva</strong>, F. Então:</p>
+<blockquote><p>se f é contínua de a até b, e F' = f, a integral de f, de a até b, é F(b) − F(a)</p></blockquote>
+<p>É o <strong>teorema fundamental do Cálculo</strong>. Ele liga duas coisas que pareciam não ter nada em comum: inclinação e área.</p>
+<h3 id="as-primitivas-que-ja-se-conhecem">As primitivas que já se conhecem</h3>
+<p>É a tabela de derivadas, lida ao contrário:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: As primitivas que já se conhecem: Função, Uma primitiva" tabindex="0"><table>
+<thead><tr><th scope="col">Função</th><th scope="col">Uma primitiva</th></tr></thead>
+<tbody>
+<tr><td><code>x²</code></td><td><code>x³/3</code></td></tr>
+<tr><td><code>1/x</code></td><td><code>ln(x)</code></td></tr>
+<tr><td><code>cos(x)</code></td><td><code>sen(x)</code></td></tr>
+<tr><td><code>sen(x)</code></td><td><code>−cos(x)</code></td></tr>
+<tr><td><code>exp(x)</code></td><td><code>exp(x)</code></td></tr>
+<tr><td><code>1/(1 + x²)</code></td><td><code>arctg(x)</code></td></tr>
+</tbody></table></div>
+<p>A de 1/x, assim escrita, vale para x positivo. Para x negativo, é ln|x|.</p>
+<p>Diz-se <strong>uma</strong> primitiva porque há muitas: some 7, e a derivada é a mesma. Por isso se escreve &quot;+ C&quot;. Na integral definida, o C some na subtração.</p>
+<h3 id="exemplo-completo">Exemplo completo</h3>
+<p>De 1 a 3, quanto acumula <code>3x² + 2x</code>?</p>
+<blockquote><p><code>3x² + 2x</code> tem primitiva <code>x³ + x²</code></p></blockquote>
+<p>Em 3, vale 36. Em 1, vale 2. A diferença é 34: a integral de <code>3x² + 2x</code> de 1 a 3 é <code>34</code>.</p>
+<p>Confira sempre <strong>derivando</strong> a primitiva. É mais fácil do que achá-la.</p>
+<h3 id="a-armadilha-do-buraco">A armadilha do buraco</h3>
+<p>De −1 a 1, a área sob 1/x². Uma primitiva é −1/x. Em 1, −1; em −1, 1. A subtração dá <strong>−2</strong>. Área negativa de uma função que só tem valores positivos?</p>
+<p>O teorema pede que a função seja contínua no trecho, e 1/x² não é, em 0. O atalho não avisou. A integral ali é <strong>imprópria</strong>, e diverge: não há número. Olhe a função <strong>antes</strong> de aplicar. O caso certo está no <a href="/disciplinas/calculo-2/ate-o-infinito">capítulo 5</a>.</p>
+<p>A <a href="/laboratorio/o-atalho">demonstração</a> mostra que a área cresce à taxa da altura, usa o atalho, cai no buraco de 1/x² e separa o que a caixa-d'água ganhou do que passou pelo cano.</p>
+<h3 id="passo-a-passo-calcular">Passo a passo: calcular</h3>
+<ol>
+<li>A função é contínua no trecho todo?</li>
+<li>Ache uma primitiva.</li>
+<li>Derive para conferir.</li>
+<li>Valor no fim <strong>menos</strong> valor no começo. Use parênteses.</li>
+<li>O sinal e o tamanho fazem sentido?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pegue duas contas de água seguidas. Refaça a subtração das leituras.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os ângulos são sempre em radianos. Confira cada primitiva derivando.</p>
+<h3 id="exercicios-um-polinomio">Um polinômio</h3>
+<h4 id="exercicios-1-achar-a-primitiva">1. Achar a primitiva</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>6x² − 4x + 1</code> e confira derivando.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Pela tabela, termo a termo: <code>6x² − 4x + 1</code> tem primitiva <code>2x³ − 2x² + x</code>.</p>
+</div></details>
+<h4 id="exercicios-2-de-zero-a-dois">2. De zero a dois</h4>
+<p><strong>Enunciado.</strong> Use a primitiva do exercício 1 e calcule a integral de 0 a 2.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Em 2, ela vale 16 − 8 + 2. Em 0, vale 0. A integral de <code>6x² − 4x + 1</code> de 0 a 2 é <code>10</code>.</p>
+</div></details>
+<h3 id="exercicios-as-da-tabela">As da tabela</h3>
+<h4 id="exercicios-3-um-arco-do-cosseno">3. Um arco do cosseno</h4>
+<p><strong>Enunciado.</strong> Quanto é a integral de <code>cos(x)</code>, de 0 a <code>π/2</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Uma primitiva é <code>sen(x)</code>, que vai de 0 a 1. A integral de <code>cos(x)</code> de 0 a <code>π/2</code> é <code>1</code>.</p>
+</div></details>
+<h4 id="exercicios-4-a-exponencial">4. A exponencial</h4>
+<p><strong>Enunciado.</strong> Quanto é a integral de <code>exp(x)</code>, de 0 a 1? Dê também o valor com três casas.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A exponencial é primitiva dela mesma. A integral de <code>exp(x)</code> de 0 a 1 é <code>exp(1) − 1</code>: perto de <strong>1,718</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-o-logaritmo-como-area">5. O logaritmo como área</h4>
+<p><strong>Enunciado.</strong> Quanto é a integral de <code>1/x</code>, de 1 até o número e?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Uma primitiva é <code>ln(x)</code>, que vai de 0 a 1. A integral de <code>1/x</code> de 1 a <code>exp(1)</code> é <code>1</code>.</p>
+</div></details>
+<h3 id="exercicios-movimento-e-acumulo">Movimento e acúmulo</h3>
+<h4 id="exercicios-6-a-pedra-em-tres-segundos">6. A pedra em três segundos</h4>
+<p><strong>Enunciado.</strong> Uma pedra solta tem velocidade 10x, em metros por segundo, com x em segundos. Quanto ela cai em 3 segundos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A integral de <code>10x</code> de 0 a 3 é <code>45</code>. São <strong>45 metros</strong>, sem contar o ar.</p>
+</div></details>
+<h4 id="exercicios-7-a-derivada-da-area">7. A derivada da área</h4>
+<p><strong>Enunciado.</strong> A(x) é a área sob exp(−t²), de t = 0 até t = x. Qual é a derivada de A?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <strong>exp(−x²)</strong>. Não foi preciso achar primitiva.</p>
+</div></details>
+<h4 id="exercicios-8-encheu-e-esvaziou">8. Encheu e esvaziou</h4>
+<p><strong>Enunciado.</strong> Um cano enche uma caixa-d'água a 6 − 2x litros por minuto, de x = 0 a x = 5. Negativo é esvaziar. Quanto a caixa ganhou no fim, e quanta água passou pelo cano?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> A integral de <code>6 − 2x</code> de 0 a 5 é <code>5</code>. A caixa ganhou <strong>5 litros</strong>. Mas a vazão troca de sinal em 3: entraram 9 e saíram 4. Pelo cano, passaram <strong>13 litros</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-contador-que-voltou-ao-zero">1. O contador que voltou ao zero</h3>
+<p>O Prometheus, um programa que vigia servidores, tem a função <code>increase</code>: quanto um contador cresceu num período. Parece ser só a leitura final menos a inicial. Mas, quando o servidor reinicia, o contador volta ao zero, e a subtração pura daria negativo.</p>
+<p>O manual diz que a função se ajusta sozinha a essas quebras. Diz também que ela só deve ser usada com contadores, e que o resultado pode sair quebrado, porque ela estica a conta até cobrir o período inteiro.</p>
+<p>Um exemplo nosso: o contador foi de 980 a 1.000, reiniciou e chegou a 30. A subtração direta dá −950. Por pedaços, são 20 antes e 30 depois: 50.</p>
+<p><strong>Fonte:</strong> manual do Prometheus, <a href="https://prometheus.io/docs/prometheus/latest/querying/functions/" target="_blank" rel="noopener noreferrer">funções de consulta<span class="sr-only"> (abre em nova aba)</span></a>, em inglês.</p>
+<h3 id="usos-praticos-2-o-total-de-qualquer-periodo-sem-somar">2. O total de qualquer período, sem somar</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja guarda, em cada dia, o total vendido <strong>até</strong> ali: 120, 200, 350, 410 e 560. Quanto se vendeu do dia 3 ao dia 5?</p>
+<p>Basta o acumulado do fim menos o de antes do começo: 560 menos 200, ou seja, 360. Para um ano inteiro, também são duas leituras e uma subtração. O erro comum é subtrair o próprio dia 3: a venda dele some da conta.</p>
+<h3 id="usos-praticos-3-o-hidrometro-trocado-no-meio-do-mes">3. O hidrômetro trocado no meio do mês</h3>
+<p><strong>Exemplo nosso.</strong> A leitura anterior era 4.812. No dia 20, com o marcador em 4.820, a companhia trocou o aparelho. No fim do mês, o novo marcava 5.</p>
+<p>O sistema fez 5 menos 4.812 e travou. O atalho só vale onde não há quebra. São dois trechos: 8 no aparelho antigo e 5 no novo. O consumo foi de 13 metros cúbicos.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo II do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-2/somar-fatias"><span>Anterior:</span> Somar fatias</a>
+          <a class="passar__depois" href="/disciplinas/calculo-2/desfazer-as-regras"><span>Próximo:</span> Desfazer as regras</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

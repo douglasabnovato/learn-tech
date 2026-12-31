@@ -5,7 +5,7 @@ const laboratorioData = {
   "titulo": "Laboratório",
   "resumo": "Demonstrações para mexer: escolha uma cena, avance passo a passo e tente adivinhar o que vem depois.",
   "caminho": "/laboratorio",
-  "total": 463
+  "total": 473
 };
 
 export default laboratorioData;

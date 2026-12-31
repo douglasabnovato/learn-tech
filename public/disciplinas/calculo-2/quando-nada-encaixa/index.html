@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quando nada encaixa | Cálculo II | learnTECH</title>
+    <meta name="description" content="Escrever a mesma função de outro jeito: potências de seno, raiz que vira ângulo, frações parciais e o que não tem fórmula." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/quando-nada-encaixa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quando nada encaixa | Cálculo II | learnTECH" />
+    <meta property="og:description" content="Escrever a mesma função de outro jeito: potências de seno, raiz que vira ângulo, frações parciais e o que não tem fórmula." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/quando-nada-encaixa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-2">Cálculo II</a></li>
+            <li><span aria-current="page">Quando nada encaixa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo II: capítulo 4 de 10</p>
+        <h1>Quando nada encaixa</h1>
+        <p class="faixa__resumo">Escrever a mesma função de outro jeito: potências de seno, raiz que vira ângulo, frações parciais e o que não tem fórmula.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quando-nada-encaixa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-reescrever-antes-de-integrar">A ideia central: reescrever antes de integrar</a></li>
+                  <li class="guia-sumario__n3"><a href="#1-seno-e-cosseno-em-potencia">1. Seno e cosseno em potência</a></li>
+                  <li class="guia-sumario__n3"><a href="#2-raiz-de-soma-ou-diferenca-de-quadrados">2. Raiz de soma ou diferença de quadrados</a></li>
+                  <li class="guia-sumario__n3"><a href="#3-divisao-de-polinomios">3. Divisão de polinômios</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-nao-existe-formula">Quando não existe fórmula</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-na-duvida">Passo a passo: na dúvida</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-seno-e-cosseno">Seno e cosseno</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-quadrado-de-um-cosseno">1. O quadrado de um cosseno</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-cubo-de-um-cosseno">2. O cubo de um cosseno</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fracoes">Frações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-dois-fatores-simples">3. Dois fatores simples</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-de-baixo-nao-se-quebra">4. O de baixo não se quebra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-grau-de-cima-maior">5. Grau de cima maior</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-mais-uma-fracao">6. Mais uma fração</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-media-e-a-escolha">A média e a escolha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-media-de-uma-volta">7. A média de uma volta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-que-tecnica">8. Que técnica?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-funcao-que-nasceu-de-uma-integral-sem-formula">1. A função que nasceu de uma integral sem fórmula</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-tomada-de-127-volts-passa-de-127">2. A tomada de 127 volts passa de 127</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-laco-que-virou-uma-subtracao">3. O laço que virou uma subtração</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A conta da área do círculo começa com uma raiz que não obedece a ninguém: não há a derivada de dentro, e não há produto. O truque é trocar x por um <strong>seno</strong>. A raiz some, e aparece o π.</p>
+<p><strong>Antes de começar:</strong> substituição e partes, do <a href="/disciplinas/calculo-2/desfazer-as-regras">capítulo 3</a>.</p>
+<h3 id="a-ideia-central-reescrever-antes-de-integrar">A ideia central: reescrever antes de integrar</h3>
+<p>Quando nenhuma regra serve, a saída é escrever a <strong>mesma</strong> função de outro jeito. São três reescritas famosas.</p>
+<h3 id="1-seno-e-cosseno-em-potencia">1. Seno e cosseno em potência</h3>
+<p>O quadrado do seno não tem primitiva na tabela. Mas ele é igual a (1 − cos(2x)) ÷ 2, e isso se integra:</p>
+<blockquote><p><code>sen(x)²</code> tem primitiva <code>x/2 − sen(2x)/4</code></p></blockquote>
+<p>Potência <strong>ímpar</strong> é mais fácil: separe um seno, e o resto vira cosseno pela igualdade sen² + cos² = 1.</p>
+<h3 id="2-raiz-de-soma-ou-diferenca-de-quadrados">2. Raiz de soma ou diferença de quadrados</h3>
+<p>Pitágoras desenha a troca:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: 2. Raiz de soma ou diferença de quadrados: Aparece, Troque x por" tabindex="0"><table>
+<thead><tr><th scope="col">Aparece</th><th scope="col">Troque x por</th></tr></thead>
+<tbody>
+<tr><td>raiz(a² − x²)</td><td>a·seno</td></tr>
+<tr><td>raiz(a² + x²)</td><td>a·tangente</td></tr>
+<tr><td>raiz(x² − a²)</td><td>a·secante, que é a ÷ cosseno</td></tr>
+</tbody></table></div>
+<p><strong>Exemplo completo.</strong> Meio círculo de raio 2: <code>raiz(4 − x²)</code>, de −2 a 2. Com x = 2·sen(t), a raiz vira 2·cos(t), e dx, 2·cos(t) dt. As pontas passam a −π/2 e π/2. Sobra 4·cos², que o item 1 resolve: <strong>2π</strong>, a metade de um círculo de raio 2. Bate com π·2²/2.</p>
+<h3 id="3-divisao-de-polinomios">3. Divisão de polinômios</h3>
+<p>Somar duas frações é fácil. <strong>Frações parciais</strong> desfazem a soma.</p>
+<p><strong>Exemplo completo.</strong> <code>(5x + 1)/((x + 1) · (x + 2))</code> é A/(x + 1) + B/(x + 2). Multiplique tudo por baixo:</p>
+<blockquote><p>5x + 1 = A(x + 2) + B(x + 1)</p></blockquote>
+<p>Vale para <strong>todo</strong> x. Escolha os espertos. Em x = −1: −4 = A. Em x = −2: −9 = −B, e B = 9. Cada pedaço dá um logaritmo. Aqui, com x &gt; 0; no geral, use o módulo dentro do ln:</p>
+<blockquote><p><code>(5x + 1)/((x + 1) · (x + 2))</code> tem primitiva <code>9ln(x + 2) − 4ln(x + 1)</code></p></blockquote>
+<p>Se o grau de cima não é menor que o de baixo, <strong>divida primeiro</strong>. Se o de baixo tem fator repetido ou que não se quebra, há mais parcelas.</p>
+<p>A <a href="/laboratorio/quando-nada-encaixa">demonstração</a> mostra por que a média do seno ao quadrado é a metade, troca x por um ângulo, desfaz uma soma de frações e cerca por número uma área sem fórmula.</p>
+<h3 id="quando-nao-existe-formula">Quando não existe fórmula</h3>
+<p><code>exp(−x²)</code>, <code>sen(x)/x</code> e muitas outras não têm primitiva escrita com as funções comuns. Está provado: não é falta de esforço. A área existe, e se calcula somando fatias. De 0 a 1, a de <code>exp(−x²)</code> é 0,7468.</p>
+<h3 id="passo-a-passo-na-duvida">Passo a passo: na dúvida</h3>
+<ol>
+<li>Simplifique. Às vezes some tudo.</li>
+<li>Tente o <a href="/disciplinas/calculo-2/desfazer-as-regras">capítulo 3</a>.</li>
+<li>Potência de seno ou cosseno? Item 1.</li>
+<li>Raiz com quadrados? Item 2.</li>
+<li>Polinômio sobre polinômio? Item 3.</li>
+<li>Nada? Some fatias, e diga com que erro.</li>
+<li>Confira por número, num trecho qualquer.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Some 2/(x + 1) e 3/(x − 1) numa fração só. Agora desfaça.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Onde aparece <code>ln</code>, suponha x positivo. Os ângulos são sempre em radianos. Confira cada primitiva derivando.</p>
+<h3 id="exercicios-seno-e-cosseno">Seno e cosseno</h3>
+<h4 id="exercicios-1-o-quadrado-de-um-cosseno">1. O quadrado de um cosseno</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>cos(3x)²</code>, trocando o quadrado pelo cosseno do dobro.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O dobro de 3x é 6x, e o quadrado é (1 + cos(6x)) ÷ 2. Então <code>cos(3x)²</code> tem primitiva <code>x/2 + sen(6x)/12</code>.</p>
+</div></details>
+<h4 id="exercicios-2-o-cubo-de-um-cosseno">2. O cubo de um cosseno</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>cos(5x)³</code>. A potência é ímpar: separe um cosseno.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O cubo é (1 − sen²)·cos. Com u = sen(5x), falta um 5: <code>cos(5x)³</code> tem primitiva <code>sen(5x)/5 − sen(5x)³/15</code>.</p>
+</div></details>
+<h3 id="exercicios-fracoes">Frações</h3>
+<h4 id="exercicios-3-dois-fatores-simples">3. Dois fatores simples</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>1/(x² + x)</code>, separando em duas frações.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A fração é 1/x − 1/(x + 1). Logo, <code>1/(x² + x)</code> tem primitiva <code>ln(x) − ln(x + 1)</code>.</p>
+</div></details>
+<h4 id="exercicios-4-o-de-baixo-nao-se-quebra">4. O de baixo não se quebra</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>1/(x² + 4)</code>. O de baixo não se quebra em fatores reais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> É um arco-tangente: <code>1/(x² + 4)</code> tem primitiva <code>arctg(x/2)/2</code>.</p>
+</div></details>
+<h4 id="exercicios-5-grau-de-cima-maior">5. Grau de cima maior</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>x²/(x + 1)</code>. O grau de cima é maior que o de baixo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Divida: x − 1 + 1/(x + 1). <code>x²/(x + 1)</code> tem primitiva <code>x²/2 − x + ln(x + 1)</code>.</p>
+</div></details>
+<h4 id="exercicios-6-mais-uma-fracao">6. Mais uma fração</h4>
+<p><strong>Enunciado.</strong> Ache uma primitiva de <code>(x + 3)/(x² + 3x + 2)</code>, com frações parciais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Embaixo, (x + 1)(x + 2). Em −1: A = 2. Em −2: B = −1. <code>(x + 3)/(x² + 3x + 2)</code> tem primitiva <code>2ln(x + 1) − ln(x + 2)</code>.</p>
+</div></details>
+<h3 id="exercicios-a-media-e-a-escolha">A média e a escolha</h3>
+<h4 id="exercicios-7-a-media-de-uma-volta">7. A média de uma volta</h4>
+<p><strong>Enunciado.</strong> Qual é a média de <code>sen(x)²</code> numa volta inteira, de 0 a <code>2π</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A integral de <code>sen(x)²</code> de 0 a <code>2π</code> é <code>π</code>. Dividida por 2π: <strong>1/2</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-que-tecnica">8. Que técnica?</h4>
+<p><strong>Enunciado.</strong> Que técnica serve para cada uma: <code>x · sen(x)</code>, <code>x · sen(x²)</code> e <code>sen(x²)</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Na primeira, <strong>por partes</strong>. Na segunda, <strong>substituição</strong>, com u = x². Na terceira, <strong>nenhuma</strong>: só por número.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-a-funcao-que-nasceu-de-uma-integral-sem-formula">1. A função que nasceu de uma integral sem fórmula</h3>
+<p>A integral de <code>exp(−x²)</code> não se escreve com as funções comuns. A saída foi dar nome a ela: <code>math.erf</code>, no Python, é essa área multiplicada por um número fixo. O manual a indica para contas de estatística, como a da curva normal.</p>
+<p>Há também <code>math.erfc</code>, que é 1 menos <code>math.erf</code>. Parece à toa. O manual explica: para um x grande, <code>math.erf</code> fica tão perto de 1 que a subtração perde as casas que importam.</p>
+<p><strong>Fonte:</strong> manual do Python, <a href="https://docs.python.org/3/library/math.html#math.erf" target="_blank" rel="noopener noreferrer">math.erf<span class="sr-only"> (abre em nova aba)</span></a>, em inglês.</p>
+<h3 id="usos-praticos-2-a-tomada-de-127-volts-passa-de-127">2. A tomada de 127 volts passa de 127</h3>
+<p><strong>Exemplo nosso.</strong> Uma pessoa comprou uma peça que aguenta até 150 volts, para uma tomada de 127. A peça queimou.</p>
+<p>A tensão da tomada sobe e desce como um seno. O 127 é o valor eficaz: vem da média do <strong>quadrado</strong>, que é a metade do quadrado do pico. Logo, o pico é 127 vezes a raiz de 2, perto de 180 volts. A peça via 180 muitas vezes por segundo.</p>
+<h3 id="usos-praticos-3-o-laco-que-virou-uma-subtracao">3. O laço que virou uma subtração</h3>
+<p><strong>Exemplo nosso.</strong> Um programa somava 1/(n² + n), com n de 1 a 1 milhão. A página demorava a abrir.</p>
+<p>Pelas frações parciais, cada parcela é 1/n menos 1/(n + 1). Ao somar, o fim de uma cancela o começo da outra, e sobra 1 menos 1/1.000.001. Um milhão de contas viraram uma. Antes de comprar uma máquina mais rápida, tente reescrever.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo II do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-2/desfazer-as-regras"><span>Anterior:</span> Desfazer as regras</a>
+          <a class="passar__depois" href="/disciplinas/calculo-2/ate-o-infinito"><span>Próximo:</span> Até o infinito</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

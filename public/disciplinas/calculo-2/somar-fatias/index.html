@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Somar fatias | Cálculo II | learnTECH</title>
+    <meta name="description" content="Do marcador de velocidade à distância: a integral é o total de fatias finas, com área, sinal e média." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/somar-fatias" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Somar fatias | Cálculo II | learnTECH" />
+    <meta property="og:description" content="Do marcador de velocidade à distância: a integral é o total de fatias finas, com área, sinal e média." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/somar-fatias" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-2">Cálculo II</a></li>
+            <li><span aria-current="page">Somar fatias</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo II: capítulo 1 de 10</p>
+        <h1>Somar fatias</h1>
+        <p class="faixa__resumo">Do marcador de velocidade à distância: a integral é o total de fatias finas, com área, sinal e média.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/somar-fatias">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-total-e-a-soma-de-fatias-finas">A ideia central: o total é a soma de fatias finas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-area-sob-x-x-de-0-a-1">Exemplo completo: a área sob x² + x, de 0 a 1</a></li>
+                  <li class="guia-sumario__n3"><a href="#area-com-sinal">Área com sinal</a></li>
+                  <li class="guia-sumario__n3"><a href="#quatro-propriedades-que-bastam">Quatro propriedades que bastam</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-montar-uma-integral">Passo a passo: montar uma integral</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-figuras-conhecidas">Figuras conhecidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-uma-altura-constante">1. Uma altura constante</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-triangulo">2. Um triângulo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-somar-pedacos">Somar pedaços</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quatro-fatias-de-x">3. Quatro fatias de x³</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-duas-velocidades">4. Duas velocidades</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-unidade-da-torneira">5. A unidade da torneira</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-estimar-tirar-a-media-e-desconfiar">Estimar, tirar a média e desconfiar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-entre-que-valores">6. Entre que valores?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-altura-media">7. A altura média</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-deu-zero">8. Deu zero</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-as-leituras-vem-em-fatias">1. As leituras vêm em fatias</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-pico-assusta-e-a-base-custa">2. O pico assusta, e a base custa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-sensor-que-ficou-mudo">3. O sensor que ficou mudo</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O marcador de distância quebrou, e o de velocidade funciona. Quanto você andou? Anote a velocidade a cada dez minutos, suponha que ela não mudou nesse tempo e some os pedaços. Fica quase certo. Anote a cada minuto, e fica melhor. A integral é o fim dessa história.</p>
+<p><strong>Antes de começar:</strong> limite e derivada, em <a href="/disciplinas/calculo-1">Cálculo I</a>.</p>
+<h3 id="a-ideia-central-o-total-e-a-soma-de-fatias-finas">A ideia central: o total é a soma de fatias finas</h3>
+<p>Corte o trecho em fatias. Em cada uma, trate o que varia como se fosse constante. Some. Afine as fatias. O valor para onde a soma vai é a <strong>integral definida</strong>.</p>
+<p>Nas contas desta disciplina, <code>raiz(x)</code> é a raiz quadrada, <code>ln(x)</code> é o logaritmo natural, <code>exp(x)</code> é o número e elevado a x, e os ângulos são em radianos.</p>
+<p>No desenho, cada fatia é um retângulo, e a integral é a <strong>área</strong> sob a curva. Na vida, é o total: velocidade vezes tempo dá distância; vazão vezes tempo, volume.</p>
+<h3 id="exemplo-completo-a-area-sob-x-x-de-0-a-1">Exemplo completo: a área sob x² + x, de 0 a 1</h3>
+<p>Com a altura tirada da esquerda de cada fatia, falta um pouco. Com a da direita, sobra:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a área sob x² + x, de 0 a 1: Fatias, Pela esquerda, Pela direita" tabindex="0"><table>
+<thead><tr><th scope="col">Fatias</th><th scope="col">Pela esquerda</th><th scope="col">Pela direita</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>0,7350</td><td>0,9350</td></tr>
+<tr><td>100</td><td>0,8234</td><td>0,8434</td></tr>
+<tr><td>1.000</td><td>0,8323</td><td>0,8343</td></tr>
+</tbody></table></div>
+<p>Como x² + x só cresce nesse trecho, o valor certo está sempre entre os dois, e eles se apertam. A integral de <code>x² + x</code> de 0 a 1 é <code>5/6</code>, perto de 0,8333.</p>
+<p>A diferença entre as colunas é exatamente a última fatia menos a primeira. Para ter um erro dez vezes menor, este jeito pede dez vezes mais fatias. Há jeitos melhores, e são assunto de Cálculo Numérico. O programa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function area(f, a, b, n) {
+  const largura = (b - a) / n;
+  let esquerda = 0, direita = 0;
+  for (let i = 0; i &lt; n; i++) {
+    esquerda += f(a + i * largura) * largura;
+    direita += f(a + (i + 1) * largura) * largura;
+  }
+  return [esquerda, direita];
+}
+const [menos, mais] = area((x) =&gt; x * x + x, 0, 1, 1000);
+console.log(menos.toFixed(4), mais.toFixed(4)); // 0.8323 0.8343</code></pre></div>
+<h3 id="area-com-sinal">Área com sinal</h3>
+<p>Abaixo do eixo, a área conta <strong>negativa</strong>. Faz sentido: velocidade negativa é voltar. A integral de <code>sen(x)</code> de 0 a <code>2π</code> é <code>0</code>: o que subiu, desceu.</p>
+<p>Quer o <strong>chão percorrido</strong>, e não o deslocamento? Integre o módulo, por pedaços.</p>
+<h3 id="quatro-propriedades-que-bastam">Quatro propriedades que bastam</h3>
+<ul>
+<li>a integral da soma é a soma das integrais;</li>
+<li>um número multiplicando sai para fora;</li>
+<li>de a até b, mais de b até c, é de a até c;</li>
+<li>quem é maior o tempo todo tem integral maior.</li>
+</ul>
+<p>A <strong>média</strong> de uma função no trecho é a integral dividida pelo tamanho dele.</p>
+<p>A <a href="/laboratorio/somar-fatias">demonstração</a> corta a área em fatias cada vez mais finas, soma o que sobe e o que desce, junta dois trechos de uma viagem e acha a média de uma curva.</p>
+<h3 id="passo-a-passo-montar-uma-integral">Passo a passo: montar uma integral</h3>
+<ol>
+<li>O que se quer somar? Qual é a unidade?</li>
+<li>Corte em fatias. O que é quase constante em uma delas?</li>
+<li>Escreva o valor de <strong>uma</strong> fatia: altura × largura.</li>
+<li>De onde até onde?</li>
+<li>Confira a unidade: a da altura vezes a da largura.</li>
+<li>Estime por cima e por baixo antes de calcular.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Num trajeto, anote a velocidade a cada 5 minutos. Some as fatias e compare com o mapa.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Confira a unidade de cada resposta: ela é a da altura vezes a da largura.</p>
+<h3 id="exercicios-figuras-conhecidas">Figuras conhecidas</h3>
+<h4 id="exercicios-1-uma-altura-constante">1. Uma altura constante</h4>
+<p><strong>Enunciado.</strong> Uma função vale sempre 3. Quanto é a integral dela, de 2 a 7? Responda sem fazer conta de limite.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A figura é um retângulo de 5 por 3. A área é <strong>15</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-um-triangulo">2. Um triângulo</h4>
+<p><strong>Enunciado.</strong> Quanto é a integral de <code>x</code>, de 0 a 4? Olhe a figura antes de calcular.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A figura é um triângulo de base 4 e altura 4: a integral de <code>x</code> de 0 a 4 é <code>8</code>.</p>
+</div></details>
+<h3 id="exercicios-somar-pedacos">Somar pedaços</h3>
+<h4 id="exercicios-3-quatro-fatias-de-x">3. Quatro fatias de x³</h4>
+<p><strong>Enunciado.</strong> Aproxime a integral de <code>x³</code>, de 0 a 2, com 4 fatias e a altura tirada da direita.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Cada fatia tem largura 0,5: (0,125 + 1 + 3,375 + 8) × 0,5 = <strong>6,25</strong>. O certo é 4. Poucas fatias, muito erro.</p>
+</div></details>
+<h4 id="exercicios-4-duas-velocidades">4. Duas velocidades</h4>
+<p><strong>Enunciado.</strong> Um carro anda 10 minutos a 60 km/h e 20 minutos a 90 km/h. Quanto ele andou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> São 10 km no primeiro trecho e 30 km no segundo: <strong>40 km</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-a-unidade-da-torneira">5. A unidade da torneira</h4>
+<p><strong>Enunciado.</strong> Uma torneira dá f(t) litros por minuto, e t está em minutos. Qual é a unidade da integral de f?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Litros por minuto, vezes minutos: a unidade é <strong>litros</strong>.</p>
+</div></details>
+<h3 id="exercicios-estimar-tirar-a-media-e-desconfiar">Estimar, tirar a média e desconfiar</h3>
+<h4 id="exercicios-6-entre-que-valores">6. Entre que valores?</h4>
+<p><strong>Enunciado.</strong> Sem calcular: a integral de <code>1/(1 + x⁴)</code>, de 0 a 1, fica entre que valores?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A função cai de 1 a 0,5. Logo, entre <strong>0,5 e 1</strong>. O valor é 0,867.</p>
+</div></details>
+<h4 id="exercicios-7-a-altura-media">7. A altura média</h4>
+<p><strong>Enunciado.</strong> Qual é o valor médio de <code>x²</code> no trecho de 0 a 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A integral de <code>x²</code> de 0 a 3 é <code>9</code>. Dividida por 3: <strong>3</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-deu-zero">8. Deu zero</h4>
+<p><strong>Enunciado.</strong> A integral de uma função num trecho deu zero. A função é zero nesse trecho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não por força: os pedaços podem se cancelar.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-as-leituras-vem-em-fatias">1. As leituras vêm em fatias</h3>
+<p>O NumPy, biblioteca de contas do Python, tem a função <code>trapezoid</code>. Ela recebe leituras e devolve a integral aproximada, com fatias em forma de trapézio: em vez de escolher a altura da esquerda ou da direita, usa a média das duas. Com as leituras 1, 2 e 3, devolve 4.</p>
+<p>O cuidado está na largura. Se você não disser nada, ela supõe que as leituras estão separadas por <strong>1</strong>. Se o sensor mede a cada 10 segundos e ninguém avisou a função, o total sai dez vezes menor, sem erro na tela.</p>
+<p><strong>Fonte:</strong> manual do NumPy, <a href="https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html" target="_blank" rel="noopener noreferrer">numpy.trapezoid<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O caso do sensor é nosso.</p>
+<h3 id="usos-praticos-2-o-pico-assusta-e-a-base-custa">2. O pico assusta, e a base custa</h3>
+<p><strong>Exemplo nosso.</strong> Um site usa 5 máquinas o dia todo. Das 20h às 22h, liga mais 40. O gráfico tem uma torre, e a reunião só falou dela.</p>
+<p>A conta vem pela área. A base são 5 máquinas por 24 horas: 120 máquinas-hora. A torre são 40 por 2 horas: 80. A parte baixa e comprida custa mais. Desligar uma máquina da base economiza 24 por dia.</p>
+<h3 id="usos-praticos-3-o-sensor-que-ficou-mudo">3. O sensor que ficou mudo</h3>
+<p><strong>Exemplo nosso.</strong> Um medidor de vazão marcava 12 litros por minuto, ficou 20 minutos sem responder e voltou marcando 18. Quanto passou nesse tempo?</p>
+<p>Contar zero é o pior palpite. Repetir a última leitura dá 240 litros. Usar a média das duas, 15, dá 300. Nenhum é medida: é uma fatia inventada. O relatório tem de dizer qual regra foi usada e quantos minutos faltaram.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo II do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/calculo-2/o-atalho"><span>Próximo:</span> O atalho</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

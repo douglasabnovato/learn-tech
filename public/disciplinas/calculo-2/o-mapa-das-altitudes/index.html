@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O mapa das altitudes | Cálculo II | learnTECH</title>
+    <meta name="description" content="Funções de duas entradas: curvas de nível, superfícies reconhecidas por cortes, três endereços e limites por caminhos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/o-mapa-das-altitudes" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O mapa das altitudes | Cálculo II | learnTECH" />
+    <meta property="og:description" content="Funções de duas entradas: curvas de nível, superfícies reconhecidas por cortes, três endereços e limites por caminhos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-2/o-mapa-das-altitudes" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-2">Cálculo II</a></li>
+            <li><span aria-current="page">O mapa das altitudes</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo II: capítulo 7 de 10</p>
+        <h1>O mapa das altitudes</h1>
+        <p class="faixa__resumo">Funções de duas entradas: curvas de nível, superfícies reconhecidas por cortes, três endereços e limites por caminhos.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-mapa-das-altitudes">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-uma-superficie-vista-por-cortes">A ideia central: uma superfície, vista por cortes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-reconhecer-pelos-cortes">Exemplo completo: reconhecer pelos cortes</a></li>
+                  <li class="guia-sumario__n3"><a href="#tres-enderecos-para-o-mesmo-ponto">Três endereços para o mesmo ponto</a></li>
+                  <li class="guia-sumario__n3"><a href="#limite-agora-ha-infinitos-caminhos">Limite: agora há infinitos caminhos</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-entender-uma-superficie">Passo a passo: entender uma superfície</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-onde-existe-e-os-niveis">Onde existe, e os níveis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-onde-a-conta-existe">1. Onde a conta existe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-os-niveis-de-um-plano">2. Os níveis de um plano</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-nivel-dezesseis">3. O nível dezesseis</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-caminhos">Caminhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-pelo-caminho-y-2x">4. Pelo caminho y = 2x</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-reconhecer-superficies">Reconhecer superfícies</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-letra-que-falta">5. A letra que falta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-nivel-zero-da-sela">6. O nível zero da sela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-linhas-juntas">7. Linhas juntas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-e-grafico-de-funcao">8. É gráfico de função?</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-as-linhas-do-mapa-de-verdade">1. As linhas do mapa de verdade</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-os-dois-ajustes-que-eram-bons-separados">2. Os dois ajustes que eram bons separados</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-mapa-de-calor-que-so-tinha-cor">3. O mapa de calor que só tinha cor</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O mapa da trilha é plano, e a montanha não. Mesmo assim, você olha e sabe onde vai cansar: onde as linhas se apertam. Aquelas linhas são o jeito de pôr no papel uma função de <strong>duas</strong> entradas.</p>
+<p><strong>Antes de começar:</strong> limite, em <a href="/disciplinas/calculo-1/perto-nao-e-igual">Cálculo I</a>.</p>
+<h3 id="a-ideia-central-uma-superficie-vista-por-cortes">A ideia central: uma superfície, vista por cortes</h3>
+<p>Uma função de duas variáveis, z = f(x, y), dá uma altura para cada ponto do chão. O desenho é uma superfície. Como é difícil desenhá-la, <strong>corte-a</strong>:</p>
+<ul>
+<li>cortes <strong>deitados</strong>, a uma altura fixa, dão as <strong>curvas de nível</strong>: as linhas do mapa;</li>
+<li>cortes <strong>em pé</strong>, com x ou y fixo, dão uma curva comum.</li>
+</ul>
+<p>Linhas de nível juntas: subida forte. Afastadas: quase plano. Duas alturas diferentes nunca se cruzam.</p>
+<h3 id="exemplo-completo-reconhecer-pelos-cortes">Exemplo completo: reconhecer pelos cortes</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: reconhecer pelos cortes: Equação, Corte deitado, Corte em pé, É" tabindex="0"><table>
+<thead><tr><th scope="col">Equação</th><th scope="col">Corte deitado</th><th scope="col">Corte em pé</th><th scope="col">É</th></tr></thead>
+<tbody>
+<tr><td>x² + y² + z² = 9</td><td>círculo</td><td>círculo</td><td>esfera, de raio 3</td></tr>
+<tr><td>z = x² + y²</td><td>círculo</td><td>parábola</td><td>tigela (paraboloide)</td></tr>
+<tr><td>z² = x² + y²</td><td>círculo</td><td>duas retas, no centro; hipérbole, fora dele</td><td>dois cones</td></tr>
+<tr><td>z = x² − y²</td><td>hipérbole</td><td>parábola, para cima ou para baixo</td><td>sela</td></tr>
+<tr><td>x² + 4y² + 9z² = 36</td><td>elipse</td><td>elipse</td><td>elipsoide</td></tr>
+<tr><td>x² + y² − z² = 1</td><td>círculo, que nunca some</td><td>em geral, hipérbole; em x = 1, duas retas</td><td>hiperboloide de uma folha: uma torre de cintura fina</td></tr>
+<tr><td>z² − x² − y² = 1</td><td>círculo, só para z além de 1 ou −1</td><td>hipérbole</td><td>hiperboloide de duas folhas: duas tigelas de costas</td></tr>
+<tr><td>x² + y² = 1</td><td>círculo, sempre igual</td><td>duas retas</td><td>cilindro</td></tr>
+</tbody></table></div>
+<p>Na tigela, no nível z, o círculo tem raio igual à raiz de z. Nos níveis 1, 4, 9 e 16, os raios são 1, 2, 3 e 4: os círculos ficam igualmente afastados se as alturas forem crescendo mais e mais. Ou seja, ela fica mais íngreme para fora.</p>
+<p><strong>Falta uma letra?</strong> No espaço, x² + y² = 1 não é um círculo: z pode ser qualquer um. É um tubo. A letra que falta diz para onde a figura se estica.</p>
+<h3 id="tres-enderecos-para-o-mesmo-ponto">Três endereços para o mesmo ponto</h3>
+<p>No espaço, (x, y, z) nem sempre é o mais cômodo.</p>
+<ul>
+<li><strong>Cilíndricas (r, θ, z):</strong> distância ao eixo z, ângulo no chão e altura. x = r·cos(θ), y = r·sen(θ), z = z.</li>
+<li><strong>Esféricas (ρ, θ, φ):</strong> distância à origem, o mesmo ângulo no chão, e o ângulo φ a partir do eixo z. Então r = ρ·sen(φ), e daí x = ρ·sen(φ)·cos(θ), y = ρ·sen(φ)·sen(θ) e z = ρ·cos(φ).</li>
+</ul>
+<p>O ponto (1, 1, raiz de 2): r = 1,41 e θ = 45°. E ρ = 2, com φ = 45°.</p>
+<p>As contas ficam curtas: o cilindro é <strong>r = 1</strong>, a esfera é <strong>ρ = 3</strong>, a tigela é z = r², e o cone de cima é <strong>φ = 45°</strong>. Livros diferentes trocam os nomes dos ângulos: confira antes de usar uma fórmula.</p>
+<h3 id="limite-agora-ha-infinitos-caminhos">Limite: agora há infinitos caminhos</h3>
+<p>Com uma variável, chega-se ao ponto pela esquerda ou pela direita. Com duas, por qualquer reta, curva ou espiral. O limite só existe se <strong>todos</strong> concordam.</p>
+<p><strong>Mostrar que não existe é fácil:</strong> ache dois que discordam. Em (0, 0), com 5xy ÷ (x² + 4y²):</p>
+<ul>
+<li>pelo eixo x: 0;</li>
+<li>pela diagonal y = x: <strong>1</strong>.</li>
+</ul>
+<p>Não há limite.</p>
+<p><strong>Todas as retas concordarem não basta.</strong> Com x³y ÷ (x⁶ + y²), toda reta dá 0. E pela curva y = x³, dá <strong>1/2</strong>. Também não há limite.</p>
+<p>Para mostrar que <strong>existe</strong>, é preciso prender a função: algo que valha para todos os caminhos de uma vez, como a distância ao ponto.</p>
+<p>A <a href="/laboratorio/o-mapa-das-altitudes">demonstração</a> desenha as curvas de nível de uma tigela, mostra onde a ladeira aperta e chega ao mesmo ponto por caminhos que discordam.</p>
+<h3 id="passo-a-passo-entender-uma-superficie">Passo a passo: entender uma superfície</h3>
+<ol>
+<li>Que pares (x, y) são permitidos? É uma região do chão.</li>
+<li>Corte em z = 0, 1, 2, e desenhe no chão.</li>
+<li>Corte em x = 0 e em y = 0.</li>
+<li>Há letra faltando? Estique.</li>
+<li>Só x² + y² aparece? Ela é girada em torno do eixo z.</li>
+<li>Para limite, tente os eixos, a diagonal e uma curva.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Abra um mapa com relevo da sua cidade. Ache onde as linhas se apertam. Você já subiu ali?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Quando a conta pedir um desenho, comece pelos cortes deitados.</p>
+<h3 id="exercicios-onde-existe-e-os-niveis">Onde existe, e os níveis</h3>
+<h4 id="exercicios-1-onde-a-conta-existe">1. Onde a conta existe</h4>
+<p><strong>Enunciado.</strong> Para que pontos (x, y) existe a conta raiz(x − |y|), com números reais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O de dentro da raiz não pode ser negativo. É preciso x ≥ |y|: sobra uma <strong>cunha</strong> aberta para a direita, com o bico em (0, 0) e com a borda.</p>
+</div></details>
+<h4 id="exercicios-2-os-niveis-de-um-plano">2. Os níveis de um plano</h4>
+<p><strong>Enunciado.</strong> Como são as curvas de nível de z = x + 2y?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Retas</strong> paralelas. A superfície é um plano.</p>
+</div></details>
+<h4 id="exercicios-3-o-nivel-dezesseis">3. O nível dezesseis</h4>
+<p><strong>Enunciado.</strong> Na tigela z = x² + y², como é a curva do nível 16?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> É x² + y² = 16, um círculo de raio <strong>4</strong>.</p>
+</div></details>
+<h3 id="exercicios-caminhos">Caminhos</h3>
+<h4 id="exercicios-4-pelo-caminho-y-2x">4. Pelo caminho y = 2x</h4>
+<p><strong>Enunciado.</strong> Em 5xy ÷ (x² + 4y²), chegue a (0, 0) pelo caminho y = 2x. Que valor aparece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 10x² ÷ 17x² = <strong>10/17</strong>. O valor depende da reta: não há limite.</p>
+</div></details>
+<h3 id="exercicios-reconhecer-superficies">Reconhecer superfícies</h3>
+<h4 id="exercicios-5-a-letra-que-falta">5. A letra que falta</h4>
+<p><strong>Enunciado.</strong> No espaço, com x, y e z, que figura é y = x²?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Uma <strong>calha</strong>: a parábola esticada em z.</p>
+</div></details>
+<h4 id="exercicios-6-o-nivel-zero-da-sela">6. O nível zero da sela</h4>
+<p><strong>Enunciado.</strong> Na sela z = x² − y², como é a curva do nível 0?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> x² = y²: <strong>duas retas</strong>, y = x e y = −x. Ali se cruzam linhas do <strong>mesmo</strong> nível.</p>
+</div></details>
+<h4 id="exercicios-7-linhas-juntas">7. Linhas juntas</h4>
+<p><strong>Enunciado.</strong> Num mapa, as linhas de nível estão muito juntas ao norte. O que esperar do caminho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ladeira forte. Para saber se sobe ou desce, leia os números.</p>
+</div></details>
+<h4 id="exercicios-8-e-grafico-de-funcao">8. É gráfico de função?</h4>
+<p><strong>Enunciado.</strong> A esfera x² + y² + z² = 9 é o gráfico de uma função z = f(x, y)?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não: cada ponto do chão, dentro do círculo de raio 3, tem duas alturas. São duas funções, a de cima e a de baixo.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-as-linhas-do-mapa-de-verdade">1. As linhas do mapa de verdade</h3>
+<p>O serviço geológico dos Estados Unidos explica os seus mapas topográficos assim: as curvas de nível são linhas imaginárias que ligam pontos de mesma altitude. A altitude é contada a partir de uma referência, quase sempre o nível médio do mar.</p>
+<p>É a definição deste capítulo, com o chão no lugar de (x, y). Repare no que o mapa <strong>não</strong> mostra: o que há entre duas linhas. Uma pedra mais baixa que o intervalo não aparece em lugar nenhum.</p>
+<p><strong>Fonte:</strong> Serviço Geológico dos Estados Unidos, <a href="https://www.usgs.gov/faqs/what-a-topographic-map" target="_blank" rel="noopener noreferrer">o que é um mapa topográfico<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O aviso sobre a pedra é nosso.</p>
+<h3 id="usos-praticos-2-os-dois-ajustes-que-eram-bons-separados">2. Os dois ajustes que eram bons separados</h3>
+<p><strong>Exemplo nosso.</strong> Um site respondia em 200 milissegundos. Com mais memória para o cache, 190. Voltando atrás e abrindo mais conexões, 185. A equipe ligou os dois, sem testar, e o site foi a 420: juntos, eles não cabiam na máquina.</p>
+<p>Cada teste andou por um eixo. O problema estava na diagonal. Com dois ajustes, meça também a combinação que você vai usar.</p>
+<h3 id="usos-praticos-3-o-mapa-de-calor-que-so-tinha-cor">3. O mapa de calor que só tinha cor</h3>
+<p><strong>Exemplo nosso.</strong> Um painel mostrava os pedidos por dia da semana e por hora, do verde ao vermelho. Uma pessoa que não distingue as duas cores via um quadro liso, e pediu ajuda para achar o pico.</p>
+<p>O conserto foi escrever o número em cada célula e uma frase em cima: &quot;o pico é terça, às 10h, com 48 pedidos&quot;. A altura é um número. A cor é só um jeito de desenhá-la.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo II do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-2/girar-e-medir"><span>Anterior:</span> Girar e medir</a>
+          <a class="passar__depois" href="/disciplinas/calculo-2/para-que-lado-subir"><span>Próximo:</span> Para que lado subir</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
