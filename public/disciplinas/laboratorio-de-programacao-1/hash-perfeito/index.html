@@ -63,7 +63,7 @@
         <p class="faixa__numero">Laboratório de Programação I: capítulo 5 de 7</p>
         <h1>Hash perfeito</h1>
         <p class="faixa__resumo">Quando as chaves não mudam, escolher uma conta em que duas nunca caem no mesmo lugar.</p>
-        <p class="faixa__meta"><span>10 min de leitura</span> <span>12 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>12 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/hash-perfeito">Abrir a demonstração</a></p>
       </header>
 
@@ -178,8 +178,9 @@
 <tr><td>Começa em</td><td>0</td><td>1</td><td>2</td><td>2</td></tr>
 </tbody></table></div>
 <p>São 6 lugares para 4 chaves, e não 16. Com um primeiro nível bem espalhado, a soma fica abaixo de 4 × n em mais da metade das tentativas. Se passar disso, tente outro primeiro nível.</p>
-<p>A busca faz duas contas e uma comparação, com 4 chaves ou com 4 milhões:</p>
+<p>A busca faz duas contas, com 4 chaves ou com 4 milhões. Antes da segunda, ela confere se o grupo está vazio, porque não se divide por zero:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>int q = posicao(a, x, n);
+if (g[q].quantas == 0) return -1;
 int h = g[q].comeco + posicao(g[q].a, x, g[q].lugares);</code></pre></div>
 <p>O programa <code>niveis.c</code> monta os dois níveis e procura.</p>
 <p>A conta dos n × n lugares e a dos dois níveis estão demonstradas nas notas de aula de Avrim Blum, da Universidade Carnegie Mellon, em inglês: <a href="https://www.cs.cmu.edu/~avrim/451f11/lectures/lect1004.pdf" target="_blank" rel="noopener noreferrer">Universal and Perfect Hashing<span class="sr-only"> (abre em nova aba)</span></a>.</p>
@@ -189,7 +190,7 @@ int h = g[q].comeco + posicao(g[q].a, x, g[q].lugares);</code></pre></div>
 <h3 id="com-palavras">Com palavras</h3>
 <p>O programa <code>palavras.c</code> reconhece 8 palavras da linguagem C. A conta usa a primeira letra, a última e o tamanho:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>((s[0] - 'a') + p * (s[n - 1] - 'a') + n) % LUGARES</code></pre></div>
-<p>Com o peso <code>p</code> igual a 3 e 15 lugares, nenhuma colide. Com 8 a 13 lugares, nenhum peso serve para esta conta.</p>
+<p>Com o peso <code>p</code> igual a 3 e 15 lugares, nenhuma colide. Com 14, já serviriam outros pesos. Com 8 a 13, nenhum serve para esta conta.</p>
 <p>Olhar só duas letras é rápido, mas limita a lista. &quot;for&quot; e &quot;fur&quot; têm a mesma primeira letra, a mesma última e o mesmo tamanho: nenhum peso separa as duas.</p>
 <h3 id="quando-usar">Quando usar</h3>
 <div class="guia-tabela" role="region" aria-label="Tabela: Quando usar: Situação, O que usar" tabindex="0"><table>

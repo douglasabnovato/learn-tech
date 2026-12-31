@@ -63,7 +63,7 @@
         <p class="faixa__numero">Estrutura de Dados I: capítulo 2 de 11</p>
         <h1>Recursividade</h1>
         <p class="faixa__resumo">Resolver um problema com uma versão menor dele: caso base, pilha de chamadas e quando evitar.</p>
-        <p class="faixa__meta"><span>15 min de leitura</span> <span>11 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>16 min de leitura</span> <span>11 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/recursividade">Abrir a demonstração</a></p>
       </header>
 
@@ -380,7 +380,7 @@ int b(int n) { return n == 0 ? 0 : 1 + b(n / 2); }</code></pre></div>
 <p><strong>E o que elas devolvem?</strong> O número de passos: 4 e 4 com n = 10.</p>
 </div></details>
 <h4 id="exercicios-9-do-laco-para-a-recursao">9. Do laço para a recursão</h4>
-<p><strong>Enunciado.</strong> Escreva sem laço uma função equivalente a esta:</p>
+<p><strong>Enunciado.</strong> Escreva sem laço uma função equivalente a esta, para n a partir de 0:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>int g(int n) {
     int v = 5;
     for (int i = 0; i &lt; n; i++) v = 2 * v - 3;
@@ -428,7 +428,7 @@ int r(int n) { return n == 1 ? 0 : 1 + r(n % 2 == 0 ? n / 2 : n - 1); }</code></
         resposta = caminhos(l - 1, c, feito) + caminhos(l, c - 1, feito);
     return resposta;
 }</code></pre></div>
-<p>A tabela <code>feito</code> começa com l + 1 linhas e c + 1 colunas, tudo em zero.</p>
+<p>A tabela <code>feito</code> começa com l + 1 linhas e c + 1 colunas, tudo em zero. As duas medidas são 1 ou mais.</p>
 <p><strong>Agora são quantas?</strong> Há 81 pares com as duas medidas maiores que 1. Cada um faz a soma uma vez e chama a função duas vezes. Com a primeira chamada, são 2 · 81 + 1 = <strong>163</strong>.</p>
 <p><strong>Por que 0 serve de aviso?</strong> Nenhuma resposta de verdade é 0. Se fosse possível, seria preciso outro sinal, como −1.</p>
 <p><strong>Resposta:</strong> 97.239 chamadas sem a tabela e 163 com ela.</p>
