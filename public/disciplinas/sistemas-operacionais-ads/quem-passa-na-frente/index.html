@@ -141,6 +141,7 @@ function simular(escolher) {
   let atual = null, linha = '';
   for (let t = 0; fila.some((p) =&gt; p.falta); t++) {
     const prontos = fila.filter((p) =&gt; p.chega &lt;= t &amp;&amp; p.falta);
+    if (!prontos.length) { linha += '.'; continue; }   // ninguém para atender
     atual = escolher(prontos, atual);
     atual.falta--; linha += atual.nome[0];
     if (!atual.falta) { atual.fim = t + 1; }
@@ -154,7 +155,7 @@ console.log(simular(chegada));
 console.log(simular(faltaMenos));</code></pre></div>
 <pre class="guia-tela" tabindex="0"><samp>rrrrrrrrffb  tempos 8, 9, 8  média 8.33
 rffbrrrrrrr  tempos 11, 2, 1  média 4.67</samp></pre>
-<p>Cada letra é um minuto: r é o relatório, f é a ficha, b é o boleto. A média caiu quase à metade. Quem pagou foi o relatório: de 8 para 11.</p>
+<p>Cada letra é um minuto: r é o relatório, f é a ficha, b é o boleto. Um ponto seria um minuto sem ninguém para atender; aqui não houve. A média caiu quase à metade. Quem pagou foi o relatório: de 8 para 11.</p>
 <h3 id="a-fome-e-como-mata-la">A fome, e como matá-la</h3>
 <p>Se pedidos curtos chegarem sem parar, o relatório nunca termina. A saída é a <strong>prioridade que envelhece</strong>: a cada volta esperando, sobe um pouco.</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>function espera(envelhece) {

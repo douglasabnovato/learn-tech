@@ -70,6 +70,20 @@ const disciplinasData = {
       "exercicios": 90
     },
     {
+      "nome": "Linguagens Formais e Autômatos",
+      "resumo": "Do campo de preço que lê uma letra por vez até o programa que não pode existir: máquinas, gramáticas, uma calculadora e as tabelas que leem linguagens.",
+      "caminho": "/disciplinas/linguagens-formais",
+      "capitulos": 9,
+      "exercicios": 72
+    },
+    {
+      "nome": "Inteligência Computacional",
+      "resumo": "Quando há caminhos demais para testar: o guloso, a sorte, a busca que fica presa, como sair dela, como comparar dois métodos e quem vai primeiro na máquina.",
+      "caminho": "/disciplinas/inteligencia-computacional",
+      "capitulos": 8,
+      "exercicios": 64
+    },
+    {
       "nome": "Análise de Dados",
       "resumo": "Limpar, resumir, desenhar, comparar e decidir, com os números de uma papelaria de bairro.",
       "caminho": "/disciplinas/analise-de-dados",

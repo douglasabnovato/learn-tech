@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Esfriar, lembrar e seguir o rastro | Inteligência Computacional | learnTECH</title>
+    <meta name="description" content="Têmpera, busca tabu e formigas: três jeitos de sair do morro, e o que perguntar quando o método tem nome de bicho." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-computacional/esfriar-lembrar-e-seguir-o-rastro" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Esfriar, lembrar e seguir o rastro | Inteligência Computacional | learnTECH" />
+    <meta property="og:description" content="Têmpera, busca tabu e formigas: três jeitos de sair do morro, e o que perguntar quando o método tem nome de bicho." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-computacional/esfriar-lembrar-e-seguir-o-rastro" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/inteligencia-computacional">Inteligência Computacional</a></li>
+            <li><span aria-current="page">Esfriar, lembrar e seguir o rastro</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Inteligência Computacional: capítulo 6 de 8</p>
+        <h1>Esfriar, lembrar e seguir o rastro</h1>
+        <p class="faixa__resumo">Têmpera, busca tabu e formigas: três jeitos de sair do morro, e o que perguntar quando o método tem nome de bicho.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/esfriar-lembrar-e-seguir-o-rastro">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#esfriar-aceitar-piorar-cada-vez-menos">Esfriar: aceitar piorar, cada vez menos</a></li>
+                  <li class="guia-sumario__n3"><a href="#lembrar-a-lista-do-que-nao-pode">Lembrar: a lista do que não pode</a></li>
+                  <li class="guia-sumario__n3"><a href="#seguir-o-rastro-as-formigas">Seguir o rastro: as formigas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-os-tres-no-mapa-de-15-pontos">Exemplo completo: os três no mapa de 15 pontos</a></li>
+                  <li class="guia-sumario__n3"><a href="#desconfie-da-historia">Desconfie da história</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-a-tempera-sem-misterio">Passo a passo: a têmpera, sem mistério</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-calor">Calor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-um-grau-um-ponto">1. Um grau, um ponto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-metade-das-pioras">2. Metade das pioras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-no-meio-do-caminho">3. No meio do caminho</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-comecar-frio">4. Começar frio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-lembrar">Lembrar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-lembrar-de-tudo">5. Lembrar de tudo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-memoria-curta">6. Memória curta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-rastro-e-propaganda">Rastro e propaganda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-sem-evaporar">7. Sem evaporar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-metodo-da-coruja">8. O método da coruja</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-orquestra-e-a-discussao">1. A orquestra e a discussão</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-tempera-que-nasceu-congelada">2. A têmpera que nasceu congelada</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-ja-tentamos-isso">3. &quot;Já tentamos isso&quot;</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O metal quente esfria devagar e se arruma por dentro. Você anota por onde já passou, para não andar em círculo. As formigas seguem o cheiro umas das outras. Três ideias bonitas viraram três métodos. Cuidado: a história é bonita, e o que conta é a medida.</p>
+<p><strong>Antes de começar:</strong> ficar preso, do <a href="/disciplinas/inteligencia-computacional/preso-no-morro-errado">capítulo 4</a>.</p>
+<h3 id="esfriar-aceitar-piorar-cada-vez-menos">Esfriar: aceitar piorar, cada vez menos</h3>
+<p>Na <strong>têmpera simulada</strong>, ou recozimento simulado (em inglês, <em>simulated annealing</em>), sorteia-se um vizinho. Melhor? Aceite. Pior? Aceite <strong>às vezes</strong>. A chance depende da piora e do <strong>calor</strong>:</p>
+<blockquote><p>chance = e^(−piora ÷ calor)</p></blockquote>
+<div class="guia-tabela" role="region" aria-label="Tabela: Esfriar: aceitar piorar, cada vez menos: Piora, Calor, Chance de aceitar" tabindex="0"><table>
+<thead><tr><th scope="col">Piora</th><th scope="col">Calor</th><th scope="col">Chance de aceitar</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>10</td><td>61%</td></tr>
+<tr><td>20</td><td>10</td><td>14%</td></tr>
+<tr><td>20</td><td>30</td><td>51%</td></tr>
+<tr><td>5</td><td>1</td><td>0,7%</td></tr>
+</tbody></table></div>
+<p>Quente, o método passeia. Frio, só melhora. Ele começa quente e esfria aos poucos.</p>
+<p>Este programa continua os dos capítulos <a href="/disciplinas/inteligencia-computacional/quarenta-e-tres-bilhoes-de-caminhos">1</a> e <a href="/disciplinas/inteligencia-computacional/o-guloso-e-quando-ele-paga-caro">2</a>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function tempera(d, passos, s, quente = 30, frio = 0.1) {
+  let r = maisPerto(d);
+  let melhor = r;
+  const ponto = () =&gt; 1 + Math.floor(s() * (r.length - 1));
+  for (let k = 0; k &lt; passos; k++) {
+    const calor = quente * (frio / quente) ** (k / passos);
+    const [i, j] = [ponto(), ponto()].sort((x, y) =&gt; x - y);
+    const nova = [...r.slice(0, i), ...r.slice(i, j + 1).reverse(), ...r.slice(j + 1)];
+    const piora = tamanho(nova, d) - tamanho(r, d);
+    if (piora &lt;= 0 || s() &lt; Math.exp(-piora / calor)) r = nova;
+    if (tamanho(r, d) &lt; tamanho(melhor, d)) melhor = r;
+  }
+  return melhor;
+}
+console.log(tamanho(tempera(d, 20000, sorteador(1)), d).toFixed(1)); // 373.5</code></pre></div>
+<p>O calor está na <strong>unidade da nota</strong>. Trocou quilômetros por metros? Multiplique o calor por mil, ou o método nasce congelado.</p>
+<h3 id="lembrar-a-lista-do-que-nao-pode">Lembrar: a lista do que não pode</h3>
+<p>A <strong>busca tabu</strong> vai ao melhor vizinho, <strong>mesmo que piore</strong>. Sem mais nada, no passo seguinte ela voltaria. Por isso guarda uma lista do que visitou há pouco e não repete.</p>
+<p>Nas oito alturas do capítulo 4, saindo de 0: sobe até 5, desce para 4, desce para 2, sobe para 6 e chega a <strong>9</strong>. Atravessou o vale.</p>
+<p>Na comparação abaixo, a lista guarda rotas inteiras. Os de verdade guardam só a <strong>troca</strong> feita, que ocupa menos e proíbe mais. E abrem exceção: se a troca proibida der a melhor de todas, vale.</p>
+<h3 id="seguir-o-rastro-as-formigas">Seguir o rastro: as formigas</h3>
+<p>Várias formigas constroem rotas com sorteio. Escolhem mais as ligações curtas e com mais <strong>cheiro</strong>. No fim da rodada, cada uma deixa cheiro no caminho, e a de rota menor deixa mais. O cheiro antigo evapora. Aos poucos, todas repetem os bons pedaços.</p>
+<p>É o sorteio do <a href="/disciplinas/inteligencia-computacional/um-pouco-de-sorte-de-proposito">capítulo 3</a> com memória.</p>
+<h3 id="exemplo-completo-os-tres-no-mapa-de-15-pontos">Exemplo completo: os três no mapa de 15 pontos</h3>
+<p>O melhor possível é 373,5.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: os três no mapa de 15 pontos: Método, Resultado" tabindex="0"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">Resultado</th></tr></thead>
+<tbody>
+<tr><td>têmpera, 20 mil passos</td><td>chega nele em <strong>20</strong> de 20 sementes</td></tr>
+<tr><td>tabu, 100 passos</td><td>chega nele (não usa sorteio)</td></tr>
+<tr><td>formigas, 30 rodadas de 10</td><td>em <strong>0</strong> de 20; em média, 6,8% acima</td></tr>
+</tbody></table></div>
+<p>As formigas são ruins? <strong>Não dá para dizer.</strong> É um mapa só: nos mapas 1, 3 e 5, elas acertaram 3, 18 e 6 de 20. O gasto é bem diferente: a têmpera examinou 20 mil rotas, a tabu, umas 9 mil, e as formigas, 300. E as nossas não consertam a rota no fim, e quase toda versão séria conserta. A evaporação também não foi ajustada. A tabela compara versões simples, num mapa pequeno. Dizer mais que isso seria propaganda.</p>
+<h3 id="desconfie-da-historia">Desconfie da história</h3>
+<p>Há dezenas de métodos com nome de bicho. Tire o bicho e pergunte:</p>
+<ul>
+<li>como sai de um ponto preso?</li>
+<li>o que lembra?</li>
+<li>o que equilibra explorar e aproveitar?</li>
+</ul>
+<p>Alguns são quase iguais por dentro.</p>
+<p>A <a href="/laboratorio/esfriar-lembrar-e-seguir-o-rastro">demonstração</a> aceita e recusa pioras com três calores, atravessa o vale com a lista tabu, esfria aos poucos e segue o cheiro em dois caminhos.</p>
+<h3 id="passo-a-passo-a-tempera-sem-misterio">Passo a passo: a têmpera, sem mistério</h3>
+<ol>
+<li>Meça a piora típica de uma troca: umas cem ao acaso.</li>
+<li>Calor inicial: que aceite metade delas ou mais.</li>
+<li>Calor final: que não aceite quase nada.</li>
+<li>Esfrie multiplicando por um número pouco menor que 1.</li>
+<li>Guarde a melhor de todas, e não só a última.</li>
+<li>Mais tempo? Esfrie mais devagar.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Calcule o calor que aceitaria metade das pioras no seu problema.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A chance de aceitar uma piora é e^(−piora ÷ calor), como no resumo.</p>
+<h3 id="exercicios-calor">Calor</h3>
+<h4 id="exercicios-1-um-grau-um-ponto">1. Um grau, um ponto</h4>
+<p><strong>Enunciado.</strong> Na têmpera, a piora é 1, e o calor também é 1. Qual é a chance de aceitar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A chance é e⁻¹ = 1 ÷ 2,718, ou <strong>37%</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-metade-das-pioras">2. Metade das pioras</h4>
+<p><strong>Enunciado.</strong> Que calor faz a têmpera aceitar metade das pioras de tamanho 10?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 10 ÷ ln 2 = 10 ÷ 0,693 = <strong>14,4</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-no-meio-do-caminho">3. No meio do caminho</h4>
+<p><strong>Enunciado.</strong> O calor vai de 30 a 0,1, esfriando por multiplicação. Quanto ele vale no meio dos passos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A raiz de 30 × 0,1: <strong>1,7</strong>. E não 15.</p>
+</div></details>
+<h4 id="exercicios-4-comecar-frio">4. Começar frio</h4>
+<p><strong>Enunciado.</strong> Se a têmpera já começa fria, em que método ela se transforma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Numa busca local com sorteio. Fica preso.</p>
+</div></details>
+<h3 id="exercicios-lembrar">Lembrar</h3>
+<h4 id="exercicios-5-lembrar-de-tudo">5. Lembrar de tudo</h4>
+<p><strong>Enunciado.</strong> Na busca tabu, por que não guardar a lista do proibido para sempre?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Custa memória e tempo. E guardando trocas, proibiria tudo.</p>
+</div></details>
+<h4 id="exercicios-6-memoria-curta">6. Memória curta</h4>
+<p><strong>Enunciado.</strong> A busca tabu só lembra da última rota visitada. O que pode acontecer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Andar em círculo de tamanho pequeno: vai, volta por outro lado e repete.</p>
+</div></details>
+<h3 id="exercicios-rastro-e-propaganda">Rastro e propaganda</h3>
+<h4 id="exercicios-7-sem-evaporar">7. Sem evaporar</h4>
+<p><strong>Enunciado.</strong> Sem evaporação do cheiro, o que acontece com o método das formigas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Os primeiros caminhos, ainda ruins, dominam para sempre.</p>
+</div></details>
+<h4 id="exercicios-8-o-metodo-da-coruja">8. O método da coruja</h4>
+<p><strong>Enunciado.</strong> Um artigo apresenta o &quot;método da coruja&quot; e mostra que ele ganha do guloso. Convence?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não. O guloso é a régua mínima. Compare com ILS ou têmpera bem ajustados e com o mesmo tempo.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-a-orquestra-e-a-discussao">1. A orquestra e a discussão</h3>
+<p>A <strong>busca harmônica</strong> foi apresentada como uma imitação de músicos que improvisam até soar bem. Depois, outros autores tiraram a música e olharam o método. Um deles afirmou que era um caso particular das <strong>estratégias evolutivas</strong>, bem mais antigas. Outros discordaram, e disseram que a estrutura é diferente.</p>
+<p>A discussão é a pergunta deste capítulo: sem a história, o que sobra de novo? A página que conta o caso reúne métodos inspirados em formigas, abelhas, morcegos e rios. E traz a crítica de que a metáfora, às vezes, esconde a falta de novidade.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/List_of_metaphor-based_metaheuristics" target="_blank" rel="noopener noreferrer">Lista de métodos baseados em metáforas, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A pergunta é nossa.</p>
+<h3 id="usos-praticos-2-a-tempera-que-nasceu-congelada">2. A têmpera que nasceu congelada</h3>
+<p><strong>Exemplo nosso.</strong> Um programa de corte de chapas media a sobra em centímetros e funcionava bem. Alguém passou a medida para milímetros, e o resultado piorou. As pioras ficaram dez vezes maiores, e o calor continuou o mesmo: quase nada era aceito. Hoje o programa mede a piora típica antes de começar e escolhe o calor por ela.</p>
+<h3 id="usos-praticos-3-ja-tentamos-isso">3. &quot;Já tentamos isso&quot;</h3>
+<p><strong>Exemplo nosso.</strong> Uma equipe recusava ideias com a frase &quot;já tentamos&quot;. Criaram uma lista com três colunas: o que foi tentado, por que não deu e <strong>até quando não tentar</strong>. Duas ideias venceram o prazo no mesmo mês, porque a ferramenta tinha mudado. Uma delas funcionou.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Inteligência Computacional do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/inteligencia-computacional/sacudir-sem-estragar"><span>Anterior:</span> Sacudir sem estragar</a>
+          <a class="passar__depois" href="/disciplinas/inteligencia-computacional/ganhou-mesmo"><span>Próximo:</span> Ganhou mesmo?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conferir a máquina antes de ligar | Linguagens Formais e Autômatos | learnTECH</title>
+    <meta name="description" content="Validar a descrição inteira, achar a menor diferença entre duas máquinas e juntar os estados que se comportam igual." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/conferir-a-maquina-antes-de-ligar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Conferir a máquina antes de ligar | Linguagens Formais e Autômatos | learnTECH" />
+    <meta property="og:description" content="Validar a descrição inteira, achar a menor diferença entre duas máquinas e juntar os estados que se comportam igual." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/conferir-a-maquina-antes-de-ligar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/linguagens-formais">Linguagens Formais e Autômatos</a></li>
+            <li><span aria-current="page">Conferir a máquina antes de ligar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Linguagens Formais e Autômatos: capítulo 3 de 9</p>
+        <h1>Conferir a máquina antes de ligar</h1>
+        <p class="faixa__resumo">Validar a descrição inteira, achar a menor diferença entre duas máquinas e juntar os estados que se comportam igual.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/conferir-a-maquina-antes-de-ligar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-erro-de-quem-escreve-nao-e-o-erro-de-quem-usa">A ideia central: o erro de quem escreve não é o erro de quem usa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-cinco-erros-em-uma-maquina">Exemplo completo: cinco erros em uma máquina</a></li>
+                  <li class="guia-sumario__n3"><a href="#certa-na-forma-errada-no-sentido">Certa na forma, errada no sentido</a></li>
+                  <li class="guia-sumario__n3"><a href="#menos-estados-a-mesma-linguagem">Menos estados, a mesma linguagem</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-validar-qualquer-configuracao">Passo a passo: validar qualquer configuração</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-validar-a-forma">Validar a forma</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-que-falta">1. O que falta?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-inicial-com-letra-minuscula">2. Inicial com letra minúscula</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ninguem-chega">3. Ninguém chega</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-perguntas-com-resposta-exata">Perguntas com resposta exata</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-menor-diferenca">4. A menor diferença</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-nada-e-aceito">5. Nada é aceito</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-infinitas-palavras">6. Infinitas palavras</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-na-vida-real">Na vida real</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-beco">7. O beco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-um-erro-ou-todos">8. Um erro ou todos</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-arquivo-que-derrubou-8-5-milhoes-de-maquinas">1. O arquivo que derrubou 8,5 milhões de máquinas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-chamado-que-ninguem-fechava">2. O chamado que ninguém fechava</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-troca-da-expressao">3. A troca da expressão</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Alguém entrega a descrição de um autômato, e o seu programa precisa rodá-la. Antes de rodar, é preciso saber se ela faz sentido. Conferir parece a parte menos interessante. É a que mais se repete fora da faculdade: quase todo programa lê uma configuração que alguém escreveu à mão.</p>
+<p><strong>Antes de começar:</strong> máquinas com e sem apostas, dos capítulos <a href="/disciplinas/linguagens-formais/a-maquina-que-le-uma-letra-por-vez">1</a> e <a href="/disciplinas/linguagens-formais/seguir-todos-os-caminhos">2</a>.</p>
+<h3 id="a-ideia-central-o-erro-de-quem-escreve-nao-e-o-erro-de-quem-usa">A ideia central: o erro de quem escreve não é o erro de quem usa</h3>
+<p>Se a tabela aponta para um estado que não existe, a máquina quebra no meio de uma palavra, longe da causa. Quem usa vê um defeito. Quem escreveu não vê nada.</p>
+<p><strong>Validar</strong> é ler a descrição inteira <strong>antes</strong> de rodar, e dizer tudo o que está errado, de uma vez, com o lugar.</p>
+<h3 id="exemplo-completo-cinco-erros-em-uma-maquina">Exemplo completo: cinco erros em uma máquina</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const ruim = {
+  alfabeto: ['0', '1'], estados: ['a', 'b'], inicial: 'a', finais: ['c'],
+  passos: { a: { 0: ['a', 'b'], 1: ['a'] }, b: { 2: ['a'], 1: ['d'] } },
+};</code></pre></div>
+<p>O validador lê a descrição inteira e junta tudo o que acha:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function validar(a, comApostas = false) {
+  const erros = [], existe = (e) =&gt; a.estados.includes(e);
+  if (!existe(a.inicial)) erros.push(`o estado inicial &quot;${a.inicial}&quot; não existe`);
+  for (const f of a.finais) if (!existe(f)) erros.push(`o estado final &quot;${f}&quot; não existe`);
+  for (const [de, saidas] of Object.entries(a.passos)) {
+    if (!existe(de)) erros.push(`há passo saindo de &quot;${de}&quot;, que não existe`);
+    for (const [letra, destinos] of Object.entries(saidas)) {
+      if (!a.alfabeto.includes(letra)) erros.push(`&quot;${de}&quot; lê &quot;${letra}&quot;, que não está no alfabeto`);
+      for (const p of destinos) if (!existe(p)) erros.push(`&quot;${de}&quot; com &quot;${letra}&quot; vai para &quot;${p}&quot;, que não existe`);
+      if (!comApostas &amp;&amp; destinos.length &gt; 1) erros.push(`&quot;${de}&quot; com &quot;${letra}&quot; tem ${destinos.length} destinos`);
+    }
+  }
+  if (!comApostas)
+    for (const e of a.estados)
+      for (const l of a.alfabeto) if (!a.passos[e]?.[l]) erros.push(`falta dizer para onde &quot;${e}&quot; vai com &quot;${l}&quot;`);
+  return erros;
+}
+console.log(validar(ruim).join('\n'));</code></pre></div>
+<p>Ele responde:</p>
+<pre class="guia-tela" tabindex="0"><samp>o estado final &quot;c&quot; não existe
+&quot;a&quot; com &quot;0&quot; tem 2 destinos
+&quot;b&quot; com &quot;1&quot; vai para &quot;d&quot;, que não existe
+&quot;b&quot; lê &quot;2&quot;, que não está no alfabeto
+falta dizer para onde &quot;b&quot; vai com &quot;0&quot;</samp></pre>
+<p>Repare no que cada linha traz: <strong>onde</strong> e <strong>o quê</strong>. &quot;Autômato inválido&quot; estaria certo, e não ajudaria ninguém.</p>
+<p>Nem tudo é erro para todo tipo de máquina. Dois destinos e casa vazia são permitidos quando há apostas. Com essa opção, <code>validar(ruim, true)</code>, a lista cai para três. Por isso o validador pergunta <strong>que tipo</strong> de máquina você quis escrever.</p>
+<h3 id="certa-na-forma-errada-no-sentido">Certa na forma, errada no sentido</h3>
+<p>O validador garante que a máquina roda. Não garante que faz o que você queria. Para isso há outras perguntas, e todas têm resposta exata:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Certa na forma, errada no sentido: Pergunta, Como responder" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Como responder</th></tr></thead>
+<tbody>
+<tr><td>há estado que nunca é alcançado?</td><td>ande a partir do inicial e veja quem sobrou</td></tr>
+<tr><td>ela aceita alguma coisa?</td><td>ache a menor palavra que chega a um final</td></tr>
+<tr><td>duas máquinas fazem o mesmo?</td><td>ande com as duas e procure um par em que só uma aceita</td></tr>
+<tr><td>dá para ter menos estados?</td><td>junte os que se comportam igual</td></tr>
+</tbody></table></div>
+<p>A terceira é a mais útil. A resposta não é só &quot;não&quot;. É <strong>a menor palavra em que elas discordam</strong>: um teste pronto.</p>
+<h3 id="menos-estados-a-mesma-linguagem">Menos estados, a mesma linguagem</h3>
+<p>Esta máquina aceita textos com quantidade par de zeros, e tem estados demais:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Menos estados, a mesma linguagem: Estou em, leio 0, leio 1" tabindex="0"><table>
+<thead><tr><th scope="col">Estou em</th><th scope="col">leio 0</th><th scope="col">leio 1</th></tr></thead>
+<tbody>
+<tr><td><strong>a</strong> (inicial e final)</td><td>b</td><td>c</td></tr>
+<tr><td>b</td><td>c</td><td>b</td></tr>
+<tr><td><strong>c</strong> (final)</td><td>b</td><td>a</td></tr>
+<tr><td>z</td><td>z</td><td>a</td></tr>
+</tbody></table></div>
+<ol>
+<li><strong>Tire quem não é alcançado.</strong> Ninguém leva ao z.</li>
+<li><strong>Separe em dois grupos:</strong> finais {a, c} e não finais {b}.</li>
+<li><strong>Compare dentro do grupo.</strong> Com <code>0</code>, a e c vão para b. Com <code>1</code>, os dois ficam entre os finais. Nada os separa.</li>
+<li><strong>Junte.</strong> Sobram dois estados, e a comparação com a máquina original não acha diferença.</li>
+</ol>
+<p>Se no passo 3 algo separasse os dois, o grupo se dividiria, e você repetiria até ninguém mais se separar.</p>
+<p>A <a href="/laboratorio/conferir-a-maquina-antes-de-ligar">demonstração</a> acha os cinco erros um por um, procura a menor diferença entre duas máquinas, junta estados e encontra um beco.</p>
+<h3 id="passo-a-passo-validar-qualquer-configuracao">Passo a passo: validar qualquer configuração</h3>
+<ol>
+<li>Liste o que tem de existir e o que tem de ser único.</li>
+<li>Confira toda referência: o nome citado foi declarado?</li>
+<li>Procure o que falta, e não só o que sobra.</li>
+<li>Junte todos os erros. Não pare no primeiro.</li>
+<li>Em cada mensagem, diga onde e o quê.</li>
+<li>Rode na hora de carregar, e nos testes automáticos.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pegue um arquivo de configuração de um projeto seu. Escreva três coisas que, erradas, só apareceriam depois de o programa estar rodando.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O validador e a máquina com estados demais são os do resumo.</p>
+<h3 id="exercicios-validar-a-forma">Validar a forma</h3>
+<h4 id="exercicios-1-o-que-falta">1. O que falta?</h4>
+<p><strong>Enunciado.</strong> Alfabeto <code>x</code>; estados p e q; inicial p; final q; p com <code>x</code> vai para q. O que falta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Se não há apostas, falta dizer para onde q vai com <code>x</code>. Se há, está completa.</p>
+</div></details>
+<h4 id="exercicios-2-inicial-com-letra-minuscula">2. Inicial com letra minúscula</h4>
+<p><strong>Enunciado.</strong> A descrição diz &quot;inicial: s0&quot;, e os estados são S0 e S1. O que o validador diz?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O estado inicial &quot;s0&quot; não existe. Maiúscula e minúscula são letras diferentes. Uma boa mensagem sugeriria o nome parecido.</p>
+</div></details>
+<h4 id="exercicios-3-ninguem-chega">3. Ninguém chega</h4>
+<p><strong>Enunciado.</strong> Um estado que ninguém alcança a partir do inicial é um erro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A máquina roda igual sem ele. É um <strong>aviso</strong>: talvez falte um passo que levaria até lá.</p>
+</div></details>
+<h3 id="exercicios-perguntas-com-resposta-exata">Perguntas com resposta exata</h3>
+<h4 id="exercicios-4-a-menor-diferenca">4. A menor diferença</h4>
+<p><strong>Enunciado.</strong> Ache o menor texto em que <code>^\d+(\.\d+)?$</code> e <code>^\d+\.?\d*$</code> discordam.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Dígito e ponto, como <code>3.</code>. Com uma letra só, as duas concordam.</p>
+</div></details>
+<h4 id="exercicios-5-nada-e-aceito">5. Nada é aceito</h4>
+<p><strong>Enunciado.</strong> Procurou-se a menor palavra que a máquina aceita, e não existe nenhuma. O que concluir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> A máquina recusa tudo. Num fluxo de pedidos, quer dizer que nenhum chega ao fim.</p>
+</div></details>
+<h4 id="exercicios-6-infinitas-palavras">6. Infinitas palavras</h4>
+<p><strong>Enunciado.</strong> Como saber se uma máquina aceita infinitas palavras, sem testar todas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Procure um laço num estado que se alcança a partir do inicial <strong>e</strong> de onde se chega a um final. Se há, dá para rodar nele quantas vezes quiser. Se não há, a lista de palavras acaba.</p>
+</div></details>
+<h3 id="exercicios-na-vida-real">Na vida real</h3>
+<h4 id="exercicios-7-o-beco">7. O beco</h4>
+<p><strong>Enunciado.</strong> Um pedido vai de novo a pago, e de pago a enviado, que é o final, ou a &quot;em análise&quot;. O que há de errado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> De &quot;em análise&quot; não se sai. O validador de forma não reclama se apostas valem; a pergunta &quot;todo estado chega a um final?&quot; acha.</p>
+</div></details>
+<h4 id="exercicios-8-um-erro-ou-todos">8. Um erro ou todos</h4>
+<p><strong>Enunciado.</strong> O validador deve parar no primeiro erro ou mostrar todos de uma vez?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Mostrar <strong>todos</strong>. Quem corrige um por vez roda cinco vezes para achar cinco erros. Só cuide para um erro não gerar dez mensagens repetidas.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-arquivo-que-derrubou-8-5-milhoes-de-maquinas">1. O arquivo que derrubou 8,5 milhões de máquinas</h3>
+<p>Em 19 de julho de 2024, às 4h09 no horário universal, a CrowdStrike enviou uma atualização a computadores com Windows que usavam o programa de segurança dela. Não era um programa novo: era um <strong>arquivo de configuração</strong>. Com ele, o programa leu fora da memória que era sua, e o sistema parou.</p>
+<p>Cerca de 8,5 milhões de máquinas caíram. A atualização foi desfeita às 5h27, pouco mais de uma hora depois. Mas as máquinas que já tinham caído não voltavam sozinhas. Algumas pegavam o conserto ao reiniciar com a rede ligada, às vezes depois de várias tentativas. Nas outras, alguém teve de apagar o arquivo à mão, uma por uma. Quem lê um arquivo de configuração precisa conferir o que leu <strong>antes</strong> de usar.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages" target="_blank" rel="noopener noreferrer">Quedas de 2024 ligadas à CrowdStrike, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A última frase é nossa.</p>
+<h3 id="usos-praticos-2-o-chamado-que-ninguem-fechava">2. O chamado que ninguém fechava</h3>
+<p><strong>Exemplo nosso.</strong> Um sistema de atendimento tinha 14 situações. Um script perguntou, para cada uma, se dava para chegar em &quot;encerrado&quot;. Duas não chegavam. Havia 61 chamados parados nelas, o mais velho de dois anos antes.</p>
+<h3 id="usos-praticos-3-a-troca-da-expressao">3. A troca da expressão</h3>
+<p><strong>Exemplo nosso.</strong> Uma equipe quis trocar a expressão que conferia placas de carro. Em vez de discutir, comparou a antiga com a nova e pediu a menor diferença. Veio um texto de sete letras com um espaço no fim. A antiga aceitava. Descobriram ali por que algumas placas nunca eram achadas na busca.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Linguagens Formais e Autômatos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/linguagens-formais/seguir-todos-os-caminhos"><span>Anterior:</span> Seguir todos os caminhos ao mesmo tempo</a>
+          <a class="passar__depois" href="/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria"><span>Próximo:</span> O que falta quando falta memória</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quarenta e três bilhões de caminhos | Inteligência Computacional | learnTECH</title>
+    <meta name="description" content="Quinze pontos, uma moto e mais rotas do que dá para testar: as quatro peças de um problema de busca, e quando vale calcular a resposta exata." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-computacional/quarenta-e-tres-bilhoes-de-caminhos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quarenta e três bilhões de caminhos | Inteligência Computacional | learnTECH" />
+    <meta property="og:description" content="Quinze pontos, uma moto e mais rotas do que dá para testar: as quatro peças de um problema de busca, e quando vale calcular a resposta exata." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/inteligencia-computacional/quarenta-e-tres-bilhoes-de-caminhos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/inteligencia-computacional">Inteligência Computacional</a></li>
+            <li><span aria-current="page">Quarenta e três bilhões de caminhos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Inteligência Computacional: capítulo 1 de 8</p>
+        <h1>Quarenta e três bilhões de caminhos</h1>
+        <p class="faixa__resumo">Quinze pontos, uma moto e mais rotas do que dá para testar: as quatro peças de um problema de busca, e quando vale calcular a resposta exata.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quarenta-e-tres-bilhoes-de-caminhos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-bom-a-tempo">A ideia central: bom, a tempo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-as-quatro-pecas">Exemplo completo: as quatro peças</a></li>
+                  <li class="guia-sumario__n3"><a href="#existe-o-meio-termo">Existe o meio-termo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-antes-de-escolher-um-metodo">Passo a passo: antes de escolher um método</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-rotas">Contar rotas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-oito-pontos">1. Oito pontos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-de-dez-para-doze">2. De dez para doze</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ladeira-e-mao-unica">3. Ladeira e mão única</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-quatro-pecas">As quatro peças</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-trinta-alunos">4. Trinta alunos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-motorista-reclama">5. O motorista reclama</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-que-metodo">Que método?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-que-uma-heuristica-garante">6. O que uma heurística garante</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-serve-ou-nao-serve">7. Serve ou não serve</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-nove-pontos-por-dia">8. Nove pontos por dia</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-laser-que-passou-por-85-900-pontos">1. O laser que passou por 85.900 pontos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-nota-que-esquecia-o-almoco">2. A nota que esquecia o almoço</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-cinco-caixas-todas-as-ordens">3. Cinco caixas, todas as ordens</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Catorze entregas e o depósito: quinze pontos, uma moto. Em que ordem? Há 43.589.145.600 rotas possíveis. Com vinte pontos, um computador que testasse um bilhão por segundo levaria quase dois anos. A moto sai às 8h.</p>
+<p><strong>Antes de começar:</strong> a força bruta e o crescimento, em <a href="/disciplinas/linguagens-formais/o-mapa-do-que-da-e-do-que-nao-da">Linguagens Formais, capítulo 6</a>.</p>
+<h3 id="a-ideia-central-bom-a-tempo">A ideia central: bom, a tempo</h3>
+<p>Com o depósito fixo e <em>n</em> pontos ao todo, as rotas são (n − 1)! ÷ 2, porque ida e volta são a mesma.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: bom, a tempo: Pontos, Rotas, A um bilhão por segundo" tabindex="0"><table>
+<thead><tr><th scope="col">Pontos</th><th scope="col">Rotas</th><th scope="col">A um bilhão por segundo</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>12</td><td>nada</td></tr>
+<tr><td>10</td><td>181.440</td><td>nada</td></tr>
+<tr><td>15</td><td>43.589.145.600</td><td>44 segundos</td></tr>
+<tr><td>20</td><td>60.822.550.204.416.000</td><td>1,9 ano</td></tr>
+</tbody></table></div>
+<p>Um computador mil vezes mais rápido compra só alguns pontos a mais.</p>
+<p>Então se troca a pergunta. Em vez de &quot;qual é a melhor?&quot;, &quot;qual é uma <strong>boa</strong>, em um minuto?&quot;. O método que responde isso sem garantir a melhor chama-se <strong>heurística</strong>.</p>
+<h3 id="exemplo-completo-as-quatro-pecas">Exemplo completo: as quatro peças</h3>
+<p>Todo problema deste curso se descreve com quatro peças. Para as entregas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: as quatro peças: Peça, Aqui" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">Aqui</th></tr></thead>
+<tbody>
+<tr><td><strong>solução</strong></td><td>uma ordem: <code>0, 3, 1, 2</code></td></tr>
+<tr><td><strong>regra</strong></td><td>cada ponto uma vez, e volta ao 0</td></tr>
+<tr><td><strong>nota</strong></td><td>os quilômetros: quanto menos, melhor</td></tr>
+<tr><td><strong>espaço</strong></td><td>todas as ordens possíveis</td></tr>
+</tbody></table></div>
+<p>Trocando as peças, o mesmo método serve para turnos de hospital, aulas em salas ou cortes numa chapa.</p>
+<p>A <strong>nota</strong> merece a maior parte do seu tempo. Se ela só conta quilômetros, o método entrega de noite na rua sem saída, feliz. Ele faz o que você pediu, e não o que você queria.</p>
+<h3 id="existe-o-meio-termo">Existe o meio-termo</h3>
+<p>Há métodos exatos muito mais espertos que testar tudo. O programa abaixo cria um mapa sorteado de 15 pontos e acha a melhor rota em cerca de um segundo. Ele não refaz contas: se já sabe a melhor forma de terminar a partir do ponto 7, com os mesmos pontos já visitados, usa o que guardou.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function sorteador(semente) {            // a mesma semente dá sempre os mesmos números
+  let a = semente &gt;&gt;&gt; 0;
+  return () =&gt; {
+    a = (a + 0x6d2b79f5) &gt;&gt;&gt; 0;
+    let t = Math.imul(a ^ (a &gt;&gt;&gt; 15), a | 1);
+    t ^= t + Math.imul(t ^ (t &gt;&gt;&gt; 7), t | 61);
+    return ((t ^ (t &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;
+  };
+}
+function mapa(n, semente) {              // as distâncias entre n pontos sorteados
+  const s = sorteador(semente);
+  const p = Array.from({ length: n }, () =&gt; [Math.floor(s() * 100), Math.floor(s() * 100)]);
+  return p.map((a) =&gt; p.map((b) =&gt; Math.hypot(a[0] - b[0], a[1] - b[1])));
+}
+const tamanho = (rota, d) =&gt; rota.reduce((soma, x, i) =&gt; soma + d[x][rota[(i + 1) % rota.length]], 0);
+function melhorRota(d) {
+  const guardado = new Map();
+  function falta(visitados, onde) {      // o menor caminho daqui até o fim
+    if (visitados === 2 ** d.length - 1) return d[onde][0];
+    const chave = visitados * d.length + onde;
+    if (!guardado.has(chave)) {
+      let menor = Infinity;
+      for (let i = 1; i &lt; d.length; i++)
+        if (!(visitados &amp; (1 &lt;&lt; i))) menor = Math.min(menor, d[onde][i] + falta(visitados | (1 &lt;&lt; i), i));
+      guardado.set(chave, menor);
+    }
+    return guardado.get(chave);
+  }
+  return falta(1, 0);
+}
+const d = mapa(15, 4);
+console.log(melhorRota(d).toFixed(1)); // 373.5</code></pre></div>
+<p>Esse mapa volta nos próximos capítulos, e 373,5 é a marca a bater. Guarde o programa: os outros continuam dele. O programa Concorde já resolveu, com garantia, um caso de <a href="https://www.math.uwaterloo.ca/tsp/concorde.html" target="_blank" rel="noopener noreferrer">85.900 pontos<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>Então &quot;é difícil&quot; não quer dizer &quot;desista&quot;. Procure um método exato pronto antes de escrever uma heurística. Ela entra quando o caso é grande demais, muda a toda hora ou tem regras que o método pronto não aceita.</p>
+<p>A <a href="/laboratorio/quarenta-e-tres-bilhoes-de-caminhos">demonstração</a> conta as rotas, testa todas num mapa pequeno, separa as quatro peças e mostra o que se ganha ao não refazer contas.</p>
+<h3 id="passo-a-passo-antes-de-escolher-um-metodo">Passo a passo: antes de escolher um método</h3>
+<ol>
+<li>Escreva as quatro peças.</li>
+<li>Conte o espaço. Cabe testar tudo? Teste tudo e acabou.</li>
+<li>Procure um programa pronto.</li>
+<li>Meça o que se faz hoje. É com isso que você compara.</li>
+<li>Combine o tempo: um segundo, um minuto ou uma noite?</li>
+<li>Mostre três soluções a quem trabalha com aquilo. A regra que faltou aparece aí.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Ache uma decisão que alguém toma &quot;no olho&quot; toda semana. Escreva as quatro peças.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Em todos, o ponto de partida é fixo, e a rota volta a ele no fim.</p>
+<h3 id="exercicios-contar-rotas">Contar rotas</h3>
+<h4 id="exercicios-1-oito-pontos">1. Oito pontos</h4>
+<p><strong>Enunciado.</strong> Quantas rotas há com 8 pontos, contando o depósito, se ida e volta são a mesma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 7! ÷ 2 = 5.040 ÷ 2 = <strong>2.520</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-de-dez-para-doze">2. De dez para doze</h4>
+<p><strong>Enunciado.</strong> De 10 para 12 pontos, o número de rotas fica quantas vezes maior?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 11 × 10 = <strong>110</strong> vezes. O dobrar da ida e da volta some na divisão.</p>
+</div></details>
+<h4 id="exercicios-3-ladeira-e-mao-unica">3. Ladeira e mão única</h4>
+<p><strong>Enunciado.</strong> Se a ida e a volta custam diferente (ladeira, mão única), o que muda na conta? Responda com 5 pontos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não se divide por 2, porque os dois sentidos viram rotas diferentes. Com 5 pontos, são 4! = <strong>24</strong>.</p>
+</div></details>
+<h3 id="exercicios-as-quatro-pecas">As quatro peças</h3>
+<h4 id="exercicios-4-trinta-alunos">4. Trinta alunos</h4>
+<p><strong>Enunciado.</strong> Dê as quatro peças de &quot;distribuir 30 alunos em 5 grupos equilibrados&quot;.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Solução: o grupo de cada aluno. Regra: 6 em cada. Nota: a diferença entre as médias dos grupos. Espaço: todas as divisões.</p>
+</div></details>
+<h4 id="exercicios-5-o-motorista-reclama">5. O motorista reclama</h4>
+<p><strong>Enunciado.</strong> A nota é &quot;menos quilômetros&quot;, e o motorista reclama. O que perguntar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O que ele sabe que a nota não conta: horário do cliente, trânsito, onde estacionar. Isso vira regra ou parte da nota.</p>
+</div></details>
+<h3 id="exercicios-que-metodo">Que método?</h3>
+<h4 id="exercicios-6-o-que-uma-heuristica-garante">6. O que uma heurística garante</h4>
+<p><strong>Enunciado.</strong> Uma heurística garante algo sobre a resposta que ela entrega?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Em geral, não. Algumas têm garantia provada, como &quot;nunca pior que o dobro&quot;, quando cortar caminho nunca aumenta a distância. Sem prova, só se tem a experiência medida.</p>
+</div></details>
+<h4 id="exercicios-7-serve-ou-nao-serve">7. Serve ou não serve</h4>
+<p><strong>Enunciado.</strong> Quando a primeira solução que obedece às regras já basta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Quando só existe &quot;serve&quot; ou &quot;não serve&quot;. Não há nota a melhorar.</p>
+</div></details>
+<h4 id="exercicios-8-nove-pontos-por-dia">8. Nove pontos por dia</h4>
+<p><strong>Enunciado.</strong> O caso tem 9 pontos, contando o depósito, e muda uma vez por dia. Que método usar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Testar tudo: são 20.160 rotas. Simples e com garantia.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-laser-que-passou-por-85-900-pontos">1. O laser que passou por 85.900 pontos</h3>
+<p>Nos anos 1980, o Bell Labs fazia chips cujas ligações eram cortadas por um laser. O laser precisava visitar cada ponto de corte, e a ordem decidia quanto ele andava. É a rota deste capítulo, com 85.900 pontos.</p>
+<p>O caso foi publicado para quem quisesse tentar, em 1991. O programa Concorde achou a melhor rota <strong>com garantia</strong>, numa conta feita entre 2005 e 2006. Um método exato foi longe, e precisou de muito tempo para isso. Na fábrica, uma rota boa já servia.</p>
+<p><strong>Fontes:</strong> Universidade de Waterloo, em inglês: <a href="https://www.math.uwaterloo.ca/tsp/pla85900/index.html" target="_blank" rel="noopener noreferrer">o caso pla85900<span class="sr-only"> (abre em nova aba)</span></a> e <a href="https://www.math.uwaterloo.ca/tsp/pla85900/bell/bell.htm" target="_blank" rel="noopener noreferrer">de onde ele veio<span class="sr-only"> (abre em nova aba)</span></a>. A última frase é nossa.</p>
+<h3 id="usos-praticos-2-a-nota-que-esquecia-o-almoco">2. A nota que esquecia o almoço</h3>
+<p><strong>Exemplo nosso.</strong> Uma empresa de manutenção pediu &quot;a rota com menos quilômetros&quot; para seis técnicos. O programa economizou 11% e mandou três deles para bairros sem lugar para almoçar, ao meio-dia. Ninguém tinha dito a regra. Ela entrou na lista de peças, e a economia caiu para 9%.</p>
+<h3 id="usos-praticos-3-cinco-caixas-todas-as-ordens">3. Cinco caixas, todas as ordens</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja tinha cinco caixas para empilhar por entrega, e alguém propôs um método sofisticado. Uma colega contou: 5 × 4 × 3 × 2 × 1 = 120 ordens. O programa que testa todas ficou com nove linhas, e a resposta vem com garantia.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Inteligência Computacional do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/inteligencia-computacional/o-guloso-e-quando-ele-paga-caro"><span>Próximo:</span> O guloso, e quando ele paga caro</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
