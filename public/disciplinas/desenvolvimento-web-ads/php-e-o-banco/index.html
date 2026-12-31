@@ -234,7 +234,7 @@ function procurar(PDO $banco, string $texto): array
 <p><strong>Enunciado.</strong> A busca por <code>%</code> trouxe todos os avisos, mesmo com <code>prepare</code>. É injeção?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
 <p><strong>Resolução.</strong> O comando continuou o mesmo. Mas, no <code>LIKE</code>, o <code>%</code> quer dizer “qualquer coisa”.</p>
-<p><strong>Resposta:</strong> <strong>não é injeção, é curinga</strong>. Ponha um sinal antes e avise o banco: <code>LIKE '%!%%' ESCAPE '!'</code>.</p>
+<p><strong>Resposta:</strong> <strong>não é injeção, é curinga</strong>. Ponha um sinal antes e avise o banco: <code>LIKE '%!%%' ESCAPE '!'</code>. Trate igual o <code>_</code> e o próprio <code>!</code>.</p>
 </div></details>
 <h4 id="exercicios-3-a-coluna-escolhida">3. A coluna escolhida</h4>
 <p><strong>Enunciado.</strong> A pessoa escolhe por qual coluna ordenar. Dá para usar <code>ORDER BY :coluna</code>?</p>
@@ -259,7 +259,7 @@ function procurar(PDO $banco, string $texto): array
 <p><strong>Enunciado.</strong> O formulário recusa nome vazio, e mesmo assim apareceu um aviso sem nome. Como?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
 <p><strong>Resolução.</strong> Outro programa gravou direto na tabela, sem passar pelo formulário.</p>
-<p><strong>Resposta:</strong> <strong>faltava a regra no banco</strong>: <code>CHECK (nome &lt;&gt; '')</code>. Com ela, a linha é recusada.</p>
+<p><strong>Resposta:</strong> <strong>faltava a regra no banco</strong>: <code>NOT NULL CHECK (nome &lt;&gt; '')</code>. Só o <code>CHECK</code> deixaria passar o <code>NULL</code>.</p>
 </div></details>
 <h3 id="exercicios-a-conexao">A conexão</h3>
 <h4 id="exercicios-7-os-dois-ou-nenhum">7. Os dois, ou nenhum</h4>

@@ -63,7 +63,7 @@
         <p class="faixa__numero">Inteligência Artificial para Devs: capítulo 10 de 10</p>
         <h1>Antes de pôr no ar</h1>
         <p class="faixa__resumo">Medir por grupo, desconfiar do texto gerado, prever ataques e saber quem responde.</p>
-        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/antes-de-por-no-ar">Abrir a demonstração</a></p>
       </header>
 
@@ -138,6 +138,7 @@ for (const [nome, b] of Object.entries({ Todos: soma, ...bairros })) {
 Centro: acerto 95%, urgentes achados 90%, alarmes falsos 4%
 Várzea: acerto 70%, urgentes achados 40%, alarmes falsos 20%</samp></pre>
 <p>O total de 90% é verdadeiro e esconde tudo. Na Várzea, o modelo perde <strong>seis em cada dez</strong> urgências. Talvez porque havia poucos pedidos de lá no treino, ou porque lá se escreve de outro jeito. Sem separar por grupo, ninguém saberia.</p>
+<p>Se um bairro não tiver nenhum pedido urgente, a conta vira 0 ÷ 0 e a tela mostra <code>NaN%</code>. Nesse caso, escreva &quot;sem urgentes&quot;.</p>
 <p>E tirar a coluna &quot;bairro&quot; não resolve sozinho: a rua, o horário e o jeito de escrever ainda contam de onde a pessoa é. Pior: sem a coluna, não dá nem para medir.</p>
 <h3 id="quando-a-maquina-escreve">Quando a máquina escreve</h3>
 <p>A <strong>IA generativa</strong> produz texto, imagem ou som novos. Nos modelos de texto, a base é uma pergunta repetida: <strong>qual é o próximo pedaço mais provável?</strong> Dá para ver o princípio, e o perigo, com três avisos e nenhum modelo gigante:</p>
@@ -159,7 +160,7 @@ console.log(frases.filter((f) =&gt; f.startsWith('a coleta de vidro')).join('\n'
 a coleta de vidro é na terça
 a coleta de vidro é na quinta
 a coleta de vidro é na sexta</samp></pre>
-<p>Todas estão em bom português. Só três são verdadeiras. O programa aprendeu a <strong>forma</strong> dos avisos, e nada nele separa o certo do inventado. Os modelos grandes de 2026 olham muito mais do que uma palavra para trás e erram muito menos, mas a pergunta de base é a mesma. Um texto falso dito com segurança ganhou o nome de <strong>alucinação</strong>.</p>
+<p>Todas estão em bom português. Só três são verdadeiras. O programa aprendeu a <strong>forma</strong> dos avisos, e nada nele separa o certo do inventado. Ele só serve para avisos assim, em que nenhuma palavra leva de volta a ela mesma: com um ciclo, a frase nunca acaba, e o programa para com erro. Os modelos grandes de 2026 olham muito mais do que uma palavra para trás e erram muito menos, mas a pergunta de base é a mesma. Um texto falso dito com segurança ganhou o nome de <strong>alucinação</strong>.</p>
 <p>O que ajuda: dar a fonte junto com a pergunta, pedir que a resposta mostre de onde tirou, conferir na fonte e <strong>não</strong> usar onde ninguém vai conferir.</p>
 <h3 id="quando-alguem-mexe-de-proposito">Quando alguém mexe de propósito</h3>
 <ul>

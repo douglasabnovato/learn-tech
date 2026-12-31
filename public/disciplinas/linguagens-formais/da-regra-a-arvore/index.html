@@ -1,0 +1,300 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Da regra à árvore: uma calculadora que entende a ordem | Linguagens Formais e Autômatos | learnTECH</title>
+    <meta name="description" content="Gramáticas, ambiguidade e três funções que leem uma conta, respeitam a ordem e explicam o erro." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/da-regra-a-arvore" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Da regra à árvore: uma calculadora que entende a ordem | Linguagens Formais e Autômatos | learnTECH" />
+    <meta property="og:description" content="Gramáticas, ambiguidade e três funções que leem uma conta, respeitam a ordem e explicam o erro." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/da-regra-a-arvore" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/linguagens-formais">Linguagens Formais e Autômatos</a></li>
+            <li><span aria-current="page">Da regra à árvore: uma calculadora que entende a ordem</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Linguagens Formais e Autômatos: capítulo 5 de 9</p>
+        <h1>Da regra à árvore: uma calculadora que entende a ordem</h1>
+        <p class="faixa__resumo">Gramáticas, ambiguidade e três funções que leem uma conta, respeitam a ordem e explicam o erro.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/da-regra-a-arvore">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-gramatica-escolhe-a-arvore">A ideia central: a gramática escolhe a árvore</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-conserto-um-andar-para-cada-forca">O conserto: um andar para cada força</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-tres-funcoes">Exemplo completo: três funções</a></li>
+                  <li class="guia-sumario__n3"><a href="#metade-do-trabalho-sao-os-erros">Metade do trabalho são os erros</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-arvores">Árvores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quantas-arvores">1. Quantas árvores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dez-menos-dois-vezes-tres">2. Dez menos dois vezes três</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-mudar-a-gramatica">Mudar a gramática</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-potencia">3. A potência</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-parou-no-meio">4. Parou no meio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-armadilhas">Armadilhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-senao-de-quem">5. O &quot;senão&quot; de quem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-funcao-que-se-chama">6. A função que se chama</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-aumentar-a-calculadora">Aumentar a calculadora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-resto-da-divisao">7. Resto da divisão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-lista-com-virgulas">8. Lista com vírgulas</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-mesma-conta-duas-respostas">1. A mesma conta, duas respostas</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-desconto-escrito-por-quem-vende">2. O desconto escrito por quem vende</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-filtro-com-e-e-ou">3. O filtro com &quot;e&quot; e &quot;ou&quot;</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Quanto é <code>2+3*4</code>? Você responde 14 sem pensar. Lendo da esquerda para a direita, daria 20. A ordem certa não está nas contas: está na <strong>gramática</strong>. Aqui escrevemos uma, erramos de propósito e terminamos com uma calculadora de verdade. O que acontece com a conta <strong>depois</strong> de lida, até o processador, está em <a href="/disciplinas/introducao-a-computacao/a-mesma-conta-em-quatro-alturas">Introdução à Computação, capítulo 2</a>.</p>
+<p><strong>Antes de começar:</strong> por que é preciso pilha ou recursão, do <a href="/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria">capítulo 4</a>.</p>
+<h3 id="a-ideia-central-a-gramatica-escolhe-a-arvore">A ideia central: a gramática escolhe a árvore</h3>
+<p>Uma <strong>gramática</strong> é uma lista de trocas. Começa num nome e troca até só restar texto. Esta parece boa (<code>n</code> é um número qualquer):</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>E → E + E
+E → E * E
+E → n</code></pre></div>
+<p>Ela gera <code>n+n*n</code> de <strong>dois</strong> jeitos:</p>
+<ul>
+<li><code>(2+3)*4</code>: a soma embaixo, a multiplicação em cima: 20;</li>
+<li><code>2+(3*4)</code>: o contrário: 14.</li>
+</ul>
+<p>Uma gramática que dá duas árvores para o mesmo texto é <strong>ambígua</strong>. O texto é aceito, e o significado fica indefinido. Para <code>n+n+n+n</code>, já são cinco árvores.</p>
+<p><strong>Árvore e sequência de trocas</strong> não são a mesma coisa. Com <code>n+n</code>, posso trocar primeiro o <code>E</code> da esquerda ou o da direita, e a árvore é igual. Por isso se combina uma ordem: a <strong>derivação mais à esquerda</strong> troca sempre o primeiro nome, e a <strong>mais à direita</strong>, o último. Cada árvore tem uma só de cada. Ambígua, então, é a gramática com duas derivações <strong>mais à esquerda</strong> para o mesmo texto.</p>
+<p>Ligue cada texto em andamento aos que saem dele com uma troca: é o <strong>grafo da gramática</strong>. Com <code>S → ( S ) | ε</code>, do <code>S</code> saem <code>( S )</code> e o texto vazio; do <code>( S )</code> saem <code>( ( S ) )</code> e <code>( )</code>; e assim por diante. Ele quase sempre é infinito, e por isso ninguém o desenha inteiro. Ler um texto é procurar um caminho nele. Quem parte do primeiro nome é <strong>descendente</strong>; quem parte do texto e volta é <strong>ascendente</strong>.</p>
+<p>A <a href="/laboratorio/da-regra-a-arvore">demonstração</a> desenha as duas árvores de <code>2+3*4</code>, lê a conta com três funções, junta <code>8-3-2</code> pela esquerda e mostra quatro erros.</p>
+<h3 id="o-conserto-um-andar-para-cada-forca">O conserto: um andar para cada força</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>E → E + T  |  E - T  |  T   soma e subtração juntam termos
+T → T * F  |  F       o termo junta fatores
+F → n  |  ( E )       o fator é número, ou recomeça entre parênteses</code></pre></div>
+<p>Para somar, é preciso ter termos prontos. Logo, a multiplicação acontece antes. Agora há <strong>uma</strong> árvore só para cada texto.</p>
+<p>E como o <code>E</code> está à esquerda do sinal, as contas do mesmo nível se juntam da esquerda para a direita: <code>8-3-2</code> é 3, e não 7.</p>
+<h3 id="exemplo-completo-tres-funcoes">Exemplo completo: três funções</h3>
+<p>Cada andar vira uma função. Mas há um problema: uma função que começa chamando a si mesma nunca para. É a <strong>recursão à esquerda</strong>. A saída é ler o primeiro e repetir enquanto houver sinal. Veja o <code>while</code> de <code>soma</code> e de <code>termo</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const CONTAS = { '+': (a, b) =&gt; a + b, '-': (a, b) =&gt; a - b, '*': (a, b) =&gt; a * b, '/': (a, b) =&gt; a / b };
+function pedacos(texto) {
+  const lista = [...texto.matchAll(/\d+(\.\d+)?|\S/g)].map((m) =&gt; ({ valor: m[0], posicao: m.index }));
+  const estranho = lista.find((p) =&gt; !/^(\d.*|[-+*/()])$/.test(p.valor));
+  if (estranho) throw new Error(`não conheço &quot;${estranho.valor}&quot; na posição ${estranho.posicao}`);
+  return lista;
+}
+function arvore(texto) {
+  const p = pedacos(texto);
+  let i = 0;
+  const e = (...sinais) =&gt; sinais.includes(p[i]?.valor);
+  const falha = (falta) =&gt; {
+    throw new Error(p[i] ? `esperava ${falta}, veio &quot;${p[i].valor}&quot; na posição ${p[i].posicao}` : `esperava ${falta}, e o texto acabou`);
+  };
+  function soma() {                      // soma  → termo { (+|-) termo }
+    let a = termo();
+    while (e('+', '-')) a = [p[i++].valor, a, termo()];
+    return a;
+  }
+  function termo() {                     // termo → fator { (*|/) fator }
+    let a = fator();
+    while (e('*', '/')) a = [p[i++].valor, a, fator()];
+    return a;
+  }
+  function fator() {                     // fator → número | ( soma ) | - fator
+    if (/^\d/.test(p[i]?.valor)) return Number(p[i++].valor);
+    if (e('-')) { i++; return ['-', 0, fator()]; }
+    if (!e('(')) falha('um número ou &quot;(&quot;');
+    i++;
+    const a = soma();
+    if (!e(')')) falha('&quot;)&quot;');
+    i++;
+    return a;
+  }
+  const a = soma();
+  if (i &lt; p.length) falha('o fim');
+  return a;
+}
+const calcular = (a) =&gt; (typeof a === 'number' ? a : CONTAS[a[0]](calcular(a[1]), calcular(a[2])));
+console.log(calcular(arvore('2+3*4'))); // 14</code></pre></div>
+<p>Como tirar qualquer recursão à esquerda está no <a href="/disciplinas/linguagens-formais/arrumar-a-gramatica">capítulo 8</a>, e como trocar as funções por uma tabela, no <a href="/disciplinas/linguagens-formais/a-tabela-que-le-o-programa">capítulo 9</a>. O <code>fator</code> também aceita o sinal de menos na frente, como em <code>-2*3</code>. São três etapas, as mesmas de um compilador:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: três funções: Etapa, Entra, Sai" tabindex="0"><table>
+<thead><tr><th scope="col">Etapa</th><th scope="col">Entra</th><th scope="col">Sai</th></tr></thead>
+<tbody>
+<tr><td>pedaços</td><td><code>2+3*4</code></td><td><code>2</code> <code>+</code> <code>3</code> <code>*</code> <code>4</code></td></tr>
+<tr><td>árvore</td><td>os pedaços</td><td><code><span class="guia-inteiro">[&quot;+&quot;,</span> 2, <span class="guia-inteiro">[&quot;*&quot;,</span> 3, 4]]</code></td></tr>
+<tr><td>conta</td><td>a árvore</td><td>14</td></tr>
+</tbody></table></div>
+<p>A primeira é uma máquina finita, dos capítulos 1 e 2. A segunda precisa da recursão. O Python descreve a <a href="https://docs.python.org/3/reference/lexical_analysis.html" target="_blank" rel="noopener noreferrer">mesma divisão<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="metade-do-trabalho-sao-os-erros">Metade do trabalho são os erros</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Metade do trabalho são os erros: Texto, Resposta" tabindex="0"><table>
+<thead><tr><th scope="col">Texto</th><th scope="col">Resposta</th></tr></thead>
+<tbody>
+<tr><td><code>2+</code></td><td>esperava um número ou &quot;(&quot;, e o texto acabou</td></tr>
+<tr><td><code><span class="guia-inteiro">2 $ 3</span></code></td><td>não conheço &quot;$&quot; na posição 2</td></tr>
+<tr><td><code><span class="guia-inteiro">2 3</span></code></td><td>esperava o fim, veio &quot;3&quot; na posição 2</td></tr>
+<tr><td><code>(2+3</code></td><td>esperava &quot;)&quot;, e o texto acabou</td></tr>
+</tbody></table></div>
+<p>A gramática dá a mensagem quase de graça: em cada ponto, o programa sabe o que podia vir.</p>
+<p><strong>Nunca use <code>eval</code></strong> para isso, como já avisa <a href="/disciplinas/padroes-de-projeto-em-java/o-roteiro-e-a-visita">Padrões de Projeto em Java</a>. Ele executa qualquer programa que a pessoa escrever. A nossa calculadora só conhece números e quatro contas.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva dez textos com a resposta esperada, e cinco errados.</li>
+<li>Ordene as operações da mais fraca para a mais forte.</li>
+<li>Faça uma regra para cada força. A mais fraca fica em cima.</li>
+<li>Troque a recursão à esquerda por repetição.</li>
+<li>Escreva uma função por regra.</li>
+<li>No fim, confira que não sobrou texto.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Rode a calculadora com <code>-2*3</code> e com <code>2--3</code>. Escreva antes o que espera. O segundo é erro ou é 5?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A gramática e a calculadora são as do resumo. O texto da conta fica entre crases, como no programa.</p>
+<h3 id="exercicios-arvores">Árvores</h3>
+<h4 id="exercicios-1-quantas-arvores">1. Quantas árvores</h4>
+<p><strong>Enunciado.</strong> Quantas árvores tem <code>n+n+n</code> na gramática ambígua? Isso muda o resultado da conta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Duas: juntar primeiro os da esquerda ou os da direita. Para a soma, o resultado é o mesmo. Se o sinal fosse o da subtração, não: <code>8-3-2</code> daria 3 ou 7.</p>
+</div></details>
+<h4 id="exercicios-2-dez-menos-dois-vezes-tres">2. Dez menos dois vezes três</h4>
+<p><strong>Enunciado.</strong> Escreva em forma de lista a árvore de <code>10-2*3</code>. Quanto dá a conta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Fica <code>[&quot;-&quot;, 10, [&quot;*&quot;, 2, 3]]</code>. A conta é 10 − 6, e dá <strong>4</strong>.</p>
+</div></details>
+<h3 id="exercicios-mudar-a-gramatica">Mudar a gramática</h3>
+<h4 id="exercicios-3-a-potencia">3. A potência</h4>
+<p><strong>Enunciado.</strong> Em JavaScript, <code>2**3**2</code> é 512, e não 64. O que muda na regra da gramática?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Ela junta pela <strong>direita</strong>: <code>P → F ** P | F</code>. A função lê o fator e, se houver <code>**</code>, chama a si mesma. Assim ela para, porque já leu algo antes. Confira a <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence" target="_blank" rel="noopener noreferrer">tabela da linguagem<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+</div></details>
+<h4 id="exercicios-4-parou-no-meio">4. Parou no meio</h4>
+<p><strong>Enunciado.</strong> O que a calculadora responde para <code>(2+</code>, com o parêntese aberto e a soma pela metade?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Esperava um número ou &quot;(&quot;, e o texto acabou. Ela ainda não reclama do parêntese: falta algo antes.</p>
+</div></details>
+<h3 id="exercicios-armadilhas">Armadilhas</h3>
+<h4 id="exercicios-5-o-senao-de-quem">5. O &quot;senão&quot; de quem</h4>
+<p><strong>Enunciado.</strong> Em <code>se A então se B então X senão Y</code>, de qual dos dois &quot;se&quot; é o &quot;senão&quot;?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Há duas árvores: o &quot;senão&quot; pode ser do primeiro ou do segundo &quot;se&quot;. As linguagens com chaves herdadas do C ligam ao mais próximo. Use sempre as chaves, e a dúvida some.</p>
+</div></details>
+<h4 id="exercicios-6-a-funcao-que-se-chama">6. A função que se chama</h4>
+<p><strong>Enunciado.</strong> Por que uma função <code>E</code> que começa chamando <code>E()</code> trava o programa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Ela se chama sem ter lido nada, e está no mesmo lugar de antes. A pilha de chamadas enche, e o programa para com erro.</p>
+</div></details>
+<h3 id="exercicios-aumentar-a-calculadora">Aumentar a calculadora</h3>
+<h4 id="exercicios-7-resto-da-divisao">7. Resto da divisão</h4>
+<p><strong>Enunciado.</strong> Acrescente à calculadora o resto da divisão, com o sinal <code>%</code>. Em que lugares mexer?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> No <code>termo</code>, ao lado de <code>*</code> e <code>/</code>, porque tem a mesma força. E em mais dois lugares: a lista de sinais e a tabela de contas. Esquecer o primeiro dá &quot;não conheço&quot;.</p>
+</div></details>
+<h4 id="exercicios-8-lista-com-virgulas">8. Lista com vírgulas</h4>
+<p><strong>Enunciado.</strong> Escreva a gramática de uma lista como <code>1,2,3</code>, sem vírgula sobrando no fim.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> <code>L → n | n , L</code>. Depois da vírgula é obrigatório vir uma lista. <code>1,2,</code> fica errado.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-a-mesma-conta-duas-respostas">1. A mesma conta, duas respostas</h3>
+<p>Quanto é <code>4^3^2</code>? A Wikipédia comparou programas. O Excel e o MATLAB juntam pela esquerda, (4³)², e respondem 4.096. A busca do Google e o Wolfram Alpha juntam pela direita, 4 elevado a 9, e respondem 262.144.</p>
+<p>Há outra armadilha no Excel: <code>=-2^2</code> dá 4, porque o sinal de menos tem mais força do que a potência. Na matemática escrita, o costume é −4. Nenhum dos programas errou a conta. Cada um tem a sua <strong>gramática</strong>. Na dúvida, ponha os parênteses.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Order_of_operations" target="_blank" rel="noopener noreferrer">Order of operations, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-desconto-escrito-por-quem-vende">2. O desconto escrito por quem vende</h3>
+<p><strong>Exemplo nosso.</strong> Numa loja, cada regra de desconto virava um pedido à equipe de programas. Criaram uma linguagem de cinco palavras: &quot;se total acima de 200 e cliente antigo, 10%&quot;. O leitor tem quatro funções. A mensagem de erro diz a palavra que faltou, e o setor de vendas passou a se virar sozinho.</p>
+<h3 id="usos-praticos-3-o-filtro-com-e-e-ou">3. O filtro com &quot;e&quot; e &quot;ou&quot;</h3>
+<p><strong>Exemplo nosso.</strong> Uma busca aceitava <code>aberto e JF ou BH</code>, e cada pessoa entendia de um jeito. A equipe escreveu a gramática, com o &quot;e&quot; mais forte do que o &quot;ou&quot;, e passou a mostrar a leitura na tela: &quot;(aberto e JF) ou BH&quot;. Quem queria outra coisa punha os parênteses na hora.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Linguagens Formais e Autômatos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria"><span>Anterior:</span> O que falta quando falta memória</a>
+          <a class="passar__depois" href="/disciplinas/linguagens-formais/o-mapa-do-que-da-e-do-que-nao-da"><span>Próximo:</span> O mapa do que dá e do que não dá</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

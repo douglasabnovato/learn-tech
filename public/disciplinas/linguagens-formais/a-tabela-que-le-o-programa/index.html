@@ -1,0 +1,373 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A tabela que lê o programa | Linguagens Formais e Autômatos | learnTECH</title>
+    <meta name="description" content="Primeiros, seguintes e as duas leituras: de cima para baixo, com LL(1), e de baixo para cima, com LR." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/a-tabela-que-le-o-programa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A tabela que lê o programa | Linguagens Formais e Autômatos | learnTECH" />
+    <meta property="og:description" content="Primeiros, seguintes e as duas leituras: de cima para baixo, com LL(1), e de baixo para cima, com LR." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/a-tabela-que-le-o-programa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/linguagens-formais">Linguagens Formais e Autômatos</a></li>
+            <li><span aria-current="page">A tabela que lê o programa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Linguagens Formais e Autômatos: capítulo 9 de 9</p>
+        <h1>A tabela que lê o programa</h1>
+        <p class="faixa__resumo">Primeiros, seguintes e as duas leituras: de cima para baixo, com LL(1), e de baixo para cima, com LR.</p>
+        <p class="faixa__meta"><span>11 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-tabela-que-le-o-programa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-toda-gramatica-ja-e-uma-maquina-com-pilha">A ideia central: toda gramática já é uma máquina com pilha</a></li>
+                  <li class="guia-sumario__n3"><a href="#primeiros-e-seguintes">Primeiros e seguintes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-tabela-e-a-leitura-de-n-n">Exemplo completo: a tabela e a leitura de n+n</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-baixo-para-cima">De baixo para cima</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-a-tabela-reclama">Quando a tabela reclama</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-tabela-ll-1">A tabela LL(1)</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-falta-o-parentese">1. Falta o parêntese</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-uma-lista-entre-colchetes">2. Uma lista entre colchetes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-recursao-na-tabela">3. Recursão na tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-comeco-comum">4. Começo comum</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-conflitos">Conflitos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-senao-na-tabela">5. O &quot;senão&quot; na tabela</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-empilhar-ou-reduzir">6. Empilhar ou reduzir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-de-baixo-para-cima">De baixo para cima</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quantas-reducoes">7. Quantas reduções</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-ficar-com-a-primeira">8. Ficar com a primeira</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-da-tabela-as-funcoes-escritas-a-mao">1. Da tabela às funções escritas à mão</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-aviso-de-conflito-que-ninguem-lia">2. O aviso de conflito que ninguém lia</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-linguagem-de-relatorios">3. A linguagem de relatórios</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>No capítulo 5, três funções leram uma conta. E se a linguagem tiver duzentas regras? Dá para tirar da gramática uma <strong>tabela</strong>, e um programa de quinze linhas lê qualquer gramática do tipo certo, como a <strong>LL(1)</strong> logo abaixo. É assim que muitas linguagens são lidas.</p>
+<p><strong>Antes de começar:</strong> a recursão à esquerda, do <a href="/disciplinas/linguagens-formais/arrumar-a-gramatica">capítulo 8</a>, e a pilha, do <a href="/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria">capítulo 4</a>.</p>
+<h3 id="a-ideia-central-toda-gramatica-ja-e-uma-maquina-com-pilha">A ideia central: toda gramática já é uma máquina com pilha</h3>
+<p>Ponha na pilha o primeiro nome da gramática. Depois, só há dois movimentos:</p>
+<ul>
+<li>no topo há um <strong>nome</strong>: troque-o por uma das regras dele;</li>
+<li>no topo há uma <strong>letra</strong>: ela tem de ser igual à que se está lendo. Tire as duas.</li>
+</ul>
+<p>Acabou o texto e a pilha está vazia: aceito. Um estado só basta. Essa máquina <strong>aposta</strong>: quando o nome tem várias regras, ela segue todas.</p>
+<p>Diferente do que houve no <a href="/disciplinas/linguagens-formais/seguir-todos-os-caminhos">capítulo 2</a>, aqui as apostas dão mais poder. Um texto igual ao seu contrário, como <code>abba</code>, pede adivinhar o meio, e <strong>nenhuma</strong> máquina com pilha faz isso sem apostar.</p>
+<p>Para ler rápido, queremos não apostar: olhar <strong>a próxima letra</strong> e saber a regra. É a análise <strong>LL(1)</strong>: lê da esquerda, abre primeiro o nome da esquerda, olha 1 à frente.</p>
+<h3 id="primeiros-e-seguintes">Primeiros e seguintes</h3>
+<p>A gramática das contas, sem recursão à esquerda:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>E → T E'
+E' → + T E' | ε
+T → F T'
+T' → * F T' | ε
+F → n | ( E )</code></pre></div>
+<p>Duas perguntas sobre cada nome:</p>
+<ul>
+<li><strong>Primeiros</strong> (FIRST): com que letras pode começar o que ele gera?</li>
+<li><strong>Seguintes</strong> (FOLLOW): que letras podem vir logo <strong>depois</strong> dele? O <code>$</code> é o fim do texto.</li>
+</ul>
+<div class="guia-tabela" role="region" aria-label="Tabela: Primeiros e seguintes: Nome, Primeiros, Some?, Seguintes" tabindex="0"><table>
+<thead><tr><th scope="col">Nome</th><th scope="col">Primeiros</th><th scope="col">Some?</th><th scope="col">Seguintes</th></tr></thead>
+<tbody>
+<tr><td><code>E</code></td><td><code>n</code> <code>(</code></td><td>não</td><td><code>$</code> <code>)</code></td></tr>
+<tr><td><code>E'</code></td><td><code>+</code></td><td>sim</td><td><code>$</code> <code>)</code></td></tr>
+<tr><td><code>T</code></td><td><code>n</code> <code>(</code></td><td>não</td><td><code>+</code> <code>$</code> <code>)</code></td></tr>
+<tr><td><code>T'</code></td><td><code>*</code></td><td>sim</td><td><code>+</code> <code>$</code> <code>)</code></td></tr>
+<tr><td><code>F</code></td><td><code>n</code> <code>(</code></td><td>não</td><td><code>*</code> <code>+</code> <code>$</code> <code>)</code></td></tr>
+</tbody></table></div>
+<p>Aqui, os seguintes só servem a quem some: <code>E'</code> some quando a próxima letra é o que vem depois dele. Na leitura de baixo para cima, eles voltam, para decidir a hora de juntar.</p>
+<h3 id="exemplo-completo-a-tabela-e-a-leitura-de-n-n">Exemplo completo: a tabela e a leitura de <code>n+n</code></h3>
+<p>Para cada regra, marque as letras com que ela começa. Se ela pode sumir, marque também os seguintes do nome:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a tabela e a leitura de n+n: n, (, +, *, ), $" tabindex="0"><table>
+<thead><tr><td></td><th scope="col"><code>n</code></th><th scope="col"><code>(</code></th><th scope="col"><code>+</code></th><th scope="col"><code>*</code></th><th scope="col"><code>)</code></th><th scope="col"><code>$</code></th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>E</code></th><td><code><span class="guia-inteiro">T E'</span></code></td><td><code><span class="guia-inteiro">T E'</span></code></td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row"><code>E'</code></th><td>–</td><td>–</td><td><code><span class="guia-inteiro">+ T E'</span></code></td><td>–</td><td><code>ε</code></td><td><code>ε</code></td></tr>
+<tr><th scope="row"><code>T</code></th><td><code><span class="guia-inteiro">F T'</span></code></td><td><code><span class="guia-inteiro">F T'</span></code></td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row"><code>T'</code></th><td>–</td><td>–</td><td><code>ε</code></td><td><code><span class="guia-inteiro">* F T'</span></code></td><td><code>ε</code></td><td><code>ε</code></td></tr>
+<tr><th scope="row"><code>F</code></th><td><code>n</code></td><td><code><span class="guia-inteiro">( E )</span></code></td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+<p>O traço é erro, e a linha diz o que cabia. Com <code>n+*</code>: &quot;esperava n ou (, veio *&quot;. O programa que usa a tabela é este:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const tabela = {
+  E: { n: &quot;T E'&quot;, '(': &quot;T E'&quot; },
+  &quot;E'&quot;: { '+': &quot;+ T E'&quot;, ')': '', $: '' },
+  T: { n: &quot;F T'&quot;, '(': &quot;F T'&quot; },
+  &quot;T'&quot;: { '+': '', '*': &quot;* F T'&quot;, ')': '', $: '' },
+  F: { n: 'n', '(': '( E )' },
+};
+function ler(texto) {
+  const pilha = ['$', 'E'], letras = [...texto, '$'];
+  let i = 0;
+  while (pilha.length) {
+    const topo = pilha.pop(), cabe = tabela[topo];
+    if (!cabe &amp;&amp; topo !== letras[i]) return `esperava ${topo}, veio ${letras[i]}`;
+    if (!cabe) i++;
+    else if (!(letras[i] in cabe)) return `esperava ${Object.keys(cabe).join(' ou ')}, veio ${letras[i]}`;
+    else pilha.push(...cabe[letras[i]].split(' ').filter(Boolean).reverse());
+  }
+  return 'certo';
+}
+console.log(ler('n+n'), '/', ler('n+*')); // certo / esperava n ou (, veio *</code></pre></div>
+<p>A leitura, com o topo da pilha à esquerda:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a tabela e a leitura de n+n: Pilha, Falta ler, Faz" tabindex="0"><table>
+<thead><tr><th scope="col">Pilha</th><th scope="col">Falta ler</th><th scope="col">Faz</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">E $</span></code></td><td><code>n+n$</code></td><td><code><span class="guia-inteiro">E → T E'</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">T E' $</span></code></td><td><code>n+n$</code></td><td><code><span class="guia-inteiro">T → F T'</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">F T' E' $</span></code></td><td><code>n+n$</code></td><td><code><span class="guia-inteiro">F → n</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">n T' E' $</span></code></td><td><code>n+n$</code></td><td><code><span class="guia-inteiro">confere n</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">T' E' $</span></code></td><td><code>+n$</code></td><td><code><span class="guia-inteiro">T' → ε</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">E' $</span></code></td><td><code>+n$</code></td><td><code>E' → + T E'</code></td></tr>
+<tr><td><code><span class="guia-inteiro">+ T E' $</span></code></td><td><code>+n$</code></td><td><code><span class="guia-inteiro">confere +</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">T E' $</span></code></td><td><code>n$</code></td><td><code><span class="guia-inteiro">T → F T'</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">F T' E' $</span></code></td><td><code>n$</code></td><td><code><span class="guia-inteiro">F → n</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">n T' E' $</span></code></td><td><code>n$</code></td><td><code><span class="guia-inteiro">confere n</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">T' E' $</span></code></td><td><code>$</code></td><td><code><span class="guia-inteiro">T' → ε</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">E' $</span></code></td><td><code>$</code></td><td><code><span class="guia-inteiro">E' → ε</span></code></td></tr>
+<tr><td><code>$</code></td><td><code>$</code></td><td><code>fim</code></td></tr>
+</tbody></table></div>
+<p>Se uma casa recebesse <strong>duas</strong> regras, a gramática não seria LL(1). Há três causas:</p>
+<ol>
+<li><strong>recursão à esquerda:</strong> as duas regras começam igual;</li>
+<li><strong>começo comum:</strong> <code>A → n | n ( L )</code>. Conserte <strong>fatorando</strong>: <code>A → n R</code> e <code>R → ( L ) | ε</code>;</li>
+<li><strong>quem some</strong> pode ser seguido pela mesma letra com que outra regra dele começa.</li>
+</ol>
+<p>As funções do capítulo 5 são essa tabela escrita à mão. A pilha é a das chamadas. O nome é <strong>descendente recursivo</strong>.</p>
+<h3 id="de-baixo-para-cima">De baixo para cima</h3>
+<p>O outro jeito começa pelas letras e <strong>junta</strong>. Só há dois movimentos: <strong>empilhar</strong> a próxima letra, ou <strong>reduzir</strong>, trocando o lado direito de uma regra, que está no topo, pelo nome dela. É a análise <strong>LR</strong>. Aqui, a gramática pode ter recursão à esquerda, a do capítulo 5 sem mexer:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>E → E + T | T
+T → T * F | F
+F → n | ( E )</code></pre></div>
+<p>Com o topo da pilha à direita:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: De baixo para cima: Pilha, Falta ler, Faz" tabindex="0"><table>
+<thead><tr><th scope="col">Pilha</th><th scope="col">Falta ler</th><th scope="col">Faz</th></tr></thead>
+<tbody>
+<tr><td>(nada)</td><td><code>n+n*n$</code></td><td><code><span class="guia-inteiro">empilha n</span></code></td></tr>
+<tr><td><code>n</code></td><td><code>+n*n$</code></td><td><code>reduz F → n</code></td></tr>
+<tr><td><code>F</code></td><td><code>+n*n$</code></td><td><code>reduz T → F</code></td></tr>
+<tr><td><code>T</code></td><td><code>+n*n$</code></td><td><code>reduz E → T</code></td></tr>
+<tr><td><code>E</code></td><td><code>+n*n$</code></td><td><code><span class="guia-inteiro">empilha +</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">E +</span></code></td><td><code>n*n$</code></td><td><code><span class="guia-inteiro">empilha n</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">E + n</span></code></td><td><code>*n$</code></td><td><code>reduz F → n</code></td></tr>
+<tr><td><code><span class="guia-inteiro">E + F</span></code></td><td><code>*n$</code></td><td><code>reduz T → F</code></td></tr>
+<tr><td><code><span class="guia-inteiro">E + T</span></code></td><td><code>*n$</code></td><td><code><span class="guia-inteiro">empilha *</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">E + T *</span></code></td><td><code>n$</code></td><td><code><span class="guia-inteiro">empilha n</span></code></td></tr>
+<tr><td><code><span class="guia-inteiro">E + T * n</span></code></td><td><code>$</code></td><td><code>reduz F → n</code></td></tr>
+<tr><td><code><span class="guia-inteiro">E + T * F</span></code></td><td><code>$</code></td><td><code>reduz T → T * F</code></td></tr>
+<tr><td><code><span class="guia-inteiro">E + T</span></code></td><td><code>$</code></td><td><code>reduz E → E + T</code></td></tr>
+<tr><td><code>E</code></td><td><code>$</code></td><td><code>aceita</code></td></tr>
+</tbody></table></div>
+<p>O momento decisivo é <code>E + T</code> com <code>*</code> à frente. Reduzir ali somaria primeiro. A tabela manda <strong>empilhar</strong>, porque depois de um <code>E</code> nunca vem <code>*</code>.</p>
+<h4 id="como-a-maquina-sabe">Como a máquina sabe</h4>
+<p>Cada estado é uma lista de <strong>itens</strong>: regras em que posso estar, com um ponto que marca até onde já li. O estado 9 é o do momento decisivo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>E → E + T ·
+T → T · * F</code></pre></div>
+<p>O primeiro diz: &quot;a regra acabou, posso reduzir&quot;. O segundo: &quot;se vier <code>*</code>, continuo&quot;. Com <code>*</code>, empilha. Reduz só com o que está nos <strong>seguintes</strong> de <code>E</code>: <code>+</code>, <code>)</code> e <code>$</code>. Não há letra nas duas listas, e por isso não há dúvida.</p>
+<p>Para montar os estados:</p>
+<ol>
+<li>acrescente uma regra de partida, <code>S' → E</code>, e comece com o ponto na frente dela;</li>
+<li><strong>fechar:</strong> se o ponto está antes de um nome, entram as regras dele, com o ponto no começo;</li>
+<li><strong>andar:</strong> para cada símbolo depois do ponto, passe o ponto por cima e feche. É outro estado, ou um que já existe;</li>
+<li>repita até não nascer nenhum.</li>
+</ol>
+<p>São <strong>12</strong> estados para esta gramática. Com as regras numeradas, 1 <code>E → E + T</code>, 2 <code>E → T</code>, 3 <code>T → T * F</code>, 4 <code>T → F</code>, 5 <code>F → n</code>, 6 <code>F → ( E )</code>, a tabela inteira é esta. <strong>e4</strong> é &quot;empilhe e vá para o estado 4&quot;; <strong>r2</strong>, &quot;reduza pela regra 2&quot;. As três últimas colunas dizem aonde ir depois de reduzir, e o traço é erro:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Como a máquina sabe: Estado \ letra, n, (, +, *, ), $, E, T, F" tabindex="0"><table>
+<thead><tr><th scope="col">Estado \ letra</th><th scope="col">n</th><th scope="col">(</th><th scope="col">+</th><th scope="col">*</th><th scope="col">)</th><th scope="col">$</th><th scope="col">E</th><th scope="col">T</th><th scope="col">F</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>e4</td><td>e5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row">1</th><td>–</td><td>–</td><td>e6</td><td>–</td><td>–</td><td>aceita</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">2</th><td>–</td><td>–</td><td>r2</td><td>e7</td><td>r2</td><td>r2</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">3</th><td>–</td><td>–</td><td>r4</td><td>r4</td><td>r4</td><td>r4</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">4</th><td>–</td><td>–</td><td>r5</td><td>r5</td><td>r5</td><td>r5</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">5</th><td>e4</td><td>e5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>8</td><td>2</td><td>3</td></tr>
+<tr><th scope="row">6</th><td>e4</td><td>e5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>9</td><td>3</td></tr>
+<tr><th scope="row">7</th><td>e4</td><td>e5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>10</td></tr>
+<tr><th scope="row">8</th><td>–</td><td>–</td><td>e6</td><td>–</td><td>e11</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">9</th><td>–</td><td>–</td><td>r1</td><td>e7</td><td>r1</td><td>r1</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">10</th><td>–</td><td>–</td><td>r3</td><td>r3</td><td>r3</td><td>r3</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">11</th><td>–</td><td>–</td><td>r6</td><td>r6</td><td>r6</td><td>r6</td><td>–</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+<p>É a versão simples, <strong>SLR</strong>. A <strong>LALR</strong> e a <strong>LR(1)</strong> olham melhor o que pode vir depois. Cada uma aceita tudo o que a anterior aceita, e mais: SLR, depois LALR, depois LR(1).</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Como a máquina sabe: Pergunta \ leitura, LL(1), LR" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta \ leitura</th><th scope="col">LL(1)</th><th scope="col">LR</th></tr></thead>
+<tbody>
+<tr><th scope="row">ordem</th><td>de cima para baixo</td><td>de baixo para cima</td></tr>
+<tr><th scope="row">decide</th><td>ao <strong>começar</strong> a regra</td><td>ao <strong>terminar</strong> a regra</td></tr>
+<tr><th scope="row">recursão à esquerda</th><td>não aceita</td><td>aceita</td></tr>
+<tr><th scope="row">à mão</th><td>fácil</td><td>quase nunca</td></tr>
+<tr><th scope="row">mensagem de erro</th><td>clara: sabe o que esperava</td><td>dá mais trabalho</td></tr>
+</tbody></table></div>
+<p>Toda gramática LL(1) é também LR(1), e há muitas LR(1) que não são LL(1).</p>
+<p>A <a href="/laboratorio/a-tabela-que-le-o-programa">demonstração</a> lê <code>n+n</code> de cima para baixo e <code>n+n*n</code> de baixo para cima, para num erro e mostra uma casa com duas ordens.</p>
+<h3 id="quando-a-tabela-reclama">Quando a tabela reclama</h3>
+<p>Na gramática ambígua <code>E → E + E | E * E | n</code>, depois de <code>E + E</code> com <code>*</code> à frente, cabem os dois: empilhar e reduzir. É um <strong>conflito</strong>. Ela tem <strong>quatro</strong>. Nenhuma gramática ambígua escapa: ambígua, sempre há conflito. O contrário não vale: há gramáticas sem ambiguidade que também dão conflito.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva a gramática com um andar por força, como no capítulo 5.</li>
+<li>Vai escrever à mão? Tire a recursão à esquerda e fatore.</li>
+<li>Calcule primeiros e seguintes, e preencha a tabela.</li>
+<li>Duas regras numa casa? Volte à gramática. Não escolha uma ao acaso.</li>
+<li>Vai usar um gerador? Leia <strong>todo</strong> aviso de conflito.</li>
+<li>Teste com textos certos, errados e cortados no meio.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha uma linguagem que você usa e procure a gramática dela na documentação. Ache a regra do &quot;se&quot; e veja como ela resolve o &quot;senão&quot;.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As gramáticas e as tabelas são as do resumo. O <code>$</code> é o fim do texto.</p>
+<h3 id="exercicios-a-tabela-ll-1">A tabela LL(1)</h3>
+<h4 id="exercicios-1-falta-o-parentese">1. Falta o parêntese</h4>
+<p><strong>Enunciado.</strong> O que a tabela LL(1) diz do texto <code>(n</code>, e por que ela só reclama no fim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> &quot;esperava ), veio $&quot;. O <code>E</code> de dentro terminou, e a pilha ainda tem o parêntese.</p>
+</div></details>
+<h4 id="exercicios-2-uma-lista-entre-colchetes">2. Uma lista entre colchetes</h4>
+<p><strong>Enunciado.</strong> Calcule primeiros e seguintes de <code>L → [ I ]</code>, <code>I → n R | ε</code> e <code>R → , n R | ε</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Primeiros: <code>[</code>; <code>n</code>; <code>,</code>. Seguintes: <code>$</code>; <code>]</code>; <code>]</code>. O <code>R</code> está no fim do <code>I</code>, e herda os seguintes dele. É LL(1).</p>
+</div></details>
+<h4 id="exercicios-3-recursao-na-tabela">3. Recursão na tabela</h4>
+<p><strong>Enunciado.</strong> A gramática <code>E → E + T | T</code> pode ser lida por uma tabela LL(1)?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não. As duas regras começam pelos primeiros de <code>T</code>: <code>n</code> e <code>(</code> ficam com duas regras cada.</p>
+</div></details>
+<h4 id="exercicios-4-comeco-comum">4. Começo comum</h4>
+<p><strong>Enunciado.</strong> As regras <code>C → x = E | x ( L )</code> começam igual. Fatore para a tabela decidir.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Fica <code>C → x R</code> e <code>R → = E | ( L )</code>. Lido o <code>x</code>, a letra seguinte decide qual das duas regras vale.</p>
+</div></details>
+<h3 id="exercicios-conflitos">Conflitos</h3>
+<h4 id="exercicios-5-o-senao-na-tabela">5. O &quot;senão&quot; na tabela</h4>
+<p><strong>Enunciado.</strong> Em <code>S → i S R | x</code> e <code>R → e S | ε</code>, <code>i</code> é &quot;se&quot; e <code>e</code> é &quot;senão&quot;. Onde está o conflito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Conflito em <code>R</code> com <code>e</code>: pode ler o senão ou sumir e deixá-lo para o &quot;se&quot; de fora. O costume é ler: ele fica com o &quot;se&quot; mais próximo.</p>
+</div></details>
+<h4 id="exercicios-6-empilhar-ou-reduzir">6. Empilhar ou reduzir</h4>
+<p><strong>Enunciado.</strong> Na gramática ambígua, com <code>E * E</code> na pilha e <code>+</code> à frente, o que fazer para a conta sair certa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Reduzir: a multiplicação é mais forte. É o que se declara a um gerador, como <strong>precedência</strong>.</p>
+</div></details>
+<h3 id="exercicios-de-baixo-para-cima">De baixo para cima</h3>
+<h4 id="exercicios-7-quantas-reducoes">7. Quantas reduções</h4>
+<p><strong>Enunciado.</strong> Quantas reduções houve na leitura de <code>n+n*n</code>, de baixo para cima?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <strong>8</strong>, uma por troca da árvore. Lidas de trás para a frente, são a derivação que troca sempre o nome mais à <strong>direita</strong>. É daí o R de LR.</p>
+</div></details>
+<h4 id="exercicios-8-ficar-com-a-primeira">8. Ficar com a primeira</h4>
+<p><strong>Enunciado.</strong> Duas regras caíram na mesma casa da tabela. Posso ficar com a primeira?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Só se souber o que muda, e tiver escrito um teste. No &quot;senão&quot;, é uma decisão da linguagem. Em geral, a segunda regra some em silêncio.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-da-tabela-as-funcoes-escritas-a-mao">1. Da tabela às funções escritas à mão</h3>
+<p>O GCC, um dos compiladores mais usados do mundo, começou com leitores LALR feitos por um gerador, o Bison. É a família LR deste capítulo. Aos poucos, trocou-os por funções escritas à mão, do tipo do capítulo 5: em 2004 para C++, e em 2006 para C e Objective-C. Em 2021, já eram todas assim.</p>
+<p>Não quer dizer que a tabela seja pior. Cada escolha tem preço: a tabela avisa de conflitos na gramática, e as funções à mão deixam controlar cada mensagem de erro.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/GNU_Compiler_Collection" target="_blank" rel="noopener noreferrer">GNU Compiler Collection, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O segundo parágrafo é nosso.</p>
+<h3 id="usos-praticos-2-o-aviso-de-conflito-que-ninguem-lia">2. O aviso de conflito que ninguém lia</h3>
+<p><strong>Exemplo nosso.</strong> Um gerador de leitores mostrava &quot;2 conflitos&quot; em toda compilação. Um dia passaram a 3, e ninguém notou. A regra nova nunca era usada: a antiga ganhava sempre, em silêncio. Hoje o projeto não compila se o número mudar.</p>
+<h3 id="usos-praticos-3-a-linguagem-de-relatorios">3. A linguagem de relatórios</h3>
+<p><strong>Exemplo nosso.</strong> Uma empresa ia usar um gerador para uma linguagem de seis comandos. Antes, escreveram a gramática no papel e fatoraram dois começos comuns. A tabela LL(1) saiu sem conflito, e o leitor virou sete funções. A maior parte do tempo foi para as mensagens de erro.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Linguagens Formais e Autômatos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/linguagens-formais/arrumar-a-gramatica"><span>Anterior:</span> Arrumar a gramática sem mudar a linguagem</a>
+          <a class="passar__depois" href="/disciplinas/linguagens-formais"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

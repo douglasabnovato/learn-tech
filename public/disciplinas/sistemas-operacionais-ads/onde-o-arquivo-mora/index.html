@@ -134,7 +134,7 @@
 <div class="guia-copiavel"><pre tabindex="0"><code>const tabela = { 12: 5, 5: 31, 31: 8, 8: 44, 44: 17, 17: -1 };
 function seguir(primeiro, posicao) {
   let bloco = primeiro, passos = 0;
-  while (passos &lt; posicao) { bloco = tabela[bloco]; passos++; }
+  while (passos &lt; posicao &amp;&amp; bloco !== -1) { bloco = tabela[bloco]; passos++; }
   return { bloco, passos };
 }
 const ficha = [12, 5, 31, 8, 44, 17];
@@ -144,7 +144,7 @@ console.log('juntos, a partir do 60:', { bloco: 60 + 4, passos: 0 });</code></pr
 <pre class="guia-tela" tabindex="0"><samp>corrente: { bloco: 44, passos: 4 }
 ficha:    { bloco: 44, passos: 0 }
 juntos, a partir do 60: { bloco: 64, passos: 0 }</samp></pre>
-<p>Os <code>passos</code> contam só os saltos de um bloco a outro. Olhar a ficha também custa uma consulta, sempre uma.</p>
+<p>O −1 marca o fim do arquivo. Por isso o laço para nele: pedir uma posição depois do fim devolve −1, e não um bloco qualquer. Os <code>passos</code> contam só os saltos de um bloco a outro. Olhar a ficha também custa uma consulta, sempre uma.</p>
 <div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: três jeitos de lembrar os blocos: Jeito, Bom, Ruim, Onde" tabindex="0"><table>
 <thead><tr><th scope="col">Jeito</th><th scope="col">Bom</th><th scope="col">Ruim</th><th scope="col">Onde</th></tr></thead>
 <tbody>

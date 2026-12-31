@@ -199,7 +199,7 @@ console.log([5, 10, 15, 20].map((n) =&gt; `${n} letras: ${tentativas(n)}`).join(
 10 letras: 1023
 15 letras: 32767
 20 letras: 1048575</samp></pre>
-<p>Cada letra a mais <strong>dobra</strong> o trabalho. Com 40 letras, seria mais de um trilhão. Três cuidados: limite o tamanho <strong>antes</strong> da expressão, a começar pelo tamanho do pedido inteiro, no servidor; evite repetição dentro de repetição, e teste com um texto comprido que quase combina.</p>
+<p>Cada letra a mais <strong>dobra</strong> o trabalho. O motivo, e o jeito de ler que não dobra, estão em <a href="/disciplinas/linguagens-formais/seguir-todos-os-caminhos">Linguagens Formais, capítulo 2</a>. Com 40 letras, seria mais de um trilhão. Três cuidados: limite o tamanho <strong>antes</strong> da expressão, a começar pelo tamanho do pedido inteiro, no servidor; evite repetição dentro de repetição, e teste com um texto comprido que quase combina.</p>
 <h3 id="arquivo-tambem-e-entrada">Arquivo também é entrada</h3>
 <p>O nome diz <code>vinheta.mp3</code>. O nome é um texto que a pessoa escreveu. Para arquivo, confira o tamanho, a lista curta de tipos aceitos e os primeiros bytes. Depois dê <strong>você</strong> um nome novo, e guarde fora da pasta que o site publica:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>const comeca = (bytes, marca) =&gt; marca.every((b, i) =&gt; bytes[i] === b);

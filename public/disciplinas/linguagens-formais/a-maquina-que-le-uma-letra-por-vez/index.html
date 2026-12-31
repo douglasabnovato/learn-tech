@@ -1,0 +1,294 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A máquina que lê uma letra por vez | Linguagens Formais e Autômatos | learnTECH</title>
+    <meta name="description" content="Estados, tabela e palavras: um campo de preço que sabe a diferença entre &quot;ainda não&quot; e &quot;nunca mais&quot;." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/a-maquina-que-le-uma-letra-por-vez" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A máquina que lê uma letra por vez | Linguagens Formais e Autômatos | learnTECH" />
+    <meta property="og:description" content="Estados, tabela e palavras: um campo de preço que sabe a diferença entre &quot;ainda não&quot; e &quot;nunca mais&quot;." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/a-maquina-que-le-uma-letra-por-vez" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/linguagens-formais">Linguagens Formais e Autômatos</a></li>
+            <li><span aria-current="page">A máquina que lê uma letra por vez</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Linguagens Formais e Autômatos: capítulo 1 de 9</p>
+        <h1>A máquina que lê uma letra por vez</h1>
+        <p class="faixa__resumo">Estados, tabela e palavras: um campo de preço que sabe a diferença entre &quot;ainda não&quot; e &quot;nunca mais&quot;.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-maquina-que-le-uma-letra-por-vez">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-estado-e-o-resumo-do-passado">A ideia central: estado é o resumo do passado</a></li>
+                  <li class="guia-sumario__n3"><a href="#contas-com-palavras-e-com-linguagens">Contas com palavras e com linguagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-12-5-3-e-5">Exemplo completo: 12.5, 3. e .5</a></li>
+                  <li class="guia-sumario__n3"><a href="#fazer-contas-com-maquinas">Fazer contas com máquinas</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-percorrer-e-desenhar">Percorrer e desenhar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-um-preco-pela-metade">1. Um preço pela metade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-pelo-menos-um-1">2. Pelo menos um 1</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-de-tres-em-tres">3. De três em três</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contas-com-maquinas">Contas com máquinas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-contrario-do-preco">4. O contrário do preço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-as-duas-de-uma-vez">5. As duas de uma vez</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-fora-do-texto">Fora do texto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-catraca">6. A catraca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-semaforo">7. O semáforo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-texto-vazio">8. O texto vazio</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-pagina-que-se-le-letra-por-letra">1. A página que se lê letra por letra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-campo-que-reclamava-cedo-demais">2. O campo que reclamava cedo demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-pedido-que-voltava-no-tempo">3. O pedido que voltava no tempo</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Você digita <code>3.</code> num campo de preço, e ele fica vermelho. Digita o <code>5</code>, e fica verde. Quem decide isso não precisa guardar o que você já escreveu. Precisa só saber <strong>em que ponto está</strong>. Este capítulo constrói essa máquina.</p>
+<p><strong>Antes de começar:</strong> a repetição e a tabela, de <a href="/disciplinas/algoritmos/decidir-e-repetir">Algoritmos, capítulo 3</a> e <a href="/disciplinas/algoritmos/matrizes">capítulo 6</a>.</p>
+<h3 id="a-ideia-central-estado-e-o-resumo-do-passado">A ideia central: estado é o resumo do passado</h3>
+<p>Um <strong>autômato finito</strong> tem cinco partes:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: estado é o resumo do passado: Parte, No campo de preço" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">No campo de preço</th></tr></thead>
+<tbody>
+<tr><td><strong>alfabeto</strong>: o que ele sabe ler</td><td>dígito (<code>D</code>) e ponto (<code>P</code>)</td></tr>
+<tr><td><strong>estados</strong>: os pontos em que pode estar</td><td>início, inteiro, ponto, decimal, erro</td></tr>
+<tr><td><strong>estado inicial</strong></td><td>início</td></tr>
+<tr><td><strong>estados finais</strong>: onde pode terminar bem</td><td>inteiro e decimal</td></tr>
+<tr><td><strong>passos</strong>: de onde, com que letra, para onde</td><td>a tabela abaixo</td></tr>
+</tbody></table></div>
+<p>Ele lê uma letra, muda de estado e esquece a letra. No fim, uma pergunta só: parou num estado final?</p>
+<p>Uma sequência de letras é uma <strong>palavra</strong>, mesmo que não queira dizer nada. A palavra sem letra nenhuma também conta: é a <strong>vazia</strong>. O conjunto de tudo o que ele aceita se chama <strong>linguagem</strong>. Ela pode ser infinita, e a tabela que a descreve é finita. Aqui, a linguagem é &quot;números com casas decimais opcionais&quot;.</p>
+<h3 id="contas-com-palavras-e-com-linguagens">Contas com palavras e com linguagens</h3>
+<p>A palavra vazia se escreve <strong>ε</strong>. Alguns livros usam λ. O <strong>comprimento</strong> é a quantidade de letras: |casa| = 4, e |ε| = 0.</p>
+<p><strong>Concatenar</strong> é pôr uma palavra depois da outra: <code>ab</code> com <code>c</code> dá <code>abc</code>. A ordem importa. E ε não muda nada: ε com <code>ab</code> dá <code>ab</code>.</p>
+<p>O alfabeto se chama Σ, e <strong>Σ\</strong>* são <strong>todas</strong> as palavras que se escrevem com ele, inclusive ε. Uma linguagem é uma parte de Σ\*. Como é um conjunto, vale unir, cruzar e tirar. Com L = {a, ab} e M = {b, ε}:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Contas com palavras e com linguagens: Conta, O que faz, Resultado" tabindex="0"><table>
+<thead><tr><th scope="col">Conta</th><th scope="col">O que faz</th><th scope="col">Resultado</th></tr></thead>
+<tbody>
+<tr><td>L ∪ M</td><td>está em uma ou na outra</td><td>{a, ab, b, ε}</td></tr>
+<tr><td>L · M</td><td>uma de L e, em seguida, uma de M</td><td>{a, ab, abb}</td></tr>
+<tr><td>M · M</td><td>duas de M</td><td>{ε, b, bb}</td></tr>
+<tr><td>M\*</td><td>zero ou mais de M</td><td>{ε, b, bb, bbb, ...}</td></tr>
+</tbody></table></div>
+<p>O segundo resultado tem 3 palavras, e não 4: <code>ab</code> sai de dois jeitos.</p>
+<p><strong>Não confunda.</strong> ∅ é a linguagem <strong>sem nenhuma</strong> palavra. {ε} tem <strong>uma</strong>, a vazia. A diferença aparece nas contas:</p>
+<ul>
+<li>L · ∅ = ∅, porque não há com quem juntar;</li>
+<li>L · {ε} = L, porque juntar nada não muda;</li>
+<li>∅\* = {ε}, porque repetir zero vezes sempre dá.</li>
+</ul>
+<p>É como 0 e 1 na multiplicação. Conjunto vazio e conjunto que contém o vazio estão em <a href="/disciplinas/matematica-e-logica/quem-esta-em-cada-lista">Matemática e Lógica, capítulo 1</a>.</p>
+<h3 id="exemplo-completo-12-5-3-e-5">Exemplo completo: 12.5, 3. e .5</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: 12.5, 3. e .5: Estou em, leio dígito, leio ponto" tabindex="0"><table>
+<thead><tr><th scope="col">Estou em</th><th scope="col">leio dígito</th><th scope="col">leio ponto</th></tr></thead>
+<tbody>
+<tr><td>início</td><td>inteiro</td><td>erro</td></tr>
+<tr><td><strong>inteiro</strong> (final)</td><td>inteiro</td><td>ponto</td></tr>
+<tr><td>ponto</td><td>decimal</td><td>erro</td></tr>
+<tr><td><strong>decimal</strong> (final)</td><td>decimal</td><td>erro</td></tr>
+<tr><td>erro</td><td>erro</td><td>erro</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>12.5</code>:</strong> início → inteiro → inteiro → ponto → <strong>decimal</strong>. Aceita.</li>
+<li><strong><code>3.</code>:</strong> início → inteiro → <strong>ponto</strong>. Não é final: recusa. Mas ainda há saída, e um campo gentil espera antes de reclamar.</li>
+<li><strong><code>.5</code>:</strong> início → erro → <strong>erro</strong>. Do erro ninguém sai: pode avisar na hora.</li>
+</ul>
+<p>A diferença entre &quot;ainda não&quot; e &quot;nunca mais&quot; está na tabela. Nenhum <code>if</code> a mais.</p>
+<p>O código só percorre a tabela. Troque a tabela, e ele serve para outra máquina:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const passos = {
+  'início': { D: 'inteiro', P: 'erro' },
+  inteiro: { D: 'inteiro', P: 'ponto' },
+  ponto: { D: 'decimal', P: 'erro' },
+  decimal: { D: 'decimal', P: 'erro' },
+  erro: { D: 'erro', P: 'erro' },
+};
+const finais = ['inteiro', 'decimal'];
+function percorre(texto) {               // só dígitos e pontos
+  let agora = 'início';
+  for (const c of texto) agora = passos[agora][c === '.' ? 'P' : 'D'];
+  return agora;
+}
+const aceita = (texto) =&gt; finais.includes(percorre(texto));
+console.log(['12.5', '3.', '.5'].map(aceita)); // [ true, false, false ]</code></pre></div>
+<h3 id="fazer-contas-com-maquinas">Fazer contas com máquinas</h3>
+<p><strong>O contrário.</strong> Troque os finais: quem era vira não final, e vice-versa. A máquina passa a aceitar exatamente o que recusava. É o que a teoria chama de <strong>complemento</strong>. Isso só vale se <strong>toda</strong> letra tiver destino em <strong>todo</strong> estado.</p>
+<p><strong>As duas ao mesmo tempo.</strong> Uma máquina aceita textos de <code>0</code> e <code>1</code> com quantidade par de zeros. Outra aceita os que terminam em <code>1</code>. Para exigir as duas coisas, ande com um dedo em cada tabela. O estado da máquina nova é o <strong>par</strong> de estados:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Fazer contas com máquinas: Estou em, leio 0, leio 1" tabindex="0"><table>
+<thead><tr><th scope="col">Estou em</th><th scope="col">leio 0</th><th scope="col">leio 1</th></tr></thead>
+<tbody>
+<tr><td>par, não</td><td>ímpar, não</td><td>par, sim</td></tr>
+<tr><td>ímpar, não</td><td>par, não</td><td>ímpar, sim</td></tr>
+<tr><td><strong>par, sim</strong> (final)</td><td>ímpar, não</td><td>par, sim</td></tr>
+<tr><td>ímpar, sim</td><td>par, não</td><td>ímpar, sim</td></tr>
+</tbody></table></div>
+<p>Se bastar uma das duas, a tabela é a mesma. Só mudam os finais.</p>
+<p>A <a href="/laboratorio/a-maquina-que-le-uma-letra-por-vez">demonstração</a> lê um preço letra por letra, mostra onde ainda há saída, anda em duas máquinas de uma vez e troca os finais.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Escreva três textos que devem passar e três que não devem. Inclua o texto vazio.</li>
+<li>Pergunte: o que preciso lembrar do que já li? Cada resposta diferente é um estado.</li>
+<li>Marque o inicial e os finais.</li>
+<li>Preencha a tabela inteira. Casa vazia é decisão adiada.</li>
+<li>Percorra os seis textos com o dedo.</li>
+<li>Só então escreva código.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Desenhe a tabela de algo com botões: micro-ondas, elevador ou tocador de música. Procure a casa que você não sabe preencher.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A máquina de preço e as máquinas de <code>0</code> e <code>1</code> são as do resumo.</p>
+<h3 id="exercicios-percorrer-e-desenhar">Percorrer e desenhar</h3>
+<h4 id="exercicios-1-um-preco-pela-metade">1. Um preço pela metade</h4>
+<p><strong>Enunciado.</strong> Percorra <code>10.</code> na máquina de preço. Ela aceita ou recusa esse texto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> início → inteiro → inteiro → ponto. Não é final: recusa.</p>
+</div></details>
+<h4 id="exercicios-2-pelo-menos-um-1">2. Pelo menos um 1</h4>
+<p><strong>Enunciado.</strong> Desenhe a máquina que aceita textos de <code>0</code> e <code>1</code> com pelo menos um <code>1</code>.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Dois estados. &quot;Ainda não vi&quot;: com <code>0</code> fica, com <code>1</code> vai para &quot;já vi&quot;. &quot;Já vi&quot; é final, e nele tudo fica.</p>
+</div></details>
+<h4 id="exercicios-3-de-tres-em-tres">3. De três em três</h4>
+<p><strong>Enunciado.</strong> Quantos estados bastam para aceitar textos em que a quantidade de <code>a</code> é múltipla de 3?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Três: resto 0, resto 1 e resto 2. A máquina não conta até o fim. Ela só guarda o resto.</p>
+</div></details>
+<h3 id="exercicios-contas-com-maquinas">Contas com máquinas</h3>
+<h4 id="exercicios-4-o-contrario-do-preco">4. O contrário do preço</h4>
+<p><strong>Enunciado.</strong> Trocando os finais da máquina de preço, que textos ela passa a aceitar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Tudo o que não é número: <code>3.</code>, <code>.5</code>, <code>1.2.3</code> e também o <strong>texto vazio</strong>, que para no início.</p>
+</div></details>
+<h4 id="exercicios-5-as-duas-de-uma-vez">5. As duas de uma vez</h4>
+<p><strong>Enunciado.</strong> O texto <code>0101</code> passa na máquina que exige as duas coisas ao mesmo tempo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Sim. Dois zeros, quantidade par, e termina em <code>1</code>. O caminho para em &quot;par, sim&quot;.</p>
+</div></details>
+<h3 id="exercicios-fora-do-texto">Fora do texto</h3>
+<h4 id="exercicios-6-a-catraca">6. A catraca</h4>
+<p><strong>Enunciado.</strong> Uma catraca está trancada. Moeda destranca; empurrar passa e tranca. E se vier moeda com ela destrancada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A tabela obriga a responder: trancada + moeda → destrancada; trancada + empurrar → trancada; destrancada + empurrar → trancada; destrancada + moeda → destrancada. A quarta casa revela que a segunda moeda se perde. É uma regra de negócio, e alguém precisa decidir.</p>
+</div></details>
+<h4 id="exercicios-7-o-semaforo">7. O semáforo</h4>
+<p><strong>Enunciado.</strong> O semáforo não aceita nem recusa textos. Como descrevê-lo com estados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Com uma máquina que <strong>mostra</strong> algo em cada estado: verde, amarelo, vermelho. Quando a saída depende só do estado, chama-se máquina de <strong>Moore</strong>. Quando depende do estado e da letra lida, como o troco que sai ao receber a moeda, é de <strong>Mealy</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-o-texto-vazio">8. O texto vazio</h4>
+<p><strong>Enunciado.</strong> Por que a máquina de &quot;quantidade par de zeros&quot; aceita o texto vazio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Porque zero é par. Se o vazio não serve, isso é outra regra, e pede um estado inicial que não seja final.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-a-pagina-que-se-le-letra-por-letra">1. A página que se lê letra por letra</h3>
+<p>A especificação do HTML descreve como o navegador separa as marcas do texto: uma <strong>máquina de estados</strong>. Ela começa no estado de dados. Ao ler um <code>&lt;</code>, passa para o estado de marca aberta. E segue assim, quase sempre consumindo um caractere por vez.</p>
+<p>O que acontece quando a página acaba no meio de uma marca também está escrito. Com <code>&lt;div id=</code>, por exemplo, a marca é ignorada. Como a tabela diz o que fazer em cada caso, navegadores diferentes podem ler do mesmo jeito uma página com defeito.</p>
+<p><strong>Fonte:</strong> <a href="https://html.spec.whatwg.org/multipage/parsing.html" target="_blank" rel="noopener noreferrer">HTML Standard, seção de leitura<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-campo-que-reclamava-cedo-demais">2. O campo que reclamava cedo demais</h3>
+<p><strong>Exemplo nosso.</strong> Num cadastro, o campo de telefone ficava vermelho no primeiro dígito. As pessoas apagavam e começavam de novo. A equipe separou dois avisos: &quot;incompleto&quot;, em cinza, e &quot;errado&quot;, em vermelho. O segundo só aparece quando nada do que se digite depois conserta.</p>
+<h3 id="usos-praticos-3-o-pedido-que-voltava-no-tempo">3. O pedido que voltava no tempo</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja guardava a situação do pedido num texto livre, e um pedido entregue voltou a &quot;novo&quot;. Fizeram a tabela: cinco situações nas linhas, seis ações nas colunas. Das trinta casas, vinte eram &quot;não pode&quot;. Ninguém tinha escrito isso antes, e o programa também não sabia.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Linguagens Formais e Autômatos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/linguagens-formais/seguir-todos-os-caminhos"><span>Próximo:</span> Seguir todos os caminhos ao mesmo tempo</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

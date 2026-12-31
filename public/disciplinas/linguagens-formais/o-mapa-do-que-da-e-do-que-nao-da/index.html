@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O mapa do que dá e do que não dá | Linguagens Formais e Autômatos | learnTECH</title>
+    <meta name="description" content="A hierarquia de Chomsky, a tabela CYK, duas pilhas, funções que são números e o programa que não pode existir." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/o-mapa-do-que-da-e-do-que-nao-da" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O mapa do que dá e do que não dá | Linguagens Formais e Autômatos | learnTECH" />
+    <meta property="og:description" content="A hierarquia de Chomsky, a tabela CYK, duas pilhas, funções que são números e o programa que não pode existir." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/o-mapa-do-que-da-e-do-que-nao-da" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/linguagens-formais">Linguagens Formais e Autômatos</a></li>
+            <li><span aria-current="page">O mapa do que dá e do que não dá</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Linguagens Formais e Autômatos: capítulo 6 de 9</p>
+        <h1>O mapa do que dá e do que não dá</h1>
+        <p class="faixa__resumo">A hierarquia de Chomsky, a tabela CYK, duas pilhas, funções que são números e o programa que não pode existir.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-mapa-do-que-da-e-do-que-nao-da">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-mais-memoria-mais-linguagens-menos-garantias">A ideia central: mais memória, mais linguagens, menos garantias</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-reconhecer-qualquer-gramatica-com-uma-tabela">Exemplo completo: reconhecer qualquer gramática com uma tabela</a></li>
+                  <li class="guia-sumario__n3"><a href="#duas-pilhas-ja-sao-tudo">Duas pilhas já são tudo</a></li>
+                  <li class="guia-sumario__n3"><a href="#so-com-funcoes">Só com funções</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-limite-o-programa-que-nao-pode-existir">O limite: o programa que não pode existir</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher-a-maquina">Passo a passo: escolher a máquina</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-onde-fica-no-mapa">Onde fica no mapa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quatro-linguagens">1. Quatro linguagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-tabela-cyk">A tabela CYK</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-pares-lado-a-lado">2. Dois pares lado a lado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-falta-fechar">3. Falta fechar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-tres-partes-na-regra">4. Três partes na regra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-dez-vezes-maior">5. Dez vezes maior</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-os-limites">Os limites</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-antivirus-perfeito">6. O antivírus perfeito</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-sem-repeticao">7. Sem repetição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-mais-forte">8. A mais forte</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-laco-que-acaba-por-falta-de-dinheiro">1. O laço que acaba por falta de dinheiro</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-alarme-que-dizia-nao-sei">2. O alarme que dizia &quot;não sei&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-formato-pequeno">3. O formato pequeno</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Um programa que avisa se outro programa vai travar seria muito útil. Ninguém escreveu um que acerte sempre. Não é falta de tempo: <strong>não existe</strong>. Este capítulo junta tudo num mapa, do campo de preço até esse limite.</p>
+<p><strong>Antes de começar:</strong> os capítulos <a href="/disciplinas/linguagens-formais/seguir-todos-os-caminhos">2</a>, <a href="/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria">4</a> e <a href="/disciplinas/linguagens-formais/da-regra-a-arvore">5</a>.</p>
+<h3 id="a-ideia-central-mais-memoria-mais-linguagens-menos-garantias">A ideia central: mais memória, mais linguagens, menos garantias</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: mais memória, mais linguagens, menos garantias: Tipo, Gramática, Máquina, Memória, Exemplo do que alcança, Exemplo do que escapa" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Gramática</th><th scope="col">Máquina</th><th scope="col">Memória</th><th scope="col">Exemplo do que alcança</th><th scope="col">Exemplo do que escapa</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>regular</td><td>finita</td><td>só o estado</td><td>número, data, palavra-chave</td><td>parênteses sem limite</td></tr>
+<tr><td>2</td><td>livre de contexto</td><td>com pilha</td><td>uma pilha</td><td>parênteses, contas, JSON sem conferir repetição</td><td><code>aaabbbccc</code></td></tr>
+<tr><td>1</td><td>sensível ao contexto</td><td>com fita limitada</td><td>espaço proporcional ao texto</td><td><code>aaabbbccc</code>, dois pedaços iguais</td><td>alguns problemas de tamanho absurdo</td></tr>
+<tr><td>0</td><td>sem restrição</td><td>de Turing</td><td>fita sem limite</td><td>tudo o que um programa calcula</td><td>decidir se um programa qualquer para</td></tr>
+</tbody></table></div>
+<p>É a <strong>hierarquia de Chomsky</strong>, e os tipos são dela: Noam Chomsky classificou as <strong>gramáticas</strong> pelo que uma regra pode ter do lado esquerdo. Nos tipos 3 e 2, um nome sozinho. No tipo 1, o nome pode ter vizinhos, e a troca nunca encurta o texto (fora o caso da palavra vazia). No tipo 0, vale tudo. Cada linha contém a de cima.</p>
+<p>Na última linha há uma diferença. A máquina de Turing <strong>reconhece</strong> os programas que param: roda, e um dia diz sim. Ela não <strong>decide</strong>: quando o programa não para, ela nunca diz não.</p>
+<p>Subir tem preço. Para duas máquinas finitas, dá para saber <strong>com certeza</strong> se fazem o mesmo (<a href="/disciplinas/linguagens-formais/conferir-a-maquina-antes-de-ligar">capítulo 3</a>). Para dois programas quaisquer, não dá. Por isso o conselho é usar a máquina <strong>mais fraca</strong> que resolva.</p>
+<h3 id="exemplo-completo-reconhecer-qualquer-gramatica-com-uma-tabela">Exemplo completo: reconhecer qualquer gramática com uma tabela</h3>
+<p>A calculadora do capítulo 5 pediu uma gramática arrumada à mão. O método <a href="https://en.wikipedia.org/wiki/CYK_algorithm" target="_blank" rel="noopener noreferrer">CYK<span class="sr-only"> (abre em nova aba)</span></a> aceita qualquer gramática deste tipo que não gere o texto vazio, com uma condição: cada regra vira <strong>duas partes</strong> ou <strong>uma letra</strong>. Isso não exclui ninguém: toda gramática livre de contexto pode ser reescrita assim, na <strong>forma normal de Chomsky</strong>. O <a href="/disciplinas/linguagens-formais/arrumar-a-gramatica">capítulo 8</a> mostra como. Para os parênteses:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>S → A B | A C | S S      A → (
+C → S B                  B → )</code></pre></div>
+<p>Agora preencha por tamanho. Para <code>(())</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: reconhecer qualquer gramática com uma tabela: Tamanho, Trecho, Quem gera, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Tamanho</th><th scope="col">Trecho</th><th scope="col">Quem gera</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>(</code> <code>(</code> <code>)</code> <code>)</code></td><td>A, A, B, B</td><td>direto</td></tr>
+<tr><td>2</td><td><code>()</code>, no meio</td><td>S</td><td>A e B</td></tr>
+<tr><td>3</td><td><code>())</code></td><td>C</td><td>S e B</td></tr>
+<tr><td>4</td><td><code>(())</code></td><td><strong>S</strong></td><td>A e C</td></tr>
+</tbody></table></div>
+<p>O texto inteiro sai do S: aceito. Cada trecho é calculado uma vez, a partir de trechos menores. Guardar o que já foi calculado, para não refazer, chama-se <strong>programação dinâmica</strong>.</p>
+<p>O custo cresce com o <strong>cubo</strong> do tamanho: texto dez vezes maior, cerca de mil vezes mais trabalho. Por isso as linguagens de programação preferem gramáticas arrumadas.</p>
+<h3 id="duas-pilhas-ja-sao-tudo">Duas pilhas já são tudo</h3>
+<p>Uma pilha não confere <code>aaabbbccc</code>. E <strong>duas</strong>? Ponha na da esquerda o que ficou para trás e na da direita o que vem pela frente. Passar uma letra de uma para outra é andar numa fita. O texto começa na da direita, com a primeira letra no topo. Com duas pilhas, a máquina finita vira uma <strong>máquina de Turing</strong>.</p>
+<p>Este programa risca um <code>a</code>, um <code>b</code> e um <code>c</code> por volta, e volta ao começo. Cada casa da tabela diz o estado novo, o que escrever e para que lado andar, direita (D) ou esquerda (E):</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const tabela = {
+  'início': { a: ['procura b', 'x', 'D'], y: ['confere', 'y', 'D'], _: ['sim', '_', 'D'] },
+  'procura b': { a: ['procura b', 'a', 'D'], y: ['procura b', 'y', 'D'], b: ['procura c', 'y', 'D'] },
+  'procura c': { b: ['procura c', 'b', 'D'], z: ['procura c', 'z', 'D'], c: ['volta', 'z', 'E'] },
+  volta: { a: ['volta', 'a', 'E'], b: ['volta', 'b', 'E'], y: ['volta', 'y', 'E'], z: ['volta', 'z', 'E'], x: ['início', 'x', 'D'] },
+  confere: { y: ['confere', 'y', 'D'], z: ['confere', 'z', 'D'], _: ['sim', '_', 'D'] },
+};
+function duasPilhas(texto) {
+  const esquerda = [], direita = [...texto].reverse();
+  let estado = 'início', passos = 0;
+  while (estado !== 'sim') {
+    passos++;
+    const regra = tabela[estado][direita.pop() ?? '_']; // _ é o fim do texto
+    if (!regra) return { aceita: false, passos };
+    const [novo, escreve, lado] = regra;
+    estado = novo;
+    if (lado === 'D') esquerda.push(escreve);
+    else direita.push(escreve, esquerda.pop() ?? '_');
+  }
+  return { aceita: true, passos };
+}
+console.log(duasPilhas('aaabbbccc')); // { aceita: true, passos: 46 }</code></pre></div>
+<p>Ele aceita <code>aaabbbccc</code> em <strong>46</strong> passos. Uma terceira pilha não acrescenta nada além de rapidez.</p>
+<h3 id="so-com-funcoes">Só com funções</h3>
+<p>Na mesma época, veio outra resposta para &quot;o que é calcular?&quot;, sem fita e sem estado: o <strong>cálculo lambda</strong>. Só há três coisas: um nome, uma função (a <strong>abstração</strong>) e uma <strong>aplicação</strong>. A função que devolve o que recebe é <code>λx.x</code>. Calcular é <strong>trocar</strong> o nome pelo valor, a <strong>redução beta</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>(λx.x x) y
+y y</code></pre></div>
+<p><strong>Cuidado com nomes iguais.</strong> Em <code>(λx.λy.x) y</code>, o <code>y</code> de fora não é o de dentro. Mude antes o nome do de dentro: <code>(λx.λa.x) y</code> vira <code>λa.y</code>. Sem isso, daria <code>λy.y</code>, que é outra função.</p>
+<p>E os números? O 2 é &quot;faça duas vezes&quot;: <code>λf.λx.f (f x)</code>. Somar <em>m</em> e <em>n</em> é fazer <em>n</em> vezes e depois <em>m</em> vezes. Em JavaScript, dá para rodar:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const dois = (f) =&gt; (x) =&gt; f(f(x));
+const tres = (f) =&gt; (x) =&gt; f(f(f(x)));
+const soma = (m) =&gt; (n) =&gt; (f) =&gt; (x) =&gt; m(f)(n(f)(x));
+const vezes = (m) =&gt; (n) =&gt; (f) =&gt; m(n(f));
+const ver = (n) =&gt; n((k) =&gt; k + 1)(0);</code></pre></div>
+<p><code>ver(soma(dois)(tres))</code> é <strong>5</strong>, e <code>ver(vezes(dois)(tres))</code> é <strong>6</strong>. Há também o laço sem fim: <code>(λx.x x) (λx.x x)</code> vira ele mesmo, para sempre.</p>
+<p>As duas respostas alcançam <a href="https://plato.stanford.edu/entries/lambda-calculus/" target="_blank" rel="noopener noreferrer">exatamente as mesmas funções<span class="sr-only"> (abre em nova aba)</span></a>. Que esse seja o limite de <strong>qualquer</strong> jeito de calcular é a <strong>tese de Church e Turing</strong>: ninguém achou exceção, e ela não é um teorema. As funções sem nome das linguagens de hoje vêm daí.</p>
+<p>A <a href="/laboratorio/o-mapa-do-que-da-e-do-que-nao-da">demonstração</a> preenche a tabela de <code>(())</code>, anda com duas pilhas, troca nomes por valores e faz a pergunta que derruba o <code>para</code>.</p>
+<h3 id="o-limite-o-programa-que-nao-pode-existir">O limite: o programa que não pode existir</h3>
+<p>Suponha que exista <code>para(programa, entrada)</code>, que sempre responde certo: verdadeiro se o programa termina, falso se roda para sempre. Escreva então:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>função teimoso(programa):
+    se para(programa, programa): rode para sempre
+    senão: termine</code></pre></div>
+<p>E pergunte: o que faz <code>teimoso(teimoso)</code>?</p>
+<ul>
+<li>Se <code>para</code> diz que termina, ele roda para sempre.</li>
+<li>Se <code>para</code> diz que roda para sempre, ele termina.</li>
+</ul>
+<p>Nos dois casos, <code>para</code> errou. Logo, ela não existe. Que faltam programas para quase todas as perguntas, o <a href="/disciplinas/linguagens-formais/infinitos-de-tamanhos-diferentes">capítulo 7</a> mostra contando. É o <strong>problema da parada</strong>, ligado ao <a href="https://plato.stanford.edu/entries/turing-machine/" target="_blank" rel="noopener noreferrer">trabalho de Turing<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>O limite é sobre acertar <strong>todos</strong> os casos. Ferramentas que acertam muitos, e dizem &quot;não sei&quot; no resto, existem e são ótimas.</p>
+<h3 id="passo-a-passo-escolher-a-maquina">Passo a passo: escolher a máquina</h3>
+<ol>
+<li>O problema tem um número fixo de situações? Máquina finita: tabela ou expressão regular.</li>
+<li>Há coisas dentro de coisas? Gramática, com um leitor pronto ou três funções.</li>
+<li>É preciso comparar partes distantes? Programa comum.</li>
+<li>Pedem para analisar o comportamento de um programa qualquer? Aceite &quot;não sei&quot; como resposta, e ponha limite de tempo.</li>
+<li>Confira a repetição de nomes e os tipos <strong>depois</strong> da árvore. Isso não é trabalho da gramática.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha três validações do seu projeto e diga a que linha do mapa cada uma pertence. Alguma usa ferramenta forte demais, ou fraca demais?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A gramática dos parênteses e a tabela CYK são as do resumo.</p>
+<h3 id="exercicios-onde-fica-no-mapa">Onde fica no mapa</h3>
+<h4 id="exercicios-1-quatro-linguagens">1. Quatro linguagens</h4>
+<p><strong>Enunciado.</strong> Que máquina basta para placa de carro, e-mail com tamanho máximo, HTML e &quot;há variável sem uso?&quot;?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Placa e e-mail limitado: finita. HTML: precisa de pilha, e a regra real tem muitos casos. Variável sem uso: programa que percorre a árvore.</p>
+</div></details>
+<h3 id="exercicios-a-tabela-cyk">A tabela CYK</h3>
+<h4 id="exercicios-2-dois-pares-lado-a-lado">2. Dois pares lado a lado</h4>
+<p><strong>Enunciado.</strong> Preencha a tabela CYK de <code>()()</code>. O texto é aceito pela gramática?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Tamanho 2: <code>()</code> no começo e no fim dão S; o meio, <code>)(</code>, nada. Tamanho 3: <code>()(</code> nada; <code>)()</code> nada. Tamanho 4: S com S dá <strong>S</strong>. Aceito.</p>
+</div></details>
+<h4 id="exercicios-3-falta-fechar">3. Falta fechar</h4>
+<p><strong>Enunciado.</strong> Preencha a tabela CYK de <code>(()</code>. Em que tamanho ela para?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Tamanho 2: só o <code>()</code> do fim dá S. Tamanho 3: seria preciso A com C, ou S com S, e o trecho do fim é S, não C. Recusado.</p>
+</div></details>
+<h4 id="exercicios-4-tres-partes-na-regra">4. Três partes na regra</h4>
+<p><strong>Enunciado.</strong> A regra <code>S → A S B</code> tem três partes. Como encaixá-la na tabela CYK?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Crie um nome para as duas últimas: <code>S → A C</code> e <code>C → S B</code>. É o que a gramática do exemplo fez.</p>
+</div></details>
+<h4 id="exercicios-5-dez-vezes-maior">5. Dez vezes maior</h4>
+<p><strong>Enunciado.</strong> A tabela CYK levou 1 segundo com 500 letras. Quanto levará com 5.000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O custo cresce com o cubo, e 10³ = 1.000. São perto de <strong>1.000</strong> segundos, uns 17 minutos.</p>
+</div></details>
+<h3 id="exercicios-os-limites">Os limites</h3>
+<h4 id="exercicios-6-o-antivirus-perfeito">6. O antivírus perfeito</h4>
+<p><strong>Enunciado.</strong> &quot;O nosso antivírus reconhece qualquer programa malicioso.&quot; O que há de errado na frase?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> &quot;Qualquer&quot;. Decidir o comportamento de todo programa cai no problema da parada. O resultado geral chama-se <strong>teorema de Rice</strong>. O antivírus pode reconhecer muitos, e vai errar em alguns.</p>
+</div></details>
+<h4 id="exercicios-7-sem-repeticao">7. Sem repetição</h4>
+<p><strong>Enunciado.</strong> Dá para saber se um programa sem repetição nem recursão termina?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Sim: sempre termina, porque só anda para a frente. O limite vale para o caso geral. Restringir a linguagem devolve a garantia.</p>
+</div></details>
+<h4 id="exercicios-8-a-mais-forte">8. A mais forte</h4>
+<p><strong>Enunciado.</strong> Por que não usar sempre a máquina mais forte, já que ela faz tudo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Porque você perde as respostas certas do capítulo 3: se duas versões são iguais, se aceita algo, qual é a menor diferença. A mais fraca que resolve é também a mais fácil de conferir.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-laco-que-acaba-por-falta-de-dinheiro">1. O laço que acaba por falta de dinheiro</h3>
+<p>No Ethereum, programas de qualquer pessoa rodam nas máquinas de todos. Como saber se um deles vai parar? Não se sabe. A saída foi cobrar por passo. Cada passo gasta <strong>gás</strong>, e cada pedido diz o máximo que aceita gastar.</p>
+<p>Um laço sem fim gasta tudo e é cortado. O que o programa mudou é desfeito, e o gás usado não volta. Uma transferência simples custa 21.000 unidades. Não é uma resposta ao problema da parada: é um jeito de não precisar dela.</p>
+<p><strong>Fonte:</strong> <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener noreferrer">Ethereum, gás e taxas<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A ligação com o problema da parada é nossa.</p>
+<h3 id="usos-praticos-2-o-alarme-que-dizia-nao-sei">2. O alarme que dizia &quot;não sei&quot;</h3>
+<p><strong>Exemplo nosso.</strong> Uma ferramenta procurava erros no código e marcava tudo como certo ou errado. Metade dos alarmes era falsa, e a equipe parou de ler. Na versão nova há três respostas: &quot;certo&quot;, &quot;errado&quot; e &quot;não consegui decidir&quot;. Os erros de verdade voltaram a ser lidos.</p>
+<h3 id="usos-praticos-3-o-formato-pequeno">3. O formato pequeno</h3>
+<p><strong>Exemplo nosso.</strong> Um projeto usava uma linguagem de programação inteira como arquivo de configuração. Para saber o valor de um campo, era preciso rodar o arquivo. Trocaram por uma lista de &quot;nome = valor&quot;. Perderam os cálculos, que quase ninguém usava, e ganharam um validador de quarenta linhas que acerta sempre.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Linguagens Formais e Autômatos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/linguagens-formais/da-regra-a-arvore"><span>Anterior:</span> Da regra à árvore: uma calculadora que entende a ordem</a>
+          <a class="passar__depois" href="/disciplinas/linguagens-formais/infinitos-de-tamanhos-diferentes"><span>Próximo:</span> Infinitos de tamanhos diferentes</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O que falta quando falta memória | Linguagens Formais e Autômatos | learnTECH</title>
+    <meta name="description" content="Por que nenhuma máquina finita confere parênteses, o que uma pilha resolve e onde a pilha também para." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O que falta quando falta memória | Linguagens Formais e Autômatos | learnTECH" />
+    <meta property="og:description" content="Por que nenhuma máquina finita confere parênteses, o que uma pilha resolve e onde a pilha também para." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/linguagens-formais/o-que-falta-quando-falta-memoria" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/linguagens-formais">Linguagens Formais e Autômatos</a></li>
+            <li><span aria-current="page">O que falta quando falta memória</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Linguagens Formais e Autômatos: capítulo 4 de 9</p>
+        <h1>O que falta quando falta memória</h1>
+        <p class="faixa__resumo">Por que nenhuma máquina finita confere parênteses, o que uma pilha resolve e onde a pilha também para.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-que-falta-quando-falta-memoria">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-com-poucas-gavetas-duas-coisas-dividem-a-mesma">A ideia central: com poucas gavetas, duas coisas dividem a mesma</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-lema-do-bombeamento-sem-misterio">O lema do bombeamento, sem mistério</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-uma-pilha-resolve">Exemplo completo: uma pilha resolve</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-jogo-tambem-vale-para-a-pilha">O jogo também vale para a pilha</a></li>
+                  <li class="guia-sumario__n3"><a href="#contas-que-nao-saem-da-familia">Contas que não saem da família</a></li>
+                  <li class="guia-sumario__n3"><a href="#entao-por-que-o-meu-editor-usa-expressao-regular">Então por que o meu editor usa expressão regular?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-qual-ferramenta">Passo a passo: qual ferramenta?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-funcao-e-a-pilha">A função e a pilha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-fechou-na-ordem-errada">1. Fechou na ordem errada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-abertos">2. Dois abertos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-precisa-mesmo-de-pilha">Precisa mesmo de pilha?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-ate-tres-niveis">3. Até três níveis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-so-um-contador">4. Só um contador</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-tantos-01-quantos-10">5. Tantos 01 quantos 10</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-alem-da-pilha">Além da pilha</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-tres-quantidades">6. Três quantidades</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-meio-do-palindromo">7. O meio do palíndromo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-onde-esta-o-laco">8. Onde está o laço</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-quantas-caixas-dentro-de-caixas">1. Quantas caixas dentro de caixas?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-primeira-caixa-dentro-da-outra">2. A primeira caixa dentro da outra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-faltou-fechar-mas-onde">3. &quot;Faltou fechar, mas onde?&quot;</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Todo editor de código avisa: &quot;este parêntese não foi fechado&quot;. Parece fácil como o campo de preço do capítulo 1. Não é. <strong>Nenhuma</strong> máquina daquele tipo consegue, com quantos estados você quiser. Este capítulo mostra por quê, e o que basta acrescentar.</p>
+<p><strong>Antes de começar:</strong> estados e tabela, do <a href="/disciplinas/linguagens-formais/a-maquina-que-le-uma-letra-por-vez">capítulo 1</a>. A pilha está em <a href="/disciplinas/estrutura-de-dados-1/pilhas-e-filas">Estrutura de Dados I, capítulo 7</a>.</p>
+<h3 id="a-ideia-central-com-poucas-gavetas-duas-coisas-dividem-a-mesma">A ideia central: com poucas gavetas, duas coisas dividem a mesma</h3>
+<p>Suponha uma máquina que confere parênteses e tem 5 estados. Dê a ela só aberturas: nenhuma, <code>(</code>, <code>((</code>, <code>(((</code>, <code>((((</code>, <code>(((((</code>. São <strong>6</strong> situações para 5 estados. Duas delas param no mesmo. É o princípio de <a href="/disciplinas/matematica-e-logica/contar-sem-listar">Contar sem listar</a>: mais pombos que casas.</p>
+<p>Digamos que <code>((</code> e <code>(((((</code> pararam juntas. Agora feche com <code>))</code>. Do mesmo estado, com as mesmas letras, a máquina chega ao mesmo fim. Ela aceita as duas ou recusa as duas. Mas <code>(())</code> está certo, e <code>((((())</code> não está. <strong>Ela erra uma.</strong></p>
+<p>Com mil estados, use mil aberturas a mais. O argumento não muda.</p>
+<h3 id="o-lema-do-bombeamento-sem-misterio">O lema do bombeamento, sem mistério</h3>
+<p>A mesma ideia tem nome e virou um jogo:</p>
+<ol>
+<li>O outro diz que existe uma máquina com <em>n</em> estados.</li>
+<li>Você escolhe um texto da linguagem com <em>n</em> letras ou mais.</li>
+<li>Ele mostra onde está o laço: um pedaço não vazio, nas primeiras <em>n</em> letras.</li>
+<li>Você repete o pedaço. Se o texto sair da linguagem, a máquina não existe.</li>
+</ol>
+<p>Para parênteses, escolha <em>n</em> aberturas e <em>n</em> fechamentos. O laço cai nas aberturas. Repita: sobram aberturas. Você ganhou.</p>
+<p>Em uma linha: se L é regular, existe <em>n</em> tal que toda palavra de L com <em>n</em> letras ou mais se parte em x·y·z, com |xy| ≤ <em>n</em>, y ≠ ε, e x·yⁱ·z em L para todo i ≥ 0.</p>
+<p><strong>Cuidado:</strong> o jogo só serve para provar que <strong>não</strong> dá. Perder uma rodada não prova que dá.</p>
+<h3 id="exemplo-completo-uma-pilha-resolve">Exemplo completo: uma pilha resolve</h3>
+<p>Uma <strong>pilha</strong> guarda o que falta fechar. Só se mexe no topo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function fecha(texto) {                 // a máquina com pilha dos parênteses
+  const par = { ')': '(', ']': '[', '}': '{' }, pilha = [];
+  for (const [i, c] of [...texto].entries()) {
+    if ('([{'.includes(c)) pilha.push({ c, i });
+    else if (c in par &amp;&amp; pilha.pop()?.c !== par[c]) return `erro na posição ${i}`;
+  }
+  return pilha.length ? `ficou aberto na posição ${pilha.at(-1).i}` : 'certo';
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: uma pilha resolve: Texto, Resposta" tabindex="0"><table>
+<thead><tr><th scope="col">Texto</th><th scope="col">Resposta</th></tr></thead>
+<tbody>
+<tr><td><code><span class="guia-inteiro">f(a[1])</span></code></td><td>certo</td></tr>
+<tr><td><code>(]</code></td><td>erro na posição 1</td></tr>
+<tr><td><code>((a)</code></td><td>ficou aberto na posição 0</td></tr>
+</tbody></table></div>
+<p>As posições contam a partir de zero. Guardar a posição junto com o símbolo não ajuda a decidir. Ajuda a <strong>explicar</strong>.</p>
+<p>A <a href="/laboratorio/o-que-falta-quando-falta-memoria">demonstração</a> põe seis textos em cinco estados, confere parênteses com a pilha à vista, aponta dois erros e repete um pedaço de <code>aaabbbccc</code>.</p>
+<h3 id="o-jogo-tambem-vale-para-a-pilha">O jogo também vale para a pilha</h3>
+<p>As linguagens que uma pilha alcança chamam-se <strong>livres de contexto</strong>. Elas também têm limite, e a prova é parecida.</p>
+<p>Num texto longo, a árvore da gramática fica alta. Num caminho com mais andares do que nomes, algum <strong>nome se repete</strong>. O pedaço entre as duas vezes pode ser repetido, e ele põe texto <strong>dos dois lados</strong>. É o bombeamento com dois pedaços: há uma janela de no máximo <em>n</em> letras, e dentro dela dois pedaços, não os dois vazios, que se repetem <strong>juntos</strong>. Em uma linha: a palavra se parte em u·v·x·y·z, com |vxy| ≤ <em>n</em>, vy ≠ ε, e u·vⁱ·x·yⁱ·z na linguagem para todo i ≥ 0.</p>
+<p>Jogue com <code>aaabbbccc</code> e janela de 3. Ela nunca pega <code>a</code> e <code>c</code> ao mesmo tempo. Repita os pedaços: no máximo dois tipos de letra crescem, e o terceiro fica para trás. Nenhuma pilha confere três quantidades iguais.</p>
+<h3 id="contas-que-nao-saem-da-familia">Contas que não saem da família</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Contas que não saem da família: Conta com linguagens, Regulares, Livres de contexto" tabindex="0"><table>
+<thead><tr><th scope="col">Conta com linguagens</th><th scope="col">Regulares</th><th scope="col">Livres de contexto</th></tr></thead>
+<tbody>
+<tr><td>uma <strong>ou</strong> outra</td><td>continua</td><td>continua</td></tr>
+<tr><td>uma <strong>depois</strong> da outra</td><td>continua</td><td>continua</td></tr>
+<tr><td>repetir</td><td>continua</td><td>continua</td></tr>
+<tr><td>ler ao contrário</td><td>continua</td><td>continua</td></tr>
+<tr><td>as duas <strong>ao mesmo tempo</strong></td><td>continua</td><td><strong>pode sair</strong></td></tr>
+<tr><td>o contrário (tudo o que ela recusa)</td><td>continua</td><td><strong>pode sair</strong></td></tr>
+<tr><td>ao mesmo tempo que uma <strong>regular</strong></td><td>continua</td><td>continua</td></tr>
+</tbody></table></div>
+<p>Por que sai? &quot;Tantos <code>a</code> quantos <code>b</code>, e depois qualquer número de <code>c</code>&quot; usa uma pilha. &quot;Qualquer número de <code>a</code>, e depois tantos <code>b</code> quantos <code>c</code>&quot;, também. As duas ao mesmo tempo dão a mesma quantidade dos três, como <code>aaabbbccc</code>, que nenhuma pilha confere.</p>
+<p>O contrário sai pelo mesmo motivo. &quot;As duas ao mesmo tempo&quot; é o contrário de &quot;ou uma falha, ou a outra falha&quot;. Se o contrário sempre continuasse na família, como o <strong>ou</strong> continua, &quot;as duas ao mesmo tempo&quot; também continuaria. E não continua.</p>
+<p>A tabela também serve para <strong>provar que não dá</strong>. &quot;Mesma quantidade de <code>a</code> e de <code>b</code>, em qualquer ordem&quot; é regular? Exija também &quot;todos os <code>a</code> antes dos <code>b</code>&quot;, que é regular. Se a primeira fosse, o resultado seria. Mas ele é <code>aaabbb</code>, que são parênteses com outro nome. Logo, não é.</p>
+<h3 id="entao-por-que-o-meu-editor-usa-expressao-regular">Então por que o meu editor usa expressão regular?</h3>
+<p>Porque as expressões das linguagens de hoje passaram do limite. <code>^(a*)b\1$</code> exige que os <code>a</code> de depois do <code>b</code> sejam iguais aos de antes, e nenhuma máquina finita faz isso. O <code>\1</code> guarda um pedaço do texto. O preço é a volta atrás do capítulo 2.</p>
+<p>A regra prática continua boa: <strong>se há coisas dentro de coisas, sem limite, expressão regular é a ferramenta errada.</strong> HTML, JSON e código têm isso.</p>
+<h3 id="passo-a-passo-qual-ferramenta">Passo a passo: qual ferramenta?</h3>
+<ol>
+<li>Escreva um texto pequeno, um médio e um com três níveis de coisas dentro de coisas.</li>
+<li>Existe um limite fixo de níveis? Uma máquina finita serve.</li>
+<li>Não existe? Precisa de pilha, ou de funções que chamam a si mesmas.</li>
+<li>Precisa comparar três quantidades, ou dois pedaços iguais? Uma pilha não basta: use um programa comum.</li>
+<li>Procure se já existe um leitor pronto. Para HTML e JSON, existe.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Rode a função <code>fecha</code> num arquivo de código seu. Se ela acusar erro num arquivo certo, descubra por quê. Dica: parênteses dentro de textos entre aspas.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A função <code>fecha</code> e o jogo do bombeamento são os do resumo.</p>
+<h3 id="exercicios-a-funcao-e-a-pilha">A função e a pilha</h3>
+<h4 id="exercicios-1-fechou-na-ordem-errada">1. Fechou na ordem errada</h4>
+<p><strong>Enunciado.</strong> O que a função <code>fecha</code> responde para o texto <code>([)]</code>, e por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Erro na posição 2. O topo é <code>[</code>, e veio <code>)</code>. As quantidades batem, e a ordem não.</p>
+</div></details>
+<h4 id="exercicios-2-dois-abertos">2. Dois abertos</h4>
+<p><strong>Enunciado.</strong> O que a função <code>fecha</code> responde para <code>{[</code>, em que nada foi fechado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Ela responde &quot;ficou aberto na posição 1&quot;, porque aponta o último aberto. Se preferir o primeiro, mostre o fundo da pilha.</p>
+</div></details>
+<h3 id="exercicios-precisa-mesmo-de-pilha">Precisa mesmo de pilha?</h3>
+<h4 id="exercicios-3-ate-tres-niveis">3. Até três níveis</h4>
+<p><strong>Enunciado.</strong> Conferir parênteses com no máximo 3 níveis, um dentro do outro, precisa de pilha?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não. Quatro estados, um por nível, e mais um de erro. O limite torna tudo finito.</p>
+</div></details>
+<h4 id="exercicios-4-so-um-contador">4. Só um contador</h4>
+<p><strong>Enunciado.</strong> Some 1 ao abrir e tire 1 ao fechar. Esse contador basta para conferir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Para um tipo só, sim, se o contador nunca ficar negativo e terminar em zero. Com dois tipos, não: <code>(]</code> engana.</p>
+</div></details>
+<h4 id="exercicios-5-tantos-01-quantos-10">5. Tantos 01 quantos 10</h4>
+<p><strong>Enunciado.</strong> Aceitar os textos de <code>0</code> e <code>1</code> com a mesma quantidade de <code>01</code> e de <code>10</code> exige contar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Não. Cada troca de <code>0</code> para <code>1</code> só pode ser seguida por uma de <code>1</code> para <code>0</code>. As quantidades são iguais quando o texto começa e termina com a mesma letra, ou é vazio. Uma máquina finita basta. <strong>Desconfie da primeira impressão.</strong></p>
+</div></details>
+<h3 id="exercicios-alem-da-pilha">Além da pilha</h3>
+<h4 id="exercicios-6-tres-quantidades">6. Três quantidades</h4>
+<p><strong>Enunciado.</strong> Uma pilha confere se <code>aaabbbccc</code> tem a mesma quantidade das três letras?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não. Ao conferir os <code>b</code>, a pilha se esvazia, e não sobra nada para os <code>c</code>. Dois contadores num programa comum resolvem.</p>
+</div></details>
+<h4 id="exercicios-7-o-meio-do-palindromo">7. O meio do palíndromo</h4>
+<p><strong>Enunciado.</strong> O que é difícil para a pilha ao conferir palíndromos, como <code>abba</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Saber onde está o meio. Com apostas, a máquina tenta todos. Com um sinal no meio, <code>ab#ba</code>, não precisa apostar. Diferente das máquinas finitas, <strong>com pilha as apostas dão mais poder</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-onde-esta-o-laco">8. Onde está o laço</h4>
+<p><strong>Enunciado.</strong> Uma máquina de 4 estados aceitou um texto de 6 letras. O que se pode garantir?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ler 6 letras passa por 7 estados, contando o inicial. Com só 4, algum se repete. O trecho entre as duas visitas pode ser repetido ou tirado, e o texto continua aceito.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-quantas-caixas-dentro-de-caixas">1. Quantas caixas dentro de caixas?</h3>
+<p>O JSON deixa pôr lista dentro de lista, sem limite. O documento que define o formato, porém, avisa quem escreve leitores: um leitor <strong>pode</strong> impor um limite à profundidade.</p>
+<p>O motivo é deste capítulo. Cada nível aberto ocupa um lugar na pilha, ou uma chamada de função à espera. Um texto com cem mil colchetes abertos é curto, e pode encher a memória reservada para as chamadas. Com o limite, a resposta é uma mensagem de erro, e não um programa caído.</p>
+<p><strong>Fonte:</strong> <a href="https://www.rfc-editor.org/rfc/rfc8259.txt" target="_blank" rel="noopener noreferrer">RFC 8259, seção 9<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A explicação do motivo é nossa.</p>
+<h3 id="usos-praticos-2-a-primeira-caixa-dentro-da-outra">2. A primeira caixa dentro da outra</h3>
+<p><strong>Exemplo nosso.</strong> Um script tirava preços de uma página com expressão regular, da marca <code>&lt;div&gt;</code> até a primeira <code>&lt;/div&gt;</code>. Funcionou por oito meses. Um dia a loja pôs um selo dentro da caixa do preço, com a sua própria <code>&lt;/div&gt;</code>, e metade dos preços sumiu. Trocaram a expressão por um leitor de HTML, e o selo deixou de importar.</p>
+<h3 id="usos-praticos-3-faltou-fechar-mas-onde">3. &quot;Faltou fechar, mas onde?&quot;</h3>
+<p><strong>Exemplo nosso.</strong> Um editor de fórmulas dizia apenas &quot;parênteses incorretos&quot;. A função já tinha a pilha. Guardaram a posição junto com o símbolo e pintaram o parêntese culpado. Os pedidos de ajuda sobre fórmulas caíram pela metade no mês seguinte.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Linguagens Formais e Autômatos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/linguagens-formais/conferir-a-maquina-antes-de-ligar"><span>Anterior:</span> Conferir a máquina antes de ligar</a>
+          <a class="passar__depois" href="/disciplinas/linguagens-formais/da-regra-a-arvore"><span>Próximo:</span> Da regra à árvore: uma calculadora que entende a ordem</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
