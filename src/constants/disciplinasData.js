@@ -385,6 +385,13 @@ const disciplinasData = {
       "exercicios": 96
     },
     {
+      "nome": "Cálculo II",
+      "resumo": "Somar o que varia e medir com duas entradas: integral, técnicas, volumes, curvas de nível, gradiente e o melhor ponto com restrição.",
+      "caminho": "/disciplinas/calculo-2",
+      "capitulos": 10,
+      "exercicios": 80
+    },
+    {
       "nome": "Teoria dos Números",
       "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",
       "caminho": "/disciplinas/teoria-dos-numeros",
