@@ -123,7 +123,7 @@
 <div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: mandar um resumo junto: Conta, Como, Não percebe" tabindex="0"><table>
 <thead><tr><th scope="col">Conta</th><th scope="col">Como</th><th scope="col">Não percebe</th></tr></thead>
 <tbody>
-<tr><td>paridade</td><td>a quantidade de 1 é par?</td><td>dois bits trocados</td></tr>
+<tr><td><a href="/disciplinas/circuitos-digitais/o-bit-que-denuncia">paridade</a></td><td>a quantidade de 1 é par?</td><td>dois bits trocados</td></tr>
 <tr><td>soma</td><td>soma os pedaços</td><td>dois pedaços fora de ordem</td></tr>
 <tr><td>resto (<strong>CRC</strong>)</td><td>divide e manda o resto</td><td>alguns erros raros</td></tr>
 </tbody></table></div>
@@ -176,7 +176,7 @@
 <tr><td>100</td><td>37,0%</td></tr>
 </tbody></table></div>
 <p>Com muita gente, tende a <strong>36,8%</strong>. No ALOHA original, sem turnos, cai à metade: <strong>18,4%</strong>. Por isso se melhorou a regra: <strong>escutar antes</strong> de falar. A Ethernet de cabo compartilhado também escutava <strong>durante</strong>, parava na batida e sorteava a espera, com sorteio maior a cada nova batida (<strong>CSMA/CD</strong>). Para notar a batida, quem fala precisa ainda estar falando quando ela volta: a ida e a volta do sinal. Por isso o quadro tem no mínimo <strong>64 bytes</strong>. Com um comutador, cada um tem o seu fio, e a batida acabou.</p>
-<p>E corrigir o erro, no lugar de só notá-lo? Dá, com mais bits: é o que faz o código de <strong>Hamming</strong>. Vale quando repetir é caro, como num satélite.</p>
+<p>E corrigir o erro, no lugar de só notá-lo? Dá, com mais bits: é o que faz o código de <a href="/disciplinas/circuitos-digitais/o-bit-que-denuncia">Hamming</a>. Vale quando repetir é caro, como num satélite.</p>
 <h3 id="quando-so-ha-dois">Quando só há dois</h3>
 <p>Numa linha direta entre dois pontos, não há vez a disputar. O <strong>PPP</strong> cuida do resto: onde começa e termina o quadro, se chegou inteiro, quem é o outro, que endereço usar. Ele serviu a internet por telefone, e ainda aparece, adaptado, em muita fibra residencial: é o usuário e a senha que se põem no roteador.</p>
 <p>O byte <code>7e</code> marca <a href="https://www.rfc-editor.org/rfc/rfc1662.html" target="_blank" rel="noopener noreferrer">começo e fim<span class="sr-only"> (abre em nova aba)</span></a>. E se os dados tiverem um <code>7e</code>? Ele vira dois: <code>7d 5e</code>. O próprio <code>7d</code> vira <code>7d 5d</code>:</p>

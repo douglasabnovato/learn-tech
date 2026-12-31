@@ -1,0 +1,397 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enquanto todos dormem | Sistemas Operacionais (ADS) | learnTECH</title>
+    <meta name="description" content="Hora marcada com o cron, scripts que conferem e as armadilhas do terminal." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-ads/enquanto-todos-dormem" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Enquanto todos dormem | Sistemas Operacionais (ADS) | learnTECH" />
+    <meta property="og:description" content="Hora marcada com o cron, scripts que conferem e as armadilhas do terminal." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-ads/enquanto-todos-dormem" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-operacionais-ads">Sistemas Operacionais (ADS)</a></li>
+            <li><span aria-current="page">Enquanto todos dormem</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Operacionais (ADS): capítulo 9 de 10</p>
+        <h1>Enquanto todos dormem</h1>
+        <p class="faixa__resumo">Hora marcada com o cron, scripts que conferem e as armadilhas do terminal.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/enquanto-todos-dormem">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quando-o-que-e-como-saber">A ideia central: quando, o quê e como saber</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-cinco-campos">Quando: cinco campos</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-copia-que-mente">Exemplo completo: a cópia que mente</a></li>
+                  <li class="guia-sumario__n3"><a href="#escolher-e-repetir">Escolher e repetir</a></li>
+                  <li class="guia-sumario__n3"><a href="#editar-no-servidor-sem-mouse">Editar no servidor, sem mouse</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-erro-das-8-horas">O erro das 8 horas</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-que-se-le-por-ai">Cuidado com o que se lê por aí</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-automatizar-sem-se-enganar">Passo a passo: automatizar sem se enganar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-e-escrever-a-hora-marcada">Ler e escrever a hora marcada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-um-dia-por-mes">1. Um dia por mês</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-de-20-em-20">2. De 20 em 20</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-so-na-terca-dia-22">3. Só na terça, dia 22</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-script-que-engana">O script que engana</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-nome-vazio">4. Nome vazio</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-fim-que-esconde">5. O fim que esconde</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-funciona-no-terminal">6. Funciona no terminal</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decidir-com-cuidado">Decidir com cuidado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-um-em-cima-do-outro">7. Um em cima do outro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-no-mesmo-disco">8. No mesmo disco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-onde-fica-a-senha">9. Onde fica a senha</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-marque-fora-da-hora-cheia">1. Marque fora da hora cheia</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-computador-estava-desligado">2. O computador estava desligado</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-dia-de-abrir-a-copia">3. O dia de abrir a cópia</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Toda noite alguém da associação deveria copiar os documentos. Funcionou duas semanas. Tarefa repetida, com hora marcada e sem decisão, é do computador. Mas atenção: uma cópia automática que falha <strong>em silêncio</strong> é pior do que nenhuma, porque você conta com ela.</p>
+<p><strong>Para quem é.</strong> Quem já abriu um terminal e quer deixar uma tarefa por conta do computador.</p>
+<h3 id="a-ideia-central-quando-o-que-e-como-saber">A ideia central: quando, o quê e como saber</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quando, o quê e como saber: Parte, Quem cuida" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Quem cuida</th></tr></thead>
+<tbody>
+<tr><td>Quando</td><td>o <code>cron</code>, que olha o relógio a cada minuto</td></tr>
+<tr><td>O quê</td><td>um <em>script</em>: comandos num arquivo de texto</td></tr>
+<tr><td>Como saber que deu certo</td><td>o número de saída, o registro e <strong>alguém que confere</strong></td></tr>
+</tbody></table></div>
+<p>A terceira é a que todos esquecem.</p>
+<h3 id="quando-cinco-campos">Quando: cinco campos</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>40 22 * * 2-6   /home/ana/copiar.sh</code></pre></div>
+<p>Minuto, hora, dia do mês, mês e dia da semana (0 é domingo). Acima: 22h40, de terça a sábado. A linha completa, com as pastas, está no fim do capítulo.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando: cinco campos: Escrita, Quer dizer" tabindex="0"><table>
+<thead><tr><th scope="col">Escrita</th><th scope="col">Quer dizer</th></tr></thead>
+<tbody>
+<tr><td><code>*</code></td><td>qualquer valor</td></tr>
+<tr><td><code>5,35</code></td><td>no 5 e no 35</td></tr>
+<tr><td><code><span class="guia-inteiro">7-19</span></code></td><td>de 7 a 19</td></tr>
+<tr><td><code>*/10</code></td><td>de 10 em 10</td></tr>
+</tbody></table></div>
+<p>Um leitor pequeno dessas regras mostra a armadilha mais famosa:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function bate(campo, valor, minimo) {
+  return campo.split(',').some((parte) =&gt; {
+    const [faixa, passo = '1'] = parte.split('/');
+    const [de, ate] = faixa === '*' ? [minimo, Infinity] : faixa.includes('-') ? faixa.split('-').map(Number) : [Number(faixa), Number(faixa)];
+    return valor &gt;= de &amp;&amp; valor &lt;= ate &amp;&amp; (valor - de) % Number(passo) === 0;
+  });
+}
+function diasDoMes(regra, ano, mes) {
+  const [, , dia, , semana] = regra.split(' ');
+  const dias = [];
+  for (let d = 1; new Date(Date.UTC(ano, mes - 1, d)).getUTCMonth() === mes - 1; d++) {
+    const noDia = bate(dia, d, 1), naSemana = bate(semana, new Date(Date.UTC(ano, mes - 1, d)).getUTCDay(), 0);
+    if (dia !== '*' &amp;&amp; semana !== '*' ? noDia || naSemana : noDia &amp;&amp; naSemana) dias.push(d);
+  }
+  return dias;
+}
+console.log(diasDoMes('15 8 22 * *', 2027, 1));
+console.log(diasDoMes('15 8 * * 2', 2027, 1));
+console.log(diasDoMes('15 8 22 * 2', 2027, 1));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[ 22 ]
+[ 5, 12, 19, 26 ]
+[ 5, 12, 19, 22, 26 ]</samp></pre>
+<p>&quot;Dia 22&quot; <strong>e</strong> &quot;terça&quot; juntos parecem querer dizer &quot;terça-feira dia 22&quot;. Não: quando os dois campos estão preenchidos, basta <strong>um</strong> bater (<a href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener noreferrer">manual<span class="sr-only"> (abre em nova aba)</span></a>).</p>
+<h3 id="exemplo-completo-a-copia-que-mente">Exemplo completo: a cópia que mente</h3>
+<p>Rode os blocos numa pasta nova e vazia: <code>mkdir treino &amp;&amp; cd treino</code>. Eles criam, trocam e apagam arquivos.</p>
+<p>Este comando aparece em material de aula. Parece certo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>mkdir documentos copias
+echo &quot;ata de maio&quot; &gt; documentos/ata.txt
+echo &quot;cópia antiga&quot; &gt; copias/docs.tar.gz
+tar -cfz copias/docs.tar.gz documentos
+echo &quot;saiu com $?&quot;
+ls
+cat copias/docs.tar.gz</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>saiu com 0
+copias
+documentos
+z
+cópia antiga</samp></pre>
+<p>Saiu com 0, &quot;deu certo&quot;. Só que a cópia antiga <strong>não mudou</strong>, e surgiu um arquivo chamado <code>z</code>. A letra <code>f</code> quer dizer &quot;o nome do arquivo vem agora&quot;. Logo depois dela vem <code>z</code>. O certo é <code>-czf</code>, com o <code>f</code> por último.</p>
+<p>É por isso que o número de saída não basta. O script abaixo confere:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>rm z
+cat &gt; copiar.sh &lt;&lt;'FIM'
+#!/bin/bash
+set -eu
+origem=${1:?falta a pasta de origem}
+destino=${2:?falta a pasta de destino}
+novo=&quot;$destino/docs.novo&quot;
+trap 'rm -f &quot;$novo&quot;' EXIT
+tar -czf &quot;$novo&quot; &quot;$origem&quot;
+lista=$(tar -tzf &quot;$novo&quot;)
+quantos=$(printf '%s\n' &quot;$lista&quot; | grep -vc '/$' || true)
+if [ &quot;$quantos&quot; -eq 0 ]; then echo &quot;ERRO: cópia vazia&quot;; exit 1; fi
+mv &quot;$novo&quot; &quot;$destino/docs.tar.gz&quot;
+echo &quot;cópia pronta, $quantos arquivo(s)&quot;
+FIM
+bash copiar.sh documentos copias; echo &quot;saiu com $?&quot;
+bash copiar.sh pasta-que-nao-existe copias 2&gt;/dev/null; echo &quot;saiu com $?&quot;
+mkdir vazia; bash copiar.sh vazia copias; echo &quot;saiu com $?&quot;
+tar -xzOf copias/docs.tar.gz documentos/ata.txt</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>cópia pronta, 1 arquivo(s)
+saiu com 0
+saiu com 2
+ERRO: cópia vazia
+saiu com 1
+ata de maio</samp></pre>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a cópia que mente: Linha, Por quê" tabindex="0"><table>
+<thead><tr><th scope="col">Linha</th><th scope="col">Por quê</th></tr></thead>
+<tbody>
+<tr><td><code>#!/bin/bash</code></td><td>diz quem interpreta o arquivo</td></tr>
+<tr><td><code><span class="guia-inteiro">set -eu</span></code></td><td>para no primeiro erro, e em variável que não existe</td></tr>
+<tr><td><code>${1:?mensagem}</code></td><td>recusa rodar sem o dado</td></tr>
+<tr><td>aspas em <code>&quot;$novo&quot;</code></td><td>nome com espaço continua um nome só</td></tr>
+<tr><td><code>docs.novo</code> e depois <code>mv</code></td><td>se falhar no meio, a cópia boa de ontem fica</td></tr>
+<tr><td><code>trap '…' EXIT</code></td><td>ao sair, por bem ou por mal, apaga o <code>docs.novo</code> que tiver sobrado</td></tr>
+<tr><td><code>lista=$(tar <span class="guia-inteiro">-t…)</span></code></td><td><strong>abre</strong> a cópia; se ela estiver danificada, o script para aqui</td></tr>
+</tbody></table></div>
+<p>Quando a origem não existia, e quando estava vazia, o script parou, e a cópia boa ficou intacta.</p>
+<p>Falta uma coisa: este exemplo guarda só a <strong>última</strong> cópia. Se alguém estraga um arquivo e só percebe dois dias depois, a boa já foi trocada. Para voltar mais dias, ponha a data no nome, como <code>docs-$(date +%F).tar.gz</code>, e guarde pelo menos sete.</p>
+<h3 id="escolher-e-repetir">Escolher e repetir</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>for nome in ata.txt &quot;lista de maio.txt&quot; foto.png; do
+  case &quot;$nome&quot; in
+    *.txt) echo &quot;copiar: $nome&quot; ;;
+    *)     echo &quot;pular:  $nome&quot; ;;
+  esac
+done
+total=0
+for n in 3 4 5; do total=$((total + n)); done
+echo &quot;total: $total&quot;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>copiar: ata.txt
+copiar: lista de maio.txt
+pular:  foto.png
+total: 12</samp></pre>
+<div class="guia-tabela" role="region" aria-label="Tabela: Escolher e repetir: Comparar, Números, Textos" tabindex="0"><table>
+<thead><tr><th scope="col">Comparar</th><th scope="col">Números</th><th scope="col">Textos</th></tr></thead>
+<tbody>
+<tr><td>igual</td><td><code><span class="guia-inteiro">-eq</span></code></td><td><code>=</code></td></tr>
+<tr><td>diferente</td><td><code><span class="guia-inteiro">-ne</span></code></td><td><code>!=</code></td></tr>
+<tr><td>menor, maior</td><td><code><span class="guia-inteiro">-lt</span></code>, <code><span class="guia-inteiro">-gt</span></code></td><td>—</td></tr>
+<tr><td>vazio</td><td>—</td><td><code><span class="guia-inteiro">-z</span></code></td></tr>
+</tbody></table></div>
+<p>O <em>shell</em> só faz conta com inteiros: <code>$((47 / 6))</code> dá 7.</p>
+<p>Para conferir o <strong>formato</strong> de um texto, o <code>[[ … =~ … ]]</code> aceita uma expressão regular:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for nome in ata-2027-05.txt ata-maio.txt ata-2027-5.txt antiga-ata-2027-05.txt; do
+  if [[ $nome =~ ^ata-[0-9]{4}-[0-9]{2}\.txt$ ]]; then echo &quot;guardar: $nome&quot;; else echo &quot;renomear: $nome&quot;; fi
+done</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>guardar: ata-2027-05.txt
+renomear: ata-maio.txt
+renomear: ata-2027-5.txt
+renomear: antiga-ata-2027-05.txt</samp></pre>
+<p>O padrão pede “ata”, o ano com quatro algarismos e o mês com dois. O <code>^</code> é o começo e o <code>$</code> é o fim. Sem o <code>^</code>, <code>antiga-ata-2027-05.txt</code> passaria, porque o nome certo está dentro dele. O <code>\.</code> é um ponto de verdade: sem a barra, o ponto aceita qualquer caractere.</p>
+<h3 id="editar-no-servidor-sem-mouse">Editar no servidor, sem mouse</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Editar no servidor, sem mouse: Quero, nano, vim" tabindex="0"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">nano</th><th scope="col">vim</th></tr></thead>
+<tbody>
+<tr><td>Escrever</td><td>é só digitar</td><td><code>i</code>; para parar, Esc</td></tr>
+<tr><td>Salvar</td><td>Ctrl+O</td><td><code>:w</code></td></tr>
+<tr><td>Sair</td><td>Ctrl+X</td><td><code>:q</code></td></tr>
+<tr><td>Sair <strong>sem</strong> salvar</td><td>Ctrl+X e N</td><td><code>:q!</code></td></tr>
+<tr><td>Procurar</td><td>Ctrl+W</td><td><code>/palavra</code></td></tr>
+<tr><td>Desfazer</td><td>Alt+U</td><td><code>u</code></td></tr>
+</tbody></table></div>
+<p>Se cair no vim sem querer: Esc, <code>:q!</code>, Enter.</p>
+<h3 id="o-erro-das-8-horas">O erro das 8 horas</h3>
+<p>Número que começa com zero, para o <em>bash</em>, está em base 8. E na base 8 não existe 8 nem 9.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>hora=08
+( echo &quot;errado: $((hora + 1))&quot; ) 2&gt;/dev/null || echo &quot;quebrou&quot;
+echo &quot;certo: $((10#$hora + 1))&quot;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>quebrou
+certo: 9</samp></pre>
+<p>Um script que usa <code>date +%H</code> em contas funciona a madrugada toda e quebra às 08h e às 09h. O <code>10#</code> avisa que é base dez.</p>
+<h3 id="cuidado-com-o-que-se-le-por-ai">Cuidado com o que se lê por aí</h3>
+<ul>
+<li><strong><code>tar -cfz</code></strong> está errado, como você viu.</li>
+<li><strong><code>0/10</code> não é o jeito seguro</strong> de escrever &quot;de 10 em 10 minutos&quot;. O manual do Linux descreve o passo depois de uma faixa ou de <code>*</code>: use <code>*/10</code>.</li>
+<li><strong><code>%</code> no <code>crontab</code> vira quebra de linha.</strong> Para usar <code>date +%F</code> ali, escreva <code>\%</code>, ou ponha o comando num script.</li>
+<li><strong>O <code>cron</code> não é o seu terminal:</strong> outra pasta, menos variáveis e ninguém para digitar. Use caminhos inteiros.</li>
+</ul>
+<h3 id="passo-a-passo-automatizar-sem-se-enganar">Passo a passo: automatizar sem se enganar</h3>
+<ol>
+<li>Faça à mão três vezes e anote os comandos.</li>
+<li>Ponha num script, com <code>set -eu</code> e os dados entrando por parâmetro.</li>
+<li>Rode com a origem errada, com o destino cheio e com a pasta vazia.</li>
+<li>Agende, com caminhos inteiros, e guarde a saída: <code>40 22 * * 2-6 /bin/bash /home/ana/copiar.sh /home/ana/documentos /home/ana/copias &gt;&gt; /home/ana/copiar.log 2&gt;&amp;1</code>.</li>
+<li>Faça o silêncio gritar: um aviso quando <strong>não</strong> houver cópia nova.</li>
+<li>Uma vez por mês, <strong>restaure</strong> um arquivo. Cópia nunca aberta é esperança.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Abri a minha última cópia de segurança e recuperei um arquivo dela.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O cenário é a cópia de segurança da associação, feita de madrugada por um script. No cron, os campos são minuto, hora, dia do mês, mês e dia da semana.</p>
+<h3 id="exercicios-ler-e-escrever-a-hora-marcada">Ler e escrever a hora marcada</h3>
+<h4 id="exercicios-1-um-dia-por-mes">1. Um dia por mês</h4>
+<p><strong>Enunciado.</strong> A regra é <code>0 8 1 * *</code>. Quando a tarefa roda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Minuto 0, hora 8, dia 1, qualquer mês, qualquer dia da semana.</p>
+<p><strong>Resposta:</strong> <strong>às 8h do dia 1º de todo mês</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-de-20-em-20">2. De 20 em 20</h4>
+<p><strong>Enunciado.</strong> Escreva a regra: a cada 20 minutos, das 6h às 11h59, aos sábados e domingos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O passo vem depois do asterisco: <code>*/20</code>. A hora é uma faixa, <code>6-11</code>. Os dois dias vão separados por vírgula: <code>6,0</code>.</p>
+<p><strong>Resposta:</strong> <strong>a regra é <code>*/20 6-11 * * 6,0</code></strong>.</p>
+</div></details>
+<h4 id="exercicios-3-so-na-terca-dia-22">3. Só na terça, dia 22</h4>
+<p><strong>Enunciado.</strong> Com o dia 22 e a terça na mesma regra, a tarefa roda também nos outros dias 22 e nas outras terças. Como fazer rodar só na terça-feira dia 22?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Quando os dois campos estão preenchidos, basta um bater. Deixe só um na regra e confira o outro no script.</p>
+<p><strong>Resposta:</strong> <strong>use <code>15 8 22 * *</code> e, no script, saia se <code>date +%u</code> não for 2</strong>.</p>
+</div></details>
+<h3 id="exercicios-o-script-que-engana">O script que engana</h3>
+<h4 id="exercicios-4-nome-vazio">4. Nome vazio</h4>
+<p><strong>Enunciado.</strong> O script tem <code>if [ $nome = &quot;ata&quot; ]</code>, sem aspas em volta de <code>$nome</code>. Por que ele quebra quando o nome está vazio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O shell troca a variável pelo valor antes de comparar. Sem nada, sobra <code>[ = &quot;ata&quot; ]</code>.</p>
+<p><strong>Resposta:</strong> <strong>porque o lado esquerdo desaparece; escreva <code>&quot;$nome&quot;</code>, com aspas</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-o-fim-que-esconde">5. O fim que esconde</h4>
+<p><strong>Enunciado.</strong> O <code>tar</code> falhou no meio do script, que não usa <code>set -e</code>. A última linha é <code>echo &quot;fim&quot;</code>. Com que número o script sai?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O número de saída é o do último comando. O <code>echo</code> deu certo.</p>
+<p><strong>Resposta:</strong> <strong>com 0: o erro do <code>tar</code> ficou escondido</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-funciona-no-terminal">6. Funciona no terminal</h4>
+<p><strong>Enunciado.</strong> O script funciona quando a técnica o chama no terminal e falha quando o cron o chama. O que olhar primeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O cron roda em outra pasta e com menos variáveis do que o terminal.</p>
+<p><strong>Resposta:</strong> <strong>os caminhos relativos e o <code>PATH</code>; depois, o registro de erros</strong>.</p>
+</div></details>
+<h3 id="exercicios-decidir-com-cuidado">Decidir com cuidado</h3>
+<h4 id="exercicios-7-um-em-cima-do-outro">7. Um em cima do outro</h4>
+<p><strong>Enunciado.</strong> O script demora 20 minutos e está marcado para rodar de 10 em 10. O que acontece, e como evitar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Aos 10 minutos, o primeiro ainda não terminou, e o segundo começa.</p>
+<p><strong>Resposta:</strong> <strong>dois rodam ao mesmo tempo; o <code>flock -n</code> faz o segundo desistir</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-no-mesmo-disco">8. No mesmo disco</h4>
+<p><strong>Enunciado.</strong> A cópia de segurança fica no mesmo disco dos documentos. De que ela protege, e de que não protege?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O script guarda só a última cópia. Se um arquivo some e alguém percebe logo, a cópia está ali. Se o disco some, somem os dois.</p>
+<p><strong>Resposta:</strong> <strong>protege de apagar por engano, se perceberem antes da próxima cópia; não protege de disco quebrado, roubo nem incêndio</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-onde-fica-a-senha">9. Onde fica a senha</h4>
+<p><strong>Enunciado.</strong> O script precisa de uma senha para mandar a cópia a outro servidor. Onde guardá-la?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Quem lê o script ou o repositório lê tudo o que está escrito nele.</p>
+<p><strong>Resposta:</strong> <strong>fora do script e do repositório, num arquivo que só a conta do serviço leia, ou num cofre de senhas</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-marque-fora-da-hora-cheia">1. Marque fora da hora cheia</h3>
+<p>O GitHub avisa que as tarefas agendadas podem atrasar, e algumas até se perder, quando há muita gente usando. O começo de cada hora é um desses momentos.</p>
+<p><strong>O que fazer:</strong> marque a sua para um minuto qualquer, como 17. E não dependa só dela: tenha um aviso para o dia em que ela não rodar.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener noreferrer">GitHub, eventos que iniciam tarefas (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-computador-estava-desligado">2. O computador estava desligado</h3>
+<p>Nos agendamentos do systemd, a opção <code>Persistent=true</code>, que só vale para horários marcados com <code>OnCalendar=</code>, grava em disco quando a tarefa rodou por último. Se a hora passou com o agendamento parado, ela roda assim que ele volta.</p>
+<p><strong>O que fazer:</strong> numa máquina que fica desligada à noite, use essa opção na cópia de segurança. Prefira isso a torcer para alguém lembrar de deixá-la ligada.</p>
+<p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man5/systemd.timer.5.html" target="_blank" rel="noopener noreferrer">systemd.timer(5), manual do Linux (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-dia-de-abrir-a-copia">3. O dia de abrir a cópia</h3>
+<p><strong>Exemplo nosso, inventado:</strong> toda primeira segunda-feira, a secretaria escolhe um documento ao acaso e o recupera da cópia. Na terceira vez, o arquivo veio vazio. O defeito tinha uma semana, e não um ano.</p>
+<p><strong>O que fazer:</strong> ponha na agenda um dia para recuperar um arquivo. Anote quanto tempo levou: é o tempo que você vai esperar no dia ruim.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Operacionais do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-operacionais-ads/onde-o-arquivo-mora"><span>Anterior:</span> Onde o arquivo mora</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-operacionais-ads/um-computador-dentro-do-outro"><span>Próximo:</span> Um computador dentro do outro</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

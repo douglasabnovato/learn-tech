@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quem descobre avisa | Paradigmas em Python | learnTECH</title>
+    <meta name="description" content="Exceções, limpeza no fim e módulos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/quem-descobre-avisa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quem descobre avisa | Paradigmas em Python | learnTECH" />
+    <meta property="og:description" content="Exceções, limpeza no fim e módulos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/quem-descobre-avisa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/paradigmas-em-python">Paradigmas em Python</a></li>
+            <li><span aria-current="page">Quem descobre avisa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Paradigmas em Python: capítulo 4 de 8</p>
+        <h1>Quem descobre avisa</h1>
+        <p class="faixa__resumo">Exceções, limpeza no fim e módulos.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quem-descobre-avisa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quem-descobre-avisa-quem-sabe-resolve">A ideia central: quem descobre avisa, quem sabe resolve</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-importar-uma-lista-cheia-de-problemas">Exemplo completo: importar uma lista cheia de problemas</a></li>
+                  <li class="guia-sumario__n3"><a href="#modulos-cada-assunto-no-seu-arquivo">Módulos: cada assunto no seu arquivo</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-ordem-das-partes">A ordem das partes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quatro-letras">1. Quatro letras</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-culpa-da-pessoa">2. A culpa da pessoa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-arquivo-aberto">3. O arquivo aberto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-tipo-certo">O tipo certo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-que-erro-e-este">4. Que erro é este?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-perguntar-ou-tentar">5. Perguntar ou tentar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-menos-um">6. O menos um</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tratar-bem">Tratar bem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-tres-tentativas">7. Três tentativas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-causa-guardada">8. A causa guardada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-que-anotar">9. O que anotar</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-site-que-nao-responde">1. O site que não responde</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-uma-regra-usada-em-varios-formularios">2. Uma regra usada em vários formulários</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-cem-inscricoes-tres-erradas">3. Cem inscrições, três erradas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Arquivo que não existe, número digitado com letra, rede fora do ar. O erro faz parte do programa. A questão é <strong>quem</strong> sabe o que fazer com ele.</p>
+<h3 id="a-ideia-central-quem-descobre-avisa-quem-sabe-resolve">A ideia central: quem descobre avisa, quem sabe resolve</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: quem descobre avisa, quem sabe resolve: Palavra, O que faz, Quando usar" tabindex="0"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">O que faz</th><th scope="col">Quando usar</th></tr></thead>
+<tbody>
+<tr><td><code>raise</code></td><td>avisa que não dá para continuar</td><td>na função que descobriu o problema</td></tr>
+<tr><td><code>try</code></td><td>marca o trecho que pode falhar</td><td>o menor trecho possível</td></tr>
+<tr><td><code>except Tipo</code></td><td>trata um problema conhecido</td><td>onde existe algo útil a fazer</td></tr>
+<tr><td><code>else</code></td><td>roda se nada falhou</td><td>o resto do caminho feliz</td></tr>
+<tr><td><code>finally</code></td><td>roda sempre</td><td>fechar, soltar, desligar</td></tr>
+</tbody></table></div>
+<p>Um erro não tratado sobe de função em função até alguém tratar. Se ninguém trata, o programa para e mostra o caminho. Isso é bom: um erro visível é mais barato que um dado errado gravado.</p>
+<h3 id="exemplo-completo-importar-uma-lista-cheia-de-problemas">Exemplo completo: importar uma lista cheia de problemas</h3>
+<p>Chegou uma lista de produtos, um por linha: nome, ponto e vírgula, preço em centavos. Algumas linhas estão erradas. Queremos aproveitar as boas e <strong>dizer</strong> o que houve com as outras.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>class LinhaInvalida(Exception):
+    pass
+
+def ler_linha(linha):
+    partes = linha.split(';')
+    if len(partes) != 2:
+        raise LinhaInvalida('esperava nome;preço')
+    nome, preco = partes[0].strip(), partes[1].strip()
+    if not nome:
+        raise LinhaInvalida('falta o nome')
+    try:
+        centavos = int(preco)
+    except ValueError as erro:
+        raise LinhaInvalida(f'preço não é número: {preco!r}') from erro
+    if centavos &lt;= 0:
+        raise LinhaInvalida('o preço precisa ser maior que zero')
+    return nome, centavos
+
+def importar(linhas):
+    bons, ruins = [], []
+    for numero, linha in enumerate(linhas, start=1):
+        try:
+            bons.append(ler_linha(linha))
+        except LinhaInvalida as erro:
+            ruins.append(f'linha {numero}: {erro}')
+    return bons, ruins
+
+bons, ruins = importar(['banana;450', 'maçã', ';300', 'uva;dez', 'pera;-5', 'manga; 700'])
+print(bons)
+print('\n'.join(ruins))</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[('banana', 450), ('manga', 700)]
+linha 2: esperava nome;preço
+linha 3: falta o nome
+linha 4: preço não é número: 'dez'
+linha 5: o preço precisa ser maior que zero</samp></pre>
+<p><code>ler_linha</code> descobre e avisa. <code>importar</code> sabe o que fazer: anotar e seguir. Um defeito nosso, como um nome escrito errado, <strong>não</strong> é <code>LinhaInvalida</code>, e continua aparecendo. O <code>from erro</code> guarda a causa, para quem for investigar.</p>
+<h3 id="modulos-cada-assunto-no-seu-arquivo">Módulos: cada assunto no seu arquivo</h3>
+<p>Um arquivo <code>.py</code> é um módulo. Ao importar, o Python <strong>executa</strong> o arquivo inteiro, uma vez. Por isso o que só vale quando ele é o programa principal fica assim:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>def principal():
+    print('rodando como programa')
+
+if __name__ == '__main__':
+    principal()</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>rodando como programa</samp></pre>
+<p>Quem escreve <code>import</code> nesse arquivo ganha a função, sem disparar o programa.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Rode o caso ruim sem <code>try</code> e leia a última linha do erro: ela traz o tipo e o motivo.</li>
+<li>Pergunte: aqui existe algo útil a fazer? Se não, deixe subir.</li>
+<li>Ponha no <code>try</code> só a linha que falha.</li>
+<li>Trate o tipo exato. Nunca deixe o <code>except</code> vazio com <code>pass</code>.</li>
+<li>Escreva a mensagem para quem vai consertar: o que era esperado, o que veio e onde.</li>
+<li>Teste o caminho do erro, como o do acerto.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Troquei um <code>except:</code> sem tipo pelo erro exato que eu esperava.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Quem descobre o problema avisa. Quem sabe o que fazer trata.</p>
+<h3 id="exercicios-a-ordem-das-partes">A ordem das partes</h3>
+<h4 id="exercicios-1-quatro-letras">1. Quatro letras</h4>
+<p><strong>Enunciado.</strong> O <code>try</code> escreve A, o <code>except</code> escreve B, o <code>else</code> escreve C e o <code>finally</code> escreve D. Que letras aparecem quando nada falha? E quando falha depois do A?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O <code>else</code> só roda no acerto, e o <code>except</code>, só no erro. O <code>finally</code> roda sempre.</p>
+<p><strong>Resposta:</strong> <strong>sem falha, A, C e D; com falha, A, B e D</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-a-culpa-da-pessoa">2. A culpa da pessoa</h4>
+<p><strong>Enunciado.</strong> A pessoa digitou certo, e leu “Digite um número válido”. Onde está o defeito?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>try:
+    total = int(input('Número: ')) + 10
+    print(totl)
+except:
+    print('Digite um número válido')</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O nome <code>totl</code> está errado, e dá <code>NameError</code>. O <code>except</code> sem tipo pega qualquer erro, até esse.</p>
+<p><strong>Resposta:</strong> <strong>no nosso código: <code>totl</code> no lugar de <code>total</code></strong>. Com <code>except ValueError</code>, o defeito apareceria.</p>
+</div></details>
+<h4 id="exercicios-3-o-arquivo-aberto">3. O arquivo aberto</h4>
+<p><strong>Enunciado.</strong> Um erro acontece no meio da leitura de um arquivo aberto com <code>with open(...)</code>. O arquivo fica aberto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O <code>with</code> fecha na saída do bloco, por qualquer caminho.</p>
+<p><strong>Resposta:</strong> <strong>não: ele é fechado mesmo com o erro</strong>. Sem o <code>with</code>, você teria de escrever o <code>finally</code>.</p>
+</div></details>
+<h3 id="exercicios-o-tipo-certo">O tipo certo</h3>
+<h4 id="exercicios-4-que-erro-e-este">4. Que erro é este?</h4>
+<p><strong>Enunciado.</strong> Que tipo de erro dão <code>int('x')</code>, <code>[1][5]</code> e <code>{}['a']</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> No primeiro, o valor não serve. No segundo, a posição não existe. No terceiro, a chave não existe.</p>
+<p><strong>Resposta:</strong> <strong><code>ValueError</code>, <code>IndexError</code> e <code>KeyError</code></strong>, nessa ordem.</p>
+</div></details>
+<h4 id="exercicios-5-perguntar-ou-tentar">5. Perguntar ou tentar</h4>
+<p><strong>Enunciado.</strong> Antes de abrir um arquivo, você pergunta se ele existe ou tenta abrir e trata o erro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Entre a pergunta e a abertura, alguém pode apagar o arquivo. A resposta envelhece.</p>
+<p><strong>Resposta:</strong> <strong>tente abrir e trate o erro que vier</strong>. Para uma conta com o valor na mão, como <code>divisor != 0</code>, pergunte antes.</p>
+</div></details>
+<h4 id="exercicios-6-o-menos-um">6. O menos um</h4>
+<p><strong>Enunciado.</strong> Uma função devolve −1 quando não acha o cliente na lista. Qual é o risco em Python?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <code>lista[-1]</code> não dá erro: é o último item da lista.</p>
+<p><strong>Resposta:</strong> <strong>o programa segue com o cliente errado, sem avisar</strong>. Devolva <code>None</code> ou levante um erro.</p>
+</div></details>
+<h3 id="exercicios-tratar-bem">Tratar bem</h3>
+<h4 id="exercicios-7-tres-tentativas">7. Três tentativas</h4>
+<p><strong>Enunciado.</strong> Um programa pede um número até vir um válido. Como evitar que ele fique preso para sempre?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Quem não consegue digitar certo ficaria repetindo sem fim. É preciso um limite e uma saída.</p>
+<p><strong>Resposta:</strong> <strong>tente um número fixo de vezes, como três, e depois devolva <code>None</code></strong>.</p>
+</div></details>
+<h4 id="exercicios-8-a-causa-guardada">8. A causa guardada</h4>
+<p><strong>Enunciado.</strong> Você troca um <code>ValueError</code> por um erro seu, <code>LinhaInvalida</code>, mais claro. Como não perder a causa para quem for investigar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O <code>raise</code> aceita dizer de onde o erro veio.</p>
+<p><strong>Resposta:</strong> <strong>com <code>raise LinhaInvalida(...) from erro</code></strong>. A causa fica guardada em <code>__cause__</code>.</p>
+</div></details>
+<h4 id="exercicios-9-o-que-anotar">9. O que anotar</h4>
+<p><strong>Enunciado.</strong> O que pôr no registro de erros do programa, e o que nunca pôr?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Quem investiga precisa saber o que se tentava fazer. O registro costuma ser lido por mais gente do que se pensa.</p>
+<p><strong>Resposta:</strong> <strong>ponha a tarefa, o tipo do erro e o lugar; nunca senha, código de acesso ou documento</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-site-que-nao-responde">1. O site que não responde</h3>
+<p>Na biblioteca Requests, uma página não encontrada não vira erro sozinha: para isso existe <code>raise_for_status()</code>. E a documentação avisa que, sem o parâmetro <code>timeout</code>, o programa pode ficar parado esperando sem fim.</p>
+<p><strong>O que fazer:</strong> em toda chamada a outro site, escreva o <code>timeout</code> e chame <code>raise_for_status()</code>. Depois decida o que mostrar a quem espera.</p>
+<p><strong>Fonte:</strong> <a href="https://requests.readthedocs.io/en/latest/user/quickstart/" target="_blank" rel="noopener noreferrer">Requests, primeiros passos (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-uma-regra-usada-em-varios-formularios">2. Uma regra usada em vários formulários</h3>
+<p>No Django, um validador é algo que se chama com um valor e que levanta <code>ValidationError</code> se ele não serve. A mesma regra pode ser usada em campos de tipos diferentes.</p>
+<p><strong>O que fazer:</strong> escreva cada regra numa função pequena, que só descobre e avisa. Deixe para a tela decidir como mostrar o aviso.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.djangoproject.com/en/stable/ref/validators/" target="_blank" rel="noopener noreferrer">Django, validadores (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-cem-inscricoes-tres-erradas">3. Cem inscrições, três erradas</h3>
+<p>Uma associação recebe uma planilha com cem inscrições. Três têm a data errada, e o programa, que só grava no fim, para na primeira delas. Ninguém é cadastrado.</p>
+<p><strong>O que fazer:</strong> trate o erro linha por linha. No fim, mostre quantas entraram e uma lista com o número e o motivo de cada linha recusada. Corrija e envie só as recusadas, para não cadastrar as outras duas vezes.</p>
+<p><strong>Exemplo nosso, inventado:</strong> a associação e a planilha.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Paradigmas de Linguagens de Programação em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/paradigmas-em-python/uma-caixa-dentro-da-outra"><span>Anterior:</span> Uma caixa dentro da outra</a>
+          <a class="passar__depois" href="/disciplinas/paradigmas-em-python/a-regra-na-porta"><span>Próximo:</span> A regra na porta</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Os tijolos | Teoria dos Números | learnTECH</title>
+    <meta name="description" content="Todo número se quebra em primos de um jeito só. Como achá-los, por que nunca acabam e o palpite que falhou." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/os-tijolos" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Os tijolos | Teoria dos Números | learnTECH" />
+    <meta property="og:description" content="Todo número se quebra em primos de um jeito só. Como achá-los, por que nunca acabam e o palpite que falhou." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/os-tijolos" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/teoria-dos-numeros">Teoria dos Números</a></li>
+            <li><span aria-current="page">Os tijolos</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Teoria dos Números: capítulo 5 de 10</p>
+        <h1>Os tijolos</h1>
+        <p class="faixa__resumo">Todo número se quebra em primos de um jeito só. Como achá-los, por que nunca acabam e o palpite que falhou.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/os-tijolos">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-quem-nao-se-quebra">A ideia central: quem não se quebra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-que-se-le-de-uma-quebra">Exemplo completo: o que se lê de uma quebra</a></li>
+                  <li class="guia-sumario__n3"><a href="#achar-primos">Achar primos</a></li>
+                  <li class="guia-sumario__n3"><a href="#mersenne-e-fermat">Mersenne e Fermat</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-quebrar-um-numero">Passo a passo: quebrar um número</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quebrar">Quebrar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-mil-e-um">1. Mil e um</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-parece-primo">2. Parece primo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-divisores">Contar divisores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-os-divisores-de-cem">3. Os divisores de cem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-exatamente-tres">4. Exatamente três</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-provar">Provar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-dez-sem-nenhum">5. Dez sem nenhum</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-menores-e-maiores-expoentes">6. Menores e maiores expoentes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-mersenne-com-expoente-composto">7. Mersenne com expoente composto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-primo-e-o-quadrado">8. O primo e o quadrado</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-primo-de-41-milhoes-de-algarismos">1. Um primo de 41 milhões de algarismos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-festa-das-mesas-iguais">2. A festa das mesas iguais</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-tabela-que-se-amontoava">3. A tabela que se amontoava</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>360 é 2 × 2 × 2 × 3 × 3 × 5. Peça a mil pessoas que o quebrem até não dar mais. Por caminhos diferentes, todas chegam aos mesmos pedaços. Parece óbvio, e é um teorema.</p>
+<p><strong>Antes de começar:</strong> mdc, do <a href="/disciplinas/teoria-dos-numeros/a-maior-medida-comum">capítulo 4</a>, e a segunda forma da indução, do <a href="/disciplinas/teoria-dos-numeros/dominos">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-quem-nao-se-quebra">A ideia central: quem não se quebra</h3>
+<p>Um natural maior que 1 é <strong>primo</strong> se só é divisível por 1 e por ele mesmo. Se não, é <strong>composto</strong>. O 1 não é nem um nem outro: se fosse primo, 6 teria infinitas quebras, 2 × 3 × 1 × 1…</p>
+<p><strong>Teorema fundamental da aritmética.</strong> Todo natural maior que 1 é um produto de primos, <strong>de um jeito só</strong>, a menos da ordem.</p>
+<ul>
+<li><strong>Existe:</strong> se n é primo, pronto. Se não, n = a·b, com 1 &lt; a &lt; n e 1 &lt; b &lt; n, e a segunda forma da indução garante os dois.</li>
+<li><strong>É um só:</strong> se um primo p divide a·b, ele divide a ou b. É Bézout: se p não divide a, o mdc é 1. Por indução, se p divide um produto de vários, divide um deles. E, se divide um <strong>primo</strong>, é ele. Então, com duas quebras do mesmo número, cada primo de uma aparece na outra. Corte o par e repita, com um número menor, até sobrar 1 dos dois lados.</li>
+</ul>
+<h3 id="exemplo-completo-o-que-se-le-de-uma-quebra">Exemplo completo: o que se lê de uma quebra</h3>
+<p><code>360</code> = <code>2^3 * 3^2 * 5</code>.</p>
+<ul>
+<li><strong>Divisores:</strong> escolha de 0 a 3 dois, de 0 a 2 três e de 0 a 1 cinco: 4 × 3 × 2 = <strong>24</strong>.</li>
+<li><strong>mdc</strong> com outro número: os <strong>menores</strong> expoentes. <strong>mmc</strong>: os maiores.</li>
+<li><strong>É quadrado perfeito?</strong> Só se todos os expoentes são pares. Falta multiplicar por 2 × 5: <code>360 * 10</code> = <code>60^2</code>.</li>
+</ul>
+<h3 id="achar-primos">Achar primos</h3>
+<p><strong>Testar um número:</strong> basta tentar primos até a <strong>raiz</strong>. Se n = a·b, um dos dois não passa dela. Para 211, tente 2, 3, 5, 7, 11 e 13: nenhum serve. É primo.</p>
+<p><strong>Achar todos até um limite: o crivo de Eratóstenes.</strong> Escreva de 2 ao limite. O primeiro não riscado é primo: risque os múltiplos dele. Repita até a raiz. Até 50, risque com 2, 3, 5 e 7. Sobram <strong>15</strong>:</p>
+<blockquote><p>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47</p></blockquote>
+<p>Até 100, são <strong>25</strong>. Vão rareando, e nunca acabam.</p>
+<p><strong>Por que nunca acabam?</strong> Tome uma lista qualquer de primos, multiplique todos e some 1. O resultado deixa resto 1 por todos eles. Logo, algum primo que o divide está <strong>fora</strong> da lista.</p>
+<p>Cuidado: o resultado não precisa ser primo. <code>2 * 3 * 5 * 7 * 11 * 13 + 1</code> = <code>59 * 509</code>.</p>
+<p>A <a href="/laboratorio/os-tijolos">demonstração</a> passa o crivo até 30, quebra o 360 e fabrica um número que escapa da lista.</p>
+<h3 id="mersenne-e-fermat">Mersenne e Fermat</h3>
+<ul>
+<li><strong>Mersenne:</strong> 2ᵖ − 1. Só pode ser primo se p é primo. Com 2, 3, 5 e 7, dá 3, 7, 31 e 127, todos primos. Mas <code>2^11 - 1</code> = <code>23 * 89</code>. Os maiores primos conhecidos costumam ser desta forma, porque há um teste rápido para ela.</li>
+<li><strong>Fermat:</strong> 2 elevado a 2ⁿ, mais 1. Dá 3, 5, 17, 257 e 65.537, todos primos. Fermat apostou que todos seriam. O seguinte derrubou a aposta: <code>2^32 + 1</code> = <code>641 * 6700417</code>. Foi Euler quem achou.</li>
+</ul>
+<h3 id="passo-a-passo-quebrar-um-numero">Passo a passo: quebrar um número</h3>
+<ol>
+<li>Divida por 2 enquanto der. Depois por 3, 5, 7…</li>
+<li>Pare quando o primo passar da raiz do que <strong>sobrou</strong>.</li>
+<li>O que sobrou, se é maior que 1, é primo.</li>
+<li>Junte os iguais em potências.</li>
+<li>Multiplique de volta.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Faça o crivo até 50 no papel. Depois de riscar os múltiplos de 7, por que se pode parar?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas contas em destaque, <code>*</code> é vezes e <code>^</code> é elevado a.</p>
+<h3 id="exercicios-quebrar">Quebrar</h3>
+<h4 id="exercicios-1-mil-e-um">1. Mil e um</h4>
+<p><strong>Enunciado.</strong> Quebre o número 1.001 em um produto de primos.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Não dá por 2, 3 nem 5. Por 7, dá: <code>1001</code> = <code>7 * 11 * 13</code>.</p>
+</div></details>
+<h4 id="exercicios-2-parece-primo">2. Parece primo</h4>
+<p><strong>Enunciado.</strong> O número 221 é primo? Teste até a raiz.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Não. A raiz fica entre 14 e 15, e o 13 divide: <code>221</code> = <code>13 * 17</code>.</p>
+</div></details>
+<h3 id="exercicios-contar-divisores">Contar divisores</h3>
+<h4 id="exercicios-3-os-divisores-de-cem">3. Os divisores de cem</h4>
+<p><strong>Enunciado.</strong> Quantos divisores positivos tem o número 100, pela quebra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 100 é 2² × 5², e cada expoente vai de 0 a 2: 3 × 3 = <strong>9</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-exatamente-tres">4. Exatamente três</h4>
+<p><strong>Enunciado.</strong> Que números naturais têm exatamente três divisores, nem mais nem menos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Os <strong>quadrados de primos</strong>: 4, 9, 25…</p>
+</div></details>
+<h3 id="exercicios-provar">Provar</h3>
+<h4 id="exercicios-5-dez-sem-nenhum">5. Dez sem nenhum</h4>
+<p><strong>Enunciado.</strong> Ache dez números naturais seguidos sem nenhum primo entre eles.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> De 11! + 2 a 11! + 11: cada um é divisível pelo que se somou. Menores: de <strong>114 a 123</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-menores-e-maiores-expoentes">6. Menores e maiores expoentes</h4>
+<p><strong>Enunciado.</strong> Ache o mdc e o mmc de 2³ × 3 e 2 × 3² × 5.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> 2 × 3 = <strong>6</strong>, e 2³ × 3² × 5 = <strong>360</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-mersenne-com-expoente-composto">7. Mersenne com expoente composto</h4>
+<p><strong>Enunciado.</strong> Por que o número 2¹⁵ − 1 não pode ser primo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 15 = 3 × 5, e 2³ − 1 divide: <code>2^15 - 1</code> = <code>7 * 4681</code>.</p>
+</div></details>
+<h4 id="exercicios-8-o-primo-e-o-quadrado">8. O primo e o quadrado</h4>
+<p><strong>Enunciado.</strong> Se p é primo e p divide a², então p divide a?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> <strong>Sim.</strong> É a frase da prova, com b = a. Dela sai, de outro jeito, que raiz(2) não é fração.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-um-primo-de-41-milhoes-de-algarismos">1. Um primo de 41 milhões de algarismos</h3>
+<p>O maior primo da lista do projeto GIMPS, quando a lemos, era 2 elevado a <strong>136.279.841</strong>, menos 1. Tem <strong>41.024.320</strong> algarismos e foi achado em outubro de 2024, por Luke Durant.</p>
+<p>É um primo de Mersenne, como os do capítulo, e o expoente também é primo: tem de ser. O projeto reúne computadores de voluntários. E a própria lista avisa que ainda não conferiu todos os candidatos entre ele e outro primo, menor, da lista.</p>
+<p><strong>Fonte:</strong> <a href="https://www.mersenne.org/primes/" target="_blank" rel="noopener noreferrer">GIMPS, primos de Mersenne conhecidos<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A explicação do expoente é nossa.</p>
+<h3 id="usos-praticos-2-a-festa-das-mesas-iguais">2. A festa das mesas iguais</h3>
+<p><strong>Exemplo nosso.</strong> Uma escola esperava 97 pessoas e queria mesas iguais, sem sobrar ninguém. Não há jeito: 97 é primo. Convidaram mais uma. Com 98, que é 2 × 7 × 7, fizeram 14 mesas de 7.</p>
+<h3 id="usos-praticos-3-a-tabela-que-se-amontoava">3. A tabela que se amontoava</h3>
+<p><strong>Exemplo nosso.</strong> Um programa guardava fichas em 100 posições, pelo resto do código. Todos os códigos terminavam em 0, e só dez posições eram usadas. Com 101 posições, um primo, as fichas se espalharam, sem mudar mais nada.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução à Teoria dos Números do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/teoria-dos-numeros/a-maior-medida-comum"><span>Anterior:</span> A maior medida comum</a>
+          <a class="passar__depois" href="/disciplinas/teoria-dos-numeros/troco-exato"><span>Próximo:</span> Troco exato</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

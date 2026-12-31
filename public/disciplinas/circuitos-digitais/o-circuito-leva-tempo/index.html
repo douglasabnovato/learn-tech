@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O circuito leva tempo | Circuitos Digitais | learnTECH</title>
+    <meta name="description" content="A tabela diz 1 antes e 1 depois, e no meio a saída pisca. Quanto esperar, o que aparece no caminho e o que é 1 em volts." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/o-circuito-leva-tempo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O circuito leva tempo | Circuitos Digitais | learnTECH" />
+    <meta property="og:description" content="A tabela diz 1 antes e 1 depois, e no meio a saída pisca. Quanto esperar, o que aparece no caminho e o que é 1 em volts." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/o-circuito-leva-tempo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/circuitos-digitais">Circuitos Digitais</a></li>
+            <li><span aria-current="page">O circuito leva tempo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Circuitos Digitais: capítulo 4 de 10</p>
+        <h1>O circuito leva tempo</h1>
+        <p class="faixa__resumo">A tabela diz 1 antes e 1 depois, e no meio a saída pisca. Quanto esperar, o que aparece no caminho e o que é 1 em volts.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/o-circuito-leva-tempo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-resposta-certa-chega-depois">A ideia central: a resposta certa chega depois</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-piscada">Exemplo completo: a piscada</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-vai-um-adiantado">O &quot;vai um&quot; adiantado</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-pior-caso-e-raro">O pior caso é raro</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-e-1-em-volts">O que é &quot;1&quot;, em volts?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-conferir-o-tempo">Passo a passo: conferir o tempo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-volts">Volts</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-dois-volts-e-seis">1. Dois volts e seis</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-caminhos">Caminhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-caminho-errado">2. O caminho errado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-subir-em-vez-de-descer">3. Subir em vez de descer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-grupo-que-segura">4. O grupo que segura</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-preco-da-pressa">O preço da pressa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-dezesseis-em-fila">5. Dezesseis em fila</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-as-portas-da-fila">6. As portas da fila</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quatro-vezes-mais-bits">7. Quatro vezes mais bits</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-soma-lenta">8. A soma lenta</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-que-passa-de-3-3-volts">1. O que passa de 3,3 volts</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-preco-que-piscava">2. O preço que piscava</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-meio-dia-ganho-em-nada">3. Meio dia ganho em nada</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A tabela diz que a saída é 1 antes e 1 depois. Mesmo assim, por um instante, ela foi 0. A tabela não mente: ela só não fala do caminho. E um instante basta para disparar um alarme.</p>
+<p><strong>Antes de começar:</strong> o somador de cinco portas, em <a href="/disciplinas/arquitetura-de-computadores/portas-que-somam">Portas que somam</a>, e o grupo que sobrou, no <a href="/disciplinas/circuitos-digitais/quando-o-desenho-engana">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-a-resposta-certa-chega-depois">A ideia central: a resposta certa chega depois</h3>
+<p>Toda porta demora. Aqui, para poder contar, cada uma demora <strong>1 passo</strong>. Enquanto o sinal atravessa, a saída mostra respostas que não são de pergunta nenhuma.</p>
+<p>Duas contas saem daí: <strong>quanto esperar</strong> (o caminho mais comprido) e <strong>o que aparece no meio</strong> (a resposta falsa, ou <em>hazard</em>).</p>
+<h3 id="exemplo-completo-a-piscada">Exemplo completo: a piscada</h3>
+<p>A saída é <code>AB + A'C</code>. Com B e C em 1, ela vale 1 com A em 1 <strong>e</strong> com A em 0. Agora A cai de 1 para 0:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a piscada: Passo, 0, 1, 2, 3, 4" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>A'</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>AB</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>A'C</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td><strong>saída</strong></td><td>1</td><td>1</td><td><strong>0</strong></td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p><code>AB</code> desliga antes de <code>A'C</code> ligar, porque o &quot;não&quot; custa um passo. No passo 2, a saída vê os dois em zero.</p>
+<p><strong>O conserto</strong> é acrescentar <code>BC</code>. Ele não muda a tabela: é o grupo que <strong>sobra</strong>. Mas fica em 1 durante a troca e segura a saída. O que a economia jogou fora, o tempo pediu de volta.</p>
+<p>Nem sempre vale a pena. Se quem lê a saída espera ela assentar, como no <a href="/disciplinas/circuitos-digitais/na-hora-certa">capítulo 5</a>, a piscada não faz mal.</p>
+<h3 id="o-vai-um-adiantado">O &quot;vai um&quot; adiantado</h3>
+<p>No somador em fila, cada casa espera a anterior. Partindo de 15 + 0 já pronto e pedindo 15 + 1, a saída mostra, passo a passo:</p>
+<p><code>15 15 14 12 12 8 8 0 16</code></p>
+<p>Sete respostas que ninguém pediu, até o 16.</p>
+<p>Dá para calcular todos os &quot;vai um&quot; direto das entradas. Um &quot;vai um&quot; sai da casa 1 se ela o <strong>gera</strong> (os dois bits são 1), ou se ela o <strong>passa</strong> adiante e a casa 0 gerou. E assim por diante. Custa mais portas, e com mais entradas cada:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O &quot;vai um&quot; adiantado: Bits, Em fila: passos, portas, Adiantado: passos, portas" tabindex="0"><table>
+<thead><tr><th scope="col">Bits</th><th scope="col">Em fila: passos</th><th scope="col">portas</th><th scope="col">Adiantado: passos</th><th scope="col">portas</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>8</td><td>20</td><td>4</td><td>30</td></tr>
+<tr><td>8</td><td>16</td><td>40</td><td>4</td><td>76</td></tr>
+<tr><td>32</td><td>64</td><td>160</td><td>4</td><td>688</td></tr>
+</tbody></table></div>
+<p>São portas do modelo, que podem ter qualquer número de entradas. Só por isso o adiantado fica em 4. Na prática, portas de 33 entradas não existem, e se dividem em grupos. Mas a troca é essa: <strong>gastar portas para ganhar tempo</strong>.</p>
+<p>A <a href="/laboratorio/o-circuito-leva-tempo">demonstração</a> mostra a piscada passo a passo, o conserto e a soma que passa por respostas que ninguém pediu.</p>
+<h3 id="o-pior-caso-e-raro">O pior caso é raro</h3>
+<p>Testamos todas as trocas de um par de números de 4 bits, já assentado, para outro: 256 × 256 = 65.536. Só 3.072 levam os 8 passos: menos de 5%. O relógio, porém, tem de esperar por elas, sempre. Quem escolhe o ritmo é o pior caso.</p>
+<h3 id="o-que-e-1-em-volts">O que é &quot;1&quot;, em volts?</h3>
+<p>A porta não vê 0 e 1: vê tensão. Cada família combina faixas. Com 5 volts:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que é &quot;1&quot;, em volts?: Família, Entrega como 0, Aceita como 0, Aceita como 1, Entrega como 1" tabindex="0"><table>
+<thead><tr><th scope="col">Família</th><th scope="col">Entrega como 0</th><th scope="col">Aceita como 0</th><th scope="col">Aceita como 1</th><th scope="col">Entrega como 1</th></tr></thead>
+<tbody>
+<tr><td><strong>TTL</strong></td><td>até 0,4</td><td>até 0,8</td><td>desde 2,0</td><td>desde 2,4</td></tr>
+<tr><td><strong>CMOS</strong></td><td>perto de 0</td><td>até 1,5</td><td>desde 3,5</td><td>perto de 5</td></tr>
+</tbody></table></div>
+<p>As faixas de <a href="https://en.wikipedia.org/wiki/Logic_level" target="_blank" rel="noopener noreferrer">entrada<span class="sr-only"> (abre em nova aba)</span></a> são mais largas que as de saída. A diferença é a <strong>folga contra ruído</strong>: na TTL, <code>2.4 - 2.0</code> dá 0,4 volt no 1, e <code>0.8 - 0.4</code> dá 0,4 no 0. Na CMOS, os limites acompanham a alimentação: 30% e 70% dela. Entre as faixas, ninguém promete nada.</p>
+<p><strong>Misturar famílias.</strong> Uma TTL entrega 2,4 e jura que é 1. A CMOS quer 3,5. Pode funcionar na bancada e falhar no calor. Há peças CMOS com entrada no padrão TTL, feitas para isso.</p>
+<p><strong>Quantas portas uma alimenta?</strong> É o <strong>leque de saída</strong>. Na TTL comum, cerca de 10: cada entrada puxa corrente. Na CMOS a entrada quase não puxa, mas cada uma é um balde a encher: mais portas, mais <strong>demora</strong>.</p>
+<p><strong>E a conta de luz?</strong> A CMOS gasta principalmente quando muda; nos chips de hoje, com transistores minúsculos, há também um vazamento que não para. O gasto cresce com a frequência e com o <strong>quadrado</strong> da tensão. De 5 para 3,3 volts, <code>(3.3/5)**2</code> dá 0,44: menos da metade. É um bom motivo para a tensão dos chips ter caído tanto.</p>
+<p><strong>Duas saídas no mesmo fio.</strong> Com saídas comuns, dá curto. Há um tipo que só sabe <strong>puxar para 0</strong>, o <em>coletor aberto</em>: quem puxa para 1 é um resistor. Várias no mesmo fio fazem um E: basta uma puxar, e o fio vai a 0. É mais lento que os três estados do <a href="/disciplinas/circuitos-digitais/pecas-que-ja-vem-prontas">capítulo 9</a>, e nunca dá curto.</p>
+<h3 id="passo-a-passo-conferir-o-tempo">Passo a passo: conferir o tempo</h3>
+<ol>
+<li>Ache o caminho com mais portas entre uma entrada e uma saída.</li>
+<li>Some os atrasos. É a sua espera.</li>
+<li>A saída aciona algo na hora? Procure piscadas.</li>
+<li>Dois grupos vizinhos sem nada em comum são suspeitos.</li>
+<li>Cubra com o grupo que sobra, ou só leia depois de assentar.</li>
+<li>Encurte primeiro o caminho mais comprido. Os outros não mudam nada.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Num programa seu, ache dois passos que deveriam acontecer juntos. O que se vê entre um e outro?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nestas contas, cada porta demora um passo.</p>
+<h3 id="exercicios-volts">Volts</h3>
+<h4 id="exercicios-1-dois-volts-e-seis">1. Dois volts e seis</h4>
+<p><strong>Enunciado.</strong> Uma saída TTL entrega 2,6 volts como 1. Uma entrada TTL aceita? E uma CMOS de 5 volts?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A TTL aceita: passou de 2,0. A CMOS não garante: 2,6 está entre 1,5 e 3,5, onde ninguém promete nada.</p>
+</div></details>
+<h3 id="exercicios-caminhos">Caminhos</h3>
+<h4 id="exercicios-2-o-caminho-errado">2. O caminho errado</h4>
+<p><strong>Enunciado.</strong> O caminho mais comprido de um circuito tem 6 portas. Um segundo caminho tinha 4, e alguém o reduziu a 2. Quanto se ganhou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Nada. O de 6 continua mandando.</p>
+</div></details>
+<h4 id="exercicios-3-subir-em-vez-de-descer">3. Subir em vez de descer</h4>
+<p><strong>Enunciado.</strong> A sobe de 0 para 1, com B e C em 1. <code>AB + A'C</code> pisca?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não neste modelo: <code>AB</code> liga no passo 1, e <code>A'C</code> só desliga no 2.</p>
+</div></details>
+<h4 id="exercicios-4-o-grupo-que-segura">4. O grupo que segura</h4>
+<p><strong>Enunciado.</strong> Qual é o grupo que conserta <code>A'CD</code> ao lado de <code>A'BC'</code>, no capítulo 1, quando C muda com B e D em 1?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> É <code>BD</code>, que fica ligado nos casos 5 e 7.</p>
+</div></details>
+<h3 id="exercicios-o-preco-da-pressa">O preço da pressa</h3>
+<h4 id="exercicios-5-dezesseis-em-fila">5. Dezesseis em fila</h4>
+<p><strong>Enunciado.</strong> Quantos passos leva o somador em fila de 16 bits, pela tabela do capítulo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O tempo dobra com os bits: de 16 passos para <strong>32</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-as-portas-da-fila">6. As portas da fila</h4>
+<p><strong>Enunciado.</strong> E quantas portas tem esse somador em fila de 16 bits?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> São 5 portas por bit: 16 × 5 = <strong>80</strong>.</p>
+</div></details>
+<h4 id="exercicios-7-quatro-vezes-mais-bits">7. Quatro vezes mais bits</h4>
+<p><strong>Enunciado.</strong> De 8 para 32 bits, as portas do somador adiantado crescem quantas vezes?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> 688 ÷ 76: <strong>9 vezes</strong>, para 4 vezes mais bits.</p>
+</div></details>
+<h4 id="exercicios-8-a-soma-lenta">8. A soma lenta</h4>
+<p><strong>Enunciado.</strong> Por que a soma 15 + 1 é tão lenta, se 8 + 4 não é?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Em 15 + 1, o &quot;vai um&quot; atravessa as quatro casas. Em 8 + 4, ele nem nasce.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-que-passa-de-3-3-volts">1. O que passa de 3,3 volts</h3>
+<p>Os pinos do Raspberry Pi trabalham com <strong>3,3 volts</strong>. O manual avisa, em destaque, que eles <strong>não toleram 5 volts</strong>.</p>
+<p>É a tabela de níveis do capítulo, na vida real. Um sensor de 5 volts diz &quot;1&quot; de um jeito que o pino não aceita, e aqui o problema vai além do engano: a peça pode estragar. Entre os dois vai um conversor de nível. Leia o manual das duas pontas antes de encostar os fios.</p>
+<p><strong>Fonte:</strong> <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html" target="_blank" rel="noopener noreferrer">Raspberry Pi, documentação do computador<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O caso do sensor é nosso.</p>
+<h3 id="usos-praticos-2-o-preco-que-piscava">2. O preço que piscava</h3>
+<p><strong>Exemplo nosso.</strong> Uma tela trocava o preço antigo pelo novo, e por um instante mostrava R$ 0,00. Ela apagava um valor antes de ter o outro. Passaram a esperar o novo chegar para só então trocar. É o conserto do capítulo: ligar o novo antes de desligar o velho.</p>
+<h3 id="usos-praticos-3-meio-dia-ganho-em-nada">3. Meio dia ganho em nada</h3>
+<p><strong>Exemplo nosso.</strong> Um relatório levava 40 segundos, e 36 eram de uma consulta. A equipe passou meio dia melhorando a montagem da página, de 4 para 2 segundos. Ninguém notou. Depois mediram, acharam a consulta e baixaram para 5.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Circuitos Digitais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/circuitos-digitais/uma-torneira-para-muitos-canos"><span>Anterior:</span> Uma torneira para muitos canos</a>
+          <a class="passar__depois" href="/disciplinas/circuitos-digitais/na-hora-certa"><span>Próximo:</span> Na hora certa</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

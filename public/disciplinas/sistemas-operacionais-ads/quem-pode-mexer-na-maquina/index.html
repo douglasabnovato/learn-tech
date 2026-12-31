@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quem pode mexer na máquina | Sistemas Operacionais (ADS) | learnTECH</title>
+    <meta name="description" content="Modo usuário, modo núcleo e o único balcão entre os dois: a chamada de sistema." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-ads/quem-pode-mexer-na-maquina" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quem pode mexer na máquina | Sistemas Operacionais (ADS) | learnTECH" />
+    <meta property="og:description" content="Modo usuário, modo núcleo e o único balcão entre os dois: a chamada de sistema." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-ads/quem-pode-mexer-na-maquina" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-operacionais-ads">Sistemas Operacionais (ADS)</a></li>
+            <li><span aria-current="page">Quem pode mexer na máquina</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Operacionais (ADS): capítulo 1 de 10</p>
+        <h1>Quem pode mexer na máquina</h1>
+        <p class="faixa__resumo">Modo usuário, modo núcleo e o único balcão entre os dois: a chamada de sistema.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quem-pode-mexer-na-maquina">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-dois-modos-e-um-balcao">A ideia central: dois modos e um balcão</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-um-pedido-no-balcao">Exemplo completo: um pedido no balcão</a></li>
+                  <li class="guia-sumario__n3"><a href="#cada-ida-ao-balcao-custa">Cada ida ao balcão custa</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-fica-dentro-do-nucleo">O que fica dentro do núcleo?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-devo-instalar-isto-como-administrador">Passo a passo: &quot;devo instalar isto como administrador?&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-de-que-lado-do-balcao">De que lado do balcão</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-so-o-editor-fechou">1. Só o editor fechou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-somar-e-mostrar">2. Somar e mostrar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-conta-do-administrador">3. A conta do administrador</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-o-nucleo-responde">O que o núcleo responde</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-onde-fica-a-conferencia">4. Onde fica a conferência</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-arquivo-que-nao-existe">5. O arquivo que não existe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quantas-leituras">6. Quantas leituras</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quando-algo-quebra">Quando algo quebra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-ultima-mensagem">7. A última mensagem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-servico-de-arquivos-caiu">8. O serviço de arquivos caiu</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-jogo-contra-trapaca">9. O jogo contra trapaça</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-ver-os-pedidos-no-balcao">1. Ver os pedidos no balcão</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-um-poder-de-cada-vez">2. Um poder de cada vez</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-pedido-de-senha-no-meio-da-aula">3. O pedido de senha no meio da aula</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A associação do bairro tem um computador com Linux que todos usam: a secretaria, o curso de informática e o cadastro da feira. Se um programa pudesse apagar o disco inteiro por engano, um erro da aluna mais nova derrubaria a secretaria. Alguém precisa ficar no meio.</p>
+<p>Este capítulo continua <a href="/disciplinas/sistemas-operacionais-if/um-processador-e-vinte-programas">Um processador e vinte programas</a>, que apresenta o núcleo e a fila do processador.</p>
+<p><strong>Para quem é.</strong> Primeira leitura: basta já ter usado um computador. Para ir mais fundo: <a href="/disciplinas/sistemas-operacionais/pedir-ao-dono-da-casa">Pedir ao dono da casa</a>, que mede quanto custa cada pedido ao núcleo.</p>
+<h3 id="a-ideia-central-dois-modos-e-um-balcao">A ideia central: dois modos e um balcão</h3>
+<p>O processador trabalha em dois modos. O programa não escolhe em qual está: é o próprio hardware que faz valer a separação.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: dois modos e um balcão: Modo usuário, Modo núcleo" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Modo usuário</th><th scope="col">Modo núcleo</th></tr></thead>
+<tbody>
+<tr><td>Quem roda nele</td><td>navegador, editor, seu código</td><td>o núcleo do sistema</td></tr>
+<tr><td>Fala com o disco e a rede</td><td>não</td><td>sim</td></tr>
+<tr><td>Vê a memória dos outros</td><td>não</td><td>sim</td></tr>
+<tr><td>Se der erro</td><td>aquele programa cai</td><td>a máquina inteira pode cair</td></tr>
+</tbody></table></div>
+<p>Para <strong>pedir</strong> algo ao núcleo, só há um balcão: a <strong>chamada de sistema</strong> (<em>system call</em>). O programa diz o que quer; o núcleo confere e faz, ou recusa. O núcleo também assume sem ser chamado, quando o relógio toca ou um aparelho avisa.</p>
+<h3 id="exemplo-completo-um-pedido-no-balcao">Exemplo completo: um pedido no balcão</h3>
+<p>Um núcleo de brinquedo, com um disco, uma lista de quem pode ler cada arquivo e três pedidos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const disco = { 'aviso.txt': 'Reunião às 19h', 'caixa.txt': 'R$ 840' };
+const podeLer = { 'aviso.txt': ['ana', 'beto'], 'caixa.txt': ['ana'] };
+let modo = 'usuário';
+
+function chamada(quem, pedido, arquivo) {
+  modo = 'núcleo';
+  let resposta;
+  if (pedido !== 'ler') resposta = 'erro: pedido desconhecido';
+  else if (!(arquivo in disco)) resposta = 'erro: não existe';
+  else if (!podeLer[arquivo].includes(quem)) resposta = 'erro: permissão negada';
+  else resposta = disco[arquivo];
+  modo = 'usuário';
+  return resposta;
+}
+
+console.log(chamada('beto', 'ler', 'aviso.txt'));
+console.log(chamada('beto', 'ler', 'caixa.txt'));
+console.log(chamada('ana', 'ler', 'ata.txt'));
+console.log('modo depois de tudo:', modo);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Reunião às 19h
+erro: permissão negada
+erro: não existe
+modo depois de tudo: usuário</samp></pre>
+<p>Repare em três coisas:</p>
+<ol>
+<li>Beto não toca no disco. Ele recebe uma resposta.</li>
+<li>A conferência acontece <strong>dentro</strong> do núcleo. Se ficasse no programa do Beto, bastaria ele trocar o programa.</li>
+<li>O modo volta para usuário em todos os caminhos, inclusive no erro.</li>
+</ol>
+<p>No Linux, quem confere usa as <a href="/disciplinas/sistemas-operacionais-if/quem-pode-o-que">permissões do arquivo</a>.</p>
+<h3 id="cada-ida-ao-balcao-custa">Cada ida ao balcão custa</h3>
+<p>Trocar de modo, conferir e voltar leva tempo. Por isso, ler um arquivo de 1 em 1 byte é muito pior do que ler em blocos.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const idas = (tamanho, bloco) =&gt; Math.ceil(tamanho / bloco);
+for (const bloco of [1, 512, 4096]) console.log(`de ${bloco} em ${bloco}:`, idas(1_000_000, bloco), 'chamadas');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>de 1 em 1: 1000000 chamadas
+de 512 em 512: 1954 chamadas
+de 4096 em 4096: 245 chamadas</samp></pre>
+<p>As bibliotecas das linguagens já juntam pedidos pequenos numa área de espera, o <em>buffer</em>. É por isso que uma mensagem escrita logo antes de o programa cair às vezes não aparece: ela ainda estava na espera.</p>
+<h3 id="o-que-fica-dentro-do-nucleo">O que fica dentro do núcleo?</h3>
+<p>Quanto mais coisa dentro, mais rápido se conversa e maior o estrago de um erro.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que fica dentro do núcleo?: Desenho, Como é, Ganha, Perde" tabindex="0"><table>
+<thead><tr><th scope="col">Desenho</th><th scope="col">Como é</th><th scope="col">Ganha</th><th scope="col">Perde</th></tr></thead>
+<tbody>
+<tr><td>Monolítico</td><td>tudo num bloco só, em modo núcleo</td><td>velocidade</td><td>um erro num pedaço alcança todos</td></tr>
+<tr><td>Em camadas</td><td>cada camada só usa a de baixo</td><td>ordem, teste por partes</td><td>pedidos atravessam várias camadas</td></tr>
+<tr><td>Micronúcleo</td><td>só o mínimo dentro; arquivos e rede são programas comuns</td><td>um serviço cai e pode ser religado</td><td>mais mensagens de um lado para outro</td></tr>
+</tbody></table></div>
+<p>O Linux é monolítico, mas carrega <strong>módulos</strong> enquanto roda: o programa que controla uma placa nova entra sem reiniciar. Entra, porém, no modo núcleo, com todos os poderes.</p>
+<h3 id="passo-a-passo-devo-instalar-isto-como-administrador">Passo a passo: &quot;devo instalar isto como administrador?&quot;</h3>
+<ol>
+<li>O que o programa precisa fazer que um comum não pode?</li>
+<li>Ele instala um controlador ou módulo? Então vai rodar com o poder do núcleo.</li>
+<li>Quem fez, e de onde veio o arquivo?</li>
+<li>Dá para testar numa máquina que pode parar?</li>
+<li>Como voltar atrás se a máquina não ligar?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Olhei um programa que pede administrador e escrevi o que ele faz que um comum não pode.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O cenário é o computador com Linux da associação do bairro, usado pela secretaria, pelo curso de informática e pelo cadastro da feira.</p>
+<h3 id="exercicios-de-que-lado-do-balcao">De que lado do balcão</h3>
+<h4 id="exercicios-1-so-o-editor-fechou">1. Só o editor fechou</h4>
+<p><strong>Enunciado.</strong> O editor de texto deu erro e fechou, mas o resto do computador continua funcionando. Em que modo ele rodava?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Um erro em modo núcleo pode derrubar a máquina inteira. Aqui, o estrago ficou dentro de um programa.</p>
+<p><strong>Resposta:</strong> <strong>em modo usuário: o erro ficou dentro dele</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-somar-e-mostrar">2. Somar e mostrar</h4>
+<p><strong>Enunciado.</strong> Um programa soma dois números e depois mostra o resultado na tela. Qual dessas duas partes precisa de chamada de sistema?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A conta é feita pelo processador, dentro do próprio programa. A tela é um aparelho, e aparelho fica do outro lado do balcão.</p>
+<p><strong>Resposta:</strong> <strong>só mostrar o resultado; somar, não</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-a-conta-do-administrador">3. A conta do administrador</h4>
+<p><strong>Enunciado.</strong> A técnica entrou com a conta de administrador e abriu um editor de texto. Esse editor roda em modo núcleo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Administrador é uma conta com mais permissões. Os programas dela continuam pedindo no balcão.</p>
+<p><strong>Resposta:</strong> <strong>não: roda em modo usuário, e o núcleo é que aceita quase tudo dele</strong>.</p>
+</div></details>
+<h3 id="exercicios-o-que-o-nucleo-responde">O que o núcleo responde</h3>
+<h4 id="exercicios-4-onde-fica-a-conferencia">4. Onde fica a conferência</h4>
+<p><strong>Enunciado.</strong> Um colega sugere que cada programa confira sozinho se a pessoa pode ler o arquivo. Por que isso não protege?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Quem quer burlar a regra não precisa usar o programa bem-comportado: escreve outro.</p>
+<p><strong>Resposta:</strong> <strong>porque basta outro programa, sem a conferência; ela tem de ficar no núcleo</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-o-arquivo-que-nao-existe">5. O arquivo que não existe</h4>
+<p><strong>Enunciado.</strong> Um programa pede para ler <code>ata.txt</code>, que ninguém gravou. O que o núcleo faz: cai, espera ou responde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Pedido errado é rotina, e o núcleo tem de estar preparado para ele.</p>
+<p><strong>Resposta:</strong> <strong>responde com um erro, e tudo continua funcionando</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-quantas-leituras">6. Quantas leituras</h4>
+<p><strong>Enunciado.</strong> Um arquivo tem 10.000 bytes, e o programa lê em blocos de 4.096. Quantas chamadas trazem dados?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> 4.096 + 4.096 = 8.192. Faltam 1.808, que pedem mais uma ida.</p>
+<p><strong>Resposta:</strong> <strong>três: 4.096, 4.096 e 1.808 bytes</strong>. Muitos programas fazem mais uma, que volta vazia e avisa que acabou.</p>
+</div></details>
+<h3 id="exercicios-quando-algo-quebra">Quando algo quebra</h3>
+<h4 id="exercicios-7-a-ultima-mensagem">7. A última mensagem</h4>
+<p><strong>Enunciado.</strong> O programa escreveu “vai dividir” e caiu em seguida, mas a mensagem não está no arquivo de registro. Onde ela ficou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A biblioteca junta mensagens pequenas antes de ir ao balcão. O programa caiu antes dessa ida.</p>
+<p><strong>Resposta:</strong> <strong>na área de espera do programa, que se perdeu com ele</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-o-servico-de-arquivos-caiu">8. O serviço de arquivos caiu</h4>
+<p><strong>Enunciado.</strong> Num sistema de micronúcleo, o serviço de arquivos é um programa comum. Ele caiu. O que se espera do resto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O núcleo ficou de pé, porque o defeito aconteceu fora dele.</p>
+<p><strong>Resposta:</strong> <strong>que o núcleo continue e o serviço possa ser religado</strong>. Num monolítico, a mesma falha pode parar tudo.</p>
+</div></details>
+<h4 id="exercicios-9-o-jogo-contra-trapaca">9. O jogo contra trapaça</h4>
+<p><strong>Enunciado.</strong> Um jogo pede para instalar um módulo no núcleo, contra trapaça. Que garantia se perde se esse módulo tiver um defeito?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O módulo roda com os poderes do núcleo, e não com os de um programa comum.</p>
+<p><strong>Resposta:</strong> <strong>a de que só o jogo cairia: o defeito pode parar a máquina ou abrir caminho a outros</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-ver-os-pedidos-no-balcao">1. Ver os pedidos no balcão</h3>
+<p>No Linux, o comando <code>strace</code> roda um programa e anota cada chamada de sistema que ele faz: o nome, o que foi pedido e a resposta. O manual o indica para problemas em programas de que não se tem o código.</p>
+<p><strong>O que fazer:</strong> um programa diz só “não consegui abrir”? Rode-o com o <code>strace</code> e procure a última chamada que voltou com erro. Ela mostra o arquivo que ele tentou abrir.</p>
+<p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener noreferrer">strace(1), manual do Linux (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-um-poder-de-cada-vez">2. Um poder de cada vez</h3>
+<p>Desde a versão 2.2, o Linux divide os poderes do administrador em pedaços, as <em>capabilities</em>. Uma delas, por exemplo, só deixa atender em portas de rede abaixo de 1024.</p>
+<p><strong>O que fazer:</strong> antes de rodar um serviço como administrador, descubra para que ele quer esse poder. Se for só para a porta, dê só esse pedaço.</p>
+<p><strong>Fonte:</strong> <a href="https://man7.org/linux/man-pages/man7/capabilities.7.html" target="_blank" rel="noopener noreferrer">capabilities(7), manual do Linux (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-pedido-de-senha-no-meio-da-aula">3. O pedido de senha no meio da aula</h3>
+<p><strong>Exemplo nosso, inventado:</strong> um aluno baixou um programa de desenho, e o computador pediu a senha de administrador. A professora perguntou o que um programa de desenho faria com esse poder. Ninguém soube, e a turma usou a versão que não pedia nada.</p>
+<p><strong>O que fazer:</strong> quando a senha for pedida, leia o nome de quem pede e responda em voz alta para quê. Sem resposta, cancele.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Operacionais do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          
+          <a class="passar__depois" href="/disciplinas/sistemas-operacionais-ads/um-programa-muitos-processos"><span>Próximo:</span> Um programa, muitos processos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

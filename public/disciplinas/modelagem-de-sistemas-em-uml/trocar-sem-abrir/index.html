@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trocar sem abrir | Modelagem de Sistemas em UML | learnTECH</title>
+    <meta name="description" content="Componentes e interfaces: o que a peça oferece, o que exige e o combinado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Trocar sem abrir | Modelagem de Sistemas em UML | learnTECH" />
+    <meta property="og:description" content="Componentes e interfaces: o que a peça oferece, o que exige e o combinado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/modelagem-de-sistemas-em-uml">Modelagem de Sistemas em UML</a></li>
+            <li><span aria-current="page">Trocar sem abrir</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Modelagem de Sistemas em UML: capítulo 2 de 6</p>
+        <h1>Trocar sem abrir</h1>
+        <p class="faixa__resumo">Componentes e interfaces: o que a peça oferece, o que exige e o combinado.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/trocar-sem-abrir">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-tomada-e-nao-o-fio">A ideia central: a tomada, e não o fio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-peca-que-falta">Exemplo completo: a peça que falta</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-se-combina-alem-do-nome">O que se combina além do nome</a></li>
+                  <li class="guia-sumario__n3"><a href="#componente-classe-ou-pacote">Componente, classe ou pacote?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo">Passo a passo</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-oferecer-e-exigir">Oferecer e exigir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-bolinha-ou-concha">1. Bolinha ou concha?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-falta-quem">2. Falta quem?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-mesmo-nome">3. O mesmo nome</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escrever-o-combinado">Escrever o combinado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-campo-do-fornecedor">4. O campo do fornecedor</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-teste-que-passa">5. O teste que passa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-terceiro-valor">6. O terceiro valor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decidir">Decidir</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-vale-o-encaixe">7. Vale o encaixe?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-onze-arquivos">8. Onze arquivos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-avisar-duas-vezes">9. Avisar duas vezes</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-mesmo-encaixe-para-varios-bancos">1. O mesmo encaixe para vários bancos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-numero-que-avisa-da-quebra">2. O número que avisa da quebra</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-peca-falsa-de-sexta-feira">3. A peça falsa de sexta-feira</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A casa de sementes avisava por mensagem. O serviço ficou caro, e a turma quis voltar à carta. &quot;É só trocar&quot;, disseram. A troca levou três semanas, porque o nome do serviço estava em onze arquivos.</p>
+<p><strong>Antes de começar:</strong> os pacotes, do <a href="/disciplinas/modelagem-de-sistemas-em-uml/cada-coisa-na-sua-gaveta">capítulo 1</a>.</p>
+<h3 id="a-ideia-central-a-tomada-e-nao-o-fio">A ideia central: a tomada, e não o fio</h3>
+<p>Um <strong>pacote</strong> arruma o código para quem programa. Um <strong>componente</strong> é uma peça do sistema que se pode <a href="https://www.uml-diagrams.org/component-diagrams.html" target="_blank" rel="noopener noreferrer">trocar por outra equivalente<span class="sr-only"> (abre em nova aba)</span></a>. Para isso, ele diz duas coisas:</p>
+<ul>
+<li>o que <strong>oferece</strong>: na UML, uma bolinha na ponta de uma linha;</li>
+<li>o que <strong>exige</strong>: um meio círculo aberto, como uma mão em concha.</li>
+</ul>
+<p>Quando a bolinha encaixa na concha, as peças se ligam. O nome no encaixe é a <strong>interface</strong>: a lista do que se pode pedir. Ninguém olha dentro.</p>
+<h3 id="exemplo-completo-a-peca-que-falta">Exemplo completo: a peça que falta</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a peça que falta: Componente, Oferece, Exige" tabindex="0"><table>
+<thead><tr><th scope="col">Componente</th><th scope="col">Oferece</th><th scope="col">Exige</th></tr></thead>
+<tbody>
+<tr><td>Página</td><td>(nada)</td><td>Empréstimo, Catálogo</td></tr>
+<tr><td>Empréstimos</td><td>Empréstimo</td><td>Sócios, Catálogo, Aviso</td></tr>
+<tr><td>Acervo</td><td>Catálogo</td><td>Guarda</td></tr>
+<tr><td>Cadastro</td><td>Sócios</td><td>Guarda</td></tr>
+<tr><td>Arquivo</td><td>Guarda</td><td>(nada)</td></tr>
+</tbody></table></div>
+<p><strong>1. Encaixe.</strong> Para cada &quot;exige&quot;, procure um &quot;oferece&quot; igual. Um programa de poucas linhas responde:</p>
+<pre class="guia-tela" tabindex="0"><samp>Empréstimos exige Aviso, e ninguém oferece</samp></pre>
+<p><strong>2. O que isso quer dizer?</strong> O sistema não liga assim. E é ótimo saber no papel. Alguém precisa oferecer <code>Aviso</code>.</p>
+<p><strong>3. O combinado.</strong> Antes de escolher quem, escreva o que se pede:</p>
+<blockquote><p><code>avisar(sócio, texto)</code> devolve &quot;entregue&quot; ou &quot;na fila&quot;, e <strong>nunca quebra</strong>, mesmo se o sócio não tem telefone.</p></blockquote>
+<p><strong>4. Três candidatos.</strong></p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a peça que falta: Peça, Como faz, Cumpre?" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">Como faz</th><th scope="col">Cumpre?</th></tr></thead>
+<tbody>
+<tr><td>papel</td><td>põe na fila da carta</td><td>sim</td></tr>
+<tr><td>mensagem</td><td>manda, se há telefone; senão, fila</td><td>sim</td></tr>
+<tr><td>apressada</td><td>manda sempre</td><td><strong>não</strong>: com telefone vazio, devolve &quot;falhou&quot;; sem o campo, quebra</td></tr>
+</tbody></table></div>
+<p>As três têm uma função com o nome certo. Só o nome não basta: o teste faz os mesmos três pedidos a cada peça, com um sócio com telefone, um com o telefone vazio e um sem o campo. Numa casa de verdade, faça um quarto pedido, com o serviço fora do ar: a resposta tem de ser &quot;na fila&quot;.</p>
+<p><strong>5. A troca.</strong> Papel no lugar de mensagem: muda <strong>uma</strong> linha, a que escolhe a peça. Os empréstimos nem ficam sabendo.</p>
+<h3 id="o-que-se-combina-alem-do-nome">O que se combina além do nome</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que se combina além do nome: Combinado, Pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Combinado</th><th scope="col">Pergunta</th></tr></thead>
+<tbody>
+<tr><td>nomes e tipos</td><td>o prazo vem em dias ou em data?</td></tr>
+<tr><td>o que pode dar errado</td><td>erro, vazio ou &quot;não sei&quot;?</td></tr>
+<tr><td>repetição</td><td>avisar duas vezes manda duas cartas?</td></tr>
+<tr><td>tempo</td><td>quanto se espera por uma resposta?</td></tr>
+<tr><td>versão</td><td>dá para acrescentar um campo sem avisar?</td></tr>
+</tbody></table></div>
+<p>As linhas da repetição e do tempo são as que mais surpreendem. Repetir sem estrago é assunto de <a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a>.</p>
+<h3 id="componente-classe-ou-pacote">Componente, classe ou pacote?</h3>
+<ul>
+<li><strong>Classe:</strong> o molde de um objeto.</li>
+<li><strong>Pacote:</strong> a gaveta, para quem programa. Pode nem existir quando o programa roda.</li>
+<li><strong>Componente:</strong> a peça, com encaixes. Uma equipe pode comprá-la pronta.</li>
+</ul>
+<p>Um pacote pode virar um componente. A conta que se faz é o preço do encaixe: escrever o combinado, testá-lo e mantê-lo. Para uma peça que nunca vai mudar, não vale.</p>
+<p>Se as peças ficam num programa só ou em vários, a escolha está em <a href="/disciplinas/engenharia-de-software/a-forma-do-predio-inteiro">A forma do prédio inteiro</a>.</p>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<ol>
+<li>Marque o que tem chance de ser trocado: pagamento, aviso, mapa, banco.</li>
+<li>Para cada um, escreva o que você <strong>pede</strong>, com as suas palavras. Não copie os nomes do fornecedor.</li>
+<li>Escreva o que pode dar errado.</li>
+<li>Faça um teste do combinado, que sirva para qualquer peça.</li>
+<li>Encaixe a primeira. Depois, uma falsa, para testar o resto sem gastar.</li>
+<li>Desenhe só os encaixes. O que há dentro fica fora do desenho.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Procure o nome de um fornecedor no seu código. Em quantos arquivos ele aparece?</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>No capítulo, a peça <code>Aviso</code> tem um combinado: <code>avisar(sócio, texto)</code> responde “entregue” ou “na fila”, e nunca quebra. Os componentes são Página, Empréstimos, Acervo, Cadastro e Arquivo.</p>
+<h3 id="exercicios-oferecer-e-exigir">Oferecer e exigir</h3>
+<h4 id="exercicios-1-bolinha-ou-concha">1. Bolinha ou concha?</h4>
+<p><strong>Enunciado.</strong> O banco de dados guarda e devolve fichas para o resto do sistema. No desenho do banco, isso é uma bolinha ou um meio círculo aberto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> A bolinha diz o que a peça oferece. O meio círculo diz o que ela exige.</p>
+<p><strong>Resposta:</strong> <strong>bolinha, porque o banco oferece</strong>. O meio círculo fica em quem usa.</p>
+</div></details>
+<h4 id="exercicios-2-falta-quem">2. Falta quem?</h4>
+<p><strong>Enunciado.</strong> Acervo e Cadastro exigem <code>Guarda</code>, e só o Arquivo a oferece. Tiraram o Arquivo do desenho. O que a conferência de encaixes acusa por causa disso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Procure cada “exige” que perdeu o par. São duas peças com a mesma exigência.</p>
+<p><strong>Resposta:</strong> <strong>duas linhas: Acervo exige Guarda, e Cadastro exige Guarda</strong>. Uma peça faltando pode soltar várias.</p>
+</div></details>
+<h4 id="exercicios-3-o-mesmo-nome">3. O mesmo nome</h4>
+<p><strong>Enunciado.</strong> Duas peças têm a função <code>prazo()</code>. Uma devolve 240, em dias. A outra devolve 8, em meses. Servem no mesmo encaixe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Quem usa vai somar o número a uma data. Com 8, o prazo venceria em 8 dias.</p>
+<p><strong>Resposta:</strong> <strong>não, porque a unidade faz parte do combinado</strong>. Um nome como <code>prazoEmDias()</code> evita a dúvida.</p>
+</div></details>
+<h3 id="exercicios-escrever-o-combinado">Escrever o combinado</h3>
+<h4 id="exercicios-4-o-campo-do-fornecedor">4. O campo do fornecedor</h4>
+<p><strong>Enunciado.</strong> Alguém escreveu o encaixe como <code>avisar(sócio, texto, idDaContaNaEmpresaX)</code>. O que há de errado nesse combinado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Se a empresa mudar, o terceiro campo perde o sentido, e todos os que chamam terão de mudar.</p>
+<p><strong>Resposta:</strong> <strong>o encaixe tomou a forma do fornecedor</strong>. Essa conta deve ficar guardada dentro da peça.</p>
+</div></details>
+<h4 id="exercicios-5-o-teste-que-passa">5. O teste que passa</h4>
+<p><strong>Enunciado.</strong> A peça “apressada” passou no teste de quem a escreveu, feito só com um sócio que tem telefone. Por que ela falha no teste do combinado?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> O nosso teste faz três pedidos: com telefone, com o telefone vazio e sem o campo.</p>
+<p><strong>Resposta:</strong> <strong>porque o combinado vale também para quem não tem telefone</strong>. O autor não testou esses casos.</p>
+</div></details>
+<h4 id="exercicios-6-o-terceiro-valor">6. O terceiro valor</h4>
+<p><strong>Enunciado.</strong> A função <code>avisar</code> passou a exigir um terceiro valor, a urgência. Quem quebra? E como acrescentar sem quebrar ninguém?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Todos os que chamam com dois valores passam a chamar errado.</p>
+<p><strong>Resposta:</strong> <strong>quebram todos os que chamam; um valor opcional evita isso</strong>. Quem não disser a urgência recebe a normal.</p>
+</div></details>
+<h3 id="exercicios-decidir">Decidir</h3>
+<h4 id="exercicios-7-vale-o-encaixe">7. Vale o encaixe?</h4>
+<p><strong>Enunciado.</strong> A conta “devolver 2 para cada pacote levado” deve virar um componente, com interface e teste próprios?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Encaixe tem preço: escrever, testar e manter o combinado. Ele compensa no que pode ser trocado por outra peça.</p>
+<p><strong>Resposta:</strong> <strong>não: é uma regra da casa, com uma linha</strong>. Ela fica dentro de Empréstimos.</p>
+</div></details>
+<h4 id="exercicios-8-onze-arquivos">8. Onze arquivos</h4>
+<p><strong>Enunciado.</strong> O nome de um serviço de mensagens aparece em onze arquivos. Como chegar a um encaixe sem parar o sistema?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Comece por dentro: o encaixe chama o serviço de hoje, e nada muda para quem usa.</p>
+<p><strong>Resposta:</strong> <strong>crie o encaixe, passe um arquivo por vez e só então troque o serviço</strong>. No fim, só a peça conhece o nome.</p>
+</div></details>
+<h4 id="exercicios-9-avisar-duas-vezes">9. Avisar duas vezes</h4>
+<p><strong>Enunciado.</strong> A rede caiu logo depois de o pedido sair, e o programa não sabe se o aviso foi entregue. Ele pede outra vez. Que linha do combinado devia dizer o que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O combinado tem linhas para nomes, erros, repetição, tempo e versão.</p>
+<p><strong>Resposta:</strong> <strong>a linha da repetição: pedir duas vezes manda dois avisos?</strong> Um número para cada aviso deixa a peça reconhecer o pedido repetido.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-mesmo-encaixe-para-varios-bancos">1. O mesmo encaixe para vários bancos</h3>
+<p>Em Python, quem escreve a ligação com um banco de dados segue um documento comum, a PEP 249. Ela foi feita para os módulos se parecerem, e para o código passar de um banco a outro com menos trabalho.</p>
+<p><strong>O que fazer:</strong> antes de escolher uma biblioteca, veja se ela segue o combinado comum da linguagem. E leia o que o combinado deixa em aberto: ali, até o sinal que marca um valor no SQL pode mudar.</p>
+<p><strong>Fonte:</strong> <a href="https://peps.python.org/pep-0249/" target="_blank" rel="noopener noreferrer">Python, PEP 249 (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-numero-que-avisa-da-quebra">2. O número que avisa da quebra</h3>
+<p>No Versionamento Semântico, a versão tem três números. O primeiro sobe quando a mudança é incompatível, o segundo quando chega algo novo sem quebrar, e o terceiro quando se corrige uma falha.</p>
+<p><strong>O que fazer:</strong> o combinado da sua peça mudou? Pergunte se quem já usa precisa mexer em alguma coisa. Se precisa, suba o primeiro número e escreva o que fazer.</p>
+<p><strong>Fonte:</strong> <a href="https://semver.org/lang/pt-BR/" target="_blank" rel="noopener noreferrer">Versionamento Semântico 2.0.0<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-peca-falsa-de-sexta-feira">3. A peça falsa de sexta-feira</h3>
+<p><strong>Exemplo nosso, inventado:</strong> a equipe queria testar o lembrete sem gastar mensagens. Escreveu uma peça que só anota o texto numa lista. O teste passou a rodar em um segundo, e achou um nome errado.</p>
+<p><strong>O que fazer:</strong> para cada serviço pago, tenha uma peça falsa que cumpra o mesmo combinado. Rode nela o mesmo teste que você roda na verdadeira.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/modelagem-de-sistemas-em-uml/cada-coisa-na-sua-gaveta"><span>Anterior:</span> Cada coisa na sua gaveta</a>
+          <a class="passar__depois" href="/disciplinas/modelagem-de-sistemas-em-uml/onde-isso-roda"><span>Próximo:</span> Onde isso roda?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

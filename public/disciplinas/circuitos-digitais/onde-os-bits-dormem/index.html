@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onde os bits dormem | Circuitos Digitais | learnTECH</title>
+    <meta name="description" content="Uma memória esquece sem luz, outra esquece até ligada, e a terceira só apaga em blocos. Como cada uma guarda um bit." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/onde-os-bits-dormem" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Onde os bits dormem | Circuitos Digitais | learnTECH" />
+    <meta property="og:description" content="Uma memória esquece sem luz, outra esquece até ligada, e a terceira só apaga em blocos. Como cada uma guarda um bit." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/onde-os-bits-dormem" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/circuitos-digitais">Circuitos Digitais</a></li>
+            <li><span aria-current="page">Onde os bits dormem</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Circuitos Digitais: capítulo 10 de 10</p>
+        <h1>Onde os bits dormem</h1>
+        <p class="faixa__resumo">Uma memória esquece sem luz, outra esquece até ligada, e a terceira só apaga em blocos. Como cada uma guarda um bit.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/onde-os-bits-dormem">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-um-quadriculado-de-celulas">A ideia central: um quadriculado de células</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-memoria-que-esquece">A memória que esquece</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-mudar-um-bit-na-flash">Exemplo completo: mudar um bit na Flash</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-rom-e-um-circuito">A ROM é um circuito</a></li>
+                  <li class="guia-sumario__n3"><a href="#juntar-chips">Juntar chips</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-escolher-a-memoria">Passo a passo: escolher a memória</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-bits-e-chips">Contar bits e chips</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-um-milhao-por-oito">1. Um milhão por oito</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-os-fios-do-endereco">2. Os fios do endereço</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-chips-menores">3. Chips menores</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-esquecer-e-regravar">Esquecer e regravar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-passou-do-prazo">4. Passou do prazo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-por-cima-sem-apagar">5. Por cima, sem apagar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-uma-limpeza-por-minuto">6. Uma limpeza por minuto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-escolher">Escolher</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-memoria-do-lado-do-processador">7. A memória do lado do processador</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-tabela-de-quadrados">8. Uma tabela de quadrados</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-apagar-um-arquivo-so-no-ssd">1. Apagar um arquivo só, no SSD</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-registro-que-matava-o-aparelho">2. O registro que matava o aparelho</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-atualizacao-no-meio-do-temporal">3. A atualização no meio do temporal</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Desligue o computador. Parte dos bits some na hora. Outra parte continua lá daqui a anos. E há uma que some <strong>mesmo ligada</strong>, a cada poucos centésimos de segundo, e ninguém percebe, porque alguém a reescreve sem parar. São peças diferentes, e cada uma paga um preço.</p>
+<p><strong>Antes de começar:</strong> o decodificador, do <a href="/disciplinas/circuitos-digitais/uma-torneira-para-muitos-canos">capítulo 3</a>, e o flip-flop, do <a href="/disciplinas/circuitos-digitais/na-hora-certa">capítulo 5</a>.</p>
+<h3 id="a-ideia-central-um-quadriculado-de-celulas">A ideia central: um quadriculado de células</h3>
+<p>Toda memória tem a mesma forma: um quadriculado. O endereço se divide em dois: um pedaço escolhe a <strong>linha</strong>, com um decodificador; o outro escolhe a <strong>coluna</strong>, com um mux. Um milhão de lugares pediria um decodificador de 1.048.576 saídas. Em quadrado, bastam um decodificador de linha e um mux de coluna, e para cada um <code>2**10</code> dá 1.024 fios. Na DRAM, linha e coluna chegam pelos <strong>mesmos</strong> pinos, uma depois da outra: metade dos pinos, e uma espera a mais.</p>
+<p>O que muda é a <strong>célula</strong>: como ela guarda um bit?</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: um quadriculado de células: Tipo, A célula, Sem luz, Ler e gravar" tabindex="0"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">A célula</th><th scope="col">Sem luz</th><th scope="col">Ler e gravar</th></tr></thead>
+<tbody>
+<tr><td><strong>SRAM</strong></td><td>um par de portas em círculo</td><td>perde</td><td>rápido, sem cuidado</td></tr>
+<tr><td><strong>DRAM</strong></td><td>um capacitor minúsculo: cheio ou vazio</td><td>perde</td><td>precisa ser <strong>reavivada</strong></td></tr>
+<tr><td><strong>ROM</strong></td><td>uma ligação feita na fábrica</td><td>guarda</td><td>só lê</td></tr>
+<tr><td><strong>Flash</strong></td><td>carga presa num lugar isolado</td><td>guarda</td><td>grava por página, apaga por bloco</td></tr>
+</tbody></table></div>
+<p>A célula da DRAM usa <a href="https://en.wikipedia.org/wiki/Dynamic_random-access_memory" target="_blank" rel="noopener noreferrer">um transistor e um capacitor<span class="sr-only"> (abre em nova aba)</span></a>. A da SRAM, de quatro a seis transistores. No mesmo espaço, cabe muito mais DRAM. Por isso a memória principal é DRAM, e a cache, SRAM.</p>
+<h3 id="a-memoria-que-esquece">A memória que esquece</h3>
+<p>O capacitor vaza. Uma linha da DRAM precisa ser lida e regravada antes de perder a carga. O prazo comum é <a href="https://en.wikipedia.org/wiki/Memory_refresh" target="_blank" rel="noopener noreferrer">64 milésimos de segundo<span class="sr-only"> (abre em nova aba)</span></a>, para 8.192 linhas: <code>64000/8192</code> dá 7,8 milionésimos entre uma linha e a seguinte.</p>
+<p>Se cada vez ocupa 30 bilionésimos, <code>100*30/7812.5</code> dá 0,38% do tempo. Pouco, e para sempre.</p>
+<p>Há outra surpresa: ler <strong>esvazia</strong> a célula. A linha inteira vai para uma fileira de amplificadores, e de lá volta. Quem pede outra coluna da <strong>mesma</strong> linha encontra tudo pronto. É mais um motivo para andar pelos dados em ordem.</p>
+<h3 id="exemplo-completo-mudar-um-bit-na-flash">Exemplo completo: mudar um bit na Flash</h3>
+<p>Gravar na Flash só sabe levar <strong>1 a 0</strong>. Para voltar a 1, é preciso apagar o <a href="https://en.wikipedia.org/wiki/Flash_memory" target="_blank" rel="noopener noreferrer">bloco inteiro<span class="sr-only"> (abre em nova aba)</span></a>, e apagado quer dizer tudo em 1. Um bloco de brinquedo tem 4 páginas de 8 bits:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: mudar um bit na Flash: Operação, Página 0" tabindex="0"><table>
+<thead><tr><th scope="col">Operação</th><th scope="col">Página 0</th></tr></thead>
+<tbody>
+<tr><td>bloco apagado</td><td><code>11111111</code></td></tr>
+<tr><td>gravar <code>11110000</code></td><td><code>11110000</code></td></tr>
+<tr><td>gravar <code>10100000</code> por cima</td><td><code>10100000</code></td></tr>
+<tr><td>gravar <code>11110000</code> de novo</td><td><code>10100000</code>: <strong>não voltou</strong></td></tr>
+<tr><td>apagar o bloco e gravar <code>11110000</code></td><td><code>11110000</code>, e as outras três páginas foram junto</td></tr>
+</tbody></table></div>
+<p><strong>Há dois tipos.</strong> A <strong>NOR</strong> lê e grava palavra por palavra, e costuma guardar o programa de aparelhos pequenos. A <strong>NAND</strong> grava por página, é mais barata por bit, e está nos pendrives e SSDs. As duas apagam por bloco.</p>
+<p>Por isso o pendrive não regrava no lugar. Ele escreve a versão nova em <strong>outra</strong> página, anota onde ficou e, mais tarde, limpa os blocos velhos. O bloco aguenta um número limitado de limpezas, de milhares a centenas de milhares. Um controlador as espalha, para nenhum bloco morrer cedo.</p>
+<p>E apagar um arquivo num pendrive ou num SSD? A versão velha pode continuar numa página que ninguém aponta. Para dado sério, guarde <strong>cifrado</strong> desde o começo.</p>
+<p>A <a href="/laboratorio/onde-os-bits-dormem">demonstração</a> grava por cima, apaga o bloco, deixa a memória esquecer e junta chips.</p>
+<h3 id="a-rom-e-um-circuito">A ROM é um circuito</h3>
+<p>Uma ROM de 16 lugares com 7 bits é o placar do <a href="/disciplinas/circuitos-digitais/pecas-que-ja-vem-prontas">capítulo 9</a>: entra o algarismo, saem os riscos. <strong>Memória e função são a mesma coisa.</strong> Foi com isso que o <a href="/disciplinas/circuitos-digitais/descrever-em-vez-de-desenhar">capítulo 8</a> fez as LUTs.</p>
+<p>A família cresceu por etapas: a ROM, gravada na fábrica; a PROM, que se grava uma vez; a EPROM, que se apaga com luz ultravioleta; a EEPROM, que se apaga com eletricidade, byte a byte; e a Flash, que apaga em blocos e por isso ficou barata.</p>
+<h3 id="juntar-chips">Juntar chips</h3>
+<p>Há chips de 1 M × 8: um milhão de lugares, 8 bits cada. O projeto pede 4 M × 16.</p>
+<ul>
+<li><strong>Mais largo:</strong> dois chips lado a lado, com o mesmo endereço, dão 16 bits.</li>
+<li><strong>Mais fundo:</strong> quatro grupos desses, e só um responde por vez.</li>
+</ul>
+<p>São 4 × 2 = 8 chips. O endereço ganha 2 fios, que vão a um decodificador, e ele liga um grupo. As saídas se juntam no mesmo barramento, com três estados.</p>
+<h3 id="passo-a-passo-escolher-a-memoria">Passo a passo: escolher a memória</h3>
+<ol>
+<li>Precisa durar sem luz? Flash ou parecida.</li>
+<li>Muda quantas vezes por dia? Multiplique pelos anos e compare com o limite de limpezas.</li>
+<li>É pequena e tem de ser rápida? SRAM. Grande? DRAM.</li>
+<li>Nunca muda? ROM, ou uma tabela no próprio chip.</li>
+<li>Faça a conta dos chips: largura primeiro, depois a altura.</li>
+<li>Se um bit errado custa caro, ponha a correção do <a href="/disciplinas/circuitos-digitais/o-bit-que-denuncia">capítulo 2</a>.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Procure quanto o seu SSD já gravou: o sistema costuma mostrar. Divida pelo tempo de uso e compare com o limite do fabricante.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Aqui, K é 2¹⁰ (1.024) e M é 2²⁰ (1.048.576).</p>
+<h3 id="exercicios-contar-bits-e-chips">Contar bits e chips</h3>
+<h4 id="exercicios-1-um-milhao-por-oito">1. Um milhão por oito</h4>
+<p><strong>Enunciado.</strong> Quantos bits há num chip de 1 M × 8?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> São 2²⁰ lugares com 8 bits: <code>2**20 * 8</code> dá 8.388.608.</p>
+</div></details>
+<h4 id="exercicios-2-os-fios-do-endereco">2. Os fios do endereço</h4>
+<p><strong>Enunciado.</strong> E quantos fios de endereço tem esse chip de 1 M × 8?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> São <strong>20</strong> fios, porque 2²⁰ dá um milhão de lugares.</p>
+</div></details>
+<h4 id="exercicios-3-chips-menores">3. Chips menores</h4>
+<p><strong>Enunciado.</strong> Uma memória de 32 K × 8 é feita com chips de 8 K × 4. Quantos chips?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Dois por grupo, quatro grupos: <strong>8</strong>. Dois fios a mais escolhem o grupo.</p>
+</div></details>
+<h3 id="exercicios-esquecer-e-regravar">Esquecer e regravar</h3>
+<h4 id="exercicios-4-passou-do-prazo">4. Passou do prazo</h4>
+<p><strong>Enunciado.</strong> A DRAM ficou 100 milésimos sem reavivar, com prazo de 64. O que se lê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não se sabe: algumas células aguentam mais, outras não. Na nossa de brinquedo, tudo vira zero.</p>
+</div></details>
+<h4 id="exercicios-5-por-cima-sem-apagar">5. Por cima, sem apagar</h4>
+<p><strong>Enunciado.</strong> A página tem <code>10101010</code>. Dá para gravar <code>10001000</code> sem apagar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Dá: só há trocas de 1 para 0. O contrário exige apagar.</p>
+</div></details>
+<h4 id="exercicios-6-uma-limpeza-por-minuto">6. Uma limpeza por minuto</h4>
+<p><strong>Enunciado.</strong> Um bloco aguenta 10.000 limpezas, e o programa o limpa uma vez por minuto. Quanto dura?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <code>10000/60/24</code> dá 6,9 dias. Espalhado por 1.000 blocos, 19 anos.</p>
+</div></details>
+<h3 id="exercicios-escolher">Escolher</h3>
+<h4 id="exercicios-7-a-memoria-do-lado-do-processador">7. A memória do lado do processador</h4>
+<p><strong>Enunciado.</strong> A cache é a memória pequena ao lado do processador. Por que ela não é feita de DRAM?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A SRAM responde mais depressa e não precisa ser reavivada. Como a cache é pequena, o espaço a mais cabe no preço.</p>
+</div></details>
+<h4 id="exercicios-8-uma-tabela-de-quadrados">8. Uma tabela de quadrados</h4>
+<p><strong>Enunciado.</strong> Uma ROM de 256 lugares por 8 bits calcula o quadrado de um número de 4 bits. Ela é grande demais?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> É. Quatro bits de entrada pedem só 16 lugares. O maior quadrado, 225, cabe em 8 bits. Com 256 lugares, daria para multiplicar <strong>dois</strong> números de 4 bits.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-apagar-um-arquivo-so-no-ssd">1. Apagar um arquivo só, no SSD</h3>
+<p>Pesquisadores da Universidade da Califórnia em San Diego testaram os programas que prometem apagar <strong>um arquivo</strong> de vez, feitos para o disco antigo. No SSD, <strong>nenhum</strong> funcionou para arquivos isolados.</p>
+<p>O motivo está no capítulo: a versão nova vai para outra página, e a velha fica. Limpar o aparelho inteiro, com o comando do próprio fabricante, funciona quando foi bem feito. E quem guarda tudo cifrado desde o começo tem um caminho mais curto: jogar fora a chave.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Data_remanence" target="_blank" rel="noopener noreferrer">Dados que restam, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês, que resume o estudo. A ligação com o capítulo é nossa.</p>
+<h3 id="usos-praticos-2-o-registro-que-matava-o-aparelho">2. O registro que matava o aparelho</h3>
+<p><strong>Exemplo nosso.</strong> Um medidor de água gravava a leitura a cada segundo, sempre no mesmo lugar da Flash. Os primeiros morreram em semanas. A versão nova junta uma hora na memória e grava de uma vez, cada vez em outro bloco. O custo: se a luz cai, perde-se até uma hora.</p>
+<h3 id="usos-praticos-3-a-atualizacao-no-meio-do-temporal">3. A atualização no meio do temporal</h3>
+<p><strong>Exemplo nosso.</strong> Um roteador recebia a versão nova por cima da velha. Faltou luz no meio, e ele virou enfeite. O modelo seguinte tem dois espaços: grava no que não está em uso, confere e só então troca. Na falta de luz, liga com a velha.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Circuitos Digitais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/circuitos-digitais/pecas-que-ja-vem-prontas"><span>Anterior:</span> Peças que já vêm prontas</a>
+          <a class="passar__depois" href="/disciplinas/circuitos-digitais"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

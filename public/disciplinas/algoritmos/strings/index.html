@@ -101,8 +101,8 @@
                   <li class="guia-sumario__n4"><a href="#exercicios-9-a-conta-das-caixas">9. A conta das caixas</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-10-na-ordem-errada">10. Na ordem errada</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-letras-e-contas">Letras e contas</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-segredo">11. O segredo</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-formato-da-placa">12. O formato da placa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-11-o-alfabeto-ao-contrario">11. O alfabeto ao contrário</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-12-o-formato-do-cep">12. O formato do CEP</a></li>
                 </ul>
               </li>
               <li>
@@ -340,18 +340,18 @@ printf(&quot;%s\n&quot;, s);</code></pre></div>
 <p><strong>Resolução.</strong> O <code>strcpy</code> começa sempre da posição 0, e apagou o que havia. Copie primeiro e junte depois.</p>
 </div></details>
 <h3 id="exercicios-letras-e-contas">Letras e contas</h3>
-<h4 id="exercicios-11-o-segredo">11. O segredo</h4>
-<p><strong>Enunciado.</strong> Ande 3 letras para a frente em cada letra minúscula. Depois do <code>z</code>, volte para o <code>a</code>.</p>
+<h4 id="exercicios-11-o-alfabeto-ao-contrario">11. O alfabeto ao contrário</h4>
+<p><strong>Enunciado.</strong> Troque cada letra minúscula pela que está no mesmo lugar do alfabeto contado de trás para a frente: <code>a</code> vira <code>z</code>, <code>b</code> vira <code>y</code>, e assim por diante.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 11</span></summary><div>
-<p><strong>Resolução.</strong> São três passos: tire <code>'a'</code>, para ter um número de 0 a 25; some 3 e use <code>% 26</code>, para dar a volta; some <code>'a'</code>, para voltar a ser letra. Com <code>y</code>: 24 + 3 = 27, 27 % 26 = 1, que é o <code>b</code>.</p>
-<p>Para desfazer, ande 23: 3 + 23 = 26, a volta completa.</p>
-<p><strong>Resposta:</strong> programa <code>segredo.c</code>. É um jogo antigo, e não protege nada: são só 25 tentativas.</p>
+<p><strong>Resolução.</strong> <code>s[i] - 'a'</code> diz a que distância a letra está do <code>a</code>. A letra nova está à mesma distância do <code>z</code>, para trás: <code>'z' - (s[i] - 'a')</code>. O <code>m</code> está 12 depois do <code>a</code>, e 12 antes do <code>z</code> é o <code>n</code>. Assim, <code>mar</code> vira <code>nzi</code>.</p>
+<p>Para desfazer, use a mesma função outra vez: a distância volta para o outro lado.</p>
+<p><strong>Resposta:</strong> programa <code>avesso.c</code>. É um jogo antigo, e não protege nada: quem conhece a regra lê na hora.</p>
 </div></details>
-<h4 id="exercicios-12-o-formato-da-placa">12. O formato da placa</h4>
-<p><strong>Enunciado.</strong> As placas novas de carro, no Brasil, têm três letras, um número, uma letra e dois números. Confira o formato sem escrever sete <code>if</code>.</p>
+<h4 id="exercicios-12-o-formato-do-cep">12. O formato do CEP</h4>
+<p><strong>Enunciado.</strong> Um CEP se escreve com cinco números, um traço e três números, como em <code>12345-678</code>. Confira o formato sem escrever nove <code>if</code>.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 12</span></summary><div>
-<p><strong>Resolução.</strong> Guarde o formato num texto, <code>&quot;LLLNLNN&quot;</code>, e percorra os dois juntos, com o mesmo <code>i</code>. Confira antes se os tamanhos são iguais.</p>
-<p><strong>Resposta:</strong> programa <code>placa.c</code>. Ele confere só o formato, e não se a placa existe.</p>
+<p><strong>Resolução.</strong> Guarde o formato num texto, <code>&quot;NNNNN-NNN&quot;</code>, e percorra os dois juntos, com o mesmo <code>i</code>. Onde há <code>N</code>, exija um número. Onde há o traço, exija o traço. Confira antes se os tamanhos são iguais.</p>
+<p><strong>Resposta:</strong> programa <code>cep.c</code>. Ele confere só o formato, e não se o CEP existe.</p>
 </div></details>
           </section>
 

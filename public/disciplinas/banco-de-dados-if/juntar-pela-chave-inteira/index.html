@@ -63,7 +63,7 @@
         <p class="faixa__numero">Banco de Dados (IF): capítulo 2 de 4</p>
         <h1>Juntar pela chave inteira</h1>
         <p class="faixa__resumo">Dizer quantas linhas se espera antes de juntar, agrupar pela pessoa e desconfiar do DISTINCT.</p>
-        <p class="faixa__meta"><span>11 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>13 min de leitura</span> <span>8 exercícios com resposta</span></p>
         <p><a class="botao-forte" href="/laboratorio/juntar-pela-chave-inteira">Abrir a demonstração</a></p>
       </header>
 
@@ -76,7 +76,7 @@
                 <a href="#resumo">Resumo</a>
                 <ul>
                   <li class="guia-sumario__n3"><a href="#a-ideia-central-toda-juncao-tem-um-tamanho-esperado">A ideia central: toda junção tem um tamanho esperado</a></li>
-                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quem-foi-a-teresina">Exemplo completo: quem foi a Teresina?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quem-falou-no-caminhao">Exemplo completo: quem falou no caminhão?</a></li>
                   <li class="guia-sumario__n3"><a href="#a-mesma-tabela-duas-vezes">A mesma tabela, duas vezes</a></li>
                   <li class="guia-sumario__n3"><a href="#agrupar-pela-pessoa-e-nao-pelo-nome">Agrupar pela pessoa, e não pelo nome</a></li>
                   <li class="guia-sumario__n3"><a href="#somar-depois-de-juntar">Somar depois de juntar</a></li>
@@ -90,13 +90,13 @@
                 <ul>
                   <li class="guia-sumario__n3"><a href="#exercicios-quantas-linhas-eu-espero">Quantas linhas eu espero</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-1-diga-o-tamanho">1. Diga o tamanho</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-2-companhias-paradas">2. Companhias paradas</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-3-uma-linha-por-cidade">3. Uma linha por cidade</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-programa-sem-estreia">2. Programa sem estreia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-uma-linha-por-loja">3. Uma linha por loja</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-quem-ficou-de-fora">Quem ficou de fora</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-4-quem-nao-viajou">4. Quem não viajou?</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-filtro-no-lugar-errado">5. O filtro no lugar errado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-o-que-nunca-saiu-do-armario">4. O que nunca saiu do armário?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-tres-programas-sumiram">5. Três programas sumiram</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-a-tabela-com-ela-mesma">A tabela com ela mesma</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-6-viajaram-juntos">6. Viajaram juntos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-falaram-juntos">6. Falaram juntos</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-7-quantos-pares">7. Quantos pares?</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-desconfiar-do-relatorio">Desconfiar do relatório</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-8-a-resposta-desconfiada">8. A resposta desconfiada</a></li>
@@ -117,136 +117,135 @@
         <article class="guia-corpo">
           <section class="guia-parte" aria-labelledby="resumo">
             <h2 id="resumo">Resumo</h2>
-<p>&quot;Quem foi a Teresina?&quot; No banco pequeno deste capítulo, uma consulta que parece certa responde 6 pessoas. A resposta certa é <strong>1</strong>. A consulta não dá erro. Falta uma condição na junção. Num banco grande, ninguém desconfiaria, porque o número errado também parece razoável.</p>
+<p>&quot;Quem participou do programa gravado no caminhão?&quot; No banco pequeno deste capítulo, uma consulta que parece certa responde 3 pessoas. A resposta certa é <strong>1</strong>. A consulta não dá erro. Falta uma condição na junção. Num banco grande, ninguém desconfiaria, porque o número errado também parece razoável.</p>
 <p><strong>Antes de começar:</strong> <a href="/fundamentos-da-web/banco-de-dados-e-sql">Banco de dados e SQL</a> apresenta o <code>JOIN</code>, que casa linhas de duas tabelas. O <code>LEFT JOIN</code> faz o mesmo e mantém as linhas da primeira que não acharam par. O <code>EXISTS</code> pergunta se uma consulta devolve alguma linha. Uma consulta dentro de outra tem capítulo próprio: <a href="/disciplinas/banco-de-dados-ads/perguntas-dentro-de-perguntas">Perguntas dentro de perguntas</a>.</p>
-<p><strong>O banco deste capítulo</strong> está inteiro no fim da página, para copiar: 8 voos, 7 passageiros e 10 reservas. É pequeno para você conferir na mão.</p>
+<p><strong>O banco deste capítulo</strong> está inteiro no fim da página, para copiar. É uma rádio de bairro inventada: 9 exibições, 6 pessoas e 11 participações. É pequeno para você conferir na mão.</p>
 <h3 id="a-ideia-central-toda-juncao-tem-um-tamanho-esperado">A ideia central: toda junção tem um tamanho esperado</h3>
-<p>Cada reserva é de <strong>um</strong> voo. Juntar reservas com voos tem de dar o mesmo número de reservas. Se der mais, a condição está incompleta.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM reserva;
-SELECT COUNT(*) FROM reserva r JOIN voo v ON v.numero = r.numero;
-SELECT COUNT(*) FROM reserva r JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>10
-28
-10</samp></pre>
-<p>Só pelo número, cada reserva do voo 10 casou com os quatro voos 10 da semana. Num sistema com 1.000 reservas de um voo que sai cinco vezes por semana, seriam <strong>5.000</strong> linhas.</p>
+<p>Cada participação é de <strong>uma</strong> exibição. Juntar participações com exibições tem de dar o mesmo número de participações. Se der mais, a condição está incompleta.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM participacao;
+SELECT COUNT(*) FROM participacao a JOIN exibicao e ON e.programa = a.programa;
+SELECT COUNT(*) FROM participacao a JOIN exibicao e ON e.programa = a.programa AND e.dia = a.dia AND e.hora = a.hora;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>11
+31
+11</samp></pre>
+<p>Só pelo programa, cada participação no Café da Rua casou com as quatro exibições dele na semana. Num sistema com 1.000 participações num programa que tem cinco exibições na tabela, seriam <strong>5.000</strong> linhas.</p>
 <p><strong>Diga o tamanho antes de rodar.</strong> Se você não sabe quantas linhas esperar, não tem como desconfiar da resposta.</p>
-<h3 id="exemplo-completo-quem-foi-a-teresina">Exemplo completo: quem foi a Teresina?</h3>
-<p>O voo 10 vai ao Rio, mas no dia 3 ele fez outra rota, para Teresina.</p>
+<h3 id="exemplo-completo-quem-falou-no-caminhao">Exemplo completo: quem falou no caminhão?</h3>
+<p>O Café da Rua é gravado na Sede. No dia 6, ele saiu à rua e foi gravado no caminhão da rádio.</p>
 <p><strong>1. A versão que parece certa:</strong></p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT DISTINCT p.id, p.nome FROM passageiro p
-JOIN reserva r ON r.passageiro = p.id
-JOIN voo v ON v.numero = r.numero
-JOIN rota t ON t.id = v.rota
-WHERE t.destino = 'THE' ORDER BY p.id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>1 | Ana Lima
-2 | Beto Reis
-3 | Caio Lima
-4 | Dora Luz
-5 | Ana Lima
-6 | Eva Lima</samp></pre>
-<p>Todos os que voaram num voo 10 qualquer. O <code>DISTINCT</code> piorou as coisas: ele escondeu a repetição que denunciava o erro.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT DISTINCT p.id, p.nome FROM pessoa p
+JOIN participacao a ON a.pessoa = p.id
+JOIN exibicao e ON e.programa = a.programa
+JOIN estudio s ON s.codigo = e.gravado
+WHERE s.lugar = 'Caminhão' ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | Rosa Melo
+2 | Tião Prado
+4 | Ivo Sá</samp></pre>
+<p>São todos os que participaram do Café da Rua em qualquer dia. O <code>DISTINCT</code> piorou as coisas: ele escondeu a repetição que denunciava o erro.</p>
 <p><strong>2. Com a chave inteira:</strong></p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.id, p.nome FROM passageiro p
-JOIN reserva r ON r.passageiro = p.id
-JOIN voo v ON v.numero = r.numero AND v.dia = r.dia AND v.hora = r.hora
-JOIN rota t ON t.id = v.rota
-WHERE t.destino = 'THE' ORDER BY p.id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>4 | Dora Luz</samp></pre>
-<p>Só a Dora.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.id, p.nome FROM pessoa p
+JOIN participacao a ON a.pessoa = p.id
+JOIN exibicao e ON e.programa = a.programa AND e.dia = a.dia AND e.hora = a.hora
+JOIN estudio s ON s.codigo = e.gravado
+WHERE s.lugar = 'Caminhão' ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>4 | Ivo Sá</samp></pre>
+<p>Só o Ivo.</p>
 <blockquote><p><strong><code>DISTINCT</code> é um sinal de alerta.</strong> Se ele foi posto para &quot;tirar as repetidas&quot;, descubra antes de onde elas vieram.</p></blockquote>
 <h3 id="a-mesma-tabela-duas-vezes">A mesma tabela, duas vezes</h3>
-<p>Uma rota tem origem e destino, e os dois são aeroportos. Junte a tabela de aeroportos duas vezes, com um apelido para cada papel:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT t.id, o.cidade, d.cidade FROM rota t
-JOIN aeroporto o ON o.codigo = t.origem
-JOIN aeroporto d ON d.codigo = t.destino
-ORDER BY t.id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>1 | Juiz de Fora | Rio de Janeiro
-2 | Rio de Janeiro | Juiz de Fora
-3 | Rio de Janeiro | Lisboa
-4 | Lisboa | Rio de Janeiro
-5 | Belo Horizonte | Teresina
-6 | Rio de Janeiro | Belo Horizonte</samp></pre>
-<p>Use apelidos que digam o papel. <code>a</code> e <code>b</code> obrigam a pessoa a decorar.</p>
-<p><strong>Uma tabela com ela mesma.</strong> O responsável por um passageiro também é um passageiro. Com <code>LEFT JOIN</code>, quem não tem responsável continua na lista:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, r.nome FROM passageiro p LEFT JOIN passageiro r ON r.id = p.responsavel ORDER BY p.id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Ana Lima | NULL
-Beto Reis | NULL
-Caio Lima | Ana Lima
-Dora Luz | NULL
-Ana Lima | NULL
-Eva Lima | Ana Lima
-Fábio Nunes | NULL</samp></pre>
-<p><strong>Ida e volta.</strong> Quais rotas têm a volta? A rota 1 combina com a 2, e a 2 com a 1. Sem cuidado, cada par sai duas vezes. <code>ida.id &lt; volta.id</code> fica com um:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT ida.id, volta.id FROM rota ida JOIN rota volta ON volta.origem = ida.destino AND volta.destino = ida.origem
-WHERE ida.id &lt; volta.id ORDER BY ida.id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>1 | 2
-3 | 4</samp></pre>
+<p>Uma exibição é gravada num estúdio e pode ser transmitida de outro. Junte a tabela de estúdios duas vezes, com um apelido para cada papel:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT e.dia, e.hora, g.lugar AS gravado, t.lugar AS transmitido FROM exibicao e
+JOIN estudio g ON g.codigo = e.gravado
+LEFT JOIN estudio t ON t.codigo = e.transmitido
+ORDER BY e.dia, e.hora;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>2026-05-04 | 07:00 | Sede | Morro da Antena
+2026-05-04 | 19:00 | Sede | Morro da Antena
+2026-05-04 | 20:00 | Escola | Morro da Antena
+2026-05-05 | 07:00 | Sede | Morro da Antena
+2026-05-05 | 23:40 | Sede | Morro da Antena
+2026-05-06 | 07:00 | Caminhão | Morro da Antena
+2026-05-06 | 10:00 | Escola | NULL
+2026-05-06 | 20:00 | Escola | Sede
+2026-05-07 | 10:00 | Morro da Antena | Escola</samp></pre>
+<p>São nove linhas, uma por exibição. Na do dia 6, às 10h, ninguém anotou de onde ela foi transmitida. O <code>LEFT JOIN</code> a mantém na lista; com o <code>JOIN</code> comum, ela sumiria.</p>
+<p>Use apelidos que digam o papel, como <code>g</code> de gravado e <code>t</code> de transmitido. <code>a</code> e <code>b</code> obrigam a pessoa a decorar.</p>
+<p><strong>Uma tabela com ela mesma.</strong> Alguns programas nasceram de outro, e o de origem também é um programa. Com <code>LEFT JOIN</code>, quem não nasceu de nenhum continua na lista:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, o.nome AS nasceu_de FROM programa p LEFT JOIN programa o ON o.id = p.nasceu_de ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Café da Rua | NULL
+Roda de Choro | NULL
+Plantão da Chuva | Café da Rua
+Conta Outra | NULL
+Horta no Ar | Café da Rua</samp></pre>
+<p><strong>Ida e volta.</strong> Que estúdios gravam um para o outro? Se A grava para B, e B grava para A, o par sai duas vezes: uma começando por A, outra por B. A condição <code>ida.gravado &lt; volta.gravado</code> tira o par invertido:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT ida.gravado, volta.gravado FROM exibicao ida JOIN exibicao volta ON volta.gravado = ida.transmitido AND volta.transmitido = ida.gravado
+WHERE ida.gravado &lt; volta.gravado;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>ANT | ESC</samp></pre>
+<p>Aqui saiu uma linha porque houve uma exibição em cada sentido. Com mais exibições, o par se repetiria. Aí o <code>DISTINCT</code> é justo: você sabe de onde vem a repetição.</p>
 <h3 id="agrupar-pela-pessoa-e-nao-pelo-nome">Agrupar pela pessoa, e não pelo nome</h3>
-<p>Há duas pessoas chamadas Ana Lima. Agrupando pelo nome, elas viram uma:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, COUNT(*) FROM passageiro p JOIN reserva r ON r.passageiro = p.id GROUP BY p.nome ORDER BY p.nome;
-SELECT p.id, p.nome, COUNT(*) FROM passageiro p JOIN reserva r ON r.passageiro = p.id GROUP BY p.id, p.nome ORDER BY p.id;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Ana Lima | 4
-Beto Reis | 3
-Caio Lima | 1
-Dora Luz | 1
-Eva Lima | 1
-1 | Ana Lima | 2
-2 | Beto Reis | 3
-3 | Caio Lima | 1
-4 | Dora Luz | 1
-5 | Ana Lima | 2
-6 | Eva Lima | 1</samp></pre>
-<p>As cinco primeiras linhas são da consulta pelo nome: &quot;Ana Lima, 4&quot;. Não existe ninguém com 4 viagens. No banco da aula, 14 nomes se repetem, e vários exercícios agrupavam pelo nome.</p>
+<p>Há duas pessoas chamadas Rosa Melo. Agrupando pelo nome, elas viram uma:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, COUNT(*) FROM pessoa p JOIN participacao a ON a.pessoa = p.id GROUP BY p.nome ORDER BY p.nome;
+SELECT p.id, p.nome, COUNT(*) FROM pessoa p JOIN participacao a ON a.pessoa = p.id GROUP BY p.id, p.nome ORDER BY p.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Ivo Sá | 2
+Nair Cruz | 2
+Rosa Melo | 4
+Tião Prado | 3
+1 | Rosa Melo | 2
+2 | Tião Prado | 3
+3 | Rosa Melo | 2
+4 | Ivo Sá | 2
+5 | Nair Cruz | 2</samp></pre>
+<p>As quatro primeiras linhas são da consulta pelo nome: &quot;Rosa Melo, 4&quot;. Não existe ninguém com 4 participações: são duas pessoas, com 2 cada uma.</p>
 <h3 id="somar-depois-de-juntar">Somar depois de juntar</h3>
-<p>Quantos lugares tem cada voo do dia 1º, e quantos foram reservados? <code>lugares</code> é do avião. Depois da junção, ele se repete em cada reserva:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT v.numero, v.hora, SUM(a.lugares) AS errado, MAX(a.lugares) AS lugares, COUNT(r.passageiro) AS reservas
-FROM voo v JOIN aeronave a ON a.prefixo = v.aeronave
-LEFT JOIN reserva r ON r.numero = v.numero AND r.dia = v.dia AND r.hora = v.hora
-WHERE v.dia = '2026-03-01' GROUP BY v.numero, v.dia, v.hora ORDER BY v.numero, v.hora;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>10 | 08:00 | 12 | 4 | 3
-10 | 18:00 | 100 | 100 | 1
-20 | 10:00 | 4 | 4 | 1</samp></pre>
-<p>O avião das 8h tem 4 lugares, e a soma disse 12: três reservas vezes 4. <strong>Some só colunas da tabela que tem uma linha por item.</strong></p>
+<p>Quantos ouvintes teve cada exibição do dia 4, e quantas pessoas participaram? <code>ouvintes</code> é da exibição. Depois da junção, ele se repete em cada participação:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT e.programa, e.hora, SUM(e.ouvintes) AS errado, MAX(e.ouvintes) AS ouvintes, COUNT(a.pessoa) AS participantes
+FROM exibicao e LEFT JOIN participacao a ON a.programa = e.programa AND a.dia = e.dia AND a.hora = e.hora
+WHERE e.dia = '2026-05-04' GROUP BY e.programa, e.dia, e.hora ORDER BY e.programa, e.hora;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | 07:00 | 240 | 120 | 2
+1 | 19:00 | 80 | 80 | 1
+2 | 20:00 | 120 | 60 | 2</samp></pre>
+<p>O Café das 7h teve 120 ouvintes, e a soma disse 240: duas participações vezes 120. Às 19h, com uma participação só, a soma acertou por sorte. <strong>Depois de juntar, some só colunas da tabela que não se repetiu</strong>, aqui a de participações.</p>
 <h3 id="passo-a-passo">Passo a passo</h3>
 <ol>
-<li>Escreva a pergunta e diga <strong>uma linha por quê</strong>: por passageiro? por reserva?</li>
+<li>Escreva a pergunta e diga <strong>uma linha por quê</strong>: por pessoa? por participação?</li>
 <li>Comece pela tabela que já tem esse tamanho e conte.</li>
 <li>Junte uma tabela por vez, pela chave inteira, e conte de novo.</li>
 <li>O número só pode crescer se você souber explicar.</li>
 <li>Agrupe pelo identificador. O nome vai junto só para mostrar.</li>
 </ol>
 <h3 id="o-banco-inteiro-para-copiar">O banco inteiro, para copiar</h3>
-<p>A companhia é inventada. Rode este bloco uma vez, num banco vazio do SQLite, e as consultas dos capítulos 2, 3 e 4 respondem como aqui.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>-- Uma companhia aérea inventada, pequena o bastante para conferir na mão.
-CREATE TABLE aeroporto (codigo TEXT PRIMARY KEY, cidade TEXT NOT NULL, uf TEXT); -- uf vazia: fica fora do Brasil
-CREATE TABLE companhia (codigo TEXT PRIMARY KEY, nome TEXT NOT NULL);
-CREATE TABLE aeronave (prefixo TEXT PRIMARY KEY, companhia TEXT NOT NULL REFERENCES companhia (codigo), lugares INTEGER NOT NULL CHECK (lugares &gt; 0));
-CREATE TABLE rota (id INTEGER PRIMARY KEY, origem TEXT NOT NULL REFERENCES aeroporto (codigo), destino TEXT NOT NULL REFERENCES aeroporto (codigo), preco INTEGER, CHECK (origem &lt;&gt; destino));
-CREATE TABLE voo (
-  numero INTEGER, dia TEXT, hora TEXT,
-  rota INTEGER NOT NULL REFERENCES rota (id),
-  aeronave TEXT NOT NULL REFERENCES aeronave (prefixo),
-  PRIMARY KEY (numero, dia, hora)
+<p>A rádio, as pessoas e as lojas são inventadas. Rode este bloco uma vez, num banco vazio do SQLite, e as consultas dos capítulos 2, 3 e 4 respondem como aqui. O programa <code>sqlite3</code> mostra o vazio em branco, onde escrevemos <code>NULL</code>, e <code>45.0</code> onde escrevemos <code>45</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>-- Uma rádio de bairro inventada, pequena o bastante para conferir na mão.
+CREATE TABLE estudio (codigo TEXT PRIMARY KEY, lugar TEXT NOT NULL, ramal INTEGER); -- ramal vazio: não tem telefone interno
+CREATE TABLE programa (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, minutos INTEGER NOT NULL CHECK (minutos &gt; 0), nasceu_de INTEGER REFERENCES programa (id));
+CREATE TABLE exibicao (
+  programa INTEGER NOT NULL REFERENCES programa (id), dia TEXT NOT NULL, hora TEXT NOT NULL,
+  gravado TEXT NOT NULL REFERENCES estudio (codigo),
+  transmitido TEXT REFERENCES estudio (codigo), -- vazio: ninguém anotou de onde
+  ouvintes INTEGER, -- vazio: ninguém mediu
+  PRIMARY KEY (programa, dia, hora)
 );
-CREATE TABLE passageiro (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, nascimento TEXT, responsavel INTEGER REFERENCES passageiro (id));
-CREATE TABLE reserva (
-  passageiro INTEGER REFERENCES passageiro (id), numero INTEGER, dia TEXT, hora TEXT,
-  desconto INTEGER, -- em %, e vazio quando ninguém informou
-  PRIMARY KEY (passageiro, numero, dia, hora),
-  FOREIGN KEY (numero, dia, hora) REFERENCES voo (numero, dia, hora)
+CREATE TABLE pessoa (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, nascimento TEXT);
+CREATE TABLE participacao (
+  pessoa INTEGER NOT NULL REFERENCES pessoa (id), programa INTEGER NOT NULL, dia TEXT NOT NULL, hora TEXT NOT NULL,
+  minutos INTEGER, -- quanto a pessoa falou, e vazio quando ninguém anotou
+  PRIMARY KEY (pessoa, programa, dia, hora),
+  FOREIGN KEY (programa, dia, hora) REFERENCES exibicao (programa, dia, hora)
 );
-INSERT INTO aeroporto VALUES ('JDF', 'Juiz de Fora', 'MG'), ('CNF', 'Belo Horizonte', 'MG'), ('GIG', 'Rio de Janeiro', 'RJ'), ('SDU', 'Rio de Janeiro', 'RJ'), ('THE', 'Teresina', 'PI'), ('LIS', 'Lisboa', NULL), ('EZE', 'Buenos Aires', NULL);
-INSERT INTO companhia VALUES ('VM', 'Voa Minas'), ('AS', 'Asa Sul'), ('NB', 'Nuvem Branca');
-INSERT INTO aeronave VALUES ('A01', 'VM', 4), ('A02', 'VM', 100), ('B01', 'AS', 180), ('C01', 'NB', 50);
-INSERT INTO rota VALUES (1, 'JDF', 'GIG', 200), (2, 'GIG', 'JDF', 220), (3, 'GIG', 'LIS', 3000), (4, 'LIS', 'GIG', NULL), (5, 'CNF', 'THE', 800), (6, 'SDU', 'CNF', 300);
-INSERT INTO voo VALUES
-  (10, '2026-03-01', '08:00', 1, 'A01'), (10, '2026-03-01', '18:00', 1, 'A02'), (10, '2026-03-02', '08:00', 1, 'A01'), (10, '2026-03-03', '08:00', 5, 'A02'),
-  (20, '2026-03-01', '10:00', 2, 'A01'), (30, '2026-03-02', '21:00', 3, 'B01'), (40, '2026-03-05', '09:00', 4, 'B01'), (50, '2026-03-04', '23:30', 6, 'A02');
-INSERT INTO passageiro VALUES (1, 'Ana Lima', '1990-05-10', NULL), (2, 'Beto Reis', '1976-08-20', NULL), (3, 'Caio Lima', '2014-03-03', 1), (4, 'Dora Luz', '1976-12-01', NULL), (5, 'Ana Lima', '2001-01-15', NULL), (6, 'Eva Lima', '2017-07-07', 1), (7, 'Fábio Nunes', '1958-02-28', NULL);
-INSERT INTO reserva VALUES
-  (1, 10, '2026-03-01', '08:00', 0), (3, 10, '2026-03-01', '08:00', 50), (6, 10, '2026-03-01', '08:00', 50), (2, 10, '2026-03-01', '18:00', NULL),
-  (5, 10, '2026-03-02', '08:00', 10), (4, 10, '2026-03-03', '08:00', 0), (5, 20, '2026-03-01', '10:00', 0),
-  (1, 30, '2026-03-02', '21:00', 10), (2, 30, '2026-03-02', '21:00', NULL), (2, 40, '2026-03-05', '09:00', 20);</code></pre></div>
+CREATE TABLE anuncio (
+  numero INTEGER PRIMARY KEY, programa INTEGER NOT NULL, dia TEXT NOT NULL, hora TEXT NOT NULL,
+  loja TEXT NOT NULL, valor INTEGER, -- em reais, e vazio quando ainda falta combinar
+  FOREIGN KEY (programa, dia, hora) REFERENCES exibicao (programa, dia, hora)
+);
+INSERT INTO estudio VALUES ('SED', 'Sede', 10), ('ESC', 'Escola', NULL), ('CAM', 'Caminhão', NULL), ('ANT', 'Morro da Antena', 14);
+INSERT INTO programa VALUES (1, 'Café da Rua', 60, NULL), (2, 'Roda de Choro', 90, NULL), (3, 'Plantão da Chuva', 45, 1), (4, 'Conta Outra', 30, NULL), (5, 'Horta no Ar', 20, 1);
+INSERT INTO exibicao VALUES
+  (1, '2026-05-04', '07:00', 'SED', 'ANT', 120), (1, '2026-05-04', '19:00', 'SED', 'ANT', 80), (1, '2026-05-05', '07:00', 'SED', 'ANT', 130), (1, '2026-05-06', '07:00', 'CAM', 'ANT', 200),
+  (2, '2026-05-04', '20:00', 'ESC', 'ANT', 60), (2, '2026-05-06', '20:00', 'ESC', 'SED', 70), (3, '2026-05-05', '23:40', 'SED', 'ANT', NULL),
+  (4, '2026-05-06', '10:00', 'ESC', NULL, NULL), (4, '2026-05-07', '10:00', 'ANT', 'ESC', 40);
+INSERT INTO pessoa VALUES (1, 'Rosa Melo', '1961-09-12'), (2, 'Tião Prado', '1984-02-03'), (3, 'Rosa Melo', '2009-05-05'), (4, 'Ivo Sá', '1999-11-30'), (5, 'Nair Cruz', '2008-05-04'), (6, 'Davi Luz', '1973-06-21');
+INSERT INTO participacao VALUES
+  (1, 1, '2026-05-04', '07:00', 25), (2, 1, '2026-05-04', '07:00', 15), (2, 1, '2026-05-04', '19:00', NULL), (1, 1, '2026-05-05', '07:00', 30), (4, 1, '2026-05-06', '07:00', 20),
+  (3, 2, '2026-05-04', '20:00', 40), (4, 2, '2026-05-04', '20:00', 10), (5, 2, '2026-05-06', '20:00', NULL), (2, 3, '2026-05-05', '23:40', 40), (3, 4, '2026-05-06', '10:00', 0), (5, 4, '2026-05-07', '10:00', 20);
+INSERT INTO anuncio VALUES (1, 1, '2026-05-04', '07:00', 'Padaria', 50), (2, 1, '2026-05-04', '07:00', 'Farmácia', 80), (3, 1, '2026-05-06', '07:00', 'Feira', NULL), (4, 2, '2026-05-04', '20:00', 'Padaria', 30);</code></pre></div>
 <h3 id="para-fazer-hoje">Para fazer hoje</h3>
 <p>Pegue uma consulta sua com <code>DISTINCT</code>. Tire a palavra, conte as linhas e explique de onde vieram as repetidas.</p>
           </section>
@@ -254,77 +253,85 @@ INSERT INTO reserva VALUES
           <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
             <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
 <div class="guia-acoes"></div>
-<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo</a>.</p>
+<p>As consultas usam o banco de estudo, que está inteiro no fim do <a href="/disciplinas/banco-de-dados-if/juntar-pela-chave-inteira">capítulo</a>. O exercício 4 usa outras duas tabelas, as de um grupo de vizinhos que divide ferramentas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>CREATE TABLE ferramenta (id INTEGER PRIMARY KEY, nome TEXT, com_quem TEXT, compra TEXT);
+INSERT INTO ferramenta VALUES
+  (1, 'Furadeira', 'Rui', '2024-08-10'),
+  (2, 'Serrote', NULL, '2023-05-02'),
+  (3, 'Escada', 'Bia', '2024-03-01'),
+  (4, 'Trena', NULL, '2025-01-15'),
+  (5, 'Lixadeira', NULL, '2022-11-20');
+CREATE TABLE emprestimo (ferramenta INTEGER, pessoa TEXT);
+INSERT INTO emprestimo VALUES (1, 'Rui'), (1, 'Bia'), (3, 'Bia'), (4, 'Rui');</code></pre></div>
 <h3 id="exercicios-quantas-linhas-eu-espero">Quantas linhas eu espero</h3>
 <h4 id="exercicios-1-diga-o-tamanho">1. Diga o tamanho</h4>
-<p><strong>Enunciado.</strong> São 8 voos, e cada um tem uma rota e uma aeronave. Quantas linhas dá juntar as três tabelas?</p>
+<p><strong>Enunciado.</strong> São 9 exibições, e cada uma tem um programa e um estúdio de gravação. Quantas linhas dá juntar as três tabelas?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
-<p><strong>Resolução.</strong> <strong>8</strong>. Cada voo tem uma só rota e uma só aeronave, e nada se multiplica.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM voo v JOIN rota t ON t.id = v.rota JOIN aeronave a ON a.prefixo = v.aeronave;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>8</samp></pre>
+<p><strong>Resolução.</strong> <strong>9</strong>. Cada exibição tem um só programa e um só estúdio de gravação, e nada se multiplica.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT COUNT(*) FROM exibicao e JOIN programa p ON p.id = e.programa JOIN estudio s ON s.codigo = e.gravado;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>9</samp></pre>
 </div></details>
-<h4 id="exercicios-2-companhias-paradas">2. Companhias paradas</h4>
-<p><strong>Enunciado.</strong> Quais companhias da nossa tabela não têm nenhum voo?</p>
+<h4 id="exercicios-2-programa-sem-estreia">2. Programa sem estreia</h4>
+<p><strong>Enunciado.</strong> Quais programas da nossa tabela não têm nenhuma exibição?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
-<p><strong>Resolução.</strong> Fique com as companhias para as quais não existe avião com voo:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome FROM companhia c WHERE NOT EXISTS (
-  SELECT 1 FROM aeronave a JOIN voo v ON v.aeronave = a.prefixo WHERE a.companhia = c.codigo);</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Nuvem Branca</samp></pre>
+<p><strong>Resolução.</strong> Fique com os programas para os quais não existe exibição:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome FROM programa p WHERE NOT EXISTS (SELECT 1 FROM exibicao e WHERE e.programa = p.id);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Horta no Ar</samp></pre>
 </div></details>
-<h4 id="exercicios-3-uma-linha-por-cidade">3. Uma linha por cidade</h4>
-<p><strong>Enunciado.</strong> Quantos voos chegam a cada cidade? O Rio tem dois aeroportos.</p>
+<h4 id="exercicios-3-uma-linha-por-loja">3. Uma linha por loja</h4>
+<p><strong>Enunciado.</strong> Quantos anúncios cada loja pôs na rádio, e em quantos programas diferentes?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
-<p><strong>Resolução.</strong> Agrupe pela cidade, e não pelo código. Aqui, agrupar pelo nome está certo, porque a pergunta é sobre a cidade. Em geral, junte o estado: há cidades com o mesmo nome.</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT d.cidade, COUNT(*) FROM voo v JOIN rota t ON t.id = v.rota JOIN aeroporto d ON d.codigo = t.destino
-GROUP BY d.cidade, d.uf ORDER BY d.cidade;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Belo Horizonte | 1
-Juiz de Fora | 1
-Lisboa | 1
-Rio de Janeiro | 4
-Teresina | 1</samp></pre>
+<p><strong>Resolução.</strong> Agrupe pela loja, e não pelo número do anúncio. Aqui, agrupar pelo nome serve, porque a tabela só guarda o nome. Se o bairro tiver duas padarias, falta uma tabela de lojas, com um código para cada uma.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT loja, COUNT(*), COUNT(DISTINCT programa) FROM anuncio GROUP BY loja ORDER BY loja;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Farmácia | 1 | 1
+Feira | 1 | 1
+Padaria | 2 | 2</samp></pre>
 </div></details>
 <h3 id="exercicios-quem-ficou-de-fora">Quem ficou de fora</h3>
-<h4 id="exercicios-4-quem-nao-viajou">4. Quem não viajou?</h4>
-<p><strong>Enunciado.</strong> Liste os passageiros da nossa tabela que não têm reserva.</p>
+<h4 id="exercicios-4-o-que-nunca-saiu-do-armario">4. O que nunca saiu do armário?</h4>
+<p><strong>Enunciado.</strong> Liste as ferramentas que nunca foram emprestadas.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
-<p><strong>Resolução.</strong> Com <code>LEFT JOIN</code>, quem não achou par sai com o lado da reserva vazio:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome FROM passageiro p LEFT JOIN reserva r ON r.passageiro = p.id WHERE r.passageiro IS NULL;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Fábio Nunes</samp></pre>
+<p><strong>Resolução.</strong> Com <code>LEFT JOIN</code>, a ferramenta que não achou par sai com o lado do empréstimo vazio:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT f.nome FROM ferramenta f LEFT JOIN emprestimo e ON e.ferramenta = f.id WHERE e.ferramenta IS NULL ORDER BY f.id;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Serrote
+Lixadeira</samp></pre>
+<p>A Trena está no armário, mas já foi emprestada: não entra na lista.</p>
 </div></details>
-<h4 id="exercicios-5-o-filtro-no-lugar-errado">5. O filtro no lugar errado</h4>
-<p><strong>Enunciado.</strong> Você quer todas as companhias e o número de aviões com mais de 90 lugares. Com <code>WHERE a.lugares &gt; 90</code>, a Nuvem Branca some. Por quê?</p>
+<h4 id="exercicios-5-tres-programas-sumiram">5. Três programas sumiram</h4>
+<p><strong>Enunciado.</strong> Você quer todos os programas e, em cada um, o número de exibições com mais de 65 ouvintes. Com <code>WHERE e.ouvintes &gt; 65</code>, só aparecem dois programas dos cinco. Por quê?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
-<p><strong>Resolução.</strong> O <code>WHERE</code> corta depois da junção, e a linha dela não passa. Ponha a condição no <code>ON</code>:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT c.nome, COUNT(a.prefixo) FROM companhia c LEFT JOIN aeronave a ON a.companhia = c.codigo AND a.lugares &gt; 90
-GROUP BY c.codigo, c.nome ORDER BY c.nome;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Asa Sul | 1
-Nuvem Branca | 0
-Voa Minas | 1</samp></pre>
+<p><strong>Resolução.</strong> O <code>WHERE</code> corta depois da junção, e as linhas dos outros não passam. Ponha a condição no <code>ON</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, COUNT(e.programa) FROM programa p LEFT JOIN exibicao e ON e.programa = p.id AND e.ouvintes &gt; 65
+GROUP BY p.id, p.nome ORDER BY p.nome;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>Café da Rua | 4
+Conta Outra | 0
+Horta no Ar | 0
+Plantão da Chuva | 0
+Roda de Choro | 1</samp></pre>
 </div></details>
 <h3 id="exercicios-a-tabela-com-ela-mesma">A tabela com ela mesma</h3>
-<h4 id="exercicios-6-viajaram-juntos">6. Viajaram juntos</h4>
-<p><strong>Enunciado.</strong> Liste os pares de passageiros do mesmo voo, sem repetir.</p>
+<h4 id="exercicios-6-falaram-juntos">6. Falaram juntos</h4>
+<p><strong>Enunciado.</strong> Liste os pares de pessoas que participaram da mesma exibição, sem repetir.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
-<p><strong>Resolução.</strong> Junte a reserva com ela mesma, pela chave inteira do voo, e use <code>&lt;</code>:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.nome, q.nome, a.dia, a.hora FROM reserva a
-JOIN reserva b ON b.numero = a.numero AND b.dia = a.dia AND b.hora = a.hora AND a.passageiro &lt; b.passageiro
-JOIN passageiro p ON p.id = a.passageiro JOIN passageiro q ON q.id = b.passageiro
-ORDER BY a.dia, a.hora, a.passageiro, b.passageiro;</code></pre></div>
-<pre class="guia-tela" tabindex="0"><samp>Ana Lima | Caio Lima | 2026-03-01 | 08:00
-Ana Lima | Eva Lima | 2026-03-01 | 08:00
-Caio Lima | Eva Lima | 2026-03-01 | 08:00
-Ana Lima | Beto Reis | 2026-03-02 | 21:00</samp></pre>
+<p><strong>Resolução.</strong> Junte a participação com ela mesma, pela chave inteira da exibição, e use <code>&lt;</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>SELECT p.id, p.nome, q.id, q.nome, a.dia, a.hora FROM participacao a
+JOIN participacao b ON b.programa = a.programa AND b.dia = a.dia AND b.hora = a.hora AND a.pessoa &lt; b.pessoa
+JOIN pessoa p ON p.id = a.pessoa JOIN pessoa q ON q.id = b.pessoa
+ORDER BY a.dia, a.hora, a.pessoa, b.pessoa;</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 | Rosa Melo | 2 | Tião Prado | 2026-05-04 | 07:00
+3 | Rosa Melo | 4 | Ivo Sá | 2026-05-04 | 20:00</samp></pre>
+<p>São duas Rosas diferentes, a 1 e a 3. Por isso o número vai junto do nome.</p>
 </div></details>
 <h4 id="exercicios-7-quantos-pares">7. Quantos pares?</h4>
-<p><strong>Enunciado.</strong> Um voo tem 20 passageiros. Quantas linhas a consulta anterior devolve para ele? E sem o <code>&lt;</code>?</p>
+<p><strong>Enunciado.</strong> Uma exibição especial tem 15 participantes. Quantas linhas a consulta anterior devolve para ela? E sem a condição com <code>&lt;</code>?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
-<p><strong>Resolução.</strong> Com <code>&lt;</code>: 20 × 19 ÷ 2 = <strong>190</strong>. Sem ele: 20 × 20 = 400, contando cada pessoa com ela mesma.</p>
+<p><strong>Resolução.</strong> Com ela: 15 × 14 ÷ 2 = <strong>105</strong>. Sem ela: 15 × 15 = 225, com cada par duas vezes e cada pessoa com ela mesma.</p>
 </div></details>
 <h3 id="exercicios-desconfiar-do-relatorio">Desconfiar do relatório</h3>
 <h4 id="exercicios-8-a-resposta-desconfiada">8. A resposta desconfiada</h4>
-<p><strong>Enunciado.</strong> Um relatório diz que a companhia transportou 5.000 pessoas na semana, e há 1.000 reservas. O que você olha primeiro?</p>
+<p><strong>Enunciado.</strong> Um relatório diz que a rádio teve 4.200 participações no mês, e a tabela de participações tem 700 linhas. O que você olha primeiro?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
-<p><strong>Resolução.</strong> A condição de cada junção, comparada com a chave da tabela. Falta uma coluna em alguma.</p>
+<p><strong>Resolução.</strong> A condição de cada junção, comparada com a chave da tabela. O mais provável é faltar uma coluna em alguma.</p>
 </div></details>
           </section>
 
@@ -333,7 +340,7 @@ Ana Lima | Beto Reis | 2026-03-02 | 21:00</samp></pre>
 <p>A fonte foi lida em 26/12/2026.</p>
 <h3 id="usos-praticos-1-a-cidade-que-sumiu-do-relatorio">1. A cidade que sumiu do relatório</h3>
 <p>O manual do PostgreSQL tem um exemplo curto com medições do tempo e uma tabela de cidades. A cidade de Hayward tem medição, mas não está na tabela de cidades. Com <code>JOIN</code>, ela some do resultado, sem erro. Com <code>LEFT OUTER JOIN</code>, ela volta, com o lado das cidades vazio.</p>
-<p>Num relatório seu, o teste é o mesmo deste capítulo: conte antes e depois. Se o número <strong>caiu</strong>, há linhas sem par, e o <code>LEFT JOIN</code> mostra quais são. Se <strong>subiu</strong>, falta uma parte da chave.</p>
+<p>Num relatório seu, o teste é o mesmo deste capítulo: conte antes e depois. Se o número <strong>caiu</strong>, há linhas sem par, e o <code>LEFT JOIN</code> mostra quais são. Se <strong>subiu</strong>, ou falta uma parte da chave, ou você juntou duas listas sem relação entre si, como no caso seguinte.</p>
 <p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/tutorial-join.html" target="_blank" rel="noopener noreferrer">PostgreSQL, junção de tabelas, em inglês<span class="sr-only"> (abre em nova aba)</span></a></p>
 <h3 id="usos-praticos-2-o-pedido-que-vale-o-dobro">2. O pedido que vale o dobro</h3>
 <p><strong>Exemplo nosso.</strong> Um pedido de R$ 300 tem 3 itens e foi pago em 2 vezes. Quem junta pedido, itens e pagamentos na mesma consulta recebe 3 × 2 = 6 linhas. Somando os pagamentos, que são 2 de R$ 150, o total dá R$ 900.</p>

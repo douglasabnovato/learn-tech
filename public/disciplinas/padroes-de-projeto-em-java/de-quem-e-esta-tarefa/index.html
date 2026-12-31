@@ -1,0 +1,303 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>De quem é esta tarefa | Padrões de Projeto em Java | learnTECH</title>
+    <meta name="description" content="Os nove princípios GRASP: a tarefa vai para quem tem o que ela precisa." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/de-quem-e-esta-tarefa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="De quem é esta tarefa | Padrões de Projeto em Java | learnTECH" />
+    <meta property="og:description" content="Os nove princípios GRASP: a tarefa vai para quem tem o que ela precisa." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/de-quem-e-esta-tarefa" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/padroes-de-projeto-em-java">Padrões de Projeto em Java</a></li>
+            <li><span aria-current="page">De quem é esta tarefa</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Padrões de Projeto em Java: capítulo 10 de 11</p>
+        <h1>De quem é esta tarefa</h1>
+        <p class="faixa__resumo">Os nove princípios GRASP: a tarefa vai para quem tem o que ela precisa.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/de-quem-e-esta-tarefa">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-tarefa-vai-para-quem-tem-o-que-ela-precisa">A ideia central: a tarefa vai para quem tem o que ela precisa</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-quem-sabe-os-dias-de-atraso">Exemplo completo: quem sabe os dias de atraso?</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-dois-que-medem">Os dois que medem</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-o-especialista-nao-serve">Quando o especialista não serve</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-dar-dono-a-uma-tarefa">Passo a passo: dar dono a uma tarefa</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-as-contas-do-atraso">As contas do atraso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-mais-tolerancia">1. Mais tolerância</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-dia-14">2. O dia 14</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-responde">Quem responde?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantos-a-bia-tem">3. Quantos a Bia tem?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-tres-assuntos">4. Três assuntos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-do-botao-ao-banco">5. Do botão ao banco</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-um-se-por-tipo">6. Um se por tipo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quando-a-regra-aperta">Quando a regra aperta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-classe-inventada">7. A classe inventada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-acoplamento-zero">8. Acoplamento zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-colega-discorda">9. O colega discorda</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-siga-a-informacao">1. Siga a informação</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-conta-que-nao-e-da-tela">2. A conta que não é da tela</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-pergunta-no-lugar-da-bronca">3. A pergunta no lugar da bronca</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;Onde eu ponho a conta do atraso?&quot; O Davi tinha quatro classes abertas e a mesma pergunta de sempre. Pôs na tela, porque era a que estava na frente. Depois o recado de cobrança precisou da mesma conta, e ele copiou. Quando a Marta mudou a tolerância, só a tela ficou certa. Nenhum dos 23 padrões responde a essa pergunta. Há outros nove que respondem.</p>
+<p><strong>Para quem é.</strong> Quem sabe escrever classes e trava na hora de decidir onde vai cada coisa. <strong>Para ir mais fundo:</strong> separar o que muda por motivos diferentes, em <a href="/disciplinas/engenharia-de-software-ads/do-pedido-ao-desenho">Do pedido ao desenho</a>; objetos que dividem o trabalho, em Java, em <a href="/disciplinas/orientacao-a-objetos/objetos-que-trabalham-juntos">Objetos que trabalham juntos</a>.</p>
+<h3 id="a-ideia-central-a-tarefa-vai-para-quem-tem-o-que-ela-precisa">A ideia central: a tarefa vai para quem tem o que ela precisa</h3>
+<p><strong>GRASP</strong> reúne nove princípios para <a href="https://en.wikipedia.org/wiki/GRASP_%28object-oriented_design%29" target="_blank" rel="noopener noreferrer">distribuir responsabilidades<span class="sr-only"> (abre em nova aba)</span></a> entre objetos, publicados por Craig Larman no livro <em>Applying UML and Patterns</em>. A sigla vem do inglês, <em>General Responsibility Assignment Software Patterns</em>. Os padrões GoF são desenhos prontos; estes são perguntas que se faz <strong>antes</strong> do desenho.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a tarefa vai para quem tem o que ela precisa: Princípio, A pergunta, A resposta" tabindex="0"><table>
+<thead><tr><th scope="col">Princípio</th><th scope="col">A pergunta</th><th scope="col">A resposta</th></tr></thead>
+<tbody>
+<tr><td><strong>especialista</strong> na informação</td><td>quem calcula isto?</td><td>quem já tem os dados</td></tr>
+<tr><td><strong>criador</strong></td><td>quem dá o <code>new</code>?</td><td>quem contém, registra ou tem os dados iniciais</td></tr>
+<tr><td><strong>controlador</strong></td><td>quem recebe o clique?</td><td>um objeto fora da tela, que coordena</td></tr>
+<tr><td><strong>acoplamento fraco</strong></td><td>quantos eu preciso conhecer?</td><td>o mínimo</td></tr>
+<tr><td><strong>coesão alta</strong></td><td>esta classe tem um assunto?</td><td>um só</td></tr>
+<tr><td><strong>polimorfismo</strong></td><td>há um <code>if</code> por tipo?</td><td>cada tipo responde por si</td></tr>
+<tr><td><strong>indireção</strong></td><td>os dois precisam se conhecer?</td><td>ponha alguém no meio</td></tr>
+<tr><td><strong>variações protegidas</strong></td><td>o que vai mudar?</td><td>cerque com uma interface estável</td></tr>
+<tr><td><strong>invenção pura</strong></td><td>ninguém serve?</td><td>crie uma classe só para isso</td></tr>
+</tbody></table></div>
+<p>Um aviso sobre o nome: em Inteligência Computacional, GRASP é outra coisa, um método de busca de soluções. A sigla é igual por acaso.</p>
+<h3 id="exemplo-completo-quem-sabe-os-dias-de-atraso">Exemplo completo: quem sabe os dias de atraso?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const TOLERANCIA = 1;
+class Emprestimo {
+  constructor(brinquedo, crianca, venceNoDia) { Object.assign(this, { brinquedo, crianca, venceNoDia }); }
+  atraso(hoje) { return Math.max(0, hoje - this.venceNoDia - TOLERANCIA); }          // especialista
+}
+class Livro {
+  #abertos = [];
+  emprestar(brinquedo, crianca, hoje) {                                             // criador
+    const novo = new Emprestimo(brinquedo, crianca, hoje + 7);
+    this.#abertos.push(novo);
+    return novo;
+  }
+  atrasados(hoje) { return this.#abertos.filter((e) =&gt; e.atraso(hoje) &gt; 0); }
+}
+class Recepcao {                                                                   // controlador
+  constructor(livro, mandar) { this.livro = livro; this.mandar = mandar; }
+  cobrar(hoje) {
+    const lista = this.livro.atrasados(hoje);
+    for (const e of lista) this.mandar(e.crianca, `${e.brinquedo}: ${e.atraso(hoje)} dia(s) além da tolerância`);
+    return lista.length;
+  }
+}
+const livro = new Livro();
+livro.emprestar('urso', 'Bia', 1);
+livro.emprestar('pipa', 'Rui', 5);
+const recepcao = new Recepcao(livro, (quem, texto) =&gt; console.log(`para ${quem} → ${texto}`));
+for (const dia of [9, 10, 14]) console.log('dia', dia, '| recados:', recepcao.cobrar(dia));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>dia 9 | recados: 0
+para Bia → urso: 1 dia(s) além da tolerância
+dia 10 | recados: 1
+para Bia → urso: 5 dia(s) além da tolerância
+para Rui → pipa: 1 dia(s) além da tolerância
+dia 14 | recados: 2</samp></pre>
+<p>Siga as perguntas:</p>
+<ul>
+<li><strong>Quem sabe o atraso?</strong> O empréstimo tem a data. A conta fica nele, uma vez só. A tela e o recado perguntam.</li>
+<li><strong>Quem cria o empréstimo?</strong> O livro, que guarda todos eles.</li>
+<li><strong>Quem recebe &quot;cobrar&quot;?</strong> A recepção. Ela coordena e não calcula. Se tivesse a conta do atraso dentro, seria a tela de novo, com outro nome.</li>
+<li><strong>Quem manda o recado?</strong> Nem o livro nem o empréstimo. O <code>mandar</code> chega de fora: é a indireção que protege o resto quando o meio mudar.</li>
+</ul>
+<h3 id="os-dois-que-medem">Os dois que medem</h3>
+<p>Acoplamento fraco e coesão alta não dizem o que fazer. Eles servem para <strong>comparar</strong> duas escolhas.</p>
+<p>O <strong>acoplamento</strong> mede de quantos outros uma classe depende. Dá para contar. Se <code>Emprestimo</code> mandasse o próprio recado, precisaria conhecer telefone, mensagem e horário. Uma troca de operadora mexeria no empréstimo.</p>
+<p>A <strong>coesão</strong> mede se as partes tratam do mesmo assunto. O teste é tentar dizer o que a classe faz <strong>sem usar &quot;e&quot;</strong>. &quot;Guarda os empréstimos&quot; passa. &quot;Guarda os empréstimos e formata recados e calcula o troco&quot; são três classes.</p>
+<p>Os dois puxam para lados diferentes. Uma classe única não depende de ninguém, e faz de tudo. Cinquenta classes minúsculas têm um assunto cada, e todas se conhecem. O bom desenho fica no meio, e varia com o projeto.</p>
+<h3 id="quando-o-especialista-nao-serve">Quando o especialista não serve</h3>
+<p>O empréstimo tem todos os dados para se gravar no banco. Pelo especialista, ele mesmo deveria se gravar. Só que assim ele passaria a conhecer o banco, e a coesão cairia.</p>
+<p>É a hora da <strong>invenção pura</strong>: uma classe que não existe no mundo da brinquedoteca, como <code>GuardaEmprestimos</code>, criada só para esse trabalho. É por isso que quase todo sistema tem uma classe assim, com o nome de <em>repositório</em>.</p>
+<p>As ligações com os outros capítulos aparecem aqui: o criador leva às <a href="/disciplinas/padroes-de-projeto-em-java/quem-cria-o-brinquedo">fábricas</a>; o controlador lembra a <a href="/disciplinas/padroes-de-projeto-em-java/um-balcao-na-frente">fachada</a>; a indireção está no <a href="/disciplinas/padroes-de-projeto-em-java/um-de-cada-vez">mediador</a> e no procurador; e as variações protegidas são o motivo da <a href="/disciplinas/padroes-de-projeto-em-java/separar-para-nao-multiplicar">ponte</a>.</p>
+<h3 id="passo-a-passo-dar-dono-a-uma-tarefa">Passo a passo: dar dono a uma tarefa</h3>
+<ol>
+<li>Escreva a tarefa com um verbo: &quot;calcular o atraso&quot;.</li>
+<li>Liste os dados de que ela precisa.</li>
+<li>Quem já tem a maior parte? Esse é o candidato.</li>
+<li>Com a tarefa, ele passaria a conhecer alguém novo? Conte.</li>
+<li>Ainda dá para descrevê-lo sem &quot;e&quot;?</li>
+<li>Se piorou nos dois, invente uma classe para a tarefa.</li>
+<li>Escreva o motivo em uma linha, no código ou no pedido de mudança.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escolha uma conta que aparece em dois lugares do seu programa. Quem tem os dados dela?</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A tolerância é de 1 dia. O urso saiu no dia 1 e vence no 8; a pipa saiu no dia 5 e vence no 12. O empréstimo sabe calcular o próprio atraso.</p>
+<h3 id="exercicios-as-contas-do-atraso">As contas do atraso</h3>
+<h4 id="exercicios-1-mais-tolerancia">1. Mais tolerância</h4>
+<p><strong>Enunciado.</strong> A Marta mudou a tolerância de 1 para 2 dias. Quantos lugares do programa mudam? E o que acontece no dia 10?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Só a constante muda. No dia 10, o urso, que vence no 8, dá 10 − 8 − 2 = 0.</p>
+<p><strong>Resposta:</strong> <strong>um lugar só, e nenhum recado no dia 10</strong>. A conta morava num lugar.</p>
+</div></details>
+<h4 id="exercicios-2-o-dia-14">2. O dia 14</h4>
+<p><strong>Enunciado.</strong> Confira na mão os recados do dia 14, com tolerância de 1 dia. O urso vence no 8, e a pipa, no 12.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Urso: 14 − 8 − 1 = 5. Pipa: 14 − 12 − 1 = 1. Os dois passam de zero.</p>
+<p><strong>Resposta:</strong> <strong>dois recados: urso com 5 dias, pipa com 1</strong>. Quem passou da tolerância recebe.</p>
+</div></details>
+<h3 id="exercicios-quem-responde">Quem responde?</h3>
+<h4 id="exercicios-3-quantos-a-bia-tem">3. Quantos a Bia tem?</h4>
+<p><strong>Enunciado.</strong> Que classe deve responder “quantos empréstimos a Bia tem?”: o empréstimo, o livro ou a recepção?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Um empréstimo sozinho só sabe de si. Quem guarda todos é o livro.</p>
+<p><strong>Resposta:</strong> <strong>o livro, porque ele guarda a lista toda</strong>. É o especialista nessa informação.</p>
+</div></details>
+<h4 id="exercicios-4-tres-assuntos">4. Três assuntos</h4>
+<p><strong>Enunciado.</strong> Uma classe <code>Pessoa</code> guarda o nome, calcula imposto e envia e-mail. Que princípio foi ferido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Tente dizer o que ela faz sem usar “e”. Não dá: são três assuntos.</p>
+<p><strong>Resposta:</strong> <strong>coesão alta, porque a classe tem três assuntos</strong>. O acoplamento também piora: ela passa a conhecer o serviço de e-mail.</p>
+</div></details>
+<h4 id="exercicios-5-do-botao-ao-banco">5. Do botão ao banco</h4>
+<p><strong>Enunciado.</strong> O botão da tela chama direto o banco de dados. O que está faltando entre os dois?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Alguém precisa receber o clique e passar adiante. A regra vai para quem tem os dados, e a gravação, para uma classe só dela.</p>
+<p><strong>Resposta:</strong> <strong>pelo menos um controlador fora da tela</strong>. Sem ele, a segunda tela copia a regra da primeira.</p>
+</div></details>
+<h4 id="exercicios-6-um-se-por-tipo">6. Um se por tipo</h4>
+<p><strong>Enunciado.</strong> O programa pergunta <code>if (b.tipo === 'jogo')</code>, <code>else if (b.tipo === 'pelúcia')</code>, em quatro lugares. Que princípio ajuda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Cada tipo novo obriga a mexer nos quatro lugares. O tipo sabe a resposta melhor do que quem pergunta.</p>
+<p><strong>Resposta:</strong> <strong>polimorfismo: cada tipo responde por si mesmo</strong>. Em Java, um método na interface; em JavaScript, também serve uma tabela.</p>
+</div></details>
+<h3 id="exercicios-quando-a-regra-aperta">Quando a regra aperta</h3>
+<h4 id="exercicios-7-a-classe-inventada">7. A classe inventada</h4>
+<p><strong>Enunciado.</strong> A classe <code>GuardaEmprestimos</code> não existe na brinquedoteca de verdade. Isso é erro de desenho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Ela foi criada para o empréstimo não conhecer o banco. Nenhuma classe do mundo real servia para isso.</p>
+<p><strong>Resposta:</strong> <strong>não: é uma invenção pura, com motivo</strong>. Quase todo sistema tem uma classe assim.</p>
+</div></details>
+<h4 id="exercicios-8-acoplamento-zero">8. Acoplamento zero</h4>
+<p><strong>Enunciado.</strong> Dá para um sistema ter acoplamento zero, com nenhuma classe conhecendo outra?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Se ninguém fala com ninguém, cada classe trabalha sozinha, e não há sistema.</p>
+<p><strong>Resposta:</strong> <strong>não: a meta é depender de poucos</strong>. E de coisas que mudam pouco.</p>
+</div></details>
+<h4 id="exercicios-9-o-colega-discorda">9. O colega discorda</h4>
+<p><strong>Enunciado.</strong> O colega pôs o cálculo do atraso na <code>Recepcao</code>, “porque é lá que se cobra”. Responda com um princípio.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Quem tem a data de vencimento é o empréstimo. Na recepção, a tela que lista os atrasados teria de copiar a conta.</p>
+<p><strong>Resposta:</strong> <strong>pelo especialista, a conta é do empréstimo</strong>. A recepção pergunta e coordena.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-siga-a-informacao">1. Siga a informação</h3>
+<p>Os princípios GRASP, publicados por Craig Larman, dão um caminho para o especialista: olhe a tarefa, veja de que informação ela precisa e descubra onde essa informação está.</p>
+<p><strong>O que fazer:</strong> antes de escrever a função, faça a lista dos dados que ela usa. Se quase todos são de uma classe, a função é dela.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/GRASP_%28object-oriented_design%29" target="_blank" rel="noopener noreferrer">Wikipédia, GRASP (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-conta-que-nao-e-da-tela">2. A conta que não é da tela</h3>
+<p>Num texto sobre como organizar telas, Martin Fowler dá o exemplo de um medidor. A diferença entre o valor medido e a meta é regra do assunto, e não tem nada a ver com a tela.</p>
+<p><strong>O que fazer:</strong> procure contas dentro do código das telas. Se a conta valeria também num relatório impresso, leve-a para quem tem os dados.</p>
+<p><strong>Fonte:</strong> <a href="https://martinfowler.com/eaaDev/uiArchs.html" target="_blank" rel="noopener noreferrer">Martin Fowler, arquiteturas de tela (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-pergunta-no-lugar-da-bronca">3. A pergunta no lugar da bronca</h3>
+<p><strong>Exemplo nosso, inventado:</strong> na revisão, “não gostei daqui” gerou uma discussão de dois dias. No caso seguinte, perguntaram “quem já tem esses dados?”, e a resposta veio em cinco minutos.</p>
+<p><strong>O que fazer:</strong> ao pedir uma mudança de lugar, escreva a pergunta e o motivo. Um princípio com nome tira a conversa do gosto.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Padrões de Projetos de Software com Java do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/padroes-de-projeto-em-java/o-roteiro-e-a-visita"><span>Anterior:</span> O roteiro fixo e a visita</a>
+          <a class="passar__depois" href="/disciplinas/padroes-de-projeto-em-java/da-tela-ao-banco"><span>Próximo:</span> Da tela ao banco</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

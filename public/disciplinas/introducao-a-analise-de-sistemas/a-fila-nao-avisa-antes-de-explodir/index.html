@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A fila não avisa antes de explodir | Introdução à Análise de Sistemas | learnTECH</title>
+    <meta name="description" content="Por que 80% ocupado vai bem e 95% desaba, quando vale juntar tudo num lote, e quanto se perde se tudo cair." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/introducao-a-analise-de-sistemas/a-fila-nao-avisa-antes-de-explodir" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A fila não avisa antes de explodir | Introdução à Análise de Sistemas | learnTECH" />
+    <meta property="og:description" content="Por que 80% ocupado vai bem e 95% desaba, quando vale juntar tudo num lote, e quanto se perde se tudo cair." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/introducao-a-analise-de-sistemas/a-fila-nao-avisa-antes-de-explodir" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/introducao-a-analise-de-sistemas">Introdução à Análise de Sistemas</a></li>
+            <li><span aria-current="page">A fila não avisa antes de explodir</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Introdução à Análise de Sistemas: capítulo 6 de 7</p>
+        <h1>A fila não avisa antes de explodir</h1>
+        <p class="faixa__resumo">Por que 80% ocupado vai bem e 95% desaba, quando vale juntar tudo num lote, e quanto se perde se tudo cair.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-fila-nao-avisa-antes-de-explodir">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-folga-e-que-segura-a-fila">A ideia central: a folga é que segura a fila</a></li>
+                  <li class="guia-sumario__n3"><a href="#na-hora-ou-tudo-junto-a-noite">Na hora, ou tudo junto à noite?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-e-se-tudo-cair">Exemplo completo: e se tudo cair?</a></li>
+                  <li class="guia-sumario__n3"><a href="#trabalhar-sem-o-sistema">Trabalhar sem o sistema</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-capacidade-e-continuidade">Passo a passo: capacidade e continuidade</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-filas-e-lotes">Filas e lotes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-vinte-por-hora">1. Vinte por hora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-quinhentas-linhas">2. Quinhentas linhas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-a-mais-por-hora">3. Um a mais por hora</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-voltar-depois-da-queda">Voltar depois da queda</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-copia-de-seis-em-seis">4. A cópia de seis em seis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-quinhentos-gigabytes">5. Quinhentos gigabytes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-perder-zero">6. Perder zero</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-olhar-o-lugar-certo">Olhar o lugar certo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-copiou-o-engano">7. Copiou o engano</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-meio-dia">8. O meio-dia</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-copia-que-falhava-em-silencio">1. A cópia que falhava em silêncio</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-equipe-sem-folga">2. A equipe sem folga</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-matricula-tem-data">3. A matrícula tem data</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O atendimento usava 80% da capacidade, e tudo ia bem. O movimento cresceu um pouco. O tempo médio de cada pessoa <strong>quadruplicou</strong>. Ninguém trabalhou pior. Filas são assim: ficam calmas por muito tempo e desabam de uma vez.</p>
+<p><strong>Antes de começar:</strong> nível de serviço, do <a href="/disciplinas/introducao-a-analise-de-sistemas/quanto-vale-um-nove">capítulo 4</a>.</p>
+<h3 id="a-ideia-central-a-folga-e-que-segura-a-fila">A ideia central: a folga é que segura a fila</h3>
+<p>Um atendente consegue 10 por hora. As pessoas chegam ao acaso.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a folga é que segura a fila: Chegam por hora, Ocupado, Tempo médio (min)" tabindex="0"><table>
+<thead><tr><th scope="col">Chegam por hora</th><th scope="col">Ocupado</th><th scope="col">Tempo médio (min)</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>50%</td><td>12</td></tr>
+<tr><td>8</td><td>80%</td><td>30</td></tr>
+<tr><td>9</td><td>90%</td><td>60</td></tr>
+<tr><td>9,5</td><td>95%</td><td><strong>120</strong></td></tr>
+</tbody></table></div>
+<p>O tempo inclui a espera e o atendimento. A conta: 60 ÷ (10 − chegadas).</p>
+<p>De 8 para 9,5, o movimento subiu 19%, e o tempo médio foi a 4 vezes. Só a espera na fila, sem o atendimento, foi de 24 para 114 minutos. Se chegarem 10, a fila cresce sem fim.</p>
+<p>Por que não dá para usar 100%? Porque o minuto vazio <strong>não se guarda</strong>. Ninguém chega às 9h, e o atendente fica parado. Chegam três às 10h, e aquele tempo não volta.</p>
+<p>A conta supõe chegadas e atendimentos bem irregulares. Com hora marcada, a fila é bem menor. O nosso programa sorteia um milhão de pessoas e confere a tabela.</p>
+<p>A <a href="/laboratorio/a-fila-nao-avisa-antes-de-explodir">demonstração</a> aumenta as chegadas até a fila desabar, acelera um pouco o atendimento e muda o tamanho do lote.</p>
+<h3 id="na-hora-ou-tudo-junto-a-noite">Na hora, ou tudo junto à noite?</h3>
+<p>Há duas maneiras de processar. <strong>Na hora</strong> (<em>on-line</em>): cada venda é tratada quando acontece. <strong>Em lote</strong> (<em>batch</em>): juntam-se todas, e trata-se de uma vez.</p>
+<p>O lote ganha quando <strong>começar</strong> custa caro. Com números inventados: 2 segundos para abrir e conferir, e 0,01 por venda. São 1.000 vendas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Na hora, ou tudo junto à noite?: Jeito, Conta, Tempo" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Conta</th><th scope="col">Tempo</th></tr></thead>
+<tbody>
+<tr><td>uma por vez</td><td>1.000 × 2 + 1.000 × 0,01</td><td>2.010 segundos</td></tr>
+<tr><td>de 100 em 100</td><td>10 × 2 + 10</td><td>30 segundos</td></tr>
+<tr><td>tudo junto</td><td>2 + 10</td><td><strong>12</strong> segundos</td></tr>
+</tbody></table></div>
+<p>O preço é a idade: de noite, o estoque está certo; ao meio-dia, é o de ontem. Pergunte de cada dado: <strong>quem decide algo com ele, e quão velho ele pode estar?</strong> O saldo do caixa é na hora. A folha de pagamento é em lote. De 100 em 100 costuma ser um bom meio.</p>
+<p><strong>E se uma venda se perder no caminho?</strong> Quem manda o lote conta antes, e quem recebe conta de novo:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Na hora, ou tudo junto à noite?: Nota, Valor" tabindex="0"><table>
+<thead><tr><th scope="col">Nota</th><th scope="col">Valor</th></tr></thead>
+<tbody>
+<tr><td>1201</td><td>30</td></tr>
+<tr><td>1202</td><td>45</td></tr>
+<tr><td>1204</td><td>12</td></tr>
+</tbody></table></div>
+<p>São <strong>3</strong> notas, R$ <strong>87</strong>, e a soma dos <strong>números</strong> das notas é <strong>3607</strong>. Essa soma não quer dizer nada, e por isso é útil: se a 1204 virar 1203, a quantidade e o valor continuam certos, e só ela denuncia.</p>
+<p>Vários programas e várias pessoas na mesma máquina, dividindo o tempo dela, é assunto de <a href="/disciplinas/sistemas-operacionais-if/um-processador-e-vinte-programas">Sistemas Operacionais</a>. Várias máquinas dividindo o trabalho, de <a href="/disciplinas/sistemas-distribuidos/muitos-que-parecem-um">Sistemas Distribuídos</a>.</p>
+<h3 id="exemplo-completo-e-se-tudo-cair">Exemplo completo: e se tudo cair?</h3>
+<p>Pegou fogo no servidor. Os números são inventados, para o exercício. São duas perguntas, e quem responde é o <strong>negócio</strong>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: e se tudo cair?: Pergunta, Nome, A resposta da lanchonete" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Nome</th><th scope="col">A resposta da lanchonete</th></tr></thead>
+<tbody>
+<tr><td>quanto dado podemos perder?</td><td><a href="https://csrc.nist.gov/glossary/term/recovery_point_objective" target="_blank" rel="noopener noreferrer">RPO<span class="sr-only"> (abre em nova aba)</span></a></td><td>1 hora de vendas</td></tr>
+<tr><td>em quanto tempo voltamos?</td><td><a href="https://csrc.nist.gov/glossary/term/recovery_time_objective" target="_blank" rel="noopener noreferrer">RTO<span class="sr-only"> (abre em nova aba)</span></a></td><td>4 horas</td></tr>
+</tbody></table></div>
+<p>Agora confira se o plano cumpre:</p>
+<ol>
+<li>A cópia é feita à meia-noite. Se cair às 23h, perdem-se <strong>23 horas</strong>. Não cumpre a primeira.</li>
+<li>São 200 gigabytes, a 50 megabytes por segundo: <strong>67 minutos</strong> só para copiar de volta.</li>
+<li>Achar outra máquina, instalar e conferir: mais 2 horas. Total: umas 3. Cumpre a segunda, se tudo der certo.</li>
+</ol>
+<p>A cópia precisa ser <strong>pelo menos</strong> de hora em hora. E alguém precisa <strong>ensaiar</strong> a volta com um relógio. Sem ensaio, o número é um palpite.</p>
+<h3 id="trabalhar-sem-o-sistema">Trabalhar sem o sistema</h3>
+<p>Voltar em 4 horas quer dizer 4 horas sem sistema. A lanchonete vende como? Um bloco de papel, a tabela de preços impressa e um jeito de lançar tudo depois. O plano que está só no servidor pega fogo com ele.</p>
+<h3 id="passo-a-passo-capacidade-e-continuidade">Passo a passo: capacidade e continuidade</h3>
+<ol>
+<li>Meça o <strong>pico</strong>, e não a média do mês.</li>
+<li>Olhe a tendência: com o crescimento de hoje, quando passa de 70%?</li>
+<li>Descubra o que acaba primeiro: processador, memória, disco, conexões ou gente.</li>
+<li>Decida antes o que desligar no aperto: relatórios, imagens grandes.</li>
+<li>Escreva as duas respostas, RPO e RTO, com o dono do negócio.</li>
+<li>Ensaie uma volta por semestre e anote o tempo.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Restaure um arquivo da sua cópia de segurança, com relógio. Quanto levou?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>A conta da fila é 60 ÷ (atende − chegam), em minutos, com chegadas ao acaso.</p>
+<h3 id="exercicios-filas-e-lotes">Filas e lotes</h3>
+<h4 id="exercicios-1-vinte-por-hora">1. Vinte por hora</h4>
+<p><strong>Enunciado.</strong> Um balcão atende 20 pessoas por hora, e chegam 15. Qual é o tempo médio de cada uma?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> São 60 ÷ (20 − 15) = <strong>12</strong> minutos, com a espera e o atendimento.</p>
+</div></details>
+<h4 id="exercicios-2-quinhentas-linhas">2. Quinhentas linhas</h4>
+<p><strong>Enunciado.</strong> Um lote de 500 linhas: 4 segundos para começar e 0,02 por linha. Quanto demora? E uma por vez?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 4 + 10 = <strong>14</strong> segundos. Uma por vez: 2.000 + 10 = <strong>2.010</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-um-a-mais-por-hora">3. Um a mais por hora</h4>
+<p><strong>Enunciado.</strong> Na fila que atende 20, chegam 19 por hora, e o atendimento passa a 21. O que muda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> De 60 ÷ 1 = 60 para 60 ÷ 2 = <strong>30</strong>. Ficar 5% mais rápido cortou o tempo à metade. Perto do limite, pouco ajuda muito.</p>
+</div></details>
+<h3 id="exercicios-voltar-depois-da-queda">Voltar depois da queda</h3>
+<h4 id="exercicios-4-a-copia-de-seis-em-seis">4. A cópia de seis em seis</h4>
+<p><strong>Enunciado.</strong> A cópia de segurança é feita a cada 6 horas. Quanto se perde, no pior caso?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Quase <strong>6 horas</strong>, mais o tempo que a própria cópia leva para terminar.</p>
+</div></details>
+<h4 id="exercicios-5-quinhentos-gigabytes">5. Quinhentos gigabytes</h4>
+<p><strong>Enunciado.</strong> É preciso copiar de volta 500 gigabytes, a 100 megabytes por segundo. Quanto demora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> São 5.000 segundos, ou <strong>83 minutos</strong>, só para copiar.</p>
+</div></details>
+<h4 id="exercicios-6-perder-zero">6. Perder zero</h4>
+<p><strong>Enunciado.</strong> A empresa quer perder zero dado e voltar em 1 minuto. O que responder?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> É possível, com outra máquina sempre ligada e igual, em outro lugar. Mostre o preço e pergunte para quais sistemas vale.</p>
+</div></details>
+<h3 id="exercicios-olhar-o-lugar-certo">Olhar o lugar certo</h3>
+<h4 id="exercicios-7-copiou-o-engano">7. Copiou o engano</h4>
+<p><strong>Enunciado.</strong> A cópia em tempo real basta como cópia de segurança?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não. Se alguém apaga tudo por engano, o erro também é copiado na hora. São precisas versões antigas.</p>
+</div></details>
+<h4 id="exercicios-8-o-meio-dia">8. O meio-dia</h4>
+<p><strong>Enunciado.</strong> O uso médio é 30%, e as pessoas reclamam ao meio-dia. O que olhar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O meio-dia. A média do dia inclui a madrugada.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-copia-que-falhava-em-silencio">1. A cópia que falhava em silêncio</h3>
+<p>Em 31 de janeiro de 2017, dados do GitLab foram apagados por engano. Na hora de voltar, a cópia diária não existia: a pasta onde ela deveria estar estava <strong>vazia</strong>. O programa que copiava era de uma versão diferente da do banco, e falhava. O aviso de falha ia por e-mail, e o e-mail era recusado no caminho.</p>
+<p>Salvou uma cópia do disco, de 6 horas antes. Perderam-se mais de <strong>6 horas</strong> de mudanças, e o site ficou fora cerca de <strong>18 horas</strong>, quase todas copiando dados de um disco lento. A empresa contou tudo em público. Uma das causas que listou: ninguém era responsável por <strong>testar</strong> a volta.</p>
+<p><strong>Fonte:</strong> <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener noreferrer">GitLab, relato da queda de 31 de janeiro<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-a-equipe-sem-folga">2. A equipe sem folga</h3>
+<p><strong>Exemplo nosso.</strong> Uma equipe de quatro pessoas tinha a agenda 100% cheia. Uma ficou dois dias doente, e o atraso durou cinco semanas. No mês seguinte, planejaram 80%. Entregaram a mesma quantidade, e pararam de avisar atraso.</p>
+<h3 id="usos-praticos-3-a-matricula-tem-data">3. A matrícula tem data</h3>
+<p><strong>Exemplo nosso.</strong> O sistema de uma escola usava 10% da máquina o ano todo e caía no dia da matrícula. Em vez de um servidor maior, dividiram: cada turma tem a sua hora, e os relatórios ficam desligados naquele dia.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução à Análise de Sistemas do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/introducao-a-analise-de-sistemas/quem-mexeu"><span>Anterior:</span> Quem mexeu?</a>
+          <a class="passar__depois" href="/disciplinas/introducao-a-analise-de-sistemas/siga-o-papel"><span>Próximo:</span> Siga o papel</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

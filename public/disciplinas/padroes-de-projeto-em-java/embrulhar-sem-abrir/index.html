@@ -1,0 +1,294 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Embrulhar sem abrir | Padrões de Projeto em Java | learnTECH</title>
+    <meta name="description" content="Decorador e procurador: somar um extra ou controlar o acesso, com a mesma forma." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/embrulhar-sem-abrir" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Embrulhar sem abrir | Padrões de Projeto em Java | learnTECH" />
+    <meta property="og:description" content="Decorador e procurador: somar um extra ou controlar o acesso, com a mesma forma." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/embrulhar-sem-abrir" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/padroes-de-projeto-em-java">Padrões de Projeto em Java</a></li>
+            <li><span aria-current="page">Embrulhar sem abrir</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Padrões de Projeto em Java: capítulo 4 de 11</p>
+        <h1>Embrulhar sem abrir</h1>
+        <p class="faixa__resumo">Decorador e procurador: somar um extra ou controlar o acesso, com a mesma forma.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/embrulhar-sem-abrir">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-por-fora-igual-por-dentro-mais">A ideia central: por fora igual, por dentro mais</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-lacos-que-se-somam">Exemplo completo: laços que se somam</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-procurador-alguem-na-porta">O procurador: alguém na porta</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-precos">Os preços</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-por-um-extra-sem-abrir-a-classe">Passo a passo: pôr um extra sem abrir a classe</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-decoradores">Decoradores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-pilha-em-dobro">1. Pilha em dobro</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-as-duas-ordens">2. As duas ordens</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-um-desconto">3. Um desconto</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-qual-embrulho-e">Qual embrulho é?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-mesma-forma-outra-intencao">4. Mesma forma, outra intenção</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-outra-forma-por-fora">5. Outra forma por fora</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-procuradores">Procuradores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-quantas-buscas">6. Quantas buscas?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-so-para-socios">7. Só para sócios</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-dois-procuradores">8. Dois procuradores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-relatorio-que-quebrou">9. O relatório que quebrou</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-leitor-que-embrulha-outro-leitor">1. O leitor que embrulha outro leitor</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-lista-que-nao-aceita-mudanca">2. A lista que não aceita mudança</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-frete-que-entrou-no-desconto">3. O frete que entrou no desconto</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O carrinho custa 4 reais por semana. Com pilha, 6. Com sacola, 5. Com pilha e sacola, 7. Alguém pediu &quot;com pilha, sacola e duas semanas&quot;, e o Davi abriu a classe <code>Carrinho</code> pela sexta vez no mês. O Seu Olavo, que conserta os brinquedos, embrulhava um urso para presente. &quot;Eu não abro o urso para pôr o laço&quot;, disse.</p>
+<p><strong>Para quem é.</strong> Quem vive abrindo a mesma classe para pôr mais um extra. <strong>Para ir mais fundo:</strong> o adaptador, que também embrulha, em <a href="/disciplinas/engenharia-de-software/solucoes-com-nome-proprio">Soluções com nome próprio</a>; e herdar em Java, e quando não herdar, em <a href="/disciplinas/orientacao-a-objetos/heranca-e-polimorfismo">Herança e polimorfismo</a>.</p>
+<h3 id="a-ideia-central-por-fora-igual-por-dentro-mais">A ideia central: por fora igual, por dentro mais</h3>
+<p>Um embrulho tem <strong>a mesma forma</strong> do que está dentro. Quem usa não percebe a diferença. O que muda é a intenção:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: por fora igual, por dentro mais: Embrulho, A forma por fora, Para quê" tabindex="0"><table>
+<thead><tr><th scope="col">Embrulho</th><th scope="col">A forma por fora</th><th scope="col">Para quê</th></tr></thead>
+<tbody>
+<tr><td><strong>decorador</strong> (<em>decorator</em>)</td><td>a mesma</td><td><strong>somar</strong> algo; pode empilhar vários</td></tr>
+<tr><td><strong>procurador</strong> (<em>proxy</em>)</td><td>a mesma</td><td><strong>controlar</strong> o acesso: adiar, guardar, negar, contar</td></tr>
+<tr><td><strong>adaptador</strong> (<em>adapter</em>)</td><td><strong>outra</strong></td><td>traduzir entre dois jeitos de falar</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-lacos-que-se-somam">Exemplo completo: laços que se somam</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>const carrinho = { nome: () =&gt; 'carrinho', preco: () =&gt; 4 };
+const comPilha = (b) =&gt; ({ nome: () =&gt; b.nome() + ' + pilha', preco: () =&gt; b.preco() + 2 });
+const comSacola = (b) =&gt; ({ nome: () =&gt; b.nome() + ' + sacola', preco: () =&gt; b.preco() + 1 });
+const porSemanas = (b, n) =&gt; ({ nome: () =&gt; `${b.nome()} (${n} semanas)`, preco: () =&gt; b.preco() * n });
+
+const mostrar = (b) =&gt; console.log(b.nome(), '→ R$', b.preco());
+mostrar(carrinho);
+mostrar(comSacola(comPilha(carrinho)));
+mostrar(porSemanas(comSacola(comPilha(carrinho)), 2));
+mostrar(comSacola(porSemanas(comPilha(carrinho), 2)));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>carrinho → R$ 4
+carrinho + pilha + sacola → R$ 7
+carrinho + pilha + sacola (2 semanas) → R$ 14
+carrinho + pilha (2 semanas) + sacola → R$ 13</samp></pre>
+<p>A função <code>mostrar</code> não sabe se recebeu um carrinho ou três embrulhos. E ninguém abriu o <code>carrinho</code>.</p>
+<p>Olhe as duas últimas linhas: as mesmas peças, em <strong>outra ordem</strong>, e outro preço. Numa, a sacola é cobrada por semana; na outra, uma vez só. As duas podem estar certas. A regra da Marta decide, e o teste registra.</p>
+<p>Em Java, o embrulho implementa a mesma interface e guarda o de dentro:</p>
+<blockquote><p><strong>Java não compilado aqui.</strong></p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>interface Item { String nome(); int preco(); }
+
+record ComPilha(Item dentro) implements Item {
+    public String nome() { return dentro.nome() + &quot; + pilha&quot;; }
+    public int preco() { return dentro.preco() + 2; }
+}</code></pre></div>
+<h3 id="o-procurador-alguem-na-porta">O procurador: alguém na porta</h3>
+<p>As fotos dos brinquedos são pesadas, e quase ninguém abre todas. O procurador se apresenta como a foto e só busca a verdadeira quando alguém pede:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>let buscas = 0;
+const fotoDeVerdade = (nome) =&gt; { buscas++; return { mostrar: () =&gt; `[foto de ${nome}]` }; };
+const fotoPreguicosa = (nome) =&gt; {
+  let foto;
+  return { mostrar: () =&gt; (foto ??= fotoDeVerdade(nome)).mostrar() };
+};
+const album = ['urso', 'pipa', 'dominó'].map(fotoPreguicosa);
+console.log('álbum aberto, buscas:', buscas);
+console.log(album[0].mostrar(), album[0].mostrar());
+console.log('depois de ver o urso duas vezes, buscas:', buscas);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>álbum aberto, buscas: 0
+[foto de urso] [foto de urso]
+depois de ver o urso duas vezes, buscas: 1</samp></pre>
+<p>Com a mesma forma, o procurador pode fazer outros trabalhos: conferir <strong>permissão</strong>, <strong>guardar</strong> a resposta para a próxima vez, <strong>contar</strong> os usos, ou falar com um objeto que está em <strong>outro computador</strong>.</p>
+<p>Este último esconde uma armadilha. <code>foto.mostrar()</code> parece uma chamada comum, e pode demorar, falhar ou cair no meio. Uma forma igual por fora não torna igual o que acontece por dentro. Diga isso no nome ou na documentação.</p>
+<h3 id="os-precos">Os preços</h3>
+<ul>
+<li><strong>Pilha difícil de ler.</strong> Com seis embrulhos, o erro aparece no de dentro, e você desce camada por camada.</li>
+<li><strong>O embrulho não é o embrulhado.</strong> <code>comPilha(carrinho) === carrinho</code> é falso. Quem compara objetos se engana.</li>
+<li><strong>A forma larga demais.</strong> Se o item tivesse vinte métodos, cada decorador precisaria repassar os vinte. O padrão gosta de interfaces pequenas.</li>
+</ul>
+<h3 id="passo-a-passo-por-um-extra-sem-abrir-a-classe">Passo a passo: pôr um extra sem abrir a classe</h3>
+<ol>
+<li>Escreva a menor forma comum: o que quem usa realmente chama?</li>
+<li>Faça a classe original seguir essa forma.</li>
+<li>Cada extra vira um embrulho com a mesma forma, que chama o de dentro.</li>
+<li>Some ou controle? Dê o nome certo.</li>
+<li>Teste o embrulho com uma peça simples dentro.</li>
+<li>Teste <strong>duas ordens</strong>. Se o resultado muda, escreva qual vale.</li>
+<li>Monte num lugar só, para ninguém esquecer um laço.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Escreva um embrulho que conta quantas vezes uma função sua é chamada, sem mexer nela.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O carrinho custa R$ 4. A pilha soma 2, a sacola soma 1, e as semanas multiplicam. O procurador do álbum só busca a foto quando alguém pede.</p>
+<h3 id="exercicios-decoradores">Decoradores</h3>
+<h4 id="exercicios-1-pilha-em-dobro">1. Pilha em dobro</h4>
+<p><strong>Enunciado.</strong> Quanto custa <code>comPilha(comPilha(carrinho))</code>, com o carrinho a R$ 4 e a pilha a R$ 2? E faz sentido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> De dentro para fora: 4, depois 4 + 2 = 6, depois 6 + 2 = 8.</p>
+<p><strong>Resposta:</strong> <strong>R$ 8, e talvez não faça sentido</strong>. O padrão não impede; quem monta precisa decidir.</p>
+</div></details>
+<h4 id="exercicios-2-as-duas-ordens">2. As duas ordens</h4>
+<p><strong>Enunciado.</strong> Confira na mão: pilha, sacola e depois 2 semanas; e pilha, 2 semanas e depois sacola. O carrinho custa R$ 4.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Primeira: (4 + 2 + 1) × 2 = 14. Segunda: (4 + 2) × 2 + 1 = 13.</p>
+<p><strong>Resposta:</strong> <strong>R$ 14 na primeira e R$ 13 na segunda</strong>. Na segunda, a sacola é cobrada uma vez só.</p>
+</div></details>
+<h4 id="exercicios-3-um-desconto">3. Um desconto</h4>
+<p><strong>Enunciado.</strong> Escreva um embrulho que tira R$ 1 do preço, sem deixar o total ficar negativo.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <code>const comDesconto = (b) =&gt; ({ nome: () =&gt; b.nome() + ' − desconto', preco: () =&gt; Math.max(0, b.preco() - 1) });</code></p>
+<p><strong>Resposta:</strong> <strong>o carrinho com pilha cai de R$ 6 para R$ 5</strong>. O <code>Math.max</code> segura o preço no zero.</p>
+</div></details>
+<h3 id="exercicios-qual-embrulho-e">Qual embrulho é?</h3>
+<h4 id="exercicios-4-mesma-forma-outra-intencao">4. Mesma forma, outra intenção</h4>
+<p><strong>Enunciado.</strong> O <code>comPilha</code> tem a mesma forma do carrinho que embrulha. Por que não é um procurador?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Ele soma um serviço, e outros podem ser empilhados. O procurador controla o acesso a um objeto, e costuma criá-lo ou escolhê-lo.</p>
+<p><strong>Resposta:</strong> <strong>pela intenção: ele soma, e não controla o acesso</strong>. No desenho, os dois são quase iguais.</p>
+</div></details>
+<h4 id="exercicios-5-outra-forma-por-fora">5. Outra forma por fora</h4>
+<p><strong>Enunciado.</strong> Uma classe oferece <code>enviar(texto)</code> e, por dentro, chama <code>postMessage({ body })</code> de outra. É um decorador?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Compare a forma de fora com a de dentro. Uma recebe um texto; a outra, um objeto com <code>body</code>.</p>
+<p><strong>Resposta:</strong> <strong>não: é um adaptador, porque a forma muda</strong>. Decorador e procurador mantêm a forma.</p>
+</div></details>
+<h3 id="exercicios-procuradores">Procuradores</h3>
+<h4 id="exercicios-6-quantas-buscas">6. Quantas buscas?</h4>
+<p><strong>Enunciado.</strong> O álbum tem três fotos, com procurador. Quantas buscas se ninguém clicar? E se clicarem nas três, duas vezes cada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Abrir o álbum não busca nada. Cada foto é buscada no primeiro clique e guardada para o segundo.</p>
+<p><strong>Resposta:</strong> <strong>nenhuma busca; e depois, três, uma por foto</strong>. Sem guardar, seriam seis.</p>
+</div></details>
+<h4 id="exercicios-7-so-para-socios">7. Só para sócios</h4>
+<p><strong>Enunciado.</strong> Escreva um procurador que só mostra a foto a quem é sócio da brinquedoteca.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> <code>const soSocio = (foto, pessoa) =&gt; ({ mostrar: () =&gt; (pessoa.socio ? foto.mostrar() : 'só para sócios') });</code></p>
+<p><strong>Resposta:</strong> <strong>mesma forma por fora, com uma pergunta antes</strong>. Quem não é sócio recebe o aviso.</p>
+</div></details>
+<h4 id="exercicios-8-dois-procuradores">8. Dois procuradores</h4>
+<p><strong>Enunciado.</strong> Dá para juntar a foto que só busca quando pedem e a foto só para sócios? Em que ordem?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Escreva <code>soSocio(fotoPreguicosa('urso'), pessoa)</code>. A pergunta sobre o sócio vem antes da busca.</p>
+<p><strong>Resposta:</strong> <strong>sim, com a conferência do sócio por fora</strong>. Assim, quem não é sócio nem provoca a busca.</p>
+</div></details>
+<h4 id="exercicios-9-o-relatorio-que-quebrou">9. O relatório que quebrou</h4>
+<p><strong>Enunciado.</strong> A classe do carrinho ganhou <code>tamanho()</code>, e um relatório quebrou quando recebeu o carrinho embrulhado. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> O embrulho repassa só <code>nome</code> e <code>preco</code>. Ninguém ensinou <code>tamanho</code> a ele.</p>
+<p><strong>Resposta:</strong> <strong>o embrulho não repassa o método novo</strong>. Ponha <code>tamanho</code> em todos os embrulhos. Entregar o carrinho sem embrulho só serve se o relatório não usa nome nem preço: ele perderia os extras.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-o-leitor-que-embrulha-outro-leitor">1. O leitor que embrulha outro leitor</h3>
+<p>O manual do Java aconselha embrulhar com <code>BufferedReader</code> os leitores que custam caro, como o de arquivo. Ele guarda um bloco na memória, em vez de ir ao arquivo a cada pedido.</p>
+<p><strong>O que fazer:</strong> ao ler um arquivo letra por letra ou linha por linha, ponha o <code>BufferedReader</code> por fora. O resto do código continua vendo um leitor.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html" target="_blank" rel="noopener noreferrer">Java 21, BufferedReader (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-lista-que-nao-aceita-mudanca">2. A lista que não aceita mudança</h3>
+<p><code>Collections.unmodifiableList</code> devolve uma vista da mesma lista. Dá para ler tudo, e quem tenta mudar recebe um erro. É um procurador que controla o acesso.</p>
+<p><strong>O que fazer:</strong> ao entregar uma lista interna, entregue essa vista. Mas lembre: se você mudar a lista original, a vista mostra a mudança.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html" target="_blank" rel="noopener noreferrer">Java 21, Collections (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-frete-que-entrou-no-desconto">3. O frete que entrou no desconto</h3>
+<p><strong>Exemplo nosso, inventado:</strong> uma loja somava o frete e depois aplicava 10% de desconto. O desconto pegava o frete também, e ninguém tinha decidido isso.</p>
+<p><strong>O que fazer:</strong> quando dois extras mexem no mesmo preço, escreva a ordem num teste, com números. A ordem é uma decisão, e não um detalhe.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Padrões de Projetos de Software com Java do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/padroes-de-projeto-em-java/montar-aos-poucos"><span>Anterior:</span> Montar aos poucos, copiar o pronto</a>
+          <a class="passar__depois" href="/disciplinas/padroes-de-projeto-em-java/um-balcao-na-frente"><span>Próximo:</span> Um balcão na frente, uma caixa dentro da outra</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

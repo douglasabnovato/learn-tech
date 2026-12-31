@@ -90,8 +90,8 @@
                   <li class="guia-sumario__n3"><a href="#exercicios-contar-as-pontas">Contar as pontas</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-1-os-graus-do-mapa">1. Os graus do mapa</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-2-a-soma-quinze">2. A soma quinze</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-3-todos-contra-todos">3. Todos contra todos</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-4-os-jogos-que-faltam">4. Os jogos que faltam</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-uma-ronda-por-dupla">3. Uma ronda por dupla</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-as-duplas-que-nao-se-conhecem">4. As duplas que não se conhecem</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-5-todas-as-ruas-uma-vez-cada">5. Todas as ruas, uma vez cada</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-fechar-ruas-e-visitar">Fechar ruas e visitar</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-6-a-rua-do-posto">6. A rua do Posto</a></li>
@@ -230,17 +230,17 @@ for (const a of pontos) console.log(pontos.map((b) =&gt; (mapa.get(a).includes(b
 <p><strong>Resolução.</strong> Cada ligação tem duas pontas e entra duas vezes na soma. Por isso, a soma é sempre par.</p>
 <p><strong>Resposta:</strong> ele <strong>errou a conta</strong>, porque 15 é ímpar.</p>
 </div></details>
-<h4 id="exercicios-3-todos-contra-todos">3. Todos contra todos</h4>
-<p><strong>Enunciado.</strong> Seis times jogam todos contra todos, uma vez só. Quantos jogos são?</p>
+<h4 id="exercicios-3-uma-ronda-por-dupla">3. Uma ronda por dupla</h4>
+<p><strong>Enunciado.</strong> Sete voluntários combinaram que cada dupla possível faz uma ronda juntos, uma vez só. Quantas rondas são?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
-<p><strong>Resolução.</strong> Cada um dos 6 times joga com os outros 5. Isso conta cada jogo duas vezes: 6 × 5 ÷ 2.</p>
-<p><strong>Resposta:</strong> são <strong>15 jogos</strong>. Um grafo assim, com todas as ligações, se chama completo.</p>
+<p><strong>Resolução.</strong> Cada um dos 7 faz ronda com os outros 6. Isso conta cada dupla duas vezes: 7 × 6 ÷ 2.</p>
+<p><strong>Resposta:</strong> são <strong>21 rondas</strong>. Um grafo assim, com todas as ligações, se chama completo.</p>
 </div></details>
-<h4 id="exercicios-4-os-jogos-que-faltam">4. Os jogos que faltam</h4>
-<p><strong>Enunciado.</strong> Dos 15 jogos entre os seis times, 9 já aconteceram. Que grafo mostra os que faltam?</p>
+<h4 id="exercicios-4-as-duplas-que-nao-se-conhecem">4. As duplas que não se conhecem</h4>
+<p><strong>Enunciado.</strong> Entre os sete voluntários há 21 duplas possíveis, e 8 já se conheciam. O mapa liga quem se conhece. Que grafo liga quem ainda não se conhece?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
-<p><strong>Resolução.</strong> Ligue os pares de times que ainda não jogaram. São as ligações que não existem no grafo dos jogos feitos: 15 − 9.</p>
-<p><strong>Resposta:</strong> o grafo <strong>complementar</strong>, com 6 ligações.</p>
+<p><strong>Resolução.</strong> Ligue só os pares sem ligação no primeiro mapa: 21 − 8.</p>
+<p><strong>Resposta:</strong> o grafo <strong>complementar</strong>, com 13 ligações.</p>
 </div></details>
 <h4 id="exercicios-5-todas-as-ruas-uma-vez-cada">5. Todas as ruas, uma vez cada</h4>
 <p><strong>Enunciado.</strong> Saindo de um lugar, dá para passar por todas as ruas do pedaço do Depósito, uma vez cada, e voltar ao começo?</p>

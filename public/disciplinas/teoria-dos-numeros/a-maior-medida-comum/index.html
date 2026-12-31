@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A maior medida comum | Teoria dos Números | learnTECH</title>
+    <meta name="description" content="O maior ladrilho que cabe sem cortar, com uma receita de mais de dois mil anos. E o mdc escrito como combinação." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/a-maior-medida-comum" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A maior medida comum | Teoria dos Números | learnTECH" />
+    <meta property="og:description" content="O maior ladrilho que cabe sem cortar, com uma receita de mais de dois mil anos. E o mdc escrito como combinação." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/teoria-dos-numeros/a-maior-medida-comum" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/teoria-dos-numeros">Teoria dos Números</a></li>
+            <li><span aria-current="page">A maior medida comum</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Teoria dos Números: capítulo 4 de 10</p>
+        <h1>A maior medida comum</h1>
+        <p class="faixa__resumo">O maior ladrilho que cabe sem cortar, com uma receita de mais de dois mil anos. E o mdc escrito como combinação.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-maior-medida-comum">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-troque-o-par-por-um-menor">A ideia central: troque o par por um menor</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-ladrilho">Exemplo completo: o ladrilho</a></li>
+                  <li class="guia-sumario__n3"><a href="#bezout-o-mdc-e-uma-combinacao">Bézout: o mdc é uma combinação</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-mmc">O mmc</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-euclides-com-volta">Passo a passo: Euclides com volta</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-um-par-tres-respostas">Um par, três respostas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-oitenta-e-quatro-e-sessenta">1. Oitenta e quatro e sessenta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-a-combinacao">2. A combinação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-primeiro-encontro">3. O primeiro encontro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-sem-fazer-conta">Sem fazer conta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-vizinhos">4. Vizinhos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-com-o-zero">5. Com o zero</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-depois-de-dividir">6. Depois de dividir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ir-alem">Ir além</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-outra-combinacao">7. Outra combinação</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-par-teimoso">8. O par teimoso</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-receita-que-faz-ritmo">1. A receita que faz ritmo</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-as-duas-engrenagens">2. As duas engrenagens</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-tela-que-cortava-o-video">3. A tela que cortava o vídeo</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Um salão de 252 por 198 centímetros vai receber ladrilhos quadrados, inteiros, do maior tamanho possível. Que tamanho? Dá para listar os divisores dos dois. Ou usar uma receita de mais de dois mil anos, que com números de cem algarismos ainda leva um piscar de olhos.</p>
+<p><strong>Antes de começar:</strong> divisão com resto, do <a href="/disciplinas/teoria-dos-numeros/o-que-sobra">capítulo 2</a>.</p>
+<h3 id="a-ideia-central-troque-o-par-por-um-menor">A ideia central: troque o par por um menor</h3>
+<p>O <strong>mdc</strong> de dois inteiros, não os dois zero, é o maior inteiro que divide ambos. A receita de <strong>Euclides</strong> se apoia em uma frase:</p>
+<blockquote><p>se a = b·q + r, então mdc(a, b) = mdc(b, r)</p></blockquote>
+<p>Por quê? Quem divide b e r divide b·q + r, que é a. Quem divide a e b divide a − b·q, que é r. Os divisores comuns dos dois pares são <strong>os mesmos</strong>.</p>
+<h3 id="exemplo-completo-o-ladrilho">Exemplo completo: o ladrilho</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o ladrilho: Divisão, Resto" tabindex="0"><table>
+<thead><tr><th scope="col">Divisão</th><th scope="col">Resto</th></tr></thead>
+<tbody>
+<tr><td>252 = 198 × 1 + 54</td><td>54</td></tr>
+<tr><td>198 = 54 × 3 + 36</td><td>36</td></tr>
+<tr><td>54 = 36 × 1 + 18</td><td>18</td></tr>
+<tr><td>36 = 18 × 2 + 0</td><td><strong>0</strong></td></tr>
+</tbody></table></div>
+<p>O último resto que não é zero: o mdc de 252 e 198 é 18. O ladrilho tem <strong>18 cm</strong>, e são 14 × 11 = 154 peças.</p>
+<p>A cada duas divisões, o resto cai a menos da metade. Por isso é tão rápido.</p>
+<p>A <a href="/laboratorio/a-maior-medida-comum">demonstração</a> faz as divisões do ladrilho, sobe a conta de volta e mostra o par que mais demora.</p>
+<h3 id="bezout-o-mdc-e-uma-combinacao">Bézout: o mdc é uma combinação</h3>
+<p>Existem inteiros x e y com a·x + b·y = mdc(a, b). Ache-os subindo a tabela:</p>
+<ul>
+<li>18 = 54 − 36;</li>
+<li>36 = 198 − 3 × 54, então 18 = 4 × 54 − 198;</li>
+<li>54 = 252 − 198, então 18 = 4 × 252 − 5 × 198.</li>
+</ul>
+<blockquote><p><code>252 * 4 - 198 * 5</code> = <code>18</code></p></blockquote>
+<p><strong>Por que sempre existem?</strong> Olhe todos os números <strong>positivos</strong> da forma a·x + b·y. Há algum: a ou b, com o sinal certo. Pela boa ordenação, há um menor, d.</p>
+<ul>
+<li><strong>d divide a.</strong> Divida: a = d·q + r. Então r = a − d·q também é da forma a·x + b·y. Se r fosse positivo, seria menor que d. Logo, r = 0. O mesmo vale para b.</li>
+<li><strong>É o maior.</strong> Quem divide a e b divide a·x + b·y, que é d. Portanto não passa de d.</li>
+</ul>
+<p>Então d é o mdc, e já veio escrito como combinação.</p>
+<p>Isto parece um detalhe, e é a peça central do curso. Sai dele, por exemplo: <strong>se a | b·c, e a e b são primos entre si</strong> (mdc 1), <strong>então a | c</strong>. De a·x + b·y = 1, multiplique por c: a·c·x + b·c·y = c. O a divide os dois pedaços.</p>
+<h3 id="o-mmc">O mmc</h3>
+<p>O <strong>mínimo múltiplo comum</strong> é o menor inteiro positivo que os dois dividem. Para positivos:</p>
+<blockquote><p>mdc × mmc = a × b</p></blockquote>
+<blockquote><p><code>252 * 198</code> = <code>18 * 2772</code></p></blockquote>
+<p>Não se acha o mmc listando: ache o mdc e divida.</p>
+<h3 id="passo-a-passo-euclides-com-volta">Passo a passo: Euclides com volta</h3>
+<ol>
+<li>Divida o maior pelo menor.</li>
+<li>Troque: o divisor vira o número, e o resto, o divisor.</li>
+<li>Resto 0? O anterior é o mdc.</li>
+<li>Quer x e y? Isole cada resto e suba, substituindo.</li>
+<li><strong>Não faça as multiplicações</strong> no caminho: junte os iguais.</li>
+<li>Confira a combinação.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Meça um cômodo em centímetros. Qual é o maior ladrilho quadrado que cabe sem cortar?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas contas em destaque, <code>*</code> é vezes e <code>^</code> é elevado a. O mdc é o maior número que divide os dois.</p>
+<h3 id="exercicios-um-par-tres-respostas">Um par, três respostas</h3>
+<h4 id="exercicios-1-oitenta-e-quatro-e-sessenta">1. Oitenta e quatro e sessenta</h4>
+<p><strong>Enunciado.</strong> Ache o mdc de 84 e 60 pela receita de Euclides.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 84 = 60 + 24; 60 = 2 × 24 + 12; 24 = 2 × 12. O mdc de 84 e 60 é 12.</p>
+</div></details>
+<h4 id="exercicios-2-a-combinacao">2. A combinação</h4>
+<p><strong>Enunciado.</strong> Escreva o mdc de 84 e 60 como combinação dos dois.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 12 = 60 − 2 × (84 − 60): <code>60 * 3 - 84 * 2</code> = <code>12</code>.</p>
+</div></details>
+<h4 id="exercicios-3-o-primeiro-encontro">3. O primeiro encontro</h4>
+<p><strong>Enunciado.</strong> Qual é o mmc de 84 e 60, usando o mdc?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Multiplique os dois e divida pelo mdc: 84 × 60 ÷ 12 = <strong>420</strong>.</p>
+</div></details>
+<h3 id="exercicios-sem-fazer-conta">Sem fazer conta</h3>
+<h4 id="exercicios-4-vizinhos">4. Vizinhos</h4>
+<p><strong>Enunciado.</strong> Dois números naturais seguidos têm sempre o mesmo mdc. Qual é?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> É <strong>1</strong>: quem divide os dois divide também a diferença, que é 1.</p>
+</div></details>
+<h4 id="exercicios-5-com-o-zero">5. Com o zero</h4>
+<p><strong>Enunciado.</strong> Quanto é o mdc de 0 e 7, e por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> É <strong>7</strong>, porque todo número divide 0, e o maior que divide 7 é ele mesmo.</p>
+</div></details>
+<h4 id="exercicios-6-depois-de-dividir">6. Depois de dividir</h4>
+<p><strong>Enunciado.</strong> Se o mdc de a e b é d, qual é o mdc de a/d e b/d?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> <strong>1.</strong> De a·x + b·y = d, divida tudo por d.</p>
+</div></details>
+<h3 id="exercicios-ir-alem">Ir além</h3>
+<h4 id="exercicios-7-outra-combinacao">7. Outra combinação</h4>
+<p><strong>Enunciado.</strong> No exemplo do salão, os números x e y de Bézout são únicos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não. Some 11 a x e tire 14 de y: <code>252 * 15 - 198 * 19</code> = <code>18</code>.</p>
+</div></details>
+<h4 id="exercicios-8-o-par-teimoso">8. O par teimoso</h4>
+<p><strong>Enunciado.</strong> Que par de números pequenos dá mais trabalho a Euclides?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Vizinhos de <strong>Fibonacci</strong>: todo quociente é 1, até perto do fim. 89 e 55 levam 9 divisões.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-a-receita-que-faz-ritmo">1. A receita que faz ritmo</h3>
+<p>Distribua 5 batidas em 13 tempos, o mais espalhadas que der. Em 2004, Godfried Toussaint notou que a receita de <strong>Euclides</strong>, a deste capítulo, faz isso, e publicou a descoberta em 2005.</p>
+<p>Com 5 em 13, o ritmo sai assim, com <code>x</code> na batida: <code>x . . x . x . . x . x . .</code>. As divisões que acham o maior ladrilho também separam as batidas sem amontoar.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Euclidean_rhythm" target="_blank" rel="noopener noreferrer">Ritmo euclidiano, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A comparação com o ladrilho é nossa.</p>
+<h3 id="usos-praticos-2-as-duas-engrenagens">2. As duas engrenagens</h3>
+<p><strong>Exemplo nosso.</strong> Uma engrenagem de 12 dentes gira outra, de 18. Alguém riscou os dois dentes que se tocavam. Quando se encontram de novo? Depois de 36 dentes: três voltas da pequena e duas da grande. Uma sujeira num dente bate sempre nos mesmos lugares.</p>
+<h3 id="usos-praticos-3-a-tela-que-cortava-o-video">3. A tela que cortava o vídeo</h3>
+<p><strong>Exemplo nosso.</strong> Um vídeo de 1280 × 720 aparecia com faixas pretas numa moldura de 800 × 600. O mdc mostrou o motivo: 16 por 9 contra 4 por 3. Mudaram a moldura para 800 × 450, que tem a mesma proporção.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Introdução à Teoria dos Números do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/teoria-dos-numeros/o-mesmo-numero-outras-roupas"><span>Anterior:</span> O mesmo número, outras roupas</a>
+          <a class="passar__depois" href="/disciplinas/teoria-dos-numeros/os-tijolos"><span>Próximo:</span> Os tijolos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

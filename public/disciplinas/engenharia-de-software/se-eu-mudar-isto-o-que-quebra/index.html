@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Se eu mudar isto, o que quebra? | Engenharia de Software | learnTECH</title>
+    <meta name="description" content="Ligue o pedido, o código e o teste, e a resposta deixa de morar na cabeça de alguém. Depois, confira se o que está no ar é o combinado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software/se-eu-mudar-isto-o-que-quebra" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Se eu mudar isto, o que quebra? | Engenharia de Software | learnTECH" />
+    <meta property="og:description" content="Ligue o pedido, o código e o teste, e a resposta deixa de morar na cabeça de alguém. Depois, confira se o que está no ar é o combinado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/engenharia-de-software/se-eu-mudar-isto-o-que-quebra" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/engenharia-de-software">Engenharia de Software</a></li>
+            <li><span aria-current="page">Se eu mudar isto, o que quebra?</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Engenharia de Software: capítulo 3 de 8</p>
+        <h1>Se eu mudar isto, o que quebra?</h1>
+        <p class="faixa__resumo">Ligue o pedido, o código e o teste, e a resposta deixa de morar na cabeça de alguém. Depois, confira se o que está no ar é o combinado.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/se-eu-mudar-isto-o-que-quebra">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-ligar-o-motivo-o-codigo-e-a-prova">A ideia central: ligar o motivo, o código e a prova</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-cinco-pedidos">Exemplo completo: cinco pedidos</a></li>
+                  <li class="guia-sumario__n3"><a href="#um-cuidado-a-tabela-nao-prova">Um cuidado: a tabela não prova</a></li>
+                  <li class="guia-sumario__n3"><a href="#barato-o-bastante-para-durar">Barato o bastante para durar</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-que-esta-no-ar-e-o-que-combinamos">O que está no ar é o que combinamos?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-pedido-de-mudanca">Passo a passo: pedido de mudança</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-seguir-as-ligacoes">Seguir as ligações</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-aviso-vai-mudar">1. O aviso vai mudar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-tudo-testado-tudo-quebrado">2. Tudo testado, tudo quebrado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-nao-tem-par">O que não tem par</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-teste-sem-dono">3. O teste sem dono</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-deve-ser-rapido">4. Deve ser rápido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-pedido-cancelado">5. O pedido cancelado</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-medida-e-bom-senso">Medida e bom senso</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-linha-por-linha">6. Linha por linha?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-so-para-os-novos">7. Só para os novos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-quatorze-ligacoes">8. Quatorze ligações</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-lista-de-ingredientes-de-um-programa">1. A lista de ingredientes de um programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-numero-no-nome-do-teste">2. O número no nome do teste</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-conserto-que-voltou-a-quebrar">3. O conserto que voltou a quebrar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>&quot;É só trocar o limite de dias.&quot; Trocaram. O aviso por e-mail continuou com o limite antigo, o relatório também, e ninguém lembrava que existiam. A informação de que uma coisa depende da outra estava na cabeça de quem saiu da empresa.</p>
+<p><strong>Antes de começar:</strong> requisitos que dá para conferir, em <a href="/disciplinas/engenharia-de-software-ads/o-que-o-sistema-precisa-fazer">O que o sistema precisa fazer</a>.</p>
+<h3 id="a-ideia-central-ligar-o-motivo-o-codigo-e-a-prova">A ideia central: ligar o motivo, o código e a prova</h3>
+<p><strong>Rastrear</strong> é guardar as ligações: este pedido → este código → este teste. Com elas, respondem-se quatro perguntas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: ligar o motivo, o código e a prova: Pergunta, Direção" tabindex="0"><table>
+<thead><tr><th scope="col">Pergunta</th><th scope="col">Direção</th></tr></thead>
+<tbody>
+<tr><td>se eu mudar o pedido, o que preciso rever?</td><td>para a frente</td></tr>
+<tr><td>por que este código existe?</td><td>para trás</td></tr>
+<tr><td>que pedido ainda não foi feito?</td><td>falta de código</td></tr>
+<tr><td>que pedido ninguém testa?</td><td>falta de teste</td></tr>
+</tbody></table></div>
+<h3 id="exemplo-completo-cinco-pedidos">Exemplo completo: cinco pedidos</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: cinco pedidos: Pedido, Código, Teste" tabindex="0"><table>
+<thead><tr><th scope="col">Pedido</th><th scope="col">Código</th><th scope="col">Teste</th></tr></thead>
+<tbody>
+<tr><td>R1 emprestar por até 7 dias</td><td><code>emprestimo.js</code>, <code>aviso.js</code></td><td><code>emprestimo.test</code></td></tr>
+<tr><td>R2 cobrar o atraso</td><td><code>multa.js</code></td><td><code>multa.test</code></td></tr>
+<tr><td>R3 avisar um dia antes</td><td><code>aviso.js</code></td><td>nenhum</td></tr>
+<tr><td>R4 funcionar sem internet</td><td>nenhum</td><td>nenhum</td></tr>
+<tr><td>R5 listar os atrasos</td><td><code>relatorio.js</code></td><td><code>relatorio.test</code></td></tr>
+</tbody></table></div>
+<p>E há um <code>exportar.js</code>, que não aparece em linha nenhuma. As ligações estão completas? Um programa nosso responde:</p>
+<ul>
+<li><strong>sem código:</strong> R4;</li>
+<li><strong>sem teste:</strong> R3 e R4;</li>
+<li><strong>código sem motivo:</strong> <code>exportar.js</code>.</li>
+</ul>
+<p>Cada resposta pede uma ação diferente. R4 foi esquecido ou adiado? O <code>exportar.js</code> é lixo, ou um pedido que ninguém escreveu? Pergunte antes de apagar.</p>
+<p>E se o prazo do R1 mudar? Siga <strong>para a frente</strong>: <code>emprestimo.js</code>, <strong><code>aviso.js</code></strong> e um teste. O aviso, que tinha sido esquecido, está na lista.</p>
+<p>A <a href="/laboratorio/se-eu-mudar-isto-o-que-quebra">demonstração</a> acha os furos da tabela, segue uma mudança para a frente e compara o combinado com o que está no ar.</p>
+<h3 id="um-cuidado-a-tabela-nao-prova">Um cuidado: a tabela não prova</h3>
+<p>R3 passa por <code>aviso.js</code>, e <code>aviso.js</code> também serve ao R1. Um teste do empréstimo não testa o aviso. A ligação diz &quot;olhe aqui&quot;, e não &quot;está certo&quot;.</p>
+<h3 id="barato-o-bastante-para-durar">Barato o bastante para durar</h3>
+<p>Uma planilha separada morre em um mês. Ponha a ligação onde o trabalho já acontece:</p>
+<ul>
+<li>o número do pedido no nome da branch e na mensagem do commit;</li>
+<li>o número no nome do teste: <code>R2: atraso de 3 dias cobra 6</code>;</li>
+<li>um programa que lê os nomes e avisa o que falta.</li>
+</ul>
+<h3 id="o-que-esta-no-ar-e-o-que-combinamos">O que está no ar é o que combinamos?</h3>
+<p>Um pedido aceito muda a <strong>linha de base</strong>, a versão revisada que serve de referência. Como pedir, decidir e guardar está em <a href="/disciplinas/engenharia-de-software-ads/guardar-cada-versao">Guardar cada versão</a>. Falta a última pergunta, a da <strong>auditoria de configuração</strong>: o que roda é o que foi aprovado? Auditoria não é revisão. A revisão é entre colegas e procura defeito. A auditoria é feita por quem <strong>não</strong> participou, e compara com uma regra ou uma lista.</p>
+<p>Guarde, na entrega, a lista dos arquivos com um resumo do conteúdo de cada um. Depois, compare com o servidor:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: O que está no ar é o que combinamos?: Arquivo, Combinado, No ar, O que é" tabindex="0"><table>
+<thead><tr><th scope="col">Arquivo</th><th scope="col">Combinado</th><th scope="col">No ar</th><th scope="col">O que é</th></tr></thead>
+<tbody>
+<tr><td><code>emprestimo.js</code></td><td><code>a41c</code></td><td><code>a41c</code></td><td>igual</td></tr>
+<tr><td><code>multa.js</code></td><td><code>77e0</code></td><td><code>90b2</code></td><td><strong>mudou</strong>: alguém consertou direto no servidor</td></tr>
+<tr><td><code>aviso.js</code></td><td><code>c318</code></td><td>nada</td><td><strong>falta</strong></td></tr>
+<tr><td><code><span class="guia-inteiro">teste-rapido.js</span></code></td><td>nada</td><td><code>5d06</code></td><td><strong>sobra</strong></td></tr>
+</tbody></table></div>
+<p>O conserto feito direto no servidor é o mais perigoso: some na próxima entrega, e o defeito volta.</p>
+<p>As ferramentas que apoiam tudo isso têm um nome antigo, <a href="https://en.wikipedia.org/wiki/Computer-aided_software_engineering" target="_blank" rel="noopener noreferrer">CASE<span class="sr-only"> (abre em nova aba)</span></a>. As de <strong>cima</strong> ajudam a pensar: diagramas e pedidos. As de <strong>baixo</strong> ajudam a construir: código, testes, versões. As que prometiam juntar as duas pontas se chamavam CASE <strong>integradas</strong>. O elo entre as duas é o rastro deste capítulo.</p>
+<h3 id="passo-a-passo-pedido-de-mudanca">Passo a passo: pedido de mudança</h3>
+<ol>
+<li>Ache o pedido original. Não há? Escreva-o agora.</li>
+<li>Siga as ligações para a frente: código, telas, testes, textos de ajuda.</li>
+<li>Siga também os dados: o que já está gravado vale pela regra velha ou pela nova?</li>
+<li>Diga o custo <strong>antes</strong> de começar.</li>
+<li>Mude o teste primeiro e veja-o falhar.</li>
+<li>Mude o código. Atualize as ligações no mesmo commit.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escolha um arquivo do seu projeto. Em cinco minutos, você consegue dizer por que ele existe?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Use a tabela dos cinco pedidos do capítulo.</p>
+<h3 id="exercicios-seguir-as-ligacoes">Seguir as ligações</h3>
+<h4 id="exercicios-1-o-aviso-vai-mudar">1. O aviso vai mudar</h4>
+<p><strong>Enunciado.</strong> Que pedidos são afetados se o arquivo <code>aviso.js</code> mudar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> R1 e R3. É a leitura de trás para a frente.</p>
+</div></details>
+<h4 id="exercicios-2-tudo-testado-tudo-quebrado">2. Tudo testado, tudo quebrado</h4>
+<p><strong>Enunciado.</strong> Todos os pedidos têm teste, e o sistema está cheio de defeitos. Como isso é possível?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> A ligação diz que <strong>existe</strong> um teste, e não que ele é bom. Isso é o <a href="/disciplinas/engenharia-de-software/todos-os-testes-passaram-e-dai">capítulo 4</a>.</p>
+</div></details>
+<h3 id="exercicios-o-que-nao-tem-par">O que não tem par</h3>
+<h4 id="exercicios-3-o-teste-sem-dono">3. O teste sem dono</h4>
+<p><strong>Enunciado.</strong> Um teste não está ligado a pedido nenhum. Devemos apagá-lo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Não de imediato. Pode proteger um defeito antigo. Descubra e ligue.</p>
+</div></details>
+<h4 id="exercicios-4-deve-ser-rapido">4. Deve ser rápido</h4>
+<p><strong>Enunciado.</strong> &quot;O sistema deve ser rápido.&quot; Dá para rastrear um pedido assim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não até virar algo que se confere: &quot;a busca responde em 1 segundo, em 95 de cada 100 vezes&quot;.</p>
+</div></details>
+<h4 id="exercicios-5-o-pedido-cancelado">5. O pedido cancelado</h4>
+<p><strong>Enunciado.</strong> Um pedido foi cancelado. O que fazer com o código dele?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Siga as ligações. O que só serve a ele, sai. O que é dividido com outro, fica.</p>
+</div></details>
+<h3 id="exercicios-medida-e-bom-senso">Medida e bom senso</h3>
+<h4 id="exercicios-6-linha-por-linha">6. Linha por linha?</h4>
+<p><strong>Enunciado.</strong> Vale ligar cada linha de código a um pedido?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não. O custo supera o ganho. Ligue por arquivo, por tela ou por mudança.</p>
+</div></details>
+<h4 id="exercicios-7-so-para-os-novos">7. Só para os novos</h4>
+<p><strong>Enunciado.</strong> O que muda quando a regra vale só para empréstimos novos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Cada empréstimo precisa guardar a regra sob a qual nasceu. É uma mudança nos <strong>dados</strong>, e não só no número.</p>
+</div></details>
+<h4 id="exercicios-8-quatorze-ligacoes">8. Quatorze ligações</h4>
+<p><strong>Enunciado.</strong> Um pedido tem 14 ligações, e os outros, 2. O que isso sugere?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Ele se espalhou demais, ou são vários pedidos num só. Mudá-lo vai doer.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-lista-de-ingredientes-de-um-programa">1. A lista de ingredientes de um programa</h3>
+<p>Um programa de hoje leva dentro dezenas de outros. A agência de segurança digital dos Estados Unidos, a CISA, promove um inventário deles: a <strong>SBOM</strong>, uma lista de componentes, com listas dentro de listas, como os ingredientes de um rótulo.</p>
+<p>É o rastro deste capítulo aplicado ao que veio de fora. No dia em que aparece um defeito grave numa biblioteca, a pergunta é &quot;nós usamos isto, e onde?&quot;. Quem tem a lista procura nela. Quem não tem abre sistema por sistema.</p>
+<p><strong>Fonte:</strong> <a href="https://www.cisa.gov/sbom" target="_blank" rel="noopener noreferrer">CISA, a lista de materiais do software<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O exemplo da pergunta é nosso.</p>
+<h3 id="usos-praticos-2-o-numero-no-nome-do-teste">2. O número no nome do teste</h3>
+<p><strong>Exemplo nosso.</strong> Uma equipe pôs o número do pedido no nome de cada teste. Um programa de vinte linhas lia os nomes toda noite e listava os pedidos sem teste. Na primeira noite, eram 31. Ninguém precisou de planilha, e a lista nunca ficou velha.</p>
+<h3 id="usos-praticos-3-o-conserto-que-voltou-a-quebrar">3. O conserto que voltou a quebrar</h3>
+<p><strong>Exemplo nosso.</strong> Num sábado, alguém corrigiu o cálculo do frete direto no servidor. Na terça, a entrega nova apagou o conserto, e o erro voltou. Passaram a comparar o servidor com a última entrega antes de cada publicação. A diferença agora aparece antes, e não depois.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Engenharia de Software do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/engenharia-de-software/de-que-tamanho-e-um-programa"><span>Anterior:</span> De que tamanho é um programa?</a>
+          <a class="passar__depois" href="/disciplinas/engenharia-de-software/todos-os-testes-passaram-e-dai"><span>Próximo:</span> Todos os testes passaram. E daí?</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

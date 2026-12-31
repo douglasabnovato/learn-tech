@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Da tela ao banco | Padrões de Projeto em Java | learnTECH</title>
+    <meta name="description" content="Camadas, MVC e controlador frontal, com os nomes do Java para a web." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/da-tela-ao-banco" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Da tela ao banco | Padrões de Projeto em Java | learnTECH" />
+    <meta property="og:description" content="Camadas, MVC e controlador frontal, com os nomes do Java para a web." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/padroes-de-projeto-em-java/da-tela-ao-banco" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/padroes-de-projeto-em-java">Padrões de Projeto em Java</a></li>
+            <li><span aria-current="page">Da tela ao banco</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Padrões de Projeto em Java: capítulo 11 de 11</p>
+        <h1>Da tela ao banco</h1>
+        <p class="faixa__resumo">Camadas, MVC e controlador frontal, com os nomes do Java para a web.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/da-tela-ao-banco">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-cada-camada-sabe-pouco">A ideia central: cada camada sabe pouco</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-a-pagina-de-reservas-inteira">Exemplo completo: a página de reservas, inteira</a></li>
+                  <li class="guia-sumario__n3"><a href="#os-nomes-em-java">Os nomes em Java</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-separar-um-sistema-que-nasceu-junto">Passo a passo: separar um sistema que nasceu junto</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-caminho-do-pedido">O caminho do pedido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-recusado-e-anotado">1. Recusado e anotado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-urso-de-novo">2. O urso de novo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-sem-dizer-qual">3. Sem dizer qual</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-cada-coisa-na-sua-camada">Cada coisa na sua camada</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-dois-por-crianca">4. Dois por criança</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-escondendo-as-vencidas">5. Escondendo as vencidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-trocaram-o-banco">6. Trocaram o banco</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-muita-gente-ao-mesmo-tempo">Muita gente ao mesmo tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-dois-pela-mesma-pipa">7. Dois pela mesma pipa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-nome-no-campo">8. O nome no campo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-o-carrinho-que-some">9. O carrinho que some</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-fila-antes-da-pagina">1. A fila antes da página</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-motivo-da-porta-unica">2. O motivo da porta única</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-cinco-camadas-para-um-formulario">3. Cinco camadas para um formulário</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p class="guia-aviso">Este capítulo cita um programa pelo nome, como <code>javax.sql</code>. O código inteiro deles entra aqui depois de conferido e testado.</p>
+<p>O programa da brinquedoteca foi para a internet, para as famílias reservarem de casa. O Davi fez uma página por tarefa. Todas conferiam a senha, todas abriam o banco, todas montavam o HTML. Em quinze delas, ele lembrou da senha. Na décima sexta, a que apaga reservas, não lembrou.</p>
+<p><strong>Para quem é.</strong> Quem vai montar, ou ler, um sistema web em Java e quer saber por que ele tem tantas peças. <strong>Para ir mais fundo:</strong> os quatro papéis, com PHP, em <a href="/disciplinas/linguagem-de-programacao/uma-porta-so">Uma porta só</a>; objetos em tabelas, e o JPA, em <a href="/disciplinas/orientacao-a-objetos/objetos-no-banco-de-dados">Objetos no banco de dados</a>.</p>
+<h3 id="a-ideia-central-cada-camada-sabe-pouco">A ideia central: cada camada sabe pouco</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cada camada sabe pouco: Camada, Sabe, Não sabe" tabindex="0"><table>
+<thead><tr><th scope="col">Camada</th><th scope="col">Sabe</th><th scope="col">Não sabe</th></tr></thead>
+<tbody>
+<tr><td><strong>controlador frontal</strong> (<em>front controller</em>)</td><td>qual endereço chama quem, e o que vale para <strong>todos</strong></td><td>as regras</td></tr>
+<tr><td><strong>controlador</strong></td><td>que serviço chamar, que tela mostrar</td><td>como se calcula, como se grava</td></tr>
+<tr><td><strong>serviço</strong> (o <strong>modelo</strong>)</td><td>as regras da brinquedoteca</td><td>que existe uma página</td></tr>
+<tr><td><strong>repositório</strong></td><td>como guardar e achar</td><td>por que alguém quer aquilo</td></tr>
+<tr><td><strong>tela</strong> (<em>view</em>)</td><td>como mostrar</td><td>de onde veio</td></tr>
+</tbody></table></div>
+<p><strong>MVC</strong> é o trio modelo, tela (<em>view</em>) e controlador. No fundo dele está uma ideia que Martin Fowler chama de <a href="https://martinfowler.com/eaaDev/uiArchs.html" target="_blank" rel="noopener noreferrer">apresentação separada<span class="sr-only"> (abre em nova aba)</span></a>: as regras funcionam sem saber que há uma tela. O teste é simples. Dá para usar as regras por uma linha de comando, sem mudar nada nelas?</p>
+<h3 id="exemplo-completo-a-pagina-de-reservas-inteira">Exemplo completo: a página de reservas, inteira</h3>
+<p>Primeiro, as camadas de dentro, que não sabem da web:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const repositorio = () =&gt; {
+  const linhas = [];
+  return { guardar: (r) =&gt; { linhas.push(r); }, doBrinquedo: (b) =&gt; linhas.find((r) =&gt; r.brinquedo === b), todas: () =&gt; [...linhas] };
+};
+const servicoDeReservas = (repo) =&gt; ({
+  reservar(crianca, brinquedo) {
+    if (!brinquedo) return { erro: 'diga qual brinquedo' };
+    if (repo.doBrinquedo(brinquedo)) return { erro: `${brinquedo} já está reservado` };
+    repo.guardar({ crianca, brinquedo });
+    return { ok: `${brinquedo} reservado para ${crianca}` };
+  },
+  listar: () =&gt; repo.todas(),
+});
+const servico = servicoDeReservas(repositorio());
+console.log(servico.reservar('Rui', 'pipa'), servico.reservar('Bia', 'pipa'));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ ok: 'pipa reservado para Rui' } { erro: 'pipa já está reservado' }</samp></pre>
+<p>Funcionou sem página nenhuma. Agora, a porta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const seguro = (t) =&gt; String(t).replace(/[&amp;&lt;&gt;&quot;']/g, (c) =&gt; `&amp;#${c.charCodeAt(0)};`);
+const telas = {
+  lista: (rs) =&gt; `&lt;ul&gt;${rs.map((r) =&gt; `&lt;li&gt;${seguro(r.brinquedo)}: ${seguro(r.crianca)}&lt;/li&gt;`).join('')}&lt;/ul&gt;`,
+  recado: (t) =&gt; `&lt;p&gt;${seguro(t)}&lt;/p&gt;`,
+};
+const rotas = {
+  'GET /reservas': () =&gt; ({ status: 200, corpo: telas.lista(servico.listar()) }),
+  'POST /reservas': (p) =&gt; {
+    const r = servico.reservar(p.pessoa, p.dados?.brinquedo);
+    return r.erro ? { status: 409, corpo: telas.recado(r.erro) } : { status: 201, corpo: telas.recado(r.ok) };
+  },
+};
+const registro = [];
+const anotar = (proximo) =&gt; (p) =&gt; { const r = proximo(p); registro.push(`${p.metodo} ${p.caminho} ${r.status}`); return r; };
+const exigirEntrada = (proximo) =&gt; (p) =&gt; (p.pessoa ? proximo(p) : { status: 401, corpo: telas.recado('entre primeiro') });
+const despachar = (p) =&gt; {
+  const chave = `${p.metodo} ${p.caminho}`;
+  return Object.hasOwn(rotas, chave) ? rotas[chave](p) : { status: 404, corpo: telas.recado('não achei') };
+};
+const porta = anotar(exigirEntrada(despachar));
+
+console.log(porta({ metodo: 'POST', caminho: '/reservas', dados: { brinquedo: 'urso' } }));
+console.log(porta({ metodo: 'POST', caminho: '/reservas', pessoa: 'Bia', dados: { brinquedo: 'urso' } }));
+console.log(porta({ metodo: 'GET', caminho: '/reservas', pessoa: 'Bia' }).corpo);
+console.log(porta({ metodo: 'GET', caminho: '/segredos', pessoa: 'Bia' }).status);
+console.log(registro);</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{ status: 401, corpo: '&lt;p&gt;entre primeiro&lt;/p&gt;' }
+{ status: 201, corpo: '&lt;p&gt;urso reservado para Bia&lt;/p&gt;' }
+&lt;ul&gt;&lt;li&gt;pipa: Rui&lt;/li&gt;&lt;li&gt;urso: Bia&lt;/li&gt;&lt;/ul&gt;
+404
+[
+  'POST /reservas 401',
+  'POST /reservas 201',
+  'GET /reservas 200',
+  'GET /segredos 404'
+]</samp></pre>
+<p>A conferência da entrada está em <strong>um</strong> lugar, antes de qualquer rota. A décima sexta página nasce protegida de quem não entrou. Saber se a reserva é <strong>daquela família</strong> é outra conferência, e fica no serviço. Quem quiser uma página aberta precisa dizer isso, e não o contrário.</p>
+<p>Conte os padrões. A <code>porta</code> é a entrada única. <code>anotar</code> e <code>exigirEntrada</code> são elos de uma <a href="/disciplinas/padroes-de-projeto-em-java/o-pedido-vira-objeto">cadeia</a>, e <code>despachar</code>, no fim dela, é o controlador frontal. Cada função em <code>rotas</code> é um controlador. O serviço funciona como <a href="/disciplinas/padroes-de-projeto-em-java/um-balcao-na-frente">fachada</a> para as regras; o repositório é uma <a href="/disciplinas/padroes-de-projeto-em-java/de-quem-e-esta-tarefa">invenção pura</a>.</p>
+<p>Dois cuidados. Se uma rota lançar um erro, <code>anotar</code> não registra nada: num sistema de verdade, a porta também trata o erro. E o <code>409</code> serviu aqui para as duas recusas. Num sistema de verdade, dado faltando costuma ser <code>400</code>, e o conflito, <code>409</code>.</p>
+<h3 id="os-nomes-em-java">Os nomes em Java</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Os nomes em Java: No exemplo, No mundo Java" tabindex="0"><table>
+<thead><tr><th scope="col">No exemplo</th><th scope="col">No mundo Java</th></tr></thead>
+<tbody>
+<tr><td><code>despachar</code></td><td>um <em>servlet</em> que recebe tudo; no Spring, o <code>DispatcherServlet</code></td></tr>
+<tr><td><code>anotar</code>, <code>exigirEntrada</code></td><td>filtros, que ficam em volta do <em>servlet</em>: agem na ida, na volta ou nas duas</td></tr>
+<tr><td><code>servicoDeReservas</code></td><td>um EJB de sessão, ou um componente do Spring</td></tr>
+<tr><td><code>repositorio</code></td><td>uma classe que usa o JPA</td></tr>
+<tr><td><code>telas</code></td><td>páginas JSP ou outro modelo de HTML</td></tr>
+</tbody></table></div>
+<p>Um <strong><em>servlet</strong></em> é uma classe Java que o servidor chama a cada pedido.</p>
+<blockquote><p><strong>Java não compilado aqui.</strong> A rota do exemplo ficou dentro de um <code>switch</code> para caber na página.</p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>@WebServlet(&quot;/app/*&quot;)
+public class Porta extends HttpServlet {
+    @EJB private ServicoDeReservas servico;
+
+    @Override
+    protected void service(HttpServletRequest p, HttpServletResponse r)
+            throws ServletException, IOException {
+        String caminho = p.getPathInfo() == null ? &quot;&quot; : p.getPathInfo();
+        switch (p.getMethod() + &quot; &quot; + caminho) {
+            case &quot;GET /reservas&quot; -&gt; {
+                p.setAttribute(&quot;reservas&quot;, servico.listar());
+                p.getRequestDispatcher(&quot;/WEB-INF/lista.jsp&quot;).forward(p, r);
+            }
+            default -&gt; r.sendError(HttpServletResponse.SC_NOT_FOUND);
+        }
+    }
+}</code></pre></div>
+<p>O <strong><em>EJB</strong></em> (<em>Enterprise JavaBeans</em>) é um componente que <a href="https://jakarta.ee/learn/docs/jakartaee-tutorial/current/entbeans/ejb-intro/ejb-intro.html" target="_blank" rel="noopener noreferrer">guarda a regra de negócio no servidor<span class="sr-only"> (abre em nova aba)</span></a>. O servidor cuida, em volta dele, de transação e de permissão:</p>
+<blockquote><p><strong>Java não compilado aqui.</strong></p></blockquote>
+<div class="guia-copiavel"><pre tabindex="0"><code>// cada classe pública fica no seu próprio arquivo
+@Stateless
+public class ServicoDeReservas {
+    @EJB private RepositorioDeReservas repositorio;
+
+    public List&lt;Reserva&gt; listar() { return repositorio.todas(); }
+}
+
+@Stateless
+public class RepositorioDeReservas {
+    @PersistenceContext private EntityManager banco;
+
+    public void guardar(Reserva r) { banco.persist(r); }
+
+    public List&lt;Reserva&gt; todas() {
+        return banco.createQuery(&quot;select r from Reserva r&quot;, Reserva.class).getResultList();
+    }
+}</code></pre></div>
+<p>O de sessão pode ser <strong>sem estado</strong> (<code>@Stateless</code>, sem lembrar de quem chamou: cada pedido pode cair numa cópia diferente), <strong>com estado</strong> (<code>@Stateful</code>, lembra de um cliente) ou <strong>único</strong> (<code>@Singleton</code>). O que se chamava Java EE hoje se chama <strong>Jakarta EE</strong>, e, desde a versão 9, os pacotes dele passaram de <code>javax</code> para <code>jakarta</code> (<code>javax.servlet</code> virou <code>jakarta.servlet</code>). Os do próprio Java, como <code>javax.sql</code>, não mudaram. Se um exemplo antigo não compila, comece por aí.</p>
+<p>Projetos novos em Java usam muito o Spring, que resolve o mesmo com outras peças. A divisão em camadas é a mesma, e é ela que vale aprender.</p>
+<h3 id="passo-a-passo-separar-um-sistema-que-nasceu-junto">Passo a passo: separar um sistema que nasceu junto</h3>
+<ol>
+<li>Escolha <strong>uma</strong> tarefa, a mais usada.</li>
+<li>Leve a regra para uma função que não conhece a página. Teste-a.</li>
+<li>Leve o que fala com o banco para outra função.</li>
+<li>O que sobrou é o controlador: ele lê o pedido, chama e escolhe a tela.</li>
+<li>Junte numa porta o que vale para todas: entrada, registro, erro.</li>
+<li>Mude uma página por vez.</li>
+<li>Teste a porta: um pedido <strong>sem</strong> entrada é recusado em todas as rotas, menos nas que você abriu de propósito, como a de entrar?</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Pegue uma página sua e marque com três cores: o que é tela, o que é regra e o que é banco.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>No capítulo, o pedido passa por <code>anotar</code>, <code>exigirEntrada</code>, <code>despachar</code>, serviço e repositório. A pipa está reservada para o Rui, e o urso, para a Bia.</p>
+<h3 id="exercicios-o-caminho-do-pedido">O caminho do pedido</h3>
+<h4 id="exercicios-1-recusado-e-anotado">1. Recusado e anotado</h4>
+<p><strong>Enunciado.</strong> Um pedido sem entrada foi recusado com 401 e, mesmo assim, apareceu no registro. Por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O elo <code>anotar</code> está por fora de <code>exigirEntrada</code>. Todo pedido passa por ele na ida e na volta.</p>
+<p><strong>Resposta:</strong> <strong>porque o registro fica por fora, e anota na volta</strong>. Trocando a ordem, os 401 sumiriam do registro.</p>
+</div></details>
+<h4 id="exercicios-2-o-urso-de-novo">2. O urso de novo</h4>
+<p><strong>Enunciado.</strong> A família pediu <code>POST /reservas</code> com o urso, que já está reservado. O que volta para ela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O endereço existe, e a pessoa entrou. O serviço acha a reserva e recusa.</p>
+<p><strong>Resposta:</strong> <strong><code>409</code>, com o texto “urso já está reservado”</strong>. O repositório não muda.</p>
+</div></details>
+<h4 id="exercicios-3-sem-dizer-qual">3. Sem dizer qual</h4>
+<p><strong>Enunciado.</strong> E se o pedido de reserva não disser qual é o brinquedo? O que volta no exemplo, e o que seria melhor?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O exemplo usa 409 para as duas recusas. Mas aqui não há conflito: falta um dado no pedido.</p>
+<p><strong>Resposta:</strong> <strong>volta <code>409</code>; o melhor seria <code>400</code></strong>. O texto diz “diga qual brinquedo”.</p>
+</div></details>
+<h3 id="exercicios-cada-coisa-na-sua-camada">Cada coisa na sua camada</h3>
+<h4 id="exercicios-4-dois-por-crianca">4. Dois por criança</h4>
+<p><strong>Enunciado.</strong> A regra “no máximo dois brinquedos por criança” deve ir em que camada do sistema?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O aplicativo de celular pode usar outro controlador. A regra tem de valer para os dois.</p>
+<p><strong>Resposta:</strong> <strong>no serviço, onde ficam todas as regras</strong>. No controlador, o celular ficaria sem ela.</p>
+</div></details>
+<h4 id="exercicios-5-escondendo-as-vencidas">5. Escondendo as vencidas</h4>
+<p><strong>Enunciado.</strong> A tela faz <code>servico.listar().filter(...)</code> para esconder as reservas vencidas. O que está fora do lugar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Alguém decidiu ali o que é “vencida”. Isso é uma regra, e não um jeito de mostrar.</p>
+<p><strong>Resposta:</strong> <strong>a regra do que é uma reserva vencida</strong>. O serviço deve entregar a lista já certa.</p>
+</div></details>
+<h4 id="exercicios-6-trocaram-o-banco">6. Trocaram o banco</h4>
+<p><strong>Enunciado.</strong> A brinquedoteca trocou de banco de dados. Que camadas mudam, se a separação funcionou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Só uma camada sabe como guardar e achar. As outras pedem a ela.</p>
+<p><strong>Resposta:</strong> <strong>só o repositório precisa mudar de verdade</strong>. Se o serviço mudar também, havia banco dentro da regra.</p>
+</div></details>
+<h3 id="exercicios-muita-gente-ao-mesmo-tempo">Muita gente ao mesmo tempo</h3>
+<h4 id="exercicios-7-dois-pela-mesma-pipa">7. Dois pela mesma pipa</h4>
+<p><strong>Enunciado.</strong> Dois pedidos para o mesmo brinquedo livre chegam juntos, em dois servidores. O <code>if</code> do serviço basta para evitar as duas reservas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Os dois podem olhar antes de um deles gravar. Os dois veem o brinquedo livre.</p>
+<p><strong>Resposta:</strong> <strong>não: falta uma regra no próprio banco</strong>. Uma reserva única por brinquedo, garantida por ele.</p>
+</div></details>
+<h4 id="exercicios-8-o-nome-no-campo">8. O nome no campo</h4>
+<p><strong>Enunciado.</strong> Um colega guardou o nome da criança num campo do <em>servlet</em>. O que pode acontecer com duas famílias ao mesmo tempo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O servidor costuma usar um <em>servlet</em> só para todos os pedidos. O segundo pedido troca o nome do primeiro.</p>
+<p><strong>Resposta:</strong> <strong>uma família pode ver a reserva da outra</strong>. O que é do pedido fica em variável dentro do método.</p>
+</div></details>
+<h4 id="exercicios-9-o-carrinho-que-some">9. O carrinho que some</h4>
+<p><strong>Enunciado.</strong> O EJB <code>@Stateless</code> pode guardar o carrinho de uma família entre dois pedidos?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Sem estado quer dizer que ele não promete lembrar de quem chamou. O próximo pedido pode cair em outra cópia.</p>
+<p><strong>Resposta:</strong> <strong>não conte com isso: use outro lugar</strong>. Servem a sessão, um <code>@Stateful</code> ou o banco.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-a-fila-antes-da-pagina">1. A fila antes da página</h3>
+<p>Em Java na web, um filtro pode olhar o pedido, mudá-lo ou barrar a passagem. Vários filtros formam uma cadeia, numa ordem definida. O tutorial cita entrada de pessoas, registro e compressão entre os usos.</p>
+<p><strong>O que fazer:</strong> ponha num filtro o que vale para todas as páginas. Depois teste a ordem: um pedido sem entrada precisa ser recusado e também anotado.</p>
+<p><strong>Fonte:</strong> <a href="https://jakarta.ee/learn/docs/jakartaee-tutorial/current/web/servlets/servlets.html" target="_blank" rel="noopener noreferrer">Jakarta EE, servlets e filtros (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-o-motivo-da-porta-unica">2. O motivo da porta única</h3>
+<p>Martin Fowler explica por que juntar a entrada num lugar: segurança, idioma e outros cuidados são parecidos em todo pedido. Espalhados por vários objetos, acabam repetidos.</p>
+<p><strong>O que fazer:</strong> conte em quantas páginas a sua conferência de entrada está copiada. Se são três ou mais, leve-a para um lugar por onde todas passam.</p>
+<p><strong>Fonte:</strong> <a href="https://martinfowler.com/eaaCatalog/frontController.html" target="_blank" rel="noopener noreferrer">Martin Fowler, Front Controller (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-cinco-camadas-para-um-formulario">3. Cinco camadas para um formulário</h3>
+<p><strong>Exemplo nosso, inventado:</strong> uma página com um único formulário ganhou controlador, serviço, repositório e mais duas pastas. Mudar um campo mexia em seis arquivos.</p>
+<p><strong>O que fazer:</strong> comece com duas partes: a que fala com a web e a que sabe a regra. Separe o resto quando ele crescer.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Padrões de Projetos de Software com Java do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2025. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/padroes-de-projeto-em-java/de-quem-e-esta-tarefa"><span>Anterior:</span> De quem é esta tarefa</a>
+          <a class="passar__depois" href="/disciplinas/padroes-de-projeto-em-java"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

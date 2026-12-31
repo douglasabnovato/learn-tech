@@ -1,0 +1,306 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cinco perguntas antes de mexer | Modelagem de Sistemas em UML | learnTECH</title>
+    <meta name="description" content="SOLID: o que cada mudança obriga a abrir, e quando deixar como está." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/cinco-perguntas-antes-de-mexer" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Cinco perguntas antes de mexer | Modelagem de Sistemas em UML | learnTECH" />
+    <meta property="og:description" content="SOLID: o que cada mudança obriga a abrir, e quando deixar como está." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/modelagem-de-sistemas-em-uml/cinco-perguntas-antes-de-mexer" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/modelagem-de-sistemas-em-uml">Modelagem de Sistemas em UML</a></li>
+            <li><span aria-current="page">Cinco perguntas antes de mexer</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Modelagem de Sistemas em UML: capítulo 6 de 6</p>
+        <h1>Cinco perguntas antes de mexer</h1>
+        <p class="faixa__resumo">SOLID: o que cada mudança obriga a abrir, e quando deixar como está.</p>
+        <p class="faixa__meta"><span>9 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/cinco-perguntas-antes-de-mexer">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-o-que-uma-mudanca-obriga-a-abrir">A ideia central: o que uma mudança obriga a abrir</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-aviso-antes-e-depois">Exemplo completo: o aviso, antes e depois</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-a-resposta-e-deixe-como-esta">Quando a resposta é &quot;deixe como está&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-antes-de-dividir-uma-classe">Passo a passo: antes de dividir uma classe</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-achar-a-letra">Achar a letra</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-conte-os-motivos">1. Conte os motivos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-cinco-vezes-o-mesmo">2. Cinco vezes o mesmo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-interface-gorda">3. A interface gorda</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-filha-e-a-mae">A filha e a mãe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-promessa">4. A promessa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-um-dia-a-mais">5. Um dia a mais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-pote-de-mostra">6. O pote de mostra</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quando-mexer">Quando mexer</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quem-da-o-new">7. Quem dá o new?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-dia-em-que-o-servidor-parou">8. O dia em que o servidor parou</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-catorze-arquivos">9. Catorze arquivos</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-mais-um-destino-o-mesmo-programa">1. Mais um destino, o mesmo programa</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-lista-que-nao-aceita-itens">2. A lista que não aceita itens</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-interface-que-ninguem-trocou">3. A interface que ninguém trocou</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A regra R6 ficou sem dono: avisar o sócio 15 dias antes do prazo. Alguém escreve uma classe que faz tudo, e ela funciona. Um mês depois, a turma quer o aviso também no mural da horta. Para acrescentar um mural, mexe-se na conta dos dias.</p>
+<p><strong>Antes de começar:</strong> o programa da casa, no <a href="/disciplinas/modelagem-de-sistemas-em-uml/do-modelo-ao-projeto">capítulo 5</a>, e o combinado <code>avisar</code>, no <a href="/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir">capítulo 2</a>. Quem deve fazer cada conta é a pergunta do GRASP, em <a href="/disciplinas/padroes-de-projeto-em-java/de-quem-e-esta-tarefa">De quem é esta tarefa</a>.</p>
+<h3 id="a-ideia-central-o-que-uma-mudanca-obriga-a-abrir">A ideia central: o que uma mudança obriga a abrir</h3>
+<p><strong>SOLID</strong> é uma sigla para <a href="https://en.wikipedia.org/wiki/SOLID" target="_blank" rel="noopener noreferrer">cinco princípios<span class="sr-only"> (abre em nova aba)</span></a> de desenho de classes. Robert C. Martin os reuniu em 2000, e Michael Feathers deu o nome por volta de 2004. Cada letra vira uma pergunta:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o que uma mudança obriga a abrir: Letra, Princípio, A pergunta" tabindex="0"><table>
+<thead><tr><th scope="col">Letra</th><th scope="col">Princípio</th><th scope="col">A pergunta</th></tr></thead>
+<tbody>
+<tr><td><strong>S</strong></td><td>responsabilidade única</td><td>por quantos motivos esta classe mudaria?</td></tr>
+<tr><td><strong>O</strong></td><td>aberto e fechado</td><td>dá para acrescentar sem abrir o que já funciona?</td></tr>
+<tr><td><strong>L</strong></td><td>substituição de Liskov</td><td>a filha serve em todo lugar onde a mãe serve?</td></tr>
+<tr><td><strong>I</strong></td><td>interface separada</td><td>recebo só o que uso?</td></tr>
+<tr><td><strong>D</strong></td><td>inversão de dependência</td><td>dependo do combinado, ou da peça?</td></tr>
+</tbody></table></div>
+<p>As cinco medem a mesma coisa: quando algo muda, <strong>quanto se precisa abrir</strong>.</p>
+<h3 id="exemplo-completo-o-aviso-antes-e-depois">Exemplo completo: o aviso, antes e depois</h3>
+<p>O primeiro desenho era uma classe só. Aqui o sócio já é um objeto, com nome e telefone:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>rodar(casa, hoje) {
+  for (const e of casa.emprestimos) {
+    if (!e.aberto || e.dia + PRAZO - hoje !== ANTES) continue;
+    const texto = `${e.socio.nome}, seu prazo termina no dia ${e.dia + PRAZO}.`;
+    if (e.socio.telefone) this.enviados.push(texto);
+    else this.fila.push(texto);
+  }
+}</code></pre></div>
+<h4 id="s-quantos-motivos">S · quantos motivos?</h4>
+<p>Três. A turma muda os 15 dias. Alguém melhora a frase. Chega um jeito novo de entregar. São três pessoas diferentes pedindo, e todas abrem o mesmo arquivo. Divida pelos <strong>motivos</strong>: <code>perto</code> escolhe, <code>escrever</code> faz a frase, e o aviso entrega.</p>
+<p>&quot;Uma responsabilidade&quot; não é &quot;uma função&quot;. <code>Lote</code> tem três operações e um motivo só: a regra do que pode sair.</p>
+<h4 id="o-acrescentar-sem-abrir">O · acrescentar sem abrir</h4>
+<p>O <code>if</code> do telefone é uma lista de jeitos escrita no meio da conta. O mural seria mais um <code>else if</code>. Depois da divisão, o mural é um objeto novo, com <code>avisar</code>, e só muda uma linha antiga: a da partida, que escolhe a peça.</p>
+<p>Não dá para fechar tudo. Escolha onde a mudança <strong>já apareceu</strong>. Se nunca houve um segundo jeito de entregar, o <code>if</code> é mais simples.</p>
+<h4 id="l-a-filha-serve">L · a filha serve?</h4>
+<p>A horta quer um pote de mostra, que nunca sai. Alguém escreve <code>LoteDeMostra extends Lote</code> e faz <code>retirar</code> dar erro. Parece seguro. Agora Ivo pede um pacote de feijão e um do pote:</p>
+<ol>
+<li>a Casa pergunta aos dois, e <code>podeSair</code>, herdado da mãe, diz <strong>sim</strong>;</li>
+<li>o feijão baixa um pacote;</li>
+<li>o pote quebra.</li>
+</ol>
+<p>O feijão perdeu um pacote, e não há empréstimo. O &quot;nada foi baixado&quot; valia para todo lote, e a filha o desmentiu. O conserto é não mexer em <code>retirar</code>, e responder a verdade em <code>podeSair</code>: <strong>não</strong>. A mãe já podia dizer não, e a Casa sabe o que fazer.</p>
+<p>A regra, em português: a filha pode exigir <strong>menos</strong> e prometer <strong>mais</strong>. Nunca o contrário. O princípio leva o nome de Barbara Liskov, que <a href="https://en.wikipedia.org/wiki/Liskov_substitution_principle" target="_blank" rel="noopener noreferrer">o apresentou em 1987<span class="sr-only"> (abre em nova aba)</span></a>. O teste do <a href="/disciplinas/modelagem-de-sistemas-em-uml/trocar-sem-abrir">capítulo 2</a>, que faz os mesmos pedidos a cada peça, é o jeito prático de conferir.</p>
+<h4 id="i-so-o-que-uso">I · só o que uso</h4>
+<p>A classe antiga recebia a <strong>Casa</strong> inteira. Com ela, o aviso poderia emprestar sementes. A nova recebe a lista de empréstimos, e mais nada. Para testar, basta uma lista.</p>
+<h4 id="d-o-combinado-e-nao-a-peca">D · o combinado, e não a peça</h4>
+<p>Quem avisa do prazo não conhece mensagem, nem papel. Conhece <code>Aviso</code>, o combinado, e recebe a peça pronta:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>rodar(emprestimos, hoje) {
+  return perto(emprestimos, hoje).map((e) =&gt; `${e.socio.nome}: ${this.aviso.avisar(e.socio, escrever(e))}`);
+}</code></pre></div>
+<p>No desenho, as setas mostram a inversão. A regra não aponta para o detalhe. Os dois apontam para o combinado:</p>
+<p>Na tabela, cada linha é uma seta do desenho:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: D · o combinado, e não a peça: Quem, Faz o quê, Com quem" tabindex="0"><table>
+<thead><tr><th scope="col">Quem</th><th scope="col">Faz o quê</th><th scope="col">Com quem</th></tr></thead>
+<tbody>
+<tr><td><code>AvisoDoPrazo</code></td><td>usa</td><td><code>Aviso</code>, o combinado</td></tr>
+<tr><td><code>Mensagem</code></td><td>cumpre</td><td><code>Aviso</code></td></tr>
+<tr><td><code>Papel</code></td><td>cumpre</td><td><code>Aviso</code></td></tr>
+<tr><td><code>Mural</code></td><td>cumpre</td><td><code>Aviso</code></td></tr>
+</tbody></table></div>
+<p>Na UML, como <code>AvisoDoPrazo</code> guarda a peça, “usa” é uma linha contínua, com ponta aberta. Se só dependesse dela, seria a tracejada do capítulo 1. “Cumpre” é uma linha tracejada, com um triângulo vazio na ponta. As quatro apontam para o combinado.</p>
+<h4 id="rodando">Rodando</h4>
+<p>Rute tem telefone e levou feijão no dia 40. Bia não tem, e levou no mesmo dia. O prazo das duas é o dia 280, e o aviso sai no <strong>265</strong>:</p>
+<pre class="guia-tela" tabindex="0"><samp>dia 264, mensagem: ninguém
+dia 265, mensagem: Rute: entregue; Bia: na fila
+dia 265, mural: Rute: na fila; Bia: na fila</samp></pre>
+<p>A terceira linha usa a peça que chegou depois. No mural, &quot;na fila&quot; quer dizer: esperando alguém pregar o papel. Para avisar nos dois, a partida roda o aviso duas vezes, uma com cada peça. Um teste confere que a versão antiga e a nova avisam as mesmas pessoas. Com este caso no modelo, a R6 sai dos achados do capítulo 5.</p>
+<h3 id="quando-a-resposta-e-deixe-como-esta">Quando a resposta é &quot;deixe como está&quot;</h3>
+<p>Cada divisão custa um nome, um arquivo e um salto a mais para quem lê.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando a resposta é &quot;deixe como está&quot;: Sinal, O que fazer" tabindex="0"><table>
+<thead><tr><th scope="col">Sinal</th><th scope="col">O que fazer</th></tr></thead>
+<tbody>
+<tr><td>a classe muda toda semana, por pedidos diferentes</td><td>divida</td></tr>
+<tr><td>há um <code>if</code> por tipo, repetido em três lugares</td><td>uma peça para cada tipo</td></tr>
+<tr><td>uma interface com uma peça só, sem nem uma falsa para o teste</td><td>apague a interface</td></tr>
+<tr><td>20 linhas que ninguém abre há um ano</td><td>não toque</td></tr>
+</tbody></table></div>
+<p>São conselhos para mudar com menos medo, e não uma lista de pontos a ganhar.</p>
+<h3 id="passo-a-passo-antes-de-dividir-uma-classe">Passo a passo: antes de dividir uma classe</h3>
+<ol>
+<li>Olhe as últimas mudanças dela. Quem pediu cada uma?</li>
+<li>Escreva um teste do que ela faz hoje.</li>
+<li>Separe <strong>um</strong> motivo. Rode o teste.</li>
+<li>Se há peças trocáveis, escreva o combinado e o teste dele.</li>
+<li>Passe a peça de fora para dentro, no construtor.</li>
+<li>Leia de novo. Ficou mais fácil de explicar? Se não, volte.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Ache a classe que mais mudou no seu projeto. Escreva, ao lado de cada mudança, quem pediu.</p>
+<p><strong>Referência.</strong> Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O exemplo é o aviso que sai 15 dias antes do prazo. <code>Aviso</code> é o combinado: <code>avisar(sócio, texto)</code> responde “entregue” ou “na fila”, e nunca quebra. <code>Lote</code> responde a <code>podeSair</code> e a <code>retirar</code>.</p>
+<h3 id="exercicios-achar-a-letra">Achar a letra</h3>
+<h4 id="exercicios-1-conte-os-motivos">1. Conte os motivos</h4>
+<p><strong>Enunciado.</strong> Uma classe <code>Relatorio</code> busca os empréstimos, soma por variedade e monta o arquivo PDF. Por quantos motivos diferentes ela mudaria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Pense em quem pediria cada mudança: a origem dos dados, a conta e a aparência da página.</p>
+<p><strong>Resposta:</strong> <strong>três motivos: os dados, a conta e a página</strong>. Separada, a conta pode ser testada sem criar PDF.</p>
+</div></details>
+<h4 id="exercicios-2-cinco-vezes-o-mesmo">2. Cinco vezes o mesmo</h4>
+<p><strong>Enunciado.</strong> Para aceitar um novo tipo de doação, foi preciso mudar cinco <code>switch</code>, um em cada arquivo. Que letra do SOLID ajuda aqui?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Acrescentar um tipo obrigou a abrir código que já funcionava.</p>
+<p><strong>Resposta:</strong> <strong>a letra O: acrescentar sem abrir o que já funciona</strong>. Cada tipo de doação traz o próprio comportamento.</p>
+</div></details>
+<h4 id="exercicios-3-a-interface-gorda">3. A interface gorda</h4>
+<p><strong>Enunciado.</strong> O combinado <code>Aviso</code> ganhou <code>cancelar</code>, <code>agendar</code> e <code>custo</code>. O mural só sabe avisar, e por isso as três dão erro nele. Que letras foram feridas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> O mural é obrigado a ter o que não usa. E quem confia no combinado encontra três operações que quebram.</p>
+<p><strong>Resposta:</strong> <strong>a letra I e, por causa dos erros, também a L</strong>. Separe um <code>AvisoAgendado</code> para quem sabe agendar.</p>
+</div></details>
+<h3 id="exercicios-a-filha-e-a-mae">A filha e a mãe</h3>
+<h4 id="exercicios-4-a-promessa">4. A promessa</h4>
+<p><strong>Enunciado.</strong> O combinado diz que <code>avisar</code> nunca quebra. Uma peça nova quebra quando o sócio não tem telefone. Ela não herda de ninguém. A letra L vale para ela?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O nome e os valores estão certos. O que falta é a promessa.</p>
+<p><strong>Resposta:</strong> <strong>vale: a letra L protege a promessa, com ou sem herança</strong>. Quem usa a peça não tem como saber da exceção.</p>
+</div></details>
+<h4 id="exercicios-5-um-dia-a-mais">5. Um dia a mais</h4>
+<p><strong>Enunciado.</strong> A mãe <code>Lote</code> promete nunca entregar semente vencida. Uma filha aceita retirar também no dia seguinte ao vencimento. Ela pode ficar no lugar da mãe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Para quem pede, a filha exige menos, e isso seria permitido. Mas olhe o que a mãe prometia.</p>
+<p><strong>Resposta:</strong> <strong>não: a filha quebrou a promessa da validade</strong>. Exigir menos é bom, desde que nada do prometido caia.</p>
+</div></details>
+<h4 id="exercicios-6-o-pote-de-mostra">6. O pote de mostra</h4>
+<p><strong>Enunciado.</strong> A classe do pote de mostra herda de <code>Lote</code>. O pote nunca sai. Alguém fez <code>retirar</code> dar erro e deixou <code>podeSair</code> como estava. Como consertar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A Casa pergunta <code>podeSair</code> a todos antes de retirar. Com a resposta errada, o feijão sai e o pote quebra.</p>
+<p><strong>Resposta:</strong> <strong>faça <code>podeSair</code> responder não, e deixe <code>retirar</code> como na mãe</strong>. A Casa já sabe o que fazer com um não.</p>
+</div></details>
+<h3 id="exercicios-quando-mexer">Quando mexer</h3>
+<h4 id="exercicios-7-quem-da-o-new">7. Quem dá o <code>new</code>?</h4>
+<p><strong>Enunciado.</strong> <code>AvisoDoPrazo</code> recebe a peça pronta e não cria nenhuma. Alguém precisa criar a mensagem ou o mural. Onde?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Se cada parte criasse a sua, a escolha se espalharia outra vez.</p>
+<p><strong>Resposta:</strong> <strong>num lugar só, na partida do programa</strong>. É a única linha antiga que muda quando se troca de peça.</p>
+</div></details>
+<h4 id="exercicios-8-o-dia-em-que-o-servidor-parou">8. O dia em que o servidor parou</h4>
+<p><strong>Enunciado.</strong> O aviso sai quando faltam exatamente 15 dias. O servidor ficou desligado nesse dia. O que acontece? Trocar por “15 ou menos” resolve?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> No dia seguinte faltam 14, e a conta diz não. Com “15 ou menos”, o aviso sairia todos os dias até a devolução, mesmo depois do prazo.</p>
+<p><strong>Resposta:</strong> <strong>o aviso nunca sai; o certo é guardar quem já foi avisado</strong>. Assim, “de 0 a 15” manda uma vez só.</p>
+</div></details>
+<h4 id="exercicios-9-catorze-arquivos">9. Catorze arquivos</h4>
+<p><strong>Enunciado.</strong> Um programa de 80 linhas virou 14 arquivos, “para seguir o SOLID”. A última mudança, que antes abria um arquivo, agora abre seis. Melhorou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> As cinco perguntas medem quanto uma mudança obriga a abrir. Compare antes e depois.</p>
+<p><strong>Resposta:</strong> <strong>piorou: a mudança abria um arquivo, e agora abre seis</strong>. Junte de novo o que muda junto.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-mais-um-destino-o-mesmo-programa">1. Mais um destino, o mesmo programa</h3>
+<p>No Python, o programa só escreve a mensagem de registro. Quem a leva para um arquivo, para a tela ou para um e-mail são peças chamadas <em>handlers</em>, que se acrescentam com <code>addHandler()</code>.</p>
+<p><strong>O que fazer:</strong> antes de criar um <code>if</code> para cada destino, veja se a biblioteca já aceita peças. Se aceita, escreva só a peça nova e ligue-a na partida do programa.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/pt-br/3/howto/logging.html#handlers" target="_blank" rel="noopener noreferrer">Python, guia de registro de eventos<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-lista-que-nao-aceita-itens">2. A lista que não aceita itens</h3>
+<p>Em Java, <code>List.of</code> cria uma lista que não se altera. Ela tem o método <code>add</code>, como toda lista, mas chamá-lo dá sempre erro. O manual avisa: <code>add</code> pode não ser aceito por todas.</p>
+<p><strong>O que fazer:</strong> recebeu uma lista de fora? Não a altere: crie a sua, com uma cópia. E, nas suas funções, escreva se a lista devolvida pode ser mudada.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" target="_blank" rel="noopener noreferrer">Java 21, List (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-a-interface-que-ninguem-trocou">3. A interface que ninguém trocou</h3>
+<p><strong>Exemplo nosso, inventado:</strong> o projeto tinha uma interface para o relógio, com uma peça só, criada “para o futuro”. Dois anos depois, continuava uma. Quem chegava abria dois arquivos para achar uma linha.</p>
+<p><strong>O que fazer:</strong> procure interfaces com uma peça só. Se nem o teste usa uma segunda, apague a interface. Criar outra vez, quando precisar, leva minutos.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Modelagem de Sistemas em UML do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/modelagem-de-sistemas-em-uml/do-modelo-ao-projeto"><span>Anterior:</span> Do modelo ao projeto</a>
+          <a class="passar__depois" href="/disciplinas/modelagem-de-sistemas-em-uml"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

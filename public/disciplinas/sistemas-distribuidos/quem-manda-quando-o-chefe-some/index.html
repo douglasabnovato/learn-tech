@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quem manda quando o chefe some | Sistemas Distribuídos | learnTECH</title>
+    <meta name="description" content="Como um grupo de computadores escolhe outro chefe sozinho, por que só vale com maioria e o que muda se um deles mentir." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/quem-manda-quando-o-chefe-some" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Quem manda quando o chefe some | Sistemas Distribuídos | learnTECH" />
+    <meta property="og:description" content="Como um grupo de computadores escolhe outro chefe sozinho, por que só vale com maioria e o que muda se um deles mentir." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-distribuidos/quem-manda-quando-o-chefe-some" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-distribuidos">Sistemas Distribuídos</a></li>
+            <li><span aria-current="page">Quem manda quando o chefe some</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Distribuídos: capítulo 4 de 13</p>
+        <h1>Quem manda quando o chefe some</h1>
+        <p class="faixa__resumo">Como um grupo de computadores escolhe outro chefe sozinho, por que só vale com maioria e o que muda se um deles mentir.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/quem-manda-quando-o-chefe-some">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-uma-regra-que-todos-conhecem-antes">A ideia central: uma regra que todos conhecem antes</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-cinco-computadores-o-5-caiu">Exemplo completo: cinco computadores, o 5 caiu</a></li>
+                  <li class="guia-sumario__n3"><a href="#outro-jeito-a-volta-da-lista">Outro jeito: a volta da lista</a></li>
+                  <li class="guia-sumario__n3"><a href="#dois-chefes">Dois chefes</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-chefe-que-voltou">O chefe que voltou</a></li>
+                  <li class="guia-sumario__n3"><a href="#e-se-um-deles-mentir">E se um deles mentir?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-precisa-de-chefe">Passo a passo: precisa de chefe?</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-eleicao">A eleição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-seis-computadores">1. Seis computadores</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-5-volta">2. O 5 volta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-maioria">A maioria</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-grupo-de-7">3. Grupo de 7</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-grupo-de-4">4. Grupo de 4</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-em-tres-pedacos">5. Em três pedaços</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tempo-e-pessoas">Tempo e pessoas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-dois-ao-mesmo-tempo">6. Dois ao mesmo tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-espera-curta">7. Espera curta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-uma-pessoa-escolhe">8. Uma pessoa escolhe</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-quarenta-e-tres-segundos-sem-cabo-um-dia-de-conserto">1. Quarenta e três segundos sem cabo, um dia de conserto</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-banco-reserva-que-assumiu-cedo-demais">2. O banco reserva que assumiu cedo demais</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-quem-decide-no-feriado">3. Quem decide no feriado?</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O computador que coordenava parou de responder. Alguém precisa assumir. Sem reunião, sem ninguém de fora, e com cuidado: pior que não ter chefe é ter <strong>dois</strong>.</p>
+<p><strong>Antes de começar:</strong> o silêncio que não se explica, do <a href="/disciplinas/sistemas-distribuidos/um-bit-contra-a-repeticao">capítulo 2</a>.</p>
+<h3 id="a-ideia-central-uma-regra-que-todos-conhecem-antes">A ideia central: uma regra que todos conhecem antes</h3>
+<p>Cada computador tem um número. O combinado: manda o <strong>maior</strong> que estiver vivo. O método chama-se <strong>valentão</strong>, e são três mensagens:</p>
+<ul>
+<li><strong>eleição:</strong> &quot;alguém maior que eu está vivo?&quot;</li>
+<li><strong>resposta:</strong> &quot;estou. Deixa comigo&quot;;</li>
+<li><strong>aviso:</strong> &quot;agora sou eu&quot;.</li>
+</ul>
+<p>Quem pergunta e não recebe resposta de ninguém maior ganhou. Quem já está numa eleição não começa outra.</p>
+<h3 id="exemplo-completo-cinco-computadores-o-5-caiu">Exemplo completo: cinco computadores, o 5 caiu</h3>
+<p>O <strong>1</strong> percebe primeiro.</p>
+<ol>
+<li>O 1 pergunta a 2, 3, 4 e 5. Respondem 2, 3 e 4. O 1 sai.</li>
+<li>O 2 pergunta a 3, 4 e 5. Respondem dois. O 3 pergunta a 4 e 5. Responde um.</li>
+<li>O 4 pergunta ao 5. Silêncio. O 4 venceu.</li>
+<li>O 4 avisa 1, 2 e 3.</li>
+</ol>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: cinco computadores, o 5 caiu: Quem percebe, Eleição, Resposta, Aviso, Total" tabindex="0"><table>
+<thead><tr><th scope="col">Quem percebe</th><th scope="col">Eleição</th><th scope="col">Resposta</th><th scope="col">Aviso</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>10</td><td>6</td><td>3</td><td><strong>19</strong></td></tr>
+<tr><td>2</td><td>6</td><td>3</td><td>3</td><td>12</td></tr>
+<tr><td>3</td><td>3</td><td>1</td><td>3</td><td>7</td></tr>
+<tr><td>4</td><td>1</td><td>0</td><td>3</td><td><strong>4</strong></td></tr>
+</tbody></table></div>
+<p>O mesmo resultado, de 4 a 19 mensagens. Quanto menor quem percebe, mais conversa.</p>
+<h3 id="outro-jeito-a-volta-da-lista">Outro jeito: a volta da lista</h3>
+<p>Em <strong>roda</strong>, cada um só fala com o seguinte. Quem percebe a falta manda uma lista com o seu número. Cada um acrescenta o seu e passa adiante, pulando quem não responde. Quando a lista volta a quem começou, o maior dela é o chefe. Outra volta avisa todos.</p>
+<p>Com os mesmos quatro vivos, são <strong>8</strong> mensagens, seja quem for que perceba: duas voltas de 4. No valentão, eram de 4 a 19. A roda é previsível, e mais lenta: uma mensagem espera a outra.</p>
+<h3 id="dois-chefes">Dois chefes</h3>
+<p>O cabo entre as salas se rompe. De um lado, 1 e 2. Do outro, 3, 4 e 5. Ninguém caiu, mas cada lado vê silêncio no outro.</p>
+<ul>
+<li>O 1 faz a eleição: ganha o <strong>2</strong>.</li>
+<li>Do outro lado, o <strong>5</strong> continua chefe.</li>
+</ul>
+<p>Dois chefes, cada um dando ordens. Quando o cabo voltar, haverá duas versões da verdade. É o <strong>cérebro dividido</strong>.</p>
+<p>O conserto: só pode mandar quem tiver a <strong>maioria de todos</strong>, e não dos que respondem. São 5, a maioria é 3.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Dois chefes: Lado, Quantos, Pode ter chefe?" tabindex="0"><table>
+<thead><tr><th scope="col">Lado</th><th scope="col">Quantos</th><th scope="col">Pode ter chefe?</th></tr></thead>
+<tbody>
+<tr><td>1 e 2</td><td>2 de 5</td><td>não: espera</td></tr>
+<tr><td>3, 4 e 5</td><td>3 de 5</td><td><strong>sim</strong></td></tr>
+</tbody></table></div>
+<p>Dois grupos com maioria é impossível: teriam alguém em comum. O lado pequeno fica parado, e isso é de propósito. Métodos como o <a href="https://raft.github.io/" target="_blank" rel="noopener noreferrer">Raft<span class="sr-only"> (abre em nova aba)</span></a> usam essa regra.</p>
+<p>A <a href="/laboratorio/quem-manda-quando-o-chefe-some">demonstração</a> faz a eleição passo a passo, a roda e o cabo cortado, com e sem maioria.</p>
+<h3 id="o-chefe-que-voltou">O chefe que voltou</h3>
+<p>O 5 estava lento, e não morto. Volta dando ordens. Cada eleição ganha um <strong>número de mandato</strong>. Ordem de mandato antigo é recusada, e quem a deu descobre que perdeu o lugar.</p>
+<h3 id="e-se-um-deles-mentir">E se um deles mentir?</h3>
+<p>Até aqui, quem falhava ficava <strong>calado</strong>. As falhas têm graus:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: E se um deles mentir?: Falha, O que se vê" tabindex="0"><table>
+<thead><tr><th scope="col">Falha</th><th scope="col">O que se vê</th></tr></thead>
+<tbody>
+<tr><td><strong>parada</strong></td><td>silêncio, para sempre</td></tr>
+<tr><td><strong>omissão</strong></td><td>às vezes não responde</td></tr>
+<tr><td><strong>de tempo</strong></td><td>responde tarde demais</td></tr>
+<tr><td><strong>de resposta</strong></td><td>responde errado</td></tr>
+<tr><td><strong>arbitrária</strong></td><td>diz uma coisa a um e outra a outro</td></tr>
+</tbody></table></div>
+<p>A última é a <strong>bizantina</strong>. Pode ser um defeito raro ou uma invasão.</p>
+<p>Um chefe manda &quot;ir&quot; ou &quot;ficar&quot;. Os outros contam entre si o que ouviram, e cada um segue a maioria. No empate, fica. Um deles é traidor. Queremos duas coisas:</p>
+<ol>
+<li>os honestos decidem <strong>igual</strong>;</li>
+<li>se o chefe é honesto, eles seguem a <strong>ordem dele</strong>.</li>
+</ol>
+<p>O nosso programa experimenta <strong>todas</strong> as mentiras possíveis:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: E se um deles mentir?: Participantes, Quem mente, Casos, Falhou" tabindex="0"><table>
+<thead><tr><th scope="col">Participantes</th><th scope="col">Quem mente</th><th scope="col">Casos</th><th scope="col">Falhou</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>um dos que ouvem</td><td>4</td><td><strong>1</strong></td></tr>
+<tr><td>4</td><td>um dos que ouvem</td><td>8</td><td>0</td></tr>
+<tr><td>4</td><td>o chefe</td><td>8</td><td>0</td></tr>
+</tbody></table></div>
+<p>Com três, o que falhou foi a segunda condição: o chefe mandou ir, e o honesto ficou. Quem ouve &quot;ir&quot; do chefe e &quot;ele me disse ficar&quot; do colega não sabe <strong>quem</strong> mentiu. Outra regra de desempate só mudaria o caso que falha. Para aguentar um mentiroso, são precisos quatro; para dois, sete. Em geral, <a href="https://lamport.azurewebsites.net/pubs/byz.pdf" target="_blank" rel="noopener noreferrer">mais de dois terços honestos<span class="sr-only"> (abre em nova aba)</span></a>. E, para aguentar <em>f</em> mentirosos, são precisas <em>f</em> + 1 rodadas de conversa. Com assinaturas que não se falsificam, a conta melhora: a mentira fica provada, e bastam <em>f</em> + 2 participantes.</p>
+<p>Quantas cópias, então? Contra <strong>paradas</strong>, uma a mais que o número de quedas, se basta alguém responder. Contra <strong>mentira</strong>, vote: com 3 cópias, a resposta dada por 2 vale. Em geral, 2*f* + 1 cópias para <em>f</em> mentirosas. E para <strong>combinar</strong> algo entre elas, a conta dos quatro.</p>
+<p>Um grupo pode ser <strong>plano</strong>, com todos iguais, ou ter <strong>hierarquia</strong>, com um que reparte o trabalho. No plano, ninguém é ponto único de falha, e toda decisão é uma votação. Na hierarquia, decide-se depressa, e a queda do chefe exige eleição.</p>
+<p>Há um limite mais fundo. Se a rede pode demorar <strong>qualquer</strong> tempo, nenhum método <strong>determinístico</strong>, sem sorteio, garante sempre chegar a um acordo, mesmo com uma só queda. Foi <a href="https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf" target="_blank" rel="noopener noreferrer">provado em 1985<span class="sr-only"> (abre em nova aba)</span></a>. Por isso todos usam prazos, e às vezes erram o palpite.</p>
+<h3 id="passo-a-passo-precisa-de-chefe">Passo a passo: precisa de chefe?</h3>
+<ol>
+<li>Dá para viver sem? Cópias iguais, com o banco decidindo, são mais simples.</li>
+<li>Precisa? Use algo pronto e testado.</li>
+<li>Número <strong>ímpar</strong> de participantes.</li>
+<li>Ponha-os em lugares que não caem juntos.</li>
+<li>Escolha a espera: curta troca de chefe à toa; longa deixa parado.</li>
+<li>Teste cortando a rede, e não só desligando máquina.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Pergunte: se o computador principal do seu projeto parar às 3h, quem decide, e como se evita que ele volte mandando?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Primeiro conte quantos são ao todo. A maioria é sobre todos, e não sobre os que respondem.</p>
+<h3 id="exercicios-a-eleicao">A eleição</h3>
+<h4 id="exercicios-1-seis-computadores">1. Seis computadores</h4>
+<p><strong>Enunciado.</strong> São seis computadores, o 6 caiu, e o 5 percebe. Quantas mensagens o valentão gasta?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Uma pergunta ao 6 e quatro avisos: <strong>5</strong> mensagens.</p>
+</div></details>
+<h4 id="exercicios-2-o-5-volta">2. O 5 volta</h4>
+<p><strong>Enunciado.</strong> No valentão, o 5 volta depois de o 4 ser eleito. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Ele é o maior: faz uma eleição e toma o lugar. Se cair e voltar muito, o grupo não faz outra coisa.</p>
+</div></details>
+<h3 id="exercicios-a-maioria">A maioria</h3>
+<h4 id="exercicios-3-grupo-de-7">3. Grupo de 7</h4>
+<p><strong>Enunciado.</strong> Quantos computadores podem cair num grupo de 7, mantendo a maioria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A maioria é 4. Então podem cair até <strong>3</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-grupo-de-4">4. Grupo de 4</h4>
+<p><strong>Enunciado.</strong> E num grupo de 4, quantos podem cair sem perder a maioria?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> A maioria é 3: pode cair <strong>1</strong>, o mesmo que num grupo de 3. O quarto não ajudou.</p>
+</div></details>
+<h4 id="exercicios-5-em-tres-pedacos">5. Em três pedaços</h4>
+<p><strong>Enunciado.</strong> A rede se parte em grupos de 2, 2 e 1. Alguém pode ter chefe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Não. Nenhum lado tem 3. Tudo espera.</p>
+</div></details>
+<h3 id="exercicios-tempo-e-pessoas">Tempo e pessoas</h3>
+<h4 id="exercicios-6-dois-ao-mesmo-tempo">6. Dois ao mesmo tempo</h4>
+<p><strong>Enunciado.</strong> O 1 e o 2 percebem ao mesmo tempo. Há dois vencedores?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não, se todos se enxergam. As duas eleições levam ao mesmo maior.</p>
+</div></details>
+<h4 id="exercicios-7-espera-curta">7. Espera curta</h4>
+<p><strong>Enunciado.</strong> A espera é de 100 milésimos, e a rede às vezes leva 150. O que se vê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Eleições sem motivo. O chefe estava bem.</p>
+</div></details>
+<h4 id="exercicios-8-uma-pessoa-escolhe">8. Uma pessoa escolhe</h4>
+<p><strong>Enunciado.</strong> Por que não deixar uma pessoa escolher o novo chefe?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Pode ser a melhor saída num sistema pequeno. É mais lento e mais seguro que uma troca automática mal testada.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 27/12/2026.</p>
+<h3 id="usos-praticos-1-quarenta-e-tres-segundos-sem-cabo-um-dia-de-conserto">1. Quarenta e três segundos sem cabo, um dia de conserto</h3>
+<p>Em 21 de outubro de 2018, uma manutenção cortou por <strong>43 segundos</strong> a ligação entre um ponto da rede do GitHub e o seu centro de dados principal, na costa leste dos Estados Unidos. O programa que escolhe o banco principal, baseado no Raft, fez o combinado: a maioria que ainda se enxergava elegeu bancos na costa oeste.</p>
+<p>Só que o lado antigo tinha gravações que ainda não haviam atravessado, e o novo juntou cerca de 40 minutos das suas. Cada lado tinha o que faltava ao outro. A equipe preferiu não perder dados e ficar devagar: foram <strong>24 horas e 11 minutos</strong> de serviço ruim. A eleição funcionou. O que faltava era decidir antes o que fazer com o atrasado.</p>
+<p><strong>Fonte:</strong> <a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/" target="_blank" rel="noopener noreferrer">GitHub, análise do incidente de 21 de outubro<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-o-banco-reserva-que-assumiu-cedo-demais">2. O banco reserva que assumiu cedo demais</h3>
+<p><strong>Exemplo nosso.</strong> A regra trocava de banco depois de 2 segundos de silêncio. Toda noite, a cópia de segurança deixava o principal lento por 3. Toda noite, havia uma troca. Passaram a espera para 15 segundos e a exigir a opinião de três vigias, e não de um.</p>
+<h3 id="usos-praticos-3-quem-decide-no-feriado">3. Quem decide no feriado?</h3>
+<p><strong>Exemplo nosso.</strong> O sistema caiu num feriado, e quatro pessoas podiam mandar religar. Cada uma esperou pela outra. A equipe escreveu uma lista em ordem: a primeira que responder em dez minutos decide, e avisa as outras. É a eleição, com gente.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Distribuídos do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-distribuidos/a-vez-passa-de-mao-em-mao"><span>Anterior:</span> A vez passa de mão em mão</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-distribuidos/que-horas-sao-depende"><span>Próximo:</span> Que horas são? Depende</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

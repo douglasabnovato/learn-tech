@@ -1,0 +1,314 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mais memória do que existe | Sistemas Operacionais (ADS) | learnTECH</title>
+    <meta name="description" content="Páginas, falta de página, regras de troca e a máquina que só troca." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-ads/mais-memoria-do-que-existe" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Mais memória do que existe | Sistemas Operacionais (ADS) | learnTECH" />
+    <meta property="og:description" content="Páginas, falta de página, regras de troca e a máquina que só troca." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais-ads/mais-memoria-do-que-existe" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-operacionais-ads">Sistemas Operacionais (ADS)</a></li>
+            <li><span aria-current="page">Mais memória do que existe</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Operacionais (ADS): capítulo 7 de 10</p>
+        <h1>Mais memória do que existe</h1>
+        <p class="faixa__resumo">Páginas, falta de página, regras de troca e a máquina que só troca.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/mais-memoria-do-que-existe">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-tabela-que-diz-onde-esta">A ideia central: a tabela que diz onde está</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-qual-livro-sai-da-mesa">Exemplo completo: qual livro sai da mesa?</a></li>
+                  <li class="guia-sumario__n3"><a href="#quanta-memoria-resolve">Quanta memória resolve?</a></li>
+                  <li class="guia-sumario__n3"><a href="#por-que-uma-falta-rara-ja-pesa">Por que uma falta rara já pesa</a></li>
+                  <li class="guia-sumario__n3"><a href="#cuidado-com-o-que-se-le-por-ai">Cuidado com o que se lê por aí</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-esta-lento-e-o-disco-nao-para">Passo a passo: &quot;está lento, e o disco não para&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-achar-a-pagina">Achar a página</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-na-virada-da-pagina">1. Na virada da página</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-endereco-fisico">2. O endereço físico</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-mesmo-quadro">3. O mesmo quadro</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quem-sai-da-mesa">Quem sai da mesa</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-sai-a-mais-antiga">4. Sai a mais antiga</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-sai-a-parada-ha-mais-tempo">5. Sai a parada há mais tempo</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-sair-sem-gravar">6. Sair sem gravar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-entender-os-sinais">Entender os sinais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-falta-ou-erro">7. Falta ou erro?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-so-200-mb-livres">8. Só 200 MB livres</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-linha-ou-coluna">9. Linha ou coluna</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-encerrado-por-passar-do-limite">1. Encerrado por passar do limite</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-a-aba-que-o-navegador-jogou-fora">2. A aba que o navegador jogou fora</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-quarenta-abas-e-um-video">3. Quarenta abas e um vídeo</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O computador da associação tem 4 GB de memória. Os programas abertos, somados, pedem 6. E funciona. O truque é o mesmo da mesa de estudo: só ficam abertos os livros da vez; o resto está na estante. Enquanto você não precisa ir à estante a cada linha, tudo vai bem.</p>
+<p><strong>Para quem é.</strong> Primeira leitura, depois do <a href="/disciplinas/sistemas-operacionais-ads/onde-cabe">capítulo 6</a>. Para ir mais fundo: <a href="/disciplinas/sistemas-operacionais/quem-sai-para-o-proximo-entrar">Quem sai para o próximo entrar</a>, que compara as regras com a melhor possível.</p>
+<h3 id="a-ideia-central-a-tabela-que-diz-onde-esta">A ideia central: a tabela que diz onde está</h3>
+<p>A memória do programa é cortada em <strong>páginas</strong>. A memória física é cortada em <strong>quadros</strong> do mesmo tamanho. Uma tabela liga uma coisa à outra, e uma página pode estar em qualquer quadro, ou em nenhum.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const tabela = [5, 1, 7, null];
+function onde(endereco, pagina = 4096) {
+  const p = Math.floor(endereco / pagina), resto = endereco % pagina;
+  if (p &gt;= tabela.length) return `página ${p}: não é sua`;
+  if (tabela[p] === null) return `página ${p}: falta, buscar no disco`;
+  return `página ${p}, resto ${resto} → quadro ${tabela[p]}, endereço ${tabela[p] * pagina + resto}`;
+}
+for (const e of [10_000, 100, 13_000, 17_500]) console.log(onde(e));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>página 2, resto 1808 → quadro 7, endereço 30480
+página 0, resto 100 → quadro 5, endereço 20580
+página 3: falta, buscar no disco
+página 4: não é sua</samp></pre>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a tabela que diz onde está: Resposta, O que o sistema faz" tabindex="0"><table>
+<thead><tr><th scope="col">Resposta</th><th scope="col">O que o sistema faz</th></tr></thead>
+<tbody>
+<tr><td>está num quadro</td><td>segue; o hardware resolveu sozinho</td></tr>
+<tr><td><strong>falta de página</strong> (<em>page fault</em>)</td><td>bloqueia o programa, traz a página, corrige a tabela, repete a instrução</td></tr>
+<tr><td>não é sua</td><td>encerra o programa com erro de memória</td></tr>
+</tbody></table></div>
+<p>Falta de página não é defeito. É assim que um programa grande abre depressa: só entra o que foi usado.</p>
+<h3 id="exemplo-completo-qual-livro-sai-da-mesa">Exemplo completo: qual livro sai da mesa?</h3>
+<p>Quando não há quadro livre, alguém sai. Comparamos três regras: a <strong>mais antiga</strong> na mesa, a <strong>menos usada recentemente</strong>, e a <strong>segunda chance</strong>, que imita a anterior com um único bit.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function faltas(regra, pedidos, quadros) {
+  const mesa = []; let n = 0;
+  for (const p of pedidos) {
+    const i = mesa.findIndex((x) =&gt; x.p === p);
+    if (i &gt;= 0) { mesa[i].usada = 1; if (regra === 'recente') mesa.push(...mesa.splice(i, 1)); continue; }
+    n++;
+    if (mesa.length === quadros) {
+      while (regra === 'chance' &amp;&amp; mesa[0].usada) { const x = mesa.shift(); x.usada = 0; mesa.push(x); }
+      mesa.shift();
+    }
+    mesa.push({ p, usada: regra === 'chance' ? 1 : 0 });
+  }
+  return n;
+}
+const dia = [1, 2, 3, 1, 4, 1, 5, 1, 2, 1, 3, 1];
+for (const r of ['antiga', 'recente', 'chance']) console.log(r, faltas(r, dia, 3));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>antiga 9
+recente 7
+chance 8</samp></pre>
+<p>A página 1 é usada o tempo todo. A regra da mais antiga a joga fora mesmo assim, e paga para buscá-la de volta.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: qual livro sai da mesa?: Regra, Olha para, Custo" tabindex="0"><table>
+<thead><tr><th scope="col">Regra</th><th scope="col">Olha para</th><th scope="col">Custo</th></tr></thead>
+<tbody>
+<tr><td>Mais antiga (FIFO)</td><td>quando entrou</td><td>quase nada</td></tr>
+<tr><td>Usada há mais tempo (LRU)</td><td>o último uso</td><td>anotar <strong>cada</strong> acesso: caro demais</td></tr>
+<tr><td>Segunda chance (relógio)</td><td>&quot;foi usada desde a última volta?&quot;</td><td>um bit, marcado pelo hardware</td></tr>
+<tr><td>Menos usada (LFU)</td><td>quantas vezes foi usada</td><td>a recém-chegada tem conta baixa e sai logo</td></tr>
+</tbody></table></div>
+<p>Há mais um detalhe: página <strong>alterada</strong> precisa ser gravada antes de sair. Entre duas iguais, saia a que não mudou.</p>
+<h3 id="quanta-memoria-resolve">Quanta memória resolve?</h3>
+<p>Vale a pena comprar mais? Repetimos o mesmo dia com mesas maiores:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>for (const q of [1, 2, 3, 4, 5, 6]) console.log(`${q} lugares:`, faltas('recente', dia, q), 'faltas');</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>1 lugares: 12 faltas
+2 lugares: 8 faltas
+3 lugares: 7 faltas
+4 lugares: 7 faltas
+5 lugares: 5 faltas
+6 lugares: 5 faltas</samp></pre>
+<p>São cinco páginas diferentes, e cada uma precisa entrar ao menos uma vez. De cinco lugares em diante, mais memória não muda nada. E, de 3 para 4, também não mudou. Por isso, meça antes de comprar.</p>
+<p>Com a regra da mais antiga, há até sequências em que a mesa maior faz <strong>mais</strong> faltas. O nome disso é anomalia de Bélády.</p>
+<h3 id="por-que-uma-falta-rara-ja-pesa">Por que uma falta rara já pesa</h3>
+<p>A memória responde em uns 100 nanossegundos; um disco de prato, em uns 8 milissegundos, 80 mil vezes mais. (Números redondos, para a conta.)</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const media = (umaEm) =&gt; (100 + 8_000_000 / umaEm).toFixed(0) + ' ns';
+for (const n of [1_000_000, 100_000, 1_000]) console.log(`uma falta a cada ${n}:`, media(n));</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>uma falta a cada 1000000: 108 ns
+uma falta a cada 100000: 180 ns
+uma falta a cada 1000: 8100 ns</samp></pre>
+<p>Uma falta a cada mil acessos deixa tudo <strong>81 vezes</strong> mais lento. Quando os programas precisam de mais páginas do que há quadros, o sistema passa o dia trocando. É a <strong>hiperpaginação</strong> (<em>thrashing</em>): disco a toda, processador quase parado, mouse aos saltos. Abrir mais um programa piora. Fechar um resolve.</p>
+<p>O que salva é a <strong>localidade</strong>: quem usou uma página tende a usá-la de novo. O conjunto que o programa está usando agora é o seu <em>working set</em>. Se ele cabe, tudo voa.</p>
+<h3 id="cuidado-com-o-que-se-le-por-ai">Cuidado com o que se lê por aí</h3>
+<ul>
+<li><strong>Tamanho da página.</strong> Há apostila que fala em 512 bytes a 2 KB. No Linux de um computador comum, <code>getconf PAGESIZE</code> responde 4096.</li>
+<li><strong>Segmentação não veio para corrigir a paginação.</strong> São dois cortes com objetivos diferentes: páginas, de tamanho fixo, para caber; segmentos, de tamanho variado, para separar por sentido (código, dados, pilha). Segmento traz de volta a fragmentação externa do <a href="/disciplinas/sistemas-operacionais-ads/onde-cabe">capítulo 6</a>.</li>
+</ul>
+<h3 id="passo-a-passo-esta-lento-e-o-disco-nao-para">Passo a passo: &quot;está lento, e o disco não para&quot;</h3>
+<ol>
+<li>No Linux, <code>free -m</code>: quanto está <strong>disponível</strong>? (Não olhe só o &quot;livre&quot;: o sistema usa a sobra como cache e a devolve.)</li>
+<li><code>vmstat 1</code> (Ctrl+C para parar): as colunas <code>si</code> e <code>so</code> ficam acima de zero o tempo todo? Está trocando.</li>
+<li>Quem usa mais? Feche ou limite um.</li>
+<li>O programa percorre os dados em ordem, ou pula de um lado para outro?</li>
+<li>Só então pense em mais memória.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Vi quanto do meu computador é memória &quot;disponível&quot;, com tudo o que uso aberto.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>O cenário é a memória do computador da associação, com páginas de 4.096 bytes. A mesa é a memória, e a estante é o disco.</p>
+<h3 id="exercicios-achar-a-pagina">Achar a página</h3>
+<h4 id="exercicios-1-na-virada-da-pagina">1. Na virada da página</h4>
+<p><strong>Enunciado.</strong> Com páginas de 4.096 bytes, em que página estão os endereços 8.192 e 8.191? A primeira página é a 0.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> 8.192 ÷ 4.096 = 2, sem resto. O 8.191 é um a menos.</p>
+<p><strong>Resposta:</strong> <strong>8.192 é o começo da página 2; 8.191 é o último da página 1</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-o-endereco-fisico">2. O endereço físico</h4>
+<p><strong>Enunciado.</strong> A página 3 está no quadro 6, e o programa pede o byte 10 dessa página. Qual é o endereço físico?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> O quadro 6 começa em 6 × 4.096 = 24.576. Some o resto.</p>
+<p><strong>Resposta:</strong> <strong>o endereço físico é 24.586: 24.576 + 10</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-o-mesmo-quadro">3. O mesmo quadro</h4>
+<p><strong>Enunciado.</strong> Dois programas têm a página 0 guardada no mesmo quadro, o 9. Isso é sempre um erro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A tabela de cada um pode apontar para o mesmo lugar, de propósito.</p>
+<p><strong>Resposta:</strong> <strong>não: pode ser um trecho compartilhado, como uma biblioteca só de leitura</strong>.</p>
+</div></details>
+<h3 id="exercicios-quem-sai-da-mesa">Quem sai da mesa</h3>
+<h4 id="exercicios-4-sai-a-mais-antiga">4. Sai a mais antiga</h4>
+<p><strong>Enunciado.</strong> Cabem duas páginas na mesa vazia. Os pedidos são 1, 2, 1, 3, 1. Quantas faltas há, se sai a que entrou primeiro?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 1 e 2 faltam. O segundo 1 está na mesa. No 3, sai o 1, que entrou primeiro. E o último 1 falta de novo.</p>
+<p><strong>Resposta:</strong> <strong>quatro faltas: 1, 2, 3 e 1 outra vez</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-sai-a-parada-ha-mais-tempo">5. Sai a parada há mais tempo</h4>
+<p><strong>Enunciado.</strong> Os mesmos pedidos, 1, 2, 1, 3, 1, com dois lugares. Quantas faltas há, se sai a página parada há mais tempo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> 1 e 2 faltam. O segundo 1 está na mesa. No 3, a parada há mais tempo é a 2. O último 1 continua na mesa.</p>
+<p><strong>Resposta:</strong> <strong>três faltas: 1, 2 e 3</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-sair-sem-gravar">6. Sair sem gravar</h4>
+<p><strong>Enunciado.</strong> Uma página que não foi alterada vai sair da memória. Por que isso é mais barato do que tirar uma alterada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A página alterada precisa ser gravada antes de sair, senão a mudança se perde.</p>
+<p><strong>Resposta:</strong> <strong>porque já há uma cópia igual no disco: basta esquecer</strong>.</p>
+</div></details>
+<h3 id="exercicios-entender-os-sinais">Entender os sinais</h3>
+<h4 id="exercicios-7-falta-ou-erro">7. Falta ou erro?</h4>
+<p><strong>Enunciado.</strong> O programa pediu uma página que é dele, mas está no disco. Outro pediu um endereço que não é dele. O sistema trata os dois casos igual?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O primeiro é falta de página. O segundo é acesso proibido.</p>
+<p><strong>Resposta:</strong> <strong>não: no primeiro, busca e continua; no segundo, encerra o programa</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-so-200-mb-livres">8. Só 200 MB livres</h4>
+<p><strong>Enunciado.</strong> O comando <code>free -m</code> mostra 200 MB em “livre”, numa máquina de 8 GB. É hora de se preocupar?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> O sistema usa a memória parada para guardar cópias de arquivos, e devolve quando alguém pede.</p>
+<p><strong>Resposta:</strong> <strong>ainda não: olhe a coluna “disponível”</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-linha-ou-coluna">9. Linha ou coluna</h4>
+<p><strong>Enunciado.</strong> Uma tabela grande está guardada linha por linha. Por que percorrê-la por linhas costuma ser mais rápido do que por colunas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Vizinhos da mesma linha ficam juntos na memória. Descendo a coluna, cada passo pula uma linha inteira.</p>
+<p><strong>Resposta:</strong> <strong>por linhas, muitos vizinhos caem na mesma página; por colunas, cada passo pode cair em outra</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-encerrado-por-passar-do-limite">1. Encerrado por passar do limite</h3>
+<p>No Kubernetes, um contêiner não pode usar mais memória do que o seu limite. Se insiste, é encerrado, e o motivo aparece como <code>OOMKilled</code>.</p>
+<p><strong>O que fazer:</strong> o serviço reinicia sozinho, sem erro no registro dele? Procure essa palavra no estado do contêiner. Depois, meça o pico de uso antes de aumentar o limite.</p>
+<p><strong>Fonte:</strong> <a href="https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/" target="_blank" rel="noopener noreferrer">Kubernetes, limites de memória (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-a-aba-que-o-navegador-jogou-fora">2. A aba que o navegador jogou fora</h3>
+<p>Para poupar memória, o navegador pode descartar uma aba que ficou de lado. Nenhum aviso chega à página na hora. Quando a pessoa volta, a página carrega de novo.</p>
+<p><strong>O que fazer:</strong> se o seu site tem um formulário longo, guarde o que a pessoa já escreveu quando a página deixa de ser vista. Não espere pelo momento de fechar.</p>
+<p><strong>Fonte:</strong> <a href="https://developer.chrome.com/docs/web-platform/page-lifecycle-api" target="_blank" rel="noopener noreferrer">Chrome, ciclo de vida da página (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-quarenta-abas-e-um-video">3. Quarenta abas e um vídeo</h3>
+<p><strong>Exemplo nosso, inventado:</strong> o computador da secretaria travava toda tarde. Com o monitor de tarefas aberto, viram a memória cheia e o disco sem parar. Fecharam as abas da semana anterior, e ele voltou a andar.</p>
+<p><strong>O que fazer:</strong> antes de pedir memória nova, anote quanto está em uso na hora ruim e o que está aberto. Feche um programa por vez e veja qual resolve.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Operacionais do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2024. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-operacionais-ads/onde-cabe"><span>Anterior:</span> Onde cabe?</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-operacionais-ads/onde-o-arquivo-mora"><span>Próximo:</span> Onde o arquivo mora</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

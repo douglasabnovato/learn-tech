@@ -1,0 +1,276 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A conta longe do mundo | Paradigmas em Python | learnTECH</title>
+    <meta name="description" content="Função pura, efeito colateral, map, filter e geradores." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/a-conta-longe-do-mundo" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A conta longe do mundo | Paradigmas em Python | learnTECH" />
+    <meta property="og:description" content="Função pura, efeito colateral, map, filter e geradores." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/paradigmas-em-python/a-conta-longe-do-mundo" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/paradigmas-em-python">Paradigmas em Python</a></li>
+            <li><span aria-current="page">A conta longe do mundo</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Paradigmas em Python: capítulo 7 de 8</p>
+        <h1>A conta longe do mundo</h1>
+        <p class="faixa__resumo">Função pura, efeito colateral, map, filter e geradores.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>9 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-conta-longe-do-mundo">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-separar-a-conta-do-mundo">A ideia central: separar a conta do mundo</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-caderno-de-chuva">Exemplo completo: o caderno de chuva</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-tornar-um-trecho-puro">Passo a passo: tornar um trecho puro</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-pura-ou-nao">Pura ou não</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-quais-sao-puras">1. Quais são puras?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-bom-dia-testado">2. Bom dia testado</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-a-ficha-nova">3. A ficha nova</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-funcoes-que-recebem-e-fabricam">Funções que recebem e fabricam</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-preco-e-depois-nome">4. Preço e depois nome</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-os-tres-dizem-2">5. Os três dizem 2</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-meia-para-estudante">6. Meia para estudante</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-so-quando-pedem">Só quando pedem</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-lista-sem-fim">7. Lista sem fim</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-lote-esquecido">8. O lote esquecido</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-9-quando-o-reduce-atrapalha">9. Quando o reduce atrapalha</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-uma-planilha-maior-que-a-memoria">1. Uma planilha maior que a memória</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-preparar-entregar-e-limpar">2. Preparar, entregar e limpar</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-relatorio-que-so-funciona-hoje">3. O relatório que só funciona hoje</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>A mesma entrada, sempre a mesma saída, e nada mudou em volta. Código assim é o mais fácil de testar, e o Python permite escrever boa parte do programa desse jeito.</p>
+<h3 id="a-ideia-central-separar-a-conta-do-mundo">A ideia central: separar a conta do mundo</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: separar a conta do mundo: Ideia, O que quer dizer, Exemplo" tabindex="0"><table>
+<thead><tr><th scope="col">Ideia</th><th scope="col">O que quer dizer</th><th scope="col">Exemplo</th></tr></thead>
+<tbody>
+<tr><td>função pura</td><td>só depende do que recebe, só devolve</td><td><code>media(notas)</code></td></tr>
+<tr><td>efeito colateral</td><td>muda ou consulta algo de fora</td><td>gravar, imprimir, ler a hora</td></tr>
+<tr><td>dado imutável</td><td>em vez de alterar, cria outro</td><td><code>{**ficha, 'idade': 31}</code></td></tr>
+<tr><td>função de ordem superior</td><td>recebe ou devolve função</td><td><code>sorted(itens, key=...)</code></td></tr>
+<tr><td>preguiça</td><td>calcula só quando pedem</td><td>gerador</td></tr>
+</tbody></table></div>
+<p>Um programa sem efeito nenhum não serve para nada: ninguém vê o resultado. O objetivo é juntar os efeitos nas <strong>bordas</strong> e deixar o miolo puro.</p>
+<h3 id="exemplo-completo-o-caderno-de-chuva">Exemplo completo: o caderno de chuva</h3>
+<p>Um voluntário anota a chuva de cada dia, em milímetros. <code>None</code> é dia sem medida. Queremos o resumo por mês.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>from collections import namedtuple
+
+Dia = namedtuple('Dia', 'mes chuva')
+caderno = [Dia('jan', 12), Dia('jan', None), Dia('fev', 0), Dia('jan', 30), Dia('fev', 8)]
+
+def medidos(dias):
+    return [d for d in dias if d.chuva is not None]
+
+def do_mes(dias, mes):
+    return [d.chuva for d in dias if d.mes == mes]
+
+def resumir(dias):
+    validos = medidos(dias)
+    meses = dict.fromkeys(d.mes for d in validos)
+    return {mes: {'total': sum(do_mes(validos, mes)), 'dias': len(do_mes(validos, mes))} for mes in meses}
+
+print(resumir(caderno))
+print(resumir(caderno) == resumir(caderno), len(caderno))</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>{'jan': {'total': 42, 'dias': 2}, 'fev': {'total': 8, 'dias': 2}}
+True 5</samp></pre>
+<p>Cada função faz um passo, e nenhuma altera o caderno. Para testar <code>resumir</code>, basta uma lista escrita à mão, sem arquivo nem tela. Repare que fevereiro tem um dia de chuva 0, que <strong>conta</strong> como medido.</p>
+<p><strong><code>map</code> e <code>filter</code> ou compreensão?</strong> As duas formas dão o mesmo. A compreensão costuma ser mais fácil de ler em Python:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>notas = [4, 7, 9]
+print(list(map(lambda n: n + 1, filter(lambda n: n &gt;= 5, notas))))
+print([n + 1 for n in notas if n &gt;= 5])</code></pre></div>
+<pre class="guia-tela" tabindex="0"><samp>[8, 10]
+[8, 10]</samp></pre>
+<h3 id="passo-a-passo-tornar-um-trecho-puro">Passo a passo: tornar um trecho puro</h3>
+<ol>
+<li>Sublinhe tudo o que o trecho lê e muda fora dele: arquivo, hora, tela, variável global.</li>
+<li>Transforme o que ele <strong>lê</strong> em parâmetro.</li>
+<li>Transforme o que ele <strong>muda</strong> em valor devolvido.</li>
+<li>Deixe leitura e gravação numa função pequena, na borda.</li>
+<li>Teste o miolo com três listas feitas à mão, uma delas vazia.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Tirei a leitura da hora, ou de um arquivo, de dentro de uma conta e passei o valor como parâmetro.</span></label></li>
+</ul>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Função pura: a mesma entrada, sempre a mesma saída, e nada mudou em volta.</p>
+<h3 id="exercicios-pura-ou-nao">Pura ou não</h3>
+<h4 id="exercicios-1-quais-sao-puras">1. Quais são puras?</h4>
+<p><strong>Enunciado.</strong> Entre <code>len</code>, <code>print</code>, <code>random.random</code>, <code>sorted</code> e <code>lista.sort</code>, quais são funções puras?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> <code>print</code> escreve na tela, <code>random.random</code> muda a cada chamada, e <code>sort</code> altera a própria lista.</p>
+<p><strong>Resposta:</strong> <strong>só <code>len</code> e <code>sorted</code> são puras</strong>. <code>sorted</code> devolve outra lista e não mexe na original.</p>
+</div></details>
+<h4 id="exercicios-2-bom-dia-testado">2. Bom dia testado</h4>
+<p><strong>Enunciado.</strong> A função <code>saudacao</code> lê o relógio e responde bom dia, boa tarde ou boa noite. Como testar às três da tarde se ela diz bom dia de manhã?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Enquanto ela ler o relógio, a resposta depende da hora do teste. Tire a leitura de dentro.</p>
+<p><strong>Resposta:</strong> <strong>faça com que ela receba a hora: <code>saudacao(11)</code></strong>. Quem chama passa a hora de agora.</p>
+</div></details>
+<h4 id="exercicios-3-a-ficha-nova">3. A ficha nova</h4>
+<p><strong>Enunciado.</strong> O que mostra a última linha?</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>ficha = {'nome': 'Ana', 'idade': 30}
+nova = {**ficha, 'idade': 31}
+print(ficha['idade'], nova['idade'])</code></pre></div>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> As chaves duplas criam outro dicionário, com os dados da ficha e a idade trocada.</p>
+<p><strong>Resposta:</strong> <strong><code>30 31</code>: a ficha original não mudou</strong>. Vale para um nível: uma lista dentro dela seria a mesma nas duas.</p>
+</div></details>
+<h3 id="exercicios-funcoes-que-recebem-e-fabricam">Funções que recebem e fabricam</h3>
+<h4 id="exercicios-4-preco-e-depois-nome">4. Preço e depois nome</h4>
+<p><strong>Enunciado.</strong> Uma lista tem pares de nome e preço. Como ordenar pelo preço e, no empate, pelo nome?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> O <code>sorted</code> compara o que a função <code>key</code> devolver. Uma tupla é comparada da esquerda para a direita.</p>
+<p><strong>Resposta:</strong> <strong>com <code>key=lambda item: (item[1], item[0])</code></strong>: primeiro o preço, depois o nome.</p>
+</div></details>
+<h4 id="exercicios-5-os-tres-dizem-2">5. Os três dizem 2</h4>
+<p><strong>Enunciado.</strong> Os botões foram criados com <code>[lambda: n for n in range(3)]</code>. Por que os três respondem 2?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Cada função guarda o nome <code>n</code>, e não o valor da hora. Quando é chamada, o laço já acabou.</p>
+<p><strong>Resposta:</strong> <strong>todas olham o mesmo <code>n</code>, que terminou em 2</strong>. Com <code>lambda n=n: n</code>, cada uma guarda o seu.</p>
+</div></details>
+<h4 id="exercicios-6-meia-para-estudante">6. Meia para estudante</h4>
+<p><strong>Enunciado.</strong> <code>desconto(50)</code> devolve uma função que cobra a metade. Como essa função sabe do 50 depois que <code>desconto</code> terminou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> A função de dentro leva consigo os nomes de fora de que precisa. Cada chamada de <code>desconto</code> cria um nome novo, e por isso aqui não acontece a surpresa do exercício anterior.</p>
+<p><strong>Resposta:</strong> <strong>ela continua ligada ao nome de fora, que ainda vale 50</strong>. Isso se chama fechamento; 1.990 centavos viram 995.</p>
+</div></details>
+<h3 id="exercicios-so-quando-pedem">Só quando pedem</h3>
+<h4 id="exercicios-7-lista-sem-fim">7. Lista sem fim</h4>
+<p><strong>Enunciado.</strong> Você quer os cinco primeiros quadrados que terminam em 6, sem saber até onde procurar. Dá para começar de uma lista que não tem fim?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> O gerador calcula um valor por vez, quando pedem. Basta parar de pedir no quinto.</p>
+<p><strong>Resposta:</strong> <strong>dá, com <code>count(1)</code> e <code>islice</code>, do módulo <code>itertools</code>: 16, 36, 196, 256 e 576</strong>.</p>
+</div></details>
+<h4 id="exercicios-8-o-lote-esquecido">8. O lote esquecido</h4>
+<p><strong>Enunciado.</strong> Uma função entrega sete fichas em lotes de três. O programa mostra só dois lotes. O que faltou?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> 3 + 3 = 6. A sétima ficha ficou num lote que nunca encheu.</p>
+<p><strong>Resposta:</strong> <strong>entregar o último lote, mesmo incompleto, depois do laço</strong>.</p>
+</div></details>
+<h4 id="exercicios-9-quando-o-reduce-atrapalha">9. Quando o reduce atrapalha</h4>
+<p><strong>Enunciado.</strong> Alguém somou uma lista com <code>reduce(lambda a, b: a + b, lista)</code>. O que você sugere?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 9</span></summary><div>
+<p><strong>Resolução.</strong> Já existe um nome para essa conta, e quem lê entende na hora.</p>
+<p><strong>Resposta:</strong> <strong>use <code>sum(lista)</code>: o nome diz o que faz</strong>. O mesmo vale para <code>max</code>, <code>any</code> e <code>''.join</code>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>As fontes foram lidas em 27/12/2026.</p>
+<h3 id="usos-praticos-1-uma-planilha-maior-que-a-memoria">1. Uma planilha maior que a memória</h3>
+<p>O leitor do módulo <code>csv</code> trata as linhas do arquivo conforme elas são pedidas, e devolve cada uma como uma lista de textos. Os números também chegam como texto, porque ele não converte nada sozinho.</p>
+<p><strong>O que fazer:</strong> use o leitor dentro de um <code>for</code> e some enquanto lê. Não faça <code>list(leitor)</code> com um arquivo enorme: isso traz tudo para a memória. E converta os números você mesmo.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener noreferrer">Python, módulo csv (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-2-preparar-entregar-e-limpar">2. Preparar, entregar e limpar</h3>
+<p>No pytest, uma função de preparo com <code>yield</code> cria o que o teste precisa e entrega. Quando o teste acaba, ela continua da linha seguinte e limpa. A documentação recomenda esse jeito.</p>
+<p><strong>O que fazer:</strong> se o teste cria um arquivo, ponha a criação antes do <code>yield</code> e a remoção depois. E veja se a conta testada não poderia ser pura, sem arquivo nenhum.</p>
+<p><strong>Fonte:</strong> <a href="https://docs.pytest.org/en/stable/how-to/fixtures.html" target="_blank" rel="noopener noreferrer">pytest, funções de preparo (em inglês)<span class="sr-only"> (abre em nova aba)</span></a></p>
+<h3 id="usos-praticos-3-o-relatorio-que-so-funciona-hoje">3. O relatório que só funciona hoje</h3>
+<p>Um relatório de atrasos lê a data de hoje dentro da conta. Na segunda-feira, alguém quer refazer o de sexta e não consegue: o resultado sempre usa a data do dia.</p>
+<p><strong>O que fazer:</strong> receba a data como parâmetro. Quem chama passa a de hoje; quem confere passa a que quiser.</p>
+<p><strong>Exemplo nosso, inventado:</strong> o relatório de atrasos.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Paradigmas de Linguagens de Programação em Python do curso de Análise e Desenvolvimento de Sistemas do Tecnólogo da Estácio em 2023. O texto, os exemplos, o código e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/paradigmas-em-python/todo-x-e-um-y"><span>Anterior:</span> Todo X é um Y?</a>
+          <a class="passar__depois" href="/disciplinas/paradigmas-em-python/o-contador-que-perde-visitas"><span>Próximo:</span> O contador que perde visitas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

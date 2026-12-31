@@ -209,10 +209,10 @@ console.log(Number(''), Number('2 reais'), parseInt('2 reais', 10));</code></pre
 <p><strong>Resposta:</strong> <strong>sai 1, 10, 9</strong>. Para os números, use <code>sort((a, b) =&gt; a - b)</code>, que dá 1, 9, 10.</p>
 </div></details>
 <h4 id="exercicios-2-o-buraco">2. O buraco</h4>
-<p><strong>Enunciado.</strong> Um vetor tem as letras a, b e c. Você tira a segunda com <code>delete letras[1]</code>. Quantos itens o <code>length</code> conta?</p>
+<p><strong>Enunciado.</strong> O mural tem 5 avisos. O programa tirou 2 deles com <code>delete</code>, e a página escreve <code>avisos.length</code>. Que número aparece?</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
 <p><strong>Resolução.</strong> O <code>delete</code> esvazia o lugar, mas não fecha o buraco.</p>
-<p><strong>Resposta:</strong> <strong>três: a posição 1 ficou vazia</strong>. Use <code>letras.splice(1, 1)</code>, que tira de verdade.</p>
+<p><strong>Resposta:</strong> <strong>5, e não 3</strong>. Para tirar de verdade, use <code>filter</code>, que devolve uma lista só com os avisos que ficam.</p>
 </div></details>
 <h4 id="exercicios-3-dois-nomes">3. Dois nomes</h4>
 <p><strong>Enunciado.</strong> Depois de <code>const lista = avisos</code>, você faz <code>lista.push(novo)</code>. O <code>avisos</code> mudou?</p>

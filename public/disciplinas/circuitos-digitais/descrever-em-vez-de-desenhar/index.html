@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Descrever em vez de desenhar | Circuitos Digitais | learnTECH</title>
+    <meta name="description" content="Uma memória pequena faz o papel de qualquer porta. Com milhares delas, o chip vira o circuito que você descrever." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/descrever-em-vez-de-desenhar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Descrever em vez de desenhar | Circuitos Digitais | learnTECH" />
+    <meta property="og:description" content="Uma memória pequena faz o papel de qualquer porta. Com milhares delas, o chip vira o circuito que você descrever." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/circuitos-digitais/descrever-em-vez-de-desenhar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/circuitos-digitais">Circuitos Digitais</a></li>
+            <li><span aria-current="page">Descrever em vez de desenhar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Circuitos Digitais: capítulo 8 de 10</p>
+        <h1>Descrever em vez de desenhar</h1>
+        <p class="faixa__resumo">Uma memória pequena faz o papel de qualquer porta. Com milhares delas, o chip vira o circuito que você descrever.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/descrever-em-vez-de-desenhar">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-memoria-faz-o-papel-da-porta">A ideia central: a memória faz o papel da porta</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-portao-em-quatro-tabelas">Exemplo completo: o portão em quatro tabelas</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-descricao">A descrição</a></li>
+                  <li class="guia-sumario__n3"><a href="#parece-programa-e-nao-e">Parece programa, e não é</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-do-papel-ao-chip">Passo a passo: do papel ao chip</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-tabelas">Tabelas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-dois-ou-mais-em-oito-bits">1. Dois ou mais, em oito bits</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-nove-grupos-sete-lugares">2. Nove grupos, sete lugares</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-o-placar-na-memoria">3. O placar na memória</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-cinco-letras">4. Cinco letras</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-ler-a-descricao">Ler a descrição</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-troca">5. A troca</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-a-trava-sem-querer">6. A trava sem querer</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-o-que-nao-cabe">O que não cabe</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-trinta-e-duas-voltas">7. Trinta e duas voltas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-quinta-letra">8. A quinta letra</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-um-buscador-com-circuito-proprio">1. Um buscador com circuito próprio</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-semaforo-refeito-sem-ferro-de-solda">2. O semáforo refeito sem ferro de solda</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-a-trava-que-ninguem-pediu">3. A trava que ninguém pediu</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Existe um chip que chega vazio. Você manda um arquivo, e ele vira o circuito que quiser: um portão, um relógio, um processador pequeno. Amanhã manda outro, e ele vira outra coisa. Por dentro, o truque você já conhece: uma tabela respondendo no lugar de portas.</p>
+<p><strong>Antes de começar:</strong> o mux com a tabela nos dados, do <a href="/disciplinas/circuitos-digitais/uma-torneira-para-muitos-canos">capítulo 3</a>, e o portão, do <a href="/disciplinas/circuitos-digitais/um-botao-so">capítulo 7</a>.</p>
+<h3 id="a-ideia-central-a-memoria-faz-o-papel-da-porta">A ideia central: a memória faz o papel da porta</h3>
+<p>Uma memória de 16 lugares, com um bit em cada, tem 4 fios de endereço. Ligue quatro letras no endereço e escreva a tabela nos lugares. Ela responde como <strong>qualquer</strong> circuito de quatro letras. Chama-se <strong>LUT</strong>, tabela de consulta.</p>
+<p>São 2¹⁶ = 65.536 circuitos possíveis, e todos custam o mesmo e demoram o mesmo. Um chip <strong>FPGA</strong> tem milhares de <a href="https://en.wikipedia.org/wiki/Lookup_table" target="_blank" rel="noopener noreferrer">LUTs<span class="sr-only"> (abre em nova aba)</span></a>, flip-flops ao lado e fios que se ligam por configuração. Uma família pequena vai de <a href="https://www.latticesemi.com/iCE40" target="_blank" rel="noopener noreferrer">384 a 7.680<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p><strong>Antes dela, os PLDs.</strong> Um <a href="https://en.wikipedia.org/wiki/Programmable_logic_device" target="_blank" rel="noopener noreferrer">PLD<span class="sr-only"> (abre em nova aba)</span></a> guarda a soma de grupos do capítulo 1 em forma de grade: uma fileira de E, uma de OU, e pontos que se ligam ou não.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a memória faz o papel da porta: Peça, Os E, Os OU" tabindex="0"><table>
+<thead><tr><th scope="col">Peça</th><th scope="col">Os E</th><th scope="col">Os OU</th></tr></thead>
+<tbody>
+<tr><td><strong>ROM</strong></td><td>fixos: todos os casos</td><td>programáveis</td></tr>
+<tr><td><strong>PLA</strong></td><td>programáveis</td><td>programáveis</td></tr>
+<tr><td><strong>PAL</strong></td><td>programáveis</td><td>fixos: poucos grupos por saída</td></tr>
+<tr><td><strong>CPLD</strong></td><td>como na PAL, em vários blocos</td><td>como na PAL, com fios entre os blocos</td></tr>
+</tbody></table></div>
+<p>Numa PAL, <strong>simplificar vale muito</strong>: se a saída só aceita 7 grupos, a de 8 não entra. Na FPGA, que usa LUTs, a conta é outra, como se vê a seguir.</p>
+<h3 id="exemplo-completo-o-portao-em-quatro-tabelas">Exemplo completo: o portão em quatro tabelas</h3>
+<p>O próximo P e o próximo Q dependem de P, Q, B e F: quatro letras. Uma LUT para cada. Os 16 bits, escritos em hexadecimal, com o caso 15 à esquerda:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o portão em quatro tabelas: O que calcula, Conteúdo da LUT" tabindex="0"><table>
+<thead><tr><th scope="col">O que calcula</th><th scope="col">Conteúdo da LUT</th></tr></thead>
+<tbody>
+<tr><td>próximo P</td><td><code>F1E0</code></td></tr>
+<tr><td>próximo Q</td><td><code>34BC</code></td></tr>
+</tbody></table></div>
+<p>Mais duas para o motor, &quot;sobe&quot; e &quot;desce&quot;. Total: <strong>4 LUTs e 2 flip-flops</strong>. Repare: aqui, simplificar com o capítulo 1 <strong>não economiza nada</strong>. A tabela tem 16 lugares de qualquer jeito. A economia volta quando a conta passa de quatro letras.</p>
+<h3 id="a-descricao">A descrição</h3>
+<p>Ninguém preenche isso à mão. Descreve-se o circuito em uma linguagem, como Verilog ou VHDL, e um programa de síntese, como o <a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/" target="_blank" rel="noopener noreferrer">Yosys<span class="sr-only"> (abre em nova aba)</span></a>, faz as tabelas:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>module garagem(input clk, input reinicia, input b, input f,
+               output sobe, output desce);
+  localparam FECHADA = 2'b00, ABRINDO = 2'b01, ABERTA = 2'b11, FECHANDO = 2'b10;
+  reg [1:0] estado, proximo;
+
+  always @(*) begin
+    proximo = estado;
+    case (estado)
+      FECHADA:  if (b) proximo = ABRINDO;
+      ABRINDO:  if (f) proximo = ABERTA;  else if (b) proximo = FECHANDO;
+      ABERTA:   if (b) proximo = FECHANDO;
+      FECHANDO: if (f) proximo = FECHADA; else if (b) proximo = ABRINDO;
+    endcase
+  end
+
+  always @(posedge clk)
+    if (reinicia) estado &lt;= FECHADA; else estado &lt;= proximo;
+
+  assign sobe  = (estado == ABRINDO);
+  assign desce = (estado == FECHANDO);
+endmodule</code></pre></div>
+<p>O <code>reinicia</code> só vale na subida do relógio: por isso se chama reinício <strong>síncrono</strong>. Este código <strong>não foi executado aqui</strong>. A mesma tabela, em JavaScript, foi testada caso a caso.</p>
+<p>A <a href="/laboratorio/descrever-em-vez-de-desenhar">demonstração</a> acha a resposta do portão dentro da tabela e compara a troca feita junto com a feita em ordem.</p>
+<h3 id="parece-programa-e-nao-e">Parece programa, e não é</h3>
+<p><strong>Tudo acontece ao mesmo tempo.</strong> As três partes acima não são passos: são três pedaços de circuito, ligados o tempo todo.</p>
+<p><strong><code>&lt;=</code> olha o valor de antes.</strong> Na subida do relógio, <code>a &lt;= b; b &lt;= a;</code> <strong>troca</strong> os dois. Com <code>=</code>, em sequência, os dois ficariam iguais.</p>
+<p><strong>Esquecer um caso cria memória.</strong> Num bloco sem relógio, se algum caminho não diz quanto vale a saída, a única interpretação é &quot;fica como estava&quot;. Nasce uma trava que ninguém pediu. Por isso a linha <code>proximo = estado;</code> vem primeiro.</p>
+<p><strong>Um laço não repete no tempo.</strong> Ele copia circuito: 8 voltas são 8 cópias.</p>
+<h3 id="passo-a-passo-do-papel-ao-chip">Passo a passo: do papel ao chip</h3>
+<ol>
+<li>Desenhe os estados e os registradores antes de escrever.</li>
+<li>Separe o que calcula do que guarda.</li>
+<li>Dê um valor a cada saída em todos os caminhos.</li>
+<li><strong>Simule</strong> antes de tudo, com as passagens proibidas também.</li>
+<li>Sintetize e leia os avisos. &quot;Trava inferida&quot; quase sempre é defeito.</li>
+<li>Confira o tempo: o caminho mais longo cabe no relógio?</li>
+<li>Só então ligue um motor de verdade, com um jeito de desligar à mão.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escreva a tabela de &quot;porta fechada <strong>e</strong> cinto preso, <strong>ou</strong> motor desligado&quot; com 8 bits. Que número dá?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>LUT é a tabela de consulta: as letras são o endereço, e a resposta está guardada.</p>
+<h3 id="exercicios-tabelas">Tabelas</h3>
+<h4 id="exercicios-1-dois-ou-mais-em-oito-bits">1. Dois ou mais, em oito bits</h4>
+<p><strong>Enunciado.</strong> O &quot;dois ou mais&quot; de A, B e C, em uma tabela de 8 bits, com o caso 7 à esquerda?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Casos 3, 5, 6 e 7: <code>11101000</code>, ou <strong><code>E8</code></strong>.</p>
+</div></details>
+<h4 id="exercicios-2-nove-grupos-sete-lugares">2. Nove grupos, sete lugares</h4>
+<p><strong>Enunciado.</strong> Uma saída precisa de 9 grupos. A PAL aceita 7 por saída. E agora?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Simplifique mais, ou faça o <strong>contrário</strong> da função, que pode ter menos grupos, e negue no fim. Ou use duas saídas: a segunda recebe a primeira como entrada.</p>
+</div></details>
+<h4 id="exercicios-3-o-placar-na-memoria">3. O placar na memória</h4>
+<p><strong>Enunciado.</strong> O placar de sete riscos tem 4 fios de entrada. Quantos bits ele ocupa numa memória?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> São 16 lugares com 7 bits cada: 16 × 7 = <strong>112</strong>.</p>
+</div></details>
+<h4 id="exercicios-4-cinco-letras">4. Cinco letras</h4>
+<p><strong>Enunciado.</strong> Um &quot;ou&quot; de 5 letras cabe em uma LUT de 4?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Não. Usa <strong>2</strong>: a primeira junta quatro, e a segunda junta o resultado com a quinta.</p>
+</div></details>
+<h3 id="exercicios-ler-a-descricao">Ler a descrição</h3>
+<h4 id="exercicios-5-a-troca">5. A troca</h4>
+<p><strong>Enunciado.</strong> Se a = 1 e b = 0, quanto valem os dois depois de <code>a &lt;= b; b &lt;= a;</code> numa subida?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> a = 0 e b = 1. Com <code>=</code>, os dois ficariam em 0.</p>
+</div></details>
+<h4 id="exercicios-6-a-trava-sem-querer">6. A trava sem querer</h4>
+<p><strong>Enunciado.</strong> O que falta em <code>always @(*) if (x) y = 1;</code>, num bloco sem relógio?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Dizer quanto vale y com x em 0. Assim, nasce uma trava, e y nunca volta a 0.</p>
+</div></details>
+<h3 id="exercicios-o-que-nao-cabe">O que não cabe</h3>
+<h4 id="exercicios-7-trinta-e-duas-voltas">7. Trinta e duas voltas</h4>
+<p><strong>Enunciado.</strong> Um laço de 32 voltas soma 32 números numa volta de relógio. Qual é o problema?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> São somadores em fila: caminho enorme e relógio lento. Some em várias voltas, ou em árvore.</p>
+</div></details>
+<h4 id="exercicios-8-a-quinta-letra">8. A quinta letra</h4>
+<p><strong>Enunciado.</strong> O obstáculo do capítulo 7 entra na conta. Cabe em uma LUT de 4 por bit?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Não: são 5 letras. Duas LUTs de 4 e um mux fazem qualquer função de cinco.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-um-buscador-com-circuito-proprio">1. Um buscador com circuito próprio</h3>
+<p>A Microsoft pôs FPGAs nos servidores do buscador Bing. Num teste de 2012, eram 1.632 máquinas. Em 2013, as árvores de decisão, uma parte da conta da busca, rodaram <strong>40 vezes</strong> mais depressa que só com o processador.</p>
+<p>Quarenta vezes é o ganho daquela parte, e não da busca inteira. E a graça da FPGA está no resto da história: as mesmas peças, com outra descrição, depois serviram para outros trabalhos, sem trocar o chip.</p>
+<p><strong>Fonte:</strong> <a href="https://www.microsoft.com/en-us/research/project/project-catapult/" target="_blank" rel="noopener noreferrer">Microsoft Research, Project Catapult<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. O comentário do segundo parágrafo é nosso.</p>
+<h3 id="usos-praticos-2-o-semaforo-refeito-sem-ferro-de-solda">2. O semáforo refeito sem ferro de solda</h3>
+<p><strong>Exemplo nosso.</strong> Um grupo fez um semáforo num chip configurável. No dia da mostra, pediram um botão de pedestre. Numa placa de portas soltas, seria outra placa. Ali foram seis linhas de descrição, uma simulação e um arquivo novo.</p>
+<h3 id="usos-praticos-3-a-trava-que-ninguem-pediu">3. A trava que ninguém pediu</h3>
+<p><strong>Exemplo nosso.</strong> Uma luz acendia e nunca mais apagava. O programa de síntese tinha avisado: &quot;trava inferida&quot;. Faltava dizer quanto valia a saída no outro caso. Desde então, a equipe só entrega com a lista de avisos vazia.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Circuitos Digitais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/circuitos-digitais/um-botao-so"><span>Anterior:</span> Um botão só</a>
+          <a class="passar__depois" href="/disciplinas/circuitos-digitais/pecas-que-ja-vem-prontas"><span>Próximo:</span> Peças que já vêm prontas</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

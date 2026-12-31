@@ -96,7 +96,7 @@
                   <li class="guia-sumario__n4"><a href="#exercicios-4-a-fila-mais-vazia">4. A fila mais vazia</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-5-onde-vai-o-zero">5. Onde vai o zero?</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-6-cidades-e-semanas">6. Cidades e semanas</a></li>
-                  <li class="guia-sumario__n4"><a href="#exercicios-7-e-a-mesma-dos-dois-lados">7. É a mesma dos dois lados?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-quem-ja-jogou-contra-quem">7. Quem já jogou contra quem?</a></li>
                   <li class="guia-sumario__n3"><a href="#exercicios-mudar-de-lugar">Mudar de lugar</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-8-o-ponto-mais-alto">8. O ponto mais alto</a></li>
                   <li class="guia-sumario__n4"><a href="#exercicios-9-um-quarto-de-volta">9. Um quarto de volta</a></li>
@@ -281,15 +281,15 @@ for (int i = 0; i &lt; 2; i++) {
 <p><strong>Resolução.</strong> São dois pares de laços. No primeiro, a cidade está fora e a semana, dentro. No segundo, é o contrário, e <code>chuva[i][j]</code> <strong>não muda</strong>: a cidade continua sendo o primeiro número.</p>
 <p><strong>Resposta:</strong> programa <code>chuva.c</code>.</p>
 </div></details>
-<h4 id="exercicios-7-e-a-mesma-dos-dois-lados">7. É a mesma dos dois lados?</h4>
-<p><strong>Enunciado.</strong> Numa tabela de distâncias entre cidades, ir de 0 a 2 tem de dar o mesmo que voltar de 2 a 0. Confira se a tabela está certa.</p>
+<h4 id="exercicios-7-quem-ja-jogou-contra-quem">7. Quem já jogou contra quem?</h4>
+<p><strong>Enunciado.</strong> Num campeonato de 4 times, <code>jogou[i][j]</code> vale 1 se o time <code>i</code> já jogou contra o <code>j</code>, e 0 se ainda não. Se o 0 jogou contra o 2, o 2 jogou contra o 0. Ache onde a tabela se contradiz.</p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
 <p><strong>Resposta em C:</strong></p>
-<div class="guia-copiavel"><pre tabindex="0"><code>int d[3][3] = {{0, 5, 9}, {5, 0, 4}, {9, 3, 0}};
+<div class="guia-copiavel"><pre tabindex="0"><code>int jogou[4][4] = {{0, 1, 1, 0}, {1, 0, 0, 1}, {1, 0, 0, 1}, {0, 1, 0, 0}};
 int erros = 0;
-for (int i = 0; i &lt; 3; i++) {
+for (int i = 0; i &lt; 4; i++) {
     for (int j = 0; j &lt; i; j++) {
-        if (d[i][j] != d[j][i]) {
+        if (jogou[i][j] != jogou[j][i]) {
             printf(&quot;%d e %d\n&quot;, i, j);
             erros++;
         }
@@ -297,9 +297,9 @@ for (int i = 0; i &lt; 3; i++) {
 }
 printf(&quot;%d erro\n&quot;, erros);</code></pre></div>
 <p>Na tela:</p>
-<pre class="guia-tela" tabindex="0"><samp>2 e 1
+<pre class="guia-tela" tabindex="0"><samp>3 e 2
 1 erro</samp></pre>
-<p><strong>Resolução.</strong> O limite do segundo laço é <code>j &lt; i</code>: olha só o que está abaixo da diagonal. Com <code>j &lt; 3</code>, cada erro apareceria duas vezes.</p>
+<p><strong>Resolução.</strong> Cada jogo aparece duas vezes na tabela, uma de cada lado da diagonal. O limite do segundo laço é <code>j &lt; i</code>: olha só o que está abaixo dela. Com <code>j &lt; 4</code>, cada erro apareceria duas vezes.</p>
 </div></details>
 <h3 id="exercicios-mudar-de-lugar">Mudar de lugar</h3>
 <h4 id="exercicios-8-o-ponto-mais-alto">8. O ponto mais alto</h4>

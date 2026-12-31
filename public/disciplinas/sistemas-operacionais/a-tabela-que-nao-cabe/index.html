@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A tabela que não cabe | Sistemas Operacionais | learnTECH</title>
+    <meta name="description" content="A tabela de páginas pode ser maior que a memória. Vários níveis, a TLB, o tamanho da página e quantos quadros dar a cada um." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais/a-tabela-que-nao-cabe" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="A tabela que não cabe | Sistemas Operacionais | learnTECH" />
+    <meta property="og:description" content="A tabela de páginas pode ser maior que a memória. Vários níveis, a TLB, o tamanho da página e quantos quadros dar a cada um." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/sistemas-operacionais/a-tabela-que-nao-cabe" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/sistemas-operacionais">Sistemas Operacionais</a></li>
+            <li><span aria-current="page">A tabela que não cabe</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Sistemas Operacionais: capítulo 9 de 10</p>
+        <h1>A tabela que não cabe</h1>
+        <p class="faixa__resumo">A tabela de páginas pode ser maior que a memória. Vários níveis, a TLB, o tamanho da página e quantos quadros dar a cada um.</p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/a-tabela-que-nao-cabe">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-traduzir-nao-pode-custar-mais-que-ler">A ideia central: traduzir não pode custar mais que ler</a></li>
+                  <li class="guia-sumario__n3"><a href="#uma-tabela-de-tabelas">Uma tabela de tabelas</a></li>
+                  <li class="guia-sumario__n3"><a href="#a-memoria-que-lembra-as-traducoes">A memória que lembra as traduções</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-as-traducoes-perdidas">Exemplo completo: as traduções perdidas</a></li>
+                  <li class="guia-sumario__n3"><a href="#de-que-tamanho-e-a-pagina">De que tamanho é a página?</a></li>
+                  <li class="guia-sumario__n3"><a href="#quantos-quadros-para-cada-um">Quantos quadros para cada um?</a></li>
+                  <li class="guia-sumario__n3"><a href="#detalhes-que-fazem-funcionar">Detalhes que fazem funcionar</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-o-programa-que-ficou-lento-com-mais-dados">Passo a passo: o programa que ficou lento com mais dados</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-enderecos-e-tabelas">Endereços e tabelas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-o-endereco-trinta-mil">1. O endereço trinta mil</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-paginas-de-64-kb">2. Páginas de 64 KB</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-tres-tabelas">3. Três tabelas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-a-conta-da-tlb">A conta da TLB</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-media-de-dois-niveis">4. A média de dois níveis</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-que-64-alcancam">5. O que 64 alcançam</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-as-1-954-perdas">6. As 1.954 perdas</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-quadros-para-todos">Quadros para todos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-programa-de-fotos">7. O programa de fotos</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-guloso">8. O guloso</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-banco-de-dados-e-as-paginas-grandes">1. O banco de dados e as páginas grandes</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-o-indice-do-indice">2. O índice do índice</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-filtro-de-fotos">3. O filtro de fotos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Andar numa tabela por linha ou por coluna muda as viagens à memória: por linha, os números vizinhos vêm juntos, e por coluna quase não se aproveita o que veio. Mas há uma segunda conta escondida, a da <strong>tradução</strong> do endereço. Num caso ela falha duas mil vezes. No outro, <strong>um milhão</strong>.</p>
+<p><strong>Primeira leitura:</strong> <a href="/disciplinas/sistemas-operacionais-ads/mais-memoria-do-que-existe">Mais memória do que existe</a>, com a tabela de páginas e a falta de página. Qual página sai está no <a href="/disciplinas/sistemas-operacionais/quem-sai-para-o-proximo-entrar">capítulo 5</a>. Aqui está o resto do projeto: a tabela, a pressa, o tamanho e a divisão entre os programas.</p>
+<p><strong>Antes de começar:</strong> o que é uma página e um quadro.</p>
+<h3 id="a-ideia-central-traduzir-nao-pode-custar-mais-que-ler">A ideia central: traduzir não pode custar mais que ler</h3>
+<p>Todo acesso à memória precisa da tradução. A tabela também está na memória. Então cada leitura viraria duas, ou mais. E a tabela é enorme. São dois problemas: <strong>tamanho</strong> e <strong>tempo</strong>.</p>
+<p><strong>O tamanho.</strong> Endereços de 32 bits, páginas de 4 KB e 4 bytes por linha da tabela. Nas contas em destaque, <code>*</code> é vezes, <code>/</code> é dividido por, <code>**</code> é elevado a, e o ponto faz o papel da vírgula: <code>2**32 / 2**12</code> dá 1.048.576 linhas, 4 MB por programa. Com 48 bits e 8 bytes por linha, são <code>2**36 * 8 / 2**30</code> dá 512 GB. Só de tabela, para <strong>cada</strong> programa.</p>
+<h3 id="uma-tabela-de-tabelas">Uma tabela de tabelas</h3>
+<p>Quase todo esse espaço está vazio: o programa usa um pouco no começo e um pouco no fim. Então corte a tabela em pedaços e só crie os que têm algo dentro. O endereço de 32 bits vira três partes: 10 bits, 10 bits e 12 bits.</p>
+<p>O endereço 4.206.629 dá:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Uma tabela de tabelas: Parte, Valor, Uso" tabindex="0"><table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+<tbody>
+<tr><td>primeira</td><td>1</td><td>linha da tabela principal, que diz onde está a segunda</td></tr>
+<tr><td>segunda</td><td>3</td><td>linha da segunda, que diz o quadro</td></tr>
+<tr><td>resto</td><td>37</td><td>posição dentro da página</td></tr>
+</tbody></table></div>
+<p>Um programa que usa as páginas 0, 1, 2, 1.024 e a última precisa da principal e de 3 pedaços: 4 tabelas de 4 KB, ou 16 KB. A inteira ocuparia 4 MB.</p>
+<p>Com 48 bits, são quatro níveis de 9 bits e 12 de resto. O Linux trabalha hoje com <a href="https://docs.kernel.org/mm/page_tables.html" target="_blank" rel="noopener noreferrer">até cinco<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>Há outro caminho: a tabela <strong>invertida</strong>, com uma linha por quadro que existe, e não por página possível. Fica pequena. Achar a página nela exige uma busca, feita com espalhamento.</p>
+<h3 id="a-memoria-que-lembra-as-traducoes">A memória que lembra as traduções</h3>
+<p>Com quatro níveis, uma leitura vira <strong>cinco</strong>. A saída é uma memória pequena e muito rápida, dentro do processador, com as últimas traduções: a <strong>TLB</strong>. Achou lá, pronto. Não achou, percorre os níveis e guarda.</p>
+<p>Com 100 ns por leitura e quatro níveis, sem contar o tempo da própria TLB:</p>
+<ul>
+<li>99% de acerto: <code>0.99*100 + 0.01*500</code> dá 104 ns;</li>
+<li>90% de acerto: <code>0.9*100 + 0.1*500</code> dá 140 ns.</li>
+</ul>
+<p>Ao trocar de processo, as traduções antigas <strong>não valem mais</strong>. Ou se apaga tudo, ou cada linha leva o número do dono.</p>
+<h3 id="exemplo-completo-as-traducoes-perdidas">Exemplo completo: as traduções perdidas</h3>
+<p>É o exemplo das linhas e colunas, contando agora só a TLB. A tabela tem 1.000 por 1.000 números, de 8 bytes. Uma linha ocupa quase duas páginas. A TLB do exemplo tem 64 lugares e tira a menos recente. As contas são de um programa nosso:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: as traduções perdidas: Como percorre, Lugares, Página, Traduções perdidas" tabindex="0"><table>
+<thead><tr><th scope="col">Como percorre</th><th scope="col">Lugares</th><th scope="col">Página</th><th scope="col">Traduções perdidas</th></tr></thead>
+<tbody>
+<tr><td>por linha</td><td>64</td><td>4 KB</td><td>1.954</td></tr>
+<tr><td>por coluna</td><td>64</td><td>4 KB</td><td><strong>1.000.000</strong></td></tr>
+<tr><td>por coluna</td><td>1.024</td><td>4 KB</td><td>2.938</td></tr>
+<tr><td>por coluna</td><td>64</td><td>2 MB</td><td>4</td></tr>
+</tbody></table></div>
+<p>Por linha, cada página é usada 512 vezes seguidas. Por coluna, cada número está em <strong>outra</strong> página: quando se volta à primeira, ela já saiu. É o caso da volta, do <a href="/disciplinas/sistemas-operacionais/quem-sai-para-o-proximo-entrar">capítulo 5</a>, em outro lugar.</p>
+<p>Trocar os laços conserta as duas contas, a da cache e a da TLB, e é de graça. Ter mais lugares ou páginas maiores só conserta a segunda. O Linux permite <a href="https://docs.kernel.org/admin-guide/mm/hugetlbpage.html" target="_blank" rel="noopener noreferrer">páginas de 2 MB<span class="sr-only"> (abre em nova aba)</span></a> para programas que usam muita memória, como bancos de dados.</p>
+<p>A <a href="/laboratorio/a-tabela-que-nao-cabe">demonstração</a> corta um endereço em três partes, enche a TLB por linha e por coluna e divide 6 quadros entre dois programas.</p>
+<h3 id="de-que-tamanho-e-a-pagina">De que tamanho é a página?</h3>
+<ul>
+<li><strong>Pequena:</strong> sobra pouco na última, e a tabela fica grande.</li>
+<li><strong>Grande:</strong> a tabela fica pequena, e sobra muito. Trazer do disco traz junto o que não se pediu.</li>
+</ul>
+<p>Para um programa de 1 MB, 8 bytes por linha, e meia página de sobra em média:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: De que tamanho é a página?: Página, Tabela mais sobra, em bytes" tabindex="0"><table>
+<thead><tr><th scope="col">Página</th><th scope="col">Tabela mais sobra, em bytes</th></tr></thead>
+<tbody>
+<tr><td>1.024</td><td>8.704</td></tr>
+<tr><td>2.048</td><td>5.120</td></tr>
+<tr><td>4.096</td><td><strong>4.096</strong></td></tr>
+<tr><td>8.192</td><td>5.120</td></tr>
+<tr><td>65.536</td><td>32.896</td></tr>
+</tbody></table></div>
+<p>O mínimo está onde as duas partes empatam: a raiz de <code>2*1048576*8</code>, que é 4.096. Mude o tamanho do programa, e o melhor muda.</p>
+<h3 id="quantos-quadros-para-cada-um">Quantos quadros para cada um?</h3>
+<p>Dois programas dividem 6 quadros. A dá voltas em 4 páginas. B, em 2. Cada um faz 40 pedidos, e cada um só tira páginas suas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quantos quadros para cada um?: Divisão, Faltas de A, Faltas de B" tabindex="0"><table>
+<thead><tr><th scope="col">Divisão</th><th scope="col">Faltas de A</th><th scope="col">Faltas de B</th></tr></thead>
+<tbody>
+<tr><td>3 e 3</td><td><strong>40</strong></td><td>2</td></tr>
+<tr><td>4 e 2</td><td>4</td><td>2</td></tr>
+</tbody></table></div>
+<p>Dividir por igual pareceu justo e foi péssimo. Duas escolhas:</p>
+<ul>
+<li><strong>local:</strong> cada um tem a sua cota e só tira página sua. Um não atrapalha o outro, mas a cota pode estar errada;</li>
+<li><strong>global:</strong> todos disputam todos os quadros. A divisão se ajusta sozinha, e um guloso pode deixar os outros sem nada.</li>
+</ul>
+<p>Para acertar a cota, há dois sinais. O <strong>conjunto de trabalho</strong>, visto no <a href="/disciplinas/sistemas-operacionais/quem-sai-para-o-proximo-entrar">capítulo 5</a>: as páginas usadas nos últimos pedidos. Com janela de 4 e os pedidos <code>1 2 1 3 2 1 7 8 7 8 7 9</code>, o conjunto passa de 1, 2, 3 para 1, 7, 8 e termina em 7, 8, 9: o programa mudou de assunto. E a <strong>frequência de faltas</strong>: falta muito, ganha quadros; falta quase nada, cede.</p>
+<p>Se nem assim cabe, reduza a quantidade de programas. É a hiperpaginação, da primeira leitura.</p>
+<h3 id="detalhes-que-fazem-funcionar">Detalhes que fazem funcionar</h3>
+<ul>
+<li><strong>Trazer só quando faltar</strong>, ou adivinhar e trazer as vizinhas. Quase todos misturam.</li>
+<li><strong>Quadros livres de reserva.</strong> Um processo de fundo grava as páginas mudadas antes da pressa. Na falta, já há lugar.</li>
+<li><strong>Repetir a instrução.</strong> A falta acontece no <strong>meio</strong> dela. O processador guarda o que é preciso para refazê-la do começo.</li>
+<li><strong>Página presa.</strong> Se o aparelho está gravando nela, ela não pode sair.</li>
+<li><strong>Página dividida.</strong> Duas tabelas apontam para o mesmo quadro. Marcada como &quot;só ler&quot;, ela é copiada quando alguém tenta mudar. É o truque do <code>fork</code>, do <a href="/disciplinas/sistemas-operacionais/pedir-ao-dono-da-casa">capítulo 1</a>.</li>
+<li><strong>Arquivo como memória.</strong> Uma região aponta para um arquivo, e ler dela traz as páginas dele.</li>
+</ul>
+<h3 id="passo-a-passo-o-programa-que-ficou-lento-com-mais-dados">Passo a passo: o programa que ficou lento com mais dados</h3>
+<ol>
+<li>Meça com metade e com o dobro dos dados. O tempo cresce mais que o dobro?</li>
+<li>Há faltas de página no disco? Falta memória.</li>
+<li>Não há? Olhe a cache: visite os dados em ordem e guarde junto o que se usa junto.</li>
+<li>Continua? Conte as páginas diferentes que uma volta do laço toca. Passa dos lugares da TLB?</li>
+<li>Divida o trabalho em blocos que caibam neles.</li>
+<li>Só depois pense em páginas grandes.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Escreva os dois laços na sua linguagem, com 5.000 por 5.000, e meça. Quantas vezes mais lento?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Nas contas em destaque, <code>*</code> é vezes, <code>/</code> é dividido por, <code>**</code> é elevado a, e o ponto faz o papel da vírgula.</p>
+<h3 id="exercicios-enderecos-e-tabelas">Endereços e tabelas</h3>
+<h4 id="exercicios-1-o-endereco-trinta-mil">1. O endereço trinta mil</h4>
+<p><strong>Enunciado.</strong> Páginas de 4 KB. O endereço 30.000 está em que página, e em que posição?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Página 7, porque <code>7*4096</code> dá 28.672. O resto: <code>30000 - 7*4096</code> dá <strong>1.328</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-paginas-de-64-kb">2. Páginas de 64 KB</h4>
+<p><strong>Enunciado.</strong> Endereços de 32 bits e páginas de 64 KB. Quantas linhas tem a tabela inteira?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Uma linha para cada página possível: <code>2**32 / 2**16</code> dá <strong>65.536</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-tres-tabelas">3. Três tabelas</h4>
+<p><strong>Enunciado.</strong> O programa usa as páginas 5, 6 e 2.000. Quantas tabelas, em dois níveis de 1.024?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> <strong>3</strong>: a principal, o pedaço de 0 a 1.023 e o de 1.024 a 2.047.</p>
+</div></details>
+<h3 id="exercicios-a-conta-da-tlb">A conta da TLB</h3>
+<h4 id="exercicios-4-a-media-de-dois-niveis">4. A média de dois níveis</h4>
+<p><strong>Enunciado.</strong> Dois níveis, 100 ns por leitura, 95% de acerto. Qual é a média de tempo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Quem erra lê três vezes: <code>0.95*100 + 0.05*300</code> dá <strong>110</strong> ns.</p>
+</div></details>
+<h4 id="exercicios-5-o-que-64-alcancam">5. O que 64 alcançam</h4>
+<p><strong>Enunciado.</strong> Quanta memória 64 traduções alcançam, com páginas de 4 KB? E com páginas de 2 MB?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> <code>64*4</code> dá <strong>256</strong> KB. <code>64*2</code> dá <strong>128</strong> MB.</p>
+</div></details>
+<h4 id="exercicios-6-as-1-954-perdas">6. As 1.954 perdas</h4>
+<p><strong>Enunciado.</strong> No exemplo do capítulo, por que andar por linha dá 1.954 perdas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> São 8.000.000 de bytes: <code>8000000/4096</code> dá 1.953,125. Toca-se em 1.954 páginas, uma vez cada.</p>
+</div></details>
+<h3 id="exercicios-quadros-para-todos">Quadros para todos</h3>
+<h4 id="exercicios-7-o-programa-de-fotos">7. O programa de fotos</h4>
+<p><strong>Enunciado.</strong> Um programa de fotos troca o conjunto de trabalho a cada foto. O que se vê no gráfico de faltas?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Picos a cada foto, e calma entre eles. Não é falta de memória.</p>
+</div></details>
+<h4 id="exercicios-8-o-guloso">8. O guloso</h4>
+<p><strong>Enunciado.</strong> Com escolha global, alguém abre um programa que lê 10 GB. O que acontece com os outros?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Perdem os quadros para ele, e ficam lentos ao voltar. Uma cota, ou tratar à parte quem lê uma vez só, protege os demais.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-o-banco-de-dados-e-as-paginas-grandes">1. O banco de dados e as páginas grandes</h3>
+<p>O PostgreSQL reserva um pedaço grande e seguido de memória, que todos os processos dele dividem. O manual explica que páginas grandes <strong>reduzem o trabalho</strong> nesse caso. Por padrão, ele tenta usá-las e, se o sistema não deixar, segue com as comuns.</p>
+<p>É a última linha da tabela deste capítulo: com páginas de 2 MB, poucas traduções alcançam muita memória. O manual também ensina a ligar a opção para valer, de modo que o banco nem comece sem elas.</p>
+<p><strong>Fonte:</strong> <a href="https://www.postgresql.org/docs/current/kernel-resources.html" target="_blank" rel="noopener noreferrer">PostgreSQL, recursos do núcleo<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A ligação com a tabela é nossa.</p>
+<h3 id="usos-praticos-2-o-indice-do-indice">2. O índice do índice</h3>
+<p><strong>Exemplo nosso.</strong> Um arquivo de cartório tinha um índice de 676 folhas, quase todas vazias: uma para cada par de letras. Fizeram uma folha só com as iniciais, e uma segunda folha <strong>apenas</strong> para as que existem. Ficaram 31. Procurar custa abrir duas folhas, em vez de uma.</p>
+<h3 id="usos-praticos-3-o-filtro-de-fotos">3. O filtro de fotos</h3>
+<p><strong>Exemplo nosso.</strong> Um filtro percorria a imagem coluna por coluna e levava 9 segundos. Alguém trocou a ordem dos dois laços. Passou a 1 segundo, com o mesmo resultado. Nenhuma conta ficou de fora: mudou só a ordem da visita.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Sistemas Operacionais do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/sistemas-operacionais/um-pedaco-para-cada-parte"><span>Anterior:</span> Um pedaço para cada parte</a>
+          <a class="passar__depois" href="/disciplinas/sistemas-operacionais/quem-fala-com-o-aparelho"><span>Próximo:</span> Quem fala com o aparelho</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
