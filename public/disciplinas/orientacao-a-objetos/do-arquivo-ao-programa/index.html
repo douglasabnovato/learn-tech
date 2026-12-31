@@ -236,7 +236,7 @@ outroPai.valor = 1; // o javac recusa</code></pre></div>
 <p><strong>Enunciado.</strong> O arquivo <code>Ola.java</code> tem a classe <code>Ola</code>, com o <code>main</code>. O que acontece com cada comando, numa pasta em que só existe esse arquivo? a) <code>java Ola</code> b) <code>javac Ola</code> c) <code>javac Ola.java</code> e depois <code>java Ola.class</code></p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
 <p><strong>Resolução.</strong></p>
-<ul>
+<ul class="guia-opcoes" role="list">
 <li>a) O <code>java</code> procura o bytecode, e ainda não há <code>Ola.class</code>.</li>
 <li>b) O <code>javac</code> quer o nome do <strong>arquivo</strong>, com <code>.java</code>.</li>
 <li>c) O primeiro comando está certo. O segundo pede uma classe chamada <code>Ola.class</code>, com ponto no nome, e ela não existe.</li>
@@ -254,7 +254,7 @@ outroPai.valor = 1; // o javac recusa</code></pre></div>
 <p><strong>Enunciado.</strong> Quanto dá cada uma? a) <code>7 / 2</code> b) <code>7 % 2</code> c) <code>7 / 2.0</code> d) <code>1 + 7 / 2 * 2</code></p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
 <p><strong>Resolução.</strong></p>
-<ul>
+<ul class="guia-opcoes" role="list">
 <li>a) São dois inteiros: 3, e o resto se perde.</li>
 <li>b) O <code>%</code> é justamente o resto: 1.</li>
 <li>c) Basta um lado com casas: 3.5.</li>
@@ -319,7 +319,7 @@ outroPai.valor = 1; // o javac recusa</code></pre></div>
 <p><strong>Enunciado.</strong> Quanto dá cada uma? a) <code>(byte) 130</code> b) <code>(int) -3.7</code> c) <code>Math.round(3.7)</code></p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
 <p><strong>Resolução.</strong></p>
-<ul>
+<ul class="guia-opcoes" role="list">
 <li>a) O <code>byte</code> acaba em 127. Os três que passaram contam a partir de -128: 128 vira -128, 129 vira -127, 130 vira -126.</li>
 <li>b) O corte vai na direção do zero: -3, e não -4.</li>
 <li>c) Arredondar é outra coisa: 4.</li>
@@ -344,7 +344,7 @@ boolean entrou = digitada.equals(certa);</code></pre></div>
 <p><strong>Enunciado.</strong> No pacote <code>banco</code>, a classe pública <code>Conta</code> tem o campo <code>protected int limite</code> e o método <code>int taxa()</code>, sem nada na frente. A classe <code>ContaJovem</code>, do pacote <code>escola</code>, é filha de <code>Conta</code>. Dentro de <code>ContaJovem</code>, o que compila? a) <code>limite = 5;</code> b) <code>taxa();</code> c) <code>outra.limite = 5;</code>, com <code>outra</code> do tipo <code>Conta</code></p>
 <details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 10</span></summary><div>
 <p><strong>Resolução.</strong></p>
-<ul>
+<ul class="guia-opcoes" role="list">
 <li>a) <code>protected</code> chega às filhas, e o campo é dela mesma: compila.</li>
 <li>b) Sem nada na frente, só o pacote <code>banco</code> enxerga. Ser filha não ajuda: não compila.</li>
 <li>c) Em outro pacote, a filha não alcança o <code>protected</code> por uma variável do tipo do pai: não compila.</li>

@@ -600,6 +600,18 @@ a {
   margin-bottom: 0.35rem;
 }
 
+/* Opções de questão: a letra "a)" do texto é a única marca, e a segunda linha alinha com a primeira. */
+.guia-corpo .guia-opcoes {
+  padding-left: 1.5rem;
+  list-style: none;
+  text-indent: -1.2rem;
+}
+
+/* O recuo passa para os filhos: um código ou uma lista dentro da opção não pode herdá-lo. */
+.guia-corpo .guia-opcoes > li > * {
+  text-indent: 0;
+}
+
 .guia-corpo code {
   padding: 0.1em 0.35em;
   border-radius: 0.3em;

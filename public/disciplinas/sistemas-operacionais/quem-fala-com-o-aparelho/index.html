@@ -117,7 +117,7 @@
           <section class="guia-parte" aria-labelledby="resumo">
             <h2 id="resumo">Resumo</h2>
 <p>A mesma linha de código grava num pendrive, num disco e numa impressora. Quem escreveu a linha não conhece nenhum deles. Entre ela e o metal há uma equipe de programas, em que cada um esconde uma feiura do outro. E, no fim, há uma fila com uma pergunta: quem o disco atende primeiro?</p>
-<p><strong>O que já se supõe:</strong> um aparelho pode ser consultado, pode avisar quando termina (é a <strong>interrupção</strong>) e pode copiar direto para a memória. Aqui está o lado do <strong>sistema</strong>.</p>
+<p><strong>O que já se supõe:</strong> um aparelho pode ser consultado, pode avisar quando termina (é a <strong>interrupção</strong>) e pode copiar direto para a memória. Esse lado, o do aparelho, está em <a href="/disciplinas/organizacao-de-computadores/falar-com-o-mundo-de-fora">Falar com o mundo de fora</a>. Aqui está o lado do <strong>sistema</strong>.</p>
 <p><strong>Antes de começar:</strong> a tabela &quot;o caminho de um pedido&quot;, do <a href="/disciplinas/sistemas-operacionais/o-nome-nao-e-o-arquivo">capítulo 6</a>.</p>
 <h3 id="a-ideia-central-cada-camada-esconde-uma-diferenca">A ideia central: cada camada esconde uma diferença</h3>
 <div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: cada camada esconde uma diferença: Camada, Esconde, Exemplo" tabindex="0"><table>
@@ -183,7 +183,7 @@
 <p><strong>E no disco sem partes móveis?</strong> Não há braço. A distância some, e a conta muda: importa juntar pedidos vizinhos, atender muitos ao mesmo tempo e não deixar uma leitura presa atrás de mil gravações. Por isso o Linux deixa <a href="https://docs.kernel.org/block/switching-sched.html" target="_blank" rel="noopener noreferrer">escolher a regra<span class="sr-only"> (abre em nova aba)</span></a> para cada aparelho, até &quot;nenhuma&quot;.</p>
 <p>A <a href="/laboratorio/quem-fala-com-o-aparelho">demonstração</a> move o braço do disco com as quatro regras, deixa a trilha 95 com fome e enche a área de espera até perder pacotes.</p>
 <h3 id="quando-da-errado">Quando dá errado</h3>
-<p>O erro é tratado <strong>o mais baixo possível</strong>. O controlador corrige um bit. O driver tenta de novo. O sistema troca o bloco ruim por um reserva. Um conjunto de discos cobre a perda de um inteiro: é o RAID. Só o que ninguém resolveu sobe até o programa, com um número de erro.</p>
+<p>O erro é tratado <strong>o mais baixo possível</strong>. O controlador corrige um bit. O driver tenta de novo. O sistema troca o bloco ruim por um reserva. Um conjunto de discos cobre a perda de um inteiro: é o RAID, em <a href="/disciplinas/organizacao-de-computadores/falar-com-o-mundo-de-fora">Organização, capítulo 7</a>. Só o que ninguém resolveu sobe até o programa, com um número de erro.</p>
 <p>Há erros que não são do aparelho: gravar num arquivo fechado, ler do que só escreve. Esses voltam na hora, sem tocar em nada.</p>
 <h3 id="tres-jeitos-de-o-programa-pedir">Três jeitos de o programa pedir</h3>
 <ul>

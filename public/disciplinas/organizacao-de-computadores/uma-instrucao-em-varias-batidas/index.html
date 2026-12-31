@@ -1,0 +1,285 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uma instrução em várias batidas | Organização de Computadores | learnTECH</title>
+    <meta name="description" content="Cada instrução usa só as etapas de que precisa. Quando isso ganha, quando perde, e o que acontece se algo dá errado." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/organizacao-de-computadores/uma-instrucao-em-varias-batidas" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Uma instrução em várias batidas | Organização de Computadores | learnTECH" />
+    <meta property="og:description" content="Cada instrução usa só as etapas de que precisa. Quando isso ganha, quando perde, e o que acontece se algo dá errado." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/organizacao-de-computadores/uma-instrucao-em-varias-batidas" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/organizacao-de-computadores">Organização de Computadores</a></li>
+            <li><span aria-current="page">Uma instrução em várias batidas</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Organização de Computadores: capítulo 8 de 8</p>
+        <h1>Uma instrução em várias batidas</h1>
+        <p class="faixa__resumo">Cada instrução usa só as etapas de que precisa. Quando isso ganha, quando perde, e o que acontece se algo dá errado.</p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/uma-instrucao-em-varias-batidas">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-a-batida-cabe-na-etapa-e-nao-na-instrucao">A ideia central: a batida cabe na etapa, e não na instrução</a></li>
+                  <li class="guia-sumario__n3"><a href="#o-controle-agora-tem-memoria">O controle agora tem memória</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-ficou-mais-rapido">Exemplo completo: ficou mais rápido?</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-algo-da-errado">Quando algo dá errado</a></li>
+                  <li class="guia-sumario__n3"><a href="#na-linha-de-montagem-e-mais-dificil">Na linha de montagem, é mais difícil</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-acrescentar-uma-instrucao">Passo a passo: acrescentar uma instrução</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-batidas">Contar batidas</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tres-instrucoes">1. Três instruções</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-um-laco-que-copia">2. Um laço que copia</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-contra-o-ciclo-unico">3. Contra o ciclo único</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-a-partir-de-quanto-ganha">4. A partir de quanto ganha?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-dentro-da-instrucao">Dentro da instrução</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-por-que-nao-antes">5. Por que não antes?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-excecao-ou-interrupcao">Exceção ou interrupção?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-o-tratador-que-nao-conserta">6. O tratador que não conserta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-o-registrador-mudou">7. O registrador mudou?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-o-aviso-no-meio">8. O aviso no meio</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-a-tabela-com-cinco-buracos">1. A tabela com cinco buracos</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-cobrar-antes-de-conferir">2. Cobrar antes de conferir</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-balcao-de-horarios-iguais">3. O balcão de horários iguais</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>No processador do capítulo 4, todas as instruções esperam pela mais lenta. É como um ônibus que para em todos os pontos, mesmo vazio. Este capítulo parte a instrução em etapas, e cada uma usa só as de que precisa. Depois, faz a pergunta que faltava: e quando <strong>algo dá errado</strong> no meio?</p>
+<p><strong>Antes de começar:</strong> o caminho dos dados, do <a href="/disciplinas/organizacao-de-computadores/um-processador-em-cem-linhas">capítulo 4</a>, e as etapas, do <a href="/disciplinas/organizacao-de-computadores/a-linha-e-os-seus-engasgos">capítulo 5</a>.</p>
+<h3 id="a-ideia-central-a-batida-cabe-na-etapa-e-nao-na-instrucao">A ideia central: a batida cabe na etapa, e não na instrução</h3>
+<p>São cinco etapas, uma por batida do relógio. Nem todas as instruções passam por todas:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: a batida cabe na etapa, e não na instrução: Instrução, 1, 2, 3, 4, 5, Batidas" tabindex="0"><table>
+<thead><tr><th scope="col">Instrução</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">Batidas</th></tr></thead>
+<tbody>
+<tr><td><code>lw</code></td><td>buscar</td><td>entender</td><td>conta</td><td>memória</td><td>gravar</td><td><strong>5</strong></td></tr>
+<tr><td><code>sw</code></td><td>buscar</td><td>entender</td><td>conta</td><td>memória</td><td>-</td><td><strong>4</strong></td></tr>
+<tr><td><code>add</code></td><td>buscar</td><td>entender</td><td>conta</td><td>gravar</td><td>-</td><td><strong>4</strong></td></tr>
+<tr><td><code>beq</code></td><td>buscar</td><td>entender</td><td>conta</td><td>-</td><td>-</td><td><strong>3</strong></td></tr>
+<tr><td><code>j</code></td><td>buscar</td><td>entender</td><td>conta</td><td>-</td><td>-</td><td><strong>3</strong></td></tr>
+</tbody></table></div>
+<p>O <code>j</code> não calcula nada: na terceira batida, só põe o destino no PC.</p>
+<p>Entre uma batida e outra, os valores precisam de um lugar. Entram <strong>registradores internos</strong>, que o programa não vê: um guarda a instrução, dois guardam o que foi lido, um guarda a conta e um, o dado da memória.</p>
+<p>E as peças podem ser <strong>reusadas</strong>. Uma memória só serve à instrução e ao dado, porque são batidas diferentes. Uma unidade de conta só soma o PC, calcula o endereço e faz a conta do programa.</p>
+<h3 id="o-controle-agora-tem-memoria">O controle agora tem memória</h3>
+<p>No capítulo 4, o controle era uma tabela: instrução entra, fios saem. Agora, os fios dependem também <strong>da etapa</strong>. O controle virou uma <strong>máquina de estados</strong>, como a de <a href="/disciplinas/circuitos-digitais/um-botao-so">Circuitos Digitais, capítulo 7</a>:</p>
+<ol>
+<li>buscar → entender, sempre;</li>
+<li>de entender, um caminho para cada tipo de instrução;</li>
+<li>do fim de cada caminho, volta a buscar;</li>
+<li>de <strong>entender</strong> (instrução desconhecida), da <strong>conta</strong> (estouro) ou da <strong>memória</strong> (endereço inválido), vai para um estado a mais, o da <strong>exceção</strong>. Ele guarda o endereço da culpada e o motivo, põe no PC o endereço do tratador, e volta a buscar.</li>
+</ol>
+<p>Há dois jeitos de construí-la. Com portas, é rápida e difícil de mudar. Com uma pequena memória, em que cada linha diz os fios e a próxima linha, é o <strong>microprograma</strong>: mais lento, e corrigir é trocar a tabela.</p>
+<h3 id="exemplo-completo-ficou-mais-rapido">Exemplo completo: ficou mais rápido?</h3>
+<p>O programa que soma de 5 até 1 tem 18 instruções. Um simulador nosso, em etapas, conta as batidas. Os tempos são os do capítulo 4: etapas de 250, 150, 200, 300 e 100 picossegundos.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: ficou mais rápido?: Na soma, Batidas, Cada uma, em ps, Total, em ps" tabindex="0"><table>
+<thead><tr><th scope="col">Na soma</th><th scope="col">Batidas</th><th scope="col">Cada uma, em ps</th><th scope="col">Total, em ps</th></tr></thead>
+<tbody>
+<tr><td>um ciclo por instrução</td><td>18</td><td>1.000</td><td><strong>18.000</strong></td></tr>
+<tr><td>várias batidas</td><td>67</td><td>300</td><td><strong>20.100</strong></td></tr>
+<tr><td>linha de montagem</td><td>30</td><td>300</td><td><strong>9.000</strong></td></tr>
+</tbody></table></div>
+<p><strong>Ficou mais lento.</strong> A batida é a da etapa mais longa, 300, e as outras quatro sobram: 50, 150, 100 e 200 picossegundos à toa. A média é de 67 ÷ 18 = 3,72 batidas por instrução. Vezes 300, são <strong>1.117</strong>, contra 1.000. Só empataria com uma batida de uns <strong>269</strong>. Com as cinco etapas iguais, de 200, o total de uma instrução continua 1.000, e as 67 batidas dariam <strong>13.400</strong>: aí, sim, ganha. O ganho depende de <strong>repartir bem</strong>.</p>
+<p>Então, para que serve? Olhe a multiplicação. Ela soma uma vez por bit: 32 contas. Num processador de um ciclo, <strong>toda</strong> instrução teria de caber nesse tempo: 250 + 150 + 32 × 200 + 100 = 6.900. Veja a pirâmide de 5 camadas de laranjas, do <a href="/disciplinas/organizacao-de-computadores/a-lingua-da-maquina">capítulo 2</a>, com 73 instruções:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: ficou mais rápido?: Na pirâmide, Batidas, Cada uma, em ps, Total, em ps" tabindex="0"><table>
+<thead><tr><th scope="col">Na pirâmide</th><th scope="col">Batidas</th><th scope="col">Cada uma, em ps</th><th scope="col">Total, em ps</th></tr></thead>
+<tbody>
+<tr><td>um ciclo por instrução</td><td>73</td><td>6.900</td><td><strong>503.700</strong></td></tr>
+<tr><td>várias batidas</td><td>433</td><td>300</td><td><strong>129.900</strong></td></tr>
+</tbody></table></div>
+<p>Quando as instruções são <strong>muito diferentes</strong>, cada uma levar o seu tempo vale muito. E o circuito é menor.</p>
+<p>A <a href="/laboratorio/uma-instrucao-em-varias-batidas">demonstração</a> percorre as etapas de cinco instruções, compara três processadores, estoura uma conta e procura a batida em que se ganha.</p>
+<h3 id="quando-algo-da-errado">Quando algo dá errado</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>        addi $t0, $zero, 1
+        sll  $t0, $t0, 30       # t0 = 1.073.741.824
+        add  $t0, $t0, $t0      # não cabe em 32 bits com sinal
+        addi $t1, $zero, 7</code></pre></div>
+<p>O <code>add</code> estoura. O processador não pode gravar um número errado e seguir calado. Ele faz quatro coisas:</p>
+<ol>
+<li><strong>não grava</strong> o resultado: <code>$t0</code> continua com o valor antigo;</li>
+<li>guarda no <strong>EPC</strong> o endereço da culpada: 8;</li>
+<li>guarda a <strong>causa</strong>, um número, no registrador <em>Cause</em>;</li>
+<li>põe no PC o endereço do <strong>tratador</strong>, que é do sistema operacional. No MIPS de Patterson e Hennessy, é sempre <code>0x80000180</code>.</li>
+</ol>
+<p>Cuidado com o passo 2: a esta altura o PC já andou 4. O endereço certo é o PC <strong>menos 4</strong>.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Quando algo dá errado: Causa, O que foi, Em que etapa se descobre" tabindex="0"><table>
+<thead><tr><th scope="col">Causa</th><th scope="col">O que foi</th><th scope="col">Em que etapa se descobre</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>endereço inválido ao ler</td><td>memória</td></tr>
+<tr><td>5</td><td>endereço inválido ao gravar</td><td>memória</td></tr>
+<tr><td>10</td><td>instrução desconhecida</td><td>entender</td></tr>
+<tr><td>12</td><td>a conta não coube</td><td>conta</td></tr>
+</tbody></table></div>
+<p>O tratador decide. Pode encerrar o programa, ou consertar e <strong>voltar</strong> ao EPC. A falta de página é o melhor exemplo: o sistema traz a página do disco e repete a <strong>mesma</strong> instrução, que agora funciona. O programa nem soube.</p>
+<p><strong>Exceção e interrupção</strong> usam o mesmo caminho. A diferença é a origem. A exceção vem <strong>de dentro</strong>, da própria instrução, e se repete se você rodar de novo e nada tiver mudado. A interrupção, do <a href="/disciplinas/organizacao-de-computadores/falar-com-o-mundo-de-fora">capítulo 7</a>, vem <strong>de fora</strong>, a qualquer hora. Ela pode esperar a instrução atual terminar.</p>
+<h3 id="na-linha-de-montagem-e-mais-dificil">Na linha de montagem, é mais difícil</h3>
+<p>Quando o <code>add</code> estoura, já há duas instruções atrás dele. Elas não podem deixar rastro. E as da frente precisam terminar. Quando isso é garantido, a exceção é <strong>precisa</strong>: tudo antes da culpada foi feito, e nada depois dela.</p>
+<p>Duas podem falhar na mesma batida, em etapas diferentes. Atende-se primeiro a mais <strong>antiga</strong> no programa, e não a que apareceu antes.</p>
+<h3 id="passo-a-passo-acrescentar-uma-instrucao">Passo a passo: acrescentar uma instrução</h3>
+<ol>
+<li>Escreva o que ela faz, em frases curtas: &quot;lê dois, soma, grava&quot;.</li>
+<li>Reparta: cada frase usa cada peça uma vez só?</li>
+<li>Que valor passa de uma etapa a outra? Onde ele fica guardado?</li>
+<li>Acrescente os estados ao controle. Reuse os que já existem.</li>
+<li>O que pode dar errado, e em que etapa? Antes ou depois de gravar?</li>
+<li>Compare com o simulador simples: mesmos registradores e mesma memória no fim.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Na pirâmide de 5 camadas há cinco multiplicações, e com 32 contas em cada uma são 433 batidas. Calcule as batidas com 8 contas e com 1. Para conferir: 313 e 278.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>As batidas de cada instrução estão na primeira tabela do resumo: 5 para <code>lw</code>, 4 para <code>sw</code> e contas, 3 para desvios.</p>
+<h3 id="exercicios-contar-batidas">Contar batidas</h3>
+<h4 id="exercicios-1-tres-instrucoes">1. Três instruções</h4>
+<p><strong>Enunciado.</strong> Quantas batidas levam, juntas, uma <code>addi</code>, outra <code>addi</code> e uma <code>add</code>?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> São 4 batidas em cada uma: 4 + 4 + 4 = <strong>12</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-um-laco-que-copia">2. Um laço que copia</h4>
+<p><strong>Enunciado.</strong> Um laço copia uma lista. Cada volta tem um <code>lw</code>, um <code>sw</code>, dois <code>addi</code> e um <code>bne</code>. Qual é a média de batidas por instrução?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> Some a volta inteira e divida por 5: (5 + 4 + 4 + 4 + 3) ÷ 5 = 20 ÷ 5 = <strong>4,0</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-contra-o-ciclo-unico">3. Contra o ciclo único</h4>
+<p><strong>Enunciado.</strong> Com essa média de 4,0 e batidas de 300 picossegundos, quem ganha: as várias etapas ou o ciclo único de 1.000?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> 4,0 × 300 = 1.200 por instrução. O ciclo único ganha.</p>
+</div></details>
+<h4 id="exercicios-4-a-partir-de-quanto-ganha">4. A partir de quanto ganha?</h4>
+<p><strong>Enunciado.</strong> A partir de que batida as várias etapas ganham, nesse programa?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> 1.000 ÷ 4,0 = 250. Com batida <strong>menor</strong> que 250 picossegundos.</p>
+</div></details>
+<h3 id="exercicios-dentro-da-instrucao">Dentro da instrução</h3>
+<h4 id="exercicios-5-por-que-nao-antes">5. Por que não antes?</h4>
+<p><strong>Enunciado.</strong> Por que o <code>add</code> não grava o resultado já na terceira batida?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Conta e gravação somariam 300: até caberia aqui. Mas é entre as duas que se descobre o estouro. E a batida ficaria presa a essa soma.</p>
+</div></details>
+<h3 id="exercicios-excecao-ou-interrupcao">Exceção ou interrupção?</h3>
+<h4 id="exercicios-6-o-tratador-que-nao-conserta">6. O tratador que não conserta</h4>
+<p><strong>Enunciado.</strong> O tratador do estouro volta ao EPC sem mudar nada. O que acontece?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> O <code>add</code> estoura de novo, para sempre. Ou ele conserta o motivo, ou volta para EPC + 4.</p>
+</div></details>
+<h4 id="exercicios-7-o-registrador-mudou">7. O registrador mudou?</h4>
+<p><strong>Enunciado.</strong> Um <code>lw</code> com endereço inválido chegou a mudar o registrador?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> Não. O erro aparece na etapa da memória, e a de gravar vem depois.</p>
+</div></details>
+<h4 id="exercicios-8-o-aviso-no-meio">8. O aviso no meio</h4>
+<p><strong>Enunciado.</strong> Um aparelho avisa no meio de uma multiplicação de 32 contas. É exceção?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> É interrupção: não tem a ver com a instrução. O processador pode terminá-la e atender em seguida.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 28/12/2026.</p>
+<h3 id="usos-praticos-1-a-tabela-com-cinco-buracos">1. A tabela com cinco buracos</h3>
+<p>Para dividir, o processador Intel 486 achava um bit do resultado por batida. O Pentium passou a achar <strong>dois</strong>, com a ajuda de uma tabela gravada no circuito, com 1.066 valores. Cinco deles ficaram em branco na fabricação.</p>
+<p>Só algumas divisões davam errado, e quase sempre lá pela nona casa. Mesmo assim, em dezembro de 1994 a Intel aceitou trocar os processadores e, em janeiro, anunciou um custo de <strong>475 milhões de dólares</strong>.</p>
+<p><strong>Fonte:</strong> <a href="https://en.wikipedia.org/wiki/Pentium_FDIV_bug" target="_blank" rel="noopener noreferrer">O defeito da divisão no Pentium, Wikipédia<span class="sr-only"> (abre em nova aba)</span></a>, em inglês</p>
+<h3 id="usos-praticos-2-cobrar-antes-de-conferir">2. Cobrar antes de conferir</h3>
+<p><strong>Exemplo nosso.</strong> Uma loja cobrava o cartão e só depois olhava o estoque. Quando faltava o produto, alguém devolvia o dinheiro à mão. Trocaram a ordem: conferir tudo, e gravar por último. É o que o processador faz, quando descobre o estouro antes da etapa de gravar.</p>
+<h3 id="usos-praticos-3-o-balcao-de-horarios-iguais">3. O balcão de horários iguais</h3>
+<p><strong>Exemplo nosso.</strong> Um balcão marcava 30 minutos para cada pessoa, o tempo do serviço mais demorado. Uma assinatura levava 5, e o resto do horário sobrava. Passaram a marcar em blocos de 5 minutos: cada serviço ocupa quantos precisa.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Organização de Computadores do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/organizacao-de-computadores/falar-com-o-mundo-de-fora"><span>Anterior:</span> Falar com o mundo de fora</a>
+          <a class="passar__depois" href="/disciplinas/organizacao-de-computadores"><span>Fim da disciplina:</span> ver todos os capítulos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

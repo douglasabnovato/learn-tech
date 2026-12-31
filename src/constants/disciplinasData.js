@@ -91,6 +91,13 @@ const disciplinasData = {
       "exercicios": 80
     },
     {
+      "nome": "Organização de Computadores",
+      "resumo": "O que acontece entre a sua linha de código e a resposta: instruções, números, processador, cache e disco.",
+      "caminho": "/disciplinas/organizacao-de-computadores",
+      "capitulos": 8,
+      "exercicios": 64
+    },
+    {
       "nome": "DOS, UNIX e Linux",
       "resumo": "De onde vieram três famílias de sistemas, o que ficou delas no seu computador e a ideia de ligar programas pequenos no terminal.",
       "caminho": "/disciplinas/dos-unix-e-linux",
@@ -404,6 +411,13 @@ const disciplinasData = {
       "caminho": "/disciplinas/tempo-mudanca-e-carreira",
       "capitulos": 6,
       "exercicios": 54
+    },
+    {
+      "nome": "Concurso de TI",
+      "resumo": "Do edital à prova: o que elimina, como dividir as horas, o que fazer com o erro, a semana da prova e vinte questões resolvidas.",
+      "caminho": "/disciplinas/concurso-de-ti",
+      "capitulos": 5,
+      "exercicios": 46
     }
   ]
 };
