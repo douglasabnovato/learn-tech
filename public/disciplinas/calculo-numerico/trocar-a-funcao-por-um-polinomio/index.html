@@ -1,0 +1,262 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trocar a função por um polinômio | Cálculo Numérico | learnTECH</title>
+    <meta name="description" content="O processador só soma e multiplica: o grau certo, o x trazido para perto, o método de Horner e a derivada por diferença." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/trocar-a-funcao-por-um-polinomio" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Trocar a função por um polinômio | Cálculo Numérico | learnTECH" />
+    <meta property="og:description" content="O processador só soma e multiplica: o grau certo, o x trazido para perto, o método de Horner e a derivada por diferença." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/trocar-a-funcao-por-um-polinomio" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-numerico">Cálculo Numérico</a></li>
+            <li><span aria-current="page">Trocar a função por um polinômio</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo Numérico: capítulo 3 de 10</p>
+        <h1>Trocar a função por um polinômio</h1>
+        <p class="faixa__resumo">O processador só soma e multiplica: o grau certo, o x trazido para perto, o método de Horner e a derivada por diferença.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/trocar-a-funcao-por-um-polinomio">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-tres-cuidados">A ideia central: três cuidados</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-o-seno-com-seis-casas">Exemplo completo: o seno, com seis casas</a></li>
+                  <li class="guia-sumario__n3"><a href="#longe-do-centro">Longe do centro</a></li>
+                  <li class="guia-sumario__n3"><a href="#derivada-no-computador">Derivada no computador</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-aproximar-uma-funcao">Passo a passo: aproximar uma função</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-horner">Horner</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-de-dentro-para-fora">1. De dentro para fora</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-o-valor-em-2">2. O valor em 2</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-quantas-multiplicacoes">3. Quantas multiplicações?</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-trazer-para-perto">Trazer para perto</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-sem-subtrair">4. Sem subtrair</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-o-logaritmo-de-1-2">5. O logaritmo de 1,2</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-uma-volta-e-mais-um-pouco">6. Uma volta e mais um pouco</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-derivada-por-diferenca">Derivada por diferença</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-a-forma-simples">7. A forma simples</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-a-forma-central">8. A forma central</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-o-tamanho-do-passo-que-a-biblioteca-escolheu">1. O tamanho do passo que a biblioteca escolheu</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-tres-parcelas-em-valor-de-hoje">2. Três parcelas em valor de hoje</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-o-robo-que-girou-demais">3. O robô que girou demais</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>O processador sabe somar e multiplicar. exp, seno e logaritmo precisam virar isso. O polinômio de Taylor faz a troca. Mas usá-lo do jeito do livro custa caro, e longe do centro dá absurdo. Este capítulo é sobre usá-lo <strong>bem</strong>.</p>
+<p><strong>Antes de começar:</strong> a fórmula de Taylor e o erro dela, em <a href="/disciplinas/calculo-1/a-curva-que-imita-a-outra">Cálculo I</a>.</p>
+<h3 id="a-ideia-central-tres-cuidados">A ideia central: três cuidados</h3>
+<ol>
+<li><strong>Escolha o grau pelo erro</strong> que se aceita, antes de calcular.</li>
+<li><strong>Traga o x para perto</strong> do centro.</li>
+<li><strong>Calcule o polinômio</strong> do jeito barato.</li>
+</ol>
+<h3 id="exemplo-completo-o-seno-com-seis-casas">Exemplo completo: o seno, com seis casas</h3>
+<p><strong>Perto.</strong> Pelas voltas e pelas simetrias, todo seno se reduz a um seno ou cosseno com x entre −π/4 e π/4, ou seja, até 0,7854.</p>
+<p><strong>O grau.</strong> O termo que se corta, no seno, é x elevado a n, dividido por n!:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: o seno, com seis casas: Primeiro termo cortado, Quanto vale em 0,7854" tabindex="0"><table>
+<thead><tr><th scope="col">Primeiro termo cortado</th><th scope="col">Quanto vale em 0,7854</th></tr></thead>
+<tbody>
+<tr><td>x⁵/120</td><td>0,0025</td></tr>
+<tr><td>x⁷/5040</td><td>0,000037</td></tr>
+<tr><td>x⁹/362880</td><td>0,00000031</td></tr>
+</tbody></table></div>
+<p>Para errar menos de 0,000001, corte a partir do x⁹. Bastam <strong>quatro</strong> termos: x − x³/6 + x⁵/120 − x⁷/5040.</p>
+<p><strong>O jeito barato.</strong> Pôr em evidência, de dentro para fora. É o <strong>método de Horner</strong>. Com 2x³ − 6x² + 2x − 1:</p>
+<blockquote><p>((2x − 6)x + 2)x − 1</p></blockquote>
+<p>Em x = 3: 2·3 − 6 = 0; 0·3 + 2 = 2; 2·3 − 1 = <strong>5</strong>. São 3 multiplicações, e não 6. E com menos contas, menos arredondamento.</p>
+<h3 id="longe-do-centro">Longe do centro</h3>
+<p>A soma de exp(x) em x = −20, com poucos termos:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Longe do centro: Até o grau, Dá" tabindex="0"><table>
+<thead><tr><th scope="col">Até o grau</th><th scope="col">Dá</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>1.859.624</td></tr>
+<tr><td>20</td><td>21.277.210</td></tr>
+<tr><td>40</td><td>4.442</td></tr>
+</tbody></table></div>
+<p>O certo é 0,000000002. <strong>O conserto:</strong> exp(x) = exp(x/2) × exp(x/2). Divida x por 2 várias vezes, até ficar, sem o sinal, menor que 1. Calcule. Eleve ao quadrado o mesmo número de vezes.</p>
+<h3 id="derivada-no-computador">Derivada no computador</h3>
+<p>A derivada é (f(x + h) − f(x))/h com h pequeno. <strong>Quanto menor, melhor?</strong> Com exp(x) em 1, o erro é:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Derivada no computador: h, Erro" tabindex="0"><table>
+<thead><tr><th scope="col">h</th><th scope="col">Erro</th></tr></thead>
+<tbody>
+<tr><td>10⁻²</td><td>1,4 × 10⁻²</td></tr>
+<tr><td>10⁻⁴</td><td>1,4 × 10⁻⁴</td></tr>
+<tr><td>10⁻⁸</td><td><strong>6,6 × 10⁻⁹</strong></td></tr>
+<tr><td>10⁻¹²</td><td>4,3 × 10⁻⁴</td></tr>
+<tr><td>10⁻¹⁶</td><td>2,7</td></tr>
+</tbody></table></div>
+<p>Até 10⁻⁸ melhora: é o <strong>truncamento</strong> caindo. Depois piora: é o <strong>cancelamento</strong> do <a href="/disciplinas/calculo-numerico/quanto-erro-cabe-na-conta">capítulo 2</a>. No fim, x + h é igual a x para o computador, e a derivada dá zero. Os dois erros puxam para lados opostos, e o melhor h está no meio.</p>
+<p>A forma <strong>central</strong>, (f(x + h) − f(x − h))/(2h), erra bem menos: por Taylor, os termos em h se cancelam. Com h = 10⁻², 4,5 × 10⁻⁵.</p>
+<p>A <a href="/laboratorio/trocar-a-funcao-por-um-polinomio">demonstração</a> acrescenta termos ao seno, calcula um polinômio de dentro para fora, conserta exp(−20) e procura o melhor passo para uma derivada.</p>
+<h3 id="passo-a-passo-aproximar-uma-funcao">Passo a passo: aproximar uma função</h3>
+<ol>
+<li>Em que intervalo vou usar? Com que erro?</li>
+<li>Dá para reduzir o intervalo com uma propriedade?</li>
+<li>Prenda o erro e ache o grau.</li>
+<li>Escreva em Horner.</li>
+<li>Teste nas <strong>pontas</strong> do intervalo, onde é pior.</li>
+<li>Compare com a biblioteca.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Calcule a derivada de x² em 3, na calculadora, com h = 0,1 e depois com h = 0,000000001. O que acontece?</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Os ângulos são em radianos, a não ser quando o enunciado diz graus.</p>
+<h3 id="exercicios-horner">Horner</h3>
+<h4 id="exercicios-1-de-dentro-para-fora">1. De dentro para fora</h4>
+<p><strong>Enunciado.</strong> Escreva 4x³ + x − 7 pelo método de Horner. Cuidado com o termo que falta.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> O termo em x² falta, e entra com zero: <strong>((4x + 0)x + 1)x − 7</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-o-valor-em-2">2. O valor em 2</h4>
+<p><strong>Enunciado.</strong> Use a escrita do exercício 1 e calcule o polinômio em x = 2.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> De dentro para fora: 4·2 + 0 = 8; 8·2 + 1 = 17; 17·2 − 7 = <strong>27</strong>.</p>
+</div></details>
+<h4 id="exercicios-3-quantas-multiplicacoes">3. Quantas multiplicações?</h4>
+<p><strong>Enunciado.</strong> Quantas multiplicações pede um polinômio de grau n, pelo método de Horner?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> Uma multiplicação para cada grau: são <strong>n</strong>, e n somas.</p>
+</div></details>
+<h3 id="exercicios-trazer-para-perto">Trazer para perto</h3>
+<h4 id="exercicios-4-sem-subtrair">4. Sem subtrair</h4>
+<p><strong>Enunciado.</strong> Como calcular exp(−20) pela soma de Taylor, sem subtrair nada?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> Some exp(20), em que tudo é positivo, e inverta: <strong>1 ÷ exp(20)</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-o-logaritmo-de-1-2">5. O logaritmo de 1,2</h4>
+<p><strong>Enunciado.</strong> Aproxime ln(1,2) por x − x²/2 + x³/3, com x = 0,2. Qual é o erro, no máximo?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Sinais alternados e termos que caem: menos que o seguinte, 0,2⁴/4 = <strong>0,0004</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-uma-volta-e-mais-um-pouco">6. Uma volta e mais um pouco</h4>
+<p><strong>Enunciado.</strong> Que conta fazer para achar o seno de 400 graus com um polinômio curto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Tire 360: seno de 40, que é o <strong>cosseno de 50</strong>. Use o de 40, perto de 0.</p>
+</div></details>
+<h3 id="exercicios-derivada-por-diferenca">Derivada por diferença</h3>
+<h4 id="exercicios-7-a-forma-simples">7. A forma simples</h4>
+<p><strong>Enunciado.</strong> Use a forma simples, com h = 0,1, para a derivada de x² no ponto 3.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> (9,61 − 9)/0,1 = <strong>6,1</strong>. Erro 0,1.</p>
+</div></details>
+<h4 id="exercicios-8-a-forma-central">8. A forma central</h4>
+<p><strong>Enunciado.</strong> Faça a mesma derivada pela forma central. Quanto dá, e por quê?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> (9,61 − 8,41)/0,2 = <strong>6</strong>: exata para polinômios até grau 2.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-o-tamanho-do-passo-que-a-biblioteca-escolheu">1. O tamanho do passo que a biblioteca escolheu</h3>
+<p>O SciPy, biblioteca de contas do Python, tem uma função que calcula derivadas por diferença: soma um passo pequeno, vê quanto a função mudou e divide. É a forma simples deste capítulo. Se você não disser o passo, ela usa a raiz quadrada do épsilon da máquina, perto de 1,49 × 10⁻⁸.</p>
+<p>Não é um número qualquer. Olhe a tabela do capítulo: é por ali que o erro fica menor. Quem troca por 10⁻¹⁵, &quot;para ficar mais preciso&quot;, piora a resposta.</p>
+<p><strong>Fonte:</strong> manual do SciPy, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.approx_fprime.html" target="_blank" rel="noopener noreferrer">approx_fprime<span class="sr-only"> (abre em nova aba)</span></a>, em inglês. A comparação com a tabela é nossa.</p>
+<h3 id="usos-praticos-2-tres-parcelas-em-valor-de-hoje">2. Três parcelas em valor de hoje</h3>
+<p><strong>Exemplo nosso.</strong> Três parcelas de 100 reais, a 2% ao mês. Quanto valem hoje? Chame v de 1 ÷ 1,02. A conta é 100v + 100v² + 100v³, um polinômio.</p>
+<p>Em Horner: ((100v + 100)v + 100)v. São 3 multiplicações, e nenhuma potência. Dá 288,39. Com 60 parcelas, é um laço de duas linhas: some 100, multiplique por v.</p>
+<h3 id="usos-praticos-3-o-robo-que-girou-demais">3. O robô que girou demais</h3>
+<p><strong>Exemplo nosso.</strong> Um robô calcula o seno com os quatro termos deste capítulo. Na mesa, funcionou. Na pista, depois de uma volta completa, enlouqueceu.</p>
+<p>O ângulo dele era 2π, perto de 6,28, e não 0. O seno certo é 0, e os quatro termos dão −30,16. O polinômio não tem defeito: foi usado longe do centro. O conserto é tirar as voltas inteiras <strong>antes</strong> de chamar a conta.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo Numérico do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-numerico/quanto-erro-cabe-na-conta"><span>Anterior:</span> Quanto erro cabe na conta</a>
+          <a class="passar__depois" href="/disciplinas/calculo-numerico/cercar-a-raiz"><span>Próximo:</span> Cercar a raiz</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -392,6 +392,13 @@ const disciplinasData = {
       "exercicios": 80
     },
     {
+      "nome": "Cálculo Numérico",
+      "resumo": "Contas sem fórmula numa máquina que arredonda: erro, raízes, sistemas, interpolação, mínimos quadrados e integrais por amostras.",
+      "caminho": "/disciplinas/calculo-numerico",
+      "capitulos": 10,
+      "exercicios": 80
+    },
+    {
       "nome": "Teoria dos Números",
       "resumo": "Começa no resto de uma divisão e termina no cadeado da internet: indução, bases, mdc, primos, congruências e RSA.",
       "caminho": "/disciplinas/teoria-dos-numeros",

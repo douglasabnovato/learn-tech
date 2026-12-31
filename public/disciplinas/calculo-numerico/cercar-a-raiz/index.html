@@ -1,0 +1,255 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/disciplinas-paginas/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cercar a raiz | Cálculo Numérico | learnTECH</title>
+    <meta name="description" content="Primeiro isolar, depois refinar: a tabela de sinais, a bisseção, a falsa posição e os quatro jeitos de parar." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/cercar-a-raiz" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Cercar a raiz | Cálculo Numérico | learnTECH" />
+    <meta property="og:description" content="Primeiro isolar, depois refinar: a tabela de sinais, a bisseção, a falsa posição e os quatro jeitos de parar." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/disciplinas/calculo-numerico/cercar-a-raiz" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas" aria-current="true">Trilhas</a></li>
+          <li><a href="/resources">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/trilhas">Trilhas</a></li>
+            <li><a href="/disciplinas">Disciplinas</a></li>
+            <li><a href="/disciplinas/calculo-numerico">Cálculo Numérico</a></li>
+            <li><span aria-current="page">Cercar a raiz</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cálculo Numérico: capítulo 4 de 10</p>
+        <h1>Cercar a raiz</h1>
+        <p class="faixa__resumo">Primeiro isolar, depois refinar: a tabela de sinais, a bisseção, a falsa posição e os quatro jeitos de parar.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>8 exercícios com resposta</span></p>
+        <p><a class="botao-forte" href="/laboratorio/cercar-a-raiz">Abrir a demonstração</a></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li>
+                <a href="#resumo">Resumo</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#a-ideia-central-primeiro-isolar-depois-refinar">A ideia central: primeiro isolar, depois refinar</a></li>
+                  <li class="guia-sumario__n3"><a href="#exemplo-completo-bissecao">Exemplo completo: bisseção</a></li>
+                  <li class="guia-sumario__n3"><a href="#falsa-posicao">Falsa posição</a></li>
+                  <li class="guia-sumario__n3"><a href="#quando-parar">Quando parar?</a></li>
+                  <li class="guia-sumario__n3"><a href="#passo-a-passo-cercar">Passo a passo: cercar</a></li>
+                  <li class="guia-sumario__n3"><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#exercicios-resolvidos">Exercícios resolvidos</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#exercicios-um-trecho-para-x-5">Um trecho para x² − 5</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-1-tem-raiz-ali">1. Tem raiz ali?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-2-dois-cortes">2. Dois cortes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-3-uma-reta-no-lugar-do-meio">3. Uma reta no lugar do meio</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-contar-e-desconfiar">Contar e desconfiar</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-4-quantos-cortes">4. Quantos cortes?</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-5-a-raiz-que-so-encosta">5. A raiz que só encosta</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-6-sinais-iguais">6. Sinais iguais</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-7-pequena-e-longe">7. Pequena, e longe</a></li>
+                  <li class="guia-sumario__n3"><a href="#exercicios-isolar-tres-raizes">Isolar três raízes</a></li>
+                  <li class="guia-sumario__n4"><a href="#exercicios-8-tres-trechos">8. Três trechos</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#usos-praticos-e-fontes">Usos práticos e fontes</a>
+                <ul>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-1-devagar-mas-certeira">1. &quot;Devagar, mas certeira&quot;</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-2-que-juro-esta-escondido-na-parcela">2. Que juro está escondido na parcela?</a></li>
+                  <li class="guia-sumario__n3"><a href="#usos-praticos-3-quantos-acessos-o-site-aguenta">3. Quantos acessos o site aguenta?</a></li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo">
+          <section class="guia-parte" aria-labelledby="resumo">
+            <h2 id="resumo">Resumo</h2>
+<p>Em x³ − x − 2 = 0, não há fórmula de cabeça. Mas em 1 a conta dá −2, e em 2 dá 4. Em algum lugar no meio, passou por zero. Corte o trecho ao meio, e a pergunta continua a mesma, com metade do tamanho. Dez cortes, e o trecho encolhe mil vezes.</p>
+<p><strong>Antes de começar:</strong> o teorema do valor intermediário, em <a href="/disciplinas/calculo-1/sem-tirar-o-lapis">Cálculo I</a>.</p>
+<h3 id="a-ideia-central-primeiro-isolar-depois-refinar">A ideia central: primeiro isolar, depois refinar</h3>
+<p><strong>Raiz</strong> ou <strong>zero</strong> de f é onde f(x) = 0. O trabalho tem duas fases.</p>
+<p><strong>1. Isolar:</strong> achar um trecho [a, b] com <strong>uma</strong> raiz só. f contínua e sinais opostos nas pontas garantem <strong>pelo menos uma</strong>. Se a derivada não muda de sinal nem se anula no trecho, é uma só: com duas, o <a href="/disciplinas/calculo-1/por-que-vale">teorema de Rolle</a> daria um ponto de derivada zero entre elas. Uma tabela ajuda:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: primeiro isolar, depois refinar: x, −1, 0, 1, 2" tabindex="0"><table>
+<thead><tr><th scope="col">x</th><th scope="col">−1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+<tbody>
+<tr><td>x³ − x − 2</td><td>−2</td><td>−2</td><td>−2</td><td>4</td></tr>
+</tbody></table></div>
+<p>Há raiz entre 1 e 2. A derivada, 3x² − 1, é positiva ali: uma só.</p>
+<p><strong>2. Refinar:</strong> um método que se aproxima, passo a passo, até um critério mandar parar.</p>
+<h3 id="exemplo-completo-bissecao">Exemplo completo: bisseção</h3>
+<p>Corte no meio. Fique com a metade em que o sinal troca.</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: bisseção: Passo, a, b, meio, f(meio)" tabindex="0"><table>
+<thead><tr><th scope="col">Passo</th><th scope="col">a</th><th scope="col">b</th><th scope="col">meio</th><th scope="col">f(meio)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>2</td><td>1,5</td><td>−0,1250</td></tr>
+<tr><td>2</td><td>1,5</td><td>2</td><td>1,75</td><td>1,6094</td></tr>
+<tr><td>3</td><td>1,5</td><td>1,75</td><td>1,625</td><td>0,6660</td></tr>
+<tr><td>4</td><td>1,5</td><td>1,625</td><td>1,5625</td><td>0,2522</td></tr>
+<tr><td>5</td><td>1,5</td><td>1,5625</td><td>1,53125</td><td>0,0591</td></tr>
+</tbody></table></div>
+<p>A raiz é 1,52138, com cinco casas.</p>
+<p><strong>Quantos passos?</strong> Depois de n cortes, o trecho mede (b − a)/2ⁿ. Para ficar menor que 0,001, com trecho 1: 2ⁿ &gt; 1.000, <strong>10 cortes</strong>. Sabe-se antes de começar, e não depende de f. É lenta e, se f é contínua e troca de sinal, nunca falha.</p>
+<h3 id="falsa-posicao">Falsa posição</h3>
+<p>O meio ignora que −2 está mais perto de zero que 4. A <strong>falsa posição</strong> liga os dois pontos por uma reta e corta onde ela cruza o zero:</p>
+<blockquote><p>x = (a·f(b) − b·f(a)) ÷ (f(b) − f(a))</p></blockquote>
+<p>No mesmo caso: <strong>1,33333; 1,46269; 1,50402; 1,51633; 1,51992</strong>. No quinto passo, erra perto de 0,0015. A bisseção, no quinto, erra perto de 0,0099.</p>
+<p><strong>O defeito:</strong> aqui, o 2 nunca sai do lugar. Uma ponta fica <strong>presa</strong>, e o trecho não encolhe até zero. Se a curva é muito dobrada, isso a deixa mais lenta que a bisseção. Há versões que soltam a ponta presa.</p>
+<h3 id="quando-parar">Quando parar?</h3>
+<ul>
+<li><strong>o trecho é pequeno:</strong> |b − a| &lt; ε. Bom para a bisseção, inútil na falsa posição;</li>
+<li><strong>a função é pequena:</strong> |f(x)| &lt; ε. Engana: uma curva quase deitada é pequena longe da raiz;</li>
+<li><strong>mudou pouco:</strong> |x novo − x velho| &lt; ε. Engana quando o método anda devagar;</li>
+<li><strong>limite de passos:</strong> sempre. Senão, um dia o programa não volta.</li>
+</ul>
+<p>Use dois juntos, e mais o limite.</p>
+<p>A <a href="/laboratorio/cercar-a-raiz">demonstração</a> corta um trecho ao meio, compara com a falsa posição, mostra uma função minúscula longe da raiz e uma raiz sem troca de sinal.</p>
+<h3 id="passo-a-passo-cercar">Passo a passo: cercar</h3>
+<ol>
+<li>Faça a tabela, ou o gráfico.</li>
+<li>Ache a troca de sinal.</li>
+<li>Confira que f é <strong>contínua</strong> ali. 1/x troca de sinal em 0, e não tem raiz.</li>
+<li>Veja o sinal da derivada: uma só?</li>
+<li>Escolha a tolerância e o limite.</li>
+<li>Ao fim, ponha a resposta na função.</li>
+</ol>
+<h3 id="para-fazer-hoje">Para fazer hoje</h3>
+<p>Peça a alguém que pense num número de 1 a 1.000. Ache-o com dez perguntas de &quot;maior ou menor&quot;.</p>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="exercicios-resolvidos">
+            <h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<div class="guia-acoes"></div>
+<p>Confira sempre os sinais nas duas pontas antes de cortar.</p>
+<h3 id="exercicios-um-trecho-para-x-5">Um trecho para x² − 5</h3>
+<h4 id="exercicios-1-tem-raiz-ali">1. Tem raiz ali?</h4>
+<p><strong>Enunciado.</strong> A função x² − 5 tem raiz entre 2 e 3? Mostre pelos sinais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 1</span></summary><div>
+<p><strong>Resolução.</strong> Em 2, vale −1. Em 3, vale 4. É contínua e troca de sinal: <strong>tem</strong>.</p>
+</div></details>
+<h4 id="exercicios-2-dois-cortes">2. Dois cortes</h4>
+<p><strong>Enunciado.</strong> Faça dois cortes de bisseção em x² − 5, começando no trecho [2, 3].</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 2</span></summary><div>
+<p><strong>Resolução.</strong> 2,5 dá 1,25: fica [2; 2,5]. <strong>2,25</strong> dá 0,0625: fica [2; 2,25].</p>
+</div></details>
+<h4 id="exercicios-3-uma-reta-no-lugar-do-meio">3. Uma reta no lugar do meio</h4>
+<p><strong>Enunciado.</strong> Faça um passo de falsa posição em x² − 5, no trecho [2, 3].</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 3</span></summary><div>
+<p><strong>Resolução.</strong> A reta que liga os pontos cruza o zero em (2 × 4 + 3 × 1) ÷ 5 = <strong>2,2</strong>. A raiz é 2,236.</p>
+</div></details>
+<h3 id="exercicios-contar-e-desconfiar">Contar e desconfiar</h3>
+<h4 id="exercicios-4-quantos-cortes">4. Quantos cortes?</h4>
+<p><strong>Enunciado.</strong> Um trecho tem tamanho 4. Quantos cortes até ele ficar menor que 0,01?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 4</span></summary><div>
+<p><strong>Resolução.</strong> É preciso 2ⁿ &gt; 400. Como 2⁸ é 256 e 2⁹ é 512, são <strong>9</strong>.</p>
+</div></details>
+<h4 id="exercicios-5-a-raiz-que-so-encosta">5. A raiz que só encosta</h4>
+<p><strong>Enunciado.</strong> A função (x − 1)² tem uma raiz em 1. A bisseção consegue achá-la?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 5</span></summary><div>
+<p><strong>Resolução.</strong> Não: ela toca o zero <strong>sem trocar de sinal</strong>.</p>
+</div></details>
+<h4 id="exercicios-6-sinais-iguais">6. Sinais iguais</h4>
+<p><strong>Enunciado.</strong> f(a) e f(b) têm o mesmo sinal. Dá para dizer que não há raiz no trecho?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 6</span></summary><div>
+<p><strong>Resolução.</strong> Não dá para saber. Pode não haver nenhuma, e pode haver <strong>duas</strong>, ou mais.</p>
+</div></details>
+<h4 id="exercicios-7-pequena-e-longe">7. Pequena, e longe</h4>
+<p><strong>Enunciado.</strong> Para f(x) = x⁴, em x = 0,1, |f(x)| é 0,0001. A raiz está perto?</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 7</span></summary><div>
+<p><strong>Resolução.</strong> A raiz é 0: erro de <strong>0,1</strong>, com f minúscula.</p>
+</div></details>
+<h3 id="exercicios-isolar-tres-raizes">Isolar três raízes</h3>
+<h4 id="exercicios-8-tres-trechos">8. Três trechos</h4>
+<p><strong>Enunciado.</strong> Isole as três raízes de x³ − 3x + 1 com uma tabela de sinais.</p>
+<details class="guia-resposta"><summary>Ver a resposta<span class="sr-only"> do exercício 8</span></summary><div>
+<p><strong>Resolução.</strong> Em −2, −1, 0, 1 e 2: −1, 3, 1, −1 e 3. Três: <strong>[−2, −1], [0, 1] e [1, 2]</strong>.</p>
+</div></details>
+          </section>
+
+          <section class="guia-parte" aria-labelledby="usos-praticos-e-fontes">
+            <h2 id="usos-praticos-e-fontes">Usos práticos e fontes</h2>
+<p>A fonte foi lida em 29/12/2026.</p>
+<h3 id="usos-praticos-1-devagar-mas-certeira">1. &quot;Devagar, mas certeira&quot;</h3>
+<p>O SciPy tem a bisseção pronta, e o manual a descreve como lenta e certeira. Ela exige que a função tenha sinais opostos nas duas pontas do trecho. Sem isso, não há o que cortar. O limite padrão é de 100 passos, e passar dele sem chegar é erro.</p>
+<p>Cem bastam? A tolerância padrão é 2 × 10⁻¹². A nossa conta: num trecho de tamanho 1, são <strong>39</strong> cortes.</p>
+<p><strong>Fonte:</strong> manual do SciPy, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.bisect.html" target="_blank" rel="noopener noreferrer">bisect<span class="sr-only"> (abre em nova aba)</span></a>, em inglês.</p>
+<h3 id="usos-praticos-2-que-juro-esta-escondido-na-parcela">2. Que juro está escondido na parcela?</h3>
+<p><strong>Exemplo nosso.</strong> Um celular custa 1.000 reais à vista, ou 12 parcelas de 100, a primeira daqui a um mês. Que juro é esse? Não há fórmula que isole a taxa. Mas dá para cercar.</p>
+<p>A 2% ao mês, as parcelas valem hoje 1.057,53. A 3%, 995,40. O certo é 1.000: a taxa está no meio. A 2,5%, dá 1.025,78: fica entre 2,5% e 3%. Continuando, chega-se a <strong>2,92%</strong> ao mês.</p>
+<h3 id="usos-praticos-3-quantos-acessos-o-site-aguenta">3. Quantos acessos o site aguenta?</h3>
+<p><strong>Exemplo nosso.</strong> Com 100 acessos por segundo, o site responde. Com 900, cai. Testar de 10 em 10 levaria o dia inteiro.</p>
+<p>Corte ao meio: 500 passa, 700 cai, 600 passa, 650 cai. Em quatro testes, o limite está entre 600 e 650. É bisseção, com &quot;passa&quot; e &quot;cai&quot; no lugar dos sinais. Só vale se, acima do limite, ele cai <strong>sempre</strong>. Se cai às vezes, repita cada teste.</p>
+          </section>
+
+          <p class="atualizado">Conteúdo criado a partir do estudo da disciplina de Cálculo Numérico do curso de Ciência da Computação do Bacharelado da UFJF. O texto, os exemplos e os exercícios são próprios.<br />Atualizado em <time datetime="2026-12-26">26/12/2026</time></p>
+        <nav class="passar" aria-label="Outros capítulos">
+          <a class="passar__antes" href="/disciplinas/calculo-numerico/trocar-a-funcao-por-um-polinomio"><span>Anterior:</span> Trocar a função por um polinômio</a>
+          <a class="passar__depois" href="/disciplinas/calculo-numerico/saltar-ate-a-raiz"><span>Próximo:</span> Saltar até a raiz</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
