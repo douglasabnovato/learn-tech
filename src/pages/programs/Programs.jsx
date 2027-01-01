@@ -6,7 +6,9 @@ import { useProgramas } from "../../services/conteudo";
 import { nomeDaCategoria } from "../../services/nomeDaCategoria";
 import { Seo } from "../../components/common/Seo";
 import {
+  ABERTURA,
   abrirPelosNiveis,
+  POR_CLIQUE,
   filtrarProgramas,
   recorteParaQuery,
   textoStatusProgramas,
@@ -16,8 +18,6 @@ import {
 
 /* A faixa max-[16em] só existe com a letra do navegador aumentada (com a letra normal, seriam 256 px): nela, as palavras
    longas quebram com hífen, em vez de sair da tela. */
-/* A lista abre com 6 cards: fecha as fileiras de 3 e de 2 colunas, e os 4 primeiros são um de cada nível. */
-const ABERTURA = 6;
 
 export const Programs = () => {
   const programsData = useProgramas();
@@ -153,7 +153,7 @@ export const Programs = () => {
           <div className="w-full flex items-center justify-center">
             <button
               disabled={visibleCount >= filteredPrograms.length}
-              onClick={() => setVisibleCount((prev) => prev + 6)}
+              onClick={() => setVisibleCount((prev) => prev + POR_CLIQUE)}
               className={`w-fit border py-3 px-8 rounded-full font-semibold cursor-pointer ease-in-out duration-300 ${
                 visibleCount >= filteredPrograms.length ? "border-gray-300 text-gray-400 cursor-not-allowed" : "border-sky-800 text-sky-800"
               }`}

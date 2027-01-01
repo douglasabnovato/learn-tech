@@ -4,12 +4,21 @@
  * Uma região viva em volta da grade, ou dentro de um card, faria o leitor de tela ler os cards a cada tecla da busca. O
  * teste com o leitor real (#177) continua com o autor; aqui fica guardado o que o código promete.
  */
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { Programs } from "./Programs";
 import { CATALOGO_LOCAL } from "../../services/conteudo";
-import { NIVEIS_DA_ABERTURA, abrirPelosNiveis, contagemProgramas, filtrarProgramas, textoStatusProgramas } from "../../services/busca";
+import {
+  ABERTURA,
+  POR_CLIQUE,
+  NIVEIS_DA_ABERTURA,
+  abrirPelosNiveis,
+  contagemProgramas,
+  filtrarProgramas,
+  textoStatusProgramas,
+} from "../../services/busca";
 
 /* Só os elementos vazios do HTML: o React fecha os do SVG (R19 do Esp QA no bootcamps#97). */
 const VAZIOS = ["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"];
@@ -62,8 +71,8 @@ const filtrados = (busca) => {
   return filtrarProgramas(CATALOGO_LOCAL, p.get("q") ?? "", p.get("categoria") || "all");
 };
 const total = (busca) => filtrados(busca).length;
-/* A página abre com 6 cards (visibleCount). */
-const titulos = (busca) => (busca === "" ? abrirPelosNiveis(filtrados(busca)) : filtrados(busca)).slice(0, 6).map((p) => p.title);
+/* A página abre com 4 cards (ABERTURA). */
+const titulos = (busca) => (busca === "" ? abrirPelosNiveis(filtrados(busca)) : filtrados(busca)).slice(0, 4).map((p) => p.title);
 /* A categoria na URL (R19 do Esp QA no #201, item b): sozinha e junto da busca. */
 const CATEGORIA = "?categoria=frontend";
 const CATEGORIA_E_BUSCA = "?categoria=frontend&q=api";
@@ -99,7 +108,7 @@ describe("/programs: o leitor de tela ouve só a contagem (#175, #177)", () => {
       /* Nada de link, imagem, título ou lista dentro da região viva: só a contagem. */
       const dentroDoStatus = elementos.filter((e) => dentro(e, status));
       expect(dentroDoStatus.filter((e) => e.tag !== "span")).toEqual([]);
-      /* Os cards são os 6 primeiros da lista filtrada (o título no <h3>; o "Em breve" não tem link), e nenhum está dentro
+      /* Os cards são os 4 primeiros da lista filtrada (o título no <h3>; o "Em breve" não tem link), e nenhum está dentro
          da região viva. */
       const cards = elementos.filter((e) => e.tag === "h3" && titulos(busca).includes(textoDe(e).trim()));
       expect(cards.map((c) => textoDe(c).trim())).toEqual(titulos(busca));
@@ -117,13 +126,15 @@ describe("/programs: o leitor de tela ouve só a contagem (#175, #177)", () => {
       pagina(busca)
         .elementos.filter((e) => e.tag === "h3")
         .map((e) => CATALOGO_LOCAL.find((p) => p.title === textoDe(e).trim()));
-    expect(cards("")).toHaveLength(6);
-    expect(
-      cards("")
-        .slice(0, 4)
-        .map((p) => p.level),
-    ).toEqual(NIVEIS_DA_ABERTURA);
-    expect(cards(CATEGORIA).map((p) => p.id)).toEqual([101, 102, 103, 104, 105, 106]);
+    expect(cards("").map((p) => p.level)).toEqual(NIVEIS_DA_ABERTURA);
+    expect(cards(CATEGORIA).map((p) => p.id)).toEqual([101, 102, 103, 104]);
+  });
+
+  it('a lista abre com 4 cards e cada "Ver mais" traz outros 6 (#11)', () => {
+    expect([ABERTURA, POR_CLIQUE]).toEqual([4, 6]);
+    /* Sem navegador nos testes, o clique é conferido no código: o botão soma POR_CLIQUE ao que já aparece. */
+    const fonte = readFileSync(new URL("./Programs.jsx", import.meta.url), "utf8");
+    expect(fonte.match(/onClick=\{\(\) => setVisibleCount\((.*)\)\}/)[1]).toBe("(prev) => prev + POR_CLIQUE");
   });
 
   it("com 0, o leitor ouve a saída e a pílula curta fica escondida dele", () => {

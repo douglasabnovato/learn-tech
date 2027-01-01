@@ -46,6 +46,10 @@ export function textoStatusProgramas(total, deTodos = total) {
   return contagemProgramas(total);
 }
 
+/* A lista abre com 4 cards, um de cada nível, e cada "Ver mais" traz outros 6 (regra da learn-tech#11). */
+export const ABERTURA = 4;
+export const POR_CLIQUE = 6;
+
 /* Os quatro níveis da escola, como o catálogo os escreve: básico, fundamental, intermediário e avançado (learn-tech#11). */
 export const NIVEIS_DA_ABERTURA = ["Iniciante", "Iniciante/Intermediário", "Intermediário", "Avançado"];
 
