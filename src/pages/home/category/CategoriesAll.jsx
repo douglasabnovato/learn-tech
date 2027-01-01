@@ -4,7 +4,9 @@ import PropTypes from "prop-types";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
 import areasLocal from "../../../constants/areasData";
 import { useApi } from "../../../services/api";
+import { useProgramas } from "../../../services/conteudo";
 import { hidratar } from "../../../services/hidratar";
+import { programasPorArea } from "../../../services/programasPorArea";
 import { Seo } from "../../../components/common/Seo";
 
 /* As áreas vêm da API (learn-tech/areas.json); areasData.js é a cópia local gerada por
@@ -80,8 +82,39 @@ ListasDaArea.propTypes = {
   }).isRequired,
 };
 
+/* Os programas da área: um link por categoria, que abre /programs já filtrado (learn-tech#11). */
+export const ProgramasDaArea = ({ area, programas }) => {
+  const links = programasPorArea(area, programas);
+  if (!links.length) return null;
+  const idTitulo = `${area.id}-programas`;
+  return (
+    <section aria-labelledby={idTitulo} className="pt-2 space-y-3">
+      <h3 id={idTitulo} className="text-base font-bold text-neutral-800">
+        Programas desta área
+      </h3>
+      <ul aria-labelledby={idTitulo} className="flex flex-wrap gap-3">
+        {links.map(({ categoria, para, texto }) => (
+          <li key={categoria} className="max-w-full">
+            <Link
+              to={para}
+              className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg border border-sky-700 text-sm font-semibold text-sky-800 hover:bg-sky-50 ease-in-out duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
+            >
+              {texto} <FaArrowRight aria-hidden="true" className="shrink-0" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+ProgramasDaArea.propTypes = {
+  area: PropTypes.shape({ id: PropTypes.string.isRequired, categorias: PropTypes.arrayOf(PropTypes.string) }).isRequired,
+  programas: PropTypes.array.isRequired,
+};
+
 export const CategoriesAll = () => {
   const { dados: sections } = useApi("learn-tech/areas.json", AREAS_LOCAIS, hidratar);
+  const programas = useProgramas();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -175,6 +208,8 @@ export const CategoriesAll = () => {
                     })}
                   </div>
                 )}
+
+                <ProgramasDaArea area={section} programas={programas} />
 
                 {/* Dia a dia e competências da área (conteúdo da API, #135) */}
                 <ListasDaArea area={section} />
