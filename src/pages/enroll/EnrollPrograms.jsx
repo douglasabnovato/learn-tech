@@ -68,7 +68,7 @@ export const EnrollPrograms = () => {
   const progressPercentage = Math.round(((completedModuleIndex + 1) / totalModules) * 100);
 
   return (
-    <div className="w-full min-h-screen flex-col space-y-16 pb-16">
+    <div className="w-full min-h-screen flex-col space-y-16 pb-16 max-[16em]:wrap-anywhere max-[16em]:hyphens-auto max-[16em]:[hyphenate-limit-chars:8]">
       <Seo titulo={`Estudar: ${program.title}`} descricao={program.description} caminho={caminho} />
       <PageTopBanner pageTitle={program.title} program={program} />
       <div className="w-full space-y-16 md:px-16 sm:px-10 px-4">
@@ -87,8 +87,8 @@ export const EnrollPrograms = () => {
             <div className="w-full border border-neutral-300 md:p-4 p-3 rounded-xl space-y-8">
               <div className="space-y-2">
                 <h5 className="text-base text-neutral-600 font-medium">Seu progresso no curso</h5>
-                <div className="w-full bg-indigo-500/5 border border-indigo-200 rounded-xl p-4 space-y-2">
-                  <div className="w-full flex items-center justify-between">
+                <div className="w-full bg-indigo-500/5 border border-indigo-200 rounded-xl p-4 max-[16em]:p-2 space-y-2">
+                  <div className="w-full flex max-[16em]:flex-wrap items-center justify-between">
                     <p className="text-sm text-neutral-600 font-medium">Andamento</p>
                     <p className="text-sm text-neutral-600 font-medium">{progressPercentage}% concluído</p>
                   </div>

@@ -179,13 +179,13 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
 
       <p className="text-base text-neutral-600 font-normal leading-relaxed">{modulo.closingText}</p>
 
-      <div className="bg-gradient-to-tr from-indigo-600 via-sky-600 to-purple-600 p-8 rounded-2xl text-center space-y-4 mt-4">
+      <div className="bg-gradient-to-tr from-indigo-600 via-sky-600 to-purple-600 p-8 max-[16em]:p-2 rounded-2xl text-center space-y-4 mt-4">
         <h3 className="text-xl font-bold text-white">{modulo.ctaTitle}</h3>
         <p className="text-indigo-50 text-sm max-w-2xl mx-auto leading-relaxed">{modulo.ctaText}</p>
         <div className="pt-2">
           <button
             onClick={onComplete}
-            className="px-6 py-2.5 bg-white text-indigo-700 font-bold rounded-lg hover:bg-indigo-50 transition-colors"
+            className="max-w-full px-6 max-[16em]:px-2 py-2.5 bg-white text-indigo-700 font-bold rounded-lg hover:bg-indigo-50 transition-colors"
           >
             {modulo.nextButtonText}
           </button>
