@@ -67,13 +67,15 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
   const passos = (modulo.sections || []).flatMap((s) => s.subsections || []);
   const tudoFeito = passos.length > 0 && feitos.length === passos.length;
 
+  /* Código, caminho de arquivo e endereço longo quebram na largura da tela (learn-tech#260). O break-words só age se a
+     caixa puder ficar menor que a maior palavra: daí o grid-cols-1, o min-w-0 e o max-w-full abaixo. */
   return (
-    <div className="w-full space-y-12 animate-in fade-in duration-500">
+    <div className="w-full space-y-12 break-words animate-in fade-in duration-500">
       <div className="flex md:flex-row flex-col md:items-start items-center gap-6">
         <div className="w-16 h-16 shrink-0 flex items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-500 via-sky-600 to-purple-600">
           <IconeCabecalho className="text-white text-2xl" />
         </div>
-        <div className="space-y-1">
+        <div className="min-w-0 max-w-full space-y-1">
           <span className="text-sm font-semibold text-neutral-600">Módulo {ordem}</span>
           <h3 className="text-2xl font-bold text-neutral-800 tracking-tight">{modulo.title}</h3>
           <p className="text-base font-medium text-neutral-500">{modulo.shortDescription}</p>
@@ -103,7 +105,7 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
             )}
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {(secao.subsections || []).map((passo) => {
               const feito = feitos.includes(passo.number);
               return (
@@ -125,7 +127,7 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
                   >
                     {feito ? <FaCheckCircle size={16} /> : passo.number}
                   </button>
-                  <div className="space-y-1.5 flex-1">
+                  <div className="min-w-0 space-y-1.5 flex-1">
                     <h4 className={`text-base font-bold ${feito ? "text-purple-800" : "text-neutral-800"}`}>{passo.title}</h4>
                     <p className="text-sm text-neutral-600 leading-relaxed">
                       <span className="font-semibold text-neutral-700 underline">Orientação:</span> {passo.guidance}

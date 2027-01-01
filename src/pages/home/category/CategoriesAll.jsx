@@ -133,9 +133,9 @@ export const CategoriesAll = () => {
                     <Icone icone={section.icon} />
                   </span>
                 </div>
-                <div className="md:space-y-1">
+                <div className="min-w-0 break-words md:space-y-1">
                   <span className="text-sm font-semibold text-neutral-400">0{index + 1}</span>
-                  <h2 className="text-3xl font-bold text-neutral-800">{section.title}</h2>
+                  <h2 className="text-3xl font-bold text-neutral-800 hyphens-auto">{section.title}</h2>
                   <p className="text-base font-medium text-neutral-500">{section.subtitle}</p>
                 </div>
               </div>
