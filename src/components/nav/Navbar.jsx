@@ -6,10 +6,16 @@ import { usePagina } from "../../services/api";
 import LearnTechTitle from "../logo/LearnTechTitle";
 import { deveRecolher, LIMIAR_PX } from "./recolher";
 
-/* O mesmo logo no cabeçalho e no topo do menu do celular. */
+/* O mesmo logo no cabeçalho e no topo do menu do celular. Com a letra a 200%, ele quebrava em duas linhas e, a 320 px,
+   passava por cima do botão do menu: nessa faixa, acompanha a largura da tela e fica, no mínimo, do tamanho normal. */
 const logo = (
   <Link to="/" className="text-lg font-semibold text-sky-700 flex items-center gap-x-2">
-    <LearnTechTitle size="text-3xl" color="text-purple-700" />
+    <LearnTechTitle
+      size="text-3xl max-[16em]:text-[min(1.875rem,9.5vw)]"
+      iconSize="w-8 h-8 max-[16em]:w-4 max-[16em]:h-4"
+      className="max-[16em]:gap-1"
+      color="text-purple-700"
+    />
   </Link>
 );
 
@@ -60,6 +66,7 @@ const Navbar = () => {
       deveRecolher({
         alturaCabecalho: cabecalho.current?.offsetHeight ?? 0,
         alturaTela: window.innerHeight,
+        letraGrande: window.matchMedia("(max-width: 16em)").matches,
         y,
         yAnterior: yAnterior.current,
         menuAberto: menuAberto.current,
