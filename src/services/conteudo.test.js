@@ -50,7 +50,8 @@ describe("reserva igual à API nos campos de card (#144)", () => {
     for (const m of programsData) {
       const p = CATALOGO_LOCAL.find((x) => x.id === m.id);
       expect(p.image).toBe(m.image);
-      expect(p.video).toBe(m.video);
+      // Sem vídeo, a API diz null, e a cópia manual não tem o campo.
+      expect(p.video ?? null).toBe(m.video ?? null);
     }
   });
 

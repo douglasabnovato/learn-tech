@@ -201,6 +201,13 @@ describe("programsMidia igual a programsData", () => {
     }
   });
 
+  /* O programa 1, de HTML e CSS, tocava um vídeo de REGEX em Python. Vídeo novo só entra por escolha do autor, e aqui. */
+  it("os programas com vídeo são os escolhidos pelo autor: hoje, nenhum", () => {
+    const comVideo = (lista) => lista.filter(([, p]) => p.video || p.videoPoster).map(([id]) => Number(id));
+    expect(comVideo(Object.entries(MIDIA_LOCAL))).toEqual([]);
+    expect(comVideo(programsData.map((p) => [p.id, p]))).toEqual([]);
+  });
+
   it("IDS_COM_CONTEUDO_LOCAL são os programas com aulas na cópia local", () => {
     expect([...IDS_COM_CONTEUDO_LOCAL]).toEqual(comConteudo.map((p) => p.id));
   });
