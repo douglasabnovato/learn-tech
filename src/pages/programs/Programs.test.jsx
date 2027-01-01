@@ -62,8 +62,8 @@ const filtrados = (busca) => {
   return filtrarProgramas(CATALOGO_LOCAL, p.get("q") ?? "", p.get("categoria") || "all");
 };
 const total = (busca) => filtrados(busca).length;
-/* A página abre com 4 cards (visibleCount). */
-const titulos = (busca) => (busca === "" ? abrirPelosNiveis(filtrados(busca)) : filtrados(busca)).slice(0, 4).map((p) => p.title);
+/* A página abre com 6 cards (visibleCount). */
+const titulos = (busca) => (busca === "" ? abrirPelosNiveis(filtrados(busca)) : filtrados(busca)).slice(0, 6).map((p) => p.title);
 /* A categoria na URL (R19 do Esp QA no #201, item b): sozinha e junto da busca. */
 const CATEGORIA = "?categoria=frontend";
 const CATEGORIA_E_BUSCA = "?categoria=frontend&q=api";
@@ -99,7 +99,7 @@ describe("/programs: o leitor de tela ouve só a contagem (#175, #177)", () => {
       /* Nada de link, imagem, título ou lista dentro da região viva: só a contagem. */
       const dentroDoStatus = elementos.filter((e) => dentro(e, status));
       expect(dentroDoStatus.filter((e) => e.tag !== "span")).toEqual([]);
-      /* Os cards são os 4 primeiros da lista filtrada (o título no <h3>; o "Em breve" não tem link), e nenhum está dentro
+      /* Os cards são os 6 primeiros da lista filtrada (o título no <h3>; o "Em breve" não tem link), e nenhum está dentro
          da região viva. */
       const cards = elementos.filter((e) => e.tag === "h3" && titulos(busca).includes(textoDe(e).trim()));
       expect(cards.map((c) => textoDe(c).trim())).toEqual(titulos(busca));
@@ -117,8 +117,13 @@ describe("/programs: o leitor de tela ouve só a contagem (#175, #177)", () => {
       pagina(busca)
         .elementos.filter((e) => e.tag === "h3")
         .map((e) => CATALOGO_LOCAL.find((p) => p.title === textoDe(e).trim()));
-    expect(cards("").map((p) => p.level)).toEqual(NIVEIS_DA_ABERTURA);
-    expect(cards(CATEGORIA).map((p) => p.id)).toEqual([101, 102, 103, 104]);
+    expect(cards("")).toHaveLength(6);
+    expect(
+      cards("")
+        .slice(0, 4)
+        .map((p) => p.level),
+    ).toEqual(NIVEIS_DA_ABERTURA);
+    expect(cards(CATEGORIA).map((p) => p.id)).toEqual([101, 102, 103, 104, 105, 106]);
   });
 
   it("com 0, o leitor ouve a saída e a pílula curta fica escondida dele", () => {

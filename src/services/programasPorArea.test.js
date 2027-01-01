@@ -11,7 +11,7 @@ describe("programasPorArea (learn-tech#11)", () => {
     const links = programasPorArea({ categorias: ["web", "ia", "vazia"] }, [P("web", "Web"), P("ia", "IA"), P("web", "Web")]);
     expect(links).toEqual([
       { categoria: "web", para: "/programs?categoria=web", texto: "Ver os 2 programas de Web" },
-      { categoria: "ia", para: "/programs?categoria=ia", texto: "Ver o programa de IA" },
+      { categoria: "ia", para: "/programs?categoria=ia", texto: "Ver o programa de Inteligência Artificial" },
     ]);
     expect(programasPorArea({}, [P("web", "Web")])).toEqual([]);
   });

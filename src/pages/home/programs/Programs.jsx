@@ -18,7 +18,7 @@ export const Programs = () => {
 
   return (
     <div id="section-programs" className="w-full md:px-15 sm:px-10 px-4 space-y-8">
-      <div className="w-full flex items-center justify-between">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-2xl font-bold text-neutral-800">Programas em destaque</h2>
         <div>
           <Link
@@ -29,7 +29,7 @@ export const Programs = () => {
           </Link>
         </div>
       </div>
-      <div className="w-full grid md:grid-cols-3 grid-colds-1 md:gap-10 gap-5">
+      <div className="w-full grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-10 gap-5">
         {featuredPrograms.map((program) => (
           <ProgramsCard key={program.id} {...program} />
         ))}

@@ -1,5 +1,7 @@
 /* busca.js — busca do catálogo de /programs: sem acento e sem diferença de maiúsculas. */
 
+import { nomeDaCategoria } from "./nomeDaCategoria";
+
 /** Tira acentos e caixa: "Lógica" e "LOGICA" viram "logica". */
 export const normalizar = (texto) =>
   String(texto ?? "")
@@ -12,7 +14,10 @@ export const normalizar = (texto) =>
 export const filtrarProgramas = (programas, termo, categoria) => {
   const busca = normalizar(termo);
   return programas.filter((programa) => {
-    const casaTexto = !busca || normalizar(programa.title).includes(busca) || normalizar(programa.category).includes(busca);
+    const casaTexto =
+      !busca ||
+      normalizar(programa.title).includes(busca) ||
+      [programa.category, nomeDaCategoria(programa)].some((nome) => normalizar(nome).includes(busca));
     const casaCategoria = !categoria || categoria === "all" || programa.categoryFilter === categoria;
     return casaTexto && casaCategoria;
   });

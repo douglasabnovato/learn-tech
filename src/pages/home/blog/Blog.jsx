@@ -9,7 +9,7 @@ export const Blog = () => {
   return (
     <div className="w-full md:px-16 sm:px-10 px-4 space-y-8">
       {/** Top Section */}
-      <div className="w-full flex items-center justify-between">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-2xl font-bold text-neutral-800">Artigos em destaque</h2>
         <div>
           <Link
@@ -21,7 +21,7 @@ export const Blog = () => {
         </div>
       </div>
       {/** Programs section */}
-      <div className="w-full grid md:grid-cols-3 grid-colds-1 md:gap-x-10 md:gap-y-10 gap-x-5 gap-y-8">
+      <div className="w-full grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-x-10 md:gap-y-10 gap-x-5 gap-y-8">
         {/** Display the data */}
         {/* A home mostra os 6 primeiros; a lista completa fica em /blogs ("Veja Todos"). */}
         {blogData.slice(0, 6).map((blog, index) => (

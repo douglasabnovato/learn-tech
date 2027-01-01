@@ -33,8 +33,8 @@ const artigo = (post) =>
 const programa = (program) =>
   desenhar(
     `/program/${program.categoryFilter}/${program.id}`,
-    <div className="w-full min-h-screen flex-col space-y-16 pb-16">
-      <PageTopBanner pageTitle={program.title} />
+    <div className="w-full min-h-screen flex-col space-y-16 pb-16 max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
+      <PageTopBanner pageTitle={program.title} program={program} />
       <div className="w-full space-y-16 md:px-16 sm:px-10 px-4">
         <div className="w-full grid md:grid-cols-5 grid-cols-1 md:gap-16 gap-10 grid-flow-row-dense items-start">
           <div className="w-full md:col-span-3 space-y-12">

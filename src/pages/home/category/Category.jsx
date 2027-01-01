@@ -18,7 +18,7 @@ export const Category = () => {
   const programas = useProgramas();
   return (
     <div className="w-full md:px-16 sm:px-10 px-4 space-y-8">
-      <div className="w-full flex items-center justify-between">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-2xl font-bold text-neutral-800">Categorias em destaque</h2>
         <div className="flex items-center gap-4">
           <Link
@@ -29,7 +29,7 @@ export const Category = () => {
           </Link>
         </div>
       </div>
-      <div className="w-full grid md:grid-cols-4 grid-cols-1 md:gap-10 gap-5">
+      <div className="w-full grid xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-10 gap-5">
         {categoriesData.map((category) => (
           <CategoryCard
             key={category.slug}

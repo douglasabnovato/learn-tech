@@ -6,12 +6,14 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import { CATALOGO_LOCAL } from "../../services/conteudo";
 import { Breadcrumb } from "./Breadcrumb";
 
-const render = (rota) =>
+const PROGRAMA = CATALOGO_LOCAL.find((p) => p.id === 1105);
+const render = (rota, program = rota.startsWith("/program/") ? PROGRAMA : undefined) =>
   renderToStaticMarkup(
     <MemoryRouter initialEntries={[rota]}>
-      <Breadcrumb />
+      <Breadcrumb program={program} />
     </MemoryRouter>,
   );
 const classesDe = (pagina) => pagina.match(/^<div class="([^"]*)"/)[1].split(" ");
@@ -19,22 +21,22 @@ const html = render("/program/marketing-crm/1105/enroll");
 
 describe("caminho de navegação no celular (learn-tech#264)", () => {
   it("quebra em linhas quando não cabe, sem cortar nem esconder", () => {
-    expect(classesDe(html)).toContain("flex-wrap");
-    expect(html).not.toMatch(/truncate|text-ellipsis|overflow-hidden|whitespace-nowrap|line-clamp|\bhidden\b/);
+    expect(classesDe(html)).toContain("break-words");
+    expect(html).not.toMatch(/\bflex\b|truncate|text-ellipsis|overflow-hidden|whitespace-nowrap|line-clamp|\bhidden\b/);
   });
 
   it("mostra todas as partes, na ordem, e a barra fica junto do link", () => {
-    const pares = [...html.matchAll(/<span class="[^"]*"><a [^>]*>([^<]+)<\/a><span [^>]*>\/<\/span><\/span>/g)].map((m) => m[1]);
-    expect(pares).toEqual(["Home", "Program", "Marketing-crm", "1105"]);
+    const pares = [...html.matchAll(/<a [^>]*>([^<]+)<\/a><span class="mx-2">\/<\/span><wbr\/>/g)].map((m) => m[1]);
+    expect(pares).toEqual(["Início", "Programas", "Marketing e CRM", PROGRAMA.title]);
     expect(html.match(/>\/</g)).toHaveLength(pares.length);
-    expect(html).toMatch(/<p [^>]*>Enroll<\/p><\/div>$/);
+    expect(html).toMatch(/<span [^>]*>Estudar<\/span><\/div>$/);
   });
 
   it("o programa reserva duas linhas no celular, para a troca de fonte não empurrar a página; a lista, não", () => {
     for (const rota of ["/program/marketing-crm/1105", "/program/marketing-crm/1105/enroll"]) {
-      expect(classesDe(render(rota))).toEqual(expect.arrayContaining(["max-sm:min-h-11", "content-start"]));
+      expect(classesDe(render(rota))).toContain("max-sm:min-h-12");
     }
-    expect(classesDe(render("/programs"))).not.toContain("max-sm:min-h-11");
+    expect(classesDe(render("/programs"))).not.toContain("max-sm:min-h-12");
   });
 
   it("enquanto a Inter não chega, o texto sai na fonte de reserva com a largura dela, em todos os pesos", () => {

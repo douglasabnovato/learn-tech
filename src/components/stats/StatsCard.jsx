@@ -37,7 +37,7 @@ export const StatsCard = ({ icon: Icon, bgColor, borderColor, count, iconColor, 
               <Icon aria-hidden="true" />
             </span>
           </div>
-          <div className="flex items-center flex-col md:items-start space-y-0.5 md:text-start text-center">
+          <div className="min-w-0 max-w-full break-words flex items-center flex-col md:items-start space-y-0.5 md:text-start text-center">
             <p className="text-2xl font-bold text-neutral-800 md:text-start text-center">{count}</p>
             <p className="text-base text-neutral-600">{description}</p>
           </div>

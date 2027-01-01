@@ -19,5 +19,13 @@ it("todo filtro com programas tem um card com link e total certos; os outros car
     expect(Number(/\d+/.exec(rotulo)?.[0] ?? 1), filtro).toBe(CATALOGO_LOCAL.filter((p) => p.categoryFilter === filtro).length);
   }
   expect(html.match(/<h3/g)).toHaveLength(categorias.length);
+  /* O cartão sem programas diz por quê, e não fica parecendo um link quebrado. */
+  expect(html.match(/>Ainda sem programas</g)).toHaveLength(categorias.length - links.length);
   expect(categorias.length).toBeGreaterThan(links.length);
+  /* O link usa o nome do próprio cartão. */
+  for (const cartao of html.split("<h3").slice(1)) {
+    const titulo = /^[^>]*>([^<]+)</.exec(cartao)[1];
+    const rotulo = /<a [^>]*>([^<]+)/.exec(cartao)?.[1];
+    if (rotulo) expect(rotulo.trim().endsWith(` de ${titulo}`), `${titulo}: ${rotulo}`).toBe(true);
+  }
 });

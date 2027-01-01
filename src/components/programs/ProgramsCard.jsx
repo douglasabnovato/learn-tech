@@ -3,6 +3,7 @@ import { FaAnglesRight, FaTag, FaLock, FaLockOpen } from "react-icons/fa6";
 import { FiClock } from "react-icons/fi";
 import { PiBookOpenTextFill } from "react-icons/pi";
 import PropTypes from "prop-types";
+import { nomeDaCategoria } from "../../services/nomeDaCategoria";
 
 export const ProgramsCard = ({
   id,
@@ -43,15 +44,15 @@ export const ProgramsCard = ({
 
       <div className="md:p-4 p-3 space-y-5">
         <div className="w-full flex flex-wrap items-center justify-between gap-2">
-          <p className="w-fit text-sm text-sky-800 bg-sky-800/10 rounded-full px-3 py-1 flex items-center gap-x-1.5 font-medium">
+          <p className="w-fit max-w-full text-sm text-sky-800 bg-sky-800/10 rounded-full px-3 py-1 flex items-center gap-x-1.5 font-medium">
             <FaTag size={14} className="text-sky-700" />
-            {category}
+            {nomeDaCategoria({ category, categoryFilter })}
           </p>
-          {level && <p className="text-sm font-medium text-neutral-700">{level}</p>}
+          {level && <p className="min-w-0 max-w-full text-sm font-medium text-neutral-700">{level}</p>}
         </div>
 
         <h3
-          className="relative text-xl font-semibold text-neutral-950 line-clamp-2 text-ellipsis
+          className="relative text-xl font-semibold text-neutral-950 break-words hyphens-auto
     block
     after:content-[''] after:block after:w-full after:h-[2px] after:bg-sky-700
     after:scale-x-0 after:origin-left after:transition-transform after:duration-300
@@ -76,7 +77,8 @@ export const ProgramsCard = ({
         <div className="w-full h-px bg-neutral-200"></div>
 
         {/* access badge and button */}
-        <div className="w-full flex items-center justify-between">
+        {/* Num card estreito ou com a letra grande, o botão desce para a linha de baixo, em vez de ser cortado pelo card. */}
+        <div className="w-full flex flex-wrap items-center justify-between gap-2">
           <p
             className={`text-sm font-semibold rounded-full px-3 py-1.5 flex items-center gap-x-1.5 ${
               isMembers

@@ -8,12 +8,12 @@ export const QuickAccess = () => {
     <div className="w-full bg-zinc-950 flex items-center justify-center p-4">
       <div className="w-full grid lg:grid-cols-2 grid-cols-1 lg:gap-20 gap-8 md:py-20 py-10 md:px-16 sm:px-10 px-4">
         {/** First Card */}
-        <div className="w-full md:p-10 p-6 rounded-3xl border border-neutral-800 bg-neutral-900/40 flex items-center justify-between">
+        <div className="w-full md:p-10 p-6 max-[16em]:p-3 rounded-3xl border border-neutral-800 bg-neutral-900/40 flex items-center justify-between">
           {/** - */}
-          <div className="space-y-8 z-20">
+          <div className="min-w-0 break-words space-y-8 z-20">
             <div className="space-y-3">
               <p className="text-lg font-normal text-neutral-300">Comportamentos</p>
-              <h2 className="text-3xl font-bold text-sky-600 uppercase tracking-wider">Soft Skills</h2>
+              <h2 className="text-3xl max-[16em]:text-xl font-bold text-sky-600 uppercase tracking-wider">Soft Skills</h2>
             </div>
             <Link
               to="/softskills"
@@ -39,11 +39,11 @@ export const QuickAccess = () => {
           </div>
         </div>
         {/** Second Card */}
-        <div className="w-full md:p-10 p-6 rounded-3xl border border-neutral-800 bg-neutral-900/40 flex items-center justify-between">
-          <div className="space-y-8 z-20">
+        <div className="w-full md:p-10 p-6 max-[16em]:p-3 rounded-3xl border border-neutral-800 bg-neutral-900/40 flex items-center justify-between">
+          <div className="min-w-0 break-words space-y-8 z-20">
             <div className="space-y-3">
               <p className="text-lg font-normal text-neutral-300">Prêmios</p>
-              <h2 className="text-3xl font-bold text-sky-600 uppercase tracking-wider">Mentorias</h2>
+              <h2 className="text-3xl max-[16em]:text-xl font-bold text-sky-600 uppercase tracking-wider">Mentorias</h2>
             </div>
             <Link
               to="/mentorias"
