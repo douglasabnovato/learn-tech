@@ -1,7 +1,7 @@
-/* caminhoInteiro.test.jsx: o caminho de navegação aparece inteiro no celular (learn-tech#264).
+/* caminhoInteiro.test.jsx: o caminho aparece inteiro a partir de 640 px e, no celular, vira um link de voltar (learn-tech#264).
  *
- * Renderiza no servidor (sem jsdom), e por isso não mede largura: confere que o caminho pode quebrar em linhas e que
- * cada barra fica na mesma caixa que o seu link. A medida foi feita no navegador, no PR: 49 cursos, a 320, 360 e 375 px. */
+ * Renderiza no servidor (sem jsdom), e por isso não mede largura: confere as classes, os links e os nomes.
+ * A medida foi feita no navegador, no PR. */
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
@@ -16,27 +16,48 @@ const render = (rota, program = rota.startsWith("/program/") ? PROGRAMA : undefi
       <Breadcrumb program={program} />
     </MemoryRouter>,
   );
-const classesDe = (pagina) => pagina.match(/^<div class="([^"]*)"/)[1].split(" ");
-const html = render("/program/marketing-crm/1105/enroll");
+const classes = (trecho) => trecho.match(/class="([^"]*)"/)[1].split(" ");
+/* Separa o que aparece abaixo de 640 px (o link de voltar) do que aparece a partir daí (o caminho). */
+const partes = (pagina) => {
+  const [, nav, voltar, caminho] = pagina.match(/^(<nav [^>]*>)(<a [\s\S]*?<\/a>)(<div [\s\S]*<\/div>)<\/nav>$/);
+  return { nav, voltar, caminho };
+};
+const ESTUDAR = "/program/marketing-crm/1105/enroll";
 
-describe("caminho de navegação no celular (learn-tech#264)", () => {
-  it("quebra em linhas quando não cabe, sem cortar nem esconder", () => {
-    expect(classesDe(html)).toContain("break-words");
-    expect(html).not.toMatch(/\bflex\b|truncate|text-ellipsis|overflow-hidden|whitespace-nowrap|line-clamp|\bhidden\b/);
+describe("caminho de navegação em cada largura (learn-tech#264)", () => {
+  it("é uma navegação com nome, e só uma das duas formas aparece por vez", () => {
+    const { nav, voltar, caminho } = partes(render(ESTUDAR));
+    expect(nav).toContain('aria-label="Caminho"');
+    expect(classes(voltar)).toContain("sm:hidden");
+    expect(classes(voltar)).not.toContain("hidden");
+    expect(classes(caminho)).toEqual(["hidden", "sm:block"]);
   });
 
-  it("mostra todas as partes, na ordem, e a barra fica junto do link", () => {
-    const pares = [...html.matchAll(/<a [^>]*>([^<]+)<\/a><span class="mx-2">\/<\/span><wbr\/>/g)].map((m) => m[1]);
+  it.each([
+    ["/programs", "/", "Início"],
+    ["/program/marketing-crm/1105", "/programs?categoria=marketing-crm", "Marketing e CRM"],
+    [ESTUDAR, "/program/marketing-crm/1105", "Voltar ao programa"],
+  ])("no celular, %s tem um link só, para %s, com área de toque de 44 px", (rota, destino, nome) => {
+    const { voltar } = partes(render(rota));
+    expect(voltar).toContain(`href="${destino}"`);
+    expect(voltar.replace(/<[^>]+>/g, "")).toBe(nome);
+    expect(voltar).toMatch(/<svg [^>]*aria-hidden="true"/);
+    expect(classes(voltar)).toContain("min-h-11");
+  });
+
+  it("a partir de 640 px, quebra em linhas quando não cabe, sem cortar", () => {
+    const { nav, caminho } = partes(render(ESTUDAR));
+    expect(classes(nav)).toContain("break-words");
+    expect(nav + caminho).not.toMatch(/\bflex\b|truncate|text-ellipsis|overflow-hidden|whitespace-nowrap|line-clamp/);
+  });
+
+  it("mostra todas as partes, na ordem, com a barra junto do link e a página atual marcada", () => {
+    const { caminho } = partes(render(ESTUDAR));
+    const pares = [...caminho.matchAll(/<a [^>]*>([^<]+)<\/a><span aria-hidden="true" class="mx-2">\/<\/span><wbr\/>/g)].map((m) => m[1]);
     expect(pares).toEqual(["Início", "Programas", "Marketing e CRM", PROGRAMA.title]);
-    expect(html.match(/>\/</g)).toHaveLength(pares.length);
-    expect(html).toMatch(/<span [^>]*>Estudar<\/span><\/div>$/);
-  });
-
-  it("o programa reserva duas linhas no celular, para a troca de fonte não empurrar a página; a lista, não", () => {
-    for (const rota of ["/program/marketing-crm/1105", "/program/marketing-crm/1105/enroll"]) {
-      expect(classesDe(render(rota))).toContain("max-sm:min-h-12");
-    }
-    expect(classesDe(render("/programs"))).not.toContain("max-sm:min-h-12");
+    expect(caminho.match(/>\/</g)).toHaveLength(pares.length);
+    expect(caminho).toMatch(/<span aria-current="page"[^>]*>Estudar<\/span><\/div>$/);
+    expect(caminho.match(/aria-current/g)).toHaveLength(1);
   });
 
   it("enquanto a Inter não chega, o texto sai na fonte de reserva com a largura dela, em todos os pesos", () => {

@@ -7,11 +7,12 @@ import { CATALOGO_LOCAL } from "../../services/conteudo";
 import { Breadcrumb } from "./Breadcrumb";
 
 const caminhoDe = (rota, program) => {
-  const html = renderToStaticMarkup(
+  const pagina = renderToStaticMarkup(
     <MemoryRouter initialEntries={[rota]}>
       <Breadcrumb program={program} />
     </MemoryRouter>,
   );
+  const html = pagina.slice(pagina.indexOf("<div ")); // o caminho de 640 px em diante; o link do celular está no caminhoInteiro.test
   const nomes = [...html.matchAll(/<(a|span) [^>]*>([^<]+)<\/\1>/g)]
     .filter((m) => m[2] !== "/")
     .map((m) => m[2].replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'"));
@@ -38,7 +39,7 @@ describe("caminho de navegação com nomes (learn-tech#266)", () => {
   });
 
   it("a barra tem o mesmo espaço dos dois lados", () => {
-    expect(caminhoDe("/programs").html).toContain('</a><span class="mx-2">/</span><wbr/>');
+    expect(caminhoDe("/programs").html).toContain('</a><span aria-hidden="true" class="mx-2">/</span><wbr/>');
   });
 });
 
