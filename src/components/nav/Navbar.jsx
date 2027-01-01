@@ -90,7 +90,7 @@ const Navbar = () => {
       } ${recolhido ? "-translate-y-full" : ""}`}
     >
       {/* Logo */}
-      <div className="flex items-center gap-2 md:pr-16 pr-0">{logo}</div>
+      <div className="flex items-center gap-2 xl:pr-16 md:pr-6 pr-0">{logo}</div>
 
       {/* Hamburger Menu for Mobile */}
 
@@ -142,7 +142,7 @@ const Navbar = () => {
 
         <div className="flex-1 flex flex-col md:flex-row items-center justify-between gap-6 p-6 md:p-0">
           {/* Navbar items */}
-          <ul className="flex flex-col md:flex-row items-center md:gap-7 gap-4 md:text-base text-lg text-neutral-700 md:font-normal font-medium">
+          <ul className="flex flex-col md:flex-row items-center xl:gap-7 gap-4 md:text-base text-lg text-neutral-700 md:font-normal font-medium">
             {navItems.map((item) => (
               <li key={item.id}>
                 <Link
