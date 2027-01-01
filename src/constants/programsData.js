@@ -1,8 +1,5 @@
 import Image1 from "./../assets/programs/1-program-curso-em-video.webp";
-import Poster1 from "./../assets/programs/1-poster-demo.webp";
 import quiz1 from "./quizData";
-
-const Video1 = "https://www.youtube.com/embed/pWDF8csG9Qo";
 
 const programsData = [
   // Web (1 a 100)
@@ -10,8 +7,6 @@ const programsData = [
     id: 1,
     status: "lancado",
     image: Image1,
-    video: Video1,
-    videoPoster: Poster1,
     quiz: quiz1,
     category: "Web",
     categoryFilter: "web",

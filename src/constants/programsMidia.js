@@ -3,13 +3,10 @@
    O resto (módulos, quiz e textos do Detail) fica em programsData.js, carregado sob demanda só quando a API falha.
    Os dois arquivos são conferidos um contra o outro em src/constants/dados.test.js. */
 import Image1 from "./../assets/programs/1-program-curso-em-video.webp";
-import Poster1 from "./../assets/programs/1-poster-demo.webp";
-
-const Video1 = "https://www.youtube.com/embed/pWDF8csG9Qo";
 
 /* id → mídia e status locais. */
 export const MIDIA_LOCAL = {
-  1: { image: Image1, video: Video1, videoPoster: Poster1, status: "lancado" },
+  1: { image: Image1, status: "lancado" },
   2: { image: "https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg", status: "novidade" },
   3: { image: "https://cdn.pixabay.com/photo/2015/09/05/22/33/office-925806_1280.jpg", status: "novidade" },
   4: { image: "https://cdn.pixabay.com/photo/2016/11/29/03/15/man-1867009_1280.jpg", status: "novidade" },
