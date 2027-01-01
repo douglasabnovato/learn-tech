@@ -12,7 +12,7 @@ export const QuickAccess = () => {
           {/** - */}
           <div className="space-y-8 z-20">
             <div className="space-y-3">
-              <h6 className="text-lg font-normal text-neutral-300">Comportamentos</h6>
+              <p className="text-lg font-normal text-neutral-300">Comportamentos</p>
               <h2 className="text-3xl font-bold text-sky-600 uppercase tracking-wider">Soft Skills</h2>
             </div>
             <Link
@@ -42,7 +42,7 @@ export const QuickAccess = () => {
         <div className="w-full md:p-10 p-6 rounded-3xl border border-neutral-800 bg-neutral-900/40 flex items-center justify-between">
           <div className="space-y-8 z-20">
             <div className="space-y-3">
-              <h6 className="text-lg font-normal text-neutral-300">Prêmios</h6>
+              <p className="text-lg font-normal text-neutral-300">Prêmios</p>
               <h2 className="text-3xl font-bold text-sky-600 uppercase tracking-wider">Mentorias</h2>
             </div>
             <Link

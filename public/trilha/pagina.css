@@ -730,6 +730,13 @@ a {
   vertical-align: top;
 }
 
+/* Com 7 colunas ou mais, a célula estreita um pouco, para rolar menos. No celular, nada muda. */
+@media (min-width: 30.01rem) {
+  .guia-tabela tr:has(> :nth-child(7)) > :is(th, td) {
+    min-width: 6rem;
+  }
+}
+
 /* A palavra de código com hífen ou colchete não parte. */
 .guia-tabela .guia-inteiro {
   white-space: nowrap;
