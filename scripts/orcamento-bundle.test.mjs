@@ -33,8 +33,8 @@ function projeto({ kb = 1, composicao, rotas = {} } = {}) {
 }
 
 /* O teto e a meta ficam fixos aqui (sev 1 da R19 do #211): um ORCAMENTO_JS_KB no ambiente mudaria o caso "acima do teto". */
-const rodar = (raiz) => {
-  const env = { ...process.env, ORCAMENTO_RAIZ: raiz, ORCAMENTO_JS_KB: "272", ORCAMENTO_META_KB: "270" };
+const rodar = (raiz, limites = { ORCAMENTO_JS_KB: "272", ORCAMENTO_META_KB: "270" }) => {
+  const env = { ...process.env, ORCAMENTO_RAIZ: raiz, ...limites };
   const r = spawnSync(process.execPath, [SCRIPT], { env, encoding: "utf8" });
   return { status: r.status, saida: r.stdout + r.stderr };
 };
@@ -70,6 +70,19 @@ describe("npm run orcamento, o código de saída", () => {
   });
 
   const COMPOSICAO = { arquivo: "assets/index-abc.js", modulos: { "src/App.jsx": 900 } };
+
+  /* Sem os valores do ambiente, valem os do script: o undefined tira a variável do processo filho. */
+  it.each([
+    [260, 0, "✔"],
+    [261, 0, "⚠"],
+    [262, 0, "⚠"],
+    [263, 1, "✖"],
+  ])("sem nada no ambiente, a entrada de %i kB sai com %i e %s: meta de 260 e teto de 262 kB (learn-tech#152)", (kb, codigo, sinal) => {
+    const limites = { ORCAMENTO_JS_KB: undefined, ORCAMENTO_META_KB: undefined };
+    const { status, saida } = rodar(projeto({ kb, composicao: COMPOSICAO }), limites);
+    expect(status).toBe(codigo);
+    expect(saida).toContain(`${sinal} chunk inicial /assets/index-abc.js: ${kb}.0 kB (meta 260 kB, teto 262 kB)`);
+  });
 
   it("com as rotas abaixo do teto, sai com 0 e lista as rotas medidas (item 48)", () => {
     const { status, saida } = rodar(projeto({ composicao: COMPOSICAO }));
