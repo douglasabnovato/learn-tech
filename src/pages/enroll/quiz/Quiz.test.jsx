@@ -6,7 +6,6 @@
  * - as opções ficam num `radiogroup` com nome, ligado à pergunta por `aria-labelledby`.
  * O Tab, o Espaço e a medida do anel (5,51:1 contra o fundo do quiz) foram conferidos no navegador, no PR.
  */
-import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Quiz } from "./Quiz";
@@ -76,8 +75,8 @@ describe("Quiz: as opções pelo teclado e pelo leitor de tela", () => {
   });
 });
 
-/* learn-tech#231: escolher não responde; quem responde é o botão "Responder". O clique, as setas e o foco no resultado
-   pedem DOM e foram conferidos no navegador (quiz-responder-231.mjs, no PR); aqui fica o que o HTML e o código mostram. */
+/* learn-tech#231: escolher não responde; quem responde é o botão "Responder". Aqui fica o
+   que o HTML mostra; o clique, a espera e o foco no resultado estão no Quiz.tela.test. */
 describe("Quiz: o botão Responder", () => {
   const html = renderToStaticMarkup(<Quiz questions={PERGUNTAS} storageKey="quiz:teste" />);
 
@@ -90,10 +89,5 @@ describe("Quiz: o botão Responder", () => {
 
   it("antes de responder, não há resultado na tela", () => {
     expect(html).not.toMatch(/Resposta (certa|errada)\./);
-  });
-
-  it("a escolha não dispara uma resposta com atraso (o setTimeout de 1 s saiu)", () => {
-    const fonte = fs.readFileSync(new URL("./Quiz.jsx", import.meta.url), "utf8");
-    expect(fonte).not.toMatch(/setTimeout\s*\(/);
   });
 });
