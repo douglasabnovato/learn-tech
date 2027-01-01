@@ -64,7 +64,7 @@ export const ListasDaArea = ({ area }) => {
               {area[campo].map((item) => (
                 <li key={item} className="flex gap-3 text-neutral-700 leading-relaxed">
                   <span aria-hidden="true" className={`mt-2 h-2 w-2 shrink-0 rounded-full ${marcador}`} />
-                  <span>{item}</span>
+                  <span className="min-w-0 break-words hyphens-auto">{item}</span>
                 </li>
               ))}
             </ul>
@@ -97,7 +97,7 @@ export const ProgramasDaArea = ({ area, programas }) => {
           <li key={categoria} className="max-w-full">
             <Link
               to={para}
-              className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg border border-sky-700 text-sm font-semibold text-sky-800 hover:bg-sky-50 ease-in-out duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 min-h-11 max-w-full px-4 max-[16em]:px-2 py-2 rounded-lg border border-sky-700 text-sm font-semibold text-sky-800 hover:bg-sky-50 ease-in-out duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
             >
               {texto} <FaArrowRight aria-hidden="true" className="shrink-0" />
             </Link>
@@ -112,6 +112,8 @@ ProgramasDaArea.propTypes = {
   programas: PropTypes.array.isRequired,
 };
 
+/* A faixa max-[16em] só existe com a letra do navegador aumentada (com a letra normal, seriam 256 px): nela, as palavras
+   longas quebram com hífen, em vez de sair da tela. */
 export const CategoriesAll = () => {
   const { dados: sections } = useApi("learn-tech/areas.json", AREAS_LOCAIS, hidratar);
   const programas = useProgramas();
@@ -121,7 +123,7 @@ export const CategoriesAll = () => {
   }, []);
 
   return (
-    <div className="w-full min-h-screen flex flex-col">
+    <div className="w-full min-h-screen flex flex-col max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
       <Seo
         titulo="Categorias"
         descricao="Áreas de estudo da learnTECH: front-end, back-end, full stack, habilidades comportamentais, diferenciais e marketing tech."
@@ -138,7 +140,7 @@ export const CategoriesAll = () => {
           </Link>
 
           <p className="text-lg md:text-xl font-medium text-neutral-600">O ecossistema da tecnologia</p>
-          <h1 className="md:text-6xl text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 leading-[1.2]">
+          <h1 className="md:text-6xl text-4xl max-[16em]:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 leading-[1.2]">
             O que forma um desenvolvedor
           </h1>
           <p className="text-lg font-normal text-neutral-800 max-w-3xl">
@@ -188,7 +190,7 @@ export const CategoriesAll = () => {
                       return (
                         <div
                           key={card.title}
-                          className="flex items-start gap-4 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 hover:border-sky-300 hover:shadow-sm transition-all ease-in-out duration-300"
+                          className="flex items-start max-[16em]:flex-col gap-4 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 hover:border-sky-300 hover:shadow-sm transition-all ease-in-out duration-300"
                         >
                           <div
                             className={`w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-gradient-to-tr ${
@@ -199,7 +201,7 @@ export const CategoriesAll = () => {
                               <Icone icone={card.icon} />
                             </span>
                           </div>
-                          <div className="space-y-1">
+                          <div className="min-w-0 break-words space-y-1">
                             <h3 className="text-base font-bold text-neutral-800">{card.title}</h3>
                             <p className="text-sm text-neutral-600 leading-relaxed">{card.description}</p>
                           </div>

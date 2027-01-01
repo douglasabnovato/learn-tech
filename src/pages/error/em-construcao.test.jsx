@@ -41,13 +41,13 @@ describe("programa em construção (learn-tech#12)", () => {
     expect(html).toMatch(/<h1[^>]*>Programa de teste<\/h1>/);
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain('href="/programs"');
-    expect(html).toContain('href="/falaae"');
+    expect(html).toMatch(/href="\/falaae"[^>]*>Contar o que quero aprender</);
     expect(html).not.toContain("Página não encontrada");
   });
 
-  it.each(ROTAS)("%s: marcado como novidade na API, também, mesmo com aulas", (rota) => {
+  it.each(ROTAS)("%s: marcado como novidade, mas com aulas, abre o programa", (rota) => {
     estado.atual = { resposta: { ...COM_AULAS, status: "novidade" } };
-    expect(render(rota)).toContain("Em construção");
+    expect(render(rota)).not.toContain("Em construção");
   });
 
   it.each(ROTAS)("%s: com aulas, abre o programa", (rota) => {

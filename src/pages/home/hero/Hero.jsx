@@ -66,7 +66,7 @@ export const Hero = () => {
         <div className="pt-[2.52rem] md:w-[45%] w-full h-auto md:space-y-8 space-y-6">
           <div className="space-y-2">
             <p className="text-lg md:text-2xl font-medium text-neutral-600">Curadoria e prática, em ordem</p>
-            <h1 className="md:text-[5rem] text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 leading-[1.3]">
+            <h1 className="md:text-[5rem] text-5xl max-[16em]:text-[1.7rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 leading-[1.3]">
               Comece a aprender
             </h1>
           </div>
@@ -74,16 +74,16 @@ export const Hero = () => {
             A internet já tem o conteúdo técnico que você precisa — espalhado, sem ordem, sem prática. Aqui ele vem organizado, comentado e
             em sequência. Acesso livre e gratuito, sem conta e sem senha.
           </p>
-          <div className="w-full flex items-center gap-6">
+          <div className="w-full flex items-center gap-6 max-[19.9rem]:flex-wrap max-[19.9rem]:gap-3">
             <button
               onClick={() => document.getElementById("section-programs").scrollIntoView({ behavior: "smooth" })}
-              className="md:w-fit w-1/2 text-neutral-50 bg-gradient-to-tr from-indigo-500 via-sky-700 via-20% to-purple-700 cursor-pointer py-3 px-8 rounded-full font-semibold ease-in-out duration-300"
+              className="md:w-fit w-1/2 max-[19.9rem]:w-full text-neutral-50 bg-gradient-to-tr from-indigo-500 via-sky-700 via-20% to-purple-700 cursor-pointer py-3 px-8 rounded-full font-semibold ease-in-out duration-300"
             >
               Comece Agora
             </button>
             <button
               onClick={() => document.getElementById("section-stats").scrollIntoView({ behavior: "smooth" })}
-              className="md:w-fit w-1/2 border border-neutral-800 cursor-pointer py-3 px-8 text-neutral-800 rounded-full font-semibold ease-in-out duration-300"
+              className="md:w-fit w-1/2 max-[19.9rem]:w-full border border-neutral-800 cursor-pointer py-3 px-8 text-neutral-800 rounded-full font-semibold ease-in-out duration-300"
             >
               Saiba Mais
             </button>
@@ -91,7 +91,7 @@ export const Hero = () => {
         </div>
 
         <div className="md:w-[50%] w-full aspect-square flex items-center justify-center p-4 relative">
-          <div className="absolute w-64 h-64 bg-indigo-500/10 blur-[100px] rounded-full"></div>
+          <div className="absolute w-64 max-w-full h-64 bg-indigo-500/10 blur-[100px] rounded-full"></div>
           <img
             fetchPriority={currentIndex === 0 ? "high" : "auto"}
             decoding="async"

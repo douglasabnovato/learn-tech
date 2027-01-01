@@ -70,7 +70,7 @@ export const EnrollPrograms = () => {
   return (
     <div className="w-full min-h-screen flex-col space-y-16 pb-16">
       <Seo titulo={`Estudar: ${program.title}`} descricao={program.description} caminho={caminho} />
-      <PageTopBanner pageTitle={program.title} />
+      <PageTopBanner pageTitle={program.title} program={program} />
       <div className="w-full space-y-16 md:px-16 sm:px-10 px-4">
         <div className="w-full grid md:grid-cols-5 grid-cols-1 md:gap-12 gap-10 grid-row-dense items-start">
           <div className="w-full md:col-span-3 space-y-12">

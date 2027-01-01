@@ -5,6 +5,7 @@ import { FiClock } from "react-icons/fi";
 
 import { useParams, useLocation, Link, Navigate } from "react-router-dom";
 import { usePrograma, API_URL } from "../../services/conteudo";
+import { nomeDaCategoria } from "../../services/nomeDaCategoria";
 import { NotFound } from "./../error/not-found";
 import { EmConstrucao } from "../error/em-construcao";
 import { ConteudoIndisponivel } from "../../components/common/ConteudoIndisponivel";
@@ -27,7 +28,7 @@ export const TopoDoPrograma = ({ program }) => (
         <div className="w-1 h-1 rounded-full bg-neutral-400"></div>
         <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
           <PiBookOpenTextFill size={16} className="text-neutral-500" />
-          {program.category}
+          {nomeDaCategoria(program)}
         </p>
         <div className="w-1 h-1 rounded-full bg-neutral-400"></div>
         <p className="text-sm text-neutral-800 font-medium flex items-center gap-x-1.5">
@@ -88,11 +89,11 @@ export const Detail = () => {
   if (emConstrucao) return <EmConstrucao titulo={program.title} />;
 
   return (
-    <div className="w-full min-h-screen flex-col space-y-16 pb-16">
+    <div className="w-full min-h-screen flex-col space-y-16 pb-16 max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
       <Seo titulo={program.title} descricao={program.description} caminho={caminho} />
       <JsonLd dados={programaJsonLd(program)} />
       {/* Page Top Banner section */}
-      <PageTopBanner pageTitle={program.title} />
+      <PageTopBanner pageTitle={program.title} program={program} />
       <div className="w-full space-y-16 md:px-16 sm:px-10 px-4">
         <div className="w-full grid md:grid-cols-5 grid-cols-1 md:gap-16 gap-10 grid-flow-row-dense items-start">
           {/* Left (title, image, other) */}

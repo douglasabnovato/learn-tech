@@ -3,12 +3,25 @@ import { useSearchParams } from "react-router-dom";
 import { PageTopBanner } from "../../components/pageTop/PageTopBanner";
 import { ProgramsCard } from "../../components/programs/ProgramsCard";
 import { useProgramas } from "../../services/conteudo";
+import { nomeDaCategoria } from "../../services/nomeDaCategoria";
 import { Seo } from "../../components/common/Seo";
-import { filtrarProgramas, recorteParaQuery, textoStatusProgramas, contagemProgramas, LIMPAR_BUSCA } from "../../services/busca";
+import {
+  ABERTURA,
+  abrirPelosNiveis,
+  POR_CLIQUE,
+  filtrarProgramas,
+  recorteParaQuery,
+  textoStatusProgramas,
+  contagemProgramas,
+  LIMPAR_BUSCA,
+} from "../../services/busca";
+
+/* A faixa max-[16em] só existe com a letra do navegador aumentada (com a letra normal, seriam 256 px): nela, as palavras
+   longas quebram com hífen, em vez de sair da tela. */
 
 export const Programs = () => {
   const programsData = useProgramas();
-  const categorias = useMemo(() => [...new Map(programsData.map((p) => [p.categoryFilter, p.category])).entries()], [programsData]);
+  const categorias = useMemo(() => [...new Map(programsData.map((p) => [p.categoryFilter, nomeDaCategoria(p)])).entries()], [programsData]);
   // O recorte (categoria e termo) mora na URL: ?categoria=web&q=react. Dá para compartilhar e o "voltar" o mantém.
   const [searchParams, setSearchParams] = useSearchParams();
   const campoBusca = useRef(null);
@@ -19,23 +32,24 @@ export const Programs = () => {
   };
   const setSearchTerm = (termo) => atualizarRecorte(selectedCategory, termo);
   const setSelectedCategory = (categoria) => atualizarRecorte(categoria, searchTerm);
-  const [visibleCount, setVisibleCount] = useState(4);
+  const [visibleCount, setVisibleCount] = useState(ABERTURA);
 
   // Resetar paginação ao mudar busca/categoria
   useEffect(() => {
-    setVisibleCount(4);
+    setVisibleCount(ABERTURA);
   }, [searchTerm, selectedCategory]);
 
   // Busca sem acento e sem diferença de maiúsculas ("logica" acha "Lógica").
-  const filteredPrograms = useMemo(
-    () => filtrarProgramas(programsData, searchTerm, selectedCategory),
-    [programsData, searchTerm, selectedCategory],
-  );
+  const filteredPrograms = useMemo(() => {
+    const recorte = filtrarProgramas(programsData, searchTerm, selectedCategory);
+    /* Sem busca nem filtro, os 4 primeiros cards são um de cada nível (learn-tech#11). */
+    return recorte.length === programsData.length ? abrirPelosNiveis(recorte) : recorte;
+  }, [programsData, searchTerm, selectedCategory]);
 
   const visiblePrograms = filteredPrograms.slice(0, visibleCount);
 
   return (
-    <div className="w-full min-h-screen flex-col space-y-16 pb-16">
+    <div className="w-full min-h-screen flex-col space-y-16 pb-16 max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
       <Seo
         titulo="Programas"
         descricao="Programas gratuitos de tecnologia em ordem, com prática e quiz: web, back-end, carreira, CRM e mais. Busque pelo título ou filtre por categoria."
@@ -86,7 +100,7 @@ export const Programs = () => {
         {/* Programs data */}
         <section className="space-y-4">
           {/* Cabeçalho + contador */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h2 className="text-xl font-semibold text-neutral-900">Programas</h2>
             {/* A contagem é a mensagem de status da busca e do filtro (WCAG 4.1.3): o leitor de tela anuncia só ela, e não a
                 lista (a mesma solução do career#48; o bootcamps e o tools já fazem assim). */}
@@ -103,13 +117,13 @@ export const Programs = () => {
                   <span className="sr-only">{textoStatusProgramas(0)}</span>
                 </>
               ) : (
-                textoStatusProgramas(filteredPrograms.length)
+                textoStatusProgramas(filteredPrograms.length, programsData.length)
               )}
             </span>
           </div>
 
           {/* Grid de cards */}
-          <div className="w-full grid md:grid-cols-3 grid-cols-1 md:gap-x-10 md:gap-y-10 gap-x-5 gap-y-8">
+          <div className="w-full grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-x-10 md:gap-y-10 gap-x-5 gap-y-8">
             {visiblePrograms.length > 0 ? (
               visiblePrograms.map((program) => (
                 <ProgramsCard key={program.id} {...program} voltarPara={`/programs${recorteParaQuery(selectedCategory, searchTerm)}`} />
@@ -139,7 +153,7 @@ export const Programs = () => {
           <div className="w-full flex items-center justify-center">
             <button
               disabled={visibleCount >= filteredPrograms.length}
-              onClick={() => setVisibleCount((prev) => prev + 6)}
+              onClick={() => setVisibleCount((prev) => prev + POR_CLIQUE)}
               className={`w-fit border py-3 px-8 rounded-full font-semibold cursor-pointer ease-in-out duration-300 ${
                 visibleCount >= filteredPrograms.length ? "border-gray-300 text-gray-400 cursor-not-allowed" : "border-sky-800 text-sky-800"
               }`}
