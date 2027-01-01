@@ -16,7 +16,7 @@ describe("Biblioteca na página /resources", () => {
   it("leva à lista e a cada tema, em títulos que existem na página pronta", () => {
     expect(html).toContain(`href="${biblioteca.caminho}"`);
     const lista = readFileSync(`public${biblioteca.caminho}/index.html`, "utf8");
-    expect(biblioteca.temas).toHaveLength(6);
+    expect(biblioteca.temas).toHaveLength(7);
     for (const { nome, caminho } of biblioteca.temas) {
       expect(html).toMatch(new RegExp(`<a href="${caminho}"[^>]*>${nome}</a>`));
       expect(lista).toContain(`<h2 id="${caminho.split("#")[1]}">${nome}</h2>`);

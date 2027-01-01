@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arquitetura e Organização de Computadores, de William Stallings: leia pelo desempenho | learnTECH</title>
+    <meta name="description" content="O livro de William Stallings pelo desempenho: quanto custa esperar os dados e quanto adianta ter mais núcleos." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/arquitetura-e-organizacao-de-computadores" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Arquitetura e Organização de Computadores, de William Stallings: leia pelo desempenho | learnTECH" />
+    <meta property="og:description" content="O livro de William Stallings pelo desempenho: quanto custa esperar os dados e quanto adianta ter mais núcleos." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/arquitetura-e-organizacao-de-computadores" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Arquitetura e Organização de Computadores</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Computador, terminal e segurança</p>
+        <h1>Arquitetura e Organização de Computadores, de William Stallings: leia pelo desempenho</h1>
+        <p class="faixa__resumo">O livro de William Stallings pelo desempenho: quanto custa esperar os dados e quanto adianta ter mais núcleos.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>10 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-duas-contas-antes-de-mexer">A ideia central: duas contas antes de mexer</a></li>
+              <li><a href="#exemplo-completo-parte-1-a-espera-pelos-dados">Exemplo completo, parte 1: a espera pelos dados</a></li>
+              <li><a href="#exemplo-completo-parte-2-mais-nucleos">Exemplo completo, parte 2: mais núcleos</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#como-ler">Como ler</a></li>
+              <li><a href="#onde-encontrar">Onde encontrar</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Um livro de faculdade, na 10ª edição: memória, entrada e saída, instruções, processador e paralelismo, até as placas gráficas.</p>
+<p><strong>Para quem.</strong> Quem quer saber <strong>por que</strong> um programa é lento. Não é leitura de fim de semana.</p>
+<p><strong>O que foi lido para esta página.</strong> O sumário e trechos do primeiro capítulo. O resto não é avaliado aqui. As duas contas abaixo são conhecidas na área e não foram tiradas do livro. Os números e o código são nossos.</p>
+<h2 id="a-ideia-central-duas-contas-antes-de-mexer">A ideia central: duas contas antes de mexer</h2>
+<p>Antes de trocar de máquina ou reescrever um programa, responda com números:</p>
+<ol>
+<li><strong>Quanto tempo se perde esperando os dados?</strong> É a conta da cache.</li>
+<li><strong>Quanto do trabalho dá para dividir?</strong> É a lei de Amdahl.</li>
+</ol>
+<p>As duas têm a mesma lição: a parte pequena e lenta manda no total.</p>
+<h2 id="exemplo-completo-parte-1-a-espera-pelos-dados">Exemplo completo, parte 1: a espera pelos dados</h2>
+<p>A cache é uma memória pequena e rápida, que fica perto do processador. Buscar nela leva 2 nanossegundos. Quando o dado não está lá, somam-se 80.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const tempoMedio = (acerto, falta, parteQueAcerta) =&gt; acerto + (1 - parteQueAcerta) * falta;</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo, parte 1: a espera pelos dados: Pedidos que acertam, Conta, Tempo médio" tabindex="0"><table>
+<thead><tr><th scope="col">Pedidos que acertam</th><th scope="col">Conta</th><th scope="col">Tempo médio</th></tr></thead>
+<tbody>
+<tr><td>95%</td><td>2 + 0,05 × 80</td><td><strong>6 ns</strong></td></tr>
+<tr><td>90%</td><td>2 + 0,10 × 80</td><td><strong>10 ns</strong></td></tr>
+</tbody></table></div>
+<p>Cinco pontos a menos, e cada busca fica <strong>67%</strong> mais lenta. Como escrever um laço que acerta mais está em <a href="/disciplinas/organizacao-de-computadores/o-mesmo-laco-mais-faltas">O mesmo laço, dezesseis vezes mais faltas</a>.</p>
+<h2 id="exemplo-completo-parte-2-mais-nucleos">Exemplo completo, parte 2: mais núcleos</h2>
+<p><strong>80% de um programa pode ser dividido. Quanto ele acelera?</strong> O ganho é 1 ÷ (parte fixa + parte dividida ÷ núcleos).</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const ganho = (dividida, nucleos) =&gt; 1 / (1 - dividida + dividida / nucleos);</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo, parte 2: mais núcleos: Núcleos, Ganho" tabindex="0"><table>
+<thead><tr><th scope="col">Núcleos</th><th scope="col">Ganho</th></tr></thead>
+<tbody>
+<tr><td>4</td><td><strong>2,5</strong> vezes</td></tr>
+<tr><td>16</td><td><strong>4</strong> vezes</td></tr>
+<tr><td>sem limite</td><td>perto de <strong>5</strong> vezes, e nunca mais</td></tr>
+</tbody></table></div>
+<p>Baixar a parte fixa de 20% para 10% leva o teto de 5 para 10. Com muitos núcleos, <strong>ataque o que não se divide</strong>.</p>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-com-99-de-acerto-qual-o-tempo-medio-do-exemplo">1. Com 99% de acerto, qual o tempo médio do exemplo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>2 + 0,01 × 80 = <strong>2,8 ns</strong>. De 95% para 99%, o tempo caiu a menos da metade.</p>
+</div></details>
+<h3 id="2-que-parte-dos-pedidos-precisa-acertar-para-a-media-ser-4-ns">2. Que parte dos pedidos precisa acertar para a média ser 4 ns?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>Sobram 4 − 2 = 2 ns para as faltas. 2 ÷ 80 = 0,025. Podem faltar 2,5%, e precisam acertar <strong>97,5%</strong>.</p>
+</div></details>
+<h3 id="3-ha-duas-caches-a-primeira-leva-1-ns-e-acerta-90-a-segunda-leva-mais-10-ns-e-acerta-80-do-que-sobrou-a-memoria-leva-mais-100-qual-a-media">3. Há duas caches. A primeira leva 1 ns e acerta 90%. A segunda leva mais 10 ns e acerta 80% do que sobrou. A memória leva mais 100. Qual a média?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>Comece por dentro: quem chega à segunda espera 10 + 0,2 × 100 = 30. Para todos: 1 + 0,1 × 30 = <strong>4 ns</strong>. Em código, a mesma função, uma dentro da outra:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const doisNiveis = tempoMedio(1, tempoMedio(10, 100, 0.8), 0.9);</code></pre></div>
+</div></details>
+<h3 id="4-um-site-guarda-respostas-prontas-com-a-resposta-guardada-leva-5-ms-sem-ela-mais-200-ms-compare-75-e-95-de-acerto">4. Um site guarda respostas prontas. Com a resposta guardada, leva 5 ms; sem ela, mais 200 ms. Compare 75% e 95% de acerto</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>Com 75%: 5 + 0,25 × 200 = <strong>55 ms</strong>. Com 95%: 5 + 0,05 × 200 = <strong>15 ms</strong>. A conta do processador serve para o servidor. Mas a média esconde quem espera: nos dois casos, quem não acerta leva 205 ms.</p>
+</div></details>
+<h3 id="5-uma-cache-maior-acerta-97-e-nao-95-mas-leva-4-ns-e-nao-2-vale-a-troca">5. Uma cache maior acerta 97%, e não 95%, mas leva 4 ns, e não 2. Vale a troca?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p><strong>Não</strong>, com estes números: 4 + 0,03 × 80 = <strong>6,4 ns</strong>, contra 6. Uma cache maior tende a ser mais lenta, e todos os pedidos pagam por isso. É um motivo para existirem dois níveis.</p>
+</div></details>
+<h3 id="6-so-metade-do-programa-se-divide-qual-o-ganho-com-4-nucleos-e-o-teto">6. Só metade do programa se divide. Qual o ganho com 4 núcleos, e o teto?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>1 ÷ (0,5 + 0,125) = <strong>1,6</strong> vez. O teto é 1 ÷ 0,5 = <strong>2</strong>.</p>
+</div></details>
+<h3 id="7-com-80-dividido-quanto-cada-nucleo-rende-com-4-e-com-16">7. Com 80% dividido, quanto cada núcleo rende, com 4 e com 16?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>Divida o ganho pelos núcleos. Com 4: 2,5 ÷ 4 = <strong>62,5%</strong>. Com 16: 4 ÷ 16 = <strong>25%</strong>. Os outros 75% são núcleos parados, esperando a parte fixa.</p>
+</div></details>
+<h3 id="8-ainda-com-80-quantos-nucleos-dao-4-5-vezes-e-5-vezes">8. Ainda com 80%, quantos núcleos dão 4,5 vezes? E 5 vezes?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Para 4,5: 1 ÷ 4,5 = 0,2222. Tirando a parte fixa, sobra 0,0222, e 0,8 ÷ 0,0222 = <strong>36</strong> núcleos. Para 5, <strong>nenhum número basta</strong>. De 4 para 4,5 vezes, foi preciso passar de 16 para 36.</p>
+</div></details>
+<h3 id="9-cada-nucleo-a-mais-custa-combinar-o-trabalho-gasta-1-do-tempo-original-por-nucleo-ainda-vale-ter-16">9. Cada núcleo a mais custa: combinar o trabalho gasta 1% do tempo original por núcleo. Ainda vale ter 16?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>const ganhoComConversa = (dividida, nucleos, custo) =&gt; 1 / (1 - dividida + dividida / nucleos + custo * nucleos);</code></pre></div>
+<p>Com 4 núcleos, 2,27 vezes; com 8, <strong>2,63</strong>; com 16, 2,44. Depois de certo ponto, mais núcleos deixam o programa <strong>mais lento</strong>. Neste modelo, o melhor é 9. No seu programa, só medindo.</p>
+</div></details>
+<h3 id="10-o-programa-leva-60-segundos-num-nucleo-e-80-se-divide-voce-ja-usa-16-nucleos-e-melhor-ir-para-32-ou-cortar-a-parte-fixa-pela-metade">10. O programa leva 60 segundos num núcleo, e 80% se divide. Você já usa 16 núcleos. É melhor ir para 32, ou cortar a parte fixa pela metade?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
+<p>Hoje: 12 + 48 ÷ 16 = 15 segundos. Com 32 núcleos: 12 + 1,5 = <strong>13,5</strong>. Com metade da parte fixa: 6 + 3 = <strong>9</strong>. Cortar ganha de longe. Com um núcleo só, seria o contrário: ir para 4 núcleos dá 24 segundos, e cortar a parte fixa dá 54.</p>
+</div></details>
+<h2 id="como-ler">Como ler</h2>
+<p>A ordem é uma sugestão nossa, feita pelo sumário:</p>
+<ol>
+<li>Conceitos e desempenho.</li>
+<li>Memória cache.</li>
+<li>Entrada e saída.</li>
+<li>Paralelismo, quando precisar.</li>
+</ol>
+<p>Pule os detalhes de cada processador na primeira leitura. Para subir do circuito ao programa, um andar por vez, veja a <a href="/biblioteca/organizacao-estruturada-de-computadores">leitura do livro de Tanenbaum e Austin</a>.</p>
+<h2 id="onde-encontrar">Onde encontrar</h2>
+<p>William Stallings, editora Pearson. Da 10ª edição, lemos só o que está em &quot;O que foi lido&quot;. A obra original está na <a href="https://www.pearson.com/en-us/subject-catalog/p/computer-organization-and-architecture/P200000003394" target="_blank" rel="noopener noreferrer">página da Pearson<span class="sr-only"> (abre em nova aba)</span></a>, hoje na 11ª edição, em inglês. Procure também na biblioteca da sua faculdade.</p>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Medi o tempo de um programa meu e anotei qual parte não se divide.</span></label></li>
+<li><label><input type="checkbox" /> <span>Calculei o teto dele com a lei de Amdahl.</span></label></li>
+<li><label><input type="checkbox" /> <span>Refiz a conta do exercício 4 com os tempos de um site que conheço.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-31">31/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/organizacao-estruturada-de-computadores"><span>Anterior:</span> Organização Estruturada de Computadores</a>
+          <a class="passar__depois" href="/biblioteca/programacao-shell-linux"><span>Próximo:</span> Programação Shell Linux</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R: do arquivo ao gráfico, com três erros que ensinam | learnTECH</title>
+    <meta name="description" content="Importar, olhar, resumir e desenhar, com três erros que ensinam." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/r-do-arquivo-ao-grafico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="R: do arquivo ao gráfico, com três erros que ensinam | learnTECH" />
+    <meta property="og:description" content="Importar, olhar, resumir e desenhar, com três erros que ensinam." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/r-do-arquivo-ao-grafico" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">R: do arquivo ao gráfico</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cursos lidos</p>
+        <h1>R: do arquivo ao gráfico, com três erros que ensinam</h1>
+        <p class="faixa__resumo">Importar, olhar, resumir e desenhar, com três erros que ensinam.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>10 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-olhe-antes-de-calcular">A ideia central: olhe antes de calcular</a></li>
+              <li><a href="#tres-erros-para-reconhecer">Três erros para reconhecer</a></li>
+              <li><a href="#exemplo-completo-horas-de-estudo">Exemplo completo: horas de estudo</a></li>
+              <li><a href="#pizza-ou-barras">Pizza ou barras?</a></li>
+              <li><a href="#vale-a-pena-hoje">Vale a pena hoje?</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> O caminho de uma primeira análise em R: importar uma tabela, olhar, resumir, desenhar e publicar.</p>
+<p><strong>Para quem.</strong> Quem vai analisar dados pela primeira vez.</p>
+<p><strong>O que foi lido.</strong> Anotações de uma disciplina de estatística, de dezembro de 2020, e um exercício em R. Os três erros vêm dali, contados de forma geral. Os dados, os exemplos e os exercícios são nossos.</p>
+<h2 id="a-ideia-central-olhe-antes-de-calcular">A ideia central: olhe antes de calcular</h2>
+<p>O R responde a quase tudo que você pedir, mesmo quando a pergunta não faz sentido. A média de uma tabela lida errado também é um número. Por isso, a ordem importa:</p>
+<ol>
+<li><strong>Importar.</strong> Cada formato pede a sua função.</li>
+<li><strong>Olhar.</strong> <code>str()</code> mostra o tipo de cada coluna; <code>summary()</code>, um resumo de cada uma.</li>
+<li><strong>Resumir.</strong> Média, mediana e contagens por grupo.</li>
+<li><strong>Desenhar.</strong> Um gráfico por pergunta.</li>
+<li><strong>Publicar.</strong> O <a href="https://rmarkdown.rstudio.com/lesson-1.html" target="_blank" rel="noopener noreferrer">R Markdown<span class="sr-only"> (abre em nova aba)</span></a> junta texto, código e resultado no mesmo arquivo.</li>
+</ol>
+<h2 id="tres-erros-para-reconhecer">Três erros para reconhecer</h2>
+<h3 id="funcao-errada-para-o-arquivo">Função errada para o arquivo</h3>
+<div class="guia-tabela" role="region" aria-label="Tabela: Função errada para o arquivo: Arquivo, Função" tabindex="0"><table>
+<thead><tr><th scope="col">Arquivo</th><th scope="col">Função</th></tr></thead>
+<tbody>
+<tr><td><code>.csv</code> com vírgula entre as colunas e ponto nos decimais</td><td><code>read.csv()</code></td></tr>
+<tr><td><code>.csv</code> com ponto e vírgula entre as colunas e vírgula nos decimais</td><td><code>read.csv2()</code></td></tr>
+<tr><td><code>.RData</code>, gravado pelo próprio R</td><td><code>load()</code></td></tr>
+</tbody></table></div>
+<p>Um <code>.RData</code> não é texto. Lido com <code>read.table()</code>, vira lixo ou erro. E um <code>.csv</code> brasileiro lido com <code>read.csv()</code> costuma chegar com tudo espremido numa coluna só. A diferença entre as duas funções está na <a href="https://stat.ethz.ch/R-manual/R-devel/library/utils/html/read.table.html" target="_blank" rel="noopener noreferrer">página do R sobre leitura de tabelas<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<h3 id="texto-no-lugar-de-numero">Texto no lugar de número</h3>
+<p>Uma coluna tem <strong>um</strong> tipo. Basta uma célula com a palavra &quot;três&quot; para a coluna inteira virar texto, e aí <code>summary()</code> só diz quantas linhas ela tem. Arrumar essa célula não basta: converta a coluna inteira e procure os <code>NA</code>, que mostram o que não era número.</p>
+<h3 id="usar-antes-de-criar">Usar antes de criar</h3>
+<p><code>barplot(por_turma)</code> acima da linha que cria <code>por_turma</code> funciona na sua máquina, se o objeto ficou na memória. Em outra, falha. No RStudio, use <strong>Session</strong>, <strong>Restart R</strong>, e rode tudo desde o começo.</p>
+<h2 id="exemplo-completo-horas-de-estudo">Exemplo completo: horas de estudo</h2>
+<p>Oito pessoas de três turmas disseram quantas horas estudam por semana. Os dados são inventados. O arquivo <code>estudo.csv</code>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>turma;horas
+A;2
+A;4
+B;4
+B;5
+B;7
+A;8
+B;três
+C;15</code></pre></div>
+<p><strong>Importar e olhar:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>estudo &lt;- read.csv2(&quot;estudo.csv&quot;)
+str(estudo)   # horas aparece como chr: é texto, e não número</code></pre></div>
+<p><strong>Achar a célula culpada:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>horas_num &lt;- as.numeric(estudo$horas)   # o R avisa que criou NA
+estudo[is.na(horas_num), ]              # mostra a linha 7: B, três</code></pre></div>
+<p>Aqui dá para saber o que a pessoa quis dizer. Se não desse, a célula ficaria como <code>NA</code>, e o relatório diria quantas ficaram de fora.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>horas_num[7] &lt;- 3
+estudo$horas &lt;- horas_num</code></pre></div>
+<p><strong>Resumir:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>mean(estudo$horas)      # 6
+median(estudo$horas)    # 4.5
+sd(estudo$horas)        # 4.14
+quantile(estudo$horas)  # 25% = 3.75 e 75% = 7.25
+prop.table(table(estudo$turma)) * 100   # A 37.5, B 50, C 12.5</code></pre></div>
+<p>A média é 6, mas só três das oito pessoas estudam mais que 6 horas. Uma delas, com 15, puxou o número para cima. Por isso, mostre também a mediana: metade estuda até 4,5 horas.</p>
+<p><strong>Desenhar:</strong></p>
+<div class="guia-copiavel"><pre tabindex="0"><code>por_turma &lt;- table(estudo$turma)
+barplot(por_turma, ylim = c(0, 5), main = &quot;Pessoas por turma&quot;, ylab = &quot;Pessoas&quot;)</code></pre></div>
+<h2 id="pizza-ou-barras">Pizza ou barras?</h2>
+<p>Barras. É mais fácil comparar comprimentos do que fatias, sobretudo quando os valores são próximos. A própria <a href="https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/pie.html" target="_blank" rel="noopener noreferrer">página do R sobre o gráfico de pizza<span class="sr-only"> (abre em nova aba)</span></a> recomenda barras ou pontos no lugar dele. E comece o eixo das barras no zero: o exercício 9 mostra por quê.</p>
+<h2 id="vale-a-pena-hoje">Vale a pena hoje?</h2>
+<p>Sim, para estatística e para relatórios que outra pessoa precisa refazer. Para começar em ciência de dados, Python também serve. Escolha pelo grupo com quem você vai trabalhar.</p>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-o-arquivo-tem-ana-7-5-em-cada-linha-qual-funcao-le">1. O arquivo tem <code>Ana;7,5</code> em cada linha. Qual função lê?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p><code>read.csv2()</code>: ponto e vírgula entre as colunas e vírgula nos decimais.</p>
+</div></details>
+<h3 id="2-qual-a-media-e-qual-a-mediana-de-1-2-3-4-e-40">2. Qual a média e qual a mediana de 1, 2, 3, 4 e 40?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>Média: 50 ÷ 5 = <strong>10</strong>. Mediana: o valor do meio, <strong>3</strong>. Quatro das cinco pessoas ficam abaixo da média.</p>
+</div></details>
+<h3 id="3-o-que-sai-de-as-numeric-c-10-12-5-8-como-consertar">3. O que sai de <code>as.numeric(c(&quot;10&quot;, &quot;12,5&quot;, &quot;8&quot;))</code>? Como consertar?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>Sai <code>10 NA 8</code>, com um aviso: o R espera ponto no decimal. Troque a vírgula antes de converter:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>x &lt;- c(&quot;10&quot;, &quot;12,5&quot;, &quot;8&quot;)
+as.numeric(sub(&quot;,&quot;, &quot;.&quot;, x))   # 10.0 12.5 8.0</code></pre></div>
+</div></details>
+<h3 id="4-mean-c-2-na-4-da-quanto">4. <code>mean(c(2, NA, 4))</code> dá quanto?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p><code>NA</code>: o R não sabe a média de algo que falta. Com <code>mean(c(2, NA, 4), na.rm = TRUE)</code>, dá <strong>3</strong>. Ao usar <code>na.rm</code>, diga no relatório quantos valores ficaram de fora: aqui, um de três.</p>
+</div></details>
+<h3 id="5-no-exemplo-15-horas-e-um-valor-fora-do-comum">5. No exemplo, 15 horas é um valor fora do comum?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Use a regra dos quartis.</p>
+<ol>
+<li>Distância entre os quartis: 7,25 − 3,75 = 3,5.</li>
+<li>Limite de cima: 7,25 + 1,5 × 3,5 = <strong>12,5</strong>.</li>
+<li>15 passa de 12,5: <strong>sim</strong>, é um valor atípico.</li>
+</ol>
+<p>O <code>boxplot()</code> acha os quartis de outro jeito, 3,5 e 7,5, e o limite dele é 13,5. O 15 continua de fora.</p>
+<p>Não apague por isso. Pergunte se foi erro de digitação ou uma pessoa que estuda muito, e escreva no relatório o que decidiu.</p>
+</div></details>
+<h3 id="6-pela-mesma-regra-alguem-pode-ser-atipico-por-estudar-pouco">6. Pela mesma regra, alguém pode ser atípico por estudar pouco?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Não. O limite de baixo é 3,75 − 5,25 = <strong>−1,5</strong>, e ninguém estuda menos que zero hora. A regra não conhece o assunto; quem conhece é você.</p>
+</div></details>
+<h3 id="7-sem-a-pessoa-das-15-horas-quanto-ficam-a-media-e-a-mediana">7. Sem a pessoa das 15 horas, quanto ficam a média e a mediana?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>A média cai de 6 para 33 ÷ 7 = <strong>4,71</strong>. A mediana vai de 4,5 para <strong>4</strong>. Uma pessoa mudou a média em mais de uma hora e quase não mexeu na mediana.</p>
+</div></details>
+<h3 id="8-qual-a-media-de-cada-turma-a-turma-c-e-a-que-mais-estuda">8. Qual a média de cada turma? A turma C é a que mais estuda?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>tapply(estudo$horas, estudo$turma, mean)   # A 4.67, B 4.75, C 15</code></pre></div>
+<p>Não dá para dizer. A turma C tem <strong>uma</strong> pessoa. Mostre sempre a contagem ao lado da média.</p>
+<p>E cuidado com a média das médias: (4,67 + 4,75 + 15) ÷ 3 = 8,14, e não 6. Ela dá a uma pessoa da turma C o mesmo peso de quatro da turma B.</p>
+</div></details>
+<h3 id="9-duas-barras-valem-90-e-95-e-o-eixo-comeca-em-85-o-que-o-desenho-diz">9. Duas barras valem 90 e 95, e o eixo começa em 85. O que o desenho diz?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>As barras têm altura 5 e 10: a segunda parece o <strong>dobro</strong> da primeira. A diferença real é de 5 em 90, ou <strong>5,6%</strong>. Nas barras, o olho lê o comprimento; por isso, o eixo começa no zero.</p>
+</div></details>
+<h3 id="10-depois-de-x-load-dados-rdata-o-que-ha-em-x">10. Depois de <code>x &lt;- load(&quot;dados.RData&quot;)</code>, o que há em <code>x</code>?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
+<p>Os <strong>nomes</strong> dos objetos, e não os dados. O <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/load.html" target="_blank" rel="noopener noreferrer"><code>load()</code><span class="sr-only"> (abre em nova aba)</span></a> põe os objetos na memória com os nomes que tinham ao gravar e devolve só a lista de nomes. Rode <code>print(x)</code> para saber como se chamam.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Reiniciei o R e rodei o exemplo desde a primeira linha.</span></label></li>
+<li><label><input type="checkbox" /> <span>Troquei os dados pelos meus e olhei o <code>str()</code> antes de calcular.</span></label></li>
+<li><label><input type="checkbox" /> <span>Mostrei a mediana ao lado da média.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-31">31/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/tendencia-de-tecnologia"><span>Anterior:</span> Tendência de tecnologia</a>
+          <a class="passar__depois" href="/biblioteca/typescript-no-caixa-de-um-sarau"><span>Próximo:</span> TypeScript no caixa de um sarau</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>
