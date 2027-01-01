@@ -70,7 +70,7 @@ export const EnrollPrograms = () => {
       <PageTopBanner pageTitle={program.title} />
       <div className="w-full space-y-16 md:px-16 sm:px-10 px-4">
         <div className="w-full grid md:grid-cols-5 grid-cols-1 md:gap-12 gap-10 grid-row-dense items-start">
-          <div className="w-full md:col-span-3 col-span-5 space-y-12">
+          <div className="w-full md:col-span-3 space-y-12">
             {program.video && <VideoPlayer src={program.video} poster={program.videoPoster} />}
             <Description
               program={program}

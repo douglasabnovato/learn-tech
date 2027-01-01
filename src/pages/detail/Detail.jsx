@@ -93,7 +93,7 @@ export const Detail = () => {
       <div className="w-full space-y-16 md:px-16 sm:px-10 px-4">
         <div className="w-full grid md:grid-cols-5 grid-cols-1 md:gap-16 gap-10 grid-flow-row-dense items-start">
           {/* Left (title, image, other) */}
-          <div className="w-full md:col-span-3 col-span-5 space-y-12">
+          <div className="w-full md:col-span-3 space-y-12">
             <TopoDoPrograma program={program} />
             <GaleriaFotos fotos={program.galeria} titulo="Bastidores do programa" />
             {/* course overview contents */}
@@ -245,7 +245,7 @@ export const Detail = () => {
           </div>
 
           {/* Right (price, features, buttons)*/}
-          <div className="w-full md:col-span-2 col-span-5 border border-neutral-300 p-6 rounded-xl space-y-4 sticky top-28">
+          <div className="w-full md:col-span-2 border border-neutral-300 p-6 rounded-xl space-y-4 sticky top-28">
             <h2 className="text-3xl text-neutral-900 font-bold">Este programa é aberto</h2>
             <ul className="space-y-1 w-full list-disc list-inside px-2">
               <li className="text-neutral-700 text-base font-normal">Sem conta e sem senha: na primeira visita pedimos só nome e e-mail</li>
