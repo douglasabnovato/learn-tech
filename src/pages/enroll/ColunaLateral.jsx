@@ -10,6 +10,7 @@ export const ColunaLateral = ({ children }) => {
   const [temMais, setTemMais] = useState(false);
 
   useEffect(() => {
+    if (!fimRef.current) return undefined;
     const observador = new IntersectionObserver(([fim]) => setTemMais(!fim.isIntersecting), { root: colunaRef.current });
     observador.observe(fimRef.current);
     return () => observador.disconnect();
