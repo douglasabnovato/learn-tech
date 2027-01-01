@@ -158,7 +158,14 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
 
   return (
     <div className="w-full space-y-4">
-      <h2 className="text-lg text-neutral-800 font-semibold border-b pb-1 border-neutral-200">Teste o seu aprendizado</h2>
+      {/* Destino do link "Ir ao quiz": recebe o foco, e o leitor de tela lê o título. */}
+      <h2
+        id="quiz"
+        tabIndex={-1}
+        className="md:scroll-mt-2 text-lg text-neutral-800 font-semibold border-b pb-1 border-neutral-200 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-700 rounded-sm"
+      >
+        Teste o seu aprendizado
+      </h2>
       <div className="w-full bg-neutral-100/40 border border-neutral-200 md:p-6 p-3 rounded-lg space-y-6">
         <div className="space-y-1.5 border-b pb-3 border-neutral-200">
           {/* Badge do módulo — só aparece se a questão tiver moduleId associado */}
