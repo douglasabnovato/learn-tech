@@ -63,7 +63,7 @@
         <p class="faixa__numero">Trabalho, dinheiro e cidadania</p>
         <h1>Planilha de atendimento: tempo médio, metas e folgas</h1>
         <p class="faixa__resumo">Tempo médio que pesa as chamadas, metas, folgas e uma lista que evita erro de digitação.</p>
-        <p class="faixa__meta"><span>7 min de leitura</span> <span>10 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>8 min de leitura</span> <span>10 exercícios com resposta</span></p>
       </header>
 
       <div class="guia-colunas">
@@ -85,7 +85,7 @@
 <p><strong>Para quem.</strong> Quem começa a coordenar uma equipe, ou vai fazer um teste de Excel para essa área, e já sabe digitar uma fórmula simples.</p>
 <p><strong>O que foi lido.</strong> O texto de cinco provas de Excel e de três resumos sobre atendimento, só para conhecer os temas. Nenhum enunciado, nome ou número deles está aqui: as pessoas, os dados e os exercícios são inventados.</p>
 <p><strong>De qual site é.</strong> Este texto é do <a href="https://douglasabnovato.github.io/tools" target="_blank" rel="noopener noreferrer">Tools<span class="sr-only"> (abre em nova aba)</span></a>, o site de ferramentas do LearnTech, e mora aqui na Biblioteca.</p>
-<p><strong>O que foi testado.</strong> As três fórmulas de tempo (a média simples, a ponderada e a soma) rodaram no Excel para Windows, em português, em 01/01/2027. As outras contas foram refeitas em código, e não no Excel. Também não rodamos lá o que o texto diz sobre o comportamento do programa: o formato <code>[h]:mm:ss</code>, o limite incluído, o <code>SE</code> sem o <code>E</code>, os textos que o <code>CONT.SE</code> iguala, a cor das folgas e a lista. Confira esses pontos na sua planilha. As regras do <a href="https://support.microsoft.com/pt-br/excel/get-started/use-the-countif-function-in-microsoft-excel" target="_blank" rel="noopener noreferrer">CONT.SE<span class="sr-only"> (abre em nova aba)</span></a> e do <a href="https://support.microsoft.com/pt-br/excel/functions/vlookup-function" target="_blank" rel="noopener noreferrer">PROCV<span class="sr-only"> (abre em nova aba)</span></a> foram lidas na ajuda da Microsoft, no mesmo dia. Os caminhos de menu podem mudar com a versão.</p>
+<p><strong>O que foi testado.</strong> As três fórmulas de tempo (a média simples, a ponderada e a soma) rodaram no Excel para Windows, em português, em 01/01/2027. As outras contas foram refeitas em código. O que o texto diz sobre o comportamento do Excel vem da ajuda da Microsoft, lida no mesmo dia e ligada em cada ponto, e não de teste nosso. Os nomes dos menus podem mudar com a versão.</p>
 <h2 id="a-ideia-central-a-media-precisa-saber-quantos">A ideia central: a média precisa saber quantos</h2>
 <p>Ana atendeu 60 chamadas e Cida, 40. Somar os tempos médios das duas e dividir por dois trata as duas quantidades como se fossem iguais. <strong>Quem atendeu mais tem de pesar mais.</strong> Essa conta se chama média ponderada.</p>
 <h2 id="exemplo-completo-a-equipe-de-tres-pessoas">Exemplo completo: a equipe de três pessoas</h2>
@@ -102,7 +102,7 @@
 <h3 id="parte-1-o-tempo-medio-da-equipe">Parte 1: O tempo médio da equipe</h3>
 <p>A média simples, <code>=MÉDIA(C2:C4)</code>, dá 00:04:30. A ponderada multiplica cada tempo pelas chamadas, soma e divide pelo total de chamadas:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>=SOMARPRODUTO(B2:B4;C2:C4)/SOMA(B2:B4)</code></pre></div>
-<p>O resultado é <strong>00:04:34</strong>. Se aparecer um número como 0,00317, a conta está certa e falta o formato: o Excel guarda a hora como uma parte do dia. Aperte <code>Ctrl + 1</code>, escolha <strong>Personalizado</strong> e escreva <code>hh:mm:ss</code>.</p>
+<p>O resultado é <strong>00:04:34</strong>. Se aparecer um número como 0,00317, a conta está certa e falta o formato: o Excel guarda a hora como <a href="https://support.microsoft.com/pt-br/excel/functions/time-function" target="_blank" rel="noopener noreferrer">uma parte do dia<span class="sr-only"> (abre em nova aba)</span></a>. Aperte <code>Ctrl + 1</code>, escolha <strong>Personalizado</strong> e escreva <code>hh:mm:ss</code>.</p>
 <p>A diferença aqui é de 4 segundos, porque as quantidades são parecidas. No exercício 1, ela passa de um minuto.</p>
 <h3 id="parte-2-dentro-da-meta">Parte 2: Dentro da meta?</h3>
 <p>A meta é ficar entre 4 e 5 minutos, com os dois limites incluídos. Quem fica dentro recebe 100 pontos, e quem fica fora, 80. Na célula E2, e depois copie para baixo:</p>
@@ -121,7 +121,7 @@
 </tbody></table></div>
 <p>Na célula F2, e depois copie para baixo:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>=PROCV(D2;$G$2:$H$5;2;VERDADEIRO)</code></pre></div>
-<p>Ana tem 2 escutas, Beto, 3 e Cida, 4. O <code>VERDADEIRO</code> procura a maior nota mínima que não passa da nota da pessoa. Por isso a coluna G precisa estar em ordem crescente. Os <code>$</code> seguram a tabela no lugar quando você copia a fórmula.</p>
+<p>Ana tem 2 escutas, Beto, 3 e Cida, 4. O <code>VERDADEIRO</code> pede a busca aproximada: a maior nota mínima que não passa da nota da pessoa. A ajuda do <a href="https://support.microsoft.com/pt-br/excel/functions/vlookup-function" target="_blank" rel="noopener noreferrer">PROCV<span class="sr-only"> (abre em nova aba)</span></a> pede a primeira coluna em ordem e fala só em &quot;valor mais próximo&quot;. A regra completa está na ajuda, em inglês, da função irmã, a <a href="https://support.microsoft.com/en-us/excel/functions/hlookup-function" target="_blank" rel="noopener noreferrer">HLOOKUP<span class="sr-only"> (abre em nova aba)</span></a>, que procura em linha. Os <code>$</code> <a href="https://support.microsoft.com/pt-br/excel/switch-between-relative-absolute-and-mixed-references" target="_blank" rel="noopener noreferrer">seguram a tabela no lugar<span class="sr-only"> (abre em nova aba)</span></a> quando você copia a fórmula.</p>
 <h3 id="parte-4-as-folgas-da-semana">Parte 4: As folgas da semana</h3>
 <p>Em outra aba, uma linha por pessoa, uma coluna por dia, e um <code>X</code> na folga:</p>
 <div class="guia-tabela" role="region" aria-label="Tabela: Parte 4: As folgas da semana: A, B, C, D, E, F" tabindex="0"><table>
@@ -135,11 +135,14 @@
 </tbody></table></div>
 <p>Na célula B5, e depois copie para a direita:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>=CONT.SE(B2:B4;&quot;X&quot;)</code></pre></div>
-<p>Se só uma pessoa pode folgar por dia, a quarta-feira tem um problema. Para o Excel avisar, selecione de B5 a F5, vá em <strong>Página Inicial</strong>, <strong>Formatação Condicional</strong>, <strong>Realçar Regras das Células</strong>, <strong>É Maior do que</strong>, e escreva 1. Deixe também o número à vista: a cor sozinha não avisa quem não a distingue.</p>
+<p>Se só uma pessoa pode folgar por dia, a quarta-feira tem um problema. Para o Excel avisar, selecione de B5 a F5 e use a <a href="https://support.microsoft.com/pt-br/excel/use-conditional-formatting-to-highlight-information-in-excel" target="_blank" rel="noopener noreferrer">formatação condicional<span class="sr-only"> (abre em nova aba)</span></a>: em <strong>Página Inicial</strong>, <strong>Formatação Condicional</strong>, <strong>Realçar Regras das Células</strong>, escolha a regra de &quot;maior do que&quot; e escreva 1. Deixe também o número à vista: a cor sozinha não avisa quem não a distingue.</p>
 <h3 id="parte-5-uma-lista-que-evita-erro">Parte 5: Uma lista que evita erro</h3>
-<p>Numa coluna de situação, selecione as células, vá em <strong>Dados</strong>, <strong>Validação de Dados</strong>, escolha <strong>Lista</strong> e escreva na fonte:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>Em andamento;Concluída;Em espera</code></pre></div>
-<p>Agora a pessoa escolhe em vez de digitar, e &quot;Concluida&quot;, sem acento, não entra mais. O exercício 9 mostra o que acontece sem a lista.</p>
+<p>Em outra aba, escreva as situações, uma por célula:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>Em andamento
+Concluída
+Em espera</code></pre></div>
+<p>Volte à coluna de situação, selecione as células, vá em <strong>Dados</strong>, <strong>Validação de Dados</strong>, e em <strong>Permitir</strong> escolha <strong>Lista</strong>. Na caixa <strong>Origem</strong>, selecione as três células. É o caminho da ajuda sobre a <a href="https://support.microsoft.com/pt-br/excel/get-started/create-a-drop-down-list" target="_blank" rel="noopener noreferrer">lista suspensa<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+<p>Agora a pessoa escolhe em vez de digitar. Para um valor fora da lista, o Excel pode mostrar um <a href="https://support.microsoft.com/pt-br/excel/get-started/apply-data-validation-to-cells" target="_blank" rel="noopener noreferrer">alerta de erro<span class="sr-only"> (abre em nova aba)</span></a>. Teste com &quot;Concluida&quot;, sem acento. O exercício 9 mostra o que acontece sem a lista.</p>
 <h2 id="antes-de-mostrar-a-alguem">Antes de mostrar a alguém</h2>
 <p>Uma planilha assim fala do trabalho de pessoas com nome. Três cuidados:</p>
 <ul>
@@ -161,16 +164,16 @@
 </div></details>
 <h3 id="3-no-mes-a-soma-deu-30-horas-e-a-celula-mostra-06-00-00-o-que-houve">3. No mês, a soma deu 30 horas, e a célula mostra 06:00:00. O que houve?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
-<p>O formato <code>hh:mm:ss</code> mostra a hora do relógio, e recomeça a cada 24 horas: 30 − 24 = 6. A conta está certa, e a aparência, não. Com o formato <code>[h]:mm:ss</code>, com colchetes, aparece <strong>30:00:00</strong>.</p>
+<p>O formato <code>hh:mm:ss</code> mostra a hora do relógio, que vai de 00 a 23: 30 − 24 = 6. A conta está certa, e a aparência, não. Para tempo decorrido, a tabela de <a href="https://support.microsoft.com/pt-br/excel/number-format-codes-in-excel-for-mac" target="_blank" rel="noopener noreferrer">códigos de formato<span class="sr-only"> (abre em nova aba)</span></a> usa colchetes na hora. Com <code>[h]:mm:ss</code>, as 30 horas aparecem inteiras. Essa tabela é da ajuda do Excel para Mac: no Windows, confira na sua planilha.</p>
 </div></details>
 <h3 id="4-quantos-pontos-recebe-quem-tem-tma-de-exatamente-5-minutos-e-de-5-minutos-e-1-segundo">4. Quantos pontos recebe quem tem TMA de exatamente 5 minutos? E de 5 minutos e 1 segundo?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
-<p><strong>100</strong> e <strong>80</strong>. O sinal <code>&lt;=</code> inclui o limite. Com <code>&lt;</code>, os 5 minutos exatos ficariam fora. Combine isso com a equipe antes de usar: um segundo muda o resultado.</p>
+<p><strong>100</strong> e <strong>80</strong>. O sinal <code>&lt;=</code> quer dizer <a href="https://support.microsoft.com/pt-br/excel/calculation-operators-and-precedence-in-excel" target="_blank" rel="noopener noreferrer">&quot;menor ou igual a&quot;<span class="sr-only"> (abre em nova aba)</span></a>, e por isso inclui o limite. Com <code>&lt;</code>, os 5 minutos exatos ficariam fora. Combine isso com a equipe antes de usar: um segundo muda o resultado.</p>
 </div></details>
 <h3 id="5-alguem-escreveu-a-formula-abaixo-o-que-ela-mostra-para-ana-e-para-cida">5. Alguém escreveu a fórmula abaixo. O que ela mostra para Ana e para Cida?</h3>
 <div class="guia-copiavel"><pre tabindex="0"><code>=SE(C2&gt;=TEMPO(0;4;0);C2&lt;=TEMPO(0;5;0);80)</code></pre></div>
 <details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
-<p>Para Ana, <strong>VERDADEIRO</strong>. Para Cida, <strong>80</strong>. Sem o <code>E</code>, a segunda comparação virou a resposta do &quot;então&quot;, e os 100 pontos sumiram. Duas condições ao mesmo tempo pedem <code>E(…;…)</code>.</p>
+<p>Para Ana, <strong>VERDADEIRO</strong>. Para Cida, <strong>80</strong>. Sem o <code>E</code>, a segunda comparação virou a resposta do &quot;então&quot;, e os 100 pontos sumiram. A resposta sai de duas regras da ajuda: o <a href="https://support.microsoft.com/pt-br/excel/functions/if-function" target="_blank" rel="noopener noreferrer">SE<span class="sr-only"> (abre em nova aba)</span></a> devolve o que está no &quot;então&quot;, e uma <a href="https://support.microsoft.com/pt-br/excel/calculation-operators-and-precedence-in-excel" target="_blank" rel="noopener noreferrer">comparação<span class="sr-only"> (abre em nova aba)</span></a> devolve verdadeiro ou falso. Duas condições ao mesmo tempo pedem <code>E(…;…)</code>.</p>
 </div></details>
 <h3 id="6-davi-entrou-agora-e-ainda-nao-tem-nota-a-celula-d5-esta-vazia-da-para-copiar-a-formula-das-escutas-para-ele">6. Davi entrou agora e ainda não tem nota. A célula D5 está vazia. Dá para copiar a fórmula das escutas para ele?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
@@ -188,7 +191,7 @@
 </div></details>
 <h3 id="9-quatro-tarefas-terminaram-mas-a-contagem-de-concluida-deu-2-as-celulas-tem-concluida-concluida-concluida-e-concluida-com-um-espaco-no-fim-quais-contaram">9. Quatro tarefas terminaram, mas a contagem de &quot;Concluída&quot; deu 2. As células têm: &quot;Concluída&quot;, &quot;concluída&quot;, &quot;Concluida&quot; e &quot;Concluída &quot; com um espaço no fim. Quais contaram?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
-<p>As <strong>duas primeiras</strong>: maiúscula e minúscula contam como iguais, mas a falta do acento e o espaço no fim fazem outro texto. A ajuda da Microsoft avisa sobre o espaço. O resto, confirme digitando os quatro textos: leva um minuto. A lista da parte 5 evita os dois erros.</p>
+<p>As <strong>duas primeiras</strong>. A ajuda do <a href="https://support.microsoft.com/pt-br/excel/get-started/use-the-countif-function-in-microsoft-excel" target="_blank" rel="noopener noreferrer">CONT.SE<span class="sr-only"> (abre em nova aba)</span></a> diz que ele ignora a diferença entre maiúscula e minúscula: essas duas já somam 2. Como a contagem parou em 2, as outras ficaram de fora. A mesma página avisa que um espaço no fim pode dar um resultado inesperado. Sobre o acento, ela não fala. A lista da parte 5 ajuda a evitar os dois erros.</p>
 </div></details>
 <h3 id="10-de-60-clientes-de-ana-6-ligaram-de-novo-pelo-mesmo-problema-de-40-de-cida-10-cida-e-a-mais-rapida-quem-resolve-mais">10. De 60 clientes de Ana, 6 ligaram de novo pelo mesmo problema. De 40 de Cida, 10. Cida é a mais rápida. Quem resolve mais?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
