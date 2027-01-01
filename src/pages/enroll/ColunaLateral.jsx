@@ -19,7 +19,7 @@ export const ColunaLateral = ({ children }) => {
   return (
     <div
       ref={colunaRef}
-      className="w-full md:col-span-2 col-span-5 space-y-8 md:sticky md:top-28 md:max-h-[calc(100dvh-8rem)] md:overflow-y-auto md:scroll-pb-10 md:pr-2"
+      className="w-full md:col-span-2 space-y-8 md:sticky md:top-28 md:max-h-[calc(100dvh-8rem)] md:overflow-y-auto md:scroll-pb-10 md:pr-2"
     >
       {children}
       <div ref={fimRef} className="-mt-8 !mb-0 h-px" />

@@ -6,6 +6,7 @@ import { FiClock } from "react-icons/fi";
 import { useParams, useLocation, Link, Navigate } from "react-router-dom";
 import { usePrograma, API_URL } from "../../services/conteudo";
 import { NotFound } from "./../error/not-found";
+import { EmConstrucao } from "../error/em-construcao";
 import { ConteudoIndisponivel } from "../../components/common/ConteudoIndisponivel";
 import { Seo } from "../../components/common/Seo";
 import { tirarCasca } from "../../components/common/casca";
@@ -54,7 +55,7 @@ export const Detail = () => {
     tirarCasca();
   }, []);
 
-  const { programa: program, carregando, indisponivel, tentarDeNovo } = usePrograma(programId);
+  const { programa: program, carregando, indisponivel, emConstrucao, tentarDeNovo } = usePrograma(programId);
 
   if (!program) {
     if (carregando) {
@@ -84,6 +85,8 @@ export const Detail = () => {
     );
   }
 
+  if (emConstrucao) return <EmConstrucao titulo={program.title} />;
+
   return (
     <div className="w-full min-h-screen flex-col space-y-16 pb-16">
       <Seo titulo={program.title} descricao={program.description} caminho={caminho} />
@@ -93,7 +96,7 @@ export const Detail = () => {
       <div className="w-full space-y-16 md:px-16 sm:px-10 px-4">
         <div className="w-full grid md:grid-cols-5 grid-cols-1 md:gap-16 gap-10 grid-flow-row-dense items-start">
           {/* Left (title, image, other) */}
-          <div className="w-full md:col-span-3 col-span-5 space-y-12">
+          <div className="w-full md:col-span-3 space-y-12">
             <TopoDoPrograma program={program} />
             <GaleriaFotos fotos={program.galeria} titulo="Bastidores do programa" />
             {/* course overview contents */}
@@ -118,7 +121,7 @@ export const Detail = () => {
               )}
               {/* Overview */}
               <div className="space-y-3">
-                <h3 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Vamos aprender</h3>
+                <h2 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Vamos aprender</h2>
                 <div className="space-y-1 5">
                   <h3 className="text-xl text-neutral-700 font-semibold">Descrição</h3>
                   <p className="text-base text-neutral-600 font-normal">{program.description}</p>
@@ -148,7 +151,7 @@ export const Detail = () => {
               </div>
               {/* Curriculum */}
               <div className="space-y-3">
-                <h3 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Currículo</h3>
+                <h2 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Currículo</h2>
                 <div className="space-y-1 5">
                   <h3 className="text-xl text-neutral-700 font-semibold">{program.curriculum}</h3>
                   <p className="text-base text-neutral-600 font-normal">{program.about}</p>
@@ -232,7 +235,7 @@ export const Detail = () => {
               )}
               {/* Course Materials */}
               <div className="space-y-3">
-                <h3 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Materiais</h3>
+                <h2 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Materiais</h2>
                 <ul className="list-disc list-inside px-2">
                   {program.materials?.map((m, i) => (
                     <li key={i} className="text-neutral-600 text-base font-normal">
@@ -245,7 +248,7 @@ export const Detail = () => {
           </div>
 
           {/* Right (price, features, buttons)*/}
-          <div className="w-full md:col-span-2 col-span-5 border border-neutral-300 p-6 rounded-xl space-y-4 sticky top-28">
+          <div className="w-full md:col-span-2 border border-neutral-300 p-6 rounded-xl space-y-4 sticky top-28">
             <h2 className="text-3xl text-neutral-900 font-bold">Este programa é aberto</h2>
             <ul className="space-y-1 w-full list-disc list-inside px-2">
               <li className="text-neutral-700 text-base font-normal">Sem conta e sem senha: na primeira visita pedimos só nome e e-mail</li>

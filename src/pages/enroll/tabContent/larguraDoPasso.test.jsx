@@ -82,6 +82,12 @@ describe("texto longo no celular (learn-tech#260)", () => {
     expect(travas(html, campo + LONGO.slice(0, 10))).toEqual([]);
   });
 
+  it("a contagem de passos desce de linha quando não cabe ao lado da barra (letra a 200%)", () => {
+    expect(html).toContain("0 de 1 passos");
+    const linha = caixas(html, "0 de 1 passos").at(-2);
+    expect(linha).toEqual(expect.arrayContaining(["max-w-full", "flex-wrap"]));
+  });
+
   it("o título de uma área, em /category, quebra ao lado do ícone", () => {
     const pagina = renderToStaticMarkup(
       <MemoryRouter>

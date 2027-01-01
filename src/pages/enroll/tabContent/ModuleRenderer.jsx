@@ -89,7 +89,7 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <h3 className="min-w-0 text-xl text-neutral-800 font-bold">{secao.title}</h3>
             {si === 0 && passos.length > 0 && (
-              <div className="flex items-center gap-3">
+              <div className="max-w-full flex flex-wrap items-center gap-3">
                 <div className="w-32 h-2 bg-neutral-200 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300"
