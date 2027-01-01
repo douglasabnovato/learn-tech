@@ -13,6 +13,12 @@ describe("deveRecolher", () => {
     expect(deveRecolher({ ...base, alturaCabecalho: 161 })).toBe(true);
   });
 
+  it("no celular com a letra grande, recolhe mesmo baixo (88 px, 11% da tela), e volta ao subir", () => {
+    expect(deveRecolher({ ...base, alturaCabecalho: 88, letraGrande: true })).toBe(true);
+    expect(deveRecolher({ ...base, alturaCabecalho: 88, letraGrande: true, y: 400, recolhidoAntes: true })).toBe(false);
+    expect(deveRecolher({ ...base, alturaCabecalho: 88, letraGrande: true, menuAberto: true })).toBe(false);
+  });
+
   it("volta ao rolar para cima", () => {
     expect(deveRecolher({ ...base, alturaCabecalho: 161, y: 400, recolhidoAntes: true })).toBe(false);
   });
