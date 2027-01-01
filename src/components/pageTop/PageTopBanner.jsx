@@ -25,7 +25,11 @@ export const PageTopBanner = ({ pageTitle, program }) => {
       />
       <div className="absolute w-full h-full top-0 left-0 bg-gradient-to-b from-zinc-50 via-zinc-100/40 to-zinc-950/60 opacity-50 z-10"></div>
       <div className="space-y-3 z-20 relative py-3">
-        <h1 className="text-4xl max-[16em]:text-2xl font-bold text-zinc-50">{pageTitle}</h1>
+        {/* O banner corta o que sobra. Em tela estreita para a letra, o título diminui até a palavra mais longa ("Autoconhecimento")
+            caber; a partir de 355 px, com a letra normal, ele tem os 36 px de sempre. */}
+        <h1 className="text-[min(2.25rem,calc(11.2vw-0.22rem))]/[1.1112] max-[16em]:text-2xl wrap-break-word font-bold text-zinc-50">
+          {pageTitle}
+        </h1>
         <Breadcrumb program={program} />
       </div>
     </div>

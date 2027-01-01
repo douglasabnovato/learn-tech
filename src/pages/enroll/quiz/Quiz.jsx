@@ -255,9 +255,9 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
           <p className="text-base md:text-sm text-neutral-600">
             Questão {currentQuestion + 1} de {questions.length}
           </p>
-          <div className="flex items-center gap-4 md:w-fit w-full">
+          <div className="flex max-[16em]:flex-wrap items-center gap-4 md:w-fit w-full">
             <button
-              className="md:w-fit w-1/2 bg-sky-700 text-neutral-50 py-2 px-4 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
+              className="md:w-fit w-1/2 max-[16em]:w-full bg-sky-700 text-neutral-50 py-2 px-4 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
               disabled={currentQuestion === 0}
               onClick={handlePrevious}
             >
@@ -265,14 +265,14 @@ export const Quiz = ({ questions = [], storageKey = "quiz" }) => {
             </button>
             {isQuizComplete ? (
               <button
-                className="md:w-fit w-1/2 bg-green-700 text-white py-2 px-4 rounded-lg shadow hover:bg-green-800 font-semibold"
+                className="md:w-fit w-1/2 max-[16em]:w-full bg-green-700 text-white py-2 px-4 rounded-lg shadow hover:bg-green-800 font-semibold"
                 onClick={handleRestart}
               >
                 🔄 Reiniciar Quiz
               </button>
             ) : (
               <button
-                className="md:w-fit w-1/2 bg-sky-700 text-neutral-50 py-2 px-4 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
+                className="md:w-fit w-1/2 max-[16em]:w-full bg-sky-700 text-neutral-50 py-2 px-4 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
                 onClick={handleNext}
                 disabled={currentQuestion === questions.length - 1}
               >

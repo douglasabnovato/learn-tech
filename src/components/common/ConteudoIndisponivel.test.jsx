@@ -25,6 +25,13 @@ describe("ConteudoIndisponivel", () => {
     expect(html).not.toContain('rel="canonical"');
   });
 
+  it("com a letra grande, a palavra cabe na tela e o título não fica embaixo do cabeçalho fixo", () => {
+    const html = render({});
+    const caixa = html.match(/<div class="([^"]*)" role="status"/)[1].split(" ");
+    expect(caixa).toEqual(expect.arrayContaining(["py-cabecalho", "max-[16em]:px-2", "max-[16em]:wrap-anywhere"]));
+    expect(html).toMatch(/<h1 class="[^"]*max-\[16em\]:text-2xl/);
+  });
+
   it("compacto, usa h2 e não mexe no título nem no robots da página", () => {
     const html = render({ compacto: true });
     expect(html).not.toContain("<h1");

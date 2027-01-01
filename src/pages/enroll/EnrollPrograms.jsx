@@ -126,7 +126,7 @@ export const EnrollPrograms = () => {
                           key={mod.id}
                           type="button"
                           onClick={() => setActiveModuleIndex(index)}
-                          className={`w-full flex items-center justify-between gap-3 p-3 rounded-lg ease-in-out duration-300 text-left ${
+                          className={`w-full flex items-center justify-between gap-3 p-3 max-[16em]:p-2 rounded-lg ease-in-out duration-300 text-left ${
                             isActive
                               ? "bg-indigo-500/10 ring-1 ring-indigo-300"
                               : status === "completed"
@@ -134,7 +134,7 @@ export const EnrollPrograms = () => {
                                 : "bg-transparent hover:bg-neutral-100"
                           }`}
                         >
-                          <div className="flex items-center gap-x-3">
+                          <div className="flex items-center max-[16em]:flex-col max-[16em]:items-start gap-x-3">
                             <div
                               className={`w-8 h-8 rounded-full flex items-center justify-center border ${
                                 status === "completed"
