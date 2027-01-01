@@ -14,7 +14,7 @@ function LimiteDasPaginas({ children }) {
 // Páginas carregadas sob demanda
 /* O botão "Voltar ao topo" só aparece depois de rolar: ele sai da entrada e chega junto com a página. */
 const ScrollToTop = lazy(() => import("./components/common/ScrollToTop").then((m) => ({ default: m.ScrollToTop })));
-/* O foco na troca de rota (#194) também sai da entrada (learn-tech#152, meta 270 kB). Ele só age a partir da 2ª rota,
+/* O foco na troca de rota (#194) também sai da entrada (learn-tech#152). Ele só age a partir da 2ª rota,
    e o pedaço dele chega logo depois da 1ª pintura, antes do primeiro clique. Na 1ª carga ele não move o foco, então
    montar um pouco depois não muda nada para quem usa leitor de tela. */
 const FocoNaTroca = lazy(() => import("./components/common/FocoNaTroca").then((m) => ({ default: m.FocoNaTroca })));
