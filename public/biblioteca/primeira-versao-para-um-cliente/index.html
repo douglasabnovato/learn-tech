@@ -115,7 +115,7 @@
 <li>A lista soma 120 horas. <strong>Cabe metade</strong>: os quatro primeiros itens.</li>
 </ol>
 <div class="guia-copiavel"><pre tabindex="0"><code>function primeiraVersao({ semanas, horasPorSemana, reserva, itens }) {
-  const horas = semanas * horasPorSemana * (1 - reserva);
+  const horas = (semanas * horasPorSemana * (100 - reserva)) / 100;
   let usadas = 0;
   let corte = itens.findIndex((item) =&gt; (usadas += item.horas) &gt; horas);
   if (corte === -1) corte = itens.length;
@@ -131,7 +131,12 @@ const itens = [
   { nome: 'caução', horas: 20 },
   { nome: 'aplicativo', horas: 30 },
 ];
-const plano = primeiraVersao({ semanas: 8, horasPorSemana: 10, reserva: 0.25, itens });
+const plano = primeiraVersao({
+  semanas: 8,
+  horasPorSemana: 10,
+  reserva: 25,
+  itens,
+});
 
 console.log(`Cabem ${plano.horas} horas`);
 console.log(`Entra: ${plano.entra.map((i) =&gt; i.nome).join(', ')}`);
@@ -139,6 +144,7 @@ console.log(`Depois: ${plano.depois.map((i) =&gt; i.nome).join(', ')}`);</code><
 <div class="guia-copiavel"><pre tabindex="0"><code>Cabem 60 horas
 Entra: cadastro, busca, pedido, publicação
 Depois: avaliação, caução, aplicativo</code></pre></div>
+<p>A reserva entra como número inteiro, 25, e não 0,25: com vírgula, o computador pode errar a última casa e cortar um item que cabia.</p>
 <p>O corte acontece no primeiro item que não cabe. A função não pula para um item menor mais abaixo: a ordem é de importância, e quem muda a ordem é o cliente.</p>
 <p><strong>A conversa:</strong> &quot;Cabe metade até 27 de abril. Minha sugestão são estes quatro. Você trocaria algum?&quot; Dita em março, a frase é planejamento. Em abril, é desculpa.</p>
 <h3 id="parte-2-a-ata-que-protege-os-dois">Parte 2: A ata que protege os dois</h3>
@@ -167,7 +173,7 @@ Depois: avaliação, caução, aplicativo</code></pre></div>
 </div></details>
 <h3 id="2-depois-de-tres-semanas-30-horas-foram-gastas-e-so-o-cadastro-ficou-pronto-e-agora">2. Depois de três semanas, 30 horas foram gastas, e só o cadastro ficou pronto. E agora?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
-<p>O previsto para o cadastro era 20: está levando 30 ÷ 20 = <strong>1,5</strong> vez mais. Faltam 40 horas previstas, que nesse ritmo viram 60. Restam 5 semanas, ou 50 horas, já contando a reserva. <strong>Faltam 10 horas.</strong> Avise hoje e combine o corte agora.</p>
+<p>O previsto para o cadastro era 20: está levando 30 ÷ 20 = <strong>1,5</strong> vez o previsto. Faltam 40 horas previstas, que nesse ritmo viram 60. Restam 5 semanas, ou 50 horas, já contando a reserva. <strong>Faltam 10 horas.</strong> Avise hoje e combine o corte agora.</p>
 </div></details>
 <h3 id="3-a-busca-precisa-ser-boa-como-transformar-isso-em-criterio-de-pronto">3. &quot;A busca precisa ser boa.&quot; Como transformar isso em critério de pronto?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>

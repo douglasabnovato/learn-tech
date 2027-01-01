@@ -99,11 +99,20 @@
 <p>Uma brincadeira de língua secreta troca cada vogal por uma palavra. Com a regra abaixo, &quot;gato&quot; vira &quot;galitovo&quot;.</p>
 <h3 id="parte-1-o-defeito">Parte 1: O defeito</h3>
 <p>A solução que parece óbvia desfaz <strong>uma troca por vez</strong>:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>const CODIGO = { e: 'ema', i: 'ilha', a: 'ali', o: 'ovo', u: 'uva' };
-const cifrar = (texto) =&gt; texto.replace(/[aeiou]/g, (letra) =&gt; CODIGO[letra]);
+<div class="guia-copiavel"><pre tabindex="0"><code>const CODIGO = {
+  e: 'ema',
+  i: 'ilha',
+  a: 'ali',
+  o: 'ovo',
+  u: 'uva',
+};
+const cifrar = (texto) =&gt;
+  texto.replace(/[aeiou]/g, (v) =&gt; CODIGO[v]);
 
 function decifrarEmPassos(texto) {
-  for (const [letra, palavra] of Object.entries(CODIGO)) texto = texto.replaceAll(palavra, letra);
+  for (const letra in CODIGO) {
+    texto = texto.replaceAll(CODIGO[letra], letra);
+  }
   return texto;
 }
 
@@ -122,9 +131,13 @@ toali</code></pre></div>
 </tbody></table></div>
 <p>No segundo passo, o programa achou &quot;ilha&quot; onde ela não existia: era o fim de &quot;ali&quot;, mais &quot;lh&quot; e o começo de outro &quot;ali&quot;. A palavra voltou errada, e nenhum erro apareceu.</p>
 <h3 id="parte-2-o-conserto">Parte 2: O conserto</h3>
-<p>A cura é ler <strong>uma vez só</strong>, da esquerda para a direita. Cada palavra do código começa por uma vogal diferente, e no texto cifrado toda vogal sem acento pertence a uma delas. A leitura nunca fica em dúvida:</p>
-<div class="guia-copiavel"><pre tabindex="0"><code>const LETRA = Object.fromEntries(Object.entries(CODIGO).map(([letra, palavra]) =&gt; [palavra, letra]));
-const decifrar = (texto) =&gt; texto.replace(/ema|ilha|ali|ovo|uva/g, (palavra) =&gt; LETRA[palavra]);
+<p>A cura é ler <strong>uma vez só</strong>, da esquerda para a direita. Cada palavra do código começa por uma vogal diferente, e no texto cifrado toda vogal minúscula e sem acento pertence a uma delas. A leitura pega a palavra inteira e continua <strong>depois</strong> dela: o &quot;i&quot; de &quot;ali&quot; já foi lido, e não pode começar &quot;ilha&quot;. Por isso, nunca fica em dúvida:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const LETRA = {};
+for (const letra in CODIGO) {
+  LETRA[CODIGO[letra]] = letra;
+}
+const decifrar = (texto) =&gt;
+  texto.replace(/ema|ilha|ali|ovo|uva/g, (p) =&gt; LETRA[p]);
 
 console.log(decifrar(cifrar('toalha')));</code></pre></div>
 <div class="guia-copiavel"><pre tabindex="0"><code>toalha</code></pre></div>
@@ -134,17 +147,27 @@ console.log(decifrar(cifrar('toalha')));</code></pre></div>
 <h2 id="segundo-exemplo-a-loja-com-estoque-que-acaba">Segundo exemplo: a loja com estoque que acaba</h2>
 <div class="guia-copiavel"><pre tabindex="0"><code>function comprar(estoque, carrinho) {
   const faltas = Object.entries(carrinho)
-    .filter(([item, n]) =&gt; !Number.isInteger(n) || n &lt; 1 || !Object.hasOwn(estoque, item) || estoque[item] &lt; n)
+    .filter(([item, n]) =&gt;
+      !Number.isInteger(n) ||
+      n &lt; 1 ||
+      !Object.hasOwn(estoque, item) ||
+      estoque[item] &lt; n)
     .map(([item]) =&gt; item);
-  if (faltas.length) return { ok: false, faltas, estoque };
+  if (faltas.length) {
+    return { ok: false, faltas, estoque };
+  }
   const novo = { ...estoque };
-  for (const [item, n] of Object.entries(carrinho)) novo[item] -= n;
+  for (const item in carrinho) {
+    novo[item] -= carrinho[item];
+  }
   return { ok: true, faltas: [], estoque: novo };
 }
 
 const estoque = { mel: 3, queijo: 1 };
-console.log(JSON.stringify(comprar(estoque, { mel: 2, queijo: 1 })));
-console.log(JSON.stringify(comprar(estoque, { mel: 2, queijo: 2 })));</code></pre></div>
+const deu = comprar(estoque, { mel: 2, queijo: 1 });
+const faltou = comprar(estoque, { mel: 2, queijo: 2 });
+console.log(JSON.stringify(deu));
+console.log(JSON.stringify(faltou));</code></pre></div>
 <div class="guia-copiavel"><pre tabindex="0"><code>{&quot;ok&quot;:true,&quot;faltas&quot;:[],&quot;estoque&quot;:{&quot;mel&quot;:1,&quot;queijo&quot;:0}}
 {&quot;ok&quot;:false,&quot;faltas&quot;:[&quot;queijo&quot;],&quot;estoque&quot;:{&quot;mel&quot;:3,&quot;queijo&quot;:1}}</code></pre></div>
 <p>Na segunda compra faltou queijo, e o mel continuou no estoque. Essa é a decisão que vale contar.</p>
@@ -177,7 +200,7 @@ console.log(JSON.stringify(comprar(estoque, { mel: 2, queijo: 2 })));</code></pr
 <details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
 <p>Cada página vê estoque 1, e as duas acham que podem. Quem decide é o <strong>servidor</strong>, em uma operação só:</p>
 <div class="guia-copiavel"><pre tabindex="0"><code>UPDATE produto SET estoque = estoque - 1 WHERE nome = ? AND estoque &gt;= 1;</code></pre></div>
-<p>Se nenhuma linha mudou, o pote já foi vendido.</p>
+<p>Se nenhuma linha mudou, o pote já foi vendido. Para vários produtos, faça todos os <code>UPDATE</code> em uma <strong>transação</strong>, e desfaça tudo se algum deles não mudar nenhuma linha.</p>
 </div></details>
 <h3 id="5-o-carrinho-pede-2-potes-de-mel-o-que-aconteceria-sem-a-conferencia">5. O carrinho pede −2 potes de mel. O que aconteceria sem a conferência?</h3>
 <details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>

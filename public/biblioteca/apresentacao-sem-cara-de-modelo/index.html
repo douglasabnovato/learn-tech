@@ -127,7 +127,7 @@
   telas.forEach(({ titulo = '', itens = [], fala = '' }, i) =&gt; {
     if (!titulo.trim()) avisos.push(`Tela ${i + 1}: falta a mensagem`);
     if (itens.length &gt; 6) avisos.push(`Tela ${i + 1}: ${itens.length} itens, é muito`);
-    if (/lorem ipsum|digite aqui|insira seu/i.test([titulo, ...itens, fala].join(' ')))
+    if (/lorem ipsum|digite aqui|insira (seu|sua)/i.test([titulo, ...itens, fala].join(' ')))
       avisos.push(`Tela ${i + 1}: sobrou texto do modelo`);
   });
   const total = telas.reduce((s, t) =&gt; s + palavras(t.fala ?? ''), 0);
