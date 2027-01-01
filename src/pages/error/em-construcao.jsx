@@ -17,7 +17,7 @@ export const EmConstrucao = ({ titulo }) => {
     <div className="w-full min-h-screen flex flex-col items-center justify-center bg-gray-50 text-center pt-28 pb-6 px-6">
       <Seo titulo={`Em construção: ${titulo}`} descricao="As aulas deste programa ainda não foram publicadas." noindex />
       <p className="mb-4 rounded-full border border-amber-300 bg-amber-50 px-4 py-1 text-sm font-semibold text-amber-900">Em construção</p>
-      <h1 ref={cabeca} tabIndex={-1} className="max-w-full text-3xl font-bold mb-4 break-words focus:outline-none">
+      <h1 ref={cabeca} tabIndex={-1} className="max-w-full text-3xl font-bold text-neutral-800 mb-4 break-words focus:outline-none">
         {titulo}
       </h1>
       <p className="text-gray-700 mb-6 max-w-xl">
@@ -35,7 +35,7 @@ export const EmConstrucao = ({ titulo }) => {
           to="/falaae"
           className="px-6 py-3 border border-sky-700 text-sky-800 rounded-full font-semibold hover:bg-sky-50 transition-colors duration-300"
         >
-          Fala aê
+          Contar o que quero aprender
         </Link>
       </div>
     </div>

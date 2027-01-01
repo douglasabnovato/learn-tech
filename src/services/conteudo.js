@@ -12,7 +12,7 @@ export { API_URL, buscarRecurso, resolverMidia, useApi, usePagina, useContagens 
 export { hidratar };
 
 /*
- * Status do card ("lancado" mostra "Aprenda"; "novidade" mostra "Em breve").
+ * Status do card ("lancado" mostra "Aprenda"; "novidade" mostra "Em construção").
  * A API não publica status: programa com módulos tem conteúdo e é lançado;
  * sem módulos, vale o status local (capa em breve).
  */
@@ -99,7 +99,8 @@ export function useProgramas() {
  * gerado, para o Detail mostrar ao menos título e descrição.
  * - `carregando` evita mostrar "não encontrado" antes da resposta da API;
  * - `indisponivel` diz que a API falhou e o conteúdo completo (moduleContents) não está na reserva;
- * - `emConstrucao` diz que a API respondeu e o programa ainda não tem aulas: só ela sabe disso, a reserva não (learn-tech#12);
+ * - `emConstrucao` diz que a API respondeu e o programa ainda não tem aulas: só ela sabe disso, a reserva não (learn-tech#12).
+ *   Com aulas, nunca: mesmo marcado como novidade, o programa abre;
  * - `tentarDeNovo` repete a busca na API e o import() da reserva.
  */
 export function usePrograma(id) {
@@ -117,7 +118,7 @@ export function usePrograma(id) {
   const dados = precisaDaReserva && completo ? { ...completo, ...card } : api.dados;
   const carregando = api.carregando || (precisaDaReserva && completo === undefined);
   const indisponivel = Boolean(api.erro) && !naoExiste && !carregando && !(dados?.moduleContents?.length > 0);
-  const emConstrucao = Boolean(API_URL) && !api.erro && !carregando && dados?.status === "novidade";
+  const emConstrucao = Boolean(API_URL) && !api.erro && !carregando && dados?.status === "novidade" && !(dados?.moduleContents?.length > 0);
   return { programa: naoExiste ? undefined : dados, carregando, indisponivel, emConstrucao, tentarDeNovo };
 }
 

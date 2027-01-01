@@ -4,7 +4,21 @@ import { FiClock } from "react-icons/fi";
 import { PiBookOpenTextFill } from "react-icons/pi";
 import PropTypes from "prop-types";
 
-export const ProgramsCard = ({ id, image, category, categoryFilter, title, lessons, duration, access, accessType, status, voltarPara }) => {
+export const ProgramsCard = ({
+  id,
+  image,
+  category,
+  categoryFilter,
+  title,
+  lessons,
+  duration,
+  access,
+  accessType,
+  status,
+  voltarPara,
+  level,
+  modulesCount,
+}) => {
   const isMembers = accessType === "membros";
   const isNovidade = status === "novidade";
 
@@ -28,11 +42,12 @@ export const ProgramsCard = ({ id, image, category, categoryFilter, title, lesso
       </div>
 
       <div className="md:p-4 p-3 space-y-5">
-        <div className="w-full flex items-center justify-between">
+        <div className="w-full flex flex-wrap items-center justify-between gap-2">
           <p className="w-fit text-sm text-sky-800 bg-sky-800/10 rounded-full px-3 py-1 flex items-center gap-x-1.5 font-medium">
             <FaTag size={14} className="text-sky-700" />
             {category}
           </p>
+          {level && <p className="text-sm font-medium text-neutral-700">{level}</p>}
         </div>
 
         <h3
@@ -73,11 +88,10 @@ export const ProgramsCard = ({ id, image, category, categoryFilter, title, lesso
             {access}
           </p>
           {isNovidade ? (
-            <span
-              className="w-fit bg-neutral-800 text-white px-4 py-2 rounded-lg
-               text-sm font-medium flex items-center justify-center"
-            >
-              Em breve
+            /* Sem aulas publicadas, o mesmo selo da página do programa. Na reserva (API fora do ar), o programa tem aulas,
+               mas elas não estão aqui: aí continua "Em breve". */
+            <span className="w-fit rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-900">
+              {modulesCount > 0 ? "Em breve" : "Em construção"}
             </span>
           ) : (
             <Link
@@ -108,6 +122,8 @@ ProgramsCard.propTypes = {
   access: PropTypes.string.isRequired,
   accessType: PropTypes.string,
   status: PropTypes.string.isRequired,
+  level: PropTypes.string,
+  modulesCount: PropTypes.number,
   // Caminho de volta com o recorte de /programs (ex.: "/programs?categoria=web&q=react").
   voltarPara: PropTypes.string,
 };
