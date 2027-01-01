@@ -3,6 +3,8 @@
  * Renderiza no servidor (sem jsdom), como o Quiz.test, e por isso não mede largura: confere a cadeia que faz o texto
  * quebrar. O break-words só age se nenhuma caixa em volta tiver a largura mínima da maior palavra. Um item de flex sem
  * min-w-0 e um grid sem grid-cols-1 têm essa largura mínima, e um só deles traz a rolagem lateral de volta.
+ * O texto solto dentro de um flex também não encolhe, e nele o min-w-0 não resolve: a caixa do texto não pode ser flex.
+ * Não cobre: whitespace-nowrap, largura fixa (w-[480px]), min-w-max e inline-flex. Esses só aparecem no navegador.
  * A medida foi feita no navegador, no PR: 49 programas, a 320, 360 e 375 px. */
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -17,7 +19,7 @@ const MODULO = {
   introductionText: "INTRO" + LONGO,
   sections: [
     {
-      title: "Passos",
+      title: "SECAO" + LONGO,
       subsections: [{ number: 1, title: "PASSO" + LONGO, guidance: "ORIENTACAO" + LONGO, code: "CODIGO" + LONGO, tips: ["DICA" + LONGO] }],
     },
   ],
@@ -44,6 +46,7 @@ function caixas(html, texto) {
 function travas(html, texto) {
   const cadeia = caixas(html, texto);
   const achadas = cadeia.some((c) => c.includes("break-words")) ? [] : ["sem break-words"];
+  if (cadeia.at(-1)?.includes("flex")) achadas.push(`texto solto em flex: ${cadeia.at(-1).join(" ")}`);
   cadeia.forEach((c, i) => {
     const filho = cadeia[i + 1];
     if (c.includes("grid") && !c.includes("grid-cols-1")) achadas.push(`grid sem grid-cols-1: ${c.join(" ")}`);
@@ -60,13 +63,24 @@ function travas(html, texto) {
 describe("texto longo no celular (learn-tech#260)", () => {
   const html = renderToStaticMarkup(<ModuleRenderer modulo={MODULO} ordem={1} onComplete={() => {}} />);
 
-  it.each(["TITULO", "RESUMO", "INTRO", "PASSO", "ORIENTACAO", "CODIGO", "DICA", "DESTAQUE", "TEXTO", "FECHO", "CHAMADA", "CONVITE"])(
-    "%s quebra na largura da tela, em qualquer programa",
-    (campo) => {
-      expect(html).toContain(campo + LONGO.slice(0, 10));
-      expect(travas(html, campo + LONGO.slice(0, 10))).toEqual([]);
-    },
-  );
+  it.each([
+    "TITULO",
+    "RESUMO",
+    "INTRO",
+    "SECAO",
+    "PASSO",
+    "ORIENTACAO",
+    "CODIGO",
+    "DICA",
+    "DESTAQUE",
+    "TEXTO",
+    "FECHO",
+    "CHAMADA",
+    "CONVITE",
+  ])("%s quebra na largura da tela, em qualquer programa", (campo) => {
+    expect(html).toContain(campo + LONGO.slice(0, 10));
+    expect(travas(html, campo + LONGO.slice(0, 10))).toEqual([]);
+  });
 
   it("o título de uma área, em /category, quebra ao lado do ícone", () => {
     const pagina = renderToStaticMarkup(
