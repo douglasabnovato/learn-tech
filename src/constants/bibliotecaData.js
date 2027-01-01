@@ -5,7 +5,7 @@ const bibliotecaData = {
   "titulo": "Biblioteca",
   "resumo": "Livros, cursos e projetos lidos com calma: a ideia central, um exemplo completo e exercícios com resposta.",
   "caminho": "/biblioteca",
-  "total": 67,
+  "total": 70,
   "temas": [
     {
       "nome": "Programação e algoritmos",
