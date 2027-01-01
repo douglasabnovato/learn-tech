@@ -4,7 +4,14 @@ import { PageTopBanner } from "../../components/pageTop/PageTopBanner";
 import { ProgramsCard } from "../../components/programs/ProgramsCard";
 import { useProgramas } from "../../services/conteudo";
 import { Seo } from "../../components/common/Seo";
-import { filtrarProgramas, recorteParaQuery, textoStatusProgramas, contagemProgramas, LIMPAR_BUSCA } from "../../services/busca";
+import {
+  abrirPelosNiveis,
+  filtrarProgramas,
+  recorteParaQuery,
+  textoStatusProgramas,
+  contagemProgramas,
+  LIMPAR_BUSCA,
+} from "../../services/busca";
 
 export const Programs = () => {
   const programsData = useProgramas();
@@ -27,10 +34,11 @@ export const Programs = () => {
   }, [searchTerm, selectedCategory]);
 
   // Busca sem acento e sem diferença de maiúsculas ("logica" acha "Lógica").
-  const filteredPrograms = useMemo(
-    () => filtrarProgramas(programsData, searchTerm, selectedCategory),
-    [programsData, searchTerm, selectedCategory],
-  );
+  const filteredPrograms = useMemo(() => {
+    const recorte = filtrarProgramas(programsData, searchTerm, selectedCategory);
+    /* Sem busca nem filtro, os 4 primeiros cards são um de cada nível (learn-tech#11). */
+    return recorte.length === programsData.length ? abrirPelosNiveis(recorte) : recorte;
+  }, [programsData, searchTerm, selectedCategory]);
 
   const visiblePrograms = filteredPrograms.slice(0, visibleCount);
 
@@ -103,7 +111,7 @@ export const Programs = () => {
                   <span className="sr-only">{textoStatusProgramas(0)}</span>
                 </>
               ) : (
-                textoStatusProgramas(filteredPrograms.length)
+                textoStatusProgramas(filteredPrograms.length, programsData.length)
               )}
             </span>
           </div>

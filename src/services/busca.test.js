@@ -1,6 +1,14 @@
 /* busca.test.js — busca de /programs sem acento e sem caixa, e o recorte na URL. */
 import { describe, it, expect } from "vitest";
-import { normalizar, filtrarProgramas, recorteParaQuery, textoStatusProgramas, contagemProgramas, LIMPAR_BUSCA } from "./busca";
+import {
+  abrirPelosNiveis,
+  normalizar,
+  filtrarProgramas,
+  recorteParaQuery,
+  textoStatusProgramas,
+  contagemProgramas,
+  LIMPAR_BUSCA,
+} from "./busca";
 
 const programas = [
   { id: 1, title: "Lógica de Programação", category: "Fundamentos", categoryFilter: "fundamentos" },
@@ -48,7 +56,25 @@ describe("recorteParaQuery", () => {
   });
 });
 
+describe("abrirPelosNiveis (learn-tech#11)", () => {
+  it("põe o primeiro de cada nível na frente e guarda a ordem dos outros, sem perder nem repetir", () => {
+    const lista = ["Iniciante", "Iniciante", "Avançado", "Intermediário", "Iniciante/Intermediário", "Avançado"].map((level, id) => ({
+      id,
+      level,
+    }));
+    expect(abrirPelosNiveis(lista).map((p) => p.id)).toEqual([0, 4, 3, 2, 1, 5]);
+    expect(abrirPelosNiveis([{ id: 1, level: "Avançado" }, { id: 2 }]).map((p) => p.id)).toEqual([1, 2]);
+  });
+});
+
 describe("textoStatusProgramas (learn-tech#175)", () => {
+  it("com recorte, diz quantos de quantos (learn-tech#11)", () => {
+    expect(textoStatusProgramas(6, 49)).toBe("Mostrando 6 de 49 programas");
+    expect(textoStatusProgramas(1, 49)).toBe("Mostrando 1 de 49 programas");
+    expect(textoStatusProgramas(49, 49)).toBe("49 programas");
+    expect(textoStatusProgramas(0, 49)).toContain(LIMPAR_BUSCA);
+  });
+
   it("usa a palavra da página, no singular e no plural", () => {
     expect(textoStatusProgramas(49)).toBe("49 programas");
     expect(textoStatusProgramas(1)).toBe("1 programa");

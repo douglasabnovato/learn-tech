@@ -9,7 +9,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { Programs } from "./Programs";
 import { CATALOGO_LOCAL } from "../../services/conteudo";
-import { contagemProgramas, filtrarProgramas, textoStatusProgramas } from "../../services/busca";
+import { NIVEIS_DA_ABERTURA, abrirPelosNiveis, contagemProgramas, filtrarProgramas, textoStatusProgramas } from "../../services/busca";
 
 /* Só os elementos vazios do HTML: o React fecha os do SVG (R19 do Esp QA no bootcamps#97). */
 const VAZIOS = ["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"];
@@ -63,10 +63,7 @@ const filtrados = (busca) => {
 };
 const total = (busca) => filtrados(busca).length;
 /* A página abre com 4 cards (visibleCount). */
-const titulos = (busca) =>
-  filtrados(busca)
-    .slice(0, 4)
-    .map((p) => p.title);
+const titulos = (busca) => (busca === "" ? abrirPelosNiveis(filtrados(busca)) : filtrados(busca)).slice(0, 4).map((p) => p.title);
 /* A categoria na URL (R19 do Esp QA no #201, item b): sozinha e junto da busca. */
 const CATEGORIA = "?categoria=frontend";
 const CATEGORIA_E_BUSCA = "?categoria=frontend&q=api";
@@ -112,7 +109,16 @@ describe("/programs: o leitor de tela ouve só a contagem (#175, #177)", () => {
 
   it.each(["", "?q=react", CATEGORIA, CATEGORIA_E_BUSCA])("%s: o status diz a contagem certa", (busca) => {
     const [status] = pagina(busca).vivas;
-    expect(textoDe(status).trim()).toBe(textoStatusProgramas(total(busca)));
+    expect(textoDe(status).trim()).toBe(textoStatusProgramas(total(busca), total("")));
+  });
+
+  it("sem recorte, os 4 primeiros cards são um de cada nível, e com filtro a ordem é a da lista (learn-tech#11)", () => {
+    const cards = (busca) =>
+      pagina(busca)
+        .elementos.filter((e) => e.tag === "h3")
+        .map((e) => CATALOGO_LOCAL.find((p) => p.title === textoDe(e).trim()));
+    expect(cards("").map((p) => p.level)).toEqual(NIVEIS_DA_ABERTURA);
+    expect(cards(CATEGORIA).map((p) => p.id)).toEqual([101, 102, 103, 104]);
   });
 
   it("com 0, o leitor ouve a saída e a pílula curta fica escondida dele", () => {
