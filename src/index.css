@@ -7,6 +7,44 @@
   --spacing-cabecalho: 5.03rem;
 }
 
+/* Enquanto a Inter não chega, o texto sai na Arial com a largura dela, e a troca não muda o número de linhas
+   (learn-tech#264). Largura da Inter ÷ a da Arial, medida no Chromium em 01/01/2027 com os títulos e as descrições dos
+   programas. Na Inter, a razão muda com o tamanho: o 700 usa a do título da página (36 px). Sem Arial nem Liberation Sans
+   (Android), vale a fonte seguinte da pilha. O unicode-range deixa de fora os sinais que a Inter do site não tem, como a
+   seta: eles continuam na fonte do sistema. */
+@font-face {
+  font-family: "Inter reserva";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 500;
+  size-adjust: 106%;
+  ascent-override: 91.39%;
+  descent-override: 22.75%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
+}
+
+@font-face {
+  font-family: "Inter reserva";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600;
+  size-adjust: 99%;
+  ascent-override: 97.85%;
+  descent-override: 24.36%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
+}
+
+@font-face {
+  font-family: "Inter reserva";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 700 900;
+  size-adjust: 95.5%;
+  ascent-override: 101.44%;
+  descent-override: 25.26%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
+}
+
 /* O foco pelo teclado e as âncoras param abaixo do cabeçalho fixo, também com o texto ampliado (W-2.4.11, #168). */
 html {
   scroll-padding-top: var(--spacing-cabecalho);
@@ -14,7 +52,7 @@ html {
 
 * {
   box-sizing: border-box;
-  font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+  font-family: "Inter Variable", "Inter", "Inter reserva", system-ui, sans-serif;
 }
 
 ::-webkit-scrollbar {

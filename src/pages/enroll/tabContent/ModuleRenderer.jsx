@@ -87,7 +87,7 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
       {(modulo.sections || []).map((secao, si) => (
         <div key={si} className="space-y-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
-            <h3 className="text-xl text-neutral-800 font-bold flex items-center gap-2">{secao.title}</h3>
+            <h3 className="min-w-0 text-xl text-neutral-800 font-bold">{secao.title}</h3>
             {si === 0 && passos.length > 0 && (
               <div className="flex items-center gap-3">
                 <div className="w-32 h-2 bg-neutral-200 rounded-full overflow-hidden">
