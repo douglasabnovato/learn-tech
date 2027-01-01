@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um catálogo em JSON que não quebra a loja | learnTECH</title>
+    <meta name="description" content="Produtos num arquivo, preço em centavos e uma conferência que acha o erro antes do cliente." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/catalogo-em-json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Um catálogo em JSON que não quebra a loja | learnTECH" />
+    <meta property="og:description" content="Produtos num arquivo, preço em centavos e uma conferência que acha o erro antes do cliente." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/catalogo-em-json" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Um catálogo em JSON</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Programação e algoritmos</p>
+        <h1>Um catálogo em JSON que não quebra a loja</h1>
+        <p class="faixa__resumo">Produtos num arquivo, preço em centavos e uma conferência que acha o erro antes do cliente.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>10 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-o-arquivo-tambem-erra">A ideia central: o arquivo também erra</a></li>
+              <li><a href="#exemplo-completo-a-estante-de-livros">Exemplo completo: a estante de livros</a></li>
+              <li><a href="#na-pagina">Na página</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Como guardar os produtos de uma loja pequena num arquivo, conferir o arquivo antes de mostrar e fazer as contas de preço sem erro.</p>
+<p><strong>Para quem.</strong> Quem já escreve um pouco de JavaScript e quer pôr uma lista de produtos numa página.</p>
+<p><strong>O que foi lido.</strong> O começo de um catálogo de livros infantis em JSON, com preço, promoção, lote e categoria. Os livros de lá são reais e ficaram de fora. Os daqui são inventados, e o código e os exercícios são nossos.</p>
+<p><strong>De qual site é.</strong> Este texto é do <a href="https://douglasabnovato.github.io/tools" target="_blank" rel="noopener noreferrer">Tools<span class="sr-only"> (abre em nova aba)</span></a>, o site de ferramentas do LearnTech, e mora aqui na Biblioteca.</p>
+<h2 id="a-ideia-central-o-arquivo-tambem-erra">A ideia central: o arquivo também erra</h2>
+<p>JSON é um texto que guarda dados com nome. Qualquer pessoa edita, e por isso qualquer pessoa erra: um preço com vírgula, um código repetido, uma promoção maior que o preço. A loja não pode descobrir isso na frente do cliente. <strong>Decida o formato, e confira antes de mostrar.</strong></p>
+<h2 id="exemplo-completo-a-estante-de-livros">Exemplo completo: a estante de livros</h2>
+<div class="guia-copiavel"><pre tabindex="0"><code>[
+  { &quot;id&quot;: 1, &quot;titulo&quot;: &quot;O Barco de Papel&quot;, &quot;autores&quot;: [&quot;Lia Prado&quot;], &quot;precoCentavos&quot;: 5000, &quot;promocaoCentavos&quot;: 4500, &quot;categoria&quot;: &quot;Aventura&quot;, &quot;imagem&quot;: &quot;livro-01.jpg&quot; },
+  { &quot;id&quot;: 2, &quot;titulo&quot;: &quot;A Lua na Janela&quot;, &quot;autores&quot;: [&quot;Rui Melo&quot;, &quot;Ana Reis&quot;], &quot;precoCentavos&quot;: 6000, &quot;promocaoCentavos&quot;: null, &quot;categoria&quot;: &quot;Emoções&quot;, &quot;imagem&quot;: &quot;livro-02.jpg&quot; }
+]</code></pre></div>
+<p><strong>Quatro decisões</strong> estão escondidas aí:</p>
+<ol>
+<li><strong>Dinheiro em centavos.</strong> Em JavaScript, <code>0.1 + 0.2</code> não dá exatamente <code>0.3</code>. Com inteiros, a soma é exata.</li>
+<li><strong>Autores em lista.</strong> Um texto como &quot;Ana / Rui&quot; obriga a adivinhar onde separar.</li>
+<li><strong>Sem promoção é <code>null</code>.</strong> Repetir o preço cheio faria a loja anunciar 0% de desconto.</li>
+<li><strong><code>id</code> nunca muda.</strong> O título pode ser corrigido; o código, não.</li>
+</ol>
+<p><strong>Confira antes de mostrar.</strong> A função devolve a lista de erros, e não só o primeiro:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function validar(livros) {
+  const erros = [];
+  const vistos = new Set();
+  for (const l of livros) {
+    if (vistos.has(l.id)) erros.push(`id ${l.id} repetido`);
+    vistos.add(l.id);
+    if (!l.titulo?.trim()) erros.push(`id ${l.id} sem título`);
+    if (!Array.isArray(l.autores) || l.autores.length === 0) erros.push(`id ${l.id} sem autor`);
+
+    const preco = l.precoCentavos;
+    const promocao = l.promocaoCentavos;
+    if (!Number.isInteger(preco) || preco &lt;= 0) erros.push(`id ${l.id} com preço inválido`);
+    else if (promocao !== null &amp;&amp; !(Number.isInteger(promocao) &amp;&amp; promocao &gt; 0 &amp;&amp; promocao &lt; preco))
+      erros.push(`id ${l.id} com promoção inválida`);
+  }
+  return erros;
+}</code></pre></div>
+<p><strong>Mostre o preço.</strong> A divisão por 100 só acontece na hora de escrever na tela:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const reais = (centavos) =&gt; (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+const desconto = (l) =&gt;
+  l.promocaoCentavos === null ? 0 : Math.round((1 - l.promocaoCentavos / l.precoCentavos) * 100);</code></pre></div>
+<p>No primeiro livro, o preço é <strong>R$ 45,00</strong>, com <strong>10%</strong> de desconto.</p>
+<p><strong>Agrupe por categoria,</strong> para montar as prateleiras:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function porCategoria(livros) {
+  const grupos = {};
+  for (const l of livros) (grupos[l.categoria] ??= []).push(l.titulo);
+  return grupos;
+}</code></pre></div>
+<h2 id="na-pagina">Na página</h2>
+<ul>
+<li>Ponha o título do livro no texto alternativo da capa.</li>
+<li>Escreva o preço em texto, e não na imagem.</li>
+<li>Coloque o título com <code>textContent</code>, e não com <code>innerHTML</code>: assim um título com <code>&lt;</code> aparece como texto, e não vira código.</li>
+<li>Se a loja cobra de verdade, o servidor calcula o total de novo. O preço que veio do navegador pode ter sido mudado.</li>
+</ul>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-tres-livros-custam-19-90-cada-quanto-da-19-9-3-em-javascript-e-em-centavos">1. Três livros custam 19,90 cada. Quanto dá <code>19.9 * 3</code> em JavaScript? E em centavos?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>Dá <strong>59.699999999999996</strong>. Em centavos, <code>1990 * 3</code> dá <strong>5970</strong>, que são R$ 59,70. O computador guarda 19.9 como um número muito próximo, e o erro aparece na conta.</p>
+</div></details>
+<h3 id="2-um-livro-de-r-29-90-esta-por-r-19-90-qual-e-o-desconto-que-a-loja-mostra">2. Um livro de R$ 29,90 está por R$ 19,90. Qual é o desconto que a loja mostra?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>1 − 1990 ÷ 2990 = 0,334…, e a função arredonda para <strong>33%</strong>.</p>
+</div></details>
+<h3 id="3-o-preco-e-5000-e-a-promocao-tambem-o-que-validar-diz">3. O preço é 5000, e a promoção também. O que <code>validar</code> diz?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p><strong>&quot;com promoção inválida&quot;</strong>. A promoção precisa ser menor que o preço. Se não há desconto, escreva <code>null</code>.</p>
+</div></details>
+<h3 id="4-alguem-apagou-o-campo-promocaocentavos-de-um-livro-passa">4. Alguém apagou o campo <code>promocaoCentavos</code> de um livro. Passa?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p><strong>Não passa.</strong> O campo que falta vale <code>undefined</code>, que é diferente de <code>null</code>, e a função acusa promoção inválida. É bom que seja assim: <code>null</code> diz &quot;não há promoção&quot;, e o campo ausente diz &quot;alguém esqueceu&quot;.</p>
+</div></details>
+<h3 id="5-o-preco-veio-entre-aspas-5000-por-que-isso-importa">5. O preço veio entre aspas: <code>&quot;5000&quot;</code>. Por que isso importa?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Porque é texto, e não número. Somar textos junta um no outro: <code>&quot;5000&quot; + &quot;6000&quot;</code> dá <strong>&quot;50006000&quot;</strong>. O <code>Number.isInteger</code> recusa, e <code>validar</code> diz &quot;com preço inválido&quot;.</p>
+</div></details>
+<h3 id="6-um-livro-de-r-100-00-esta-por-r-99-90-o-que-a-etiqueta-mostra">6. Um livro de R$ 100,00 está por R$ 99,90. O que a etiqueta mostra?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p><strong>0%</strong>, porque 0,1% arredonda para zero. A promoção é válida, mas a etiqueta fica ridícula. Uma saída: mostrar a porcentagem só quando <code>desconto(livro) &gt;= 1</code>, e sempre mostrar os dois preços.</p>
+</div></details>
+<h3 id="7-dois-livros-tem-o-id-7-o-segundo-esta-sem-titulo-quantos-erros-saem">7. Dois livros têm o <code>id</code> 7. O segundo está sem título. Quantos erros saem?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p><strong>Dois:</strong> &quot;id 7 repetido&quot; e &quot;id 7 sem título&quot;. Devolver a lista inteira poupa viagens: quem edita conserta tudo de uma vez.</p>
+</div></details>
+<h3 id="8-sobrou-uma-virgula-depois-do-ultimo-livro-o-que-acontece">8. Sobrou uma vírgula depois do último livro. O que acontece?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p><code>JSON.parse</code> lança um erro, e <strong>nenhum</strong> livro aparece. O JavaScript aceita essa vírgula; o JSON, não. Comentários também não valem. Confira o arquivo antes de publicar, e mostre uma mensagem se a leitura falhar.</p>
+</div></details>
+<h3 id="9-some-o-carrinho-dois-do-primeiro-livro-e-um-do-segundo">9. Some o carrinho: dois do primeiro livro e um do segundo</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>O preço que vale é o da promoção, quando ela existe:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const precoAtual = (l) =&gt; l.promocaoCentavos ?? l.precoCentavos;
+const total = (itens) =&gt; itens.reduce((soma, { livro, quantos }) =&gt; soma + precoAtual(livro) * quantos, 0);</code></pre></div>
+<p>2 × 4500 + 6000 = <strong>15000</strong>, ou R$ 150,00.</p>
+</div></details>
+<h3 id="10-a-categoria-de-um-livro-veio-como-aventura-com-letra-minuscula-o-que-porcategoria-faz">10. A categoria de um livro veio como &quot;aventura&quot;, com letra minúscula. O que <code>porCategoria</code> faz?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
+<p>Cria <strong>duas</strong> prateleiras, &quot;Aventura&quot; e &quot;aventura&quot;. Escolha uma lista fixa de categorias e faça <code>validar</code> recusar o que não estiver nela. Consertar só na tela esconde o erro do arquivo.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Criei um catálogo com três itens meus.</span></label></li>
+<li><label><input type="checkbox" /> <span>Coloquei um erro de propósito, e <code>validar</code> o encontrou.</span></label></li>
+<li><label><input type="checkbox" /> <span>Testei um item sem promoção e um com promoção maior que o preço.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-31">31/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/desafio-da-semana"><span>Anterior:</span> Desafio da semana</a>
+          <a class="passar__depois" href="/biblioteca/app-movel-seis-ideias"><span>Próximo:</span> App móvel: seis ideias</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O prazo de um chamado | learnTECH</title>
+    <meta name="description" content="Horas úteis em JavaScript: a sexta à tarde, o feriado, a pausa e o fuso que atrasa a resposta." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/o-prazo-de-um-chamado" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="O prazo de um chamado | learnTECH" />
+    <meta property="og:description" content="Horas úteis em JavaScript: a sexta à tarde, o feriado, a pausa e o fuso que atrasa a resposta." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/o-prazo-de-um-chamado" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">O prazo de um chamado</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cursos lidos</p>
+        <h1>O prazo de um chamado</h1>
+        <p class="faixa__resumo">Horas úteis em JavaScript: a sexta à tarde, o feriado, a pausa e o fuso que atrasa a resposta.</p>
+        <p class="faixa__meta"><span>6 min de leitura</span> <span>10 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-o-relogio-que-para">A ideia central: o relógio que para</a></li>
+              <li><a href="#exemplo-completo-aberto-na-sexta-a-tarde">Exemplo completo: aberto na sexta à tarde</a></li>
+              <li><a href="#antes-de-escolher-uma-plataforma">Antes de escolher uma plataforma</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> Como calcular, em JavaScript, quando vence um chamado de suporte que só conta as horas de trabalho.</p>
+<p><strong>Para quem.</strong> Quem gosta de processo tanto quanto de código, ou vai trabalhar com uma plataforma de atendimento.</p>
+<p><strong>O que foi lido.</strong> A página de um curso de 12 semanas, de 2023, sobre uma plataforma de atendimento, e duas telas dele. As aulas não foram vistas. Os chamados, os horários e o código são nossos.</p>
+<h2 id="a-ideia-central-o-relogio-que-para">A ideia central: o relógio que para</h2>
+<p>&quot;Quatro horas úteis&quot; não são quatro horas. O relógio do prazo anda só no expediente: para à noite, no sábado e no domingo. Errar essa conta faz a equipe atrasar sem saber, ou correr sem precisar.</p>
+<p>Antes do prazo vem a <strong>prioridade</strong>. Combine o <strong>impacto</strong> (quantas pessoas param) com a <strong>urgência</strong> (quanto pode esperar):</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: A ideia central: o relógio que para: Impacto, Urgência alta, Urgência baixa" tabindex="0"><table>
+<thead><tr><th scope="col">Impacto</th><th scope="col">Urgência alta</th><th scope="col">Urgência baixa</th></tr></thead>
+<tbody>
+<tr><td><strong>alto</strong></td><td>1</td><td>2</td></tr>
+<tr><td><strong>baixo</strong></td><td>2</td><td>3</td></tr>
+</tbody></table></div>
+<p>O caixa da loja parou num sábado: 1. O monitor de uma pessoa está com a cor estranha: 3. Os nomes da área, como incidente e problema, estão em <a href="/biblioteca/do-bit-ao-chamado">Do bit ao chamado</a>.</p>
+<h2 id="exemplo-completo-aberto-na-sexta-a-tarde">Exemplo completo: aberto na sexta à tarde</h2>
+<p><strong>Um chamado foi aberto na sexta, às 16h30, com prazo de 4 horas úteis. O atendimento é de segunda a sexta, das 8h às 18h. Quando vence?</strong></p>
+<ol>
+<li>Na sexta, sobra 1h30.</li>
+<li>Faltam 2h30. Sábado e domingo não contam.</li>
+<li>Na segunda, 8h mais 2h30: <strong>segunda, às 10h30</strong>.</li>
+</ol>
+<p>O código faz o mesmo caminho: gasta o que cabe no dia e leva o resto para o próximo.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const ABRE = 8 * 60;
+const FECHA = 18 * 60;
+const diaUtil = (d) =&gt; d.getUTCDay() !== 0 &amp;&amp; d.getUTCDay() !== 6;
+
+function vencimento(inicio, minutos, trabalha = diaUtil) {
+  const d = new Date(inicio);
+  if (Number.isNaN(d.getTime()) || !Number.isFinite(minutos) || minutos &lt;= 0) throw new Error('Dados inválidos');
+  d.setUTCSeconds(0, 0);
+  for (;;) {
+    const agora = d.getUTCHours() * 60 + d.getUTCMinutes();
+    if (!trabalha(d) || agora &gt;= FECHA) {
+      d.setUTCDate(d.getUTCDate() + 1);
+      d.setUTCHours(8, 0);
+    } else if (agora &lt; ABRE) {
+      d.setUTCHours(8, 0);
+    } else if (minutos &lt;= FECHA - agora) {
+      d.setUTCMinutes(d.getUTCMinutes() + minutos);
+      return d;
+    } else {
+      minutos -= FECHA - agora;
+      d.setUTCHours(18, 0);
+    }
+  }
+}</code></pre></div>
+<p><code>vencimento('2026-06-12T16:30Z', 240)</code> devolve 15 de junho, às 10h30.</p>
+<p><strong>1. Por que conferir os dados antes?</strong> Uma data inválida ou um prazo infinito deixaria o laço rodando para sempre.</p>
+<p><strong>2. Por que UTC?</strong> Para o resultado não depender do computador que roda o código. O exercício 8 mostra o que acontece sem esse cuidado.</p>
+<p><strong>3. Por que <code>trabalha</code> entra de fora?</strong> Porque cada empresa tem os seus dias. A conta fica igual, e só a regra muda.</p>
+<h2 id="antes-de-escolher-uma-plataforma">Antes de escolher uma plataforma</h2>
+<p>Conhecer um produto abre portas em quem usa esse produto. Pergunte: quantas vagas de entrada pedem isso na minha região? E o que aprendo aqui que serve fora? Processo, JavaScript e atendimento servem.</p>
+<p>O curso lido era ao vivo, das 8h às 18h, por 12 semanas: não cabia junto com um emprego de dia. Confira o horário antes de se animar com o programa.</p>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-o-mesmo-erro-parou-tres-caixas-na-semana-o-que-registrar">1. O mesmo erro parou três caixas na semana. O que registrar?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p><strong>Três incidentes</strong>, um por parada, e <strong>um problema</strong>, ligado aos três. Os incidentes fecham quando cada caixa volta. O problema só fecha quando a causa some.</p>
+</div></details>
+<h3 id="2-aberto-no-sabado-as-11h-com-1-hora-util-quando-vence">2. Aberto no sábado, às 11h, com 1 hora útil. Quando vence?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p><strong>Segunda, às 9h.</strong> O relógio só começa a andar na segunda, às 8h.</p>
+</div></details>
+<h3 id="3-aberto-na-segunda-as-8h-com-10-horas-uteis-vence-as-18h-de-segunda-ou-as-8h-de-terca">3. Aberto na segunda, às 8h, com 10 horas úteis. Vence às 18h de segunda ou às 8h de terça?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p><strong>Às 18h de segunda.</strong> O prazo cabe exato no dia. Quem troca <code>&lt;=</code> por <code>&lt;</code> na conta do que cabe dá a noite de presente: o código responde terça, às 8h.</p>
+</div></details>
+<h3 id="4-a-segunda-feira-do-exemplo-e-feriado-como-o-codigo-fica-sabendo">4. A segunda-feira do exemplo é feriado. Como o código fica sabendo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p>Pela regra que entra de fora:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const feriados = ['2026-06-15'];
+const semFeriado = (d) =&gt; diaUtil(d) &amp;&amp; !feriados.includes(d.toISOString().slice(0, 10));</code></pre></div>
+<p><code>vencimento('2026-06-12T16:30Z', 240, semFeriado)</code> devolve <strong>terça, às 10h30</strong>. A função principal não mudou nada.</p>
+</div></details>
+<h3 id="5-o-contrato-diz-24-horas-para-o-chamado-de-sexta-as-16h30-que-diferenca-faz-a-palavra-uteis">5. O contrato diz &quot;24 horas&quot;. Para o chamado de sexta, às 16h30, que diferença faz a palavra &quot;úteis&quot;?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p>Sem ela, são 24 horas corridas: vence no <strong>sábado, às 16h30</strong>. Com ela, vence na <strong>quarta, às 10h30</strong>: 1h30 na sexta, 10h na segunda, 10h na terça e 2h30 na quarta. Pergunte antes de escrever o código.</p>
+</div></details>
+<h3 id="6-as-17h30-da-sexta-o-suporte-pediu-uma-informacao-a-pessoa-respondeu-na-segunda-as-14h-e-o-prazo">6. Às 17h30 da sexta, o suporte pediu uma informação. A pessoa respondeu na segunda, às 14h. E o prazo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p>Se o acordo diz que o relógio para enquanto a pessoa não responde, o suporte gastou 1 hora e ainda tem 3. Conte de novo a partir da resposta: <code>vencimento('2026-06-15T14:00Z', 180)</code> dá <strong>segunda, às 17h</strong>.</p>
+</div></details>
+<h3 id="7-na-segunda-as-9h-quanto-do-prazo-de-4-horas-ja-foi-gasto">7. Na segunda, às 9h, quanto do prazo de 4 horas já foi gasto?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>1h30 na sexta e 1h na segunda: <strong>150 minutos</strong>, ou 62,5%. Em código, minuto a minuto:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function minutosUteis(inicio, fim, trabalha = diaUtil) {
+  const ate = new Date(fim);
+  let total = 0;
+  for (const d = new Date(inicio); d &lt; ate; d.setUTCMinutes(d.getUTCMinutes() + 1)) {
+    if (trabalha(d) &amp;&amp; d.getUTCHours() &gt;= 8 &amp;&amp; d.getUTCHours() &lt; 18) total++;
+  }
+  return total;
+}</code></pre></div>
+<p>É simples e lento, e basta para poucos chamados. Com ele, dá para avisar a equipe antes de o prazo acabar.</p>
+</div></details>
+<h3 id="8-em-brasilia-alguem-escreveu-new-date-2026-06-12t16-30-sem-o-z-o-que-muda">8. Em Brasília, alguém escreveu <code>new Date('2026-06-12T16:30')</code>, sem o <code>Z</code>. O que muda?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Sem o <code>Z</code>, o JavaScript entende o horário do computador. 16h30 em Brasília são 19h30 em UTC. Para a função, o expediente de sexta já acabou, e ela responde <strong>segunda, às 12h</strong> em UTC, que são 9h em Brasília. O certo seria 10h30 no relógio de Brasília. Escolha uma regra só, escreva-a no código e converta na entrada e na saída.</p>
+</div></details>
+<h3 id="9-a-diretora-pediu-com-urgencia-para-trocar-a-foto-do-perfil-qual-a-prioridade">9. A diretora pediu, &quot;com urgência&quot;, para trocar a foto do perfil. Qual a prioridade?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p><strong>3.</strong> O impacto é baixo, porque ninguém parou, e a foto pode esperar. Urgência é quanto o trabalho aguenta esperar, e não quem pediu. Se a foto fosse para um evento em uma hora, a urgência subiria, e a prioridade seria 2.</p>
+</div></details>
+<h3 id="10-como-testar-muitos-prazos-sem-fazer-todas-as-contas-a-mao">10. Como testar muitos prazos sem fazer todas as contas à mão?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
+<p>Use uma função para conferir a outra. Entre a abertura e o vencimento, o tempo útil tem de ser igual ao prazo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const confere = (inicio, minutos) =&gt; minutosUteis(inicio, vencimento(inicio, minutos)) === minutos;</code></pre></div>
+<p>Sorteie dias, horas e prazos e chame <code>confere</code> em cada um. Uma conta feita por dois caminhos diferentes pega erros que um exemplo só não pega. Ela não pega tudo: no exercício 3, 18h de segunda e 8h de terça têm o mesmo tempo útil. Os limites ainda pedem teste próprio.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Dei uma prioridade a cinco pedidos da minha semana, com a tabela.</span></label></li>
+<li><label><input type="checkbox" /> <span>Rodei a função com um feriado da minha cidade.</span></label></li>
+<li><label><input type="checkbox" /> <span>Perguntei se o prazo de um serviço que uso é em horas úteis ou corridas.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-31">31/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/esperar-sem-travar"><span>Anterior:</span> Esperar sem travar</a>
+          <a class="passar__depois" href="/biblioteca/tic-de-2008-para-hoje"><span>Próximo:</span> TIC de 2008 para hoje</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

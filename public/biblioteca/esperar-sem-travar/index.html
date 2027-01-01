@@ -1,0 +1,255 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Esperar sem travar | learnTECH</title>
+    <meta name="description" content="Pedidos em fila ou juntos, a falha de um só e a resposta que chega fora de ordem, em JavaScript." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/esperar-sem-travar" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Esperar sem travar | learnTECH" />
+    <meta property="og:description" content="Pedidos em fila ou juntos, a falha de um só e a resposta que chega fora de ordem, em JavaScript." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/esperar-sem-travar" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Esperar sem travar</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cursos lidos</p>
+        <h1>Esperar sem travar</h1>
+        <p class="faixa__resumo">Pedidos em fila ou juntos, a falha de um só e a resposta que chega fora de ordem, em JavaScript.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>10 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-faca-um-projeto-e-mude-o-tema">A ideia central: faça um projeto e mude o tema</a></li>
+              <li><a href="#exemplo-completo-a-horta-e-o-clima">Exemplo completo: a horta e o clima</a></li>
+              <li><a href="#e-se-um-dos-dois-falhar">E se um dos dois falhar?</a></li>
+              <li><a href="#a-resposta-que-chega-fora-de-ordem">A resposta que chega fora de ordem</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> O que fica de seis eventos de programação de uma semana: como o JavaScript espera uma resposta sem parar a página.</p>
+<p><strong>Para quem.</strong> Quem já escreve funções e se perde quando aparece <code>async</code>.</p>
+<p><strong>O que foi lido.</strong> Quatro anotações de uma trilha de fundamentos e dos seis eventos, uma delas só em parte. Os vídeos não foram vistos. O código e os exemplos são nossos.</p>
+<h2 id="a-ideia-central-faca-um-projeto-e-mude-o-tema">A ideia central: faça um projeto e mude o tema</h2>
+<p>Num evento desses, você monta em poucos dias um projeto com servidor, página e aplicativo. Ele dá ritmo e vontade de continuar. O que falta é tempo para entender.</p>
+<p><strong>Escolha um só e mude o tema.</strong> O servidor que guardava salas para alugar pode guardar hortas comunitárias. Para trocar, você precisa entender cada parte.</p>
+<p>A ferramenta da semana envelhece. O caminho do dado fica: tela, pedido, servidor, banco, resposta. E a parte que mais confunde nesse caminho é a <strong>espera</strong>.</p>
+<h2 id="exemplo-completo-a-horta-e-o-clima">Exemplo completo: a horta e o clima</h2>
+<p>Buscar dados demora. O JavaScript não fica parado: ele combina o que fazer <strong>quando</strong> a resposta chegar. Esta função finge um pedido que leva um tempo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>const esperar = (ms, valor) =&gt; new Promise((ok) =&gt; setTimeout(() =&gt; ok(valor), ms));
+
+async function emFila() {
+  const horta = await esperar(100, 'horta');
+  const clima = await esperar(100, 'clima');
+  return [horta, clima];
+}
+
+async function juntos() {
+  return Promise.all([esperar(100, 'horta'), esperar(100, 'clima')]);
+}</code></pre></div>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: a horta e o clima: Jeito, Tempo aproximado" tabindex="0"><table>
+<thead><tr><th scope="col">Jeito</th><th scope="col">Tempo aproximado</th></tr></thead>
+<tbody>
+<tr><td>em fila</td><td><strong>200</strong> milissegundos</td></tr>
+<tr><td>juntos</td><td><strong>100</strong> milissegundos</td></tr>
+</tbody></table></div>
+<p>Use a fila só quando o segundo pedido depende do primeiro.</p>
+<h2 id="e-se-um-dos-dois-falhar">E se um dos dois falhar?</h2>
+<p><strong>O clima falhou. A página da horta deve sumir?</strong> Com <code>Promise.all</code>, sim: uma falha derruba o conjunto. Com <code>Promise.allSettled</code>, cada um responde por si:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function pagina(buscarHorta, buscarClima) {
+  const [horta, clima] = await Promise.allSettled([buscarHorta(), buscarClima()]);
+  if (horta.status === 'rejected') return { erro: 'Não foi possível abrir a horta. Tente de novo.' };
+  return { horta: horta.value, clima: clima.status === 'fulfilled' ? clima.value : 'indisponível' };
+}</code></pre></div>
+<p>A horta é essencial, e o clima, não. Quem decide isso é o produto, e não o JavaScript.</p>
+<h2 id="a-resposta-que-chega-fora-de-ordem">A resposta que chega fora de ordem</h2>
+<p>A pessoa digita &quot;al&quot; e depois &quot;alface&quot;. A primeira busca demora mais, chega por último, e a tela mostra o resultado errado. A saída é aceitar só a resposta do pedido mais novo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function criarBusca(buscar, mostrar) {
+  let ultimo = 0;
+  return async (texto) =&gt; {
+    const meu = ++ultimo;
+    const lista = await buscar(texto);
+    if (meu === ultimo) mostrar(lista);
+  };
+}</code></pre></div>
+<p>Para ver a espera num pedido de verdade, leia <a href="/disciplinas/desenvolvimento-web-ads/buscar-sem-recarregar">Buscar sem recarregar</a>.</p>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-tres-pedidos-levam-100-300-e-200-milissegundos-quanto-demora-em-fila-e-quanto-juntos">1. Três pedidos levam 100, 300 e 200 milissegundos. Quanto demora em fila, e quanto juntos?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p>Em fila, a soma: <strong>600</strong>. Juntos, o mais lento: <strong>300</strong>.</p>
+</div></details>
+<h3 id="2-alguem-esqueceu-o-await-const-horta-esperar-100-horta-o-que-ha-em-horta">2. Alguém esqueceu o <code>await</code>: <code>const horta = esperar(100, 'horta')</code>. O que há em <code>horta</code>?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p>Uma <strong>promessa</strong>, e não o texto. Na tela, ela pode aparecer como <code>[object Promise]</code>. Quando vir isso, procure o <code>await</code> que falta.</p>
+</div></details>
+<h3 id="3-o-clima-depende-da-cidade-da-horta-da-para-pedir-os-dois-juntos">3. O clima depende da cidade da horta. Dá para pedir os dois juntos?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p><strong>Não.</strong> Aqui a fila é o certo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function hortaComClima(buscarHorta, buscarClima) {
+  const horta = await buscarHorta();
+  const clima = await buscarClima(horta.cidade);
+  return { ...horta, clima };
+}</code></pre></div>
+<p>Se isso ficar lento, o servidor pode responder os dois num pedido só.</p>
+</div></details>
+<h3 id="4-este-codigo-busca-5-hortas-de-100-milissegundos-cada-quanto-demora">4. Este código busca 5 hortas, de 100 milissegundos cada. Quanto demora?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function umaPorVez(ids, buscar) {
+  const lista = [];
+  for (const id of ids) lista.push(await buscar(id));
+  return lista;
+}</code></pre></div>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p><strong>500</strong> milissegundos: o <code>await</code> dentro do laço faz fila. Juntas, elas levam <strong>100</strong>:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function todas(ids, buscar) {
+  return Promise.all(ids.map((id) =&gt; buscar(id)));
+}</code></pre></div>
+<p>Com centenas de itens, não peça tudo de uma vez: o servidor pode recusar. Divida em grupos.</p>
+</div></details>
+<h3 id="5-no-promise-all-o-clima-chegou-antes-da-horta-a-ordem-do-resultado-muda">5. No <code>Promise.all</code>, o clima chegou antes da horta. A ordem do resultado muda?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p><strong>Não.</strong> O resultado segue a ordem dos pedidos, e não a de chegada. A horta continua na primeira posição.</p>
+</div></details>
+<h3 id="6-em-que-ordem-as-letras-aparecem">6. Em que ordem as letras aparecem?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>console.log('a');
+esperar(0, 'b').then((letra) =&gt; console.log(letra));
+console.log('c');</code></pre></div>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p><strong>a, c, b</strong>. Mesmo com zero de espera, o que foi combinado para depois só roda quando o código atual termina.</p>
+</div></details>
+<h3 id="7-alguem-trocou-o-for-por-foreach-com-async-por-que-a-lista-sai-vazia">7. Alguém trocou o <code>for</code> por <code>forEach</code> com <code>async</code>. Por que a lista sai vazia?</h3>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function comForEach(ids, buscar) {
+  const lista = [];
+  ids.forEach(async (id) =&gt; lista.push(await buscar(id)));
+  return [...lista];
+}</code></pre></div>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>O <code>forEach</code> não espera ninguém: ele dispara os pedidos e segue. O <code>return</code> roda antes da primeira resposta. Use o <code>for</code> do exercício 4, ou o <code>Promise.all</code> com <code>map</code>.</p>
+</div></details>
+<h3 id="8-em-criarbusca-o-pedido-mais-novo-falhou-o-que-a-pessoa-ve">8. Em <code>criarBusca</code>, o pedido mais novo falhou. O que a pessoa vê?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>A lista <strong>antiga</strong>, sem nenhum aviso. Trate a falha, e só a do pedido mais novo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function criarBuscaComAviso(buscar, mostrar, avisar) {
+  let ultimo = 0;
+  return async (texto) =&gt; {
+    const meu = ++ultimo;
+    try {
+      const lista = await buscar(texto);
+      if (meu === ultimo) mostrar(lista);
+    } catch {
+      if (meu === ultimo) avisar('A busca falhou. Tente de novo.');
+    }
+  };
+}</code></pre></div>
+</div></details>
+<h3 id="9-o-servidor-nao-responde-nunca-como-desistir-depois-de-um-tempo">9. O servidor não responde nunca. Como desistir depois de um tempo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<p>Ponha o pedido para correr contra um relógio:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>function comLimite(pedido, ms) {
+  let relogio;
+  const limite = new Promise((_, falhar) =&gt; {
+    relogio = setTimeout(() =&gt; falhar(new Error('Demorou demais')), ms);
+  });
+  return Promise.race([pedido, limite]).finally(() =&gt; clearTimeout(relogio));
+}</code></pre></div>
+<p>A página desiste, mas o pedido continua a caminho. Com <code>fetch</code>, dá para cancelar de verdade: <code>fetch(url, { signal: AbortSignal.timeout(5000) })</code>.</p>
+</div></details>
+<h3 id="10-vale-tentar-de-novo-quando-um-pedido-falha">10. Vale tentar de novo quando um pedido falha?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
+<p>Para <strong>ler</strong> dados, sim, com um limite:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>async function tentar(pedir, vezes) {
+  for (let i = 1; ; i++) {
+    try {
+      return await pedir();
+    } catch (erro) {
+      if (i &gt;= vezes) throw erro;
+    }
+  }
+}</code></pre></div>
+<p>Para <strong>gravar</strong>, cuidado: o pedido pode ter dado certo, e só a resposta se perdeu. Repetir uma compra pode cobrar duas vezes. Nesse caso, o servidor precisa reconhecer o pedido repetido. Num sistema de verdade, espere um pouco mais a cada tentativa.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Rodei <code>emFila</code> e <code>juntos</code> e medi o tempo.</span></label></li>
+<li><label><input type="checkbox" /> <span>Provoquei a falha do clima, e a página continuou de pé.</span></label></li>
+<li><label><input type="checkbox" /> <span>Escolhi um projeto que copiei e escrevi qual seria o meu tema.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-31">31/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/dois-financiamentos-em-javascript"><span>Anterior:</span> Dois financiamentos em JavaScript</a>
+          <a class="passar__depois" href="/biblioteca/o-prazo-de-um-chamado"><span>Próximo:</span> O prazo de um chamado</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

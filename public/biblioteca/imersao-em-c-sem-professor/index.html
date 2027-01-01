@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- GERADO por learntech-content (npm run copias) a partir de content/learn-tech/biblioteca/. Não edite à mão. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Imersão em C, sem professor | learnTECH</title>
+    <meta name="description" content="O método das escolas sem aulas, para usar em casa: contar palavras e repetir um texto, byte por byte." />
+    <link rel="canonical" href="https://learn-tech-pied.vercel.app/biblioteca/imersao-em-c-sem-professor" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#075985" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="learnTECH" />
+    <meta property="og:title" content="Imersão em C, sem professor | learnTECH" />
+    <meta property="og:description" content="O método das escolas sem aulas, para usar em casa: contar palavras e repetir um texto, byte por byte." />
+    <meta property="og:url" content="https://learn-tech-pied.vercel.app/biblioteca/imersao-em-c-sem-professor" />
+    <meta property="og:image" content="https://learn-tech-pied.vercel.app/og-image.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/trilha/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/trilha/biblioteca.css" />
+<link rel="stylesheet" href="/trilha/pagina.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/"><img src="/trilha/logo.svg" alt="" width="32" height="32" /><span>Learn TECH</span></a>
+      <nav class="menu-largo" aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+      </nav>
+      <details class="menu-curto">
+        <summary>Menu</summary>
+        <nav aria-label="Principal">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/resources" aria-current="true">Recursos</a></li>
+          <li><a href="/about">Learn TECH</a></li>
+          <li><a href="/falaae">Fala aê</a></li>
+        </ul>
+        </nav>
+      </details>
+    </header>
+    <main id="conteudo" class="aula">
+      <p class="so-leitor" id="aviso-copiar" role="status"></p>
+      <header class="faixa">
+        <nav class="migalhas" aria-label="Você está em">
+          <ol>
+            <li><a href="/resources">Recursos</a></li>
+            <li><a href="/biblioteca">Biblioteca</a></li>
+            <li><span aria-current="page">Imersão em C, sem professor</span></li>
+          </ol>
+        </nav>
+        <p class="faixa__numero">Cursos lidos</p>
+        <h1>Imersão em C, sem professor</h1>
+        <p class="faixa__resumo">O método das escolas sem aulas, para usar em casa: contar palavras e repetir um texto, byte por byte.</p>
+        <p class="faixa__meta"><span>5 min de leitura</span> <span>10 exercícios com resposta</span></p>
+      </header>
+
+      <div class="guia-colunas">
+        <nav class="guia-sumario" aria-label="Nesta página">
+          <details>
+            <summary>Nesta página</summary>
+            <ul>
+              <li><a href="#a-ideia-central-quem-corrige-tambem-aprende">A ideia central: quem corrige também aprende</a></li>
+              <li><a href="#exemplo-completo-contar-palavras">Exemplo completo: contar palavras</a></li>
+              <li><a href="#segundo-exemplo-repetir-um-texto">Segundo exemplo: repetir um texto</a></li>
+              <li><a href="#antes-de-tentar-uma-selecao-dessas">Antes de tentar uma seleção dessas</a></li>
+              <li><a href="#exercicios-resolvidos">Exercícios resolvidos</a></li>
+              <li><a href="#para-fazer-hoje">Para fazer hoje</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <article class="guia-corpo texto">
+<p><strong>O que é.</strong> O método das escolas de programação sem aulas, e dois exercícios em C para praticá-lo em casa.</p>
+<p><strong>Para quem.</strong> Quem aprende fazendo e aceita errar em público.</p>
+<p><strong>O que foi lido.</strong> A lista de temas e o começo de três enunciados da etapa de entrada de uma dessas escolas. O material é restrito: nenhum enunciado nem solução aparece aqui. Os exercícios são nossos.</p>
+<h2 id="a-ideia-central-quem-corrige-tambem-aprende">A ideia central: quem corrige também aprende</h2>
+<p>Nessas semanas, não há professor. Você resolve exercícios no terminal e em C, e quem corrige são os colegas e um programa.</p>
+<ul>
+<li><strong>Corrigir ensina.</strong> Para avaliar o colega, você precisa entender o código dele.</li>
+<li><strong>O corretor automático não negocia.</strong> Um espaço a mais, e a resposta não vale. Irrita, e educa.</li>
+<li><strong>É puxado.</strong> São semanas quase inteiras. Quem trabalha ou cuida de alguém precisa planejar antes, e isso deixa muita gente boa de fora.</li>
+</ul>
+<p>O método cabe em casa, em menos horas:</p>
+<ol>
+<li>Escolha um problema pequeno, sem procurar a solução.</li>
+<li>Tente por 40 minutos.</li>
+<li>Peça uma <strong>dica</strong>, e não o código.</li>
+<li>Explique para alguém, linha por linha. Onde travar, volte.</li>
+</ol>
+<h2 id="exemplo-completo-contar-palavras">Exemplo completo: contar palavras</h2>
+<p>Um texto em C é uma fila de letras que termina num byte zero, o <code>'\0'</code>. O tamanho não está guardado em lugar nenhum.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int contar_palavras(const char *s)
+{
+    int total = 0;
+    int dentro = 0;
+
+    while (*s != '\0')
+    {
+        if (*s == ' ')
+            dentro = 0;
+        else if (dentro == 0)
+        {
+            dentro = 1;
+            total++;
+        }
+        s++;
+    }
+    return (total);
+}</code></pre></div>
+<p>O segredo é não contar espaços, e sim <strong>entradas</strong> em palavra. O teste de mesa com <code>&quot; oi  tu&quot;</code>:</p>
+<div class="guia-tabela" role="region" aria-label="Tabela: Exemplo completo: contar palavras: letra, espaço, o, i, espaço, espaço, t, u" tabindex="0"><table>
+<thead><tr><th scope="col">letra</th><th scope="col">espaço</th><th scope="col">o</th><th scope="col">i</th><th scope="col">espaço</th><th scope="col">espaço</th><th scope="col">t</th><th scope="col">u</th></tr></thead>
+<tbody>
+<tr><td>dentro</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>total</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td><strong>2</strong></td></tr>
+</tbody></table></div>
+<h2 id="segundo-exemplo-repetir-um-texto">Segundo exemplo: repetir um texto</h2>
+<p><strong>Repetir &quot;oi&quot; 3 vezes, para formar &quot;oioioi&quot;. Quantos bytes reservar?</strong> 2 × 3 + 1 = <strong>7</strong>. O último é do <code>'\0'</code>.</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char *repetir(const char *s, size_t vezes)
+{
+    size_t n = 0;
+
+    while (s[n] != '\0')
+        n++;
+    if (n != 0 &amp;&amp; vezes &gt; (SIZE_MAX - 1) / n)
+        return (NULL);
+    char *novo = malloc(n * vezes + 1);
+    if (novo == NULL)
+        return (NULL);
+    for (size_t i = 0; i &lt; n * vezes; i++)
+        novo[i] = s[i % n];
+    novo[n * vezes] = '\0';
+    return (novo);
+}</code></pre></div>
+<p><strong>1. A conta pode estourar.</strong> Com um número enorme de vezes, a multiplicação daria a volta e reservaria pouco. A primeira conferência evita isso.</p>
+<p><strong>2. <code>malloc</code> pode falhar.</strong> Quando não há memória, ele devolve <code>NULL</code>, e usar esse valor derruba o programa.</p>
+<p><strong>3. Quem chamou é o dono.</strong> É dele a tarefa de chamar <code>free</code>.</p>
+<p>Para compilar, ponha <code>#include &lt;stdint.h&gt;</code>, <code>#include &lt;stdlib.h&gt;</code> e, para o <code>printf</code> do exercício 8, <code>#include &lt;stdio.h&gt;</code> no alto do arquivo e use <code>gcc -Wall -Wextra -Werror</code>: cada aviso vira erro.</p>
+<p>Mais sobre dono e limite em <a href="/biblioteca/pensar-como-quem-programa-em-c">Pensar como quem programa em C</a>.</p>
+<h2 id="antes-de-tentar-uma-selecao-dessas">Antes de tentar uma seleção dessas</h2>
+<p>Leia as regras no site oficial da escola. E não publique enunciados nem soluções dela: além do direito de quem criou, você tira do próximo a parte que ensina.</p>
+<div class="guia-acoes"></div>
+<h2 id="exercicios-resolvidos">Exercícios resolvidos</h2>
+<h3 id="1-quantas-palavras-ha-em-a-b-faca-o-teste-de-mesa">1. Quantas palavras há em <code>&quot;a b &quot;</code>? Faça o teste de mesa</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 1</summary><div>
+<p><strong>2.</strong> O <code>a</code> entra na primeira, o espaço sai, o <code>b</code> entra na segunda, e o último espaço só sai. Nada é contado na saída.</p>
+</div></details>
+<h3 id="2-alguem-contou-os-espacos-e-somou-1-o-que-da-com-oi-tu">2. Alguém contou os espaços e somou 1. O que dá com <code>&quot; oi  tu&quot;</code>?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 2</summary><div>
+<p><strong>4</strong>: são três espaços, mais 1. O truque só funciona quando há um espaço entre as palavras e nenhum nas pontas.</p>
+</div></details>
+<h3 id="3-quantos-bytes-para-repetir-programa-4-vezes">3. Quantos bytes para repetir &quot;programa&quot; 4 vezes?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 3</summary><div>
+<p>8 × 4 + 1 = <strong>33</strong>.</p>
+</div></details>
+<h3 id="4-o-que-contar-palavras-oi-ttu-devolve-com-uma-tabulacao-no-meio">4. O que <code>contar_palavras(&quot;oi\ttu&quot;)</code> devolve, com uma tabulação no meio?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 4</summary><div>
+<p><strong>1</strong>: para a função, só o espaço separa. Dê esse trabalho a outra função:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>int separa(char c)
+{
+    return (c == ' ' || c == '\t' || c == '\n');
+}</code></pre></div>
+<p>E troque <code>*s == ' '</code> por <code>separa(*s)</code>. O resultado passa a ser 2.</p>
+</div></details>
+<h3 id="5-alguem-escreveu-malloc-n-vezes-sem-o-1-e-o-programa-funcionou-esta-certo">5. Alguém escreveu <code>malloc(n * vezes)</code>, sem o <code>+ 1</code>, e o programa funcionou. Está certo?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 5</summary><div>
+<p><strong>Não.</strong> O <code>'\0'</code> foi escrito um byte depois do espaço reservado. O C não avisa: hoje pode funcionar, e amanhã estragar outro dado. Compile os testes também com <code>-fsanitize=address</code>, que acusa essa escrita na hora.</p>
+</div></details>
+<h3 id="6-repetir-5-divide-por-zero">6. <code>repetir(&quot;&quot;, 5)</code> divide por zero?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 6</summary><div>
+<p><strong>Não.</strong> O <code>n != 0 &amp;&amp;</code> vem antes da divisão, e o C para no primeiro falso. O laço também não roda, e o <code>% n</code> nunca é calculado. O resultado é um texto vazio, com 1 byte reservado.</p>
+</div></details>
+<h3 id="7-num-sistema-em-que-size-max-e-4-294-967-295-qual-o-maior-numero-de-vezes-para-oi">7. Num sistema em que <code>SIZE_MAX</code> é 4.294.967.295, qual o maior número de vezes para &quot;oi&quot;?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 7</summary><div>
+<p>(4.294.967.295 − 1) ÷ 2 = <strong>2.147.483.647</strong>. O tamanho seria 4.294.967.295, exatamente o limite. Com uma vez a mais, a conta passaria dele e daria a volta. Na prática, o <code>malloc</code> deve recusar bem antes.</p>
+</div></details>
+<h3 id="8-o-que-ha-de-errado-em-printf-s-n-repetir-oi-3">8. O que há de errado em <code>printf(&quot;%s\n&quot;, repetir(&quot;oi&quot;, 3));</code>?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 8</summary><div>
+<p>Duas coisas: o resultado pode ser <code>NULL</code>, e ninguém guardou o endereço para chamar <code>free</code>. O certo:</p>
+<div class="guia-copiavel"><pre tabindex="0"><code>char *t = repetir(&quot;oi&quot;, 3);
+if (t != NULL)
+{
+    printf(&quot;%s\n&quot;, t);
+    free(t);
+}</code></pre></div>
+</div></details>
+<h3 id="9-escreva-uma-funcao-que-devolva-o-tamanho-da-maior-palavra">9. Escreva uma função que devolva o tamanho da maior palavra</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 9</summary><div>
+<div class="guia-copiavel"><pre tabindex="0"><code>int maior_palavra(const char *s)
+{
+    int atual = 0;
+    int maior = 0;
+
+    for (; *s != '\0'; s++)
+    {
+        atual = (*s == ' ') ? 0 : atual + 1;
+        if (atual &gt; maior)
+            maior = atual;
+    }
+    return (maior);
+}</code></pre></div>
+<p>Com <code>&quot;eu programo em C&quot;</code>, dá <strong>8</strong>. É a mesma ideia do exemplo: lembrar uma coisa enquanto anda.</p>
+</div></details>
+<h3 id="10-o-corretor-recusou-e-o-seu-resultado-parece-igual-ao-esperado-o-que-olhar">10. O corretor recusou, e o seu resultado parece igual ao esperado. O que olhar?</h3>
+<details class="guia-resposta"><summary>Resposta do exercício 10</summary><div>
+<p>O que não se vê: um espaço no fim, a quebra de linha que falta ou sobra, maiúscula, acento. No terminal, <code>cat -A</code> mostra o fim de cada linha e as tabulações, e <code>diff</code> compara os dois arquivos. Não discuta com o corretor antes disso.</p>
+</div></details>
+<h2 id="para-fazer-hoje">Para fazer hoje</h2>
+<ul class="guia-marcar">
+<li><label><input type="checkbox" /> <span>Fiz no papel o teste de mesa de <code>&quot;a b &quot;</code>.</span></label></li>
+<li><label><input type="checkbox" /> <span>Expliquei o <code>+ 1</code> para outra pessoa, sem olhar.</span></label></li>
+<li><label><input type="checkbox" /> <span>Li o código de um colega e escrevi uma dica, sem dar a resposta.</span></label></li>
+</ul>
+
+          <p class="atualizado">Atualizado em <time datetime="2026-12-31">31/12/2026</time></p>
+        <nav class="passar" aria-label="Outros textos">
+          <a class="passar__antes" href="/biblioteca/prova-pratica-divisores-e-faixas"><span>Anterior:</span> Prova prática: divisores e faixas</a>
+          <a class="passar__depois" href="/biblioteca/semana-academica-e-minicursos"><span>Próximo:</span> Semana acadêmica e minicursos</a>
+        </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="rodape">
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/programs">Programas</a></li>
+          <li><a href="/trilhas">Trilhas</a></li>
+          <li><a href="/conheca">Conheça o learnTECH</a></li>
+          <li><a href="/terms">Termos de uso</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+        </ul>
+      </nav>
+      <p>Learn TECH. Todos os direitos reservados.</p>
+    </footer>
+    <script src="/trilha/pagina.js" defer></script>
+  </body>
+</html>

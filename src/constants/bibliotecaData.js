@@ -5,7 +5,7 @@ const bibliotecaData = {
   "titulo": "Biblioteca",
   "resumo": "Livros, cursos e projetos lidos com calma: a ideia central, um exemplo completo e exercícios com resposta.",
   "caminho": "/biblioteca",
-  "total": 33,
+  "total": 61,
   "temas": [
     {
       "nome": "Programação e algoritmos",
@@ -26,6 +26,10 @@ const bibliotecaData = {
     {
       "nome": "Trabalho, dinheiro e cidadania",
       "caminho": "/biblioteca#trabalho-dinheiro-e-cidadania"
+    },
+    {
+      "nome": "Cursos lidos",
+      "caminho": "/biblioteca#cursos-lidos"
     },
     {
       "nome": "Projetos comentados",
