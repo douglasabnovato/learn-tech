@@ -121,7 +121,7 @@ export const Detail = () => {
               )}
               {/* Overview */}
               <div className="space-y-3">
-                <h3 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Vamos aprender</h3>
+                <h2 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Vamos aprender</h2>
                 <div className="space-y-1 5">
                   <h3 className="text-xl text-neutral-700 font-semibold">Descrição</h3>
                   <p className="text-base text-neutral-600 font-normal">{program.description}</p>
@@ -151,7 +151,7 @@ export const Detail = () => {
               </div>
               {/* Curriculum */}
               <div className="space-y-3">
-                <h3 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Currículo</h3>
+                <h2 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Currículo</h2>
                 <div className="space-y-1 5">
                   <h3 className="text-xl text-neutral-700 font-semibold">{program.curriculum}</h3>
                   <p className="text-base text-neutral-600 font-normal">{program.about}</p>
@@ -235,7 +235,7 @@ export const Detail = () => {
               )}
               {/* Course Materials */}
               <div className="space-y-3">
-                <h3 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Materiais</h3>
+                <h2 className="text-2xl font-bold text-neutral-800 border-b border-neutral-200 pb-2">Materiais</h2>
                 <ul className="list-disc list-inside px-2">
                   {program.materials?.map((m, i) => (
                     <li key={i} className="text-neutral-600 text-base font-normal">
