@@ -7,6 +7,7 @@ import { PageTopBanner } from "../../components/pageTop/PageTopBanner";
 import { VideoPlayer } from "../../components/player/VideoPlayer";
 
 import { Description } from "./Description";
+import { ColunaLateral } from "./ColunaLateral";
 
 import { NotFound } from "../error/not-found";
 import { ConteudoIndisponivel } from "../../components/common/ConteudoIndisponivel";
@@ -79,7 +80,7 @@ export const EnrollPrograms = () => {
               onSelectModule={setActiveModuleIndex}
             />
           </div>
-          <div className="w-full md:col-span-2 col-span-5 space-y-8 sticky top-28">
+          <ColunaLateral>
             <div className="w-full border border-neutral-300 md:p-4 p-3 rounded-xl space-y-8">
               <div className="space-y-2">
                 <h5 className="text-base text-neutral-600 font-medium">Seu progresso no curso</h5>
@@ -96,6 +97,14 @@ export const EnrollPrograms = () => {
                   </div>
                 </div>
               </div>
+              {program.quiz?.length > 0 && (
+                <a
+                  href="#quiz"
+                  className="-mt-6 inline-flex items-center min-h-11 px-1 text-sm font-semibold text-sky-800 underline underline-offset-4 rounded-lg hover:text-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+                >
+                  Ir ao quiz
+                </a>
+              )}
               <div className="space-y-4">
                 <h5 className="text-base text-neutral-600 font-medium">{program.curriculum || "Conteúdo do Treinamento"}</h5>
                 <div className="w-full space-y-2">
@@ -147,7 +156,7 @@ export const EnrollPrograms = () => {
               </div>
             </div>
             <Quiz questions={program.quiz} storageKey={`quiz:${program.id}`} />
-          </div>
+          </ColunaLateral>
         </div>
       </div>
     </div>

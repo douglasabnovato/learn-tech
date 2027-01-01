@@ -34,8 +34,8 @@ export const ScrollToTop = () => {
       className="fixed z-[99] 
                  /* Mobile: menor e mais no canto */
                  bottom-4 right-4 p-2 
-                 /* Desktop: maior e mais afastado */
-                 md:bottom-10 md:right-10 md:p-3
+                 /* Desktop: maior, e dentro da margem da página (md:px-16), sem cobrir o conteúdo (learn-tech#233) */
+                 md:bottom-10 md:right-2 md:p-3
                  bg-gradient-to-tr from-indigo-500 via-sky-700 to-purple-700 
                  text-white rounded-full shadow-2xl 
                  hover:scale-110 active:scale-95
