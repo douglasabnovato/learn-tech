@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import programasCatalogo from "../constants/programasCatalogo";
 import { MIDIA_LOCAL, IDS_COM_CONTEUDO_LOCAL } from "../constants/programsMidia";
-import { useApi } from "./api";
+import { API_URL, useApi } from "./api";
 import { hidratar } from "./hidratar";
 
 export { API_URL, buscarRecurso, resolverMidia, useApi, usePagina, useContagens } from "./api";
@@ -99,6 +99,7 @@ export function useProgramas() {
  * gerado, para o Detail mostrar ao menos título e descrição.
  * - `carregando` evita mostrar "não encontrado" antes da resposta da API;
  * - `indisponivel` diz que a API falhou e o conteúdo completo (moduleContents) não está na reserva;
+ * - `emConstrucao` diz que a API respondeu e o programa ainda não tem aulas: só ela sabe disso, a reserva não (learn-tech#12);
  * - `tentarDeNovo` repete a busca na API e o import() da reserva.
  */
 export function usePrograma(id) {
@@ -116,7 +117,8 @@ export function usePrograma(id) {
   const dados = precisaDaReserva && completo ? { ...completo, ...card } : api.dados;
   const carregando = api.carregando || (precisaDaReserva && completo === undefined);
   const indisponivel = Boolean(api.erro) && !naoExiste && !carregando && !(dados?.moduleContents?.length > 0);
-  return { programa: naoExiste ? undefined : dados, carregando, indisponivel, tentarDeNovo };
+  const emConstrucao = Boolean(API_URL) && !api.erro && !carregando && dados?.status === "novidade";
+  return { programa: naoExiste ? undefined : dados, carregando, indisponivel, emConstrucao, tentarDeNovo };
 }
 
 /* Fim de conteudo.js */

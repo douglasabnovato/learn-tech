@@ -6,6 +6,7 @@ import { FiClock } from "react-icons/fi";
 import { useParams, useLocation, Link, Navigate } from "react-router-dom";
 import { usePrograma, API_URL } from "../../services/conteudo";
 import { NotFound } from "./../error/not-found";
+import { EmConstrucao } from "../error/em-construcao";
 import { ConteudoIndisponivel } from "../../components/common/ConteudoIndisponivel";
 import { Seo } from "../../components/common/Seo";
 import { tirarCasca } from "../../components/common/casca";
@@ -54,7 +55,7 @@ export const Detail = () => {
     tirarCasca();
   }, []);
 
-  const { programa: program, carregando, indisponivel, tentarDeNovo } = usePrograma(programId);
+  const { programa: program, carregando, indisponivel, emConstrucao, tentarDeNovo } = usePrograma(programId);
 
   if (!program) {
     if (carregando) {
@@ -83,6 +84,8 @@ export const Detail = () => {
       </>
     );
   }
+
+  if (emConstrucao) return <EmConstrucao titulo={program.title} />;
 
   return (
     <div className="w-full min-h-screen flex-col space-y-16 pb-16">

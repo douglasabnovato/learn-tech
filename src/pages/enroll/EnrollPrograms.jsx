@@ -10,6 +10,7 @@ import { Description } from "./Description";
 import { ColunaLateral } from "./ColunaLateral";
 
 import { NotFound } from "../error/not-found";
+import { EmConstrucao } from "../error/em-construcao";
 import { ConteudoIndisponivel } from "../../components/common/ConteudoIndisponivel";
 import { Seo } from "../../components/common/Seo";
 
@@ -36,7 +37,7 @@ export const EnrollPrograms = () => {
     setActiveModuleIndex(moduleIndex + 1);
   };
 
-  const { programa: program, carregando, indisponivel, tentarDeNovo } = usePrograma(programId);
+  const { programa: program, carregando, indisponivel, emConstrucao, tentarDeNovo } = usePrograma(programId);
 
   /* min-h-screen, como o Detail (#190): com 60vh, o rodapé subia a 60% da tela e descia quando as aulas chegavam
      (CLS de 0,400 na inscrição, learn-tech#192). */
@@ -58,6 +59,8 @@ export const EnrollPrograms = () => {
   if (program.categoryFilter && category !== program.categoryFilter) {
     return <Navigate to={caminho} replace />;
   }
+
+  if (emConstrucao) return <EmConstrucao titulo={program.title} />;
 
   // Cálculo de progresso agora usa a quantidade real de módulos deste programa,
   // não o número 6 cravado — funciona para qualquer curso, com qualquer contagem.
