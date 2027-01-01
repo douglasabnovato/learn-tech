@@ -43,7 +43,8 @@ afterEach(() => {
   for (const p of pastas.splice(0)) fs.rmSync(p, { recursive: true, force: true });
 });
 
-describe("npm run orcamento, o código de saída", () => {
+/* Cada caso abre outro processo do Node: com a máquina cheia, isso passa dos 5 s do padrão. O limite não muda o que se confere. */
+describe("npm run orcamento, o código de saída", { timeout: 20_000 }, () => {
   it("com a composição do mesmo build e abaixo da meta, sai com 0", () => {
     const { status, saida } = rodar(projeto({ composicao: { arquivo: "assets/index-abc.js", modulos: { "src/App.jsx": 900 } } }));
     expect(status).toBe(0);

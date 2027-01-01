@@ -4,6 +4,9 @@
 /* Altura do cabeçalho fixo (Navbar) e o espaço que o hero reserva para ele, em rem e não em ch: o ch depende do
    "0" da fonte e mudava quando a Inter chegava (CLS 0,051, learn-tech#166 e #167). Gera h-cabecalho e pt-cabecalho. */
 @theme {
+  /* Até 62rem (992 px), o menu do cabeçalho é um botão, como nas páginas prontas (public/trilha/pagina.css). Com sete itens,
+     entre 768 e 912 px os nomes e o logotipo quebravam em duas linhas (learn-tech#11). */
+  --breakpoint-menu: 62.0625rem;
   --spacing-cabecalho: 5.03rem;
 }
 

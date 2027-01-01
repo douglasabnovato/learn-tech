@@ -90,11 +90,11 @@ const Navbar = () => {
       } ${recolhido ? "-translate-y-full" : ""}`}
     >
       {/* Logo */}
-      <div className="flex items-center gap-2 md:pr-16 pr-0">{logo}</div>
+      <div className="flex items-center gap-2 xl:pr-16 menu:pr-6 pr-0">{logo}</div>
 
       {/* Hamburger Menu for Mobile */}
 
-      <div className="md:hidden">
+      <div className="menu:hidden">
         <button
           ref={botaoAbrir}
           type="button"
@@ -114,17 +114,17 @@ const Navbar = () => {
           fica visível na hora, para o Tab logo depois do Enter já entrar nele. */}
       <div
         id="menu-principal"
-        className={`fixed md:static top-0 right-0 h-screen md:h-auto w-full md:w-auto bg-sky-50 border-l md:border-none border-neutral-300 md:bg-transparent shadow-lg md:shadow-none duration-300 ease-in-out transform flex-1 ${
-          isOpen ? "translate-x-0 transition-transform" : "translate-x-full max-md:invisible transition-[transform,visibility]"
-        } md:translate-x-0 z-60`}
+        className={`fixed menu:static top-0 right-0 h-screen menu:h-auto w-full menu:w-auto bg-sky-50 border-l menu:border-none border-neutral-300 menu:bg-transparent shadow-lg menu:shadow-none duration-300 ease-in-out transform flex-1 ${
+          isOpen ? "translate-x-0 transition-transform" : "translate-x-full max-menu:invisible transition-[transform,visibility]"
+        } menu:translate-x-0 z-60`}
       >
         {/* Logo and close icon Inside Toggle Menu */}
-        <div className="w-full md:hidden flex items-center justify-between px-4">
+        <div className="w-full menu:hidden flex items-center justify-between px-4">
           {/* Logo */}
           {logo}
 
           {/* Close Icon */}
-          <div className="md:hidden flex justify-end py-6">
+          <div className="menu:hidden flex justify-end py-6">
             <button
               type="button"
               onClick={fecharEVoltar}
@@ -138,11 +138,11 @@ const Navbar = () => {
         </div>
 
         {/* Divider */}
-        <div className="border-b border-neutral-300 md:hidden"></div>
+        <div className="border-b border-neutral-300 menu:hidden"></div>
 
-        <div className="flex-1 flex flex-col md:flex-row items-center justify-between gap-6 p-6 md:p-0">
+        <div className="flex-1 flex flex-col menu:flex-row items-center justify-between gap-6 p-6 menu:p-0">
           {/* Navbar items */}
-          <ul className="flex flex-col md:flex-row items-center md:gap-7 gap-4 md:text-base text-lg text-neutral-700 md:font-normal font-medium">
+          <ul className="flex flex-col menu:flex-row items-center xl:gap-7 gap-4 menu:text-base text-lg text-neutral-700 menu:font-normal font-medium">
             {navItems.map((item) => (
               <li key={item.id}>
                 <Link
