@@ -63,7 +63,7 @@
         <p class="faixa__numero">Trabalho, dinheiro e cidadania</p>
         <h1>Automação de marketing para quem programa: o lembrete da primeira aula</h1>
         <p class="faixa__resumo">O lembrete da primeira aula visto por dentro, e uma planilha importada sem estragar a base.</p>
-        <p class="faixa__meta"><span>6 min de leitura</span> <span>10 exercícios com resposta</span></p>
+        <p class="faixa__meta"><span>7 min de leitura</span> <span>10 exercícios com resposta</span></p>
       </header>
 
       <div class="guia-colunas">
@@ -144,25 +144,44 @@ QUANDO a aula termina
 <li>Confira os totais: lidas = novas + atualizadas + recusadas.</li>
 <li>Só importe quem <strong>permitiu</strong> o contato, e registre quando.</li>
 </ol>
-<div class="guia-copiavel"><pre tabindex="0"><code>function importar(base, linhas, hoje) {
-  const conta = { lidas: 0, novas: 0, atualizadas: 0, recusadas: 0 };
+<div class="guia-copiavel"><pre tabindex="0"><code>const dataReal = (texto) =&gt; {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) return false;
+  const d = new Date(texto);
+  return !Number.isNaN(d.getTime()) &amp;&amp; d.toISOString().startsWith(texto);
+};
+
+function motivoParaRecusar(codigo, permitiu, data, hoje) {
+  if (!codigo) return 'sem código';
+  if (permitiu !== 'sim') return 'não permitiu';
+  if (data &amp;&amp; !dataReal(data)) return 'data fora do formato 2027-01-31';
+  if (data &gt; hoje) return 'data no futuro';
+  return null;
+}
+
+function importar(base, linhas, hoje) {
+  const conta = { lidas: 0, novas: 0, atualizadas: 0, recusadas: [] };
   for (const l of linhas) {
     conta.lidas++;
     const codigo = l.codigo.trim();
-    if (!codigo || l.permitiu !== 'sim') {
-      conta.recusadas++;
+    const data = (l.permitiuEm ?? '').trim();
+    const motivo = motivoParaRecusar(codigo, l.permitiu, data, hoje);
+    if (motivo) {
+      conta.recusadas.push({ linha: conta.lidas, motivo });
       continue;
     }
     const antes = base.get(codigo);
     if (antes) conta.atualizadas++;
     else conta.novas++;
-    const permitiuEm = l.permitiuEm || antes?.permitiuEm || hoje;
-    base.set(codigo, { ...antes, nome: l.nome.trim(), permitiuEm });
+    const permitiuEm = [antes?.permitiuEm, data].filter(Boolean).sort().at(-1);
+    const importadoEm = antes?.importadoEm ?? hoje;
+    base.set(codigo, { ...antes, nome: l.nome.trim(), permitiuEm, importadoEm });
   }
   return conta;
 }</code></pre></div>
 <p>O <code>...antes</code> guarda o que já se sabia. Sem ele, quem saiu da lista voltaria a receber mensagens só porque estava na planilha.</p>
-<p>O <code>permitiuEm</code> é a data em que a pessoa aceitou. Se a planilha não traz essa data, fica a que a base já tinha. Se nenhuma das duas tem, fica o dia da importação, que só prova que o aceite veio <strong>até ali</strong>: peça a data a quem montou a planilha. O que mais guardar está em <a href="/blog/lgpd-nas-comunicacoes-de-crm">LGPD nas comunicações de CRM</a>.</p>
+<p>O <code>permitiuEm</code> é a data em que a pessoa aceitou. Se a planilha e a base trazem datas diferentes, fica <strong>a mais nova</strong>: uma planilha antiga não apaga um aceite recente. Se nenhuma das duas tem a data, o campo fica vazio. O <code>importadoEm</code> guarda o dia da <strong>primeira</strong> importação e só prova que o aceite veio <strong>até ali</strong>: peça a data a quem montou a planilha.</p>
+<p>A data precisa vir como <code>2027-01-31</code>, com o ano primeiro. <strong>Uma linha com <code>31/12/2020</code>, o jeito mais comum numa planilha brasileira, é recusada inteira, com o motivo:</strong> escreva <code>2020-12-31</code> na planilha e importe de novo. Também são recusados um dia que não existe, como <code>2027-02-30</code>, e uma data no futuro. Sem essa conferência, <code>31/12/2020</code> venceria <code>2027-01-15</code>, porque o código compara letra por letra, e &quot;3&quot; vem depois de &quot;2&quot;. Cada recusada diz o número da linha, contando a partir da primeira linha de dados.</p>
+<p>Quem saiu da lista continua fora, mesmo com uma data nova: para voltar, a própria pessoa precisa pedir. O que mais guardar está em <a href="/blog/lgpd-nas-comunicacoes-de-crm">LGPD nas comunicações de CRM</a>.</p>
 <h2 id="o-que-medir">O que medir</h2>
 <p>Abertura é um número fraco: há programas de e-mail que carregam as imagens sozinhos. Prefira o que importa ao objetivo. No exemplo, é a presença na aula. Compare com um grupo que não recebeu o lembrete.</p>
 <p>Para ver a permissão e os números com mais calma, leia <a href="/biblioteca/marketing-cloud">Marketing Cloud</a>.</p>
