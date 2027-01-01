@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { CategoriesAll, ListasDaArea, ProgramasDaArea } from "./CategoriesAll";
+import { Programs } from "../../programs/Programs";
 import areas from "../../../constants/areasData";
 
 const html = renderToStaticMarkup(
@@ -59,6 +60,25 @@ describe("página de áreas", () => {
     }
     const vazia = <ProgramasDaArea area={{ id: "x", categorias: ["web"] }} programas={[]} />;
     expect(renderToStaticMarkup(<MemoryRouter>{vazia}</MemoryRouter>)).toBe("");
+  });
+
+  it("o número de cada link é o que /programs mostra ao abrir esse link (learn-tech#11)", () => {
+    /* As duas páginas desenhadas, e não as funções: uma conta diferente em qualquer uma delas reprova. */
+    const links = [...html.matchAll(/<a[^>]*href="(\/programs\?[^"]+)"[^>]*>([^<]+)/g)].map(([, href, rotulo]) => [
+      href,
+      texto(rotulo).trim(),
+    ]);
+    expect(links).toHaveLength(areas.flatMap((a) => a.categorias).length);
+    for (const [href, rotulo] of links) {
+      const lista = renderToStaticMarkup(
+        <MemoryRouter initialEntries={[texto(href)]}>
+          <Programs />
+        </MemoryRouter>,
+      );
+      const naLista = Number(/role="status"[^>]*>\D*(\d+)/.exec(lista)[1]);
+      const noLink = /^Ver o programa de /.test(rotulo) ? 1 : Number(/^Ver os (\d+) programas de /.exec(rotulo)[1]);
+      expect(noLink, rotulo).toBe(naLista);
+    }
   });
 
   it("área sem as listas não desenha o bloco", () => {
