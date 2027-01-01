@@ -30,7 +30,7 @@ const classes = (regex) => html.match(regex)[1].split(" ");
 describe("Estudar com a letra a 200%", () => {
   it("toda a página pode quebrar e separar a palavra longa, só com a letra grande", () => {
     expect(classes(/^(?:<(?:title|meta|link)\b[^>]*>(?:[^<]*<\/title>)?)*<div class="([^"]*)"/)).toEqual(
-      expect.arrayContaining(["max-[16em]:wrap-anywhere", "max-[16em]:hyphens-auto"]),
+      expect.arrayContaining(["max-[16em]:wrap-anywhere", "max-[16em]:hyphens-auto", "max-[16em]:[hyphenate-limit-chars:8]"]),
     );
   });
 
