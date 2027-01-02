@@ -174,3 +174,22 @@ html {
 main h1[tabindex="-1"]:focus {
   outline: none;
 }
+
+/* Um título só parte a palavra que não cabe na linha. O hífen automático partia também a que caberia na linha de baixo
+   ("Ré-guas", com a letra normal). Com a letra a 200% no celular (até 13em), ele volta só para a palavra de 12 letras ou mais, que
+   quase nunca cabe; a menor que não couber parte sem hífen (wrap-anywhere). */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    hyphens: manual;
+  }
+  @media (max-width: 13em) {
+    h1,
+    h2,
+    h3 {
+      hyphens: auto;
+      hyphenate-limit-chars: 12 5 5;
+    }
+  }
+}
