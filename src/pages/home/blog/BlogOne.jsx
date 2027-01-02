@@ -16,7 +16,8 @@ import { useArtigo } from "../../../services/artigos";
 /* O topo do artigo: também vai pronto no HTML (casca), por isso é um componente à parte. */
 /* A proporção é só o mínimo: no celular, o título não cabia nela e saía pelo topo. Sem overflow-hidden, o topo cresce com
    o texto, e o pt-cabecalho deixa livre o lugar do cabeçalho fixo.
-   A capa que já traz o título não entra: o título aparecia duas vezes. Fica o fundo azul dela, com a altura do texto. */
+   A capa que já traz o título não entra: o título aparecia duas vezes. Fica o fundo azul dela, com a altura do texto.
+   Com a letra grande no celular, a etiqueta tem linha própria: a longa descia quando a fonte do site chegava, e a tela saltava. */
 export const TopoDoArtigo = ({ post, emPreparacao = false }) => {
   const soFundo = capaComTitulo(post.img);
   return (
@@ -38,7 +39,7 @@ export const TopoDoArtigo = ({ post, emPreparacao = false }) => {
           >
             <FaArrowLeft /> Voltar para a Home
           </Link>
-          <span className="inline-block w-fit text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 rounded-full px-3 py-1">
+          <span className="inline-block max-[21em]:block w-fit text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 rounded-full px-3 py-1">
             {post.tag}
           </span>
           <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight">{post.title}</h1>
@@ -92,7 +93,7 @@ export const BlogOne = () => {
   const relatedPosts = [...outros.filter((p) => p.tag === post.tag), ...outros.filter((p) => p.tag !== post.tag)].slice(0, 3);
 
   return (
-    <div className="w-full min-h-screen">
+    <div className="w-full min-h-screen max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
       <Seo titulo={post.title} descricao={post.lead || post.excerpt} caminho={`/blog/${post.id}`} />
       <JsonLd dados={artigoJsonLd(post)} />
       {/* HERO — 1 coluna, capa em largura total */}
