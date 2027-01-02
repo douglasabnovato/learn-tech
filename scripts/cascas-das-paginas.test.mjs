@@ -20,6 +20,9 @@ const INDEX = '<!DOCTYPE html>\n<html lang="pt-BR">\n  <head></head>\n  <body>\n
 const escapar = (t) =>
   t.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
+/* As páginas são desenhadas uma vez, aqui: refazer todas em cada teste passava do limite de 5 s com a máquina ocupada. */
+const CASCAS = renderizarCascas();
+
 describe("montarPagina", () => {
   const pagina = montarPagina(INDEX, '<link rel="preload" as="image" href="/a.webp"/><h1>Trilhas</h1>');
 
@@ -55,7 +58,7 @@ describe("porCabeca (learn-tech#131)", () => {
 
   it("cada página sai do build com o título, a descrição, o canonical e o JSON-LD dela", () => {
     const titulos = new Set();
-    for (const { caminho, cabeca } of renderizarCascas()) {
+    for (const { caminho, cabeca } of CASCAS) {
       const html = porCabeca(indice, cabeca);
       const titulo = um(html, /<title data-casca[^>]*>([^<]*)<\/title>/g);
       titulos.add(titulo);
@@ -71,11 +74,11 @@ describe("porCabeca (learn-tech#131)", () => {
       expect(dados["@type"], caminho).toBe(caminho.startsWith("/blog/") ? "Article" : "Course");
       expect(dados.url, caminho).toBe(`https://learn-tech-pied.vercel.app${caminho}`);
     }
-    expect(titulos.size).toBe(renderizarCascas().length);
+    expect(titulos.size).toBe(CASCAS.length);
   });
 
   it("tudo o que é só desta página sai marcado, para não seguir para a tela seguinte (R19 da QA)", () => {
-    for (const { caminho, cabeca } of renderizarCascas()) {
+    for (const { caminho, cabeca } of CASCAS) {
       const html = porCabeca(indice, cabeca);
       for (const [marca] of html.matchAll(
         /<(?:title>|meta name="description"|meta property="og:(?:title|description|url)"|link rel="canonical"|script type="application)[^>]*>/g,
@@ -93,7 +96,7 @@ describe("porCabeca (learn-tech#131)", () => {
   });
 
   it("recusa cabeça incompleta e index.html sem a marca esperada", () => {
-    const { cabeca } = renderizarCascas()[0];
+    const { cabeca } = CASCAS[0];
     expect(() => porCabeca(indice, "<title>x</title>")).toThrow(/cabeça/);
     expect(() => porCabeca(indice.replace(/<meta property="og:url"[^>]*>/, ""), cabeca)).toThrow(/og:url/);
   });
@@ -107,7 +110,7 @@ describe("capa do artigo na prévia do link", () => {
 
   it("artigo com capa conferida mostra a dele; os outros e os programas, a geral do site", () => {
     let comCapa = 0;
-    for (const casca of renderizarCascas()) {
+    for (const casca of CASCAS) {
       const { caminho, capa } = casca;
       const html = paginaPronta(indice, casca);
       expect(imagens(html), caminho).toEqual([SITE + (capa ?? "/og-image.png")]);
@@ -124,7 +127,7 @@ describe("capa do artigo na prévia do link", () => {
   it("foto de evento, com pessoas, e imagem de outro site ficam de fora", () => {
     const fora = blogLocal.filter((p) => /\/media\/bootcamps\/|pixabay/.test(p.img)).map((p) => p.blogURL);
     expect(fora.length).toBeGreaterThan(10);
-    for (const { caminho, capa } of renderizarCascas()) if (fora.includes(caminho)) expect(capa, caminho).toBeUndefined();
+    for (const { caminho, capa } of CASCAS) if (fora.includes(caminho)) expect(capa, caminho).toBeUndefined();
   });
 
   it("cada capa da lista tem o arquivo, em JPG de 1200 x 675, e nenhum arquivo sobra", () => {
@@ -139,7 +142,7 @@ describe("capa do artigo na prévia do link", () => {
   });
 
   it("recusa endereço de capa fora do molde", () => {
-    const { cabeca } = renderizarCascas()[0];
+    const { cabeca } = CASCAS[0];
     for (const ruim of ["https://x.y/a.jpg", '/previas/"a.jpg', "/previas/a.webp"])
       expect(() => porCabeca(indice, cabeca, ruim)).toThrow(/capa/);
   });
@@ -159,7 +162,7 @@ describe("arquivoDe e imagensLocais", () => {
 });
 
 describe("renderizarCascas", () => {
-  const cascas = new Map(renderizarCascas().map((c) => [c.caminho, c.html]));
+  const cascas = new Map(CASCAS.map((c) => [c.caminho, c.html]));
 
   it("uma por página: trilhas, cada artigo com lide e cada programa, no endereço que o site usa", () => {
     const artigos = blogLocal.filter((p) => p.lead);
@@ -196,11 +199,13 @@ describe("renderizarCascas", () => {
       ),
     );
 
+  const inteiras = new Map(CASCAS.map(({ caminho }) => [caminho, pagina(caminho)]));
+
   it("é igual, byte a byte, ao começo da tela que o React monta", () => {
     for (const [caminho, html] of cascas) {
       const casca = semCabeca(html).replace(/(<\/\w+>)+$/, "");
       expect(casca.length, caminho).toBeGreaterThan(1000);
-      const inteira = pagina(caminho);
+      const inteira = inteiras.get(caminho);
       const onde = inteira.indexOf(casca);
       expect(onde, `${caminho}: a casca e a página divergiram`).toBeGreaterThanOrEqual(0);
       /* Antes dela, só a caixa da página, sem espaço por dentro: nada pode empurrar o topo. */
