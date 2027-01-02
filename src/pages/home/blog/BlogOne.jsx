@@ -8,45 +8,56 @@ import { Seo } from "../../../components/common/Seo";
 import { tirarCasca } from "../../../components/common/casca";
 import { JsonLd } from "../../../components/common/JsonLd";
 import { artigoJsonLd, dataPorExtenso } from "../../../services/dadosEstruturados";
+import { capaComTitulo } from "../../../components/blog/capaComTitulo";
 import { IlustracaoDoArtigo, ImagemDoArtigo } from "../../../components/blog/ImagemDoArtigo";
 import { GaleriaFotos } from "../../../components/common/GaleriaFotos";
 import { useArtigo } from "../../../services/artigos";
 
 /* O topo do artigo: também vai pronto no HTML (casca), por isso é um componente à parte. */
 /* A proporção é só o mínimo: no celular, o título não cabia nela e saía pelo topo. Sem overflow-hidden, o topo cresce com
-   o texto, e o pt-cabecalho deixa livre o lugar do cabeçalho fixo. */
-export const TopoDoArtigo = ({ post, emPreparacao = false }) => (
-  <div className="relative flex items-end w-full aspect-[16/7]">
-    <ImagemDoArtigo src={post.img} alt={post.title} className="absolute inset-0 w-full h-full object-cover text-transparent" />
-    {/* O fundo é escuro em toda a altura do texto: logo abaixo do cabeçalho em tela estreita, e em 65% da capa na larga. */}
-    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/70 via-[calc(100%-var(--spacing-cabecalho))] to-neutral-950/10 lg:via-65%" />
-    <div className="relative w-full pt-cabecalho md:px-16 sm:px-10 px-4 md:pb-14 pb-8">
-      <div className="max-w-3xl space-y-4">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors w-fit mr-3"
-        >
-          <FaArrowLeft /> Voltar para a Home
-        </Link>
-        <span className="inline-block w-fit text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 rounded-full px-3 py-1">
-          {post.tag}
-        </span>
-        <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight">{post.title}</h1>
-        {!emPreparacao && (
-          <div className="flex max-sm:flex-col flex-wrap sm:items-center gap-x-4 gap-y-1 text-sm text-neutral-300">
-            <span className="flex items-center gap-1.5">
-              <FaUser size={12} /> {post.author}
-            </span>
-            <span>{dataPorExtenso(post.publishedAt)}</span>
-            <span className="flex items-center gap-1.5 whitespace-nowrap">
-              <FaClock size={12} /> {post.readingTime} de leitura
-            </span>
-          </div>
-        )}
+   o texto, e o pt-cabecalho deixa livre o lugar do cabeçalho fixo.
+   A capa que já traz o título não entra: o título aparecia duas vezes. Fica o fundo azul dela, com a altura do texto. */
+export const TopoDoArtigo = ({ post, emPreparacao = false }) => {
+  const soFundo = capaComTitulo(post.img);
+  return (
+    <div className={`relative flex items-end w-full ${soFundo ? "bg-gradient-to-b from-[#0c1e36] to-[#075985]" : "aspect-[16/7]"}`}>
+      {!soFundo && (
+        <>
+          <ImagemDoArtigo src={post.img} alt={post.title} className="absolute inset-0 w-full h-full object-cover text-transparent" />
+          {/* O fundo é escuro em toda a altura do texto: logo abaixo do cabeçalho em tela estreita, e em 65% da capa na larga. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/70 via-[calc(100%-var(--spacing-cabecalho))] to-neutral-950/10 lg:via-65%" />
+        </>
+      )}
+      <div
+        className={`relative w-full md:px-16 sm:px-10 px-4 pb-8 ${soFundo ? "pt-topo md:pt-[calc(var(--spacing-cabecalho)+2.5rem)] md:pb-10" : "pt-cabecalho md:pb-14"}`}
+      >
+        <div className="max-w-3xl space-y-4">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors w-fit mr-3"
+          >
+            <FaArrowLeft /> Voltar para a Home
+          </Link>
+          <span className="inline-block w-fit text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 rounded-full px-3 py-1">
+            {post.tag}
+          </span>
+          <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight">{post.title}</h1>
+          {!emPreparacao && (
+            <div className="flex max-sm:flex-col flex-wrap sm:items-center gap-x-4 gap-y-1 text-sm text-neutral-300">
+              <span className="flex items-center gap-1.5">
+                <FaUser size={12} /> {post.author}
+              </span>
+              <span>{dataPorExtenso(post.publishedAt)}</span>
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
+                <FaClock size={12} /> {post.readingTime} de leitura
+              </span>
+            </div>
+          )}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 /* O lide, no mesmo lugar do <article>. */
 export const LideDoArtigo = ({ lide }) => (

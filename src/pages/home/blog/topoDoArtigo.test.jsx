@@ -3,6 +3,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { expect, it } from "vitest";
+import { capaComTitulo } from "../../../components/blog/capaComTitulo";
+import artigos from "../../../constants/blogData";
 import { TopoDoArtigo } from "./BlogOne";
 
 const post = { img: "/x.webp", title: "Título", tag: "Carreira", author: "Equipe", publishedAt: "2026-10-30", readingTime: "7 min" };
@@ -31,4 +33,22 @@ it("o fundo atrás do texto é escuro em toda a altura, também em tela larga, e
 
 it("no celular, autor, data e tempo de leitura ficam um por linha: assim a troca da fonte não muda o número de linhas", () => {
   expect(html).toMatch(/<div class="flex max-sm:flex-col [^"]*"><span[^>]*><svg/);
+});
+
+it("com a capa que já traz o título, o topo é só o fundo azul, com a altura do texto; com foto, fica como antes", () => {
+  let semArte = 0;
+  for (const artigo of artigos) {
+    const topo = renderToStaticMarkup(
+      <MemoryRouter>
+        <TopoDoArtigo post={artigo} />
+      </MemoryRouter>,
+    );
+    const traz = capaComTitulo(artigo.img);
+    semArte += traz;
+    expect(topo.includes(artigo.img), artigo.id).toBe(!traz);
+    expect(topo.includes("aspect-[16/7]"), artigo.id).toBe(!traz);
+    expect(topo.includes("from-[#0c1e36]"), artigo.id).toBe(traz);
+    expect(topo.includes(traz ? "pt-topo" : "pt-cabecalho"), artigo.id).toBe(true);
+  }
+  expect(semArte).toBeGreaterThan(30);
 });
