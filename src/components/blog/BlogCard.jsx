@@ -7,14 +7,15 @@ import { ImagemDoArtigo } from "./ImagemDoArtigo";
    tem largura para ela: em cartão estreito ou com a letra grande, ela bateria na etiqueta.
    O alt é vazio: o título está no próprio cartão, e o leitor de tela o dizia duas vezes.
    O fundo escuro atrás do título e da etiqueta: as capas têm foto clara ou o próprio título escrito, e os textos se misturavam.
-   O max-h: com o celular deitado, o cartão ficava mais alto que a tela, e quem chega a ele pelo teclado não o via inteiro. */
+   O max-h: com o celular deitado, o cartão ficava mais alto que a tela, e quem chega a ele pelo teclado não o via inteiro.
+   O min-h: cabem a etiqueta e 3 linhas de título, ou a etiqueta em 2 linhas e 2 de título. Com a letra grande, a proporção sozinha deixava o título por cima da etiqueta. */
 export const BlogCard = ({ blogURL, img, title, tag, nivel: Titulo = "h3" }) => {
   const [recusada, setRecusada] = useState(null);
   const soFundo = capaComTitulo(img) || recusada === img;
   return (
     <Link
       to={blogURL}
-      className={`@container w-full aspect-[16/10] max-h-[calc(100svh-var(--spacing-cabecalho)-1rem)] rounded-xl overflow-hidden relative group ease-in-out duration-300 ${soFundo ? "bg-gradient-to-b from-[#0c1e36] to-[#075985]" : ""}`}
+      className={`@container w-full aspect-[16/10] min-h-[9.25rem] max-h-[calc(100svh-var(--spacing-cabecalho)-1rem)] rounded-xl overflow-hidden relative group ease-in-out duration-300 ${soFundo ? "bg-gradient-to-b from-[#0c1e36] to-[#075985]" : ""}`}
     >
       {!soFundo && (
         <ImagemDoArtigo
