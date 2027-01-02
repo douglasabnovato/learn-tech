@@ -46,7 +46,7 @@ export const VideoGrid = ({ eyebrow, pageTitle, subtitle, items, accentGradient 
                 </div>
               </div>
               <div className="p-5 space-y-2">
-                <h3 className="text-white font-bold text-base leading-snug">{video.title}</h3>
+                <h2 className="text-white font-bold text-base leading-snug">{video.title}</h2>
                 <p className="text-neutral-400 text-sm leading-relaxed">{video.description}</p>
               </div>
             </button>
