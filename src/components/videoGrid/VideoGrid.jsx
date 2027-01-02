@@ -9,7 +9,9 @@ export const VideoGrid = ({ eyebrow, pageTitle, subtitle, items, accentGradient 
   return (
     <div className="w-full bg-zinc-950 pb-20">
       {/* Cabeçalho */}
-      <div className={`w-full bg-gradient-to-tr ${accentGradient} md:px-16 sm:px-10 px-4 md:py-20 py-14`}>
+      <div
+        className={`w-full bg-gradient-to-tr ${accentGradient} md:px-16 sm:px-10 px-4 pt-[calc(var(--spacing-cabecalho)+1rem)] md:pb-20 pb-14`}
+      >
         <div className="max-w-3xl space-y-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors">
             <FaArrowLeft /> Voltar para a Home
@@ -31,7 +33,7 @@ export const VideoGrid = ({ eyebrow, pageTitle, subtitle, items, accentGradient 
               onClick={() => setActiveVideo(video)}
               className="group text-left rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden hover:border-neutral-600 transition-all duration-300"
             >
-              <div className="relative w-full aspect-video overflow-hidden bg-neutral-800">
+              <div className="relative w-full aspect-video max-h-[calc(100svh-var(--spacing-cabecalho)-8rem)] overflow-hidden bg-neutral-800">
                 <img
                   loading="lazy"
                   decoding="async"
