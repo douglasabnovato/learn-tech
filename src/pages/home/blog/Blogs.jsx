@@ -32,7 +32,7 @@ export const Blogs = () => {
       </div>
       <div className="w-full grid md:grid-cols-3 grid-cols-1 md:gap-10 gap-6">
         {artigos.map((artigo) => (
-          <BlogCard key={artigo.id} {...artigo} />
+          <BlogCard key={artigo.id} {...artigo} nivel="h2" />
         ))}
       </div>
     </div>
