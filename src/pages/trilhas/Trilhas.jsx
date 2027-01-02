@@ -188,9 +188,10 @@ export const Trilhas = () => {
     tirarCasca();
   }, []);
 
-  /* Link da home leva direto à trilha (/trilhas#id); sem âncora, abre no topo. */
+  /* Link da home leva direto à trilha (/trilhas#id); sem âncora, abre no topo. Os ids só têm letras sem acento, números e
+     hífen, então a âncora não precisa ser decodificada: decodeURIComponent para a página num endereço como #%zz. */
   useEffect(() => {
-    const alvo = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    const alvo = hash ? document.getElementById(hash.slice(1)) : null;
     if (alvo) alvo.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [hash]);
