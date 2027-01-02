@@ -56,7 +56,7 @@ it("os números entram no mesmo lugar", async () => {
 
 it("sem a API, o bloco continua, com um traço em cada número e o aviso", async () => {
   responder({ ok: false, status: 503 });
-  await waitFor(() => expect(screen.getByText("Os números não carregaram agora.")).toBeTruthy());
+  await waitFor(() => expect(screen.getByText("Os números não carregaram agora. Tente recarregar a página.")).toBeTruthy());
   expect(desenho()).toEqual(CHEIO);
   expect(valores()).toEqual(itens.map(() => "–não carregou"));
   expect(screen.queryByText(nota)).toBeNull();
