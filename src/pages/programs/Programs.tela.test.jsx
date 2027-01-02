@@ -35,7 +35,7 @@ afterEach(() => {
 });
 
 describe("Programas na tela", () => {
-  it('abre com 4 cartões, e cada "Ver mais" traz outros 6, sem repetir, até o botão sumir', async () => {
+  it('abre com 4 cartões, e cada "Ver mais" traz outros 6 e diz quantos faltam', async () => {
     abrir();
     const total = CATALOGO_LOCAL.length;
     expect(cartoes()).toHaveLength(4);
@@ -44,10 +44,8 @@ describe("Programas na tela", () => {
     await userEvent.click(verMais());
     expect(cartoes()).toHaveLength(16);
     expect(verMais().textContent).toBe(`Ver mais (${total - 16} restantes)`);
-    for (let n = 16; n < total; n += 6) await userEvent.click(verMais());
-    expect(verMais()).toBeNull();
-    expect(cartoes().toSorted()).toEqual(CATALOGO_LOCAL.map((p) => p.title.trim()).toSorted());
-  });
+    expect(new Set(cartoes()).size).toBe(16);
+  }); // até o fim da lista: Programs.fim.tela.test.jsx
 
   it("a busca sem acento acha o título com acento, vai para o endereço e atualiza a contagem", async () => {
     abrir();
