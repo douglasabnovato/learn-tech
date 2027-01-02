@@ -67,6 +67,45 @@ html {
   scroll-padding-top: var(--spacing-cabecalho);
 }
 
+/* Letra ampliada em tela estreita: a palavra comprida parte, em vez de empurrar a página para o lado (WCAG 1.4.10).
+   O rem da consulta cresce com a letra do navegador: de 320 px para cima, com a letra normal, a regra nunca entra. */
+@media (max-width: 19.9rem) {
+  main {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    hyphenate-limit-chars: 8;
+  }
+
+  /* Hífen que não existe no código ensinaria errado. */
+  main :is(pre, code, kbd, samp) {
+    hyphens: manual;
+  }
+
+  /* Uma coluna só, e a margem interna não dobra junto com a letra: o espaço fica para o texto. */
+  main .grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main .p-6 {
+    padding: 1rem 0.75rem;
+  }
+
+  main :is(.px-4, .px-6, .px-8):not(#navbar) {
+    padding-inline: 0.5rem;
+  }
+
+  /* Lado a lado só enquanto cabe: o segundo desce de linha. */
+  main .justify-between:not(#navbar, #navbar *) {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Aberto, o menu rola se não couber na altura. */
+  #menu-principal {
+    overflow-y: auto;
+  }
+}
+
 * {
   box-sizing: border-box;
   font-family: "Inter Variable", "Inter", "Inter reserva", system-ui, sans-serif;
