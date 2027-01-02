@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ImagemDoArtigo } from "./ImagemDoArtigo";
 
 /* O max-h: com o celular deitado, o cartão ficava mais alto que a tela, e quem chega a ele pelo teclado não o via inteiro. */
 export const BlogCard = ({ blogURL, img, title, tag, nivel: Titulo = "h3" }) => {
@@ -7,7 +8,7 @@ export const BlogCard = ({ blogURL, img, title, tag, nivel: Titulo = "h3" }) => 
       to={blogURL}
       className="w-full aspect-[16/10] max-h-[calc(100svh-var(--spacing-cabecalho)-1rem)] rounded-xl overflow-hidden relative group ease-in-out duration-300"
     >
-      <img
+      <ImagemDoArtigo
         loading="lazy"
         decoding="async"
         src={img}
