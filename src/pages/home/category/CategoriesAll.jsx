@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
 import areasLocal from "../../../constants/areasData";
@@ -120,15 +120,40 @@ ProgramasDaArea.propTypes = {
   programas: PropTypes.array.isRequired,
 };
 
+/* O índice da página (35 telas no celular): um link por área, para o id da seção dela. */
+export const IndiceDasAreas = ({ areas }) => (
+  <nav aria-label="Áreas desta página" className="pt-2">
+    <ul className="flex flex-wrap gap-3">
+      {areas.map(({ id, title }) => (
+        <li key={id} className="min-w-0 max-w-full">
+          <a
+            href={`#${id}`}
+            className="inline-flex items-center min-h-11 max-w-full px-4 max-[16em]:px-2 py-2 rounded-full break-words border border-neutral-300 bg-white/80 text-sm font-semibold text-neutral-800 hover:border-sky-700 hover:text-sky-800 ease-in-out duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
+          >
+            {title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+);
+IndiceDasAreas.propTypes = {
+  areas: PropTypes.arrayOf(PropTypes.shape({ id: PropTypes.string.isRequired, title: PropTypes.string })).isRequired,
+};
+
 /* A faixa max-[16em] só existe com a letra do navegador aumentada (com a letra normal, seriam 256 px): nela, as palavras
    longas quebram com hífen, em vez de sair da tela. */
 export const CategoriesAll = () => {
   const { dados: sections } = useApi("learn-tech/areas.json", AREAS_LOCAIS, hidratar);
   const programas = useProgramas();
+  const { hash } = useLocation();
 
+  /* Um endereço com âncora (/category#back) abre na área dela; sem âncora, no topo. */
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    const alvo = hash ? document.getElementById(hash.slice(1)) : null;
+    if (alvo) alvo.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [hash]);
 
   return (
     <div className="w-full min-h-screen flex flex-col max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
@@ -159,6 +184,7 @@ export const CategoriesAll = () => {
             Este é o mapa do território. Cada área abaixo reúne as categorias que compõem o profissional de tecnologia completo — do que o
             usuário vê ao que sustenta tudo por trás.
           </p>
+          <IndiceDasAreas areas={sections} />
         </div>
       </div>
 
@@ -166,7 +192,11 @@ export const CategoriesAll = () => {
       <div className="w-full md:px-16 sm:px-10 px-4 md:py-20 py-12 space-y-16">
         {sections.map((section, index) => {
           return (
-            <div key={section.id} className="w-full flex md:flex-row flex-col md:gap-12 gap-6 md:items-start items-center">
+            <div
+              key={section.id}
+              id={section.id}
+              className="scroll-mt-4 w-full flex md:flex-row flex-col md:gap-12 gap-6 md:items-start items-center"
+            >
               {/* Coluna do ícone + número */}
               <div className="md:w-1/4 w-full flex md:flex-col flex-row md:items-start items-center gap-4">
                 <div
