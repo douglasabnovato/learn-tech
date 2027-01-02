@@ -30,7 +30,7 @@ export const Blogs = () => {
         <h1 className="text-3xl md:text-4xl font-bold text-neutral-800">Artigos</h1>
         <p className="text-neutral-600">{artigos.length} artigos sobre tecnologia, carreira e comunidade, com fontes citadas.</p>
       </div>
-      <div className="w-full grid md:grid-cols-3 grid-cols-1 md:gap-10 gap-6">
+      <div className="w-full grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-10 gap-6">
         {artigos.map((artigo) => (
           <BlogCard key={artigo.id} {...artigo} nivel="h2" />
         ))}
