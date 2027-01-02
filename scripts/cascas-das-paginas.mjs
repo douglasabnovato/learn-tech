@@ -15,7 +15,7 @@ import { pathToFileURL } from "node:url";
 /* Funções puras, testadas em scripts/cascas-das-paginas.test.mjs. */
 /* Troca o título geral do index.html pela cabeça da página e acerta a prévia de link (og:title, og:description e og:url).
    O data-casca marca o que o Seo.jsx remove quando a página monta: sem isso, o canonical ficaria na tela seguinte. */
-export function porCabeca(indexHtml, cabeca) {
+export function porCabeca(indexHtml, cabeca, capa) {
   const titulo = cabeca.match(/<title>([^<]+)<\/title>/)?.[1];
   const descricao = cabeca.match(/<meta name="description" content="([^"]+)"/)?.[1];
   const endereco = cabeca.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -32,6 +32,14 @@ export function porCabeca(indexHtml, cabeca) {
     ["url", endereco],
   ])
     html = trocar(html, `<meta property="og:${nome}" content="[^"]*" />`, `<meta data-casca property="og:${nome}" content="${valor}" />`);
+  /* A capa do artigo, em JPG, entra no lugar da imagem geral do site. */
+  if (capa) {
+    if (!/^\/previas\/[\w-]+\.jpg$/.test(capa)) throw new Error(`cascas-das-paginas: capa inesperada: ${capa}`);
+    const alt = `Capa do artigo: ${titulo.replace(/ \| learnTECH$/, "")}`;
+    const marcas = { "": new URL(capa, endereco).href, ":type": "image/jpeg", ":width": "1200", ":height": "675", ":alt": alt };
+    const daCapa = Object.entries(marcas).map(([p, v]) => `<meta data-casca property="og:image${p}" content="${v}" />`);
+    html = trocar(html, '<meta property="og:image" content="[^"]*" />', daCapa.join("\n    "));
+  }
   return html;
 }
 
@@ -46,6 +54,9 @@ export function montarPagina(indexHtml, conteudo) {
     .replace('<html lang="pt-BR">', () => '<html lang="pt-BR" class="rota-home">')
     .replace('<div id="root"></div>', () => `${casca}\n    <div id="root"></div>`);
 }
+
+/* O arquivo inteiro de uma página, do jeito que vai para o dist/. */
+export const paginaPronta = (indexHtml, { html, cabeca, capa }) => porCabeca(montarPagina(indexHtml, html), cabeca, capa);
 
 /* As imagens do próprio site citadas na casca, para conferir que existem no dist/. */
 export function imagensLocais(html) {
@@ -78,12 +89,13 @@ export async function gravarCascas({ raiz, build }) {
   const indice = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
   const cascas = renderizarCascas();
   let bytes = 0;
-  for (const { caminho, html, cabeca } of cascas) {
-    for (const url of imagensLocais(html))
+  for (const casca of cascas) {
+    const { caminho, html } = casca;
+    for (const url of [...imagensLocais(html), casca.capa].filter(Boolean))
       if (!fs.existsSync(path.join(DIST, url))) throw new Error(`cascas-das-paginas: ${url} não está no dist/ (${caminho})`);
     const destino = path.join(DIST, arquivoDe(caminho));
     if (fs.existsSync(destino)) throw new Error(`cascas-das-paginas: ${caminho} já tem arquivo no dist/`);
-    const pagina = porCabeca(montarPagina(indice, html), cabeca);
+    const pagina = paginaPronta(indice, casca);
     fs.mkdirSync(path.dirname(destino), { recursive: true });
     fs.writeFileSync(destino, pagina);
     bytes += pagina.length;

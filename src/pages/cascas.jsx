@@ -5,6 +5,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import blogLocal from "../constants/blogData";
+import { capaNaPrevia } from "../constants/capasNaPrevia";
 import trilhasLocal from "../constants/trilhasData";
 import { JsonLd } from "../components/common/JsonLd";
 import { Seo } from "../components/common/Seo";
@@ -17,10 +18,11 @@ import { TopoDasTrilhas } from "./trilhas/Trilhas";
 
 /* `cabeca`: o título, a descrição, o canonical e o JSON-LD da página, feitos pelos mesmos componentes que ela usa. Quem
    lê o endereço sem rodar o JavaScript, como a prévia de um link, recebe os dados da página, e não os gerais (#131). */
-const desenhar = (caminho, conteudo, { dados, ...seo }) => {
+const desenhar = (caminho, conteudo, { dados, capa, ...seo }) => {
   const html = (filhos) => renderToStaticMarkup(<StaticRouter location={caminho}>{filhos}</StaticRouter>);
   return {
     caminho,
+    capa,
     html: html(conteudo),
     cabeca: html(
       <>
@@ -43,7 +45,7 @@ const artigo = (post) =>
         <LideDoArtigo lide={post.lead} />
       </article>
     </>,
-    { titulo: post.title, descricao: post.lead || post.excerpt, dados: artigoJsonLd(post) },
+    { titulo: post.title, descricao: post.lead || post.excerpt, dados: artigoJsonLd(post), capa: capaNaPrevia(post.img) },
   );
 
 const programa = (program) =>
