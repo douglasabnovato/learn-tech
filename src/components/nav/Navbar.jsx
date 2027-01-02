@@ -90,10 +90,11 @@ const Navbar = () => {
     <div
       id="navbar"
       ref={cabecalho}
+      // O fundo claro vale desde o topo da página: sobre uma capa escura, o menu não se lia.
       // O foco pelo teclado no menu traz o cabeçalho de volta.
       onFocus={() => setRecolhido(false)}
-      className={`w-full h-cabecalho backdrop-blur-sm flex items-center justify-between md:px-16 sm:px-10 px-4 fixed top-0 transition-all ease-in-out duration-300 motion-reduce:transition-none z-50 ${
-        isScrolled ? "bg-sky-50/30 border-b border-neutral-200" : "bg-transparent"
+      className={`w-full h-cabecalho bg-sky-50/85 backdrop-blur-sm flex items-center justify-between md:px-16 sm:px-10 px-4 fixed top-0 transition-all ease-in-out duration-300 motion-reduce:transition-none z-50 ${
+        isScrolled ? "border-b border-neutral-200" : ""
       } ${recolhido ? "-translate-y-full" : ""}`}
     >
       {/* Logo */}
@@ -157,7 +158,7 @@ const Navbar = () => {
                   onClick={closeNavbar}
                   className={`hover:text-sky-700 ease-in-out duration-300 ${
                     location.pathname === item.path
-                      ? "text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 font-semibold"
+                      ? "text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 via-sky-800 to-purple-700 font-semibold"
                       : ""
                   }`}
                 >

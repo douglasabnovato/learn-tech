@@ -24,8 +24,8 @@ it("o texto conta na altura do topo e começa abaixo do cabeçalho fixo", () => 
   expect(texto).not.toContain("absolute");
 });
 
-it("em tela estreita, o fundo atrás do texto é escuro em toda a altura, e o texto alternativo não aparece por baixo", () => {
-  expect(html).toContain("via-neutral-950/70 via-[calc(100%-var(--spacing-cabecalho))]");
+it("o fundo atrás do texto é escuro em toda a altura, também em tela larga, e o texto alternativo não aparece por baixo", () => {
+  expect(html).toContain("via-neutral-950/70 via-[calc(100%-var(--spacing-cabecalho))] to-neutral-950/10 lg:via-65%");
   expect(html).toMatch(/<img[^>]*class="[^"]*text-transparent/);
 });
 
