@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 // Endereço público do site (o mesmo de public/sitemap.xml, robots.txt e das tags Open Graph do index.html).
@@ -25,6 +26,12 @@ export const Seo = ({ titulo, descricao, caminho, noindex = false }) => {
   const { pathname } = useLocation();
   const tituloCompleto = titulo ? `${titulo} | learnTECH` : TITULO_PADRAO;
   const canonical = `${SITE_URL}${caminho ?? pathname}`;
+
+  // A descrição, o canonical e o JSON-LD que vieram prontos no HTML (scripts/cascas-das-paginas.mjs, #131) saem assim que a
+  // página põe os dela: sem isso, ficariam em dobro e seguiriam para a tela seguinte.
+  useLayoutEffect(() => {
+    document.querySelectorAll("head [data-casca]").forEach((e) => e.remove());
+  }, []);
 
   return (
     <>
