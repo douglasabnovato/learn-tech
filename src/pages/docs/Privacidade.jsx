@@ -17,7 +17,7 @@ export const Privacy = () => {
         descricao="Política de privacidade da learnTECH: quais dados coletamos, para quê e como pedir a exclusão."
       />
       {/* CABEÇALHO DE DOCUMENTO */}
-      <div className="w-full border-b border-neutral-200 md:px-16 sm:px-10 px-4 md:py-16 py-10">
+      <div className="w-full border-b border-neutral-200 md:px-16 sm:px-10 px-4 pt-topo md:pb-16 pb-10">
         <div className="max-w-3xl space-y-3">
           <p className="text-sm font-semibold text-neutral-500 uppercase tracking-wide">Documento legal</p>
           <h1 className="text-3xl md:text-4xl font-bold text-neutral-800">Política de Privacidade</h1>

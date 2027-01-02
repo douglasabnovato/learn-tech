@@ -5,7 +5,10 @@ import fundoP from "./../../assets/page-top-bg-800.webp";
 import fundoM from "./../../assets/page-top-bg-1600.webp";
 import fundoG from "./../../assets/page-top-bg-2560.webp";
 
-/* O fundo é o LCP do programa e das listas (D19, 20/11/2026). Antes era um background-image de 11520 px (140 KB);
+/* A altura é de um quarto da largura, e cresce se o título não couber: com aspect-ratio, no tablet em pé, o começo dele ficava
+   atrás do cabeçalho fixo.
+
+   O fundo é o LCP do programa e das listas (D19, 20/11/2026). Antes era um background-image de 11520 px (140 KB);
    agora é uma <img> com srcset de 800 a 2560 px (de 1 a 7 KB), que o navegador prioriza. O original fica em
    assets/originals/page-top-bg.webp. */
 export const PageTopBanner = ({ pageTitle, program }) => {
@@ -14,7 +17,7 @@ export const PageTopBanner = ({ pageTitle, program }) => {
   }, []);
 
   return (
-    <div className="w-full md:aspect-[16/4] aspect-auto flex justify-center flex-col md:pt-16 pt-28 md:pb-0 md:px-16 sm:px-10 px-4 relative overflow-hidden max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
+    <div className="w-full md:min-h-[25vw] flex justify-center flex-col md:pt-cabecalho pt-28 md:pb-0 md:px-16 sm:px-10 px-4 relative overflow-hidden max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
       <img
         src={fundoM}
         srcSet={`${fundoP} 800w, ${fundoM} 1600w, ${fundoG} 2560w`}

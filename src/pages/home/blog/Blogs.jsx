@@ -15,7 +15,7 @@ export const Blogs = () => {
   }, []);
 
   return (
-    <div className="w-full min-h-screen md:px-16 sm:px-10 px-4 pt-[calc(var(--spacing-cabecalho)+1rem)] md:pb-20 pb-12 space-y-8">
+    <div className="w-full min-h-screen md:px-16 sm:px-10 px-4 pt-topo md:pb-20 pb-12 space-y-8">
       <Seo
         titulo="Artigos"
         descricao="Artigos da learnTECH sobre programação, carreira, produto, CRM e marketing de tecnologia, com leitura em ordem e fontes."

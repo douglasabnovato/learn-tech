@@ -17,7 +17,7 @@ export const Aprender = () => {
     <div className="w-full min-h-screen">
       <Seo titulo="Como aprender" descricao="Técnicas de estudo para aprender tecnologia com método e as fontes que sustentam cada uma." />
       {/* HERO */}
-      <div className="w-full bg-gradient-to-tr from-indigo-500/20 via-sky-700/20 via-20% to-purple-700/30 md:px-16 sm:px-10 px-4 md:py-24 py-16">
+      <div className="w-full bg-gradient-to-tr from-indigo-500/20 via-sky-700/20 via-20% to-purple-700/30 md:px-16 sm:px-10 px-4 pt-topo md:pb-24 pb-16">
         <div className="max-w-3xl space-y-6">
           <p className="text-lg md:text-xl font-medium text-neutral-600">{heroContent.eyebrow}</p>
           <h1 className="md:text-5xl text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 leading-[1.15]">
