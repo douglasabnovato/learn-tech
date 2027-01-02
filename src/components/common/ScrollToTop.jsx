@@ -31,7 +31,7 @@ export const ScrollToTop = () => {
     <button
       onClick={scrollToTop}
       aria-label="Voltar ao topo"
-      className="fixed z-[99] 
+      className="toque fixed z-[99] 
                  /* Mobile: menor e mais no canto */
                  bottom-4 right-4 p-2 
                  /* Desktop: maior, e dentro da margem da página (md:px-16), sem cobrir o conteúdo (learn-tech#233) */

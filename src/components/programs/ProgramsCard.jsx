@@ -99,7 +99,7 @@ export const ProgramsCard = ({
             <Link
               to={`/program/${categoryFilter}/${id}`}
               state={voltarPara ? { voltarPara } : undefined}
-              className="w-fit bg-sky-800 text-white px-4 py-2 rounded-lg text-sm font-medium
+              className="toque w-fit bg-sky-800 text-white px-4 py-2 rounded-lg text-sm font-medium
                flex items-center justify-center gap-2
                group-hover:bg-sky-700 transition-all ease-in-out duration-300"
             >

@@ -115,6 +115,28 @@ html {
   visibility: hidden;
 }
 
+/* Área de toque maior que o desenho: o clique vale em 44 × 44 px em volta do centro, e nada muda de lugar. Numa lista de
+   links um embaixo do outro, toque-lista usa 2rem, a distância entre eles, para uma área não cobrir a vizinha. Fica no
+   @layer components: num botão fixed ou absolute, vale a posição do utilitário. Não serve a um link com bg-clip-text e um
+   sr-only dentro: o texto escondido apareceria (o toque.test.jsx confere). */
+@layer components {
+  .toque {
+    position: relative;
+  }
+  .toque::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--toque, 44px));
+    height: max(100%, var(--toque, 44px));
+    transform: translate(-50%, -50%);
+  }
+  .toque-lista {
+    --toque: 2rem;
+  }
+}
+
 /* Link que abre em nova aba: um ↗ visível depois do texto, para quem enxerga (learntech-content#70, como no tools#73,
    no bootcamps#89 e no career#50). O leitor de tela ouve o "(abre em nova aba)" do sr-only, e o ícone não tem texto
    (o content é só um U+2060, sem texto). A cor é a do texto do link (currentColor), então o contraste e o hover são os
