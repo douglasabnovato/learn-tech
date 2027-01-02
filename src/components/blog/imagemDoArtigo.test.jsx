@@ -1,9 +1,13 @@
-/* imagemDoArtigo.test.jsx: a imagem recusada pelo site de origem vira o fundo azul, no cartão e em toda a página do artigo. */
+// @vitest-environment jsdom
+/* imagemDoArtigo.test.jsx: a capa recusada pelo site de origem vira o fundo azul, e a ilustração recusada some. */
 import { readFileSync } from "node:fs";
-import { expect, it } from "vitest";
-import { ImagemDoArtigo } from "./ImagemDoArtigo";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+import { IlustracaoDoArtigo, ImagemDoArtigo } from "./ImagemDoArtigo";
 
 const recusada = "https://exemplo.test/recusada.jpg";
+
+afterEach(cleanup);
 
 it("a imagem recusada vira o fundo azul, sem ícone quebrado, e mantém o texto alternativo e as classes", () => {
   const { type, props } = ImagemDoArtigo({ src: recusada, alt: "Título", className: "w-full" });
@@ -15,11 +19,12 @@ it("a imagem recusada vira o fundo azul, sem ícone quebrado, e mantém o texto 
   expect(img).toMatchObject({ alt: "Título", className: "w-full" });
 });
 
-it("a ilustração recusada fica com a proporção reservada para ela, e não quadrada como o pixel", () => {
-  const img = { src: recusada, style: {} };
-  ImagemDoArtigo({ src: recusada, alt: "" }).props.onError({ currentTarget: img });
-  expect(img.style.aspectRatio).toBe("3 / 2");
-  expect(readFileSync("src/pages/home/blog/BlogOne.jsx", "utf8")).toContain("aspect-[auto_3/2]");
+it("a ilustração recusada some com o espaço dela, e a do artigo seguinte aparece", () => {
+  const { container, rerender } = render(<IlustracaoDoArtigo src={recusada} titulo="A" />);
+  fireEvent.error(screen.getByRole("img", { name: "Ilustração — A" }));
+  expect(container.innerHTML).toBe("");
+  rerender(<IlustracaoDoArtigo src="/boa.webp" titulo="B" />);
+  expect(screen.getByRole("img", { name: "Ilustração — B" }).getAttribute("src")).toBe("/boa.webp");
 });
 
 it("no artigo seguinte, a imagem é outra: não herda o estilo da que falhou", () => {
