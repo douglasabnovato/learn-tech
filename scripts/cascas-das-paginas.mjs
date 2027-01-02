@@ -25,13 +25,13 @@ export function porCabeca(indexHtml, cabeca) {
       throw new Error(`cascas-das-paginas: o index.html não tem exatamente 1 ${padrao}`);
     return html.replace(new RegExp(padrao), () => novo);
   };
-  let html = trocar(indexHtml, "<title>[^<]*</title>", cabeca.replace(/<(meta|link|script)\b/g, "<$1 data-casca"));
+  let html = trocar(indexHtml, "<title>[^<]*</title>", cabeca.replace(/<(title|meta|link|script)\b/g, "<$1 data-casca"));
   for (const [nome, valor] of [
     ["title", titulo.replace(/ \| learnTECH$/, "")],
     ["description", descricao],
     ["url", endereco],
   ])
-    html = trocar(html, `<meta property="og:${nome}" content="[^"]*" />`, `<meta property="og:${nome}" content="${valor}" />`);
+    html = trocar(html, `<meta property="og:${nome}" content="[^"]*" />`, `<meta data-casca property="og:${nome}" content="${valor}" />`);
   return html;
 }
 

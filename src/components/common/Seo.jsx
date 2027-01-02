@@ -27,8 +27,9 @@ export const Seo = ({ titulo, descricao, caminho, noindex = false }) => {
   const tituloCompleto = titulo ? `${titulo} | learnTECH` : TITULO_PADRAO;
   const canonical = `${SITE_URL}${caminho ?? pathname}`;
 
-  // A descrição, o canonical e o JSON-LD que vieram prontos no HTML (scripts/cascas-das-paginas.mjs, #131) saem assim que a
-  // página põe os dela: sem isso, ficariam em dobro e seguiriam para a tela seguinte.
+  // O título, a descrição, o canonical, a prévia de link e o JSON-LD que vieram prontos no HTML
+  // (scripts/cascas-das-paginas.mjs, #131) saem assim que a página põe os dela: sem isso, ficariam em dobro e seguiriam
+  // para a tela seguinte.
   useLayoutEffect(() => {
     document.querySelectorAll("head [data-casca]").forEach((e) => e.remove());
   }, []);

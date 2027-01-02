@@ -56,7 +56,7 @@ describe("porCabeca (learn-tech#131)", () => {
     const titulos = new Set();
     for (const { caminho, cabeca } of renderizarCascas()) {
       const html = porCabeca(indice, cabeca);
-      const titulo = um(html, /<title>([^<]*)<\/title>/g);
+      const titulo = um(html, /<title data-casca[^>]*>([^<]*)<\/title>/g);
       titulos.add(titulo);
       expect(titulo, caminho).toMatch(/. \| learnTECH$/);
       expect(`${um(html, /property="og:title" content="([^"]*)"/g)} | learnTECH`, caminho).toBe(titulo);
@@ -73,12 +73,14 @@ describe("porCabeca (learn-tech#131)", () => {
     expect(titulos.size).toBe(renderizarCascas().length);
   });
 
-  it("tudo o que a página repõe ao montar sai marcado, menos o título, que o React põe antes", () => {
+  it("tudo o que é só desta página sai marcado, para não seguir para a tela seguinte (R19 da QA)", () => {
     for (const { caminho, cabeca } of renderizarCascas()) {
       const html = porCabeca(indice, cabeca);
-      for (const [marca] of html.matchAll(/<(?:meta name="description"|link rel="canonical"|script type="application)[^>]*>/g))
+      for (const [marca] of html.matchAll(
+        /<(?:title>|meta name="description"|meta property="og:(?:title|description|url)"|link rel="canonical"|script type="application)[^>]*>/g,
+      ))
         expect.fail(`${caminho}: ${marca} sem data-casca`);
-      expect(html.match(/ data-casca/g), caminho).toHaveLength(caminho === "/trilhas" ? 2 : 3);
+      expect(html.match(/ data-casca/g), caminho).toHaveLength(caminho === "/trilhas" ? 6 : 7);
     }
   });
 
