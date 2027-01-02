@@ -41,6 +41,10 @@ const colorMap = {
   teal: "from-teal-500 to-teal-600",
 };
 
+/* Só para o leitor de tela: os mesmos títulos se repetem em cada área, e este complemento diz de qual ela é. */
+const NomeDaArea = ({ area }) => (area.title ? <span className="sr-only">: {area.title}</span> : null);
+NomeDaArea.propTypes = { area: PropTypes.shape({ title: PropTypes.string }).isRequired };
+
 /* "No dia a dia" e "Competências" de uma área, lado a lado no desktop. Cada lista tem o título
    como rótulo (aria-labelledby). Lista vazia ou ausente não desenha o bloco. */
 const LISTAS = [
@@ -59,6 +63,7 @@ export const ListasDaArea = ({ area }) => {
           <section key={campo} aria-labelledby={idTitulo} className="rounded-2xl border border-neutral-200 bg-white p-5 space-y-3">
             <h3 id={idTitulo} className="text-base font-bold text-neutral-800">
               {titulo}
+              <NomeDaArea area={area} />
             </h3>
             <ul aria-labelledby={idTitulo} className="space-y-2">
               {area[campo].map((item) => (
@@ -77,6 +82,7 @@ export const ListasDaArea = ({ area }) => {
 ListasDaArea.propTypes = {
   area: PropTypes.shape({
     id: PropTypes.string.isRequired,
+    title: PropTypes.string,
     diaADia: PropTypes.arrayOf(PropTypes.string),
     competencias: PropTypes.arrayOf(PropTypes.string),
   }).isRequired,
@@ -91,6 +97,7 @@ export const ProgramasDaArea = ({ area, programas }) => {
     <section aria-labelledby={idTitulo} className="pt-2 space-y-3">
       <h3 id={idTitulo} className="text-base font-bold text-neutral-800">
         Programas desta área
+        <NomeDaArea area={area} />
       </h3>
       <ul aria-labelledby={idTitulo} className="flex flex-wrap gap-3">
         {links.map(({ categoria, para, texto }) => (
@@ -108,7 +115,8 @@ export const ProgramasDaArea = ({ area, programas }) => {
   );
 };
 ProgramasDaArea.propTypes = {
-  area: PropTypes.shape({ id: PropTypes.string.isRequired, categorias: PropTypes.arrayOf(PropTypes.string) }).isRequired,
+  area: PropTypes.shape({ id: PropTypes.string.isRequired, title: PropTypes.string, categorias: PropTypes.arrayOf(PropTypes.string) })
+    .isRequired,
   programas: PropTypes.array.isRequired,
 };
 
@@ -169,7 +177,7 @@ export const CategoriesAll = () => {
                   </span>
                 </div>
                 <div className="min-w-0 break-words md:space-y-1">
-                  <span className="text-sm font-semibold text-neutral-400">0{index + 1}</span>
+                  <span className="text-sm font-semibold text-neutral-600">0{index + 1}</span>
                   <h2 className="text-3xl font-bold text-neutral-800 hyphens-auto">{section.title}</h2>
                   <p className="text-base font-medium text-neutral-500">{section.subtitle}</p>
                 </div>
