@@ -6,13 +6,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Route, Routes, StaticRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import blogLocal from "../src/constants/blogData";
+import { CAPAS_NA_PREVIA } from "../src/constants/capasNaPrevia";
 import trilhasLocal from "../src/constants/trilhasData";
 import { renderizarCascas } from "../src/pages/cascas";
 import { Detail } from "../src/pages/detail/Detail";
 import { BlogOne } from "../src/pages/home/blog/BlogOne";
 import { Trilhas } from "../src/pages/trilhas/Trilhas";
 import { CATALOGO_LOCAL } from "../src/services/conteudo";
-import { arquivoDe, imagensLocais, montarPagina, porCabeca } from "./cascas-das-paginas.mjs";
+import { arquivoDe, imagensLocais, montarPagina, paginaPronta, porCabeca } from "./cascas-das-paginas.mjs";
 import { inserirCasca, prepararCasca } from "./casca-home.mjs";
 
 const INDEX = '<!DOCTYPE html>\n<html lang="pt-BR">\n  <head></head>\n  <body>\n    <div id="root"></div>\n  </body>\n</html>\n';
@@ -95,6 +96,52 @@ describe("porCabeca (learn-tech#131)", () => {
     const { cabeca } = renderizarCascas()[0];
     expect(() => porCabeca(indice, "<title>x</title>")).toThrow(/cabeça/);
     expect(() => porCabeca(indice.replace(/<meta property="og:url"[^>]*>/, ""), cabeca)).toThrow(/og:url/);
+  });
+});
+
+describe("capa do artigo na prévia do link", () => {
+  const indice = fs.readFileSync(path.join(import.meta.dirname, "../index.html"), "utf8");
+  const PREVIAS = path.join(import.meta.dirname, "../public/previas");
+  const SITE = "https://learn-tech-pied.vercel.app";
+  const imagens = (html) => [...html.matchAll(/property="og:image" content="([^"]*)"/g)].map(([, u]) => u);
+
+  it("artigo com capa conferida mostra a dele; os outros e os programas, a geral do site", () => {
+    let comCapa = 0;
+    for (const casca of renderizarCascas()) {
+      const { caminho, capa } = casca;
+      const html = paginaPronta(indice, casca);
+      expect(imagens(html), caminho).toEqual([SITE + (capa ?? "/og-image.png")]);
+      if (!capa) continue;
+      comCapa++;
+      const artigo = blogLocal.find((p) => p.blogURL === caminho);
+      expect(path.parse(capa).name, caminho).toBe(path.parse(artigo.img).name);
+      const titulo = html.match(/property="og:title" content="([^"]*)"/)[1];
+      expect(html, caminho).toContain(`<meta data-casca property="og:image:alt" content="Capa do artigo: ${titulo}" />`);
+    }
+    expect(comCapa).toBeGreaterThan(20);
+  });
+
+  it("foto de evento, com pessoas, e imagem de outro site ficam de fora", () => {
+    const fora = blogLocal.filter((p) => /\/media\/bootcamps\/|pixabay/.test(p.img)).map((p) => p.blogURL);
+    expect(fora.length).toBeGreaterThan(10);
+    for (const { caminho, capa } of renderizarCascas()) if (fora.includes(caminho)) expect(capa, caminho).toBeUndefined();
+  });
+
+  it("cada capa da lista tem o arquivo, em JPG de 1200 x 675, e nenhum arquivo sobra", () => {
+    expect(fs.readdirSync(PREVIAS).toSorted()).toEqual(CAPAS_NA_PREVIA.map((n) => `${n}.jpg`).toSorted());
+    for (const nome of CAPAS_NA_PREVIA) {
+      const b = fs.readFileSync(path.join(PREVIAS, `${nome}.jpg`));
+      expect(b.readUInt16BE(0), nome).toBe(0xffd8);
+      let i = 2; // pula os blocos até o que guarda a altura e a largura (SOF0 a SOF2)
+      while (b[i + 1] < 0xc0 || b[i + 1] > 0xc2) i += 2 + b.readUInt16BE(i + 2);
+      expect([b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)], nome).toEqual([1200, 675]);
+    }
+  });
+
+  it("recusa endereço de capa fora do molde", () => {
+    const { cabeca } = renderizarCascas()[0];
+    for (const ruim of ["https://x.y/a.jpg", '/previas/"a.jpg', "/previas/a.webp"])
+      expect(() => porCabeca(indice, cabeca, ruim)).toThrow(/capa/);
   });
 });
 
