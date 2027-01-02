@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ImagemDoArtigo } from "./ImagemDoArtigo";
 
-/* O max-h: com o celular deitado, o cartão ficava mais alto que a tela, e quem chega a ele pelo teclado não o via inteiro. */
+/* O fundo escuro atrás do título e da etiqueta: as capas têm foto clara ou o próprio título escrito, e os textos se misturavam.
+   O max-h: com o celular deitado, o cartão ficava mais alto que a tela, e quem chega a ele pelo teclado não o via inteiro. */
 export const BlogCard = ({ blogURL, img, title, tag, nivel: Titulo = "h3" }) => {
   return (
     <Link
@@ -15,15 +16,13 @@ export const BlogCard = ({ blogURL, img, title, tag, nivel: Titulo = "h3" }) => 
         alt={title}
         className="w-full h-full object-cover object-center group-hover:scale-110 group-hover:rotate-4 ease-in-out duration-300"
       />
-      <div className="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-neutral-900/40 to-transparent flex items-end justify-start p-4">
+      <div className="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-neutral-950 via-neutral-950/85 via-45% to-transparent to-70% flex items-end justify-start p-4">
         <div className="space-y-2">
           <Titulo className="text-lg text-neutral-50 font-semibold line-clamp-2">{title}</Titulo>
         </div>
       </div>
       <div className="absolute top-0 left-0 w-full p-4">
-        <p className="w-fit text-sm font-normal text-sky-500 bg-sky-500/10 border border-sly-400/40 background-blur-md round-full px-3 py-1 inline-block">
-          {tag}
-        </p>
+        <p className="w-fit text-sm font-normal text-sky-300 bg-neutral-950 border border-sky-300/40 px-3 py-1 inline-block">{tag}</p>
       </div>
     </Link>
   );
