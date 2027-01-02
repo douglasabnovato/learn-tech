@@ -24,6 +24,17 @@ Guia curto para mudar o site com segurança. O conteúdo novo (programas, artigo
 2. Lá, `npm run copias` atualiza os arquivos gerados deste repositório, e `npm run sitemaps` atualiza `public/sitemap.xml`.
 3. Aqui: `npm run lint && npm test && npm run build`, depois commit só das cópias ("conteudo: cópia ...").
 
+### Quando a arte da capa de um artigo mudar
+A prévia de um link compartilhado usa uma cópia em JPG da capa, em `public/previas`. Ela não muda sozinha quando a arte muda.
+1. Troque a arte no `learntech-content` e espere o deploy da API.
+2. Aqui, rode `npm run conferir-capas`. Ele compara a lista com as capas no ar e mostra as cópias velhas.
+3. Para cada uma, olhe a arte nova: sem pessoas e com o título inteiro. Salve em JPG de 1200 x 675, com o mesmo nome, em `public/previas`, e troque o sha256 em `scripts/capas-da-previa.json` pelo que o comando mostrou.
+4. Rode de novo: tem que dizer "nenhuma cópia velha". Depois, `npm test`.
+
+**Capa que ainda não está na prévia:** além do JPG, inclua o nome em `src/constants/capasNaPrevia.js` e em `scripts/capas-da-previa.json`, com um sha256 qualquer. O comando mostra o certo.
+
+Ele não roda na CI, para uma arte trocada não reprovar o PR de outra pessoa.
+
 ## 4. Quando mudar o site
 - **Página nova:** pasta em `src/pages/`, rota `lazy()` em `App.jsx`, `<Seo>` com título e descrição, um único `<h1>`.
 - **Campo novo da API:** primeiro no schema da API (`learntech-content/src/schemas/learn-tech.ts`), depois a leitura aqui. Exemplo: o `status` do card, lido em `statusDoPrograma`.
@@ -39,6 +50,7 @@ Guia curto para mudar o site com segurança. O conteúdo novo (programas, artigo
 | `npm test` | Vitest (41 testes em 10/11/2026) |
 | `npm run build` | Build. Confira o tamanho de `dist/assets/index-*.js` (284 kB em 05/11/2026; meta ≤ 300 kB) |
 | `npm run preview` | Serve o build para conferir no navegador |
+| `npm run conferir-capas` | Diz quais cópias da prévia ficaram velhas (seção 3). Rode ao trocar a arte de uma capa, depois do deploy da API. Usa a rede |
 | `CI=1 npm run analyze` | Build com o visualizer (`ANALYZE=1`): grava `relatorios/bundle/stats.html` e `stats.json`, fora do `dist/`, com o peso de cada módulo em caminho relativo ao projeto. Não vai para o deploy (seção abaixo). Sem o `CI=1`, o relatório abre no navegador |
 
 ### Medida por módulo (o painel)
