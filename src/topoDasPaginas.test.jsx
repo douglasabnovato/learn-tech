@@ -33,6 +33,11 @@ function topoDaClasse(classe) {
   return Number(valor.match(/^\[([\d.]+)rem\]$/)?.[1] ?? 0);
 }
 
+/* As páginas são lidas aqui, e não dentro dos testes: a leitura é o que demora, e o limite de cada teste fica só para a conta. */
+const lidas = new Map();
+for (const [nome, [arquivo, exportado]] of paginas)
+  lidas.set(nome, (await import(/* @vite-ignore */ path.join(import.meta.dirname, `${arquivo}.jsx`)))[exportado]);
+
 const VAZIAS = new Set(["img", "br", "hr", "input", "source", "meta", "link"]);
 
 /* As classes das caixas abertas em volta do 1º texto visível. */
@@ -53,9 +58,8 @@ it("acha todas as rotas e as páginas delas", () => {
   expect(rotas.length).toBeGreaterThan(18);
 });
 
-it.each(rotas)("%s começa abaixo do cabeçalho", async (rota, componente) => {
-  const [arquivo, nome] = paginas.get(componente) ?? [];
-  const Pagina = arquivo ? (await import(/* @vite-ignore */ path.join(import.meta.dirname, `${arquivo}.jsx`)))[nome] : null;
+it.each(rotas)("%s começa abaixo do cabeçalho", (rota, componente) => {
+  const Pagina = lidas.get(componente);
   expect(Pagina, `a página de ${rota}`).toBeTypeOf("function");
   const html = renderToStaticMarkup(
     <MemoryRouter initialEntries={[exemplo(rota)]}>
