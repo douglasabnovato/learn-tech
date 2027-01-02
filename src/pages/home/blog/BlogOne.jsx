@@ -8,7 +8,7 @@ import { Seo } from "../../../components/common/Seo";
 import { tirarCasca } from "../../../components/common/casca";
 import { JsonLd } from "../../../components/common/JsonLd";
 import { artigoJsonLd, dataPorExtenso } from "../../../services/dadosEstruturados";
-import { ImagemDoArtigo } from "../../../components/blog/ImagemDoArtigo";
+import { IlustracaoDoArtigo, ImagemDoArtigo } from "../../../components/blog/ImagemDoArtigo";
 import { GaleriaFotos } from "../../../components/common/GaleriaFotos";
 import { useArtigo } from "../../../services/artigos";
 
@@ -190,17 +190,7 @@ export const BlogOne = () => {
           )}
 
           {/* ILUSTRAÇÃO — 1 coluna, largura total */}
-          {post.illustrationImg && (
-            <div className="max-w-3xl mx-auto space-y-2">
-              <ImagemDoArtigo
-                loading="lazy"
-                decoding="async"
-                src={post.illustrationImg}
-                alt={`Ilustração — ${post.title}`}
-                className="w-full aspect-[auto_3/2] rounded-2xl object-cover"
-              />
-            </div>
-          )}
+          {post.illustrationImg && <IlustracaoDoArtigo src={post.illustrationImg} titulo={post.title} />}
 
           {/* FONTES — aparece só quando o post tiver o campo sources */}
           {post.sources && post.sources.length > 0 && (
