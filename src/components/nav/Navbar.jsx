@@ -156,6 +156,7 @@ const Navbar = () => {
                 <Link
                   to={item.path}
                   onClick={closeNavbar}
+                  aria-current={location.pathname === item.path ? "page" : undefined}
                   className={`hover:text-sky-700 ease-in-out duration-300 ${
                     location.pathname === item.path
                       ? "text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 via-sky-800 to-purple-700 font-semibold"
