@@ -12,15 +12,18 @@ import { GaleriaFotos } from "../../../components/common/GaleriaFotos";
 import { useArtigo } from "../../../services/artigos";
 
 /* O topo do artigo: também vai pronto no HTML (casca), por isso é um componente à parte. */
+/* A proporção é só o mínimo: no celular, o título não cabia nela e saía pelo topo. Sem overflow-hidden, o topo cresce com
+   o texto, e o pt-cabecalho deixa livre o lugar do cabeçalho fixo. */
 export const TopoDoArtigo = ({ post, emPreparacao = false }) => (
-  <div className="relative w-full aspect-[16/7] overflow-hidden">
-    <img src={post.img} alt={post.title} className="w-full h-full object-cover" />
-    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/40 to-neutral-950/10" />
-    <div className="absolute inset-0 flex flex-col justify-end md:px-16 sm:px-10 px-4 md:pb-14 pb-8">
+  <div className="relative flex items-end w-full aspect-[16/7]">
+    <img src={post.img} alt={post.title} className="absolute inset-0 w-full h-full object-cover text-transparent" />
+    {/* Em tela estreita, o texto ocupa a capa toda: o fundo já é escuro logo abaixo do cabeçalho. */}
+    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/70 via-[calc(100%-var(--spacing-cabecalho))] to-neutral-950/10 lg:via-neutral-950/40 lg:via-50%" />
+    <div className="relative w-full pt-cabecalho md:px-16 sm:px-10 px-4 md:pb-14 pb-8">
       <div className="max-w-3xl space-y-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors w-fit"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors w-fit mr-3"
         >
           <FaArrowLeft /> Voltar para a Home
         </Link>
@@ -29,12 +32,12 @@ export const TopoDoArtigo = ({ post, emPreparacao = false }) => (
         </span>
         <h1 className="text-2xl md:text-4xl font-bold text-white leading-tight">{post.title}</h1>
         {!emPreparacao && (
-          <div className="flex items-center gap-4 text-sm text-neutral-300">
+          <div className="flex max-sm:flex-col flex-wrap sm:items-center gap-x-4 gap-y-1 text-sm text-neutral-300">
             <span className="flex items-center gap-1.5">
               <FaUser size={12} /> {post.author}
             </span>
             <span>{dataPorExtenso(post.publishedAt)}</span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 whitespace-nowrap">
               <FaClock size={12} /> {post.readingTime} de leitura
             </span>
           </div>
