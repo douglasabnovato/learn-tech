@@ -230,7 +230,7 @@ export const BlogOne = () => {
               to={related.blogURL}
               className="group rounded-2xl border border-neutral-200 bg-white overflow-hidden hover:shadow-lg transition-all duration-300"
             >
-              <div className="w-full aspect-video overflow-hidden">
+              <div className="w-full aspect-video max-h-[calc(100svh-var(--spacing-cabecalho)-8rem)] overflow-hidden">
                 <img
                   loading="lazy"
                   decoding="async"
