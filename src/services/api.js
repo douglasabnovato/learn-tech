@@ -94,18 +94,17 @@ export function useApi(caminho, local, adaptar = hidratarMidia) {
 /*
  * Quantidade de itens publicados por recurso, lida do índice da API (/v1/index.json).
  * Chaves sem /v1/ e sem .json (ex.: "tools/ferramentas", "bootcamps/eventos"). Sem API, devolve {}.
- * useContagens devolve só as contagens; useIndice, também o `carregando`, para a tela guardar o lugar delas.
+ * Com `comEstado`, devolve também `carregando` e `erro`, para a tela guardar o lugar dos números.
  */
-export const useContagens = () => useIndice().dados;
-
-export function useIndice() {
-  return useApi("index.json", {}, (indice) =>
+export function useContagens({ comEstado = false } = {}) {
+  const indice = useApi("index.json", {}, (dados) =>
     Object.fromEntries(
-      (indice?.recursos ?? [])
+      (dados?.recursos ?? [])
         .filter((r) => typeof r.itens === "number")
         .map((r) => [r.caminho.replace(/^\/v1\//, "").replace(/\.json$/, ""), r.itens]),
     ),
   );
+  return comEstado ? indice : indice.dados;
 }
 
 /* Conteúdo de página (sobre, aprender, termos...). Listas locais em default export entram como { itens }.

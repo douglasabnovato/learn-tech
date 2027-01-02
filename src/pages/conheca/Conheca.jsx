@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaGithub, FaLinkedin } from "react-icons/fa6";
 import conhecaLocal from "../../constants/conhecaData";
-import { usePagina, useIndice } from "../../services/api";
+import { usePagina, useContagens } from "../../services/api";
 import { Seo } from "../../components/common/Seo";
 
 /* Cor de cada site, a mesma da marca de cada um. */
@@ -51,7 +51,7 @@ const Destino = ({ url, interno, className, children }) =>
 
 export const Conheca = () => {
   const { seo, hero, numeros, projetos, origem, comoFeito, autor, fechamento } = usePagina("conheca", conhecaLocal);
-  const { dados: contagens, carregando, erro } = useIndice();
+  const { dados: contagens, carregando, erro } = useContagens({ comEstado: true });
   const numerosVivos = numeros.itens.map((n) => ({ ...n, valor: numero(contagens[n.chave]) })).filter((n) => n.valor || carregando || erro);
 
   useEffect(() => {
