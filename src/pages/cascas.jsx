@@ -39,12 +39,12 @@ const trilhas = () =>
 const artigo = (post) =>
   desenhar(
     `/blog/${post.id}`,
-    <>
+    <div className="w-full min-h-screen max-[16em]:wrap-anywhere max-[16em]:hyphens-auto">
       <TopoDoArtigo post={post} />
       <article className="w-full md:px-16 sm:px-10 px-4 md:py-16 py-10 space-y-14 min-h-screen" aria-busy="true">
         <LideDoArtigo lide={post.lead} />
       </article>
-    </>,
+    </div>,
     { titulo: post.title, descricao: post.lead || post.excerpt, dados: artigoJsonLd(post), capa: capaNaPrevia(post.img) },
   );
 
