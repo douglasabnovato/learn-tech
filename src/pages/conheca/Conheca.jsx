@@ -96,7 +96,9 @@ export const Conheca = () => {
                 </div>
               ))}
             </dl>
-            <p className="text-xs text-neutral-500">{erro ? "Os números não carregaram agora." : numeros.nota}</p>
+            <p className="text-xs text-neutral-500">
+              {erro ? "Os números não carregaram agora. Tente recarregar a página." : numeros.nota}
+            </p>
           </div>
         </section>
       )}

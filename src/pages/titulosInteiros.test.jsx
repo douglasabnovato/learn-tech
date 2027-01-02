@@ -32,6 +32,7 @@ it("em /category, com a letra grande no celular, o ícone fica acima do título"
   );
   const cabecalhos = html.match(/<div class="md:w-1\/4 [^"]*max-\[19\.9rem\]:flex-col max-\[19\.9rem\]:items-start"/g) ?? [];
   expect(cabecalhos).toHaveLength(areas.length);
+  expect(html.match(/w-20 h-20 max-\[19\.9rem\]:size-\[80px\]/g)).toHaveLength(areas.length);
   /* Em coluna, o bloco do título cresceria até a palavra mais longa, e a página passaria da tela. */
   expect(html.match(/<div class="min-w-0 max-w-full break-words md:space-y-1"/g)).toHaveLength(areas.length);
 });
