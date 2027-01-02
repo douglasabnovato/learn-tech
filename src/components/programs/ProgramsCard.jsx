@@ -52,7 +52,7 @@ export const ProgramsCard = ({
         </div>
 
         <h3
-          className="relative text-xl font-semibold text-neutral-950 break-words hyphens-auto
+          className="relative text-xl font-semibold text-neutral-950 break-words
     block
     after:content-[''] after:block after:w-full after:h-[2px] after:bg-sky-700
     after:scale-x-0 after:origin-left after:transition-transform after:duration-300
