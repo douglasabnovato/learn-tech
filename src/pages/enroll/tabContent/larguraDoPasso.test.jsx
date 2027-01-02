@@ -94,8 +94,12 @@ describe("texto longo no celular (learn-tech#260)", () => {
         <CategoriesAll />
       </MemoryRouter>,
     );
-    expect(pagina).toContain("Comportamentais e Método");
-    expect(travas(pagina, "Comportamentais e Método")).toEqual([]);
+    /* O nome aparece no índice do topo e no título da área: os dois têm de quebrar. */
+    const semIndice = pagina.replace(/<nav.*?<\/nav>/s, "");
+    for (const trecho of [pagina, semIndice]) {
+      expect(trecho).toContain("Comportamentais e Método");
+      expect(travas(trecho, "Comportamentais e Método")).toEqual([]);
+    }
   });
 });
 
