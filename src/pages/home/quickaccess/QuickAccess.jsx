@@ -19,7 +19,9 @@ export const QuickAccess = () => {
               to="/softskills"
               className="w-fit text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 text-base font-semibold flex items-center gap-x-2 group ease-in-out duration-300"
             >
-              Veja agora
+              <span>
+                Veja agora<span className="sr-only">: Soft Skills</span>
+              </span>
               <FaAnglesRight
                 className="pt-0.5 text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 group-hover:translate-x-1 ease-in-out duration-300"
                 style={{ fill: "url(#gradient)" }}
@@ -49,7 +51,9 @@ export const QuickAccess = () => {
               to="/mentorias"
               className="w-fit text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 text-base font-semibold flex items-center gap-x-2 group ease-in-out duration-300"
             >
-              Veja agora
+              <span>
+                Veja agora<span className="sr-only">: Mentorias</span>
+              </span>
               <FaAnglesRight
                 className="pt-0.5 text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-sky-700 to-purple-700 group-hover:translate-x-1 ease-in-out duration-300"
                 style={{ fill: "url(#gradient)" }}
