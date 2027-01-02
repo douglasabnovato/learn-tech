@@ -1,11 +1,12 @@
 /* Conheca.jsx: página /conheca, apresentação do learnTECH e dos quatro sites (issue #137).
    Textos em learntech-content (paginas/conheca.json), com a cópia gerada conhecaData.js como reserva.
-   Os números vêm ao vivo do índice da API; sem API, o bloco de números não aparece. */
+   Os números vêm ao vivo do índice da API. O bloco deles ocupa o lugar desde o começo, para a página não saltar quando
+   eles chegam; sem API, cada um vira um traço, e a nota diz que não carregaram. */
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaGithub, FaLinkedin } from "react-icons/fa6";
 import conhecaLocal from "../../constants/conhecaData";
-import { usePagina, useContagens } from "../../services/api";
+import { usePagina, useIndice } from "../../services/api";
 import { Seo } from "../../components/common/Seo";
 
 /* Cor de cada site, a mesma da marca de cada um. */
@@ -19,6 +20,21 @@ const COR = {
 const ICONE_SOCIAL = { GitHub: FaGithub, LinkedIn: FaLinkedin };
 
 const numero = (n) => (typeof n === "number" ? n.toLocaleString("pt-BR") : null);
+
+/* O número da API ou o que fica no lugar dele: um bloco cinza enquanto carrega, e um traço se não veio. */
+const Valor = ({ valor, carregando }) => {
+  if (valor) return valor;
+  return carregando ? (
+    <span aria-hidden="true" className="rounded-lg bg-neutral-200 text-transparent select-none">
+      00
+    </span>
+  ) : (
+    <>
+      <span aria-hidden="true">–</span>
+      <span className="sr-only">não carregou</span>
+    </>
+  );
+};
 
 /* Link interno (rota do site) ou externo (outro site do ecossistema, em nova aba, com o aviso ao leitor de tela). */
 const Destino = ({ url, interno, className, children }) =>
@@ -35,8 +51,8 @@ const Destino = ({ url, interno, className, children }) =>
 
 export const Conheca = () => {
   const { seo, hero, numeros, projetos, origem, comoFeito, autor, fechamento } = usePagina("conheca", conhecaLocal);
-  const contagens = useContagens() ?? {};
-  const numerosVivos = numeros.itens.map((n) => ({ ...n, valor: numero(contagens[n.chave]) })).filter((n) => n.valor);
+  const { dados: contagens, carregando, erro } = useIndice();
+  const numerosVivos = numeros.itens.map((n) => ({ ...n, valor: numero(contagens[n.chave]) })).filter((n) => n.valor || carregando || erro);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -74,11 +90,13 @@ export const Conheca = () => {
               {numerosVivos.map((n) => (
                 <div key={n.chave} className="flex flex-col gap-1 rounded-2xl border border-neutral-200 bg-white p-5">
                   <dt className="text-sm text-neutral-600">{n.rotulo}</dt>
-                  <dd className="text-3xl font-bold text-neutral-800 tabular-nums order-first">{n.valor}</dd>
+                  <dd className="text-3xl font-bold text-neutral-800 tabular-nums order-first">
+                    <Valor valor={n.valor} carregando={carregando} />
+                  </dd>
                 </div>
               ))}
             </dl>
-            <p className="text-xs text-neutral-500">{numeros.nota}</p>
+            <p className="text-xs text-neutral-500">{erro ? "Os números não carregaram agora." : numeros.nota}</p>
           </div>
         </section>
       )}
@@ -100,11 +118,10 @@ export const Conheca = () => {
                     <span className={`text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full ${cor.fundo} ${cor.texto}`}>
                       {p.papel}
                     </span>
-                    {total && (
-                      <span className="text-sm text-neutral-500 tabular-nums">
-                        {total} {p.rotulo}
-                      </span>
-                    )}
+                    {/* Sem o número, o texto fica invisível: com letra grande ele ocupa uma linha, e o cartão cresceria. */}
+                    <span className={`text-sm text-neutral-500 tabular-nums ${total ? "" : "invisible"}`}>
+                      {total ?? "00"} {p.rotulo}
+                    </span>
                   </div>
                   <h3 className="text-xl font-bold text-neutral-800">{p.nome}</h3>
                   <p className="text-base text-neutral-600 leading-relaxed flex-1">{p.descricao}</p>
