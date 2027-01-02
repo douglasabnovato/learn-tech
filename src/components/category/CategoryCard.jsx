@@ -16,7 +16,7 @@ export const CategoryCard = ({ icon: Icon, gradientFrom, gradientVia, gradientTo
         </span>
       </div>
       <div className="space-y-3 w-full text-center">
-        <h3 className="text-2xl font-bold text-neutral-800 break-words hyphens-auto">{title}</h3>
+        <h3 className="text-2xl font-bold text-neutral-800 break-words">{title}</h3>
         <p className="text-base text-neutral-700 text-center break-words">{description}</p>
         {programas ? (
           <Link

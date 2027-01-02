@@ -197,8 +197,8 @@ export const CategoriesAll = () => {
               id={section.id}
               className="scroll-mt-4 w-full flex md:flex-row flex-col md:gap-12 gap-6 md:items-start items-center"
             >
-              {/* Coluna do ícone + número */}
-              <div className="md:w-1/4 w-full flex md:flex-col flex-row md:items-start items-center gap-4">
+              {/* Coluna do ícone + número. Com a letra grande no celular, o ícone vai para cima, e o título usa a largura toda. */}
+              <div className="md:w-1/4 w-full flex md:flex-col flex-row md:items-start items-center gap-4 max-[19.9rem]:flex-col max-[19.9rem]:items-start">
                 <div
                   className={`w-20 h-20 flex items-center justify-center rounded-2xl bg-gradient-to-tr ${GRADIENTES[section.id] || GRADIENTES.front} shrink-0`}
                 >
@@ -206,9 +206,9 @@ export const CategoriesAll = () => {
                     <Icone icone={section.icon} />
                   </span>
                 </div>
-                <div className="min-w-0 break-words md:space-y-1">
+                <div className="min-w-0 max-w-full break-words md:space-y-1">
                   <span className="text-sm font-semibold text-neutral-600">0{index + 1}</span>
-                  <h2 className="text-3xl font-bold text-neutral-800 hyphens-auto">{section.title}</h2>
+                  <h2 className="text-3xl font-bold text-neutral-800">{section.title}</h2>
                   <p className="text-base font-medium text-neutral-500">{section.subtitle}</p>
                 </div>
               </div>
