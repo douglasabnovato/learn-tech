@@ -111,7 +111,7 @@ export const Hero = () => {
             type="button"
             onClick={() => setPausadoPelaPessoa(rodando)}
             aria-label={rodando ? "Pausar a troca de imagens" : "Retomar a troca de imagens"}
-            className="absolute bottom-6 right-6 w-10 h-10 flex items-center justify-center rounded-full bg-white/90 text-indigo-800 shadow-md cursor-pointer hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
+            className="toque absolute bottom-6 right-6 w-10 h-10 flex items-center justify-center rounded-full bg-white/90 text-indigo-800 shadow-md cursor-pointer hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
           >
             {rodando ? <IoMdPause size={18} aria-hidden="true" /> : <IoMdPlay size={18} aria-hidden="true" />}
           </button>

@@ -23,7 +23,7 @@ export const Programs = () => {
         <div>
           <Link
             to="/programs"
-            className="flex items-center gap-2 text-sm font-semibold text-neutral-800 hover:text-sky-800 cursor-pointer ease-in-out duration-300"
+            className="toque flex items-center gap-2 text-sm font-semibold text-neutral-800 hover:text-sky-800 cursor-pointer ease-in-out duration-300"
           >
             Veja todos <FaAnglesRight />
           </Link>

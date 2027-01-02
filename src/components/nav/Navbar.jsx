@@ -9,7 +9,7 @@ import { deveRecolher, LIMIAR_PX } from "./recolher";
 /* O mesmo logo no cabeçalho e no topo do menu do celular. Com a letra a 200%, ele quebrava em duas linhas e, a 320 px,
    passava por cima do botão do menu: nessa faixa, acompanha a largura da tela e fica, no mínimo, do tamanho normal. */
 const logo = (
-  <Link to="/" className="text-lg font-semibold text-sky-700 flex items-center gap-x-2">
+  <Link to="/" className="toque text-lg font-semibold text-sky-700 flex items-center gap-x-2">
     <LearnTechTitle
       size="text-3xl max-[16em]:text-[min(1.875rem,9.5vw)]"
       iconSize="w-8 h-8 max-[16em]:w-4 max-[16em]:h-4"
@@ -157,7 +157,7 @@ const Navbar = () => {
                   to={item.path}
                   onClick={closeNavbar}
                   aria-current={location.pathname === item.path ? "page" : undefined}
-                  className={`hover:text-sky-700 ease-in-out duration-300 ${
+                  className={`toque hover:text-sky-700 ease-in-out duration-300 ${
                     location.pathname === item.path
                       ? "text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 via-sky-800 to-purple-700 font-semibold"
                       : ""
