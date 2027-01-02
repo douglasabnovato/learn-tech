@@ -10,6 +10,12 @@
   --spacing-cabecalho: 5.03rem;
 }
 
+@theme {
+  /* O espaço acima do 1º texto de toda página (pt-topo): o cabeçalho, que é fixo e cobre o começo dela, e um respiro.
+     O topoDasPaginas.test.jsx confere todas as rotas. */
+  --spacing-topo: calc(var(--spacing-cabecalho) + 1rem);
+}
+
 /* Enquanto a Inter não chega, o texto sai na Arial com a largura dela, e a troca não muda o número de linhas
    (learn-tech#264). Largura da Inter ÷ a da Arial, medida no Chromium em 01/01/2027 com os títulos e as descrições dos
    programas. Na Inter, a razão muda com o tamanho: o 700 usa a do título da página (36 px). Sem Arial nem Liberation Sans

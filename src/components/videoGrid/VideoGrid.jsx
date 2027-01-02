@@ -9,9 +9,7 @@ export const VideoGrid = ({ eyebrow, pageTitle, subtitle, items, accentGradient 
   return (
     <div className="w-full bg-zinc-950 pb-20">
       {/* Cabeçalho */}
-      <div
-        className={`w-full bg-gradient-to-tr ${accentGradient} md:px-16 sm:px-10 px-4 pt-[calc(var(--spacing-cabecalho)+1rem)] md:pb-20 pb-14`}
-      >
+      <div className={`w-full bg-gradient-to-tr ${accentGradient} md:px-16 sm:px-10 px-4 pt-topo md:pb-20 pb-14`}>
         <div className="max-w-3xl space-y-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white transition-colors">
             <FaArrowLeft /> Voltar para a Home

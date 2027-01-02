@@ -137,7 +137,7 @@ export const CategoriesAll = () => {
         descricao="Áreas de estudo da learnTECH: front-end, back-end, full stack, habilidades comportamentais, diferenciais e marketing tech."
       />
       {/* HERO */}
-      <div className="w-full bg-gradient-to-tr from-indigo-500/20 via-sky-700/20 via-20% to-purple-700/30 md:px-16 sm:px-10 px-4 pt-[calc(var(--spacing-cabecalho)+1rem)] md:pb-24 pb-16">
+      <div className="w-full bg-gradient-to-tr from-indigo-500/20 via-sky-700/20 via-20% to-purple-700/30 md:px-16 sm:px-10 px-4 pt-topo md:pb-24 pb-16">
         <div className="max-w-4xl space-y-6">
           {/* Botão voltar */}
           <Link

@@ -16,7 +16,7 @@ export const NotFound = () => {
   }, []);
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-gray-50 text-center p-6">
+    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-gray-50 text-center px-6 pb-6 pt-topo">
       <Seo titulo="Página não encontrada" descricao="O endereço acessado não existe na learnTECH." noindex />
       <FaCarCrash size={60} className="text-yellow-500 mb-6" aria-hidden="true" />
       <h1 ref={titulo} tabIndex={-1} className="text-4xl font-bold mb-4 focus:outline-none">
