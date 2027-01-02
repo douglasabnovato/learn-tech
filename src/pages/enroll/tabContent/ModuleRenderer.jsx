@@ -111,7 +111,7 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
               return (
                 <div
                   key={passo.number}
-                  className={`flex items-start gap-4 rounded-2xl border p-5 transition-all duration-300 ${
+                  className={`flex items-start max-[16em]:flex-col gap-4 max-[16em]:gap-2 rounded-2xl border p-5 max-[16em]:p-2 transition-all duration-300 ${
                     feito ? "border-purple-300 bg-purple-50/50" : "border-neutral-200 bg-white"
                   }`}
                 >
@@ -127,7 +127,7 @@ export const ModuleRenderer = ({ modulo, ordem, onComplete }) => {
                   >
                     {feito ? <FaCheckCircle size={16} /> : passo.number}
                   </button>
-                  <div className="min-w-0 space-y-1.5 flex-1">
+                  <div className="min-w-0 max-[16em]:w-full space-y-1.5 flex-1">
                     <h4 className={`text-base font-bold ${feito ? "text-purple-800" : "text-neutral-800"}`}>{passo.title}</h4>
                     <p className="text-sm text-neutral-600 leading-relaxed">
                       <span className="font-semibold text-neutral-700 underline">Orientação:</span> {passo.guidance}
