@@ -8,6 +8,7 @@ import { Seo } from "../../../components/common/Seo";
 import { tirarCasca } from "../../../components/common/casca";
 import { JsonLd } from "../../../components/common/JsonLd";
 import { artigoJsonLd, dataPorExtenso } from "../../../services/dadosEstruturados";
+import { BlogCard } from "../../../components/blog/BlogCard";
 import { capaComTitulo } from "../../../components/blog/capaComTitulo";
 import { IlustracaoDoArtigo, ImagemDoArtigo } from "../../../components/blog/ImagemDoArtigo";
 import { GaleriaFotos } from "../../../components/common/GaleriaFotos";
@@ -222,30 +223,12 @@ export const BlogOne = () => {
         </article>
       )}
 
-      {/* ARTIGOS RELACIONADOS — grid de 3 colunas, convite a continuar lendo */}
+      {/* ARTIGOS RELACIONADOS — o mesmo cartão e as mesmas colunas de Artigos: o título uma vez só */}
       <div className="w-full bg-neutral-50 border-t border-neutral-200 md:px-16 sm:px-10 px-4 md:py-16 py-10">
         <h2 className="text-xl font-bold text-neutral-800 mb-8">Continue lendo</h2>
-        <div className="grid md:grid-cols-3 grid-cols-1 gap-6">
+        <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
           {relatedPosts.map((related) => (
-            <Link
-              key={related.id}
-              to={related.blogURL}
-              className="group rounded-2xl border border-neutral-200 bg-white overflow-hidden hover:shadow-lg transition-all duration-300"
-            >
-              <div className="w-full aspect-video max-h-[calc(100svh-var(--spacing-cabecalho)-8rem)] overflow-hidden">
-                <ImagemDoArtigo
-                  loading="lazy"
-                  decoding="async"
-                  src={related.img}
-                  alt={related.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-4 space-y-2">
-                <span className="text-xs font-semibold text-sky-700 uppercase tracking-wide">{related.tag}</span>
-                <h3 className="text-sm font-bold text-neutral-800 leading-snug line-clamp-2">{related.title}</h3>
-              </div>
-            </Link>
+            <BlogCard key={related.id} {...related} />
           ))}
         </div>
       </div>
