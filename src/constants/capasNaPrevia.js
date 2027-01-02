@@ -2,9 +2,10 @@
    Cada uma é uma cópia em JPG de 1200 x 675, em public/previas, só para a prévia: nem toda rede aceita WebP. A página
    continua com a capa em WebP.
    Só entra capa do próprio site, sem pessoas e com o título inteiro na arte. Capa nova fica de fora até ser olhada, e o
-   artigo usa a imagem geral do site. Se a arte de uma capa mudar, a cópia em JPG precisa ser refeita.
+   artigo usa a imagem geral do site. Se a arte de uma capa mudar, a cópia em JPG precisa ser refeita:
+   `npm run conferir-capas` avisa (docs/COMO-EVOLUIR.md).
    Só o build lê este arquivo (src/pages/cascas.jsx). */
-const PASTA = "https://learntech-content.douglasabnovato.workers.dev/media/learn-tech/blog/";
+export const PASTA = "https://learntech-content.douglasabnovato.workers.dev/media/learn-tech/blog/";
 
 export const CAPAS_NA_PREVIA = [
   "bastidores-de-um-hackathon-de-comunidade",
