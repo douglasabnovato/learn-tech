@@ -6,18 +6,33 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import blogLocal from "../constants/blogData";
 import trilhasLocal from "../constants/trilhasData";
+import { JsonLd } from "../components/common/JsonLd";
+import { Seo } from "../components/common/Seo";
 import { PageTopBanner } from "../components/pageTop/PageTopBanner";
 import { CATALOGO_LOCAL } from "../services/conteudo";
+import { artigoJsonLd, programaJsonLd } from "../services/dadosEstruturados";
 import { TopoDoPrograma } from "./detail/Detail";
 import { LideDoArtigo, TopoDoArtigo } from "./home/blog/BlogOne";
 import { TopoDasTrilhas } from "./trilhas/Trilhas";
 
-const desenhar = (caminho, conteudo) => ({
-  caminho,
-  html: renderToStaticMarkup(<StaticRouter location={caminho}>{conteudo}</StaticRouter>),
-});
+/* `cabeca`: o título, a descrição, o canonical e o JSON-LD da página, feitos pelos mesmos componentes que ela usa. Quem
+   lê o endereço sem rodar o JavaScript, como a prévia de um link, recebe os dados da página, e não os gerais (#131). */
+const desenhar = (caminho, conteudo, { dados, ...seo }) => {
+  const html = (filhos) => renderToStaticMarkup(<StaticRouter location={caminho}>{filhos}</StaticRouter>);
+  return {
+    caminho,
+    html: html(conteudo),
+    cabeca: html(
+      <>
+        <Seo caminho={caminho} {...seo} />
+        {dados && <JsonLd dados={dados} />}
+      </>,
+    ),
+  };
+};
 
-const trilhas = () => desenhar("/trilhas", <TopoDasTrilhas {...trilhasLocal} />);
+const trilhas = () =>
+  desenhar("/trilhas", <TopoDasTrilhas {...trilhasLocal} />, { titulo: trilhasLocal.titulo, descricao: trilhasLocal.introducao });
 
 const artigo = (post) =>
   desenhar(
@@ -28,6 +43,7 @@ const artigo = (post) =>
         <LideDoArtigo lide={post.lead} />
       </article>
     </>,
+    { titulo: post.title, descricao: post.lead || post.excerpt, dados: artigoJsonLd(post) },
   );
 
 const programa = (program) =>
@@ -43,6 +59,7 @@ const programa = (program) =>
         </div>
       </div>
     </div>,
+    { titulo: program.title, descricao: program.description, dados: programaJsonLd(program) },
   );
 
 /* Artigo sem lide é "em preparação", e a tela dele é outra: fica sem casca. */

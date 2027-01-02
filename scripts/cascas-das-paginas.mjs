@@ -13,6 +13,28 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 /* Funções puras, testadas em scripts/cascas-das-paginas.test.mjs. */
+/* Troca o título geral do index.html pela cabeça da página e acerta a prévia de link (og:title, og:description e og:url).
+   O data-casca marca o que o Seo.jsx remove quando a página monta: sem isso, o canonical ficaria na tela seguinte. */
+export function porCabeca(indexHtml, cabeca) {
+  const titulo = cabeca.match(/<title>([^<]+)<\/title>/)?.[1];
+  const descricao = cabeca.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  const endereco = cabeca.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (!titulo || !descricao || !endereco) throw new Error("cascas-das-paginas: cabeça sem título, descrição ou canonical");
+  const trocar = (html, padrao, novo) => {
+    if (html.match(new RegExp(padrao, "g"))?.length !== 1)
+      throw new Error(`cascas-das-paginas: o index.html não tem exatamente 1 ${padrao}`);
+    return html.replace(new RegExp(padrao), () => novo);
+  };
+  let html = trocar(indexHtml, "<title>[^<]*</title>", cabeca.replace(/<(meta|link|script)\b/g, "<$1 data-casca"));
+  for (const [nome, valor] of [
+    ["title", titulo.replace(/ \| learnTECH$/, "")],
+    ["description", descricao],
+    ["url", endereco],
+  ])
+    html = trocar(html, `<meta property="og:${nome}" content="[^"]*" />`, `<meta property="og:${nome}" content="${valor}" />`);
+  return html;
+}
+
 export function montarPagina(indexHtml, conteudo) {
   if (!/<h1[\s>]/.test(conteudo)) throw new Error("cascas-das-paginas: a casca não tem h1");
   /* Sai a casca da home, se já estiver no index.html, e o <link rel="preload"> que o React põe no SSR. */
@@ -56,12 +78,12 @@ export async function gravarCascas({ raiz, build }) {
   const indice = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
   const cascas = renderizarCascas();
   let bytes = 0;
-  for (const { caminho, html } of cascas) {
+  for (const { caminho, html, cabeca } of cascas) {
     for (const url of imagensLocais(html))
       if (!fs.existsSync(path.join(DIST, url))) throw new Error(`cascas-das-paginas: ${url} não está no dist/ (${caminho})`);
     const destino = path.join(DIST, arquivoDe(caminho));
     if (fs.existsSync(destino)) throw new Error(`cascas-das-paginas: ${caminho} já tem arquivo no dist/`);
-    const pagina = montarPagina(indice, html);
+    const pagina = porCabeca(montarPagina(indice, html), cabeca);
     fs.mkdirSync(path.dirname(destino), { recursive: true });
     fs.writeFileSync(destino, pagina);
     bytes += pagina.length;
