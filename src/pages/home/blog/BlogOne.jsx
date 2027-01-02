@@ -8,6 +8,7 @@ import { Seo } from "../../../components/common/Seo";
 import { tirarCasca } from "../../../components/common/casca";
 import { JsonLd } from "../../../components/common/JsonLd";
 import { artigoJsonLd, dataPorExtenso } from "../../../services/dadosEstruturados";
+import { ImagemDoArtigo } from "../../../components/blog/ImagemDoArtigo";
 import { GaleriaFotos } from "../../../components/common/GaleriaFotos";
 import { useArtigo } from "../../../services/artigos";
 
@@ -16,7 +17,7 @@ import { useArtigo } from "../../../services/artigos";
    o texto, e o pt-cabecalho deixa livre o lugar do cabeçalho fixo. */
 export const TopoDoArtigo = ({ post, emPreparacao = false }) => (
   <div className="relative flex items-end w-full aspect-[16/7]">
-    <img src={post.img} alt={post.title} className="absolute inset-0 w-full h-full object-cover text-transparent" />
+    <ImagemDoArtigo src={post.img} alt={post.title} className="absolute inset-0 w-full h-full object-cover text-transparent" />
     {/* O fundo é escuro em toda a altura do texto: logo abaixo do cabeçalho em tela estreita, e em 65% da capa na larga. */}
     <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/70 via-[calc(100%-var(--spacing-cabecalho))] to-neutral-950/10 lg:via-65%" />
     <div className="relative w-full pt-cabecalho md:px-16 sm:px-10 px-4 md:pb-14 pb-8">
@@ -191,12 +192,12 @@ export const BlogOne = () => {
           {/* ILUSTRAÇÃO — 1 coluna, largura total */}
           {post.illustrationImg && (
             <div className="max-w-3xl mx-auto space-y-2">
-              <img
+              <ImagemDoArtigo
                 loading="lazy"
                 decoding="async"
                 src={post.illustrationImg}
                 alt={`Ilustração — ${post.title}`}
-                className="w-full rounded-2xl object-cover"
+                className="w-full aspect-[auto_3/2] rounded-2xl object-cover"
               />
             </div>
           )}
@@ -231,7 +232,7 @@ export const BlogOne = () => {
               className="group rounded-2xl border border-neutral-200 bg-white overflow-hidden hover:shadow-lg transition-all duration-300"
             >
               <div className="w-full aspect-video max-h-[calc(100svh-var(--spacing-cabecalho)-8rem)] overflow-hidden">
-                <img
+                <ImagemDoArtigo
                   loading="lazy"
                   decoding="async"
                   src={related.img}
